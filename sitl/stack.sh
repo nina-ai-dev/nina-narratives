@@ -36,6 +36,7 @@ cat > "$STACK/go.work" <<W
 go 1.26.0
 use (
 	./nina-live
+	./nina-google-plugin
 	./fsttm-live
 	./acasa
 )
