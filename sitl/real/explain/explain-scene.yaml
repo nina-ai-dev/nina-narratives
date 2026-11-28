@@ -1,0 +1,26 @@
+scenario: explain-scene
+about: 'Why is it so? The night scene turned the living room light off by a rule (the lights'' fan_night): asked why, she explains it by that rule''s meaning, read from the image (explain).'
+world_map: ../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - entity_id: light.sim_living_lamp
+    state: 'on'
+    attributes: {}
+turns:
+- say: I'm going to bed, put the night scene on.
+  want:
+    route: scenes
+- wait: 6
+- say: Nina, why did the living room light go off?
+- wait: 6
+goal:
+  states:
+    light.sim_living_lamp: 'off'
+  log:
+    dialog:
+      tool:
+        name: narrate
+  said_any:
+  - night
+  - bed
+  - sleep

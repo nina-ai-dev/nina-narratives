@@ -1,0 +1,30 @@
+scenario: explain-asked
+about: 'Why is it so? A light she turned off at the person''s word: asked why, she explains it from her own log and the rule that did it (explain).'
+world_map: ../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - entity_id: light.sim_bedroom_lamp
+    state: 'on'
+    attributes: {}
+turns:
+- say: Switch off the bedroom light please.
+  want:
+    route: lights
+- wait: 4
+- say: Why is the bedroom light off?
+- wait: 6
+goal:
+  states:
+    light.sim_bedroom_lamp: 'off'
+  log:
+    dialog:
+      tool:
+        name: narrate
+  said_any:
+  - you asked
+  - you told
+  - your request
+  - at your word
+  - because you
+  - you wanted
+  - you said

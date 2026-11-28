@@ -274,7 +274,10 @@ def score(run):
             ok += not re.search(x.lower(), said_kept)
         turn_checks += ok
         turn_n += n
-    ok, n = _checks(rec['goal'], rec['calls'], [x for t in rec['turns'] for x in t['she_said']], rec, tasks=tasks,
+    # what she said, from her own log too: a reply after its turn (a narration said once the turn's reply ended) is
+    # hers as much as the turn's (2026-11-28)
+    logged = [d.get('said', '') for _, _, st, kd, d in rows if st == 'dialog' and kd == 'reply_done' and isinstance(d, dict)]
+    ok, n = _checks(rec['goal'], rec['calls'], [x for t in rec['turns'] for x in t['she_said']] + logged, rec, tasks=tasks,
                     log=[(st, kd, d) for _, _, st, kd, d in rows])
     out.update({
         'goal_met': int(ok == n), 'checks_ok': ok + turn_checks, 'checks_n': n + turn_n,
