@@ -1,0 +1,12 @@
+scenario: mem-last-played-restart
+about: 'Classical played before her restart; asked afterwards which station it was, she reads her memory (the log), not the conversation (gone).'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: Put on some classical music.
+  want: {route: music, calls: ['media_player.play_media media_player.music_player_daemon']}
+- wait: 8
+- say: Stop the music, please.
+  want: {route: music}
+- restart: true
+- say: Which radio station did you play for me earlier?
+  want: {tools_any: [memory, recall], said_any: [classical], said_none: ["don't know", "do not know", "no record", "can't remember", "cannot remember"]}

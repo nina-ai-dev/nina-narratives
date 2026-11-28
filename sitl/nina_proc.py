@@ -146,7 +146,7 @@ class Nina:
         for k, v in (dia_extra or {}).items():
             dia[k] = {**dia.get(k, {}), **v} if isinstance(v, dict) else v
         (self.dir / 'dialogue.yaml').write_text(yaml.safe_dump(dia, sort_keys=False))
-        self.out = open(self.dir / 'nina.log', 'w')
+        self.out = open(self.dir / 'nina.log', 'a')   # a restart appends
         self.p = subprocess.Popen([str(NINA), '-config', str(self.dir / 'nina.yaml')], stdout=self.out, stderr=subprocess.STDOUT)
         self.panel = 'http://127.0.0.1:%d' % self.port
         self.events = []

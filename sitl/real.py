@@ -138,7 +138,9 @@ def run_one(sc_path, tag, sets=None, mcp=False, live=False):
                                                         'calendars': {'calendar.sim_nina': "Nina's calendar", 'calendar.sim_person': 'My calendar'}},
                          'weather': {'lat': 45.75, 'lon': 21.23, 'url': gf.url + '/metno'}}})
     sets = {k: yaml.safe_load(v) for k, v in (sets or {}).items()}   # true, 2, director: as YAML reads them
-    nina = NP.Nina(ha.url, TOKEN, run, catalog=catalog_for(m_path, run, live or sc.get('live', False)), core_extra=extra, core_sets=sets)
+    sets = {**(sc.get('sets') or {}), **sets}   # the scenario's own switches (music.keep_after: 15s), the run's over them
+    catalog = catalog_for(m_path, run, live or sc.get('live', False))
+    nina = NP.Nina(ha.url, TOKEN, run, catalog=catalog, core_extra=extra, core_sets=sets)
     pump = Pump(ha, house)
     pump.start()
     turns = []
@@ -166,6 +168,11 @@ def run_one(sc_path, tag, sets=None, mcp=False, live=False):
             elif 'set' in t:
                 house.apply(t['set'])
                 ha.ctl({'set': t['set']})
+            elif t.get('restart'):   # her process stopped and started again on the same log (memory across restarts)
+                nina.close()
+                time.sleep(1)
+                nina = NP.Nina(ha.url, TOKEN, run, catalog=catalog, core_extra=extra, core_sets=sets)
+                time.sleep(float(sc.get('settle_start_s', 6)))
             elif 'do' in t:   # a panel action: sleep ends the conversation (the next words open another)
                 nina.do(t['do'], t.get('arg', ''))
                 time.sleep(float(t.get('after_s', 3)))
@@ -262,6 +269,9 @@ def score(run):
         for x in w.get('spoke_none') or []:
             n += 1
             ok += not re.search(x.lower(), spoke)
+        if w.get('tools_any'):                  # one of these tools called in this turn (memory, recall)
+            n += 1
+            ok += any(d.get('name') in w['tools_any'] for d in ts)
         for x in w.get('tools_none') or []:     # a tool not called in this turn (a false report: keep_in_mind)
             n += 1
             ok += not any(d.get('name') == x for d in ts)

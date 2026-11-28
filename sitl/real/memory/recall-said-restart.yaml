@@ -1,0 +1,11 @@
+scenario: mem-recall-said-restart
+about: 'The person mentions their sister Ana visiting from Lisbon; after her restart, asked where the sister comes from and her name, she recalls it (recall over the episodes).'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: By the way, my sister Ana is visiting from Lisbon next week.
+- do: sleep
+- restart: true
+- say: Where is my sister visiting from?
+  want: {tools_any: [recall, delegate], said_any: [lisbon]}
+- say: And what's her name?
+  want: {said_any: ["\\bana\\b"]}

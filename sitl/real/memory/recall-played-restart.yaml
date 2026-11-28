@@ -1,0 +1,11 @@
+scenario: mem-recall-played-restart
+about: 'News played before her restart; "did you play any news today?" she answers yes, from memory.'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: Put the news on the radio.
+  want: {route: music}
+- wait: 8
+- say: Stop the music.
+- restart: true
+- say: Did you play any news on the radio today?
+  want: {tools_any: [memory, recall], said_any: ["\\byes\\b", news], said_none: ["\\bno\\b,", "didn't", "did not", "haven't"]}

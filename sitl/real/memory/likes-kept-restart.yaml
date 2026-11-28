@@ -1,0 +1,15 @@
+scenario: mem-likes-kept-restart
+about: 'Lofi is kept on (music.keep_after 15 s here: 10 min at home), rock is skipped at once; after her restart she knows the person likes lofi, from evidence nobody said.'
+world_map: ../../../workspaces/home/world/home.map.json
+sets: {music.keep_after: 15s}
+turns:
+- say: Play some lofi.
+  want: {route: music}
+- wait: 25
+- say: Play some rock instead.
+  want: {route: music}
+- wait: 3
+- say: Stop the music.
+- restart: true
+- say: Do you know what music I like?
+  want: {tools_any: [memory], said_any: [lofi, lo-fi, lo fi]}

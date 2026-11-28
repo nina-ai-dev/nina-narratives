@@ -1,0 +1,14 @@
+scenario: mem-again-restart
+about: 'Lofi played before her restart; "play what I was listening to before" plays it again (the music card AGAIN, the taste and the log).'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: Play some lofi.
+  want: {route: music, calls: ['media_player.play_media media_player.music_player_daemon']}
+- wait: 8
+- say: Stop the music.
+  want: {route: music}
+- restart: true
+- say: Play what I was listening to before.
+  want: {route: music, calls: ['media_player.play_media media_player.music_player_daemon'], said_none: ["don't know", "do not know", "what would you like"]}
+goal:
+  states: {media_player.music_player_daemon: playing}
