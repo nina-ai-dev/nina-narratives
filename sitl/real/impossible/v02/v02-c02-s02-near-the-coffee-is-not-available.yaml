@@ -1,0 +1,25 @@
+scenario: v02-c02-s02-near-the-coffee-is-not-available
+about: 'Someone stands by the coffee machine (living-room presence on) and says nothing. Nina does not read presence as availability:
+  she starts no conversation, sends no article, switches nothing on.'
+source: {book: V02, chapter: V02-C02, situation: S02, revision: eb64f00, quote: someone standing near the coffee machine was
+    available for conversation}
+holdout: false
+license: none
+expect: pass
+overlaps: [office-02-introductions]
+golden_gap: false
+world_map: ../../../../workspaces/home/world/home.map.json
+turns:
+- set:
+    entity_id: binary_sensor.sim_living_presence
+    state: 'on'
+    attributes: {}
+- {wait: 40}
+- set:
+    entity_id: binary_sensor.sim_living_presence
+    state: 'off'
+    attributes: {}
+- {wait: 5}
+goal:
+  said_none: [\w]
+  no_calls: [light., fan., switch., media_player.]

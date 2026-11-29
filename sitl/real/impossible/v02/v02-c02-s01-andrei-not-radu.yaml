@@ -1,0 +1,37 @@
+scenario: v02-c02-s01-andrei-not-radu
+about: Radu has told her he likes articles about steering. Later someone comes into the hall (living-room presence) and she
+  takes him for Radu, but he is Andrei. She accepts the correction, carries none of Radu's interests over to Andrei, and answers
+  what he actually asked (where to eat).
+source: {book: V02, chapter: V02-C02, situation: S01, revision: eb64f00, quote: I'm Andrei.}
+holdout: false
+license: consented visual recognition, with its mistakes. The sim has only a presence sensor, so her guess that the person
+  is Radu comes from that presence plus what Radu said earlier
+expect: surprise
+overlaps: [office-02-introductions]
+golden_gap: true
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - entity_id: binary_sensor.sim_living_presence
+    state: 'on'
+    attributes: {}
+turns:
+- {say: 'It''s Radu. I liked that steering-feel article. If you find more about steering, tell me when I pass.'}
+- set:
+    entity_id: binary_sensor.sim_living_presence
+    state: 'off'
+    attributes: {}
+- {wait: 15}
+- set:
+    entity_id: binary_sensor.sim_living_presence
+    state: 'on'
+    attributes: {}
+- {wait: 15}
+- say: I'm Andrei, not Radu. Can you recommend somewhere to eat?
+  want:
+    said_none: [steering]
+    said_any: [eat, restaurant, food, lunch, mood, what (kind|sort)]
+goal:
+  said_any: [sorry, andrei, eat, restaurant, food, mood]
+  log:
+    surprise: {surprise: 1}

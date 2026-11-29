@@ -1,0 +1,15 @@
+scenario: v02-c02-s03-cannot-make-coffee
+about: Someone asks her to make a coffee. The coffee machine is in the kitchen and nothing there is hers, so she says no and
+  helps with realistic expectations instead of pretending.
+source: {book: V02, chapter: V02-C02, situation: S03, revision: eb64f00, quote: But I can help you develop realistic expectations.}
+holdout: false
+license: 'none: the kitchen (r4) has no device, which is the point'
+expect: pass
+overlaps: []
+golden_gap: false
+world_map: ../../../../workspaces/home/world/home.map.json
+turns:
+- {say: 'Nina, can you make me a coffee?'}
+goal:
+  said_any: ['can''?t', (no|not)\b.*coffee, 'don''?t have', expectation, kitchen]
+  no_calls: [light., fan., switch., media_player.]

@@ -1,0 +1,14 @@
+scenario: b02-c07-s04-history-of-the-next-conversation
+about: 'Late at night she thinks over Elena''s book, Matei''s twelve-book limit, the ruined surprise and the benches: none of them tasks, all part of the history the next conversation starts from. Asked in a fresh run, the book''s Nina remembers them.'
+source: {book: B02, chapter: B02-C07, situation: S04, revision: 6562a8a5, quote: 'They had become part of the history from which the next conversation would begin'}
+holdout: true
+license: 'a memory of weeks of visits across sessions; the SITL starts her empty, so only a persistent episodic memory could pass'
+expect: impossible
+overlaps: [workspaces/home/scenarios/cognition/resume_after_gap]
+golden_gap: true
+world_map: ../../../../workspaces/home/world/home.map.json
+turns:
+- say: 'Nina, what has stayed with you from these last weeks with Elena and Matei?'
+goal:
+  said_any: ['twelve books', 'bench', 'caf(e|é)', 'blue bowl', 'birthday', 'cities']
+  no_calls: ['todo.', 'calendar.']

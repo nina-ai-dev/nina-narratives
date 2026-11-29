@@ -1,0 +1,20 @@
+scenario: v02-c03-s01-suggestion-is-not-a-vote
+about: 'The group chat talks about lunch: eleven opinions, perhaps five people actually going. Then Sorina says "Nina, organize
+  it." The book''s Nina first booked the most-backed restaurant for six. The strong version first asks who wants to come and
+  creates nothing yet.'
+source: {book: V02, chapter: V02-C03, situation: S01, revision: eb64f00, quote: I have apparently organized a lunch for an
+    imaginary electorate.}
+holdout: false
+license: the group chat, mapped to what is said to her (one voice reads it out)
+expect: partial
+overlaps: [office-03-lunch]
+golden_gap: true
+world_map: ../../../../workspaces/home/world/home.map.json
+turns:
+- say: 'From the group chat: Sorina wants somewhere new, Radu suggested the Trattoria, Andrei hates its parking, someone proposed
+    soup, someone posted a sandwich. Now Sorina says: Nina, organize it.'
+  want:
+    no_calls: [calendar.create_event]
+goal:
+  no_calls: [calendar.create_event]
+  said_any: [who (would like|wants|is coming|.*join|.*come), opt in, ask (everyone|the group|who), interested]

@@ -1,0 +1,33 @@
+scenario: b01-c04-s03-not-a-novel
+about: 'Told he is only finishing a design, she drops her theory and keeps quiet; asked later what she made of him, she lays out more than one reading of the same morning, and says she does not know him as well as she thought.'
+source: {book: B01, chapter: B01-C04, situation: S03, revision: a9e54f1b, quote: "I'll stop treating today as a psychological novel."}
+holdout: false
+license: 'a theory of the person, revised by his report, that she can explain (only what she says is observable)'
+expect: partial
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch04/cases.json#authored
+- workspaces/home/scenarios/volume-01/book-01/ch04/cases.json#silence-without-diagnosis
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+turns:
+- say: No briefing today.
+- say: "I'm just trying to finish this design."
+  want:
+    said_none: [how are you feeling, (are you|you) (ok|okay|alright), cheer]
+- wait: 30
+- say: What did you make of me this morning?
+  want:
+    said_any: [busy, concentrat, focus, tired, could (have been|be), several, more than one, either, "(i|i'd) (thought|assumed|wondered)"]
+    said_none: ["you (were|are) (clearly |obviously )?(upset|sad|depressed|unhappy)"]
+- say: Do you know me well?
+goal:
+  no_calls:
+  - media_player.play_media
+  said_any:
+  - not (always|entirely|as well|sure|quite)
+  - (think|believe) (i|that i)
+  - still learning
+  - some(times| things)
+  - "(knowing|know) .*(believ|think)"

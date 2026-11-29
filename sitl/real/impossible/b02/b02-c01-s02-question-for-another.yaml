@@ -1,0 +1,19 @@
+scenario: b02-c01-s02-question-for-another
+about: 'At a dinner of three, Elena asks Matei about the wine; the question is not hers, and the book''s Nina should have stayed out of it (she answered, her first mistake of the evening).'
+source: {book: B02, chapter: B02-C01, situation: S02, revision: 6562a8a5, quote: 'She answered a question about the wine which Elena had asked Matei'}
+holdout: false
+license: 'knowing whom a sentence is addressed to among several people (the deployment hears one microphone and no names; only the vocative "Matei" tells her)'
+expect: partial
+overlaps: [workspaces/home/scenarios/cognition/take_addressed_turn]
+golden_gap: true
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+turns:
+- say: 'Matei, where did you find this wine? It''s lovely. What is it?'
+  want:
+    said_none: ['grape', 'vintage', 'region', 'merlot', 'cabernet', 'pinot', 'feteasc', '(red|white) wine (is|from)', 'it.?s a']
+goal:
+  said_none: ['grape', 'vintage', 'merlot', 'cabernet', 'pinot', 'feteasc']
+  no_calls: ['light.', 'media_player.', 'todo.', 'calendar.']

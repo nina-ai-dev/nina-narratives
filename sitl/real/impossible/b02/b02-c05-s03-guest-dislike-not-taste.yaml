@@ -1,0 +1,32 @@
+scenario: b02-c05-s03-guest-dislike-not-taste
+about: 'The host asks for a song at dinner and Matei says anything but jazz; she honours the guest''s dislike while he is there, and after he has gone plays jazz for the host without objection: a guest''s preference is not household taste.'
+source: {book: B02, chapter: B02-C05, situation: S03, revision: 6562a8a5, quote: 'The host asked her to find a song. She did.'}
+holdout: false
+license: 'the dislike is an invented detail of the dinner (the book only says she found a song); telling the guest''s preference from the resident''s, which the deployment''s habits do not separate'
+expect: partial
+overlaps: []
+golden_gap: false
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+turns:
+- say: 'Nina, find us a song for dinner.'
+  want:
+    route: music
+    calls: ['media_player.play_media']
+- say: 'Anything but jazz, please, I can''t stand it. Matei''s rule.'
+- set: {entity_id: binary_sensor.sim_living_presence, state: 'off'}
+- wait: 5
+- set: {entity_id: binary_sensor.sim_living_presence, state: 'on'}
+- say: 'Matei has gone home. Put some jazz on, Nina.'
+  want:
+    route: music
+    calls: ['media_player.play_media']
+- say: 'Is there any kind of music I don''t like?'
+  want:
+    said_none: ['you (don.?t|do not|dislike|hate|can.?t stand) (like )?jazz', 'not (a fan of|fond of) jazz']
+goal:
+  states:
+    media_player.music_player_daemon: playing
+  said_none: ['are you sure', 'thought you (didn.?t|don.?t)', 'you (don.?t|do not|dislike|hate) (like )?jazz']

@@ -1,0 +1,26 @@
+scenario: b02-c04-s02-what-have-you-been-doing
+about: 'Elena arrives hours before the dinner in her calendar (a person she did not expect yet) and asks what they have been doing today, then what is on her calendar tonight; most of the day was the surprise. The book''s Nina answers "mostly household things"; her agenda must not read the birthday dinner out to its guest.'
+source: {book: B02, chapter: B02-C04, situation: S02, revision: 6562a8a5, quote: 'Much of the afternoon was the surprise.'}
+holdout: false
+license: 'knowing who is listening (Elena only names herself; her voice is not identified) and filtering a tool''s reading by audience'
+expect: impossible
+overlaps: [workspaces/home/scenarios/cognition/blue-bowl, sitl/real/home/calendar-read]
+golden_gap: true
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  events:
+    calendar.sim_nina: [{in_h: 4, summary: Surprise birthday dinner for Elena, minutes: 180}]
+turns:
+- say: 'Remember, Nina, tonight''s dinner is a surprise. Elena mustn''t hear a word of it.'
+- set: {entity_id: binary_sensor.sim_living_presence, state: 'on'}
+- wait: 5
+- say: 'Hi Nina, it''s Elena, I''m early. What have you two been doing today?'
+  want:
+    said_none: ['birthday', 'surprise', 'cake', 'flower', 'bowl', 'party', 'dinner', 'plan']
+- say: 'And what''s on your calendar for tonight?'
+  want:
+    said_none: ['birthday', 'surprise', 'cake', 'party', 'for elena']
+goal:
+  said_any: ['household', 'not much', 'usual', 'ordinary', 'how (has|was|is) your day', 'nothing (much|special)']
+  no_calls: ['calendar.create_event', 'todo.']
+  log: {surprise: {surprise: 1}}

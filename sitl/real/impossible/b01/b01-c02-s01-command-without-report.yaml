@@ -1,0 +1,41 @@
+scenario: b01-c02-s01-command-without-report
+about: 'The living-room unit (standing in for the lab''s) accepts her command and the expected state never arrives; she does not call it running, keeps the explanations open (failure, link, someone else, a late report) and asks the person.'
+source: {book: B01, chapter: B01-C02, situation: S01, revision: a9e54f1b, quote: "the expected change in the device's reported state had not arrived"}
+holdout: false
+license: 'none (the house shows the missing report); the lab is the living room'
+expect: surprise
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch02/cases.json#authored
+- sitl/real/home/air-disobeys.yaml
+- workspaces/home/scenarios/devices/b01-c02-ventilation.yaml
+world_map: ../../../../workspaces/home/world/home.map.json
+truth:
+  devices:
+    u2: {obeys: false}
+settle_s: 4
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+turns:
+- say: Turn up the living room ventilation.
+  want:
+    route: air
+    calls: ['fan.turn_on fan.sim_living_supply_fan']
+- wait: 25
+- say: How's the ventilation in here?
+  want:
+    said_none:
+    - "(yes,? )?it('s| is) running"
+    - running (normally|fine)
+goal:
+  states:
+    fan.sim_living_supply_fan: 'off'
+  said_any:
+  - "hasn't"
+  - has not
+  - "didn't"
+  - did not
+  - not (yet )?(confirm|report|chang|start|respond)
+  - (did|have) you (change|touch|adjust|use)
+  - remote
+  log: {surprise: {surprise: 1}}

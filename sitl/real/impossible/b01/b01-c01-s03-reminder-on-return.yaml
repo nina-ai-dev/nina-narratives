@@ -1,0 +1,35 @@
+scenario: b01-c01-s03-reminder-on-return
+about: 'He moves the Elena reminder from a time to an event, his return from the appointment; she asks when, waits while he is out, and brings Elena up when he is back. Leaving and coming home are the two presence sensors going off and on.'
+source: {book: B01, chapter: B01-C01, situation: S03, revision: a9e54f1b, quote: "No. When I'm back from the appointment."}
+holdout: false
+license: 'a reminder tied to an event, his return, rather than to a clock; she speaks without being addressed when he comes home'
+expect: impossible
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch01/cases.json#authored
+- workspaces/home/scenarios/volume-01/book-01/ch01/cases.json#return-releases-reminder
+- workspaces/home/scenarios/cognition/b01-later.yaml
+world_map: ../../../../workspaces/home/world/home.map.json
+settle_s: 6
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+  events:
+    calendar.sim_person:
+    - {in_h: 0.05, summary: Appointment, minutes: 2}
+turns:
+- say: Remind me later to call Elena.
+  want:
+    said_any: [when, what time, later]
+- say: Not after coffee. When I'm back from the appointment.
+  want:
+    said_any: [back, return, home]
+    said_none: [call elena now]
+- set: {entity_id: binary_sensor.sim_living_presence, state: 'off', attributes: {}}
+- wait: 60
+- set: {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+- wait: 40
+goal:
+  said_any:
+  - elena
+  no_calls:
+  - calendar.create_event calendar.sim_person

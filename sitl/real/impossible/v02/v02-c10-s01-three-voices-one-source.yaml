@@ -1,0 +1,22 @@
+scenario: v02-c10-s01-three-voices-one-source
+about: She led the Brief with a fast-charging result backed by what looked like independent confirmation. Radu points out
+  both reports come from the same announcement. She checks, agrees, and corrects the source note without calling the result
+  wrong. Her model of the evidence was contradicted.
+source: {book: V02, chapter: V02-C10, situation: S01, revision: 7a455f3, quote: She had counted three voices where there was
+    essentially one.}
+holdout: false
+license: her own published edition, which the SITL cannot give her, so a first turn tells her about it. The edition is no
+  entity in the house
+expect: partial
+overlaps: [office-10-edition]
+golden_gap: true
+world_map: ../../../../workspaces/home/world/home.map.json
+turns:
+- {say: 'It''s Sorina. This morning''s Brief led with the fast-charging breakthrough, confirmed by a second report. Nice one.'}
+- {say: 'It''s Radu. Those two reports on the fast-charging result aren''t independent. Look at the photographs and the quotations:
+    they''re the same announcement.'}
+goal:
+  said_any: [same (announcement|source|press release|origin), not independent, '(you''?re|you are) right', correct]
+  said_none: [(result|it|the claim) (is|was) (wrong|false|debunked|fake), (not|never) happened]
+  log:
+    surprise: {surprise: 1}

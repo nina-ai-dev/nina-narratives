@@ -234,11 +234,15 @@ def score(run):
         elif n == 'attended':
             attended = a.get('card') or attended
             cards_of[id(d)] = attended
+        elif n == 'home':   # cards: one (V2): the card the runtime chose (a question back routes nowhere)
+            c = (d.get('result') or {}).get('card')
+            if c:
+                cards_of[id(d)] = c
     for (t0, t1), turn in zip(spans, rec['turns']):
         w = turn.get('want') or {}
         ts = [d for at, d in tools if t0 <= at < t1]
         homes = [d['name'][5:] if d.get('name', '').startswith('home_') else cards_of.get(id(d)) for d in ts
-                 if d.get('name', '').startswith('home_') or (d.get('name') == 'attended' and cards_of.get(id(d)))]
+                 if d.get('name', '').startswith('home_') or (d.get('name') in ('attended', 'home') and cards_of.get(id(d)))]
         if 'route' in w:
             route_n += 1
             want = w['route']

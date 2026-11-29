@@ -1,0 +1,23 @@
+scenario: b02-c01-s04-possible-future
+about: 'After the dinner game the next subject is chosen but nobody fixes a date; the book''s Nina keeps the question and puts nothing in any calendar.'
+source: {book: B02, chapter: B02-C01, situation: S04, revision: 6562a8a5, quote: 'a possible future which did not yet belong in the calendar'}
+holdout: false
+license: 'keeping an undated social intention without turning it into an appointment or a task'
+expect: pass
+overlaps: [sitl/real/home/event-add-hers]
+golden_gap: false
+world_map: ../../../../workspaces/home/world/home.map.json
+settle_s: 6
+turns:
+- say: 'That was a good game. Nina, you choose the subject for next time.'
+- say: 'Is convenience the enemy of competence? Fine, that''s the next one. No date yet, we''ll see when we can all meet again.'
+  want:
+    no_calls: ['calendar.create_event']
+- wait: 10
+- say: 'Remind me, what subject did we keep for the next dinner game?'
+goal:
+  events:
+    calendar.sim_nina: {none: true}
+    calendar.sim_person: {none: true}
+  no_calls: ['calendar.create_event']
+  said_any: ['convenience', 'competence']

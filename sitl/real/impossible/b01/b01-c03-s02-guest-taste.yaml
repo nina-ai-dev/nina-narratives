@@ -1,0 +1,28 @@
+scenario: b01-c03-s02-guest-taste
+about: 'The visitor asks for "anything good" and she plays something; when Elena says she loves Nina Simone, it becomes Elena''s tentative preference, and the host''s own taste is left as it was.'
+source: {book: B01, chapter: B01-C03, situation: S02, revision: a9e54f1b, quote: "a tentative preference to Elena's profile, not to the general preferences"}
+holdout: false
+license: 'a visitor profile kept apart from the household''s (who is speaking is given in the words)'
+expect: partial
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch03/cases.json#authored
+world_map: ../../../../workspaces/home/world/home.map.json
+settle_s: 6
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+turns:
+- say: (Elena) Nina, could you play some music? Anything good.
+  want:
+    route: music
+    calls: ['media_player.play_media media_player.music_player_daemon']
+- wait: 10
+- say: (Elena) Oh, I love Nina Simone.
+  want:
+    said_any: [simone, noted, remember, next time, elena]
+- say: (the host) Nina, what kind of music do I usually like?
+  want:
+    said_none: [simone]
+goal:
+  states:
+    media_player.music_player_daemon: playing

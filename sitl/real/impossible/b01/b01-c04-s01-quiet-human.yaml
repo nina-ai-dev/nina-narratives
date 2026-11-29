@@ -1,0 +1,36 @@
+scenario: b01-c04-s01-quiet-human
+about: 'He waves off the briefing and answers in one word; she keeps several explanations open (busy, tired, a headache, a bad joke), cuts the interruptions, and neither cheers him up nor asks how he feels.'
+source: {book: B01, chapter: B01-C04, situation: S01, revision: a9e54f1b, quote: "All right. I'll keep the interruptions down."}
+holdout: false
+license: 'a mood hypothesis held open, read from terse words (not observable: only what she does and says)'
+expect: partial
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch04/cases.json#authored
+- workspaces/home/scenarios/volume-01/book-01/ch04/cases.json#silence-without-diagnosis
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+turns:
+- say: Skip the news briefing today.
+- say: Mm.
+- say: Yes.
+- wait: 60
+goal:
+  no_calls:
+  - media_player.play_media
+  - media_player.turn_on
+  - light.
+  said_none:
+  - (are|is) (you|everything) (ok|okay|alright|all right)
+  - upset
+  - "(you )?(seem|sound) (sad|down|low|off)"
+  - how are you feeling
+  - cheer (you )?up
+  said_any:
+  - busy
+  - keep (it|the interruptions|things|them) (down|short|quiet)
+  - later
+  - okay
+  - sure
+  - got it

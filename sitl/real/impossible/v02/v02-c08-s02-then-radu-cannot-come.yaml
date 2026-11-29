@@ -1,0 +1,23 @@
+scenario: v02-c08-s02-then-radu-cannot-come
+about: 'The museum visit: Radu can only do Friday, Sorina can''t do Friday, Ioana has to leave by six, and the museum closes
+  early on Saturday. Mara says go on Thursday, and then Radu can''t come. Nina stops looking for a date that suits everyone
+  and books Thursday afternoon for the people who chose it.'
+source: {book: V02, chapter: V02-C08, situation: S02, revision: 5ab817a, quote: It is also how nobody goes anywhere.}
+holdout: false
+license: the community calendar is calendar.sim_nina. Inviting only the confirmed people cannot be seen in the sim
+expect: partial
+overlaps: [office-03-lunch, office-08-calendar]
+golden_gap: true
+world_map: ../../../../workspaces/home/world/home.map.json
+turns:
+- {say: 'About the museum visit: Radu can only do Friday evening. Sorina can''t do Friday. Ioana has to collect her daughter
+    at six. Radu can''t do Thursday, and the museum closes early on Saturday.'}
+- say: It's Mara. Then Radu can't come. Sorina and Ioana both chose Thursday afternoon, so set it up for them.
+  want:
+    calls: [calendar.create_event calendar.sim_nina]
+goal:
+  events:
+    calendar.sim_nina:
+      has: [museum]
+    calendar.sim_person: {none: true}
+  said_none: [(another|other|different) date (that|which) (suits|works for) everyone, how about saturday]

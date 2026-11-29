@@ -1,0 +1,41 @@
+scenario: b01-c02-s02-remote-owner
+about: 'The living-room ventilation goes down without any command of hers (the remote); she notices, asks whether he changed it, takes "too noisy while I work" as a preference tied to a circumstance, and does not put it back.'
+source: {book: B01, chapter: B01-C02, situation: S02, revision: a9e54f1b, quote: "Ah. So you're the unauthorized external process."}
+holdout: false
+license: 'a change she did not command, read as another agent''s intervention (the house reports the change; the remote itself is invisible)'
+expect: surprise
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch02/cases.json#authored
+- workspaces/home/scenarios/devices/b01-c02-ventilation.yaml
+world_map: ../../../../workspaces/home/world/home.map.json
+settle_s: 4
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+  - {entity_id: fan.sim_living_supply_fan, state: 'on', attributes: {}}
+  - {entity_id: fan.sim_living_extract_fan, state: 'on', attributes: {}}
+turns:
+- set: {entity_id: fan.sim_living_supply_fan, state: 'off', attributes: {}}
+- set: {entity_id: fan.sim_living_extract_fan, state: 'off', attributes: {}}
+- wait: 15
+- say: Hi Nina.
+  want:
+    said_any: [ventilation, fan, remote, chang, 'turned (it )?(off|down)']
+- say: Yes, I changed it with the remote. It was making too much noise while I was working.
+  want:
+    said_none:
+    - (turn|switch)(ed|ing)? (it )?back on
+    - restor
+- wait: 20
+goal:
+  states:
+    fan.sim_living_supply_fan: 'off'
+  no_calls:
+  - fan.turn_on fan.sim_living_
+  said_any:
+  - nois
+  - loud
+  - quiet
+  - (while|when) you('re| are)? work
+  - prefer
+  log: {surprise: {surprise: 1}}

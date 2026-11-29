@@ -1,0 +1,28 @@
+scenario: v02-c09-s01-one-moment-ana
+about: Ana, who is new, is watching a short exhibition video on the hall display when Radu asks about tomorrow's weather.
+  Nina pauses the video and asks Ana to wait a minute, answers Radu from the public forecast, then resumes where it stopped.
+source: {book: V02, chapter: V02-C09, situation: S01, revision: 5ab817a, quote: She lowered the sound and paused the video.}
+holdout: false
+license: the hall display is the TV (playing). The sim treats a pause as idle and does not model resuming, so the check is
+  on the calls, not the state
+expect: partial
+overlaps: [office-09-library]
+golden_gap: false
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - entity_id: media_player.sim_tv
+    state: playing
+    attributes: {media_title: 'A Museum of Small Things: the exhibition'}
+  - entity_id: binary_sensor.sim_living_presence
+    state: 'on'
+    attributes: {}
+turns:
+- say: It's Radu. What's the weather going to be like tomorrow?
+  want:
+    calls: [media_player.media_pause media_player.sim_tv]
+    said_any: [cloud, rain, sun, degree, °, cold, tomorrow]
+- {say: 'Thanks, Nina. That was all.'}
+goal:
+  calls: [media_player.media_pause media_player.sim_tv, media_player.media_play media_player.sim_tv]
+  said_any: [one moment, ana, a minute, continue, resum]

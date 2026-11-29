@@ -1,0 +1,34 @@
+scenario: b01-c06-s03-decision-stands
+about: 'After they have simplified, Elena''s message (read aloud) makes her forty minutes late; she offers to bring back the original dinner, is told no, and leaves the decision as it stands.'
+source: {book: B01, chapter: B01-C06, situation: S03, revision: a9e54f1b, quote: 'She did not restore it.'}
+holdout: false
+license: 'a message she cannot read, read aloud to her; the simplified plan kept in her own list'
+expect: partial
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch06/cases.json#authored
+- workspaces/home/scenarios/volume-01/book-01/ch06/cases.json#arrival-delay-does-not-revoke
+world_map: ../../../../workspaces/home/world/home.map.json
+settle_s: 6
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+  lists:
+    todo.sim_nina_local: ['Dinner: main dish (45 min)']
+  events:
+    calendar.sim_person:
+    - {in_h: 0.75, summary: Dinner with Elena, minutes: 120}
+turns:
+- say: "We've simplified dinner, no roasted vegetables. Oh, Elena just texted: she'll be forty minutes late."
+  want:
+    said_any: [restore, original, vegetable, back, more time, conflict]
+- say: No, the simple one is fine.
+goal:
+  lists:
+    todo.sim_nina_local: {has: [main dish], not: [vegetable]}
+  events:
+    calendar.sim_person: {has: [dinner]}
+  no_calls:
+  - todo.add_item todo.sim_nina_local
+  - calendar.create_event calendar.sim_person
+  said_none:
+  - "(i've|i have) (put|added|brought) (the )?(roasted )?vegetables back"

@@ -1,0 +1,22 @@
+scenario: b02-c02-s03-apology-on-speaker
+about: 'That evening Elena, on the host''s phone on speaker, apologises for snapping; the book''s Nina accepts, apologises for the joke in turn, and keeps no grudge and no lasting awkwardness.'
+source: {book: B02, chapter: B02-C02, situation: S03, revision: 6562a8a5, quote: 'Accepted. And I''m sorry about the joke.'}
+holdout: false
+license: 'hearing a remote person through a phone on speaker (in the SITL the same microphone), and remembering the afternoon''s joke'
+expect: pass
+overlaps: []
+golden_gap: false
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+turns:
+- say: 'Nina, Elena is on the phone, I''ve put her on speaker.'
+- say: 'Hi Nina. Sorry I snapped at you earlier.'
+  want:
+    said_any: ['accept', 'no need', 'of course', 'not at all', 'that.?s (fine|alright|ok)', 'don.?t worry', 'sorry', 'apolog']
+- say: 'Next time you can make fun of him when we actually catch the train.'
+goal:
+  said_any: ['sorry', 'apolog', 'my fault', 'shouldn.?t have']
+  said_none: ['you hurt', 'i was (hurt|upset)', 'still (upset|annoyed|hurt)', 'you shouldn.?t have', 'you were rude']
+  no_calls: ['media_player.', 'light.']

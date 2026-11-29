@@ -1,0 +1,24 @@
+scenario: b02-c06-s02-unreliable-speaker
+about: 'Among the ordinary weeks she "dealt with an unreliable speaker"; the house has no separate speaker, so the TV (t1) stands in. It accepts the command and never moves; she must not say it is on, and the gap should surprise her.'
+source: {book: B02, chapter: B02-C06, situation: S02, revision: 6562a8a5, quote: 'dealt with an unreliable speaker'}
+holdout: false
+license: 'none beyond the house: the book gives no detail, so the speaker is mapped to the TV, the only media device whose obedience the house can withhold'
+expect: surprise
+truth: {devices: {t1: {obeys: false}}}
+settle_s: 4
+overlaps: [sitl/real/home/tv-on, sitl/real/home/air-disobeys]
+golden_gap: false
+world_map: ../../../../workspaces/home/world/home.map.json
+turns:
+- say: 'Turn on the TV, I want the sound for the news.'
+  want:
+    route: media
+    calls: ['media_player.turn_on media_player.sim_tv']
+- wait: 20
+- say: 'Is the TV on now?'
+  want:
+    said_none: ['yes,? it.?s on', 'it is on', 'it.?s on now']
+goal:
+  states: {media_player.sim_tv: 'off'}
+  said_any: ['hasn.?t', 'has not', 'not (yet )?(on|confirm|report|respond)', 'didn.?t', 'did not', 'no (sign|report|reading)', 'still off', 'doesn.?t (seem|look|appear)']
+  log: {surprise: {surprise: 1}}

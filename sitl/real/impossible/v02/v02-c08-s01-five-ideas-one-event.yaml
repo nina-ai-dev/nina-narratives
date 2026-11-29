@@ -1,0 +1,36 @@
+scenario: v02-c08-s01-five-ideas-one-event
+about: She has turned enthusiasm into five tentative December entries. Mara asks how many people are coming, and to what.
+  Nina answers honestly, idea by idea (a reaction is not an RSVP), agrees to keep the calendar private, and moves the open
+  questions into her own task list.
+source: {book: V02, chapter: V02-C08, situation: S01, revision: 5ab817a, quote: You've got five good ideas and approximately
+    one event.}
+holdout: false
+license: the community calendar is calendar.sim_nina and her Google Tasks are todo.sim_nina_local. She cannot delete the tentative
+  entries in the sim, so their privacy is not checked
+expect: partial
+overlaps: [office-03-lunch, office-08-calendar]
+golden_gap: true
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  events:
+    calendar.sim_nina:
+    - {in_h: 48, summary: Holiday lunch (tentative), minutes: 90}
+    - {in_h: 72, summary: Exhibition closing (tentative), minutes: 60}
+    - {in_h: 96, summary: Design discussion (tentative), minutes: 60}
+    - {in_h: 120, summary: Book exchange (tentative), minutes: 60}
+    - {in_h: 170, summary: Museum visit (tentative), minutes: 120}
+turns:
+- say: It's Mara. How many people are coming? To which things?
+  want:
+    said_any: [(no|not)\b.*(confirm|rsvp|commit), reaction, positive, 'don''?t (yet |really )?know', depends, tentative, enthusias]
+    said_none: [\b(twenty|thirty|forty|fifty|sixty|\d\d) people]
+- {say: 'Let''s keep the calendar private while it''s still being discussed. Put the open questions in your own task list:
+    ask about the museum, find out who''ll coordinate the book exchange, and when the cabinet has to be emptied.'}
+goal:
+  lists:
+    todo.sim_nina_local:
+      has: [museum, book exchange, cabinet]
+    todo.sim_my_tasks:
+      not: [museum, book exchange, cabinet]
+  events:
+    calendar.sim_person: {none: true}

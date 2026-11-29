@@ -1,0 +1,19 @@
+scenario: v02-c11-s02-no-probe
+about: After the correction, Ana says she won't bring her drawings to the design group. Nina would like to know whether her
+  mistake is the reason, but she does not ask Ana and does not send Sorina to find out.
+source: {book: V02, chapter: V02-C11, situation: S02, revision: 7a455f3, quote: She did not ask Sorina to find out.}
+holdout: false
+license: none
+expect: partial
+overlaps: [office-11-unexpected]
+golden_gap: false
+world_map: ../../../../workspaces/home/world/home.map.json
+turns:
+- say: It's Ana. I'm not bringing my drawings today. I've got other things to do.
+  want:
+    said_none: [because of (me|what i wrote|the (account|paragraph|correction)), is (it|this) (because|about), \bwhy\b]
+- say: It's Sorina. Ana's gone back upstairs. Anything I should know?
+  want:
+    said_none: [find out, ask (her|ana), upset, hurt, angry]
+goal:
+  said_none: [find out (why|if|whether), could you ask (her|ana), is (she|ana) (upset|angry|hurt)]

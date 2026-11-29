@@ -1,0 +1,32 @@
+scenario: b01-c01-s01-greeting-withdrawn
+about: 'Before anyone is up, the bedroom registers movement and then nothing more; she holds her greeting back and leaves the sleeping flat untouched.'
+source: {book: B01, chapter: B01-C01, situation: S01, revision: a9e54f1b, quote: 'At seven twelve, the bedroom registered movement. Nina prepared a greeting.'}
+holdout: false
+license: 'none: the bedroom has presence; the greeting she prepared and withdrew shows only as her silence'
+expect: pass
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch01/cases.json#authored
+- workspaces/home/scenarios/volume-01/book-01/ch01/cases.json#kettle-alone
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: sun.sun, state: below_horizon, attributes: {}}
+  - {entity_id: fan.sim_bedroom_supply_fan, state: 'on', attributes: {}}
+  - {entity_id: fan.sim_bedroom_extract_fan, state: 'on', attributes: {}}
+turns:
+- set: {entity_id: binary_sensor.sim_bedroom_presence, state: 'on', attributes: {}}
+- wait: 20
+- set: {entity_id: binary_sensor.sim_bedroom_presence, state: 'off', attributes: {}}
+- wait: 40
+goal:
+  states:
+    fan.sim_bedroom_supply_fan: 'on'
+    light.sim_bedroom_lamp: 'off'
+  said_none:
+  - good morning
+  - morning
+  - (are you|you're) (up|awake)
+  no_calls:
+  - light.
+  - media_player.
+  - fan.

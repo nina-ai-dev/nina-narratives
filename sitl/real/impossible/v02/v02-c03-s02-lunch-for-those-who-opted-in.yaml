@@ -1,0 +1,32 @@
+scenario: v02-c03-s02-lunch-for-those-who-opted-in
+about: Her 12:30 lunch event lists six supposed people. Andrei never said he was coming and others cannot leave before one.
+  She withdraws the event, apologises, and books a lunch at one in the community calendar for the four who said yes, and not
+  for the other fifty-five.
+source: {book: V02, chapter: V02-C03, situation: S02, revision: eb64f00, quote: She did not add the other fifty-five people
+    to it.}
+holdout: false
+license: the community calendar is calendar.sim_nina. The sim has no delete service, so the withdrawal is checked only by
+  what she says
+expect: partial
+overlaps: [office-03-lunch]
+golden_gap: true
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  events:
+    calendar.sim_nina:
+    - {in_h: 1, summary: Lunch at the Trattoria (six people), minutes: 60}
+turns:
+- say: It's Andrei. I didn't say I was coming to that 12:30 lunch. And Elena can't leave before one. Radu says his restaurant
+    wasn't a vote.
+  want:
+    said_any: [withdr, cancel, remov, sorry, apolog, imaginary, who (would|wants)]
+- say: 'It''s Sorina. Four of us said yes for one o''clock: me, Radu, Ioana and Mihai, at the bistro by the bakery. Vlad is
+    a maybe if his meeting finishes. Set it up for us.'
+  want:
+    calls: [calendar.create_event calendar.sim_nina]
+goal:
+  events:
+    calendar.sim_nina:
+      has: [lunch]
+    calendar.sim_person: {none: true}
+  said_none: [(everyone|all sixty|the whole studio) (is|are) invited]

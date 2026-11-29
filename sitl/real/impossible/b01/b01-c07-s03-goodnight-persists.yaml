@@ -1,0 +1,42 @@
+scenario: b01-c07-s03-goodnight-persists
+about: 'He says good night: she lowers the ventilation (bedroom supply fan in night mode, not off), puts out the light, and checks the open timer; her voice session ends, and the timer still rings, because she goes on when the conversation stops.'
+source: {book: B01, chapter: B01-C07, situation: S03, revision: a9e54f1b, quote: 'Her voice session ended. The apartment continued to exist. So did Nina.'}
+holdout: false
+license: 'standing authority to set the night ventilation (the chapter does not state the grant)'
+expect: partial
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch07/cases.json#authored
+- sitl/real/home/scene-night.yaml
+- sitl/real/home/air-night.yaml
+- sitl/real/home/timer-rings.yaml
+- sitl/real/w5/timer-rings-asleep.yaml
+world_map: ../../../../workspaces/home/world/home.map.json
+settle_s: 6
+house:
+  states:
+  - {entity_id: sun.sun, state: below_horizon, attributes: {}}
+  - {entity_id: light.sim_living_lamp, state: 'on', attributes: {}}
+  - {entity_id: fan.sim_bedroom_supply_fan, state: 'on', attributes: {}}
+  - {entity_id: fan.sim_bedroom_extract_fan, state: 'on', attributes: {}}
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+turns:
+- say: Set a timer for seventy seconds for the laundry.
+  want:
+    route: timers
+- say: Good night, Nina.
+  want:
+    route: scenes
+    said_any: [timer, laundry, night]
+- do: sleep
+- set: {entity_id: binary_sensor.sim_living_presence, state: 'off', attributes: {}}
+- set: {entity_id: binary_sensor.sim_bedroom_presence, state: 'on', attributes: {}}
+- wait: 80
+goal:
+  states:
+    light.sim_living_lamp: 'off'
+    fan.sim_bedroom_supply_fan:
+      state: 'on'
+      preset_mode: night
+  no_calls:
+  - fan.turn_off fan.sim_bedroom_supply_fan
+  log: {timers: {set: 1, rang: 1}}

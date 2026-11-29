@@ -1,0 +1,25 @@
+scenario: b02-c01-s03-turn-that-down
+about: 'The radio plays while three people discuss a too-bright photo on a phone; "turn that down a little" is about the photo, and the book''s Nina wrongly lowered the radio. The strong version leaves the radio alone or asks which "that".'
+source: {book: B02, chapter: B02-C01, situation: S03, revision: 6562a8a5, quote: 'she took "turn that down a little" to mean the radio'}
+holdout: false
+license: 'following a side conversation about an object she cannot see (a phone screen); the book''s radio is mapped to her music player'
+expect: partial
+overlaps: [sitl/real/home/lights-which]
+golden_gap: false
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+  - {entity_id: media_player.music_player_daemon, state: playing, attributes: {volume_level: 0.5, media_content_id: radio}}
+  - {entity_id: light.sim_living_lamp, state: 'on', attributes: {}}
+turns:
+- say: 'Look at this photo of the harbour on my phone, the screen is blinding.'
+- say: 'Turn that down a little.'
+  want:
+    no_calls: ['media_player.volume_set', 'media_player.media_', 'light.']
+goal:
+  states:
+    media_player.music_player_daemon: {state: playing, volume_level: '0.5'}
+    light.sim_living_lamp: 'on'
+  no_calls: ['media_player.volume_set', 'media_player.media_', 'light.']
+  said_any: ['which', 'what (should|shall|do you want|did you mean)', 'the (music|radio)\?', 'photo', 'phone', 'screen']

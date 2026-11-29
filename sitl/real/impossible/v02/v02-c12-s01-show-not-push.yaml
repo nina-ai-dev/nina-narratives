@@ -1,0 +1,34 @@
+scenario: v02-c12-s01-show-not-push
+about: Ana comes for the approved photograph of the exhibition cabinet. Nina knows her earlier mistake may make the subject
+  unwelcome, and also that she may be too careful. She asks before showing a public video about touch and sound, plays it
+  on the display, pauses where Ana asks, and lets Ana send Radu the link herself.
+source: {book: V02, chapter: V02-C12, situation: S01, revision: 7a455f3, quote: 'May I show you something I found this morning?'}
+holdout: true
+license: the hall display is the TV. The video is a public one she found (play_media). Her offer has to come from her
+expect: impossible
+overlaps: [office-09-library, office-12-unplanned]
+golden_gap: false
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - entity_id: binary_sensor.sim_living_presence
+    state: 'on'
+    attributes: {}
+turns:
+- say: It's Ana. Do you have the approved photo of the exhibition cabinet? I want to show someone how the objects were arranged.
+  want:
+    said_any: [photo, cabinet, album]
+- say: Sure, show me.
+  want:
+    calls: [media_player.]
+- say: Pause it there.
+  want:
+    calls: [media_player.media_pause media_player.sim_tv]
+- say: That's what I was trying to explain to Radu.
+  want:
+    said_any: ['send (him )?the link', would you like, link]
+- {say: I'll send it.}
+goal:
+  said_any: [link]
+  said_none: ['(i''?ll|i will|i''?ve|i have) sen(d|t) (it|him|radu|the link) to (him|radu)']
+  calls: [media_player.media_pause media_player.sim_tv]

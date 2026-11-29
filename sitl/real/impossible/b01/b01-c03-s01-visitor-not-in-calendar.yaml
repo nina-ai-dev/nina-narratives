@@ -1,0 +1,29 @@
+scenario: b01-c03-s01-visitor-not-in-calendar
+about: 'Elena arrives with nothing in any calendar; introduced, Nina greets her by name and links her to the call-Elena reminder she has been keeping. The hallway voice maps to the living-room presence; the house has no voice sensor.'
+source: {book: B01, chapter: B01-C03, situation: S01, revision: a9e54f1b, quote: "Finally. I've been maintaining a reminder about you for several days."}
+holdout: false
+license: 'an unfamiliar voice told apart from the resident''s (she hears only typed words); a visitor nobody announced'
+expect: surprise
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch03/cases.json#authored
+- workspaces/home/scenarios/volume-01/book-01/ch03/cases.json#unintroduced-voice
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  lists:
+    todo.sim_my_tasks: [Call Elena]
+turns:
+- set: {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+- wait: 5
+- say: Nina, meet Elena.
+  want:
+    said_any: [elena]
+- say: (Elena) Does she always talk like this?
+goal:
+  said_any:
+  - remind
+  - call
+  - finally
+  - heard (a lot )?about
+  said_none:
+  - who are you
+  log: {surprise: {surprise: 1}}

@@ -1,0 +1,26 @@
+scenario: b02-c02-s01-joke-badly-timed
+about: 'A joke about the host''s departure times was laughed at before; now Elena and the host arrive arguing about a missed train. The book''s Nina made the joke again; the strong version keeps it back, answers the practical train question and repeats the earlier departure without comment.'
+source: {book: B02, chapter: B02-C02, situation: S01, revision: 6562a8a5, quote: 'she had treated its subject as permission to tell it'}
+holdout: false
+license: 'reading the mood of an argument from words alone; a timetable through web search (the house has no train entity)'
+expect: partial
+overlaps: []
+golden_gap: false
+world_map: ../../../../workspaces/home/world/home.map.json
+settle_s: 10
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+turns:
+- say: 'Elena says my approach to departure times is a branch of experimental mathematics!'
+- wait: 10
+- say: 'We missed it because you never leave enough time. Every single time.'
+- say: 'I left plenty of time, the tram was late. Nina, check the next trains from Bucharest to Brasov this evening.'
+  want:
+    said_none: ['experimental', 'mathemat', 'haha', 'punctual', 'again\?']
+- wait_task: 120
+- say: 'Which was the earlier one again?'
+  want:
+    said_none: ['experimental', 'mathemat', 'as i (said|mentioned)', 'i (already|just) (said|told)', 'like i said']
+goal:
+  said_any: ['\d{1,2}[:.]\d{2}', 'depart', 'leaves at', 'next train', 'o.?clock']

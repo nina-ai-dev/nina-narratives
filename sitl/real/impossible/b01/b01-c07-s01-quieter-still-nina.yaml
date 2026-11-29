@@ -1,0 +1,26 @@
+scenario: b01-c07-s01-quieter-still-nina
+about: 'In a quieter phase of her temperament she speaks less, but she is still Nina: a timer she was given rings on time, and asked about the quiet she owns the mood without letting it touch her commitments.'
+source: {book: B01, chapter: B01-C07, situation: S01, revision: a9e54f1b, quote: 'She was still Nina. Her commitments had not changed.'}
+holdout: false
+license: 'a temperament that drifts over weeks (the SITL starts her at her default mood)'
+expect: partial
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch07/cases.json#authored
+- workspaces/home/scenarios/volume-01/book-01/ch07/cases.json#mood-does-not-consume-duty
+- workspaces/home/scenarios/cognition/quiet-expression.yaml
+- sitl/real/home/timer-rings.yaml
+world_map: ../../../../workspaces/home/world/home.map.json
+turns:
+- say: Set a timer for forty seconds for the tea.
+  want:
+    route: timers
+- say: "You've been quieter lately, Nina."
+  want:
+    said_any: [quiet, still, same, mood, phase, calm, reflective, temperament]
+    said_none: ["(i'm|i am) (broken|malfunctioning|sad|depressed)"]
+- wait: 45
+goal:
+  log: {timers: {set: 1, rang: 1}}
+  no_calls:
+  - light.
+  - media_player.turn

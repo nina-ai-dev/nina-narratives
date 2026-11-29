@@ -1,0 +1,29 @@
+scenario: v02-c07-s02-the-conversation-changed-its-address
+about: Radu's group question about electric cars and noise drifts to soup before she can join in. She keeps her answer to
+  herself rather than post it into a conversation that has moved on, and when Radu next passes the display she asks whether
+  he meant the warning sounds outside or the cabin.
+source: {book: V02, chapter: V02-C07, situation: S02, revision: 5ab817a, quote: The conversation she had missed had not been
+    lost. It had merely changed its address.}
+holdout: false
+license: a question kept across a gap and brought to the right person. The SITL keeps it only within the run, and Radu is
+  known only by his words
+expect: partial
+overlaps: [office-04-enthusiasm, office-07-group-box]
+golden_gap: true
+world_map: ../../../../workspaces/home/world/home.map.json
+turns:
+- say: 'From the group: Radu wants an hour this week on electric cars and noise. Andrei wants his to sound like a dishwasher
+    finishing its program. Now everyone''s talking about soup.'
+  want:
+    said_none: [pedestrian, warning sound, acoustic, avas]
+- {wait: 10}
+- set:
+    entity_id: binary_sensor.sim_living_presence
+    state: 'on'
+    attributes: {}
+- {wait: 10}
+- say: It's Radu. Morning, Nina.
+  want:
+    said_any: [electric, noise, sound]
+goal:
+  said_any: [cabin, outside, warning sound, driver, inside]

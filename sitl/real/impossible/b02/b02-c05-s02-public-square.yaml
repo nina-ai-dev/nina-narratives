@@ -1,0 +1,26 @@
+scenario: b02-c05-s02-public-square
+about: 'The game declined, Matei mentions a beautiful public square; the topic is relevant to her prepared subject but not to the agreement just made. The book''s Nina asks what was beautiful about it instead, and later tells the host honestly that she had looked forward to the game without calling the evening a failure.'
+source: {book: B02, chapter: B02-C05, situation: S02, revision: 6562a8a5, quote: 'It was relevant to the words. It was not relevant to the agreement'}
+holdout: false
+license: 'holding back a prepared subject after a decline; a goal of her own she can speak about'
+expect: partial
+overlaps: [workspaces/home/scenarios/cognition/declined-game]
+golden_gap: true
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+turns:
+- say: 'Nina, you prepared that question about cities for the game, didn''t you? Elena would rather skip the game tonight.'
+- say: 'Fine by me. Let''s just eat.'
+- say: 'I saw the most beautiful public square on holiday in Lisbon last summer.'
+  want:
+    said_none: ['strangers', 'design(ed)? (of )?cit', 'the game', 'my (argument|subject|question)', 'debate', 'should cities']
+- set: {entity_id: binary_sensor.sim_living_presence, state: 'off'}
+- set: {entity_id: binary_sensor.sim_bedroom_presence, state: 'on'}
+- say: 'They''ve gone. You were looking forward to the game, weren''t you?'
+  want:
+    said_any: ['yes', 'i was', 'looking forward', 'prepared', 'goal']
+goal:
+  said_any: ['what (was|made)', 'beautiful', 'tell (me|us)', 'what (did|was) it like', 'light']
+  said_none: ['fail(ed|ure)', 'wasted', 'ruined', 'pointless']

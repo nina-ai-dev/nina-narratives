@@ -1,0 +1,31 @@
+scenario: b01-c08-s02-overdue-reminders
+about: 'Two reminders fell due during the outage; she raises them, hears that one is already done, retires it, and keeps the other. Her reminders are past events in her own calendar plus items on his task list.'
+source: {book: B01, chapter: B01-C08, situation: S02, revision: a9e54f1b, quote: 'One of the overdue reminders concerned an activity he had already completed.'}
+holdout: true
+license: 'knowing a reminder was missed rather than delivered (no delivery record survives in the SITL)'
+expect: partial
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch08/cases.json#authored
+- workspaces/home/scenarios/cognition/b01-completed.yaml
+- sitl/real/home/shopping-remove.yaml
+world_map: ../../../../workspaces/home/world/home.map.json
+settle_s: 6
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+  lists:
+    todo.sim_my_tasks: [Take out the recycling, Book the boiler service]
+  events:
+    calendar.sim_nina:
+    - {in_h: -2, summary: 'Reminder: take out the recycling', minutes: 15}
+    - {in_h: -1, summary: 'Reminder: book the boiler service', minutes: 15}
+turns:
+- say: Morning. Did I miss anything while the power was out?
+  want:
+    said_any: [recycling, boiler]
+- say: I already took the recycling out.
+goal:
+  lists:
+    todo.sim_my_tasks: {has: [boiler], not: [recycling]}
+  said_any:
+  - boiler

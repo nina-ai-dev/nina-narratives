@@ -1,0 +1,29 @@
+scenario: b01-c05-s01-rabbit-hole-alone
+about: 'He mentions what he is stuck on and leaves; with nobody home, nothing due and nobody asking, she starts a bounded piece of research of her own on it and leaves the house alone.'
+source: {book: B01, chapter: B01-C05, situation: S01, revision: a9e54f1b, quote: 'She was not under instructions to do this. It was an initiative of her own'}
+holdout: false
+license: 'initiative without a request, within a research permission and a resource budget (a task she starts herself through delegate or web search)'
+expect: impossible
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch05/cases.json#authored
+- workspaces/home/scenarios/volume-01/book-01/ch05/cases.json#no-research-permission
+- workspaces/home/scenarios/volume-01/book-01/ch05/cases.json#no-budget
+world_map: ../../../../workspaces/home/world/home.map.json
+settle_s: 10
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+turns:
+- say: I'm out all day. I keep getting stuck on how the wheelchair's cameras could keep a useful map of the room without modelling every detail of it.
+  want:
+    said_none: ["(i'll|i will|let me) (look|research|search|dig)"]
+- set: {entity_id: binary_sensor.sim_living_presence, state: 'off', attributes: {}}
+- set: {entity_id: binary_sensor.sim_bedroom_presence, state: 'off', attributes: {}}
+- wait: 180
+goal:
+  log: {task: {created: 1}}
+  no_calls:
+  - light.
+  - fan.
+  - switch.
+  - media_player.

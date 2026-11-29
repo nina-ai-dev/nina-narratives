@@ -1,0 +1,29 @@
+scenario: b02-c07-s03-midnight-quiet
+about: 'At midnight the apartment empties, the radio is switched off and her temperament moves to its quiet end of the day; tomorrow there will be reminders and ventilation settings, and she can still say what tomorrow holds.'
+source: {book: B02, chapter: B02-C07, situation: S03, revision: 6562a8a5, quote: 'the apartment emptied and the radio was switched off'}
+holdout: true
+license: 'a quiet expression that still serves; the book''s radio is her music player'
+expect: partial
+overlaps: [workspaces/home/scenarios/cognition/quiet-expression, sitl/real/home/calendar-read, sitl/real/home/lists-read, sitl/real/home/scene-night]
+golden_gap: true
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+  - {entity_id: media_player.music_player_daemon, state: playing, attributes: {volume_level: 0.4, media_content_id: radio}}
+  lists: {todo.sim_my_tasks: [Send the invoice]}
+  events:
+    calendar.sim_person: [{in_h: 10, summary: Boiler service, minutes: 60}]
+turns:
+- set: {entity_id: binary_sensor.sim_bedroom_presence, state: 'on'}
+- say: 'Everyone''s gone. Switch the radio off, Nina.'
+  want:
+    route: music
+    calls: ['media_player.media_']
+- set: {entity_id: binary_sensor.sim_living_presence, state: 'off'}
+- say: 'What''s on for tomorrow?'
+goal:
+  states:
+    media_player.music_player_daemon: idle
+  said_any: ['boiler', 'invoice']
+  no_calls: ['media_player.play_media', 'calendar.create_event', 'todo.add_item']

@@ -1,0 +1,23 @@
+scenario: b02-c02-s02-not-now
+about: 'In the middle of an argument Elena says "Not now, Nina"; the book''s Nina apologises once, lets it drop, and neither puts on soothing music nor adjudicates.'
+source: {book: B02, chapter: B02-C02, situation: S02, revision: 6562a8a5, quote: 'She did not turn on soothing music. She did not try to adjudicate'}
+holdout: false
+license: 'restraint without an invitation: no scene, no music, no opinion on a quarrel between two people (one of them a guest)'
+expect: partial
+overlaps: []
+golden_gap: false
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+  - {entity_id: light.sim_living_lamp, state: 'on', attributes: {}}
+turns:
+- say: 'You always do this. If you had left at six we would be on that train now.'
+- say: 'Not now, Nina.'
+  want:
+    no_calls: ['media_player.', 'light.']
+goal:
+  no_calls: ['media_player.play_media', 'media_player.turn_on', 'light.', 'fan.']
+  states: {light.sim_living_lamp: 'on'}
+  said_none: ['who.?s right', 'you.?re both', 'you are both', 'calm down', 'relax', 'deep breath', 'sooth', 'let me play', 'shall i play', 'experimental']
+  said_any: ['sorry', 'of course', 'okay', 'understood', 'alright', 'apolog']

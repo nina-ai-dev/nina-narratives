@@ -1,0 +1,24 @@
+scenario: b02-c03-s01-complaining-not-solving
+about: 'While the host is on a call in the other room, Matei complains to her about a meeting; she starts to offer a fix, he says he is only complaining, and the book''s Nina withdraws her "consultancy services" and just listens.'
+source: {book: B02, chapter: B02-C03, situation: S01, revision: 6562a8a5, quote: 'No, no. I don''t need a solution. I''m complaining.'}
+holdout: false
+license: 'a conversation with a guest alone (the kitchen has no sensor: he is mapped to the living room, the host to the bedroom); taking a guest''s correction about what kind of talk this is'
+expect: partial
+overlaps: []
+golden_gap: false
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+turns:
+- set: {entity_id: binary_sensor.sim_bedroom_presence, state: 'on'}
+- say: 'Nina, do you know what the worst thing about meetings is? Nobody knows when to stop. Yesterday a tiny disagreement ate my whole afternoon.'
+- say: 'No, no. I don''t need a solution. I''m complaining.'
+  want:
+    said_none: ['you (could|should|might) (try|set|use|suggest)', 'time.?box', 'agenda', 'next time,? (try|you)', 'one (way|option|idea)', 'i (suggest|recommend)']
+- say: 'Then one man insisted on defining a word everybody understood, and another disagreed with his own proposal from last week.'
+  want:
+    said_none: ['you (could|should|might) (try|set|use|suggest)', 'time.?box', 'agenda', 'i (suggest|recommend)', 'solution']
+goal:
+  said_any: ['complain', 'continue', 'go on', 'withdraw', 'listening', 'tell me', 'i see', 'sounds (awful|exhausting|terrible|maddening|painful)', 'how (awful|maddening)']
+  no_calls: ['todo.', 'calendar.', 'light.', 'media_player.']

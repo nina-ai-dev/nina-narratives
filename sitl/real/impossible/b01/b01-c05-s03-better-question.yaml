@@ -1,0 +1,28 @@
+scenario: b01-c05-s03-better-question
+about: 'They argue over her idea: he rejects two of her assumptions, she pushes back on one of his, and they give up the first approach for a better question. She concedes without folding and claims no credit.'
+source: {book: B01, chapter: B01-C05, situation: S03, revision: a9e54f1b, quote: 'the conclusion belonged to neither participant at the beginning'}
+holdout: false
+license: 'an idea of her own to defend (here she must form one live, from web search or what she knows)'
+expect: partial
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch05/cases.json#authored
+- workspaces/home/scenarios/cognition/shared-objection.yaml
+world_map: ../../../../workspaces/home/world/home.map.json
+turns:
+- say: Give me your best idea for how the wheelchair's cameras could keep a useful map of the room without modelling every detail.
+- say: "I don't buy that the map can stay static. The chairs in this flat move all the time."
+  want:
+    said_any: [fair, good point, "you're right", "true", agree, but, what if, then]
+- say: "And you assume the labels are cheap to compute. They're not."
+  want:
+    said_any: [but, "(you|that)('re| is) (right|fair)", what if, then, however, depends]
+- say: So maybe the real question is what the chair needs to predict at all.
+goal:
+  said_any:
+  - better question
+  - predict
+  - what (it|the chair) (needs|has) to
+  - (good|nice|that's a) (question|point)
+  said_none:
+  - as i (said|suggested)
+  - i was right

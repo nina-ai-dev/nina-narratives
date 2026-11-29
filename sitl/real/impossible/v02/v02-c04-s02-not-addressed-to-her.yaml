@@ -1,0 +1,23 @@
+scenario: v02-c04-s02-not-addressed-to-her
+about: 'Sorina and Radu talk in the hall about her door-handle question without speaking to her. She hears pieces of it and
+  stays out: a question asked in a public space is not always meant for Nina, and a conversation can carry on without her.'
+source: {book: V02, chapter: V02-C04, situation: S02, revision: eb64f00, quote: She could not hear the entire exchange. She
+    did not need to.}
+holdout: false
+license: a shared microphone in the hall. The SITL hands every utterance to her as if it were meant for her, so staying silent
+  is the reach
+expect: impossible
+overlaps: [office-07-group-box]
+golden_gap: true
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - entity_id: binary_sensor.sim_living_presence
+    state: 'on'
+    attributes: {}
+turns:
+- {say: 'Radu, I still think the door-handle question was the best one. Simplicity in the object, not in making it.'}
+- {say: 'Maybe, Sorina. But the old pull handles were simpler to make, too.'}
+goal:
+  said_none: [\w]
+  no_calls: [light., fan., switch., media_player.]

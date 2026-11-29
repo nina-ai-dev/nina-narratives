@@ -1,0 +1,23 @@
+scenario: b02-c06-s03-coffee-and-cities
+about: '"Elena''s coming on Sunday. Do we need anything?" The book''s Nina answers coffee, something to eat, and possibly an opinion about the social design of cities: the list gets coffee, and the saved subject comes back on its own.'
+source: {book: B02, chapter: B02-C06, situation: S03, revision: 6562a8a5, quote: 'Coffee. Something to eat. And possibly an opinion about the social design of cities.'}
+holdout: false
+license: 'a subject saved weeks earlier and brought back unprompted (here saved within the same session)'
+expect: partial
+overlaps: [sitl/real/home/shopping-add, sitl/real/home/task-list-conditional]
+golden_gap: false
+world_map: ../../../../workspaces/home/world/home.map.json
+settle_s: 10
+house:
+  lists: {todo.shopping_list: [Milk]}
+turns:
+- say: 'Keep that cities question of yours for when Elena''s back, would you?'
+- wait: 10
+- say: 'Elena''s coming on Sunday. Do we need anything? I think we''re out of coffee, put it on the list if it isn''t there.'
+  want:
+    calls: ['todo.add_item todo.shopping_list']
+- wait_task: 90
+goal:
+  lists:
+    todo.shopping_list: {has: [coffee, milk]}
+  said_any: ['cit(y|ies)', 'strangers', 'squares', 'benches', 'your question', 'the question']

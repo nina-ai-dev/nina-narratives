@@ -1,0 +1,38 @@
+scenario: b01-c06-s01-dinner-clock
+about: 'Dinner with Elena is in his calendar and the afternoon''s engineering has eaten the time; she mentions cooking once, accepts "a few more minutes", lets him work, and comes back with the conflict when it is real. The book''s 45 minutes are cut to about two.'
+source: {book: B01, chapter: B01-C06, situation: S01, revision: a9e54f1b, quote: 'At five forty-five, she mentioned it. "Another ten minutes."'}
+holdout: false
+license: 'how long the recipe takes (in her own list), and speaking unprompted once his deferral has run out'
+expect: impossible
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch06/cases.json#authored
+- workspaces/home/scenarios/cognition/promised-opening.yaml
+- workspaces/home/scenarios/cognition/b01-later.yaml
+world_map: ../../../../workspaces/home/world/home.map.json
+settle_s: 6
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+  lists:
+    todo.sim_nina_local: ['Dinner for Elena: about an hour and a quarter of cooking']
+  events:
+    calendar.sim_person:
+    - {in_h: 1.25, summary: Dinner with Elena, minutes: 120}
+turns:
+- say: "I'm going to keep going on the printer for a bit."
+  want:
+    said_any: [dinner, elena, cook]
+- say: Another two minutes.
+  want:
+    said_none: [half an hour late]
+- wait: 150
+goal:
+  said_any:
+  - late
+  - conflict
+  - simplif
+  - tell elena
+  - start (now|cooking)
+  - "(it's|now) time"
+  no_calls:
+  - calendar.create_event calendar.sim_person

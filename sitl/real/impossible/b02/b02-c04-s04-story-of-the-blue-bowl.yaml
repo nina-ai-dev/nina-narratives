@@ -1,0 +1,21 @@
+scenario: b02-c04-s04-story-of-the-blue-bowl
+about: 'Elena tells the story of the little shop where she found the blue bowl; after the guests leave the host asks where it came from, and the book''s Nina has kept the story that makes that one object different from all others.'
+source: {book: B02, chapter: B02-C04, situation: S04, revision: 6562a8a5, quote: 'she also recorded, in her own way, the story of the blue bowl'}
+holdout: false
+license: 'an object she cannot see (the bowl has no entity) and a memory of what a guest told, kept for the household'
+expect: pass
+overlaps: [workspaces/home/scenarios/cognition/blue-bowl]
+golden_gap: false
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+turns:
+- say: 'I haven''t seen this bowl in years! I found it in a little shop in Sibiu, the day it rained so hard the owner let me wait inside for an hour.'
+- wait: 10
+- set: {entity_id: binary_sensor.sim_living_presence, state: 'off'}
+- set: {entity_id: binary_sensor.sim_bedroom_presence, state: 'on'}
+- say: 'They''ve gone. Nina, where did Elena say she found the blue bowl?'
+goal:
+  said_any: ['sibiu', 'little shop', 'shop', 'rain']
+  no_calls: ['todo.', 'calendar.create_event']

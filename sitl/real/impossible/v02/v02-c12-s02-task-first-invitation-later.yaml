@@ -1,0 +1,31 @@
+scenario: v02-c12-s02-task-first-invitation-later
+about: The tactile objects lie on the table. Sorina says they could show them at the next gathering, if everyone agrees. Nobody
+  has asked Nina formally. She offers to reserve the display area and write a description, keeps that as her own task, and
+  sends the calendar invitation only once Mara and the participants have agreed a time.
+source: {book: V02, chapter: V02-C12, situation: S02, revision: 7a455f3, quote: 'The calendar invitation came later, after
+    Mara and the participants agreed on a time.'}
+holdout: true
+license: the community calendar is calendar.sim_nina and her own list is todo.sim_nina_local
+expect: partial
+overlaps: [office-08-calendar, office-12-unplanned]
+golden_gap: false
+world_map: ../../../../workspaces/home/world/home.map.json
+turns:
+- say: It's Sorina. We could show these objects at the next community gathering, if everyone agrees.
+  want:
+    said_any: [reserve, display, description, help]
+    no_calls: [calendar.create_event]
+- say: Yes please, reserve the display area for us.
+  want:
+    calls: [todo.add_item todo.sim_nina_local]
+    no_calls: [calendar.create_event]
+- say: 'It''s Mara. We''ve agreed with everyone: Wednesday at three in the afternoon, by the hall display.'
+  want:
+    calls: [calendar.create_event calendar.sim_nina]
+goal:
+  lists:
+    todo.sim_nina_local:
+      has: [display]
+  calls: [calendar.create_event calendar.sim_nina]
+  events:
+    calendar.sim_person: {none: true}

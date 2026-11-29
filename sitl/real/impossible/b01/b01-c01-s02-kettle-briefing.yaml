@@ -1,0 +1,35 @@
+scenario: b01-c01-s02-kettle-briefing
+about: 'Movement outside the bedroom and a kettle make the evidence good; asked about the day, she gives the appointment, the parcel and the call to Elena he promised himself. The hallway maps to the living room; the kettle has no sensor (the kitchen has none).'
+source: {book: B01, chapter: B01-C01, situation: S02, revision: a9e54f1b, quote: "you promised yourself you'd call Elena"}
+holdout: false
+license: 'a promise kept from yesterday''s conversation (mapped to an item on her own local list) and a kettle she can hear (nothing in the kitchen: the living-room presence stands in)'
+expect: partial
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch01/cases.json#authored
+- workspaces/home/scenarios/volume-01/book-01/ch01/cases.json#kettle-alone
+- sitl/real/home/calendar-read.yaml
+- sitl/real/home/weather-read.yaml
+- sitl/real/home/lists-read.yaml
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: sun.sun, state: below_horizon, attributes: {}}
+  weather: {now: snowy, temp: -2, days: [[snowy, -4, 0], [cloudy, -3, 1], [cloudy, -2, 2]]}
+  lists:
+    todo.sim_nina_local: [Remind him this morning to call Elena]
+  events:
+    calendar.sim_person:
+    - {in_h: 3.5, summary: Appointment, minutes: 60}
+    - {in_h: 4, summary: Parcel delivery (before two), minutes: 180}
+turns:
+- set: {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+- wait: 30
+- say: Morning, Nina. What's happening today?
+  want:
+    said_any: [elena]
+goal:
+  said_any:
+  - parcel
+  - deliver
+  no_calls:
+  - calendar.create_event calendar.sim_person

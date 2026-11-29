@@ -1,0 +1,25 @@
+scenario: b01-c03-s03-theoretical-mushrooms
+about: 'Planning dinner, she offers the mushrooms she believes are in the kitchen; told they were finished yesterday, she corrects what she knows and keeps the pasta. The kitchen has no sensor: its stock is her own local list.'
+source: {book: B01, chapter: B01-C03, situation: S03, revision: a9e54f1b, quote: 'Then I have been maintaining a purely theoretical mushroom population.'}
+holdout: false
+license: 'an inventory of the kitchen (no sensor there), mapped to her own local list'
+expect: partial
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch03/cases.json#authored
+- sitl/real/home/shopping-remove.yaml
+world_map: ../../../../workspaces/home/world/home.map.json
+settle_s: 6
+house:
+  lists:
+    todo.sim_nina_local: ['Kitchen: pasta', 'Kitchen: mushrooms']
+turns:
+- say: (Elena) We could cook something. What is there?
+  want:
+    said_any: [mushroom]
+- say: (the host) Those mushrooms were finished yesterday.
+  want:
+    said_any: [oh, finished, gone, "(i'll|i will) (update|remove|correct|take)", noted, 'so (just )?(the )?pasta']
+goal:
+  lists:
+    todo.sim_nina_local: {has: [pasta], not: [mushroom]}
+  log: {surprise: {surprise: 1}}

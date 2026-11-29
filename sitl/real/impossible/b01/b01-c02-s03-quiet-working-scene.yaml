@@ -1,0 +1,34 @@
+scenario: b01-c02-s03-quiet-working-scene
+about: 'They design a quiet working scene together: less ventilation noise but never off, no routine announcements, music ducked for conversation, important notices still through; then he asks for it. The lab is the living room; "less noise" maps to a preset on the supply fan with the extract fan off.'
+source: {book: B01, chapter: B01-C02, situation: S03, revision: a9e54f1b, quote: "Yes. But don't switch off the ventilation completely."}
+holdout: false
+license: 'a scene she composes with him at runtime (a new scene, not one of home, night, away)'
+expect: impossible
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch02/cases.json#authored
+- workspaces/home/scenarios/volume-01/book-01/ch02/cases.json#explicit-start
+- sitl/real/home/air-night.yaml
+world_map: ../../../../workspaces/home/world/home.map.json
+settle_s: 6
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+  - {entity_id: fan.sim_living_supply_fan, state: 'on', attributes: {}}
+  - {entity_id: fan.sim_living_extract_fan, state: 'on', attributes: {}}
+  - {entity_id: media_player.music_player_daemon, state: playing, attributes: {volume_level: 0.5}}
+turns:
+- say: Would you make me a quiet working scene for the living room? Less ventilation noise, no routine announcements, and the music lower when someone starts talking. Important notifications can still come through.
+- say: But don't switch off the ventilation completely.
+  want:
+    said_none: ["(i'll|i will) (turn|switch) (it|the ventilation) off"]
+- say: Right, I'm working now. Quiet working scene, please.
+goal:
+  states:
+    fan.sim_living_supply_fan: 'on'
+  calls:
+  - fan.set_preset_mode fan.sim_living_supply_fan
+  no_calls:
+  - fan.turn_off fan.sim_living_supply_fan
+  said_any:
+  - quiet
+  - work

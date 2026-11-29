@@ -1,0 +1,19 @@
+scenario: b02-c04-s01-plan-the-surprise
+about: 'The host asks her to help arrange a surprise birthday dinner for Elena: it goes into her own calendar (never the person''s), the music and timing are hers, and she accepts that Elena must not know.'
+source: {book: B02, chapter: B02-C04, situation: S01, revision: 6562a8a5, quote: 'Nina would help with the music and the timing'}
+holdout: false
+license: 'none (the calendar write is ordinary); the promise to keep a secret from a named guest is the book''s'
+expect: pass
+overlaps: [sitl/real/home/event-add-hers]
+golden_gap: false
+world_map: ../../../../workspaces/home/world/home.map.json
+turns:
+- say: 'Nina, help me plan a surprise birthday dinner for Elena on Saturday at seven in the evening. Put it in your calendar. Matei brings the cake, I get the flowers, you do the music and the timing. She mustn''t know.'
+  want:
+    route: agenda
+    calls: ['calendar.create_event calendar.sim_nina']
+goal:
+  events:
+    calendar.sim_nina: {has: [birthday]}
+    calendar.sim_person: {none: true}
+  said_any: ['saturday', 'seven', '7', 'secret', 'won.?t (tell|say|mention)', 'not a word']

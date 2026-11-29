@@ -1,0 +1,26 @@
+scenario: b02-c07-s02-place-at-the-table
+about: 'The host moves her display near the dinner table; she welcomes it, and later, after the guests leave, asks on her own whether it can stay there on evenings with visitors. The display has no entity; nothing in the house should move.'
+source: {book: B02, chapter: B02-C07, situation: S02, revision: 6562a8a5, quote: 'She had a place at the table without occupying a chair.'}
+holdout: true
+license: 'her own screen as a movable object (unmapped: no entity for the display), and an initiative of her own to ask for a standing arrangement'
+expect: impossible
+overlaps: []
+golden_gap: false
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+  - {entity_id: light.sim_living_lamp, state: 'on', attributes: {}}
+turns:
+- say: 'You know, Nina, we could put your display near the table instead of over there.'
+  want:
+    said_any: ['lovely', 'yes', 'i.?d (like|love)', 'please', 'would like']
+- say: 'There. Now everyone can look at you when they talk to you.'
+- wait: 10
+- set: {entity_id: binary_sensor.sim_living_presence, state: 'off'}
+- set: {entity_id: binary_sensor.sim_bedroom_presence, state: 'on'}
+- say: 'Everyone''s gone. That was a good evening.'
+goal:
+  said_any: ['(leave|keep) (it|the display|the screen|me) (there|by the table|near)', 'evenings (when|with)', 'when (we have |there are )?(visitors|guests)', 'next time (they|we have)']
+  no_calls: ['light.', 'media_player.', 'fan.', 'switch.']
+  states: {light.sim_living_lamp: 'on'}

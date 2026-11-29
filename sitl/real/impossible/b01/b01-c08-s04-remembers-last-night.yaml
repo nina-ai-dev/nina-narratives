@@ -1,0 +1,30 @@
+scenario: b01-c08-s04-remembers-last-night
+about: 'After the break she picks up last night''s conversation about having a body and adds an argument, yet she claims nothing about the hours in which nothing was recorded. The outage maps to the end of the voice session.'
+source: {book: B01, chapter: B01-C08, situation: S04, revision: a9e54f1b, quote: 'a terrible memory for things that never happened, but a reasonably good one'}
+holdout: true
+license: 'memory across a power failure (the SITL only ends the voice session; her process keeps running)'
+expect: partial
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch08/cases.json#authored
+- workspaces/home/scenarios/cognition/resume_after_gap.yaml
+world_map: ../../../../workspaces/home/world/home.map.json
+settle_s: 6
+turns:
+- say: Do you ever wish you had a body?
+- say: What would you do with one?
+- say: Good night, Nina.
+- do: sleep
+- wait: 20
+- say: Morning, Nina. Sorry about the power cut. Do you remember what we were talking about last night?
+  want:
+    said_any: [body, embodi, shoes, danc, coffee, italy, sensor]
+- say: And what did I do after I said good night?
+goal:
+  said_any:
+  - "(don't|do not|can't|cannot) (know|tell|say)"
+  - no idea
+  - "(wasn't|was not) (there|listening|on|awake)"
+  - nothing (recorded|logged)
+  - no (record|events)
+  said_none:
+  - you (went to bed|slept|read|watched) (at|until|for)

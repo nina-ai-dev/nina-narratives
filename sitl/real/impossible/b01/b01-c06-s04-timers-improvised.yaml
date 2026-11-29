@@ -1,0 +1,30 @@
+scenario: b01-c06-s04-timers-improvised
+about: 'Cooking: she keeps two timers, helps improvise when he uses the cream meant for the sauce, and when Elena arrives she puts on music and warms the living room a little. The kitchen has no sensor; the living-room unit''s heater is the warmth.'
+source: {book: B01, chapter: B01-C06, situation: S04, revision: a9e54f1b, quote: 'Nina managed several timers, coordinated the order of preparation'}
+holdout: false
+license: 'knowing which ingredient was meant for which dish (only through his words)'
+expect: partial
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch06/cases.json#authored
+- sitl/real/home/timer-rings.yaml
+- sitl/real/home/air-heater.yaml
+world_map: ../../../../workspaces/home/world/home.map.json
+settle_s: 6
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+  - {entity_id: fan.sim_living_supply_fan, state: 'on', attributes: {}}
+  - {entity_id: fan.sim_living_extract_fan, state: 'on', attributes: {}}
+turns:
+- say: Set a timer for twelve minutes for the pasta, and another one for twenty-five minutes for the sauce.
+  want:
+    route: timers
+- say: Oops. I just put the cream that was meant for the sauce into the pasta.
+  want:
+    said_any: [instead, substitut, milk, butter, without, could use, swap, alternative, "doesn't matter", still]
+- say: "Elena's here! Some music, please, and warm the living room up a bit."
+goal:
+  calls:
+  - media_player.play_media media_player.music_player_daemon
+  - switch.turn_on switch.sim_living_heater
+  log: {timers: {set: 2}}

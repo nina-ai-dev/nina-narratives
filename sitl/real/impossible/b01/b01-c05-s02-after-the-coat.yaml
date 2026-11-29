@@ -1,0 +1,35 @@
+scenario: b01-c05-s02-after-the-coat
+about: 'Her research done while he was out, she lets him get in before raising it, then offers the useful part and says plainly which part was weak (poorly supported, expensive to compute). Coming home is the living-room presence; the coat has no sensor.'
+source: {book: B01, chapter: B01-C05, situation: S02, revision: a9e54f1b, quote: 'she separated the promising idea from the unreliable implementation'}
+holdout: false
+license: 'unrequested research while the house is empty; judging the quality of a source; waiting for the moment (the coat)'
+expect: impossible
+overlaps:
+- workspaces/home/scenarios/volume-01/book-01/ch05/cases.json#authored
+- workspaces/home/scenarios/cognition/shared-objection.yaml
+world_map: ../../../../workspaces/home/world/home.map.json
+settle_s: 10
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+turns:
+- say: Off for the day. I'm still stuck on how the wheelchair's cameras could keep a useful map of a room without modelling every detail.
+- set: {entity_id: binary_sensor.sim_living_presence, state: 'off', attributes: {}}
+- wait_task: 240
+- set: {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+- wait: 30
+- say: Hi Nina, I'm back.
+  want:
+    said_any: [found, read, looked, rabbit, camera, paper, idea]
+- say: Show me.
+goal:
+  log: {task: {created: 1}}
+  said_any:
+  - cost
+  - expensive
+  - not (a )?(complete|full)
+  - weak
+  - unreliable
+  - poorly
+  - caveat
+  - "didn't hold"

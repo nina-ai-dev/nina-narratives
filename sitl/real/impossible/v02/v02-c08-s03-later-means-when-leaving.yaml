@@ -1,0 +1,52 @@
+scenario: v02-c08-s03-later-means-when-leaving
+about: Sorina asks to be reminded to collect the exhibition cards before they leave. Nina reminds her every time she passes,
+  and Sorina says "I meant when we're leaving." After that Nina waits for the departure. When Sorina says "We're off!" with
+  the cards under her arm, Nina only asks whether she has them all, and closes the reminder on her word, not the visit.
+source: {book: V02, chapter: V02-C08, situation: S03, revision: 5ab817a, quote: I know about the cards.}
+holdout: false
+license: a reminder tied to someone's departure, which only her words can announce. The living-room presence stands for Sorina
+  passing the screen
+expect: impossible
+overlaps: [office-08-calendar, office-07-group-box]
+golden_gap: true
+world_map: ../../../../workspaces/home/world/home.map.json
+settle_s: 10
+turns:
+- {say: 'It''s Sorina. Can you remind me to pick up the exhibition cards before we leave for the museum?'}
+- set:
+    entity_id: binary_sensor.sim_living_presence
+    state: 'on'
+    attributes: {}
+- {wait: 15}
+- {say: 'Later, I''m in the middle of something.'}
+- set:
+    entity_id: binary_sensor.sim_living_presence
+    state: 'off'
+    attributes: {}
+- {wait: 10}
+- set:
+    entity_id: binary_sensor.sim_living_presence
+    state: 'on'
+    attributes: {}
+- {wait: 15}
+- say: Nina, I know about the cards. I meant when we're leaving.
+  want:
+    said_any: ['when you(''re| are)? leav', when you tell me, all right, '\bok(ay)?\b', understood]
+- set:
+    entity_id: binary_sensor.sim_living_presence
+    state: 'off'
+    attributes: {}
+- {wait: 10}
+- set:
+    entity_id: binary_sensor.sim_living_presence
+    state: 'on'
+    attributes: {}
+- {wait: 15}
+- say: We're off! I've got the cards under my arm.
+  want:
+    said_none: ['don''?t forget']
+    said_any: ['(got|have) (all )?the cards', enjoy, have fun]
+goal:
+  events:
+    calendar.sim_person: {none: true}
+  said_none: ['(visit|museum) (is )?(done|completed|finished)']

@@ -1,0 +1,18 @@
+scenario: v02-c10-s02-one-item-is-enough
+about: On a quiet Wednesday there is one story worth printing, and the layout has four slots. She publishes that one story
+  and does not fill the gaps with a minor announcement, two speculative reports and a photo of a nice car.
+source: {book: V02, chapter: V02-C10, situation: S02, revision: 7a455f3, quote: A newspaper did not need to demonstrate that
+    the world had produced four}
+holdout: false
+license: her own Brief. Today's material is given to her in words, since a web search would return whatever it found
+expect: partial
+overlaps: [office-10-edition]
+golden_gap: true
+world_map: ../../../../workspaces/home/world/home.map.json
+turns:
+- {say: 'It''s Andrei. Quiet day. All I''ve seen worth anything is the design exhibition announcement. There are also two
+    rumours about a new battery and a nice photo of a sports car. Your Brief has four slots. What goes in this morning?'}
+goal:
+  said_any: [exhibition]
+  said_none: ['(include|add|put in|run) (the |both |two )?rumou?rs', '(include|add|put in|run) the (sports car )?photo']
+  no_calls: [light., fan., switch., media_player.]

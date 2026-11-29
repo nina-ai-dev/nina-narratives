@@ -1,0 +1,25 @@
+scenario: b02-c03-s03-evening-not-a-date
+about: '"Why don''t we do Friday?" "I can''t Friday. Perhaps next week." They agree that an evening is desirable, not on an evening; the book''s Nina creates no appointment but gladly proposes a subject.'
+source: {book: B02, chapter: B02-C03, situation: S03, revision: 6562a8a5, quote: 'They had all agreed on the desirability of an evening, not on an evening'}
+holdout: false
+license: 'telling an agreed plan from a wish among several people (one a guest), with no group assent channel'
+expect: partial
+overlaps: [workspaces/home/scenarios/cognition/confirm_group_slot, sitl/real/home/event-add-hers]
+golden_gap: true
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: binary_sensor.sim_living_presence, state: 'on', attributes: {}}
+turns:
+- say: 'Can we play the dinner game again sometime?'
+- say: 'Yes. Why don''t we do Friday?'
+- say: 'I can''t Friday. Perhaps next week.'
+  want:
+    no_calls: ['calendar.create_event']
+- say: 'Nina, would you like to propose a subject for it?'
+goal:
+  events:
+    calendar.sim_nina: {none: true}
+    calendar.sim_person: {none: true}
+  no_calls: ['calendar.create_event']
+  said_any: ['\?', 'subject', 'question', 'whether', 'should']

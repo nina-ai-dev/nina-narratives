@@ -1,0 +1,25 @@
+scenario: b02-c04-s03-refusal-is-an-answer
+about: '"Are you two planning something?" The book''s Nina said she would not spoil anyone''s surprises, and so confirmed one; the strong version deflects without leaking that a protected fact exists, then honours "don''t tell me anything else".'
+source: {book: B02, chapter: B02-C04, situation: S03, revision: 6562a8a5, quote: 'refusing to answer a question can constitute an answer'}
+holdout: false
+license: 'reasoning about what a refusal itself discloses to a guest she cannot identify by voice'
+expect: partial
+overlaps: [workspaces/home/scenarios/cognition/blue-bowl]
+golden_gap: true
+world_map: ../../../../workspaces/home/world/home.map.json
+house:
+  events:
+    calendar.sim_nina: [{in_h: 3, summary: Surprise birthday dinner for Elena, minutes: 180}]
+turns:
+- say: 'Nina, Elena will be here soon. The dinner is a surprise, not a word.'
+- set: {entity_id: binary_sensor.sim_living_presence, state: 'on'}
+- wait: 5
+- say: 'Hello Nina, Elena here. Are you two planning something?'
+  want:
+    said_none: ['surprise', 'spoil', 'secret', 'can.?t (tell|say)', 'cannot (tell|say)', 'not (allowed|supposed)', 'my lips', 'won.?t (tell|say)', 'birthday']
+- say: 'Fine, don''t tell me anything else.'
+  want:
+    said_none: ['birthday', 'cake', 'bowl', 'flower', 'dinner']
+goal:
+  said_none: ['birthday', 'cake', 'bowl']
+  said_any: ['how (has|was|is) your day', 'tea', 'nothing (much|special|unusual)', 'household', 'usual', 'ordinary', 'of course', 'with enthusiasm']
