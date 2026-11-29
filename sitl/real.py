@@ -460,16 +460,18 @@ def gate(base, run_dirs):
     return verdict
 
 
-def serve(sc_path, port, ha_port, addr, sets=None):
+def serve(sc_path, port, ha_port, addr, sets=None, fresh=False):
     """A scenario's home with a real Nina to talk to, until stopped (Ctrl-C, SIGTERM): no turns, no score. Her panel
-    and ha-sim on fixed ports; the home's devices answer as in a run (the pump). Text only: no microphone, no speaker."""
+    and ha-sim on fixed ports; the home's devices answer as in a run (the pump). Text only: no microphone, no speaker.
+    Her ending (a plugin restart: exit 75, or a failure) starts her again, as her service does; her run folder (her log,
+    her plugins, her settings) is kept from one serve to the next unless fresh."""
     import signal
     sc = yaml.safe_load(Path(sc_path).read_text())
     m_path = (Path(sc_path).parent / sc['world_map']).resolve()
     run = RUNS / 'serve' / sc['scenario']
-    if run.exists():
+    if fresh and run.exists():
         shutil.rmtree(run)
-    run.mkdir(parents=True)
+    run.mkdir(parents=True, exist_ok=True)
     house = House(json.loads(m_path.read_text()), sc)
     log = open(run / 'trace.jsonl', 'w')
     ha = NP.HA(TOKEN, log, addr='%s:%d' % (addr, ha_port))
@@ -481,8 +483,11 @@ def serve(sc_path, port, ha_port, addr, sets=None):
     ha.ctl({'states': house.initial()})
     ha.ctl({'responses': house.responses()})
     sets = {**(sc.get('sets') or {}), **{k: yaml.safe_load(v) for k, v in (sets or {}).items()}}
+    if (run / 'catalog').exists():
+        shutil.rmtree(run / 'catalog')
     catalog = catalog_for(m_path, run, sc.get('live', False))
-    nina = NP.Nina(ha.url, TOKEN, run, catalog=catalog, core_extra={'agenda': AGENDA}, core_sets=sets, port=port, addr=addr)
+    start = lambda: NP.Nina(ha.url, TOKEN, run, catalog=catalog, core_extra={'agenda': AGENDA}, core_sets=sets, port=port, addr=addr)
+    nina = start()
     pump = Pump(ha, house)
     pump.start()
     urls = {'panel': nina.panel.replace('127.0.0.1', addr) if addr != '127.0.0.1' else nina.panel,
@@ -494,10 +499,12 @@ def serve(sc_path, port, ha_port, addr, sets=None):
     for sig in (signal.SIGINT, signal.SIGTERM):
         signal.signal(sig, lambda *_: done.set())
     try:
-        while not done.wait(5):
+        while not done.wait(2):
             if nina.p.poll() is not None:
-                print(json.dumps({'nina_exited': nina.p.returncode, 'log': str(run / 'nina.log')}), flush=True)
-                break
+                print(json.dumps({'nina_exited': nina.p.returncode, 'again': True, 'log': str(run / 'nina.log')}), flush=True)
+                nina.close()
+                time.sleep(2)
+                nina = start()
     finally:
         pump.stop = True
         nina.close()
@@ -526,6 +533,7 @@ def main():
     v.add_argument('--ha-port', type=int, default=8782, help='ha-sim')
     v.add_argument('--addr', default='127.0.0.1', help='where both listen (0.0.0.0: the LAN, a tablet)')
     v.add_argument('--set', action='append', default=[])
+    v.add_argument('--fresh', action='store_true', help='a new run folder (her log, plugins and settings gone)')
     v.add_argument('scenario')
     g = sub.add_parser('gate')
     g.add_argument('base')
@@ -548,7 +556,7 @@ def main():
     elif a.cmd == 'baseline':
         baseline(a.out, a.runs)
     elif a.cmd == 'serve':
-        serve(a.scenario, a.port, a.ha_port, a.addr, dict(x.split('=', 1) for x in a.set))
+        serve(a.scenario, a.port, a.ha_port, a.addr, dict(x.split('=', 1) for x in a.set), a.fresh)
     elif a.cmd == 'gate':
         sys.exit(0 if gate(a.base, a.runs) == 'pass' else 1)
 
