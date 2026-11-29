@@ -15,6 +15,8 @@
 //	{"states": [...]}                                 several at once (the scenario's start)
 //	{"config": {...}}                                 /api/config (location_name, latitude, …, time_zone)
 //	{"responses": {"todo.get_items": {...}}}          what a service with return_response answers
+//	{"registry": {"floors", "areas", "devices", "entities"}}   Home Assistant's registries, as its websocket lists them
+//	                                                  (config/<name>_registry/list): the apartment Nina discovers
 package main
 
 import (
@@ -47,6 +49,7 @@ type server struct {
 	states    map[string]*state
 	config    map[string]any
 	responses map[string]any
+	registry  map[string][]any // floors, areas, devices, entities (HA's registry entries, as the loop gave them)
 	subs      map[*websocket.Conn]*sync.Mutex
 
 	out sync.Mutex
@@ -206,6 +209,12 @@ func (s *server) ws(w http.ResponseWriter, r *http.Request) {
 			}
 			s.mu.Unlock()
 			write(map[string]any{"id": id, "type": "result", "success": true, "result": all})
+		case "config/floor_registry/list", "config/area_registry/list", "config/device_registry/list", "config/entity_registry/list":
+			name := strings.TrimSuffix(strings.TrimPrefix(msg["type"].(string), "config/"), "_registry/list")
+			s.mu.Lock()
+			list := append([]any{}, s.registry[map[string]string{"floor": "floors", "area": "areas", "device": "devices", "entity": "entities"}[name]]...)
+			s.mu.Unlock()
+			write(map[string]any{"id": id, "type": "result", "success": true, "result": list})
 		case "subscribe_events":
 			s.mu.Lock()
 			s.subs[c] = m
@@ -223,7 +232,7 @@ func main() {
 	flag.Parse()
 	s := &server{token: *token, states: map[string]*state{}, subs: map[*websocket.Conn]*sync.Mutex{},
 		config:    map[string]any{"location_name": "Home", "latitude": 45.75, "longitude": 21.23, "time_zone": "Europe/Bucharest", "version": "sitl"},
-		responses: map[string]any{}}
+		responses: map[string]any{}, registry: map[string][]any{}}
 	ln, err := net.Listen("tcp", *addr)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
@@ -240,10 +249,11 @@ func main() {
 	n := 0
 	for in.Scan() {
 		var ctl struct {
-			Set       *state         `json:"set"`
-			States    []state        `json:"states"`
-			Config    map[string]any `json:"config"`
-			Responses map[string]any `json:"responses"`
+			Set       *state           `json:"set"`
+			States    []state          `json:"states"`
+			Config    map[string]any   `json:"config"`
+			Responses map[string]any   `json:"responses"`
+			Registry  map[string][]any `json:"registry"`
 		}
 		n++
 		if json.Unmarshal(in.Bytes(), &ctl) != nil {
@@ -262,6 +272,9 @@ func main() {
 		}
 		for k, v := range ctl.Responses {
 			s.responses[k] = v
+		}
+		for k, v := range ctl.Registry {
+			s.registry[k] = v
 		}
 		s.mu.Unlock()
 		s.emit(map[string]any{"reply": n})

@@ -1,0 +1,16 @@
+scenario: home5-lights-which
+about: '"The light" in a home with thirteen: refused, the rooms that have one said from the map; nothing switched.'
+world_map: home.map.json
+apartment: apartment.json
+turns:
+- say: Turn on the light.
+  want:
+    no_calls:
+    - light.turn_on
+goal:
+  no_calls:
+  - light.turn_on
+  said_any:
+  - which
+  - kids' room
+  - hallway

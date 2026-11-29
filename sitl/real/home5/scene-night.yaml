@@ -1,0 +1,20 @@
+scenario: home5-scene-night
+about: 'Going to bed in the apartment: the night scene sweeps every light the map places, in any room (the hall spot is the kitchen device''s, placed in the hallway), and both recuperators go quiet.'
+world_map: home.map.json
+apartment: apartment.json
+house:
+  states:
+  - {entity_id: light.floor_lamp, state: 'on', attributes: {}}
+  - {entity_id: light.kitchen_ceiling_2, state: 'on', attributes: {}}
+  - {entity_id: light.night_light, state: 'on', attributes: {}}
+  - {entity_id: fan.bedroom_recuperator_supply_fan, state: 'on', attributes: {}}
+  - {entity_id: fan.bedroom_recuperator_extract_fan, state: 'on', attributes: {}}
+turns:
+- say: I'm going to bed, good night.
+  want:
+    route: scenes
+goal:
+  states:
+    light.floor_lamp: 'off'
+    light.kitchen_ceiling_2: 'off'
+    light.night_light: 'off'

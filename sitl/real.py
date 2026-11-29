@@ -119,6 +119,13 @@ def run_one(sc_path, tag, sets=None, mcp=False, live=False):
     house = House(m, sc)
     log = open(run / 'trace.jsonl', 'w')
     ha = NP.HA(TOKEN, log)
+    if sc.get('apartment'):   # a home as Home Assistant's registries list it (sitl/real/home5): its states and registries
+        ap = json.loads((Path(sc_path).parent / sc['apartment']).read_text())
+        for s in ap['states']:
+            house._put(s['entity_id'], s['state'], s.get('attributes') or {})
+        for s in (sc.get('house') or {}).get('states') or []:   # the scenario's own start over the apartment's
+            house._put(s['entity_id'], s['state'], s.get('attributes') or {})
+        ha.ctl({'registry': ap['registry']})
     ha.ctl({'states': house.initial()})
     ha.ctl({'responses': house.responses()})
     extra = {'agenda': AGENDA}
