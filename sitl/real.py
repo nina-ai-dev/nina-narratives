@@ -460,6 +460,52 @@ def gate(base, run_dirs):
     return verdict
 
 
+def serve(sc_path, port, ha_port, addr, sets=None):
+    """A scenario's home with a real Nina to talk to, until stopped (Ctrl-C, SIGTERM): no turns, no score. Her panel
+    and ha-sim on fixed ports; the home's devices answer as in a run (the pump). Text only: no microphone, no speaker."""
+    import signal
+    sc = yaml.safe_load(Path(sc_path).read_text())
+    m_path = (Path(sc_path).parent / sc['world_map']).resolve()
+    run = RUNS / 'serve' / sc['scenario']
+    if run.exists():
+        shutil.rmtree(run)
+    run.mkdir(parents=True)
+    house = House(json.loads(m_path.read_text()), sc)
+    log = open(run / 'trace.jsonl', 'w')
+    ha = NP.HA(TOKEN, log, addr='%s:%d' % (addr, ha_port))
+    if sc.get('apartment'):
+        ap = json.loads((Path(sc_path).parent / sc['apartment']).read_text())
+        for st in ap['states']:
+            house._put(st['entity_id'], st['state'], st.get('attributes') or {})
+        ha.ctl({'registry': ap['registry']})
+    ha.ctl({'states': house.initial()})
+    ha.ctl({'responses': house.responses()})
+    sets = {**(sc.get('sets') or {}), **{k: yaml.safe_load(v) for k, v in (sets or {}).items()}}
+    catalog = catalog_for(m_path, run, sc.get('live', False))
+    nina = NP.Nina(ha.url, TOKEN, run, catalog=catalog, core_extra={'agenda': AGENDA}, core_sets=sets, port=port, addr=addr)
+    pump = Pump(ha, house)
+    pump.start()
+    urls = {'panel': nina.panel.replace('127.0.0.1', addr) if addr != '127.0.0.1' else nina.panel,
+            'shell': (nina.panel if addr == '127.0.0.1' else nina.panel.replace('127.0.0.1', addr)) + '/nina/shell.html',
+            'ha_sim': ha.url, 'run': str(run), 'scenario': sc['scenario']}
+    (run / 'urls.json').write_text(json.dumps(urls, indent=1) + '\n')
+    print(json.dumps(urls), flush=True)
+    done = threading.Event()
+    for sig in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(sig, lambda *_: done.set())
+    try:
+        while not done.wait(5):
+            if nina.p.poll() is not None:
+                print(json.dumps({'nina_exited': nina.p.returncode, 'log': str(run / 'nina.log')}), flush=True)
+                break
+    finally:
+        pump.stop = True
+        nina.close()
+        ha.close()
+        log.close()
+        (run / 'states.json').write_text(json.dumps(house.states, indent=1) + '\n')
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -475,6 +521,12 @@ def main():
     b = sub.add_parser('baseline')
     b.add_argument('out')
     b.add_argument('runs', nargs='+')
+    v = sub.add_parser('serve', help='a scenario\'s home with a real Nina to talk to, until stopped')
+    v.add_argument('--port', type=int, default=8781, help='her panel')
+    v.add_argument('--ha-port', type=int, default=8782, help='ha-sim')
+    v.add_argument('--addr', default='127.0.0.1', help='where both listen (0.0.0.0: the LAN, a tablet)')
+    v.add_argument('--set', action='append', default=[])
+    v.add_argument('scenario')
     g = sub.add_parser('gate')
     g.add_argument('base')
     g.add_argument('runs', nargs='+')
@@ -495,6 +547,8 @@ def main():
         print(json.dumps(totals(rows), indent=1))
     elif a.cmd == 'baseline':
         baseline(a.out, a.runs)
+    elif a.cmd == 'serve':
+        serve(a.scenario, a.port, a.ha_port, a.addr, dict(x.split('=', 1) for x in a.set))
     elif a.cmd == 'gate':
         sys.exit(0 if gate(a.base, a.runs) == 'pass' else 1)
 

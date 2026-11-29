@@ -64,8 +64,8 @@ def free_port():
 class HA:
     """ha-sim as a subprocess: control lines in, calls out (a thread collects them)."""
 
-    def __init__(self, token, log):
-        self.p = subprocess.Popen([str(HA_SIM), '-token', token], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+    def __init__(self, token, log, addr='127.0.0.1:0'):
+        self.p = subprocess.Popen([str(HA_SIM), '-token', token, '-addr', addr], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                   text=True, bufsize=1)
         self.calls, self.writes, self.log = [], [], log
         self.replies = {}
@@ -105,11 +105,11 @@ class Nina:
     """cmd/nina, headless, its configs generated from the acasa templates."""
 
     def __init__(self, ha_url, token, workdir, catalog=None, model='deepseek/deepseek-v4.1-flash', core_extra=None, dia_extra=None,
-                 core_sets=None):
+                 core_sets=None, port=None, addr='127.0.0.1'):
         self.dir = Path(workdir)
         (self.dir / 'token').write_text(token)
         os.chmod(self.dir / 'token', 0o600)
-        self.port = free_port()
+        self.port = port or free_port()
         core = into_stack(yaml.safe_load((ACASA / 'nina.yaml').read_text()))
         core['log'] = str(self.dir / 'nina.db')
         if catalog:
@@ -122,7 +122,10 @@ class Nina:
         core['tasks'].update({'provider': prov, 'model': chain[0], 'key': str(key),
                               'fallback': [{'provider': prov, 'model': m, 'key': str(key)} for m in chain[1:]]})
         core['search'] = {'enabled': False}
-        core['whatsapp'] = {'enabled': False}
+        # her own plugin store and WhatsApp store, never the machine's: on Pascal the default store holds the real
+        # installed plugins (communication opens the real WhatsApp device), 2026-11-29
+        core['plugin_store'] = str(self.dir / 'plugins')
+        core['whatsapp'] = {'enabled': False, 'store': str(self.dir / 'whatsapp.db')}
         core['radar'] = False
         core['mcp'] = []
         core.update(core_extra or {})
@@ -141,7 +144,7 @@ class Nina:
         dia['dialog']['start_asleep'] = False
         dia['sources'] = {'metis': {'enabled': False}}
         dia['prefs'].update({'mic': True, 'voice': True})
-        dia['plugins']['web'].update({'addr': '127.0.0.1:%d' % self.port, 'remote': ''})
+        dia['plugins']['web'].update({'addr': '%s:%d' % (addr, self.port), 'remote': ''})
         dia['plugins']['gpio'] = {'enabled': False}
         for k, v in (dia_extra or {}).items():
             dia[k] = {**dia.get(k, {}), **v} if isinstance(v, dict) else v
