@@ -32,7 +32,14 @@ pred home_mode(sure, scene) : home.
 pred home_mood(sure, mood) : home.
 pred mode_b(scene) : home.        % the beliefs on the world's ports mode and mood (one key per value), quantised by the levels
 pred mood_b(mood) : home.
-bwd othermood(mood, mood).
+bwd realmood(mood).              % a mood, not none (her start's latch, mood_start)
+realmood(calm).
+realmood(cozy).
+realmood(focus).
+realmood(lively).
+realmood(sleep).
+realmood(wake).
+bwd othermood(mood, mood).       % two moods, the first not none: leaving her start's none is no change (mood_start latches it, 2026-11-29)
 pred swept(scene) : home.          % a package's latch: the mode it last swept for
 pred moodseen(mood) : home.        % … the mood it last expressed
 othermood(calm, cozy).
@@ -65,12 +72,6 @@ othermood(wake, cozy).
 othermood(wake, focus).
 othermood(wake, lively).
 othermood(wake, sleep).
-othermood(none, calm).
-othermood(none, cozy).
-othermood(none, focus).
-othermood(none, lively).
-othermood(none, sleep).
-othermood(none, wake).
 
 % presence per room (the mmWave radar; not yet wired: unsensed)
 pred occupied(room) : home.

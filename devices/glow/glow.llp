@@ -33,6 +33,8 @@ stage serve {
   glow [dyn] : cmd_glow(O) * idle -o active(O) * engage(O) * ok.
   %% The bedroom light changes to {O}.
   reglow [dyn] : cmd_glow(O) * active(A) -o active(O) * engage(O) * ok.
+  %% The home's mood at my start, {M}: noted; the light stays as it is.
+  mood_start [dyn] : $home_mood(yes, M) * moodseen(none) * realmood(M) -o moodseen(M).
   %% For a {M} mood: {O}.
   mood_glow_on [dyn] : $home_mood(yes, M) * moodseen(X) * othermood(X, M) * idle * $mood_pick(M, O) -o moodseen(M) * active(O) * engage(O) * moody(M).
   %% The mood turns {M}: {O}.
