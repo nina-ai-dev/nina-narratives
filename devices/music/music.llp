@@ -32,6 +32,12 @@ pred quieter : home.
 pred duck_down : home.
 pred duck_up : home.
 pred whisper : home.
+pred video_started : home.             % the host: a video with its sound began on one of her screens
+pred video_ended : home.               % ... and none plays with its sound any more
+pred audible : home.                   % the radio is heard (no video over it)
+pred hushed : home.                    % ... or waits, paused, for the video to end
+pred hush : home.                      % the host: pause the radio
+pred back : home.                      % the host: the radio again where it paused
 pred mood_pick(mood, offer) : home.    % the host: what each mood would play now (the taste, in the mood's tags)
 pred moody(mood) : home.
 
@@ -57,6 +63,22 @@ stage serve {
   %% The music stopped while ducked.
   unduck_idle [dyn] : $idle * ducked -o unducked.
 
+  % ── one sound at a time: a video with its sound pauses the radio, its end brings it back (the user, 2026-11-29) ──
+  % a station asked for while the video plays is the person's latest choice: the host closes the video, its end
+  % comes, and resume finds the new station playing
+  %% A video is playing: I pause the radio until it ends.
+  yield [dyn] : video_started * $active(O) * audible -o hushed * hush.
+  %% A video is playing; no radio to pause.
+  yield_none [dyn] : video_started * $idle -o ().
+  %% Another video; the radio already waits.
+  yield_again [dyn] : video_started * $hushed -o ().
+  %% The video is over: the radio again.
+  resume [dyn] : video_ended * $active(O) * hushed -o audible * back.
+  %% The video is over; the radio was turned off meanwhile.
+  resume_none [dyn] : video_ended * $idle * hushed -o audible.
+  %% The video is over; no radio waited.
+  resume_free [dyn] : video_ended * $audible -o ().
+
   % ── the home's mood, a level of the world (the scenes conclude it), expressed once per change (moodseen) ──
   %% For a {M} mood: {O}.
   mood_play [dyn] : $home_mood(yes, M) * moodseen(X) * othermood(X, M) * idle * $mood_pick(M, O) -o moodseen(M) * active(O) * engage(O) * moody(M).
@@ -78,5 +100,6 @@ stage serve {
 
 #init idle 1
 #init unducked 1
+#init audible 1
 #init swept(home) 1
 #init moodseen(none) 1
