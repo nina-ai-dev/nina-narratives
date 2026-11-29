@@ -1,6 +1,7 @@
 scenario: home5-lights-which
 about: '"The light" in a home with thirteen: refused, the rooms that have one said from the map; nothing switched.'
-world_map: home.map.json
+world_map: empty.map.json   # she discovers the home (sets: home.discover)
+sets: {home.discover: true}
 apartment: apartment.json
 turns:
 - say: Turn on the light.
@@ -14,3 +15,4 @@ goal:
   - which
   - kids' room
   - hallway
+  map: home.map.json

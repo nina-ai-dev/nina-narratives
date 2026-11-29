@@ -1,6 +1,7 @@
 scenario: home5-desk-lamp
 about: 'The five-room apartment (a home the image was never built for): a light named by its own words is that slot''s entity.'
-world_map: home.map.json
+world_map: empty.map.json   # she discovers the home (sets: home.discover)
+sets: {home.discover: true}
 apartment: apartment.json
 turns:
 - say: Turn on the desk lamp in the study.
@@ -10,3 +11,4 @@ turns:
 goal:
   states:
     light.desk_lamp: 'on'
+  map: home.map.json

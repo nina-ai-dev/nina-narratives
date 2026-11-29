@@ -13,7 +13,7 @@ what the loop saw on the way.
 
 Turns: {say: words, want: {route, calls, no_calls, said_any, said_none}}, {wait: s}, {wait_task: s},
 {set: {entity_id, state, attributes}}. Goal (after the last turn and settle_s): {states, lists, events, said_any,
-said_none, calls, no_calls, task, log}. log: {stream: {kind: N}} her own log holds at least N events of the kind (0:
+said_none, calls, no_calls, task, log, map}. map: the map she discovered (home.discover) is this file's, section by section. log: {stream: {kind: N}} her own log holds at least N events of the kind (0:
 none), or {kind: {field: value}} one with those fields (the timers' every with its cron spec).
 """
 import argparse
@@ -196,6 +196,10 @@ def run_one(sc_path, tag, sets=None, mcp=False, live=False):
            'call_data': [c for c in ha.calls],
            'states': house.states, 'lists': house.lists, 'events': house.events, 'effects': house.effects,
            'stack': stack_commits(), 'sets': sets or {}, 'mcp': mcp}
+    if (sc.get('goal') or {}).get('map'):   # the map she discovered (home.discover: beside her log) and the one expected
+        mine = run / 'home.map.json'
+        rec['map'] = json.loads(mine.read_text()) if mine.exists() else None
+        rec['map_want'] = json.loads((Path(sc_path).parent / sc['goal']['map']).read_text())
     (run / 'run.json').write_text(json.dumps(rec, indent=1, default=str))
     return run
 
@@ -348,6 +352,10 @@ def _checks(g, calls, said, rec, tasks=None, log=None):
             check(any(x.lower() in s for s in sums))
         if want.get('none'):
             check(not sums or all(any(o.lower() in s for o in want.get('keep', [])) for s in sums))
+    if g.get('map'):   # the discovered map: each section as expected (the rooms, the devices, the sensors)
+        got, want = rec.get('map') or {}, rec.get('map_want') or {}
+        for sec in ('rooms', 'lights', 'units', 'tvs', 'radar', 'thermometers'):
+            check(got.get(sec) == want.get(sec))
     for st, kinds in (g.get('log') or {}).items():
         for kd, want in kinds.items():
             evs = [d for s_, k_, d in (log or []) if s_ == st and k_ == kd]

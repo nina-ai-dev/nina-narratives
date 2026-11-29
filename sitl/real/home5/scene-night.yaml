@@ -1,6 +1,7 @@
 scenario: home5-scene-night
 about: 'Going to bed in the apartment: the night scene sweeps every light the map places, in any room (the hall spot is the kitchen device''s, placed in the hallway), and both recuperators go quiet.'
-world_map: home.map.json
+world_map: empty.map.json   # she discovers the home (sets: home.discover)
+sets: {home.discover: true}
 apartment: apartment.json
 house:
   states:
@@ -18,3 +19,4 @@ goal:
     light.floor_lamp: 'off'
     light.kitchen_ceiling_2: 'off'
     light.night_light: 'off'
+  map: home.map.json
