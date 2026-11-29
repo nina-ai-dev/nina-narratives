@@ -153,7 +153,15 @@ class Nina:
             dia[k] = {**dia.get(k, {}), **v} if isinstance(v, dict) else v
         (self.dir / 'dialogue.yaml').write_text(yaml.safe_dump(dia, sort_keys=False))
         self.out = open(self.dir / 'nina.log', 'a')   # a restart appends
-        env = {**os.environ, 'NINA_PLUGIN_CONFIG': str(self.dir / 'plugin-config')}   # her plugins' settings: never the machine's
+        # her plugins' settings, never the machine's; Home Assistant's address and token are its plugin's settings
+        # (nina-live, 2026-11-29: never nina.yaml's token): ha-sim's, as the person would enter them in its card
+        pc = self.dir / 'plugin-config' / 'home-assistant'
+        pc.mkdir(parents=True, exist_ok=True)
+        os.chmod(pc, 0o700)
+        (pc / 'config.yaml').write_text(yaml.safe_dump({'url': ha_url}))
+        (pc / 'token').write_text(token)
+        os.chmod(pc / 'token', 0o600)
+        env = {**os.environ, 'NINA_PLUGIN_CONFIG': str(self.dir / 'plugin-config')}
         self.p = subprocess.Popen([str(NINA), '-config', str(self.dir / 'nina.yaml')], stdout=self.out, stderr=subprocess.STDOUT, env=env)
         self.panel = 'http://127.0.0.1:%d' % self.port
         self.events = []
