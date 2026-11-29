@@ -9,6 +9,7 @@ consumers: [media]
 families:
   media:
     reads:
+    - tv_in
     - tv_on
     - tv_off
     - tv_ok

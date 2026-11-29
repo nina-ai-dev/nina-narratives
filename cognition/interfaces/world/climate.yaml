@@ -13,6 +13,9 @@ consumers: [comfort, air, situations]
 families:
   comfort:
     reads:
+    - unit_in
+    - has_unit
+    - no_unit
     - running
     - stopped
     - heater_on

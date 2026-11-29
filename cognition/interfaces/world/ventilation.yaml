@@ -25,6 +25,7 @@ consumers: [air, comfort, scenes]
 families:
   air:
     reads:
+    - unit_in
     - running
     - stopped
     - normal_mode

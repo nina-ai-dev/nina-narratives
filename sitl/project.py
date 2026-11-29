@@ -103,6 +103,17 @@ class Projector:
         for t, d in (state.get('TVs') or {}).items():
             r['tv_on(%s)' % t], r['tv_off(%s)' % t] = d['On'], not d['On']
             r['tv_ok(%s)' % t], r['tv_missing(%s)' % t] = d['OK'], not d['OK']
+        # the topology (home_world.llp's perception ports): where each device of the map is, every settle (a reading as
+        # any other: the rules read it with $ and never consume it); has_unit | no_unit for each room of the map
+        roles = lambda sec: [k for k in (self.m.get(sec) or {}) if not k.startswith('_')]
+        for kind, sec in (('light_in', 'lights'), ('unit_in', 'units'), ('tv_in', 'tvs')):
+            for d in roles(sec):
+                room = (self.m[sec][d] or {}).get('room')
+                if room:
+                    r['%s(%s,%s)' % (kind, d, room)] = True
+        with_unit = {(self.m['units'][u] or {}).get('room') for u in roles('units')}
+        for room in roles('rooms'):
+            r['has_unit(%s)' % room], r['no_unit(%s)' % room] = room in with_unit, room not in with_unit
         ir = bool(state.get('IRReady'))
         r['ir_ready'], r['ir_absent'] = ir, not ir
         return r, ev

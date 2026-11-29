@@ -15,6 +15,7 @@ consumers: [lights, scenes]
 families:
   lights:
     reads:
+    - light_in
     - light_lit
     - light_dark
     - light_ok

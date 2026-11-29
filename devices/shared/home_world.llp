@@ -8,6 +8,14 @@ include "home_map.llp".
 
 namespace home produce (dyn).
 
+% the topology: where each device is, readings the host keeps from the map every beat (perception ports, as a MiniHack
+% level's floor(cell)): light_in(l2, r1). Read with $, never consumed. has_unit | no_unit for each room the map has.
+pred light_in(light, room) : home.
+pred unit_in(unit, room) : home.
+pred tv_in(tv, room) : home.
+pred has_unit(room) : home.
+pred no_unit(room) : home.
+
 type scene {home night away}.
 bwd other(scene, scene).
 other(home, night).
