@@ -125,6 +125,9 @@ class Nina:
         # her own plugin store and WhatsApp store, never the machine's: on Pascal the default store holds the real
         # installed plugins (communication opens the real WhatsApp device), 2026-11-29
         core['plugin_store'] = str(self.dir / 'plugins')
+        # the home is the home-assistant plugin's (nina-ha-plugin binding/, 2026-11-29): listed from the stack, its
+        # config nina.yaml's hass: below (ha-sim's)
+        core['plugins'] = [{'name': 'home-assistant', 'path': str(STACK / 'nina-ha-plugin')}]
         core['whatsapp'] = {'enabled': False, 'store': str(self.dir / 'whatsapp.db')}
         core['radar'] = False
         core['mcp'] = []
