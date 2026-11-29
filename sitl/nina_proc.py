@@ -150,7 +150,8 @@ class Nina:
             dia[k] = {**dia.get(k, {}), **v} if isinstance(v, dict) else v
         (self.dir / 'dialogue.yaml').write_text(yaml.safe_dump(dia, sort_keys=False))
         self.out = open(self.dir / 'nina.log', 'a')   # a restart appends
-        self.p = subprocess.Popen([str(NINA), '-config', str(self.dir / 'nina.yaml')], stdout=self.out, stderr=subprocess.STDOUT)
+        env = {**os.environ, 'NINA_PLUGIN_CONFIG': str(self.dir / 'plugin-config')}   # her plugins' settings: never the machine's
+        self.p = subprocess.Popen([str(NINA), '-config', str(self.dir / 'nina.yaml')], stdout=self.out, stderr=subprocess.STDOUT, env=env)
         self.panel = 'http://127.0.0.1:%d' % self.port
         self.events = []
         self.cv = threading.Condition()
