@@ -1,0 +1,16 @@
+scenario: home5-start-quiet
+about: 'Her start is no mood change (2026-11-29, the user: "when you start Nina, the radio is always playing"): a mood set, the music stopped, she restarts: nothing plays and no light glows until asked.'
+world_map: empty.map.json   # she discovers the home (sets: home.discover)
+sets: {home.discover: true}
+apartment: apartment.json
+turns:
+- say: Make the home cozy, please.
+  after_s: 8
+- say: Stop the music.
+  after_s: 5
+- restart: true
+- wait: 20
+goal:
+  no_calls_after_restart:
+  - media_player.play_media
+  - script.alexa_quiet

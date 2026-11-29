@@ -1,0 +1,15 @@
+scenario: home5-stop-stale
+about: 'A station still playing from before her start (her rules have nothing on): "stop the music" stops it all the same (2026-11-29, the user: "the ■ is there, but it does not stop the music").'
+world_map: empty.map.json   # she discovers the home (sets: home.discover)
+sets: {home.discover: true}
+apartment: apartment.json
+house:
+  states:
+  - {entity_id: media_player.music_player_daemon, state: playing, attributes: {friendly_name: Music Player Daemon, media_title: Groove Salad}}
+turns:
+- do: music
+  arg: stop
+  after_s: 4
+goal:
+  calls:
+  - media_player.media_stop

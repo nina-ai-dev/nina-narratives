@@ -151,6 +151,7 @@ def run_one(sc_path, tag, sets=None, mcp=False, live=False):
     pump = Pump(ha, house)
     pump.start()
     turns = []
+    restart_c0 = None
     try:
         time.sleep(float(sc.get('settle_start_s', 6)))
         for t in sc.get('turns') or []:
@@ -176,6 +177,7 @@ def run_one(sc_path, tag, sets=None, mcp=False, live=False):
                 house.apply(t['set'])
                 ha.ctl({'set': t['set']})
             elif t.get('restart'):   # her process stopped and started again on the same log (memory across restarts)
+                restart_c0 = len(ha.calls)   # the calls from her restart on (goal no_calls_after_restart)
                 nina.close()
                 time.sleep(1)
                 nina = NP.Nina(ha.url, TOKEN, run, catalog=catalog, core_extra=extra, core_sets=sets)
@@ -195,7 +197,9 @@ def run_one(sc_path, tag, sets=None, mcp=False, live=False):
            'calls': ['%s.%s %s' % (c['domain'], c['service'], ' '.join(_ents(c))) for c in ha.calls],
            'call_data': [c for c in ha.calls],
            'states': house.states, 'lists': house.lists, 'events': house.events, 'effects': house.effects,
-           'stack': stack_commits(), 'sets': sets or {}, 'mcp': mcp}
+           'stack': stack_commits(), 'sets': sets or {}, 'mcp': mcp,
+           'calls_after_restart': None if restart_c0 is None else
+           ['%s.%s %s' % (c['domain'], c['service'], ' '.join(_ents(c))) for c in ha.calls[restart_c0:]]}
     if (sc.get('goal') or {}).get('map'):   # the map she discovered (home.discover: beside her log) and the one expected
         mine = run / 'home.map.json'
         rec['map'] = json.loads(mine.read_text()) if mine.exists() else None
@@ -300,6 +304,9 @@ def score(run):
     logged = [d.get('said', '') for _, _, st, kd, d in rows if st == 'dialog' and kd == 'reply_done' and isinstance(d, dict)]
     ok, n = _checks(rec['goal'], rec['calls'], [x for t in rec['turns'] for x in t['she_said']] + logged, rec, tasks=tasks,
                     log=[(st, kd, d) for _, _, st, kd, d in rows])
+    for p in (rec['goal'] or {}).get('no_calls_after_restart') or []:   # nothing of the kind from her restart on (her start is no mood change)
+        n += 1
+        ok += rec.get('calls_after_restart') is not None and not any(c.startswith(p) for c in rec['calls_after_restart'])
     out.update({
         'goal_met': int(ok == n), 'checks_ok': ok + turn_checks, 'checks_n': n + turn_n,
         'route_ok': route_ok, 'route_n': route_n,
