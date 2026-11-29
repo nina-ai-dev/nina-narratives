@@ -80,8 +80,6 @@ stage serve {
   resume_free [dyn] : video_ended * $audible -o ().
 
   % ── the home's mood, a level of the world (the scenes conclude it), expressed once per change (moodseen) ──
-  %% The home's mood at my start, {M}: noted; the music stays as it is.
-  mood_start [dyn] : $home_mood(yes, M) * moodseen(none) * realmood(M) -o moodseen(M).
   %% For a {M} mood: {O}.
   mood_play [dyn] : $home_mood(yes, M) * moodseen(X) * othermood(X, M) * idle * $mood_pick(M, O) -o moodseen(M) * active(O) * engage(O) * moody(M).
   %% The mood turns {M}: {O}.
