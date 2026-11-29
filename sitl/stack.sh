@@ -28,6 +28,7 @@ clone git@github.com:nina-ai-dev/nina-ha-integration.git acasa main   # the repo
 clone git@github.com:nina-ai-dev/nina-narratives.git nina-narratives main   # her rules: nina-live catalog/domains links into it (the redesign's step 2)
 clone git@github.com:nina-ai-dev/nina-ha-plugin.git nina-ha-plugin main         # her plugins: devices/<pkg> links into them
 clone git@github.com:nina-ai-dev/nina-google-plugin.git nina-google-plugin main
+clone git@github.com:nina-ai-dev/nina-communication-plugin.git nina-communication-plugin main
 clone git@github.com:metis-lang-dev/metis-lang.git perotheia-packages/metis-lang master
 clone git@github.com:metis-lang-dev/metis-loop.git perotheia-packages/metis-loop master
 clone git@github.com:metis-lang-dev/metis-agent.git perotheia-packages/metis-agent main
@@ -37,6 +38,7 @@ go 1.26.0
 use (
 	./nina-live
 	./nina-google-plugin
+	./nina-communication-plugin
 	./fsttm-live
 	./acasa
 )
