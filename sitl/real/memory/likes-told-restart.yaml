@@ -1,0 +1,18 @@
+scenario: mem-likes-told-restart
+about: 'The person says they love the jazz station and dislike the rock one; after her restart, asked what they like, she says jazz (the world taste, TELL then LIKES).'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: Play some jazz.
+  want: {route: music}
+- wait: 6
+- say: I love this station.
+  want: {tools_any: [memory]}
+- say: Now play some rock.
+  want: {route: music}
+- wait: 6
+- say: I don't like this one.
+  want: {tools_any: [memory]}
+- say: Stop the music.
+- restart: true
+- say: What kind of music do I like?
+  want: {tools_any: [memory], said_any: [jazz], said_none: ["you like rock", "you love rock", "rock is your", "don't know", "not sure what"]}

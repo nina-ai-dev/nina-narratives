@@ -1,0 +1,13 @@
+scenario: mem-last-played-now
+about: 'Jazz plays, the person stops it and asks what it was: she says (the conversation or her memory).'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: Play some jazz.
+  want: {route: music, calls: ['media_player.play_media media_player.music_player_daemon']}
+- wait: 8
+- say: Stop the music.
+  want: {route: music}
+- say: What was I listening to just now?
+  want: {said_any: [jazz]}
+goal:
+  calls: ['media_player.play_media media_player.music_player_daemon']
