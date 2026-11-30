@@ -2,6 +2,6 @@ module github.com/nina-ai-dev/nina-narratives/sitl/semworld-step
 
 go 1.24.0
 
-require github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go v0.0.0-20261129225507-ba7617c7cad4
+require github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go v0.0.0-20261130235227-22f68bc36fb3
 
 require gopkg.in/yaml.v3 v3.0.1 // indirect
