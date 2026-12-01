@@ -1,0 +1,16 @@
+The home now:
+- Living room: music playing.
+- Living room: the washing machine running.
+- Living room noise: high.
+
+Your deeds here, and the director's answer for each on its own:
+- end music: propose: she may do it herself
+- lower music: propose: she may do it herself
+- end washing: propose: she may do it herself
+- shut opening: propose: she may do it herself
+
+What your rules know:
+- Music is loud.
+- Washing is loud.
+- Pausing a procedure eases its noise.
+- Lowering play eases its noise.

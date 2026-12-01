@@ -1,0 +1,5 @@
+% noise high, no music here: nothing is lowered (silent)
+assert level_is(noise,here,high)
+assert option(lower,music)
+run 20
+state

@@ -1,0 +1,4 @@
+at(airing,here) 1
+did(begin,airing) 1
+level_is(humidity,here,fair) 1
+level_is(humidity,outside,fair) 1

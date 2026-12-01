@@ -1,0 +1,3 @@
+at(dehumidifying,here) 1
+did(begin,dehumidifying) 1
+level_is(humidity,here,fair) 1

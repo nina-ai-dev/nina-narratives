@@ -1,0 +1,5 @@
+% humid here, dehumidifying among the options: begun, humidity fair
+assert level_is(humidity,here,high)
+assert option(begin,dehumidifying)
+run 20
+state

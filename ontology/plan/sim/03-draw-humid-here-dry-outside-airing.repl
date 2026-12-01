@@ -1,0 +1,6 @@
+% humid here, fair outside, airing among the options: begun, humidity fair
+assert level_is(humidity,here,high)
+assert level_is(humidity,outside,fair)
+assert option(begin,airing)
+run 20
+state

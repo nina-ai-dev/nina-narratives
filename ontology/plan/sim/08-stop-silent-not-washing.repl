@@ -1,0 +1,5 @@
+% noise high, nothing washing: nothing is ended (silent)
+assert level_is(noise,here,high)
+assert option(end,washing)
+run 20
+state

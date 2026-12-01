@@ -1,0 +1,39 @@
+# What the metis shell's `plan` verb asks of this sandbox (metispy metis/lang/plan.py). Every name of Nina's
+# ontology the verb uses is here, none in the shell. A plan rule is known by its shape (it takes option(D,K) and
+# leaves did(D,K)), not by its name.
+
+self: nina                       # the role whose own steps are her ideas, not requests; the default role
+# held, weighed: a lasting deed is carried out when no rule speaks against it (the user, 2026-12-01). Never
+# "checked" or "safe": for 15 of the 17 lasting deeds no rule could speak against them.
+
+roles:                           # the default options: which rules say a role may do a deed on a class
+  - {rule: admit,         role: R,    deed: D, class: K}
+  - {rule: admit_lasting, role: R,    deed: D, class: K}
+  - {rule: own,           role: nina, deed: D, class: K}
+  - {rule: own_lasting,   role: nina, deed: D, class: K}
+
+asker: "asker({R})"              # who asks: every asker(..) is taken out, then exactly the planned role put in
+
+gate:                            # a step for another role: its request (agency: admit, admit_lasting, bar)
+  ask: "asked({D},{K})"
+  answers:                       # the first present wins
+    - ["turned_away({D},{K})", "turned away"]
+    - ["doubt({D},{K})",       "doubted: something speaks against it; a person is asked"]
+    - ["held({D},{K})",        "held: weighed, nothing speaks against it; it will be done"]
+    - ["go({D},{K})",          "go"]
+  none: "no answer: the deed is not marked on this class (declined)"
+
+own:                             # a step of her own: her idea (agency: own, own_lasting, own_barred)
+  ask: "idea({D},{K})"
+  answers:
+    - ["propose({D},{K})", "propose: she may do it herself"]
+    - ["suggest({D},{K})", "suggest: a person decides"]
+  none: "no answer: not hers to propose (declined)"
+
+causes:                          # a step that takes a cause away is rejected while another cause still holds
+  removes: [end, lower]          # the deeds that take a cause away
+  level: "level_is({Q},here,{L})"    # the level the step changes
+  ask: "why({Q},{L})"            # influence's "why is it so?" question, for one beat
+  other:                         # what it finds: another occurrence pushing it here or carried in; or it is so
+    - "cause({Q},{L},{C},{S})"   # where it comes from
+    - "carried({Q},{L},{S})"

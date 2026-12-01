@@ -1,0 +1,5 @@
+% cooking done, a meal among the options: the meal follows
+assert made(cooking)
+assert option(begin,meal)
+run 20
+state

@@ -1,0 +1,30 @@
+The home now:
+- Kitchen: cooking going on.
+- Kitchen temperature: high.
+- Outside temperature: fair.
+
+Your deeds here, and the director's answer for each on its own:
+- end cooking: propose: she may do it herself
+- begin airing: propose: she may do it herself
+- begin cooling: propose: she may do it herself
+- begin heating: propose: she may do it herself
+- shut opening: propose: she may do it herself
+
+What your rules know:
+- Cooking makes it hot.
+- Airing draws air in from outside.
+- Cooling makes it cooler.
+
+The plan verb's answer (imagined in a sandbox; nothing has been done):
+plan level_is(temperature,here,fair)  (as nina; options: end airing, end cleaning, end cooking, end cooling, end dehumidifying, end heating, end lighting, end music, end play, end shading, end viewing, end washing, begin cleaning, begin washing, begin cooking, begin airing, begin dehumidifying, begin shading, begin lighting, lower music, lower play, lower viewing, begin cooling, begin heating, add entry)
+  REACHABLE. Plan:
+    1. end cooking  — propose: she may do it herself
+     assumes, by her rules: End the cooking: what it pushes, temperature high, goes with it.
+  Alternative 1 (not ranked):
+    1. begin airing  — propose: she may do it herself
+     assumes, by her rules: Begin a airing: it brings temperature in from outside, where it is fair, better than high here.
+  Alternative 2 (not ranked):
+    1. begin cooling  — propose: she may do it herself
+     assumes, by her rules: Begin a cooling: it works against temperature being high here, whatever still pushes it.
+  (each answer is the gate's in the state that step would start from, imagined: the real gate is asked again when a step is really taken)
+  (alternatives, not ranked)

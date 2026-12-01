@@ -1,0 +1,4 @@
+% nothing cooked: no meal (silent)
+assert option(begin,meal)
+run 20
+state

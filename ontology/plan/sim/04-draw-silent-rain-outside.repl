@@ -1,0 +1,6 @@
+% humid here, humid outside too (rain): airing is not begun (silent)
+assert level_is(humidity,here,high)
+assert level_is(humidity,outside,high)
+assert option(begin,airing)
+run 20
+state

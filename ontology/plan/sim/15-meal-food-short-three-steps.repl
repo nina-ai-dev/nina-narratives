@@ -1,0 +1,8 @@
+% food short, a meal wanted: an entry, cooking, the meal; music is not needed
+assert short(food)
+assert option(add,entry)
+assert option(begin,cooking)
+assert option(begin,meal)
+assert option(begin,music)
+run 30
+state

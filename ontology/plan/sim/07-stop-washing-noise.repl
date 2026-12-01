@@ -1,0 +1,6 @@
+% washing here, noise high, end among the options: ended, noise fair
+assert at(washing,here)
+assert level_is(noise,here,high)
+assert option(end,washing)
+run 20
+state

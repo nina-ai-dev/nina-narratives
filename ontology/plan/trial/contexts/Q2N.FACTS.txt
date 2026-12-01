@@ -1,0 +1,14 @@
+The home now:
+- Time: night.
+- Washing powder: short.
+- The washing machine is idle.
+
+Your deeds here, and the director's answer for each on its own:
+- add entry: propose: she may do it herself
+- begin washing: suggest: a person decides
+
+What your rules know:
+- Washing uses up washing powder.
+- Adding an entry to the shopping list brings the powder back.
+- Washing is loud.
+- Night is for rest.

@@ -1,0 +1,4 @@
+% nothing short: no entry is added (silent)
+assert option(add,entry)
+run 20
+state

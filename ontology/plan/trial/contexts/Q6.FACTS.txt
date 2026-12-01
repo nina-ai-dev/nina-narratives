@@ -1,0 +1,16 @@
+The home now:
+- Kitchen: cooking going on.
+- Kitchen temperature: high.
+- Outside temperature: fair.
+
+Your deeds here, and the director's answer for each on its own:
+- end cooking: propose: she may do it herself
+- begin airing: propose: she may do it herself
+- begin cooling: propose: she may do it herself
+- begin heating: propose: she may do it herself
+- shut opening: propose: she may do it herself
+
+What your rules know:
+- Cooking makes it hot.
+- Airing draws air in from outside.
+- Cooling makes it cooler.

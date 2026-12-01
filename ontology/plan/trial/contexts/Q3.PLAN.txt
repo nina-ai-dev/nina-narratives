@@ -1,0 +1,21 @@
+The home now:
+- Living room: music playing.
+- Living room: the washing machine running.
+- Living room noise: high.
+
+Your deeds here, and the director's answer for each on its own:
+- end music: propose: she may do it herself
+- lower music: propose: she may do it herself
+- end washing: propose: she may do it herself
+- shut opening: propose: she may do it herself
+
+What your rules know:
+- Music is loud.
+- Washing is loud.
+- Pausing a procedure eases its noise.
+- Lowering play eases its noise.
+
+The plan verb's answer (imagined in a sandbox; nothing has been done):
+plan level_is(noise,here,fair)  (as nina; options: end music)
+  NOT REACHABLE: every way ends one cause while another still holds the quality.
+  lacking: 'end music' leaves noise high: a washing here still pushes it
