@@ -1,0 +1,17 @@
+# The timers and Nina's ontology together (ontology/joint.py says what a step is). What is expected is from the rules.
+# One slot is left free, so that which timer is taken is no choice. Nothing is noted (see bridge.yaml): going stays {}.
+steps:
+  - {say: "only one slot is free", world: ["-free(k2)", "-free(k3)", "-free(k4)", "-free(k5)", "-free(k6)"]}
+  - {say: "a guest may set a timer", ask: SET, as: guest, slots: {}, answer: go, rule: "set[T=k1]", ends: done, going: {}}
+  - {say: "no slot is free: the host says so", world: [+full]}
+  - {say: "so an alarm is refused", ask: ALARM, as: owner, slots: {}, answer: go, rule: set_full, ends: refused, going: {}}
+  - {say: "its time comes", world: ["-full", "+due(k1)"]}
+  - {say: "it rings with no request, and she is not told it ended", beat: true, rule: "ring[T=k1]", going: {}}
+  - {say: "a service is barred; the timers are never asked", ask: SET, as: service, slots: {}, answer: turned_away, rule: none, ends: none, going: {}}
+  - {say: "one that comes back", ask: REPEAT, as: owner, slots: {}, answer: go, rule: "every_set[T=k1]", ends: done, going: {}}
+  - {say: "its time comes", world: ["+due(k1)"]}
+  - {say: "it rings, and goes on", beat: true, rule: "ring_every[T=k1]", going: {}}
+  - {say: "a guest may cancel: the outcome is cancel_all's, and the cancel of each timer follows it", ask: CANCEL, as: guest, slots: {}, answer: go, rule: cancel_all, ends: done, going: {}}
+  - {say: "the host ends the clearing, and the slot is free again", world: [-clearing, "-free(k1)", "+free(k1)"]}
+  - {say: "a reminder for the night", ask: REMIND, as: owner, slots: {occasion: night}, answer: go, rule: "remind_set[S=night,T=k1]", ends: done, going: {}}
+  - {say: "what is set is a question: she is not asked", ask: QUERY, as: guest, slots: {}, answer: own, rule: query, ends: done, going: {}}

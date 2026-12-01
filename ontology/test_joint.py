@@ -73,6 +73,14 @@ def test_a_note_written_by_hand_is_held_to_the_rules_words_too():
     assert wrong({'say': 'x', 'tell': ['noted(begin,lighting)'], 'says': [], 'going': {'lighting': '1'}}) == ''
 
 
+def test_the_rule_is_the_one_that_made_the_outcome_and_not_the_last_that_fired():
+    j = joint.Joint(os.path.join(DEVICES, 'timers'))
+    assert j.act('cmd_timer')[1] == 'done'
+    fired, _ = j.domain.beat(['cmd_timers_off'])
+    assert fired[0] == 'cancel_all' and fired[-1].startswith('cancel[')   # the control: the last one is another
+    assert j.act('cmd_timers_off') == ('cancel_all', 'done')
+
+
 def test_what_is_not_there_is_not_taken_away_and_nothing_sent_is_not_shown():
     assert 'not there' in wrong({'say': 'x', 'world': ['-light_lit(l1)']})
     assert 'nothing was sent' in wrong({'say': 'x', 'shown': 'true'})

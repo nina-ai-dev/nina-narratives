@@ -29,13 +29,6 @@ music:
   STOP: [end, music]
   LOUDER: [raise, music]
   QUIETER: [lower, music]
-timers:
-  SET: [begin, timer]
-  ALARM: [begin, timer]
-  REPEAT: [begin, timer]
-  REMIND: [begin, timer]
-  CANCEL: [end, timer]
-  QUERY: reads
 agenda:
   EVENT: [add, appointment]
   TODO: [add, entry]

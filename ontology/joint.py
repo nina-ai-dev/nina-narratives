@@ -45,7 +45,7 @@ class Program:
     """One program, from its own #init lines on; its state goes on from one beat to the next."""
 
     def __init__(self, path):
-        self.path, self.state, self.atoms = Path(path).resolve(), Counter(), None
+        self.path, self.state, self.atoms, self.makes = Path(path).resolve(), Counter(), None, {}
         for a, n in re.findall(r'^#init (.+?)(?: (\d+))?\s*(?:%.*)?$', self.path.read_text(), re.M):
             self.state[a.replace(' ', '')] += int(n or 1)
 
@@ -55,7 +55,12 @@ class Program:
         if self.atoms is None:
             r = subprocess.run([METISC, '--wire', str(self.path)], capture_output=True, text=True, timeout=60,
                                env=dict(os.environ, METIS_CATALOG=str(self.path.parent)))
-            events = '\n'.join(x for x in r.stdout.splitlines() if x.startswith('E '))
+            lines = [x for x in r.stdout.splitlines() if x.startswith('E ')]
+            for x in lines:   # E n n n NAME ; c atoms used ; o atoms made ; p atoms read
+                head, *parts = x.split(' ; ')
+                made = [q[2:] for q in parts if q.startswith('o ')]
+                self.makes[head.split()[-1]] = set(made[0].split()[::2]) if made else set()
+            events = '\n'.join(lines)
             self.atoms = set(re.findall(r'(?<![\w\[])[a-z]\w*(?:\([^()]*\))?', events))
             if r.returncode or not events:
                 raise Failed('%s: no ground events' % self.path.name)
@@ -120,14 +125,19 @@ class Joint:
         return max(rows)[1]
 
     def act(self, command=None):
-        """One beat of the domain. → (the rule that ended the command, or the last that fired; done, refused or none)."""
+        """One beat of the domain. → (the rule that made the outcome, as the package's reply names it: others may fire
+        after it; with no outcome, the last that fired; done, refused or none)."""
         fired, st = self.domain.beat([command] if command else [])
         self.fired |= {f.split('[')[0] for f in fired}
         how = {self.ends[name(a)] for a in st if name(a) in self.ends}
         if len(how) > 1 or command and st[command]:
             raise Failed('%s: %s, and %d of it left' % (command, sorted(how), st[command]))
         self.domain.state = Counter({a: n for a, n in st.items() if name(a) not in self.ends})
-        return (fired[-1] if fired else 'none'), (how.pop() if how else 'none')
+        self.domain.known()
+        enders = [f for f in fired if any(name(a) in self.ends for a in self.domain.makes.get(f, ()))]
+        if bool(enders) != bool(how) or len(enders) > 1:
+            raise Failed('%s ended by %s, as %s' % (command, enders, sorted(how)))
+        return (enders or fired[-1:] or ['none'])[0], (how.pop() if how else 'none')
 
     def ask(self, s):
         """→ (the ontology's answer, the rule, how it ended)."""
