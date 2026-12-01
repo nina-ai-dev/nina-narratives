@@ -170,7 +170,7 @@ def activity():
         yield "a %s ends" % k, "activity", ["noted(end,%s)" % k, "going(%s)" % k], "going next_up", nxt
     users = lambda s: [c for c in K if any((j, s) in f("uses_up") for j in UP[c])]
     for s, c in itertools.product(K, K):
-        want = {"idea(add,%s)" % s, "wanted_for(%s,%s)" % (s, c)} if c in users(s) and applying("add", s) else set()
+        want = {"idea(add,entry)", "wanted_for(%s,%s)" % (s, c)} if c in users(s) and applying("add", "entry") else set()   # an entry on a list: nobody offers add on a supply
         yield "%s is short, a %s is coming" % (s, c), "activity", ["short(%s)" % s, "coming(%s)" % c], "idea wanted_for", want
     for s in K:
         for c, d in itertools.combinations(users(s), 2):
