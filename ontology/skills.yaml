@@ -22,13 +22,6 @@ scenes:
   AWAY: [set, scene]
   HOME: [set, scene]
   MOOD: [set, scene]
-music:
-  PLAY: [begin, music]
-  SOMETHING: [begin, music]
-  AGAIN: [begin, music]
-  STOP: [end, music]
-  LOUDER: [raise, music]
-  QUIETER: [lower, music]
 agenda:
   EVENT: [add, appointment]
   TODO: [add, entry]

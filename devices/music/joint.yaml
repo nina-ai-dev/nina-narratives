@@ -1,0 +1,17 @@
+# The music and Nina's ontology together (ontology/joint.py says what a step is). What is expected is from the rules.
+# Nothing is noted (see bridge.yaml): going stays {}.
+steps:
+  - {say: "louder with nothing playing is refused", ask: LOUDER, as: owner, slots: {}, answer: go, rule: vol_none, ends: refused, going: {}}
+  - {say: "so is stopping nothing", ask: STOP, as: owner, slots: {}, answer: go, rule: off_none, ends: refused, going: {}}
+  - {say: "a guest may start jazz; it is only sent", ask: PLAY, as: guest, slots: {genre: jazz}, answer: go, rule: "play[O=jazz]", ends: done, going: {}}
+  - {say: "rock instead is done too: a second begin of the one music, so done cannot be noted", ask: PLAY, as: owner, slots: {genre: rock}, answer: go, rule: "switch[O=rock,A=jazz]", ends: done, going: {}}
+  - {say: "softer", ask: QUIETER, as: guest, slots: {}, answer: go, rule: "down[O=rock]", ends: done, going: {}}
+  - {say: "louder", ask: LOUDER, as: owner, slots: {}, answer: go, rule: "up[O=rock]", ends: done, going: {}}
+  - {say: "a service is barred; the music is never asked", ask: STOP, as: service, slots: {}, answer: turned_away, rule: none, ends: none, going: {}}
+  - {say: "a video starts with its sound", world: [+video_started]}
+  - {say: "the radio gives way by itself, and she is told nothing", beat: true, rule: "yield[O=rock]", going: {}}
+  - {say: "the owner stops it", ask: STOP, as: owner, slots: {}, answer: go, rule: "off[O=rock]", ends: done, going: {}}
+  - {say: "the host knows what played here last, and what is the favourite", world: ["+last_here(jazz)", "+favourite(pop)"]}
+  - {say: "the usual again", ask: AGAIN, as: owner, slots: {}, answer: go, rule: "again[O=jazz]", ends: done, going: {}}
+  - {say: "and stopped", ask: STOP, as: guest, slots: {}, answer: go, rule: "off[O=jazz]", ends: done, going: {}}
+  - {say: "something: the taste chooses, and not the ontology", ask: SOMETHING, as: owner, slots: {}, answer: go, rule: "something[O=pop]", ends: done, going: {}}

@@ -1,0 +1,21 @@
+# The music in Nina's ontology's terms (ontology/PORTING.md). The taste stays the domain's own.
+# Nothing is noted yet, only "sent". A done verb is no proof that music began: PLAY while music plays is done too (the
+# rule switch), and noted again it would be two musics going. The radio's own state is what must tell it (confirms,
+# not settled). The music also stops with no request (away).
+plugin: music
+domain: music
+ontology: nina_ontology 2
+
+concepts:
+  music: {match: exact, class: music, labels: {en: {pref: music}, ro: {pref: muzică}}}
+  radio: {match: broad, class: music, labels: {en: {pref: radio, alt: [station]}, ro: {pref: radio, alt: [post]}}}
+
+# Three verbs begin music. A person names the verb; for her own proposal, one that names no kind is a SOMETHING (her
+# taste chooses), and one that names a kind a PLAY. AGAIN repeats a person's last choice: hers only if she says so.
+offers:
+  SOMETHING: {deed: begin, class: music}
+  PLAY:      {deed: begin, class: music, where: {genre: "*"}}
+  AGAIN:     {deed: begin, class: music, where: {repeat: last}}
+  STOP:      {deed: end, class: music}
+  LOUDER:    {deed: raise, class: music}
+  QUIETER:   {deed: lower, class: music}
