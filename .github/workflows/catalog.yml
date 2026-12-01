@@ -26,7 +26,7 @@ env:
   PIN_METIS_CATALOG: 22a418ba19344f999fa79ec2ccc92766f800ea0e
   PIN_METIS_LOOP: 7013647c3ef47c65dfd03b9d6942c0bae3d2ce58
   PIN_METIS_WORLDS: bae4d8ed38d1fafb394b6d445024194c7521655e
-  PIN_METIS_AGENT: 821e3c695e921885cd5ef20c775b9905625ba6eb
+  PIN_METIS_AGENT: 3f6a0e875f5e67cce1d4eb5b578fef0a8a56acac
 
 jobs:
   certify:
@@ -56,7 +56,12 @@ jobs:
         with: {python-version: '3.12'}
       - uses: actions/setup-go@v5
         with: {go-version-file: nina-narratives/sitl/semworld-step/go.mod, cache: false}
+      - name: metisc, kept between runs (by the pinned metis-lang)
+        id: metisc
+        uses: actions/cache@v4
+        with: {path: perotheia-packages/metis-lang/src/metisc, key: "metisc-ubuntu-24.04-${{ env.PIN_METIS_LANG }}"}
       - name: metisc (OCaml, stdlib only)
+        if: steps.metisc.outputs.cache-hit != 'true'   # installing OCaml took 24 minutes on 2026-12-01
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ocaml-nox
           make -s -C perotheia-packages/metis-lang/src metisc
