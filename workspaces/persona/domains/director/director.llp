@@ -1,0 +1,32 @@
+% director: the persona alone, with no plugin's domain. Its domains are her own; a plugin's are not linked here.
+% The planner is active throughout and is the one the person is with at the start: her temperament, for now.
+catalog director 1.
+provenance text "the persona's own director: the person's intents to her own domains" "2026-12-01".
+include "../director_domain.llp".
+% level 1 of her ontology (../../ontology): what there is, what does what to what, who may do what. Its rules run
+% in the director's act stage; its questions and readings come from the semantic world.
+include "../../../../ontology/ontology.llp".
+
+type domain {timers music habits temperament escalate}.
+type kind {ask_timers ask_music ask_habits ask_temperament ask_escalate}.
+
+specialist(timers).
+specialist(music).
+specialist(habits).
+planner(temperament).
+specialist(escalate).
+% the person's intents, one kind per card (iface/home.llp): the director wakes and forwards them; its
+% attention is then the card the person last spoke to.
+handles(timers, ask_timers).
+handles(music, ask_music).
+handles(habits, ask_habits).
+handles(temperament, ask_temperament).
+handles(escalate, ask_escalate).
+
+#init fresh 1
+#init inactive(timers) 1
+#init inactive(music) 1
+#init inactive(habits) 1
+#init active(temperament) 1
+#init attention(temperament) 1
+#init inactive(escalate) 1

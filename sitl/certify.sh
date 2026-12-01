@@ -25,7 +25,7 @@ fail=0
 
 # 1. The deployed images. workspaces/home and workspaces/office are left out: their compositions predate
 #    today's metisc (link-places: their members' domain files are not beside them), their goldens stale.
-IMAGES="devices workspaces/live/domains"
+IMAGES="devices workspaces/live/domains workspaces/persona/domains"
 : > "$W/images"
 for d in $IMAGES; do
   want=$(cat "$ROOT/$d/image.golden")

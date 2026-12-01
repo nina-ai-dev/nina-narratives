@@ -1,0 +1,14 @@
+% What may be asked for again (habits: "again", "the usual"), by domain: an include of habits.llp, the composition's own.
+catalog again 1.
+provenance text "what may be asked for again, and what may not" "2026-12-01".
+repeatable(lights).
+repeatable(air).
+repeatable(media).
+repeatable(scenes).
+repeatable(comfort).
+repeatable(timers).
+repeatable(music).
+repeatable(glow).
+once(agenda).
+once(habits).
+once(temperament).     % a moment of the conversation is not repeated

@@ -1,0 +1,11 @@
+# The persona alone: her own domains under her own director, with her ontology, and no plugin's domain (the user,
+# 2026-12-01: "docker is nina persona. plugins can be installed later"). Her domains' sources are devices/'s (links).
+name: persona
+capacity: shared/home_map.llp
+interfaces: [iface/home.llp]
+specialists: [timers, music, habits, temperament, escalate]
+direct: director
+planner: temperament
+response: 2
+world: {out: [ask_timers, ask_music, ask_habits, ask_temperament, ask_escalate], in: []}
+person: [ask_timers, ask_music, ask_habits, ask_temperament, ask_escalate]

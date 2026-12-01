@@ -17,17 +17,7 @@ type habits_act {habits}.
 
 bwd repeatable(domain).
 bwd once(domain).
-repeatable(lights).
-repeatable(air).
-repeatable(media).
-repeatable(scenes).
-repeatable(comfort).
-repeatable(timers).
-repeatable(music).
-repeatable(glow).
-once(agenda).
-once(habits).
-once(temperament).     % a moment of the conversation is not repeated
+include "../shared/again.llp".   % which domains: each composition says, for the domains it has
 
 pred cmd_repeat : home.          % "again" (the person's words: the payload)
 pred cmd_usual : home.           % "the usual"
