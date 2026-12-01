@@ -14,7 +14,7 @@ What your rules know:
 - Night is for rest.
 
 The plan verb's answer (imagined in a sandbox; nothing has been done):
-plan made(washing)
+plan made(washing)  (as nina; options: add entry, begin washing)
   REACHABLE. Plan:
     1. add entry  — propose: she may do it herself
     2. begin washing  — suggest: a person decides

@@ -9,6 +9,6 @@ What your rules know:
 - Airing draws air in from outside.
 
 The plan verb's answer (imagined in a sandbox; nothing has been done):
-plan restored(settings)
+plan restored(settings)  (as nina; options: end airing, end cleaning, end cooking, end cooling, end dehumidifying, end heating, end lighting, end music, end play, end shading, end viewing, end washing, begin cleaning, begin washing, begin cooking, begin airing, begin dehumidifying, begin shading, begin lighting, lower music, lower play, lower viewing, begin cooling, begin heating, add entry)
   NOT REACHABLE from here within 30 steps.
   lacking: no effect rule makes restored(settings): it cannot be planned for in these terms

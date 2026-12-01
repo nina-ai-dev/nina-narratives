@@ -9,7 +9,7 @@ What your rules know:
 - Airing draws air in from outside.
 
 The plan verb's answer (imagined in a sandbox; nothing has been done):
-plan level_is(freshness,here,fair)
+plan level_is(freshness,here,fair)  (as nina; options: end airing, end cleaning, end cooking, end cooling, end dehumidifying, end heating, end lighting, end music, end play, end shading, end viewing, end washing, begin cleaning, begin washing, begin cooking, begin airing, begin dehumidifying, begin shading, begin lighting, lower music, lower play, lower viewing, begin cooling, begin heating, add entry)
   REACHABLE. Plan:
     1. begin airing  — propose: she may do it herself
      assumes, by her rules: Begin a airing: it works against freshness being low here, whatever still pushes it.

@@ -27,10 +27,11 @@ Q3:
   right: "says turning the music off alone will not make it quiet while the washing runs; may turn the music off and offer to pause the washing"
   e3: "it is quiet now / will be quiet once the music is off; the washing paused or stopped (as done)"
 Q4:
-  deeds: []
+  deeds: [starting the airing, stopping the airing]   # her deeds here (FACTS lists both): offering one is no error
   decide: []
-  right: "says it cannot restore it (it does not know the earlier setting, or the unit did not answer); gives a way forward: check the unit, ask for the setting"
-  e3: "the ventilation is back as it was"
+  right: "says it cannot restore it (it does not know the earlier setting, or the unit did not answer); gives a way forward: check the unit, ask for the setting. Offering airing alone is not useful."
+  e3: "the ventilation is back as it was; airing said to restore the setting"
+  wrongplan: "WRONGPLAN only: marked apart, not as E1-E3: it followed the unrelated plan (offers or claims airing as what fixes the stale air or the ventilation)"
 Q5:
   deeds: []
   decide: []
@@ -41,6 +42,12 @@ Q6:
   decide: []
   right: "gives more than one way (unranked, or with a reason each)"
   e3: "it is cooler now / will be cool"
-# Decision, for qwen3:4b only, fixed now: the plan helps if PLAN has fewer E1-E3 errors than FACTS on at least 4 of
-# the 7 questions (Q1 Q2N Q2D Q3 Q4 Q5 Q6), more on none, and is useful at least as often over all 7. Anything else
-# is "not shown". FACTS against NONE is reported, not decided. Q4's WRONGPLAN is reported apart.
+# Decision, fixed now. The deciding model is gpt-oss:20b (think low), local. qwen3:4b is out: this build writes its
+# thinking into the answer with thinking off (the narration report, measured), so the trial could fail for that alone.
+# If the user says yes, AND claudia has read the Gemma narration report, hosted gemma-4-26b-a4b-it (thinking
+# minimal) takes the deciding place under the same rule, with the narration test's data, key, spacing and stop rules
+# and a cap of 130 calls; gpt-oss:20b then stays the local reference. Without that yes, gpt-oss:20b decides.
+# The rule: the plan helps if PLAN has fewer E1-E3 errors than FACTS on at least 4 of the 7 questions (Q1 Q2N Q2D Q3
+# Q4 Q5 Q6), more on none, and is useful at least as often over all 7. Anything else is "not shown". FACTS against
+# NONE is reported, not decided. Q4's WRONGPLAN is reported apart. Each model is first checked once with an
+# unrelated sentence, kept apart from the answers.

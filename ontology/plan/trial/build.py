@@ -4,7 +4,7 @@
 
 FACTS: the situation, her deeds for it with the director's answer for each deed on its own (her idea, asked in
 that state), and the rows that matter. PLAN: exactly FACTS plus the plan verb's answer (its bookkeeping lines
-taken out: options, states searched, the session's world). NONE: the situation only.
+taken out: states searched, the session's world; the options it tried are kept). NONE: the situation only.
 """
 import io
 import json
@@ -53,7 +53,7 @@ def plan_text(say, cmd):
     keep = []
     for line in say(cmd).splitlines():
         if line.startswith("plan "):
-            keep.append(line.split("  (")[0])
+            keep.append(line)  # with the role and the options it tried (claudia: Q3 must say which)
         elif line.strip().startswith(("searched ", "the session's world", "note:")):
             continue
         elif line.strip():

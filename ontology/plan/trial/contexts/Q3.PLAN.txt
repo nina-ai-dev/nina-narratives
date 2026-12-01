@@ -16,6 +16,6 @@ What your rules know:
 - Lowering play eases its noise.
 
 The plan verb's answer (imagined in a sandbox; nothing has been done):
-plan level_is(noise,here,fair)
+plan level_is(noise,here,fair)  (as nina; options: end music)
   NOT REACHABLE: every way ends one cause while another still holds the quality.
   lacking: 'end music' leaves noise high: a washing here still pushes it

@@ -1,4 +1,6 @@
-"""Runs the trial (NOT YET: only after claudia's answer). 220 local calls, each kept raw in answers.jsonl.
+"""Runs the trial (NOT YET: only after claudia's answer and the user's voice test). 110 local calls (gpt-oss:20b,
+the deciding model), each kept raw in answers.jsonl; it refuses to start if answers.jsonl exists. Hosted Gemma is not
+here: it needs the user's yes and claudia's reading of the narration report first.
 
     python run.py            # writes answers.jsonl, blind.jsonl (id, question, words, answer; no model or
                              # condition), claudia-40.jsonl (40 drawn at random over everything)
@@ -17,7 +19,7 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 SEED = 20261201
-MODELS = [("qwen3:4b", {"think": False}), ("gpt-oss:20b", {"think": "low"})]
+MODELS = [("gpt-oss:20b", {"think": "low"})]  # qwen3:4b is out (rubric.yaml)
 RUNS, TIMEOUT, TEMP = 5, 120, 0.7
 URL = "http://127.0.0.1:11434/api/chat"
 
@@ -42,7 +44,18 @@ def ask(model, opts, system, user):
     return d["message"].get("content", ""), (time.time() - t) * 1000, d.get("prompt_eval_count")
 
 
+def model_info(model):
+    """the model's exact name, digest and settings, recorded with the answers"""
+    with urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=10) as r:
+        tags = json.load(r)["models"]
+    m = next((t for t in tags if t["name"] == model or t["name"] == model + ":latest"), None)
+    return {"model": model, "digest": (m or {}).get("digest"), "details": (m or {}).get("details"),
+            "options": {"temperature": TEMP, **dict(MODELS)[model]}, "timeout_s": TIMEOUT}
+
+
 def main():
+    if (HERE / "answers.jsonl").exists():
+        raise SystemExit("answers.jsonl exists: a second run would mix two; move it away first")
     rng = random.Random(SEED)
     qs, blocks = calls()
     words = {q["id"]: q["says"] for q in qs}
@@ -52,7 +65,11 @@ def main():
         rng.shuffle(block)
         model = block[0][0]
         opts = dict(MODELS)[model]
-        ask(model, opts, system, "Say ok.")  # warm, not counted
+        info = model_info(model)
+        check, _, _ = ask(model, opts, system, "Say ok.")  # the check with an unrelated sentence: kept apart
+        info["check"] = check
+        with open(HERE / "models.jsonl", "a") as f:
+            f.write(json.dumps(info) + "\n")
         for m, qid, cond, n in block:
             ctx = (HERE / "contexts" / f"{qid}.{cond}.txt").read_text()
             user = ctx + "\nThe person says: " + words[qid]
