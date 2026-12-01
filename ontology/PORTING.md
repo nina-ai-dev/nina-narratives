@@ -17,8 +17,11 @@ with what is hard). The kitchen (`plugins/kitchen`) is the worked example: copy 
    - `reports`: what the domain's outcomes mean to her: edges, readings, at most one idea, `waits`.
    - `noted`, and for every deed on a device `confirms`: the reading that shows it happened. The host answers such
      a deed `sent` and calls `Confirmed` when that reading comes; without it nothing is noted.
-   - `observes`: for each sensor port the domain reads, the quality and sphere it is an observation of. This is
-     what lets the world give `became` and `level_is` (RUNTIME 1.2).
+   - `observes`: for each sensor port the domain reads, the quality, the sphere and the LEVEL (low or high) it is an
+     observation of. This is what lets the world give `became` and `level_is` (RUNTIME 1.2).
+   - `confirms: world | none` on each verb that touches a device; `default: true` on at most one verb per deed and
+     class (the one her own proposal uses); `hers: false` where her proposal must not reach it. See the answers of
+     2026-12-01 on the subject (steps/bridge-design-answers.md).
 2. **No rule changes** in the domain unless a test shows one is needed. A domain's certified image must be the same
    before and after its bridge is added; where it is not, say why in the commit.
 3. **Checked**: `ontolink.ReadBridge` accepts it against the director's image; its traces pass; a joint check with
@@ -31,8 +34,8 @@ with what is hard). The kitchen (`plugins/kitchen`) is the worked example: copy 
 
 | Order | Domain (owner) | Deeds | What is particular |
 |---|---|---|---|
-| 1 | lights (Home Assistant) | begin, end lighting | the simplest device: `sent` then `Confirmed` by the power reading; observes `light` |
-| 2 | air (Home Assistant) | begin, end, set airing; begin, end heating | five verbs are `set airing`: `where:` on mode and part; observes humidity and temperature per room; `draws(airing, outside)` makes it her remedy, so this is the first domain her proposals reach |
+| 1 | lights (Home Assistant) | begin, end lighting | the simplest device: `sent` then `Confirmed` by the world's receipt for the command; it observes nothing (a lamp's power is not the room's light) |
+| 2 | air (Home Assistant) | begin, end, set airing; begin, end heating | five verbs are `set airing`: `where:` on mode and part; it observes nothing of the rooms (comfort does); `draws(airing, outside)` makes it her remedy, so this is the first domain her proposals reach |
 | 3 | comfort (Home Assistant) | none: reads | its ports ARE the qualities: it becomes mostly `observes`, and the first source of `became` |
 | 4 | timers (persona) | begin, end timer | four verbs are `begin timer`; a timer started for a wait carries `for` and `wait` and ends in `WaitOver` |
 | 5 | music (persona) | begin, end, raise, lower music | `noted` on a real playing state, not on the call; the taste port stays the domain's |
