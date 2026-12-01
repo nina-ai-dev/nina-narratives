@@ -95,8 +95,12 @@ class Joint:
         self.ends = self.intent.get('outcomes') or {}
         self.sent, self.fired = [], set()
 
-    def tell(self, atoms):
-        odd = [a for a in atoms if a not in self.onto.known()]
+    def note(self, dk):
+        """An act that happened: the link notes any, also a set, which no rule uses."""
+        self.tell(['noted' + dk], own=True)
+
+    def tell(self, atoms, own=False):
+        odd = [] if own else [a for a in atoms if a not in self.onto.known()]
         if odd:
             raise Failed('%s: no atom any rule of the ontology uses' % odd)
         fired, st = self.onto.beat(atoms)
@@ -141,7 +145,7 @@ class Joint:
         rule, end = self.act(self.command(verb, s.get('slots') or {}))
         if end == 'done':
             if verb in (self.b.get('noted') or {}):
-                self.tell(['noted' + dk])
+                self.note(dk)
             else:
                 self.sent.append(dk)
         return answer, rule, end
@@ -177,7 +181,7 @@ class Joint:
             if not self.sent:
                 wrong.append('nothing was sent')
             elif s['shown'] == 'true':
-                self.tell(['noted' + self.sent.pop()])
+                self.note(self.sent.pop())
             else:
                 self.sent.pop()
         elif kinds == ['beat']:

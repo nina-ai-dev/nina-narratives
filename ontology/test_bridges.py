@@ -49,6 +49,8 @@ def test_the_lights_bridge_is_right(tables):
     (lambda b: b['observes'].update(illuminance={'quality': 'light', 'sphere': 'here'}), 'does not read that port'),
     (lambda b: b['observes']['present'].update(quality='mode'), 'no quality'),
     (lambda b: b['observes']['present'].update(sphere='upstairs'), 'no quality and sphere'),
+    (lambda b: b['observes']['present'].pop('level'), 'what a true reading means'),
+    (lambda b: b['observes']['present'].update(level='cold'), 'what a true reading means'),
     (lambda b: b.update(reports={'x': {'edges': ['switched(l1)']}}), 'no atom of hers'),
 ])
 def test_each_mistake_is_found(tables, edit, says):
@@ -64,7 +66,7 @@ def test_a_devices_own_state_is_no_measure_even_where_it_is_read(tables, monkeyp
             d['beliefs']['lit_b'] = {'port': 'light_on'}
         return d
     monkeypatch.setattr(bridges, 'words', reads_light_on)
-    got = wrong(tables, lambda b: b['observes'].update(light_on={'quality': 'light', 'sphere': 'here'}))
+    got = wrong(tables, lambda b: b['observes'].update(light_on={'quality': 'light', 'sphere': 'here', 'level': 'high'}))
     assert got == ["observes light_on: a device's own state is no measure of a quality"]
 
 

@@ -66,6 +66,12 @@ def test_an_atom_nothing_would_read_is_wrong(atom):
     assert wrong({'say': 'x', 'world': ['+light_missing(l1)']}) == ''
 
 
+def test_a_note_written_by_hand_is_held_to_the_rules_words_too():
+    for atom in ('noted(begin,lihgting)', 'noted(set,lighting)'):
+        assert 'no atom any rule of the ontology' in wrong({'say': 'x', 'tell': [atom], 'says': []})
+    assert wrong({'say': 'x', 'tell': ['noted(begin,lighting)'], 'says': [], 'going': {'lighting': '1'}}) == ''
+
+
 def test_what_is_not_there_is_not_taken_away_and_nothing_sent_is_not_shown():
     assert 'not there' in wrong({'say': 'x', 'world': ['-light_lit(l1)']})
     assert 'nothing was sent' in wrong({'say': 'x', 'shown': 'true'})

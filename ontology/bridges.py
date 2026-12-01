@@ -65,6 +65,8 @@ def check(dom, b, folder, got, classes, preds, qualities, spheres, speaks):
             why.append('observes %s: the domain does not read that port (it reads %s)' % (port, sorted(reads)))
         if o.get('quality') not in qualities or o.get('sphere') not in spheres:
             why.append('observes %s: %s %s is no quality and sphere of hers' % (port, o.get('quality'), o.get('sphere')))
+        elif o.get('level') not in ('low', 'high'):   # out_cold: true is LOW; left out, frost would be told as heat
+            why.append('observes %s: level says what a true reading means, low or high' % port)
         elif port in ('on', 'unit_on', 'light_on', 'tv_on', 'reachable'):
             why.append('observes %s: a device\'s own state is no measure of a quality' % port)
     for r, m in (b.get('reports') or {}).items():

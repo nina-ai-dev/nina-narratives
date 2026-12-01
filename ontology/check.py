@@ -246,7 +246,7 @@ def main():
                             bridges.names(src, "quality"), bridges.names(src, "sphere"), speaks)
         bad |= bool(why)
         print(f"  {dom:12} bridge.yaml: " + ("WRONG: " + "; ".join(why) if why else "ok; observes " + (", ".join(
-            f"{o['quality']} {o['sphere']} ({p})" for p, o in (b.get("observes") or {}).items()) or "nothing")))
+            f"{o['quality']} {o['sphere']} {o['level']} ({p})" for p, o in (b.get("observes") or {}).items()) or "nothing")))
 
     print("\n== 5. size")
     for extra in (0, 44, 132):

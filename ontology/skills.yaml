@@ -11,16 +11,6 @@ glow:
   OFF: [end, lighting]
   BRIGHTER: [raise, lighting]
   DIMMER: [lower, lighting]
-air:
-  ON: [begin, airing]
-  OFF: [end, airing]
-  NIGHT: [set, airing]
-  BOOST: [set, airing]
-  NORMAL: [set, airing]
-  HEAT_ON: [begin, heating]
-  HEAT_OFF: [end, heating]
-  WINTER_ON: [set, airing]
-  WINTER_OFF: [set, airing]
 media:
   ON: [begin, viewing]
   OFF: [end, viewing]
