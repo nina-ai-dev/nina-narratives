@@ -5,8 +5,10 @@
 %   did(D, K)     the deed is a step of the plan
 %   have(S)       a supply that is there
 %   made(K)       an occurrence of the class has been carried through
+% Ending or lowering one cause makes nothing fair while another cause still holds it: LLP cannot say "no other
+% cause", so the plan verb checks that (plan.yaml: causes) before it takes such a step.
 % Derived from the ontology's own tables: against (remedy: a function pushing the quality the other way),
-% draws and carries (remedy, qualities), pushing (influence), using and precedes (activity), applies (activity).
+% draws, carries and easing (remedy, qualities), pushing (influence), using and precedes (activity), applies (activity).
 % needs: classes qualities activity influence remedy
 catalog onto_plan 1.
 namespace plan produce (dyn).
@@ -16,15 +18,16 @@ pred have(class) : plan.
 pred made(class) : plan.
 
 stage act {
-  %% Begin a {K}: it works against {Q} being {L} here.
+  %% Begin a {K}: it works against {Q} being {L} here, whatever still pushes it.
   fix [dyn] : option(begin, K) * applying(begin, K) * against(K, Q, L) * level_is(Q, here, L)
     -o level_is(Q, here, fair) * at(K, here) * did(begin, K).
   %% Begin a {K}: it brings {Q} in from {S}, where it is {M}, better than {L} here.
   % better: L has an opposite X (it is high or low) and M is neither L nor X (it is fair)
   draw [dyn] : option(begin, K) * applying(begin, K) * draws(K, S) * carries(Q, S, here) * $level_is(Q, S, M)
     * level_is(Q, here, L) * opp(L, X) * L <> M * X <> M -o level_is(Q, here, M) * at(K, here) * did(begin, K).
-  %% Lower the {K}: what it pushes, {Q} {L}, eases here; it goes on.
-  lower [dyn] : option(lower, K) * applying(lower, K) * $at(K, here) * pushing(K, Q, L) * level_is(Q, here, L)
+  %% Lower the {K}: lowering it eases {Q}, which it pushes {L}; it goes on.
+  lower [dyn] : option(lower, K) * applying(lower, K) * easing(lower, K, Q) * $at(K, here) * pushing(K, Q, L)
+    * level_is(Q, here, L)
     -o level_is(Q, here, fair) * did(lower, K).
   %% End the {K}: what it pushes, {Q} {L}, goes with it.
   stop [dyn] : option(end, K) * applying(end, K) * at(K, here) * pushing(K, Q, L) * level_is(Q, here, L)
