@@ -1,0 +1,94 @@
+"""Every joint.yaml passes, and the check finds what is wrong: in a step, in a bridge, and in itself."""
+import copy
+import os
+import sys
+
+import pytest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import bridges  # noqa: E402
+import joint  # noqa: E402
+
+DEVICES = os.path.join(HERE, '..', 'devices')
+LIGHTS = os.path.join(DEVICES, 'lights')
+ALL = sorted(d for d in os.listdir(DEVICES) if os.path.isfile(os.path.join(DEVICES, d, 'joint.yaml')))
+
+
+@pytest.mark.parametrize('domain', ALL)
+def test_the_domain_and_the_ontology_together(domain):
+    out, j = joint.run(os.path.join(DEVICES, domain))
+    assert out and [x for x in out if x[1]] == []
+    said = {s['ask'] for s in bridges.words(os.path.join(DEVICES, domain, 'joint.yaml'))['steps'] if 'ask' in s}
+    assert said >= set(j.b.get('offers') or {}), 'a verb it offers is never asked'
+
+
+def test_every_ported_domain_with_deeds_has_one():
+    assert [d for d, b in bridges.of(DEVICES).items() if b.get('offers') and d not in ALL] == []
+
+
+ON = {'say': 'on', 'ask': 'ON', 'as': 'owner', 'slots': {'device': 'l1'}, 'answer': 'go', 'rule': 'light_on[L=l1]', 'ends': 'done', 'going': {}}
+
+
+def wrong(*steps):
+    return '; '.join(w for _, ws in joint.run(LIGHTS, [copy.deepcopy(s) for s in steps])[0] for w in ws)
+
+
+def test_the_right_step_is_right():
+    assert wrong(ON) == ''
+
+
+@pytest.mark.parametrize('change, says', [
+    ({'answer': 'held'}, 'answer go'),
+    ({'as': 'service'}, 'answer turned_away'),
+    ({'as': 'burglar'}, 'no atom any rule of the ontology'),
+    ({'rule': 'light_on[L=l2]'}, 'rule light_on[L=l1]'),
+    ({'slots': {'device': 'l2'}}, 'rule light_on[L=l2]'),
+    ({'slots': {}}, 'no command of ON'),
+    ({'ends': 'refused'}, 'ends done'),
+    ({'going': {'lighting': '1'}}, 'going {}'),
+    ({'ask': 'DIM'}, 'no verb of the bridge'),
+    ({'nswer': 'go'}, 'the step itself'),
+    ({'beat': 'true'}, 'the step itself'),
+])
+def test_a_wrong_step_is_found(change, says):
+    assert says in wrong({**ON, **change}), wrong({**ON, **change})
+
+
+@pytest.mark.parametrize('gone', ['answer', 'rule', 'ends'])
+def test_a_step_that_leaves_something_out_is_wrong(gone):
+    assert 'does not say its ' + gone in wrong({k: v for k, v in ON.items() if k != gone})
+
+
+@pytest.mark.parametrize('atom', ['+of_lights(r2)', '+light_lit(l99)', '+lihgt_lit(l1)', 'light_lit(l1)'])
+def test_an_atom_nothing_would_read_is_wrong(atom):
+    assert 'no atom any rule of the domain' in wrong({'say': 'x', 'world': [atom]})
+    assert wrong({'say': 'x', 'world': ['+light_missing(l1)']}) == ''
+
+
+def test_what_is_not_there_is_not_taken_away_and_nothing_sent_is_not_shown():
+    assert 'not there' in wrong({'say': 'x', 'world': ['-light_lit(l1)']})
+    assert 'nothing was sent' in wrong({'say': 'x', 'shown': 'true'})
+
+
+def test_only_a_reading_makes_it_known():
+    for shown, going in (('true', {'lighting': '1'}), ('false', {})):
+        assert wrong(ON, {'say': 'reading', 'shown': shown, 'going': going}) == ''
+    assert 'going' in wrong(ON, {'say': 'reading', 'shown': 'false', 'going': {'lighting': '1'}})
+
+
+def test_a_bridge_with_its_verbs_crossed_is_found(monkeypatch):
+    real = bridges.words
+
+    def crossed(path):
+        d = real(path)
+        if str(path).endswith('bridge.yaml'):
+            d['offers']['ON'], d['offers']['OFF'] = d['offers']['OFF'], d['offers']['ON']
+        return d
+    monkeypatch.setattr(bridges, 'words', crossed)
+    assert 'going' in wrong(ON, {'say': 'reading', 'shown': 'true', 'going': {'lighting': '1'}})
+
+
+def test_a_program_that_does_not_answer_is_a_failure_and_not_silence(monkeypatch):
+    monkeypatch.setattr(joint, 'METISC', '/bin/false')
+    assert 'FAILED' in wrong({**ON, 'answer': 'none', 'rule': 'none', 'ends': 'none'})
