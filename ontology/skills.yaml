@@ -11,11 +11,6 @@ glow:
   OFF: [end, lighting]
   BRIGHTER: [raise, lighting]
   DIMMER: [lower, lighting]
-scenes:
-  NIGHT: [set, scene]
-  AWAY: [set, scene]
-  HOME: [set, scene]
-  MOOD: [set, scene]
 agenda:
   EVENT: [add, appointment]
   TODO: [add, entry]
