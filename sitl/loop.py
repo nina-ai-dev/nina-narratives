@@ -34,6 +34,7 @@ from scope import audience, check_paths, grant_floor, local_event
 from monitors import Monitors
 from person_sim import Person  # noqa: E402
 from project import Projector  # noqa: E402
+from ontology_feed import Feed  # noqa: E402
 
 WORLD_KINDS = {'ha_state', 'feed_down', 'command', 'conclude', 'settle', 'strain'}
 
@@ -189,6 +190,13 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None):
                   'scenario': sc, 'seed': seed, 'image': live.image.hash}
         log.write(json.dumps(header) + '\n')
         world = World(base / sc['world_map'], readers, log)
+        onto = None                                    # her ontology's feed (RUNTIME step 1): off unless the scenario says
+        if sc.get('ontology'):
+            program = ws / comp['direct'] / mans[comp['direct']]['program']
+            if 'ontology.llp"' not in program.read_text():
+                raise ValueError('ontology: %s does not include it' % comp['direct'])
+            onto = Feed(program, ws, lambda rec: log.write(json.dumps({'ontology': rec, 'k': k}, sort_keys=True) + '\n'), seed)
+        counts_of = lambda n: dict(live.agents.agents[n].repl.counts)
         try:
             t = 0.0
             while t <= horizon:
@@ -234,6 +242,8 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None):
                 for n, h in hosts.items():
                     want, evs = proj.for_member(n, fams, dev_edges)
                     h.give(t, want, lines.get(n) or [], evs + beat_edges.get(n, []))
+                for p in person_cmds if onto else ():       # the copy, at the input: the ontology hears of it first
+                    onto.open.append((k, onto.ask(p['member'], p['atom'], p.get('origin', 'voice'))))
                 for i, p in enumerate(person_cmds):
                     live.agents.agents[p['member']].host.submit('%s:%d:say%d' % (run_id, k, i), p['atom'])
                 says += [dict(p, k=k) for p in person_cmds]
@@ -261,7 +271,11 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None):
                     dos = h.handed(dict(ag.repl.counts)) if ag is not None else []
                     if dos and not live.take(n, dos, by='world'):
                         raise RuntimeError('%s did not take its world lines at beat %d: %s' % (n, k, dos))
+                if onto:
+                    onto.before(counts_of)
                 live.tick()
+                if onto:
+                    onto.after(k, counts_of)
                 feed.tick(k)
                 for n, h in sorted(hosts.items()):
                     for _, rule, args in h.drain():
@@ -354,12 +368,16 @@ if __name__ == '__main__':
     group.add_argument('--replay', metavar='EVENTS')
     ap.add_argument('--seed', type=int)
     ap.add_argument('--out')
+    ap.add_argument('--ontology', action='store_true', help='feed her ontology (it only watches): kept in the log, so a replay does too')
     a = ap.parse_args()
     if a.replay:
         print(json.dumps(replay(a.replay), indent=2))
         sys.exit(0)
     t0 = time.time()
-    s = run(a.scenario, a.seed, a.out)
+    sc = yaml.safe_load(Path(a.scenario).read_text())
+    if a.ontology:
+        sc['ontology'] = True
+    s = run(a.scenario, a.seed, a.out, scenario=sc if a.ontology else None)
     print(json.dumps({k: s[k] for k in ('run', 'commands', 'findings', 'expect', 'world_hash')}, indent=1))
     print('%.1fs' % (time.time() - t0), file=sys.stderr)
     sys.exit(0 if all(e['met'] for e in s['expect']) else 1)

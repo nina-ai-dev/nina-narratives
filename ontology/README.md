@@ -39,6 +39,15 @@ in the metis shell (metispy). Level 1 of it runs in the home director (`devices/
 A new trace: write the script (`assert` what the world gives, `run 40`, `retract` what the host would take back
 between beats, end with `state`), run `ontology/pysim.py --update <domain>`, read the `.out` it wrote, commit both.
 
+## Fed at runtime (RUNTIME.md)
+
+Step 1 is in the SITL, off by default (`sitl/ontology_feed.py`): `ontology: true` in a scenario, or `sitl/run.sh
+SCENARIO --ontology`. It only watches: each person's request is asked of the director's own program, and what was done
+is noted. What it decides is in the run's log (`"ontology"`); acts, commands and world are the same as with it off, and
+a replay is too. Permissions are open (a security ontology will have them): the real origin is logged, not asked.
+Only one of the 37 baseline scenarios runs a director that includes the ontology (b01-c02-ventilation), so "the 37 are
+the same" says that nothing else broke, not that the ontology works.
+
 ## Rules of the house
 
 - A notion is defined in one domain. A domain that needs it lists the owner under `% needs:` and never repeats it.
