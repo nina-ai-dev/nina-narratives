@@ -12,7 +12,7 @@ Python and is the reference; where this text and that script differ, the script 
 | Atom | Kind | Who gives it | From what exists today |
 |---|---|---|---|
 | `asked(deed, class)`, `asker(role)` | request, reading | the host, at the intent route (portlink `Ask`, metishome's gate) | the routed call's domain and verb, through `ontology/skills.yaml` or the plugin's `bridge.yaml` |
-| `noted(deed, class)` | edge | the host, when the call ended done (portlink `Done`) | the call's final outcome |
+| `noted(deed, class)` | edge | the host, when the deed HAPPENED: `Done(confirmed)`, or for a device `Confirmed` | a call's outcome says only that a command was sent; for a device the reading that confirms it is what happened (nina-lead, step 1: a unit that never starts must not be remembered as going on) |
 | `became(quality, sphere, level)` | edge | the semantic world | a level port crossing a threshold (comfort's damp, chill and heat; presence) |
 | `level_is(quality, sphere, level)` | reading | the semantic world | the same ports' current level; `outside` from the weather feed or an outdoor sensor |
 | `at(class, sphere)` | reading | the semantic world | its register of what goes on (1.3) |
@@ -57,6 +57,20 @@ The world keeps one row for each occurrence: class, room, since when, from which
    `going(..)`, which is the ontology's own memory and must be in the director's snapshot.
 4. A director that errors is a failure, not an answer: every act of that beat fails with `director_failed`.
 
+### 1.4b One question to the composition's own director
+
+Anything that decides uses the composition's own director, never a second copy of it (the user, 2026-12-01).
+- Go: `DirectorLoop.Question(atoms, keep)` and `Tick.Question` (metis-agent branch `ontolink`). The atoms go in as
+  world lines of one director beat that is no arrival; the trace rows give what was consumed and produced; what is
+  left is returned and retracted in a second beat, except what `keep` names (`going(..)`). No effect of the beat is
+  applied, so attention, the queue and the outcome are untouched. It runs through `Ops.Beat`, like any beat, so it
+  is journaled (`tick-question`) and replayed as one. Tested with a fake `Ops`; NOT yet against a live tick.
+- `pkg/ontolink` takes a `Director` with one method, `Question(atoms...)`. `MemberDirector` is the director of a
+  built image on its own runtime (the tests); the tick's is a four-line adapter still to write.
+- Python (`metis_agent.service.Live`, the SITL): the same shape is needed: world lines into the director's
+  session, a beat, the trace's produce and consume, a retracting beat. `live.take` refuses the director today
+  because it has no host; give it one whose only input is a question.
+
 ### 1.5 What is done with what it concludes
 
 | Conclusion | The host |
@@ -86,9 +100,11 @@ speaker identification. Tasks lose every deed but `add` under today's rows: deci
 2. metis-worlds: the register (1.3) for `noted` and device states; `at`, `became`, `level_is` for humidity and
    temperature. Then `joined`; then weather and calendar (`outside`, `ahead`, `coming`); then `differ`.
 3. Acting on `propose` and `suggest` (1.5), in the SITL first.
-4. portlink speaks deeds and classes: `ReadVocab` from `ontology/*/facts.llp`, `allowed` from the director's ground
-   `admit*` events (variables R, D, K), marks from `milding` and `lastingly` instead of the bridge's `effects`,
-   `skills.yaml` and `bridge.yaml` as the bridges. Its 41 tests are rewritten against `plugins/kitchen`.
+4. DONE (claudia): `pkg/ontolink` on metis-agent branch `ontolink`: the link in deeds and classes, on one
+   director. `Ask`, `Confirm` (a person's yes to a doubted deed: that ticket only, for two minutes, for a role
+   that may ask it), `Done` (`confirmed`, `sent`, anything else), `Confirmed`, `Tell`, `WaitOver`, `NextSlot`.
+   Tables and marks come from the director's image; bridges are `bridge.yaml` and `skills.yaml`. 14 tests.
+   `pkg/portlink` stays until the gate has moved; what each of its tests checks is mapped in the handback.
 5. metishome's gate calls `Ask` and `Done`.
 
 ## 2. The scenarios

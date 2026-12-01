@@ -65,6 +65,6 @@ stage act {
   follow_on [dyn] : over(K) * precedes(K, N) -o next_up(N).
   %% What the {K} waited on is over: it can go on.
   wait_over [dyn] : over_for(K) * $going(K) * applying(resume, K) -o idea(resume, K).
-  %% A {C} is coming and the {S} is short: more is wanted.
-  restock [dyn] : short(S) * $coming(C) * using(C, S) * applying(add, S) -o idea(add, S) * wanted_for(S, C).
+  %% A {C} is coming and the {S} is short: an entry for it is wanted on a list (which list, and the item, are the frame's).
+  restock [dyn] : short(S) * $coming(C) * using(C, S) * applying(add, entry) -o idea(add, entry) * wanted_for(S, C).
 }

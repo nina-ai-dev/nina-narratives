@@ -133,7 +133,7 @@ def evening():
     print("\n== 2. an evening, across the two programs")
     l = Link()
     how, done, said = l.ask("owner", "COOK", ["lacking_some"], ["part(day)"])
-    say(how == "held, nothing against it" and not done and "propose(add,food)" in said, "the owner asks to cook, an ingredient is missing: refused, and she proposes to add it to the list", ", ".join(said))
+    say(how == "held, nothing against it" and not done and "propose(add,entry)" in said, "the owner asks to cook, an ingredient is missing: refused, and she proposes to add it to the list", ", ".join(said))
     how, done, said = l.ask("guest", "STOP")
     say(how == "not carried out" or how == "held, nothing against it" and not done, "a guest asks to stop what is not under way: nothing happens", how)
     how, done, said = l.ask("owner", "COOK", ["laid_out", "supplies"], ["part(day)"])
