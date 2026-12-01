@@ -1,0 +1,6 @@
+because(cooking,humidity,high) 1
+cause(humidity,high,cooking,here) 1
+idea(begin,dehumidifying) 1
+want(draw,humidity,high,cooking,here) 1
+want(ease,humidity,high,cooking,here) 1
+why(humidity,high) 1

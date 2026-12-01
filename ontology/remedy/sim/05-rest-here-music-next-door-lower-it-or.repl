@@ -1,0 +1,4 @@
+% rest here, music next door: lower it, or shut
+assert joined(rest,music,beside)
+run 40
+state

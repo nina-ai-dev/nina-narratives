@@ -1,0 +1,4 @@
+% NOTHING: a supply does not go on
+assert noted(begin,food)
+run 40
+state

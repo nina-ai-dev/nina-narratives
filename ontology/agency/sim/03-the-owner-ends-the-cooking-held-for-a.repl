@@ -1,0 +1,5 @@
+% the owner ends the cooking: held for a second look
+assert asked(end,cooking)
+assert asker(owner)
+run 40
+state

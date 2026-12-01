@@ -1,0 +1,4 @@
+% NOTHING: loud here (nobody asks why by itself)
+assert became(noise,here,high)
+run 40
+state

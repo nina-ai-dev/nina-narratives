@@ -1,0 +1,5 @@
+% NOTHING: everybody leaves the music
+assert became(presence,here,low)
+assert at(music,here)
+run 40
+state

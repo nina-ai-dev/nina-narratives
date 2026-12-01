@@ -1,0 +1,7 @@
+% the music ends: nothing usually follows
+assert noted(begin,music)
+run 40
+% the host takes back what the last beat left (all but what the ontology keeps)
+assert noted(end,music)
+run 40
+state

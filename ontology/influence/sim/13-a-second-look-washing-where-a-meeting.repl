@@ -1,0 +1,5 @@
+% a second look: washing where a meeting goes on
+assert weigh(begin,washing)
+assert at(meeting,here)
+run 40
+state

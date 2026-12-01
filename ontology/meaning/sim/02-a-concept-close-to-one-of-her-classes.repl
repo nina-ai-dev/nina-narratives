@@ -1,0 +1,4 @@
+% a concept close to one of her classes
+assert heard(close,cooking)
+run 40
+state

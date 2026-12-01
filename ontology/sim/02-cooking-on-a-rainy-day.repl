@@ -1,0 +1,10 @@
+% cooking on a rainy day
+assert noted(begin,cooking)
+run 40
+% the host takes back what the last beat left (all but what the ontology keeps)
+assert became(humidity,here,high)
+assert at(cooking,here)
+assert at(rain,outside)
+assert level_is(humidity,outside,high)
+run 40
+state

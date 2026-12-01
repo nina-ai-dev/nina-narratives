@@ -1,0 +1,67 @@
+% ontology/influence: what an occurrence does to a quality and what it cannot bear, and so: why something is so,
+% which two occurrences clash, what to expect, and what speaks against a deed.
+% Sources merged: SOSA/SAREF (acting on a property), Wikidata "has effect" and "has cause" (as a relation kind only),
+% PROV-O (the reason is kept with the conclusion), schema.org (an event to come).
+% Weather is nothing special: a phenomenon is an occurrence outside, and what it pushes there travels in.
+% In a beat with a question each reading is spent on one explanation, so every cause comes out; each cause asks for
+% every way of helping (want), which ontology/remedy answers.
+% needs: classes qualities activity
+catalog onto_influence 2.
+types (class quality level sphere deed daypart).
+bwd pushes(class, quality, level).        % while it goes on, it drives the quality towards the level, where it is
+bwd minds(class, quality, level).         % while it goes on, the quality at that level is bad for it
+bwd pushing(class, quality, level).
+bwd minding(class, quality, level).
+bwd flaw_push(class, quality).            % it pushes one quality both ways
+bwd flaw_self(class, quality, level).     % it makes what it cannot bear
+
+pushing(K, Q, L) :- within(K, J), pushes(J, Q, L).
+minding(K, Q, L) :- within(K, J), minds(J, Q, L).
+flaw_push(K, Q) :- pushing(K, Q, L), pushing(K, Q, M), opposite(L, M).
+flaw_self(K, Q, L) :- pushing(K, Q, L), minding(K, Q, L).
+
+namespace influence produce (dyn).
+type way {oppose draw ease shut_out}.
+pred at(class, sphere) : influence.                  % a reading: such an occurrence goes on in that sphere
+pred joined(class, class, sphere) : influence.       % an edge: a C here and a D in that sphere now go on together
+pred ahead(class, sphere) : influence.               % an edge: a D is newly planned or foretold in that sphere
+pred cause(quality, level, class, sphere) : influence.     % an explanation: the occurrence, and where it goes on
+pred carried(quality, level, sphere) : influence.          % an explanation: it is so in that sphere, and travels in
+pred want(way, quality, level, class, sphere) : influence. % inside a beat: one way of helping, still to be tried
+pred want_from(way, quality, level, sphere) : influence.
+pred foreseen(class, class, quality, level) : influence.   % a warning: the D to come will be bad for the C
+pred because(class, quality, level) : influence.           % the reason kept with an idea or a doubt
+pred because_from(sphere, quality, level) : influence.
+
+stage act {
+  % ── why is it so? ──
+  %% {Q} is {L} here: a {C} is going on here.
+  local [dyn] : $why(Q, L) * at(C, here) * pushing(C, Q, L)
+    -o cause(Q, L, C, here) * want(oppose, Q, L, C, here) * want(draw, Q, L, C, here) * want(ease, Q, L, C, here).
+  %% {Q} is {L} here: a {C} is going on {S}.
+  far [dyn] : $why(Q, L) * at(C, S) * pushing(C, Q, L) * carries(Q, S, here)
+    -o cause(Q, L, C, S) * want(oppose, Q, L, C, S) * want(shut_out, Q, L, C, S) * want(ease, Q, L, C, S).
+  %% {Q} is {L} here: it is {L} {S} too.
+  through [dyn] : $why(Q, L) * level_is(Q, S, L) * carries(Q, S, here)
+    -o carried(Q, L, S) * want_from(oppose, Q, L, S) * want_from(shut_out, Q, L, S).
+
+  % ── two occurrences: one makes what the other cannot bear ──
+  %% The {D} is bad for the {C}.
+  clash [dyn] : joined(C, D, here) * minding(C, Q, L) * pushing(D, Q, L)
+    -o cause(Q, L, D, here) * want(oppose, Q, L, D, here) * want(ease, Q, L, D, here).
+  %% The {D} {S} is bad for the {C} here.
+  clash_far [dyn] : joined(C, D, S) * carries(Q, S, here) * minding(C, Q, L) * pushing(D, Q, L)
+    -o cause(Q, L, D, S) * want(oppose, Q, L, D, S) * want(shut_out, Q, L, D, S) * want(ease, Q, L, D, S).
+
+  % ── what is coming ──
+  %% A {D} is coming, and it will be bad for the {C}.
+  foresee [dyn] : ahead(D, here) * $at(C, here) * minding(C, Q, L) * pushing(D, Q, L) -o foreseen(C, D, Q, L).
+  %% A {D} is coming {S}, and it will be bad for the {C} here.
+  foresee_far [dyn] : ahead(D, S) * carries(Q, S, here) * $at(C, here) * minding(C, Q, L) * pushing(D, Q, L) -o foreseen(C, D, Q, L).
+
+  % ── a deed that waits for a second look ──
+  %% {D} a {K} would be bad for the {R} going on here.
+  object [dyn] : weigh(D, K) * drives(D) * $at(R, here) * pushing(K, Q, L) * minding(R, Q, L) -o doubt(D, K) * because(K, Q, L).
+  %% {D} a {K} would be bad for the {R} this part of the day is for.
+  object_usual [dyn] : weigh(D, K) * drives(D) * $part(P) * expects(P, R) * pushing(K, Q, L) * minding(R, Q, L) -o doubt(D, K) * because(K, Q, L).
+}

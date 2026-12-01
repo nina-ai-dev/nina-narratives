@@ -1,0 +1,4 @@
+became(presence,here,low) 1
+because(cooking,presence,low) 1
+going(cooking) 1
+propose(pause,cooking) 1

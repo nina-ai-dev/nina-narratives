@@ -1,0 +1,4 @@
+% a habit against anything loses
+assert differ(assumed,inferred)
+run 40
+state

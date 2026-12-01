@@ -1,0 +1,5 @@
+% everybody leaves the cooking: pause it
+assert became(presence,here,low)
+assert at(cooking,here)
+run 40
+state

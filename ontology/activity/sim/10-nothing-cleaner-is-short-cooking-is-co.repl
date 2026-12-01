@@ -1,0 +1,5 @@
+% NOTHING: cleaner is short, cooking is coming
+assert short(cleaner)
+assert coming(cooking)
+run 40
+state

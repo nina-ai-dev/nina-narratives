@@ -1,0 +1,5 @@
+% a second look: washing at night
+assert weigh(begin,washing)
+assert part(night)
+run 40
+state

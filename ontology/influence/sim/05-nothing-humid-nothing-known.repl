@@ -1,0 +1,4 @@
+% NOTHING: humid, nothing known
+assert why(humidity,high)
+run 40
+state

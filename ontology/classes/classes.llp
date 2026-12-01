@@ -1,0 +1,23 @@
+% ontology/classes: what there is. One tree of classes, and which can never be the same thing.
+% Sources merged: schema.org's type tree, Wikidata "subclass of", SKOS (as a warning: only a strict "is a" goes here).
+% (The type is "class" because the director already calls the messages it routes "kind".)
+% There are no individuals here and never will be: rooms, lamps and people are the semantic world's.
+% needs: -
+catalog onto_classes 1.
+types (class).
+bwd is_a(class, class).            % one step up: every K is a J
+bwd disjoint(class, class).        % nothing is both (stated once, either way round)
+bwd within(class, class).          % a class, and everything above it
+bwd apart(class, class).
+bwd never(class, class).           % no thing is of both kinds: they lie under kinds that are disjoint
+bwd flaw_cycle(class).            % a class above itself
+bwd flaw_class(class, class, class). % a class under two kinds that are disjoint
+
+within(X, X) :- is_a(X, Y).
+within(X, X) :- is_a(Y, X).
+within(X, Z) :- is_a(X, Y), within(Y, Z).
+apart(A, B) :- disjoint(A, B).
+apart(A, B) :- disjoint(B, A).
+never(X, Y) :- within(X, A), within(Y, B), apart(A, B).
+flaw_cycle(K) :- is_a(K, J), within(J, K).
+flaw_class(K, A, B) :- within(K, A), within(K, B), disjoint(A, B).

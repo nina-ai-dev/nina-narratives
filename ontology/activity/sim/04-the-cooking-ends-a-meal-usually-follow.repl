@@ -1,0 +1,7 @@
+% the cooking ends: a meal usually follows
+assert noted(begin,cooking)
+run 40
+% the host takes back what the last beat left (all but what the ontology keeps)
+assert noted(end,cooking)
+run 40
+state

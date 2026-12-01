@@ -1,0 +1,4 @@
+% rest begins, music next door
+assert joined(rest,music,beside)
+run 40
+state

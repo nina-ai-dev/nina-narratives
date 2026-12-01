@@ -1,0 +1,5 @@
+% a storm is foretold, somebody sleeps
+assert ahead(storm,outside)
+assert at(sleep,here)
+run 40
+state

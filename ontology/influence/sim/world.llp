@@ -1,0 +1,13 @@
+% The influence domain alone, with only what it needs. Load it with `metis ontology/influence/sim/world.llp`, or run the
+% trace scripts beside it (ontology/pysim.py). Edit the includes when the domain's needs change.
+catalog onto_influence_sim 1.
+layers (dyn).
+stages (act).
+include "../../classes/classes.llp".
+include "../../classes/facts.llp".
+include "../../qualities/qualities.llp".
+include "../../qualities/facts.llp".
+include "../../activity/activity.llp".
+include "../../activity/facts.llp".
+include "../../influence/influence.llp".
+include "../../influence/facts.llp".

@@ -1,0 +1,6 @@
+% NOTHING: a second look: washing by day, cooking going on
+assert weigh(begin,washing)
+assert part(day)
+assert at(cooking,here)
+run 40
+state

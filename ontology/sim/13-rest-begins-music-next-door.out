@@ -1,0 +1,5 @@
+because(music,noise,high) 2
+cause(noise,high,music,beside) 1
+propose(lower,music) 1
+propose(shut,opening) 1
+want(oppose,noise,high,music,beside) 1

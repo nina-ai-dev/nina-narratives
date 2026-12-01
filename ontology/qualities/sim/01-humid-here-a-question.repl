@@ -1,0 +1,4 @@
+% humid here: a question
+assert became(humidity,here,high)
+run 40
+state

@@ -1,0 +1,4 @@
+% the same, named the other way round
+assert differ(forecast,sensed)
+run 40
+state

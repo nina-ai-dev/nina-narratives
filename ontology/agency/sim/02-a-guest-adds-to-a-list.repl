@@ -1,0 +1,5 @@
+% a guest adds to a list
+assert asked(add,food)
+assert asker(guest)
+run 40
+state

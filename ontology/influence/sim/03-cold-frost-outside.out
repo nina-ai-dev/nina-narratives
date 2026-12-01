@@ -1,0 +1,5 @@
+cause(temperature,low,frost,outside) 1
+want(ease,temperature,low,frost,outside) 1
+want(oppose,temperature,low,frost,outside) 1
+want(shut_out,temperature,low,frost,outside) 1
+why(temperature,low) 1

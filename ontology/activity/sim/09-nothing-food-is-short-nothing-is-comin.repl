@@ -1,0 +1,4 @@
+% NOTHING: food is short, nothing is coming
+assert short(food)
+run 40
+state

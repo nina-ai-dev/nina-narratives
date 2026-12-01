@@ -1,0 +1,7 @@
+% humid, cooking here, rain outside: airing does not help
+assert why(humidity,high)
+assert at(cooking,here)
+assert at(rain,outside)
+assert level_is(humidity,outside,high)
+run 40
+state

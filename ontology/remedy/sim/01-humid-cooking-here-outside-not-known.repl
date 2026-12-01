@@ -1,0 +1,5 @@
+% humid, cooking here, outside not known
+assert why(humidity,high)
+assert at(cooking,here)
+run 40
+state

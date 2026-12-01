@@ -5,6 +5,9 @@
 catalog director 1.
 provenance text "the home's director: a scene's wishes to the lights, the air and the media" "2026-11-24".
 include "../director_domain.llp".
+% level 1 of her ontology (../../ontology): what there is, what does what to what, who may do what. Its rules run
+% in the director's act stage; its questions and readings come from the semantic world.
+include "../../ontology/ontology.llp".
 
 type domain {lights air media comfort scenes timers agenda music habits glow temperament escalate}.
 type kind {ask_lights ask_air ask_media ask_comfort ask_scenes ask_timers ask_agenda ask_music ask_habits ask_glow ask_temperament ask_escalate}.

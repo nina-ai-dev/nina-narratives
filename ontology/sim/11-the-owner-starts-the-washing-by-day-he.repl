@@ -1,0 +1,6 @@
+% the owner starts the washing by day: held, nothing against it
+assert asked(begin,washing)
+assert asker(owner)
+assert part(day)
+run 40
+state

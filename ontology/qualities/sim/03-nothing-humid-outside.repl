@@ -1,0 +1,4 @@
+% NOTHING: humid outside
+assert became(humidity,outside,high)
+run 40
+state

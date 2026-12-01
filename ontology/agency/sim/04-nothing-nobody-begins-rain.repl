@@ -1,0 +1,5 @@
+% NOTHING: nobody begins rain
+assert asked(begin,rain)
+assert asker(owner)
+run 40
+state

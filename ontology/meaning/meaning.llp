@@ -1,0 +1,23 @@
+% ontology/meaning: how a word or a concept from outside (a plugin, a model, a person) is tied to one of her classes.
+% Sources merged: SKOS (exact, broad, narrow, close, related; preferred and alternative labels), and nothing else.
+% The policy is ours: only a concept that IS the class, or lies wholly under it, may be reasoned about as that class.
+% needs: classes
+catalog onto_meaning 1.
+types (match class).
+bwd binds(match).                 % the concept may be reasoned about as the class
+bwd hints(match).                 % it only helps to hear a word
+bwd flaw_match(match).            % binds and only hints
+
+flaw_match(M) :- binds(M), hints(M).
+
+namespace meaning produce (dyn).
+pred heard(match, class) : meaning.    % an edge: something outside was matched to a class
+pred means(class) : meaning.           % reason about it as that class
+pred hint(class) : meaning.            % a hint for the model only
+
+stage act {
+  %% It is a {K}.
+  bind [dyn] : heard(M, K) * binds(M) -o means(K).
+  %% It has to do with a {K}.
+  only_hint [dyn] : heard(M, K) * hints(M) -o hint(K).
+}

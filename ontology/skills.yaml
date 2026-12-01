@@ -1,0 +1,60 @@
+# Nina's existing skills, in the ontology's terms: for each domain of the home composition, each verb of its
+# intent.yaml as a deed on a class. ontology/check.py checks it: every verb is here; every deed applies to its class
+# and is marked mild or lasting. A domain that only answers questions says `reads`; one that repeats an earlier
+# request says `replays` (the repeated request is checked as itself).
+# This is the alignment only. Nothing at runtime reads it yet: the host that turns a routed request into
+# asked(deed, class) for the director, and a done one into noted(deed, class), is the next step.
+lights:
+  ON: [begin, lighting]
+  OFF: [end, lighting]
+glow:
+  COLOUR: [set, lighting]
+  SOMETHING: [begin, lighting]
+  AGAIN: [begin, lighting]
+  OFF: [end, lighting]
+  BRIGHTER: [raise, lighting]
+  DIMMER: [lower, lighting]
+air:
+  ON: [begin, airing]
+  OFF: [end, airing]
+  NIGHT: [set, airing]
+  BOOST: [set, airing]
+  NORMAL: [set, airing]
+  HEAT_ON: [begin, heating]
+  HEAT_OFF: [end, heating]
+  WINTER_ON: [set, airing]
+  WINTER_OFF: [set, airing]
+media:
+  ON: [begin, viewing]
+  OFF: [end, viewing]
+  LOUDER: [raise, viewing]
+  QUIETER: [lower, viewing]
+  IR: [set, viewing]
+scenes:
+  NIGHT: [set, scene]
+  AWAY: [set, scene]
+  HOME: [set, scene]
+  MOOD: [set, scene]
+music:
+  PLAY: [begin, music]
+  SOMETHING: [begin, music]
+  AGAIN: [begin, music]
+  STOP: [end, music]
+  LOUDER: [raise, music]
+  QUIETER: [lower, music]
+timers:
+  SET: [begin, timer]
+  ALARM: [begin, timer]
+  REPEAT: [begin, timer]
+  REMIND: [begin, timer]
+  CANCEL: [end, timer]
+  QUERY: reads
+agenda:
+  EVENT: [add, appointment]
+  TODO: [add, entry]
+  REMOVE: [remove, entry]
+escalate:
+  ESCALATE: [begin, task]
+comfort: reads
+temperament: reads
+habits: replays

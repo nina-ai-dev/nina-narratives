@@ -1,0 +1,4 @@
+% an inference and a report disagree: unsure
+assert differ(inferred,reported)
+run 40
+state

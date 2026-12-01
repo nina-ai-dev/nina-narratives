@@ -1,0 +1,75 @@
+% ontology/activity: what can be done to a class; an occurrence coming, going on, over and waiting; what usually
+% follows what; what a part of the day is for; what an occurrence uses up.
+% Sources merged: schema.org Action (potentialAction; the stages potential, active, completed), HowToSupply
+% ("consumed") and schedules; PROV-O (an activity started or ended by a trigger); SAREF (commands, as deeds on a
+% function, not on a device; a thing consumes a commodity); OWL-Time (before, transitive; of Allen's thirteen
+% relations the rules keep three: coming, going on, over). No clock: the semantic world compares times.
+% needs: classes
+catalog onto_activity 2.
+types (class deed daypart).
+% deeds
+bwd applies(deed, class).         % the deed makes sense on the class
+bwd applying(deed, class).
+bwd drives(deed).                 % a deed that sets its class going, and so brings what the class does
+bwd undoes(deed, deed).           % stated once
+bwd mild(deed, class).            % marked: easily taken back
+bwd lasting(deed, class).         % marked: not taken back; such a deed waits for a second look
+bwd milding(deed, class).
+bwd lastingly(deed, class).
+% order, habit, supplies
+bwd precedes(class, class).       % one step: usually the first, then the second
+bwd ahead_of(class, class).
+bwd expects(daypart, class).      % in that part of the day, take such an occurrence to be going on
+bwd uses_up(class, class).        % an occurrence of the first class consumes a supply of the second
+bwd using(class, class).
+bwd flaw_mark(deed, class).       % marked both ways
+bwd flaw_undo(deed).              % a deed that undoes itself
+bwd flaw_order(class).            % a class that comes before itself
+bwd flaw_supply(class, class).    % what is used up is of a class that is never a supply
+bwd flaw_user(class, class).      % what uses it up is of a class that is never an occurrence
+
+applying(D, K) :- within(K, J), applies(D, J).
+milding(D, K) :- within(K, J), mild(D, J).
+lastingly(D, K) :- within(K, J), lasting(D, J).
+ahead_of(X, Y) :- precedes(X, Y).
+ahead_of(X, Z) :- precedes(X, Y), ahead_of(Y, Z).
+using(K, S) :- within(K, J), uses_up(J, S).
+flaw_mark(D, K) :- milding(D, K), lastingly(D, K).
+flaw_undo(D) :- undoes(D, D).
+flaw_order(K) :- ahead_of(K, K).
+flaw_supply(K, S) :- uses_up(K, S), never(S, supply).
+flaw_user(K, S) :- uses_up(K, S), never(K, occurrence).
+
+namespace activity produce (dyn).
+pred noted(deed, class) : activity.    % an edge: it was done (only what happened is noted)
+pred going(class) : activity.          % one token for each occurrence begun and not ended
+pred over(class) : activity.           % inside a beat: one is over
+pred next_up(class) : activity.        % a hint: this usually follows what just ended
+pred coming(class) : activity.         % a reading: such an occurrence is planned or foretold, soon
+pred part(daypart) : activity.         % a reading: the part of the day now
+pred started_for(class) : activity.    % an occurrence of K started something and waits on it
+pred over_for(class) : activity.       % what it waited on is over
+pred dropped_for(class) : activity.    % ... or was dropped
+pred awaits(class) : activity.         % one token for each wait
+pred short(class) : activity.          % an edge: a supply runs low
+pred wanted_for(class, class) : activity.   % why more of it is wanted
+pred idea(deed, class) : activity.     % something worth doing; who may do it is another matter
+pred weigh(deed, class) : activity.    % a question: is there anything against this deed now?
+pred doubt(deed, class) : activity.    % yes
+
+stage act {
+  %% A {K} has begun.
+  see_begin [dyn] : noted(begin, K) * within(K, occurrence) -o going(K).
+  %% A {K} is over.
+  see_end [dyn] : noted(end, K) * going(K) -o over(K).
+  %% The {K} is over; a {N} usually follows.
+  follow_on [dyn] : over(K) * precedes(K, N) -o next_up(N).
+  %% The {K} waits on something it started.
+  wait [dyn] : started_for(K) * $going(K) -o awaits(K).
+  %% What the {K} waited on is over: it can go on.
+  wait_over [dyn] : over_for(K) * awaits(K) * $going(K) * applying(resume, K) -o idea(resume, K).
+  %% What the {K} waited on was dropped.
+  wait_dropped [dyn] : dropped_for(K) * awaits(K) -o ().
+  %% A {C} is coming and the {S} is short: more is wanted.
+  restock [dyn] : short(S) * $coming(C) * using(C, S) * applying(add, S) -o idea(add, S) * wanted_for(S, C).
+}

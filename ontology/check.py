@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""The ontology's consistency, and the gate a candidate row passes before a person is asked to approve it.
+
+  1. each domain compiles with exactly the domains it says it needs (% needs:)
+  2. the flaw_* relations each domain defines are empty; one bad row for each shows it can fire
+  3. what is left open (LLP cannot test absence, so it is listed here and held by default)
+  4. Nina's existing skills as deeds on classes
+  5. size, as classes are added
+
+    ontology/check.py                              all of the above; exit 1 on a flaw
+    ontology/check.py gate DOMAIN 'row(a, b).'     a candidate row: compiles? consistent? which traces change?
+
+The traces themselves are ontology/pysim.py. METISC: the compiler (default: the sibling perotheia-packages).
+"""
+import os, re, shutil, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = HERE
+ORDER = "classes qualities evidence activity influence remedy agency meaning".split()
+HEAD = "catalog sim 1.\nlayers (dyn).\nstages (act).\n"
+
+
+def _metisc():
+    if os.environ.get("METISC"):
+        return os.environ["METISC"]
+    for up in ("..", "../..", "../../.."):
+        p = os.path.join(HERE, up, "perotheia-packages", "metis-lang", "src", "metisc")
+        if os.path.exists(p):
+            return os.path.abspath(p)
+    return os.path.expanduser("~/repo/perotheia-packages/metis-lang/src/metisc")
+
+
+METISC = _metisc()
+
+
+def sh(*a):
+    r = subprocess.run(a, capture_output=True, text=True)
+    return r.stdout + r.stderr
+
+
+def needs(root, d):
+    m = re.search(r"^% needs: (.*)$", open(os.path.join(root, d, d + ".llp")).read(), re.M)
+    return [x for x in m.group(1).split() if x != "-"]
+
+
+def closure(root, d):
+    out = []
+    for n in needs(root, d):
+        out += [x for x in closure(root, n) if x not in out]
+    return out + [d]
+
+
+def program(root, domains, extra=""):
+    """A program of these domains, in the fixed order: schema, then knowledge, for each."""
+    ds = [d for d in ORDER if d in domains]
+    return HEAD + "".join(f'include "{d}/{d}.llp".\ninclude "{d}/facts.llp".\n' for d in ds) + extra
+
+
+def write(root, name, text):
+    p = os.path.join(root, name)
+    open(p, "w").write(text)
+    return p
+
+
+def schema(root):
+    """Every bwd relation and every pred, with its argument types and the domain that declares it."""
+    bwd, pred = {}, {}
+    for d in ORDER:
+        s = open(os.path.join(root, d, d + ".llp")).read()
+        for n, a in re.findall(r"^bwd (\w+)\(([^)]*)\)", s, re.M):
+            bwd[n] = ([x.strip() for x in a.split(",")], d)
+        for n, a in re.findall(r"^pred (\w+)(?:\(([^)]*)\))? :", s, re.M):
+            pred[n] = ([x.strip() for x in a.split(",")] if a else [], d)
+    return bwd, pred
+
+
+def extents(root, domains, names, bwd):
+    """The members of derived relations, read off the compiler's grounding (no closure is redone here)."""
+    extra = "namespace audit produce (dyn).\npred probe : audit.\n"
+    for n in names:
+        vs = [f"V{i}" for i in range(len(bwd[n][0]))]
+        extra += f"pred got_{n}({', '.join(bwd[n][0])}) : audit.\n"
+    extra += "stage act {\n" + "".join(
+        f"  %% .\n  list_{n} [dyn] : $probe * {n}({', '.join(f'V{i}' for i in range(len(bwd[n][0])))}) -o got_{n}({', '.join(f'V{i}' for i in range(len(bwd[n][0])))}).\n"
+        for n in names) + "}\n"
+    p = write(root, "audit_case.llp", program(root, domains, extra))
+    wire = sh(METISC, "--wire", p)
+    err = [l for l in sh(METISC, "--diagnostics", p).splitlines() if l.startswith("error")]
+    os.remove(p)
+    got = {n: set() for n in names}
+    for n, args in re.findall(r"o got_(\w+)\(([^)]*)\) 1", wire):
+        got[n].add(tuple(args.split(",")))
+    return got, err
+
+
+BAD = [  # (the flaw, the domain whose knowledge gets the row, the row)
+    ("flaw_cycle", "classes", "is_a(thing, cooking)."), ("flaw_class", "classes", "is_a(service, device)."),
+    ("flaw_level", "qualities", "opposite(fair, fair)."), ("flaw_carry", "qualities", "carries(noise, here, here)."),
+    ("flaw_rank", "evidence", "outranks(assumed, sensed)."), ("flaw_peer", "evidence", "peer(sensed, forecast)."),
+    ("flaw_mark", "activity", "lasting(pause, cooking)."), ("flaw_undo", "activity", "undoes(set, set)."),
+    ("flaw_order", "activity", "precedes(cleaning, cooking)."),
+    ("flaw_supply", "activity", "uses_up(cooking, music)."), ("flaw_user", "activity", "uses_up(food, cleaner)."),
+    ("flaw_push", "influence", "pushes(cooking, temperature, low)."), ("flaw_self", "influence", "pushes(gathering, noise, high)."),
+    ("flaw_ease", "remedy", "eases(raise, play, noise)."), ("flaw_shield", "remedy", "shields(shut, opening, noise, here)."),
+    ("flaw_draw", "remedy", "draws(cooking, outside)."),
+    ("flaw_may", "agency", "barred(owner, begin)."), ("flaw_match", "meaning", "hints(exact)."),
+]
+
+
+def with_row(tmp, name, domain, row):
+    root = os.path.join(tmp, name)
+    shutil.copytree(SRC, root)
+    open(os.path.join(root, domain, "facts.llp"), "a").write(row + "\n")
+    return root
+
+
+def flaws(root, bwd):
+    names = [n for n in bwd if n.startswith("flaw_")]
+    got, err = extents(root, ORDER, names, bwd)
+    return {n: sorted(v) for n, v in got.items() if v}, err
+
+
+def gate(domain, row):
+    """A candidate row → (accepted for a person's approval?, what to tell them)."""
+    import pysim
+    tmp = tempfile.mkdtemp()
+    try:
+        root = with_row(tmp, "candidate", domain, row)
+        bwd, _ = schema(root)
+        found, err = flaws(root, bwd)
+        if err:
+            return False, "turned back, it does not compile: " + re.sub(r"\s+", " ", err[0])[:120]
+        if found:
+            return False, "turned back, inconsistent: " + "; ".join(f"{n}{v[0]}" for n, v in found.items())
+        changed = []
+        for d in ORDER + ["all"]:
+            folder = os.path.join(root, "sim") if d == "all" else os.path.join(root, d, "sim")
+            for script in sorted(f for f in os.listdir(folder) if f.endswith(".repl")):
+                got, _ = pysim.final_state(os.path.join(folder, "world.llp"), os.path.join(folder, script), 1)
+                if "".join(a + "\n" for a in got or []) != open(os.path.join(folder, script[:-5] + ".out")).read():
+                    changed.append(f"{d}/{script[:-5]}")
+        return True, "consistent; " + (f"changes {len(changed)} trace(s): {', '.join(changed)}" if changed else "changes no trace") + "; for a person to approve"
+    finally:
+        shutil.rmtree(tmp)
+
+
+def main():
+    if sys.argv[1:2] == ["gate"]:
+        ok, why = gate(sys.argv[2], sys.argv[3])
+        print(why)
+        return 0 if ok else 1
+    tmp = tempfile.mkdtemp()
+    root = os.path.join(tmp, "base")
+    shutil.copytree(SRC, root)
+    bwd, pred = schema(root)
+    bad = False
+
+    print("== 1. each domain with exactly what it says it needs")
+    for d in ORDER:
+        p = write(root, "alone_case.llp", program(root, closure(root, d)))
+        err = [l for l in sh(METISC, "--diagnostics", p).splitlines() if l.startswith("error")]
+        n = sum(l.startswith("E ") for l in sh(METISC, "--wire", p).splitlines())
+        os.remove(p)
+        s = open(os.path.join(root, d, d + ".llp")).read()
+        n_rel, n_rule = len(re.findall(r"^bwd ", s, re.M)), len(re.findall(r"^  \w+ \[dyn\]", s, re.M))
+        n_row = len(re.findall(r"\w+\([^()]*\)\.", re.sub(r"%.*", "", open(os.path.join(root, d, "facts.llp")).read())))
+        bad |= bool(err)
+        print(f"  {d:10} needs {', '.join(needs(root, d)) or '-':38} relations {n_rel:2}  rules {n_rule:2}  rows {n_row:3}  ground events {n:4}  {'compiles' if not err else 'ERROR ' + err[0][:80]}")
+    n_all = sum(l.startswith("E ") for l in sh(METISC, "--wire", os.path.join(root, "sim", "world.llp")).splitlines())
+    print(f"  all eight (ontology.llp): {n_all} ground events")
+
+    print("\n== 2. consistency: the flaws each domain defines")
+    found, err = flaws(root, bwd)
+    names = [n for n in bwd if n.startswith("flaw_")]
+    bad |= bool(found) or bool(err)
+    print(f"  {len(names)} kinds of flaw; found in the knowledge as it stands: {sum(map(len, found.values()))}" + "".join(f"\n    {n}: {v}" for n, v in found.items()))
+    print("  one bad row for each, to see that it is caught:")
+    for flaw, d, row in BAD:
+        got, _ = flaws(with_row(tmp, "bad-" + flaw, d, row), bwd)
+        hit = got.get(flaw)
+        bad |= not hit
+        print(f"    {'caught' if hit else 'MISSED'}  {row:42} {flaw}{hit[0] if hit else ''}")
+    print("  flaws with no bad row tried:", sorted(set(names) - {f for f, _, _ in BAD}) or "none")
+
+    print("\n== 3. what is left open")
+    got, _ = extents(root, ORDER, ["applying", "milding", "lastingly", "allowed", "barred", "beats", "peers", "within"], bwd)
+    types = {}
+    for d in ORDER:
+        for n, b in re.findall(r"^type (\w+) \{([^}]*)\}", open(os.path.join(root, d, "facts.llp")).read(), re.M):
+            types[n] = b.split()
+    leaf = [k for k in types["class"] if not any(a != k and b == k for a, b in got["within"])]
+    un = sorted((d, k) for d, k in got["applying"] if k in leaf and (d, k) not in got["milding"] | got["lastingly"])
+    print(f"  classes {len(types['class'])} ({len(leaf)} with nothing under them), deeds {len(types['deed'])}, qualities {len(types['quality'])}")
+    print(f"  deeds that apply to a lowest class and are not marked mild or lasting (so not carried out): {len(un)}: " + ", ".join(f"{d} {k}" for d, k in un))
+    gaps = [(r, d) for r in types["role"] for d in types["deed"] if ((r, d) in got["allowed"]) + ((r, d) in got["barred"]) != 1]
+    bad |= bool(gaps)
+    print(f"  role and deed pairs neither allowed nor barred, or both: {len(gaps)} {gaps or ''}")
+    pairs = [(a, b) for i, a in enumerate(types["origin"]) for b in types["origin"][i + 1:]]
+    und = [(a, b) for a, b in pairs if ((a, b) in got["beats"]) + ((b, a) in got["beats"]) + ((a, b) in got["peers"]) != 1]
+    bad |= bool(und)
+    print(f"  pairs of sources with no order between them, or two: {len(und)} of {len(pairs)} {und or ''}")
+    uses = {}
+    for d in ORDER:
+        s = open(os.path.join(root, d, d + ".llp")).read()
+        for rule, lhs in re.findall(r"^  (\w+) \[dyn\] : (.*?)-o", s, re.M | re.S):
+            for dollar, name in re.findall(r"(\$?)\b(\w+)(?:\(|\s|\*)", lhs):
+                if name in pred:
+                    uses.setdefault(name, {"spent": set(), "read": set()})["read" if dollar else "spent"].add(d)
+    print("  atoms spent by rules of more than one domain (one beat's question, answered in steps): " + (", ".join(sorted(f"{n} ({', '.join(sorted(u['spent']))})" for n, u in uses.items() if len(u["spent"]) > 1)) or "none"))
+    print("  atoms one rule spends and another only reads (the host gives one question a beat): " + ", ".join(sorted(n for n, u in uses.items() if u["spent"] and u["read"])))
+
+    print("\n== 4. Nina's existing skills, as deeds on classes (skills.yaml against devices/<domain>/intent.yaml)")
+    import yaml
+    skills = yaml.safe_load(open(os.path.join(HERE, "skills.yaml")))
+    n_verbs = n_held = 0
+    for dom, m in skills.items():
+        ip = os.path.join(HERE, "..", "devices", dom, "intent.yaml")
+        verbs = [("OFF" if v["verb"] is False else "ON" if v["verb"] is True else str(v["verb"])) for v in yaml.safe_load(open(ip))["verbs"]] if os.path.exists(ip) else None
+        if verbs is None:
+            print(f"  {dom:12} no intent.yaml found beside the composition"); bad = True; continue
+        if isinstance(m, str):
+            print(f"  {dom:12} {m}: {', '.join(verbs)}"); continue
+        m = {("OFF" if k is False else "ON" if k is True else str(k)): v for k, v in m.items()}
+        wrong = [f"{v} is not mapped" for v in verbs if v not in m] + [f"{v} is not a verb of it" for v in m if v not in verbs]
+        held = []
+        for v, dk in m.items():
+            if dk == "reads":
+                continue
+            d, k = dk
+            if (d, k) not in got["applying"]:
+                wrong.append(f"{v}: {d} does not apply to {k}")
+            elif (d, k) in got["lastingly"]:
+                held.append(v)
+            elif (d, k) not in got["milding"]:
+                wrong.append(f"{v}: {d} {k} is not marked")
+            n_verbs += 1
+        n_held += len(held)
+        bad |= bool(wrong)
+        print(f"  {dom:12} {len(m):2} verbs" + (f"; held for a second look: {', '.join(held)}" if held else "") + (("; WRONG: " + "; ".join(wrong)) if wrong else ""))
+    print(f"  {n_verbs} verbs are deeds on classes; {n_held} of them are lasting")
+
+    print("\n== 5. size")
+    for extra in (0, 44, 132):
+        r = os.path.join(tmp, f"big{extra}")
+        shutil.copytree(SRC, r)
+        p = os.path.join(r, "classes", "facts.llp")
+        s = open(p).read()
+        more = [f"more{i}" for i in range(extra)]
+        open(p, "w").write(s.replace("weather rain", " ".join(more) + " weather rain") + "".join(f"is_a({n}, procedure).\n" for n in more))
+        print(f"  {len(types['class']) + extra:3} classes: {sum(l.startswith('E ') for l in sh(METISC, '--wire', os.path.join(r, 'sim', 'world.llp')).splitlines())} ground events")
+    shutil.rmtree(tmp)
+    print("\n" + ("INCONSISTENT" if bad else "CONSISTENT"))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, HERE)
+    sys.exit(main())

@@ -1,0 +1,4 @@
+% viewing here, sunshine outside
+assert joined(viewing,sunshine,outside)
+run 40
+state

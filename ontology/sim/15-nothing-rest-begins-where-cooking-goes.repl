@@ -1,0 +1,4 @@
+% NOTHING: rest begins where cooking goes on
+assert joined(rest,cooking,here)
+run 40
+state

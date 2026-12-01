@@ -1,0 +1,59 @@
+# Nina's ontology
+
+Abstract knowledge that belongs to Nina's persona, by reasoning domain. Top-down: the knowledge first, then its
+consistency, then simulation, and only then its use by a composition or a plugin. Compiled with metisc and simulated
+in the metis shell (metispy). Level 1 of it runs in the home director (`devices/director`).
+
+| Domain | It knows | Needs |
+|---|---|---|
+| `classes` | what there is: one tree, and which classes are never the same thing | - |
+| `qualities` | what can be observed and changed about a place, in levels; how it travels between here, beside and outside | - |
+| `evidence` | which source is believed over which; what a disagreement means | - |
+| `activity` | what can be done to a class and which deeds are easily taken back; coming, going on, over, waiting; what follows what; what a part of the day is for; what is used up | classes |
+| `influence` | what an occurrence does to a quality and what it cannot bear: causes, clashes, warnings, doubts | classes, qualities, activity |
+| `remedy` | what would help, derived from what things do | classes, qualities, activity, influence |
+| `agency` | who may do what; what becomes of her own ideas | classes, activity |
+| `meaning` | how a concept from outside is tied to a class | classes |
+
+## Layout
+
+    ontology.llp              all eight, in the order of what needs what (include it after your layers and stages)
+    <domain>/<domain>.llp     the relations, their closure, the flaw_* relations, the ports, the rules
+    <domain>/facts.llp        the knowledge: members and rows
+    <domain>/sim/world.llp    the domain alone with only what it needs, for the metis shell
+    <domain>/sim/*.repl       traces: scripts of shell commands; *.out is the recorded final state
+    sim/                      the same for all eight together
+    skills.yaml               Nina's existing skills as deeds on classes
+    check.py                  consistency, what is left open, the skills, size; and the gate for a candidate row
+    pysim.py                  runs the traces
+
+## Working on it
+
+    ontology/check.py                                  # consistency; exit 1 on a flaw
+    ontology/pysim.py [domain|all]                     # the traces, three seeds each
+    (cd ontology/influence/sim && metis world.llp)    # by hand: assert, run, state, events, why
+    (cd ontology/influence/sim && metis world.llp < 01-humid-cooking-here.repl)
+    ontology/check.py gate influence 'minds(sleep, humidity, high).'     # a candidate row
+
+A new trace: write the script (`assert` what the world gives, `run 40`, `retract` what the host would take back
+between beats, end with `state`), run `ontology/pysim.py --update <domain>`, read the `.out` it wrote, commit both.
+
+## Rules of the house
+
+- A notion is defined in one domain. A domain that needs it lists the owner under `% needs:` and never repeats it.
+  (Metis has no include-once, so domains do not include each other: `ontology.llp` and each `sim/world.llp` fix
+  the order.)
+- No individuals. Rooms, devices, people and times are the semantic world's; the rules see classes, qualities,
+  levels, spheres, sources, deeds and roles. What two sources disagree about rides beside the atom, not in it.
+- What can be derived is not stated: there is no table of remedies.
+- Deeds are on classes (`begin airing`), not on devices. Each deed is marked `mild` or `lasting`; an unmarked deed is
+  not carried out. A lasting deed that is asked for is held and weighed; her own idea of one is put to a person.
+- She acts on her own ideas where the deed is mild (the user, 2026-12-01).
+- Every domain says what would make it inconsistent, as Horn rules (`flaw_*`). LLP cannot test absence, so what is
+  merely missing is listed by `check.py` and held by default.
+- One question a beat. In a beat with a question each reading is spent on one explanation, so every cause comes
+  out. A `weigh(..)` left after a beat means the director found nothing against the deed; no `weigh` and no `doubt`
+  means the director did not answer, which is a failure, not agreement.
+- Knowledge grows by a candidate row passing the gate and then a review. Rows that are reasonable and consistent
+  may be approved by the agent that proposes them (the user, 2026-12-01); a row the gate reports as changing a trace
+  is shown with that change.

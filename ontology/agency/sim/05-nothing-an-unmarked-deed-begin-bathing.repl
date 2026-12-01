@@ -1,0 +1,5 @@
+% NOTHING: an unmarked deed (begin bathing) is not carried out
+assert asked(begin,bathing)
+assert asker(owner)
+run 40
+state

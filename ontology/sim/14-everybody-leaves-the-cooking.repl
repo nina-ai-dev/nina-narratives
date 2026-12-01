@@ -1,0 +1,8 @@
+% everybody leaves the cooking
+assert noted(begin,cooking)
+run 40
+% the host takes back what the last beat left (all but what the ontology keeps)
+assert became(presence,here,low)
+assert at(cooking,here)
+run 40
+state

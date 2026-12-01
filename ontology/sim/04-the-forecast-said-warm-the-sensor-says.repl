@@ -1,0 +1,4 @@
+% the forecast said warm, the sensor says cold
+assert differ(forecast,sensed)
+run 40
+state

@@ -1,0 +1,6 @@
+% TO THE MODEL: warm inside, frost outside, nothing explains it
+assert became(temperature,here,high)
+assert at(frost,outside)
+assert level_is(temperature,outside,low)
+run 40
+state

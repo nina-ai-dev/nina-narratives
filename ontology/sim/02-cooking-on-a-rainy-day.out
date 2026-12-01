@@ -1,0 +1,14 @@
+because(cooking,humidity,high) 1
+because(rain,humidity,high) 1
+because_from(outside,humidity,high) 1
+carried(humidity,high,outside) 1
+cause(humidity,high,cooking,here) 1
+cause(humidity,high,rain,outside) 1
+going(cooking) 1
+propose(begin,dehumidifying) 3
+want(draw,humidity,high,cooking,here) 1
+want(ease,humidity,high,cooking,here) 1
+want(ease,humidity,high,rain,outside) 1
+want(shut_out,humidity,high,rain,outside) 1
+want_from(shut_out,humidity,high,outside) 1
+why(humidity,high) 1

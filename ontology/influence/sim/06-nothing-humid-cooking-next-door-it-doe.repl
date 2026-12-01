@@ -1,0 +1,5 @@
+% NOTHING: humid, cooking next door (it does not travel)
+assert why(humidity,high)
+assert at(cooking,beside)
+run 40
+state

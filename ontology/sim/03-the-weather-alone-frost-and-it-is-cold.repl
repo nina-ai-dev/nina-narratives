@@ -1,0 +1,5 @@
+% the weather alone: frost, and it is cold inside
+assert became(temperature,here,low)
+assert at(frost,outside)
+run 40
+state

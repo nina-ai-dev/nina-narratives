@@ -39,6 +39,15 @@ for d in $IMAGES; do
   printf '{"dir":"%s","golden":"%s","built":"%s","ok":%s}\n' "$d" "$want" "$got" "$ok" >> "$W/images"
 done
 
+# 1b. Her ontology (ontology/): its consistency (the flaw_* relations empty, the skills aligned) and its traces in
+#     the metis shell, each domain alone and all together.
+set +e
+(cd "$ROOT" && METISC="$METISC" "$METIS_PY" ontology/check.py) > "$W/onto" 2>&1; orc=$?
+(cd "$ROOT" && METIS="$(dirname "$METIS_PY")/metis" "$METIS_PY" ontology/pysim.py) > "$W/traces" 2>&1; trc0=$?
+set -e
+echo "ontology  $(tail -1 "$W/onto")  $(tail -1 "$W/traces")"
+[ $orc = 0 ] && [ $trc0 = 0 ] || { fail=1; grep -E "FAIL|MISSED|WRONG|ERROR" "$W/onto" "$W/traces" | head -10; }
+
 # 2. The composition and the semantic world, every scenario.
 (cd "$ROOT/sitl/semworld-step" && GOWORK=off go build -o semworld-step .)
 set +e

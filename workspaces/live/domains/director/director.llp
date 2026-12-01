@@ -7,6 +7,9 @@ catalog director 1.
 provenance text "the one director: the person's goals to the cards, the cognition's offers to attention" "2026-11-28".
 include "../director_domain.llp".
 include "../capacity.llp".
+% level 1 of her ontology (ontology/): what there is, what does what to what, who may do what. Its rules run in the
+% director's act stage; its questions and readings come from the semantic world.
+include "../../../../ontology/ontology.llp".
 type kind {ask_lights ask_air ask_media ask_comfort ask_scenes ask_timers ask_agenda ask_music ask_habits ask_glow ask_temperament ask_escalate reminder_offer uttered topic_offer}.
 planner(attention).
 specialist(lights).

@@ -1,0 +1,5 @@
+catalog onto_remedy_facts 1.
+draws(airing, outside).
+eases(lower, play, noise). eases(pause, procedure, noise).
+guards(pause, cooking).
+shields(shut, opening, noise, outside). shields(shut, opening, noise, beside). shields(shut, opening, temperature, outside).

@@ -1,0 +1,9 @@
+% The meaning domain alone, with only what it needs. Load it with `metis ontology/meaning/sim/world.llp`, or run the
+% trace scripts beside it (ontology/pysim.py). Edit the includes when the domain's needs change.
+catalog onto_meaning_sim 1.
+layers (dyn).
+stages (act).
+include "../../classes/classes.llp".
+include "../../classes/facts.llp".
+include "../../meaning/meaning.llp".
+include "../../meaning/facts.llp".

@@ -1,0 +1,6 @@
+% two causes here: both are named
+assert why(humidity,high)
+assert at(cooking,here)
+assert at(washing,here)
+run 40
+state

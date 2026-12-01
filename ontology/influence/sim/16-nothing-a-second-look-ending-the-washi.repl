@@ -1,0 +1,5 @@
+% NOTHING: a second look: ending the washing at night
+assert weigh(end,washing)
+assert part(night)
+run 40
+state

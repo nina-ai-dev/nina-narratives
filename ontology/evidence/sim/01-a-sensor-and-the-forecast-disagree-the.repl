@@ -1,0 +1,4 @@
+% a sensor and the forecast disagree: the sensor stands
+assert differ(sensed,forecast)
+run 40
+state

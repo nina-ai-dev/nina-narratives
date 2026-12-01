@@ -1,0 +1,6 @@
+% humid, cooking here, dry outside: airing helps too
+assert why(humidity,high)
+assert at(cooking,here)
+assert level_is(humidity,outside,low)
+run 40
+state

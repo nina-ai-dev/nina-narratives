@@ -1,0 +1,53 @@
+% ontology/remedy: what would help. There is no table of remedies: one is derived from what things do.
+%   oppose    a function that pushes the quality the other way
+%   draw      a function that brings here what another sphere has, when it is better there
+%   ease      a deed on the cause itself that lessens it
+%   shut out  a deed that keeps out what a sphere carries in
+% and, for an occurrence at risk, the deed that guards it.
+% Sources merged: SAREF (a function, and the commands on it), SOSA (acting on a property).
+% needs: classes qualities activity influence
+catalog onto_remedy 1.
+types (class quality level sphere deed).
+bwd eases(deed, class, quality).           % the deed on the very occurrence lessens what it does to the quality
+bwd guards(deed, class).                   % what to do about an occurrence at risk
+bwd draws(class, sphere).                  % a function that brings here what the sphere has
+bwd shields(deed, class, quality, sphere). % the deed keeps out what the sphere carries in
+bwd easing(deed, class, quality).
+bwd guarding(deed, class).
+bwd against(class, quality, level).        % a function that pushes the quality away from the level
+bwd flaw_ease(deed, class, quality).       % a deed that sets it going cannot lessen it
+bwd flaw_shield(deed, class, quality).     % nothing is kept out of here from here
+bwd flaw_draw(class).                      % only a function draws
+
+easing(D, K, Q) :- within(K, J), eases(D, J, Q).
+guarding(D, K) :- within(K, J), guards(D, J).
+against(K, Q, L) :- within(K, function), pushing(K, Q, M), opp(L, M).
+flaw_ease(D, K, Q) :- eases(D, K, Q), drives(D).
+flaw_shield(D, K, Q) :- shields(D, K, Q, here).
+flaw_draw(K) :- draws(K, S), never(K, function).
+
+stage act {
+  %% Against the {C}: a {K} pushes {Q} the other way.
+  by_opposing [dyn] : want(oppose, Q, L, C, S) * pushing(C, Q, L) * against(K, Q, L) * applying(begin, K)
+    -o idea(begin, K) * because(C, Q, L).
+  %% Against the {C}: a {K} draws from {S}, where {Q} is not {L}.
+  by_drawing [dyn] : want(draw, Q, L, C, here) * pushing(C, Q, L) * draws(K, S) * carries(Q, S, here) * $level_is(Q, S, M) * L <> M
+    * applying(begin, K) -o idea(begin, K) * because(C, Q, L).
+  %% Against the {C}: {E} it.
+  by_easing [dyn] : want(ease, Q, L, C, S) * easing(E, C, Q) * applying(E, C) -o idea(E, C) * because(C, Q, L).
+  %% Against the {C} {S}: {E} a {K}.
+  by_shutting [dyn] : want(shut_out, Q, L, C, S) * pushing(C, Q, L) * shields(E, K, Q, S) -o idea(E, K) * because(C, Q, L).
+  %% Against what comes in from {S}: a {K} pushes {Q} the other way.
+  from_opposing [dyn] : want_from(oppose, Q, L, S) * carries(Q, S, here) * against(K, Q, L) * applying(begin, K)
+    -o idea(begin, K) * because_from(S, Q, L).
+  %% Against what comes in from {S}: {E} a {K}.
+  from_shutting [dyn] : want_from(shut_out, Q, L, S) * shields(E, K, Q, S) -o idea(E, K) * because_from(S, Q, L).
+
+  % ── an occurrence at risk ──
+  %% {Q} is {L}, and that is bad for the {C}.
+  risk [dyn] : $became(Q, here, L) * at(C, here) * minding(C, Q, L) * guarding(E, C) * applying(E, C)
+    -o idea(E, C) * because(C, Q, L).
+  %% {Q} is {L}, and that is bad for the {C}.
+  risk_why [dyn] : $why(Q, L) * at(C, here) * minding(C, Q, L) * guarding(E, C) * applying(E, C)
+    -o idea(E, C) * because(C, Q, L).
+}

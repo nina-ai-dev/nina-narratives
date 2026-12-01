@@ -1,0 +1,5 @@
+% a guest turns the music up
+assert asked(raise,music)
+assert asker(guest)
+run 40
+state

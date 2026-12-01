@@ -1,0 +1,6 @@
+% NOTHING: warm, frost outside
+assert why(temperature,high)
+assert at(frost,outside)
+assert level_is(temperature,outside,low)
+run 40
+state

@@ -1,0 +1,7 @@
+% The qualities domain alone, with only what it needs. Load it with `metis ontology/qualities/sim/world.llp`, or run the
+% trace scripts beside it (ontology/pysim.py). Edit the includes when the domain's needs change.
+catalog onto_qualities_sim 1.
+layers (dyn).
+stages (act).
+include "../../qualities/qualities.llp".
+include "../../qualities/facts.llp".

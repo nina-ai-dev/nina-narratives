@@ -1,0 +1,3 @@
+at(frost,outside) 1
+level_is(temperature,outside,low) 1
+why(temperature,high) 1

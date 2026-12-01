@@ -1,0 +1,6 @@
+% the owner starts the washing at night: held, and doubted
+assert asked(begin,washing)
+assert asker(owner)
+assert part(night)
+run 40
+state

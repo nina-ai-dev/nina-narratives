@@ -1,0 +1,12 @@
+carried(humidity,high,outside) 1
+cause(humidity,high,cooking,here) 1
+cause(humidity,high,rain,outside) 1
+want(draw,humidity,high,cooking,here) 1
+want(ease,humidity,high,cooking,here) 1
+want(ease,humidity,high,rain,outside) 1
+want(oppose,humidity,high,cooking,here) 1
+want(oppose,humidity,high,rain,outside) 1
+want(shut_out,humidity,high,rain,outside) 1
+want_from(oppose,humidity,high,outside) 1
+want_from(shut_out,humidity,high,outside) 1
+why(humidity,high) 1

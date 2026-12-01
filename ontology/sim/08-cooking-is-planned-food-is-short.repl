@@ -1,0 +1,5 @@
+% cooking is planned, food is short
+assert short(food)
+assert coming(cooking)
+run 40
+state

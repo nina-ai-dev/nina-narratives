@@ -1,0 +1,5 @@
+% a guest removes from a list
+assert asked(remove,food)
+assert asker(guest)
+run 40
+state
