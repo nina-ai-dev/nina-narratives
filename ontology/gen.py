@@ -85,8 +85,19 @@ def own():
         a, want = "%s,%s" % (d, k), set()
         if barred("nina", d): want = {"suggest(%s)" % a} if applying(d, k) else set()
         elif allowed("nina", d) and mild(d, k): want = {"propose(%s)" % a}
-        elif allowed("nina", d) and lasting(d, k): want = {"suggest(%s)" % a}
+        elif allowed("nina", d) and lasting(d, k): want = {"propose(%s)" % a}
         yield "her idea: %s a %s" % (d, k), "agency", ["idea(%s)" % a], "propose suggest go held", want
+    # a lasting one, where something may speak against it: then it is suggested, and only then
+    for d, k in itertools.product(D, K):
+        if not lasting(d, k) or not allowed("nina", d): continue
+        a = "%s,%s" % (d, k)
+        for p in P:
+            yield "her idea: %s a %s, %s" % (d, k, p), "all", ["idea(%s)" % a, "part(%s)" % p], "propose suggest held", {("suggest(%s)" if objected(d, k, [r for (q, r) in f("expects") if q == p]) else "propose(%s)") % a}
+        for r in K:
+            if d in drives: yield "her idea: %s a %s while a %s goes on here" % (d, k, r), "all", ["idea(%s)" % a, "at(%s,here)" % r], "propose suggest held", {("suggest(%s)" if objected(d, k, [r]) else "propose(%s)") % a}
+
+def objected(d, k, going):
+    return d in drives and any(c == k and (x, q, l) in minding for (c, q, l) in pushing for x in going)
 
 def evidence():
     beats = set(f("outranks"))

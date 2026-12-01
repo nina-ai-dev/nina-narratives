@@ -73,6 +73,14 @@ def test_a_note_written_by_hand_is_held_to_the_rules_words_too():
     assert wrong({'say': 'x', 'tell': ['noted(begin,lighting)'], 'says': [], 'going': {'lighting': '1'}}) == ''
 
 
+def test_only_an_edge_about_a_quality_left_to_a_domain_may_be_read_by_no_rule():
+    for level in ('high', 'low'):
+        assert wrong({'say': 'x', 'tell': ['became(humidity,here,%s)' % level], 'says': []}) == ''
+    for atom in ('became(humidity,here,damp)', 'became(humidity,upstairs,high)', 'became(humidty,here,high)', 'became(warmth,here,high)',
+                 'became(humidity,here)', 'why(humidity,damp)', 'level_is(humidity,outside,damp)', 'turned(humidity,here,high)'):
+        assert 'no atom any rule of the ontology' in wrong({'say': 'x', 'tell': [atom], 'says': []}), atom
+
+
 def test_the_rule_is_the_one_that_made_the_outcome_and_not_the_last_that_fired():
     j = joint.Joint(os.path.join(DEVICES, 'timers'))
     assert j.act('cmd_timer')[1] == 'done'

@@ -91,6 +91,17 @@ def name(atom):
     return atom.split('(')[0]
 
 
+def left(atom):
+    """An edge about a quality that is left to a domain of the home: no rule takes it, on purpose. Nothing else is let
+    through, and not a word or a level she does not know."""
+    facts = re.sub(r'%.*', '', (HERE / 'qualities' / 'facts.llp').read_text())
+    m = re.fullmatch(r'became\((\w+),(\w+),(\w+)\)', atom)
+    if not m or m.group(1) not in re.findall(r'left_to_domain\((\w+)\)\.', facts):
+        return False
+    src = '\n'.join(re.sub(r'%.*', '', p.read_text()) for p in HERE.glob('*/*.llp'))
+    return m.group(2) in bridges.names(src, 'sphere') and m.group(3) in bridges.names(src, 'level')
+
+
 class Joint:
     def __init__(self, folder):
         self.folder = Path(folder).resolve()
@@ -105,7 +116,7 @@ class Joint:
         self.tell(['noted' + dk], own=True)
 
     def tell(self, atoms, own=False):
-        odd = [] if own else [a for a in atoms if a not in self.onto.known()]
+        odd = [] if own else [a for a in atoms if a not in self.onto.known() and not left(a)]
         if odd:
             raise Failed('%s: no atom any rule of the ontology uses' % odd)
         fired, st = self.onto.beat(atoms)

@@ -54,9 +54,15 @@ def test_the_lights_bridge_is_right(tables):
     (lambda b: b['observes']['present'].pop('level'), 'what a true reading means'),
     (lambda b: b['observes']['present'].update(level='cold'), 'what a true reading means'),
     (lambda b: b.update(reports={'x': {'edges': ['switched(l1)']}}), 'no atom of hers'),
+    (lambda b: b['offers']['ON'].update(takes={'device': 'lamp'}), 'from a shared name'),
+    (lambda b: b['offers']['ON'].update(takes={'colour_of_it': 'what'}), 'from a shared name'),
 ])
 def test_each_mistake_is_found(tables, edit, says):
     assert any(says in w for w in wrong(tables, edit)), wrong(tables, edit)
+
+
+def test_takes_from_a_shared_name_is_right(tables):
+    assert wrong(tables, lambda b: b['offers']['ON'].update(takes={'device': 'what'})) == []
 
 
 def test_her_default_and_what_is_not_hers():

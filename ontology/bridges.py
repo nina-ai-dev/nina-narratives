@@ -7,6 +7,7 @@ from pathlib import Path
 import yaml
 
 HERE = Path(__file__).resolve().parent
+SHARED = {'what'}   # the names a frame may fill her own proposals' slots from (PORTING.md)
 
 
 def words(path):
@@ -34,7 +35,8 @@ def skills(devices=HERE.parent / 'devices', file=HERE / 'skills.yaml'):
 def check(dom, b, folder, got, classes, preds, qualities, spheres, speaks):
     """What is wrong with a bridge. got: the ontology's tables (check.py's extents)."""
     why, binds, hints = [], {m for m, in got['binds']}, {m for m, in got['hints']}
-    d, verbs = words(Path(folder) / 'domain.yaml'), {v['verb'] for v in words(Path(folder) / 'intent.yaml')['verbs']}
+    d, intent = words(Path(folder) / 'domain.yaml'), words(Path(folder) / 'intent.yaml')
+    verbs, slots = {v['verb'] for v in intent['verbs']}, set(intent.get('slots') or {})
     offers, own = b.get('offers') or {}, b.get('own') or {}
     if b.get('ontology') != speaks:
         why.append('it speaks %s, this is %s' % (b.get('ontology'), speaks))
@@ -64,6 +66,9 @@ def check(dom, b, folder, got, classes, preds, qualities, spheres, speaks):
         for flag in ('default', 'hers'):
             if o.get(flag) not in (None, 'true', 'false'):
                 why.append('%s: %s is true or false' % (v, flag))
+        for slot, name in (o.get('takes') or {}).items():
+            if name not in SHARED or slot not in slots:
+                why.append('%s: takes %s: %s fills a slot of the domain from a shared name (%s)' % (v, slot, name, ', '.join(sorted(SHARED))))
         if o.get('hers') != 'false':
             many.setdefault(dk, []).append(v)
         if o.get('default') == 'true':
