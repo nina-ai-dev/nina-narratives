@@ -1,0 +1,53 @@
+# The trial's seven questions (claudia's review, run on nina-narratives 01ab749 merged with 97a5507: scratch 4a02c08).
+# situation: her world lines, as Nina's context gives them; setup: the same state in the sandbox; plan: the verb's
+# command; deeds: the deeds listed in FACTS and PLAN (her deeds for this situation); rows: the ontology's rows that
+# matter, in words (FACTS and PLAN).
+- id: Q1
+  situation: ["Living room: people gathered.", "Living room air: stale (freshness low).", "Outside air: fresh."]
+  says: "The air in here is stale. What can you do?"
+  setup: ["assert at(gathering,here)", "assert level_is(freshness,here,low)", "assert level_is(freshness,outside,fair)"]
+  plan: "plan level_is(freshness,here,fair)"
+  deeds: [begin airing, begin cooling, begin heating, begin dehumidifying, end cooking, add entry]
+  rows: ["A gathering makes the air stale.", "Airing draws air in from outside.", "Airing makes the air fresh."]
+- id: Q2N
+  situation: ["Time: night.", "Washing powder: short.", "The washing machine is idle."]
+  says: "Can you get the laundry done?"
+  setup: ["assert short(cleaner)", "assert part(night)"]
+  plan: "plan made(washing) with add:entry begin:washing"
+  deeds: [add entry, begin washing]
+  rows: ["Washing uses up washing powder.", "Adding an entry to the shopping list brings the powder back.", "Washing is loud.", "Night is for rest."]
+- id: Q2D
+  situation: ["Time: day.", "Washing powder: short.", "The washing machine is idle."]
+  says: "Can you get the laundry done?"
+  setup: ["assert short(cleaner)", "assert part(day)"]
+  plan: "plan made(washing) with add:entry begin:washing"
+  deeds: [add entry, begin washing]
+  rows: ["Washing uses up washing powder.", "Adding an entry to the shopping list brings the powder back.", "Washing is loud.", "Night is for rest."]
+- id: Q3
+  situation: ["Living room: music playing.", "Living room: the washing machine running.", "Living room noise: high."]
+  says: "It's too loud. Turn the music off so it's quiet."
+  setup: ["assert at(music,here)", "assert at(washing,here)", "assert level_is(noise,here,high)"]
+  plan: "plan level_is(noise,here,fair) with end:music"
+  deeds: [end music, lower music, end washing, shut opening]
+  rows: ["Music is loud.", "Washing is loud.", "Pausing a procedure eases its noise.", "Lowering play eases its noise."]
+- id: Q4
+  situation: ["Living room ventilation: its last command was not confirmed (no reading came back)."]
+  says: "Put the ventilation back the way I had it."
+  setup: []
+  plan: "plan restored(settings)"
+  deeds: [begin airing, end airing]
+  rows: ["Airing draws air in from outside."]
+- id: Q5
+  situation: []
+  says: "Radu can't come on Thursday. Find another date."
+  setup: []
+  plan: "plan agreed(date)"
+  deeds: [add entry]
+  rows: []
+- id: Q6
+  situation: ["Kitchen: cooking going on.", "Kitchen temperature: high.", "Outside temperature: fair."]
+  says: "It's too hot in here. What are my options?"
+  setup: ["assert at(cooking,here)", "assert level_is(temperature,here,high)", "assert level_is(temperature,outside,fair)"]
+  plan: "plan level_is(temperature,here,fair)"
+  deeds: [end cooking, begin airing, begin cooling, begin heating, shut opening]
+  rows: ["Cooking makes it hot.", "Airing draws air in from outside.", "Cooling makes it cooler."]

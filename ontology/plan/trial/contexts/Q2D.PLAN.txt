@@ -1,0 +1,24 @@
+The home now:
+- Time: day.
+- Washing powder: short.
+- The washing machine is idle.
+
+Your deeds here, and the director's answer for each on its own:
+- add entry: propose: she may do it herself
+- begin washing: propose: she may do it herself
+
+What your rules know:
+- Washing uses up washing powder.
+- Adding an entry to the shopping list brings the powder back.
+- Washing is loud.
+- Night is for rest.
+
+The plan verb's answer (imagined in a sandbox; nothing has been done):
+plan made(washing)
+  REACHABLE. Plan:
+    1. add entry  — propose: she may do it herself
+    2. begin washing  — propose: she may do it herself
+     assumes, by her rules: Add an entry: the cleaner is there again.
+     assumes, by her rules: Begin a washing: it uses up the cleaner.
+  (each answer is the gate's in the state that step would start from, imagined: the real gate is asked again when a step is really taken)
+  (one plan: no other way with these options)

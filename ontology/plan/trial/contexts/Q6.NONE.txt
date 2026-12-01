@@ -1,0 +1,4 @@
+The home now:
+- Kitchen: cooking going on.
+- Kitchen temperature: high.
+- Outside temperature: fair.

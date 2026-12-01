@@ -1,0 +1,13 @@
+The home now:
+- (nothing)
+
+Your deeds here, and the director's answer for each on its own:
+- add entry: propose: she may do it herself
+
+What your rules know:
+- (nothing)
+
+The plan verb's answer (imagined in a sandbox; nothing has been done):
+plan agreed(date)
+  NOT REACHABLE from here within 30 steps.
+  lacking: no effect rule makes agreed(date): it cannot be planned for in these terms

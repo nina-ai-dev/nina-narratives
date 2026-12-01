@@ -1,0 +1,14 @@
+The home now:
+- Living room ventilation: its last command was not confirmed (no reading came back).
+
+Your deeds here, and the director's answer for each on its own:
+- begin airing: propose: she may do it herself
+- end airing: propose: she may do it herself
+
+What your rules know:
+- Airing draws air in from outside.
+
+The plan verb's answer (imagined in a sandbox; nothing has been done):
+plan restored(settings)
+  NOT REACHABLE from here within 30 steps.
+  lacking: no effect rule makes restored(settings): it cannot be planned for in these terms
