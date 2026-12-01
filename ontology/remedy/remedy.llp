@@ -46,8 +46,10 @@ stage act {
   % ── an occurrence at risk ──
   %% {Q} is {L}, and that is bad for the {C}.
   risk [dyn] : $became(Q, here, L) * at(C, here) * minding(C, Q, L) * guarding(E, C) * applying(E, C)
-    -o idea(E, C) * because(C, Q, L).
+    -o idea(E, C) * because(C, Q, L) * at_risk(C, Q, L).
   %% {Q} is {L}, and that is bad for the {C}.
   risk_why [dyn] : $why(Q, L) * at(C, here) * minding(C, Q, L) * guarding(E, C) * applying(E, C)
-    -o idea(E, C) * because(C, Q, L).
+    -o idea(E, C) * because(C, Q, L) * at_risk(C, Q, L).
+  %% The {C} must not be left like this: a person must hear of it.
+  warn [dyn] : at_risk(C, Q, L) * minding(C, Q, L) * within(C, J) * grave(J, Q, L) -o alert(C, Q, L).
 }

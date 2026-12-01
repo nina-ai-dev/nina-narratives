@@ -1,0 +1,4 @@
+% her own idea to shut a door: she does it
+assert idea(shut,door)
+run 40
+state

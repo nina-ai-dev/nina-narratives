@@ -1,7 +1,0 @@
-% NOTHING: something is over that nobody waits on
-assert noted(begin,cooking)
-run 40
-% the host takes back what the last beat left (all but what the ontology keeps)
-assert over_for(cooking)
-run 40
-state

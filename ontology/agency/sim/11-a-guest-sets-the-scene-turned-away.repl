@@ -1,0 +1,5 @@
+% a guest changes the home's mode: turned away
+assert asked(set,scene)
+assert asker(guest)
+run 40
+state

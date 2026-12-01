@@ -22,7 +22,7 @@ ONTO = os.path.join(HERE, "..", "..", "ontology")
 sys.path.insert(0, ONTO)
 import check as C
 
-KEEP_ONTO, KEEP_KITCHEN = ("going(", "awaits("), ("potential", "under_way", "waiting", "paused", "tools_", "supplies")
+KEEP_ONTO, KEEP_KITCHEN = ("going(",), ("potential", "under_way", "waiting", "paused", "tools_", "supplies")
 B = yaml.safe_load(open(os.path.join(HERE, "bridge.yaml")))
 OK = True
 
@@ -141,7 +141,7 @@ def evening():
     how, done, said = l.ask("owner", "NEXT", ["laid_out", "step_is(work)"])
     say(how == "own" and done, "next step: the kitchen's own verb, she is not asked")
     how, done, said = l.ask("owner", "NEXT", ["laid_out", "step_is(wait)"])
-    say(done and "propose(begin,timer)" in said and l.onto.state["awaits(cooking)"] == 1, "a step that waits: she proposes a timer, and knows the cooking waits", ", ".join(said))
+    say(done and "propose(begin,timer)" in said, "a step that waits: she proposes a timer (the host keeps which cooking waits on it)", ", ".join(said))
     said = l.tell("became(presence,here,low)", "at(cooking,here)")
     say("propose(pause,cooking)" in said, "everybody leaves: she proposes to pause the cooking", ", ".join(said))
     done, _ = l.hers("propose(pause,cooking)", ["laid_out"])

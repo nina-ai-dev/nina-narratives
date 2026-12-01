@@ -1,10 +1,6 @@
-% what it waited on is over: go on
+% what the cooking waited on is over (the host says so only for a wait that is still this cooking's): go on
 assert noted(begin,cooking)
 run 40
-% the host takes back what the last beat left (all but what the ontology keeps)
-assert started_for(cooking)
-run 40
-% the host takes back what the last beat left (all but what the ontology keeps)
 assert over_for(cooking)
 run 40
 state
