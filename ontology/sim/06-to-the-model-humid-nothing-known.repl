@@ -1,4 +1,4 @@
-% TO THE MODEL: humid, nothing known
+% NOTHING, for the model either: humid and nothing known (no why is left)
 assert became(humidity,here,high)
 run 40
 state

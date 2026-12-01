@@ -1,4 +1,4 @@
-% cooking on a rainy day
+% NOTHING: humid from cooking while it rains: comfort advises, she says and does nothing
 assert noted(begin,cooking)
 run 40
 % the host takes back what the last beat left (all but what the ontology keeps)

@@ -3,6 +3,10 @@ type quality {temperature humidity light noise freshness presence}.
 type level {low fair high}.
 type sphere {here beside outside}.      % the place in question; next to it indoors; outdoors
 opposite(low, high).
-amiss(humidity, high). amiss(temperature, high). amiss(temperature, low). amiss(freshness, low).
+% humidity is the Home Assistant domain's decision: comfort advises on it (the user, 2026-12-01). So amiss(humidity,
+% high) is gone: with no why(humidity, ..) there is no idea of hers, and no question for the model. What pushes
+% humidity stays known.
+left_to_domain(humidity).
+amiss(temperature, high). amiss(temperature, low). amiss(freshness, low).
 carries(temperature, outside, here). carries(humidity, outside, here). carries(light, outside, here).
 carries(noise, outside, here). carries(noise, beside, here).

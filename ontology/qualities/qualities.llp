@@ -10,11 +10,15 @@ bwd opposite(level, level).               % stated once
 bwd opp(level, level).
 bwd amiss(quality, level).                % a level that wants an explanation whoever is there
 bwd carries(quality, sphere, sphere).     % the quality travels from the first sphere into the second
+bwd left_to_domain(quality).              % a domain of the home decides about it and advises: she raises no question,
+                                          % and nothing of hers may mind it (the two flaws below and in influence)
+bwd flaw_left(quality, level).            % left to a domain, and yet a question of hers
 bwd flaw_level(level).                    % a level opposite to itself
 bwd flaw_carry(quality, sphere).          % a quality that travels from a sphere into the same sphere
 
 opp(L, M) :- opposite(L, M).
 opp(L, M) :- opposite(M, L).
+flaw_left(Q, L) :- left_to_domain(Q), amiss(Q, L).
 flaw_level(L) :- opp(L, L).
 flaw_carry(Q, S) :- carries(Q, S, S).
 

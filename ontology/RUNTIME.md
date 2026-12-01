@@ -76,7 +76,7 @@ Anything that decides uses the composition's own director, never a second copy o
 | Conclusion | The host |
 |---|---|
 | `go(deed, class)` | carries the request out |
-| `held(..)` with `weigh(..)` left | carries it out: it was weighed and nothing spoke against it |
+| `held(..)` with `weigh(..)` left | carries it out, with no yes from a person. The user decided this (below) |
 | `held(..)` with `doubt(..)` and `because(..)` | does not carry it out; she says the reason and asks; a person's yes is carried out without a second weighing; a plugin's or the model's request is declined |
 | `turned_away(..)` | declines: not allowed |
 | none of these | declines: the deed is not marked, or does not apply |
@@ -85,6 +85,19 @@ Anything that decides uses the composition's own director, never a second copy o
 | `cause`, `carried`, `foreseen`, `next_up`, `stands`, `overruled`, `unsure`, `wanted_for` | context for her voice and the log's `cause` column |
 | a `why(..)` or `short(..)` with nothing concluded | the model's: it may propose, and the proposal comes back as `asked` by `service` |
 Two equal proposals in one beat are one. A proposal for a deed already under way in that place is dropped.
+
+**Held, with `weigh` left: the user's decision** (2026-12-01, told to claudia directly). "Removing anything, or
+opening a door - doesnt need personal yes" (the question named doors and locks), and for starting or stopping
+cooking, washing, cleaning and other step-by-step procedures, "no yes every time". So for 15 of the 17 lasting deeds
+no rule can object today, and they go ahead. That is decided, not a gap. Say it as "held, then carried out", never
+as "checked and found safe". A `doubt` still stops a deed until a person says yes (washing and cleaning can be
+doubted). This is about requests. Her own ideas are unchanged: a lasting one is `suggest`, and she may not remove.
+
+**Humidity is the home's domain's** (the user, 2026-12-01). `left_to_domain(humidity)`: `became(humidity, ..)` raises
+no `why`, so there is no idea, nothing for `Say` and no note for the model. The host still gives `became` and
+`level_is`, filters nothing, and must never give `why(..)` itself: only the rules raise questions. What comfort says
+goes to the voice as it does now. Two flaws keep it so: `flaw_left` (a question about it) and `flaw_minded`
+(something minding it).
 
 ### 1.6 Roles
 

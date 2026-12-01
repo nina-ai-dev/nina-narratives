@@ -1,4 +1,4 @@
-% humid here: a question
+% NOTHING: it gets humid here: left to the home's domain (comfort), no question of hers
 assert became(humidity,here,high)
 run 40
 state

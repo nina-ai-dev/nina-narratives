@@ -1,0 +1,4 @@
+% control for humidity: it gets hot here, and that is still a question of hers
+assert became(temperature,here,high)
+run 40
+state

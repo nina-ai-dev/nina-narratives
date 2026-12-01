@@ -1,0 +1,5 @@
+% control for humidity: the air is stale where people gather, and she still proposes airing
+assert became(freshness,here,low)
+assert at(gathering,here)
+run 40
+state

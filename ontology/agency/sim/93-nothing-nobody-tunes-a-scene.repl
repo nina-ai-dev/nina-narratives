@@ -1,0 +1,5 @@
+% NOTHING: a guest tunes the home's mode: that makes no sense, so it is no way round set
+assert asked(tune,scene)
+assert asker(guest)
+run 40
+state

@@ -1,0 +1,5 @@
+% a guest may not set, not the mood either: turned away (only tune is theirs)
+assert asked(set,mood)
+assert asker(guest)
+run 40
+state

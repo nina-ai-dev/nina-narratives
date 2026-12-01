@@ -1,0 +1,5 @@
+% a service may not change the mood: turned away
+assert asked(tune,mood)
+assert asker(service)
+run 40
+state

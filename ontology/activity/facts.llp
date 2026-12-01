@@ -1,9 +1,12 @@
 catalog onto_activity_facts 2.
-type deed {begin end pause resume raise lower add remove set open shut}.
+type deed {begin end pause resume raise lower add remove set tune open shut}.
 applies(begin, activity). applies(end, activity). applies(begin, function). applies(end, function).
 applies(pause, procedure). applies(resume, procedure). applies(pause, play). applies(resume, play).
 applies(raise, play). applies(lower, play). applies(raise, function). applies(lower, function).
 applies(set, function). applies(set, play).
+% tune: give the mood another character. A deed of its own, because who may set is not who may tune. Not begin: each
+% change would leave one more going(mood) that nothing ends
+applies(tune, mood).
 applies(add, supply). applies(remove, supply). applies(add, record). applies(remove, record).
 applies(open, opening). applies(shut, opening).
 applies(open, door). applies(shut, door). applies(open, lock). applies(shut, lock).
@@ -13,7 +16,7 @@ undoes(begin, end). undoes(pause, resume). undoes(raise, lower). undoes(add, rem
 mild(begin, function). mild(end, function). mild(set, function). mild(raise, function). mild(lower, function).
 mild(begin, play). mild(end, play). mild(pause, play). mild(resume, play). mild(raise, play). mild(lower, play).
 mild(pause, procedure). mild(resume, procedure).
-mild(set, play). mild(begin, task). mild(end, task).
+mild(set, play). mild(tune, mood). mild(begin, task). mild(end, task).
 lasting(begin, procedure). lasting(end, procedure).
 mild(add, supply). mild(add, record). lasting(remove, supply). lasting(remove, record).
 mild(open, opening). mild(shut, opening).

@@ -15,11 +15,13 @@ bwd minding(class, quality, level).
 bwd grave(class, quality, level).         % ... and so bad that a person must hear of it (stated for what it minds)
 bwd flaw_grave(class, quality, level).    % grave, and it does not even mind it
 bwd flaw_push(class, quality).            % it pushes one quality both ways
+bwd flaw_minded(class, quality).          % it minds a quality that is left to a domain: a clash would be her advice
 bwd flaw_self(class, quality, level).     % it makes what it cannot bear
 
 pushing(K, Q, L) :- within(K, J), pushes(J, Q, L).
 minding(K, Q, L) :- within(K, J), minds(J, Q, L).
 flaw_push(K, Q) :- pushing(K, Q, L), pushing(K, Q, M), opposite(L, M).
+flaw_minded(K, Q) :- left_to_domain(Q), minding(K, Q, L).
 flaw_self(K, Q, L) :- pushing(K, Q, L), minding(K, Q, L).
 flaw_grave(K, Q, L) :- grave(K, Q, L), pushing(K, Q, L).
 

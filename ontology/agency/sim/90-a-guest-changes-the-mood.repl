@@ -1,0 +1,5 @@
+% a guest changes the mood: it goes ahead
+assert asked(tune,mood)
+assert asker(guest)
+run 40
+state

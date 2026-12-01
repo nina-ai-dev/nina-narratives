@@ -1,0 +1,4 @@
+% her own idea of another mood: mild, she may do it, as before
+assert idea(tune,mood)
+run 40
+state

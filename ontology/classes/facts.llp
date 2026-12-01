@@ -10,7 +10,7 @@ type class {thing
   rest sleep
   play music viewing
   bathing task
-  airing heating cooling dehumidifying lighting shading timer scene
+  airing heating cooling dehumidifying lighting shading timer scene mood
   weather rain sunshine frost heatwave storm}.
 % upper
 is_a(agent, thing). is_a(place, thing). is_a(object, thing). is_a(occurrence, thing).
@@ -38,7 +38,10 @@ is_a(music, play). is_a(viewing, play).
 is_a(airing, function). is_a(heating, function). is_a(cooling, function). is_a(dehumidifying, function).
 is_a(lighting, function). is_a(shading, function).
 is_a(timer, function).          % a wait that runs by itself and ends by itself
-is_a(scene, function).          % the home as a whole, set to a way of being (night, away, a mood)
+is_a(scene, function).          % the home's mode as a whole: night, away, home
+% the mood is not a mode: guests may change it, and not the mode (the user, 2026-12-01). Not under scene, or an offer
+% to set the scene would also be one to set the mood
+is_a(mood, function). disjoint(mood, scene).
 is_a(weather, phenomenon).
 is_a(rain, weather). is_a(sunshine, weather). is_a(frost, weather). is_a(heatwave, weather). is_a(storm, weather).
 disjoint(procedure, rest). disjoint(rest, play). disjoint(rest, gathering).

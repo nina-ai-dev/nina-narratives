@@ -24,6 +24,20 @@ with what is hard). The kitchen (`plugins/kitchen`) is the worked example: copy 
      2026-12-01 on the subject (steps/bridge-design-answers.md).
 2. **No rule changes** in the domain unless a test shows one is needed. A domain's certified image must be the same
    before and after its bridge is added; where it is not, say why in the commit.
+   - **Her own proposals' slots.** A report gives its payload under the shared names, and an offer takes it from
+     them. Neither names the other's domain. There are two names, and a third needs a design:
+     - `what`: the thing, in the words it came in. From the report: kitchen `lacking: frame: {what: item}`, read as
+       shared name: the plugin's own name.
+     - `of`: the class it is of. The LINK sets it from `wanted_for(S, _)` in the same conclusions as the proposal
+       (S). No bridge can set it. With several `wanted_for`, or none, it is not set.
+     The offer says how its own slots are filled, for HER proposals only (a person's request has its own slots):
+     agenda `TODO: {deed: add, class: entry, takes: {summary: what}, fills: [{of: supply, list: shopping}]}`.
+     - `takes`: slot: shared name. If that name is missing or empty, the proposal is NOT carried out, never with an
+       empty or made-up value. It goes to `Say` as `cannot`, with why `no what`.
+     - `fills`: the first entry whose `of` is the class, or one above it (food is a supply), gives its fixed slots.
+       If none fits, the verb's own default stays (my_tasks).
+     Install refuses a `takes` or `fills` slot that is not in the domain's intent.yaml, a shared name not listed
+     here, and an `of` that is not a class.
 3. **Checked**: `ontolink.ReadBridge` accepts it against the director's image; its traces pass; a joint check with
    the ontology passes (generalise `plugins/kitchen/joint.py` to take any bridge; do not copy it per plugin).
 4. **Classes and rows it needs** go through the gate (`ontology/check.py gate`), one commit each, with a trace and

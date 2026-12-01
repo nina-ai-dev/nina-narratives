@@ -1,0 +1,6 @@
+because(gathering,freshness,low) 1
+cause(freshness,low,gathering,here) 1
+propose(begin,airing) 1
+want(draw,freshness,low,gathering,here) 1
+want(ease,freshness,low,gathering,here) 1
+why(freshness,low) 1
