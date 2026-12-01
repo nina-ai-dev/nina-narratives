@@ -53,8 +53,9 @@ between beats, end with `state`), run `ontology/pysim.py --update <domain>`, rea
 - Every domain says what would make it inconsistent, as Horn rules (`flaw_*`). LLP cannot test absence, so what is
   merely missing is listed by `check.py` and held by default.
 - One question a beat. In a beat with a question each reading is spent on one explanation, so every cause comes
-  out. A `weigh(..)` left after a beat means the director found nothing against the deed; no `weigh` and no `doubt`
-  means the director did not answer, which is a failure, not agreement.
+  out. A `weigh(..)` left after a beat that ended without an error means the director found nothing against the
+  deed. No answer at all (the deed is not marked, or makes no sense on the class) is a decline. Only an error or an
+  unfinished beat is a failure, and it fails every act.
 - Knowledge grows by a candidate row passing the gate and then a review. Rows that are reasonable and consistent
   may be approved by the agent that proposes them (the user, 2026-12-01); a row the gate reports as changing a trace
   is shown with that change.
