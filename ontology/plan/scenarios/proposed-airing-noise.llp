@@ -1,0 +1,9 @@
+% The planning sandbox with ONE proposed row that the ontology proper does not have yet (claudia's to approve):
+% a ventilation unit is heard. check.py gate influence 'pushes(airing, noise, high).' says: consistent; changes
+% no trace; for a person to approve. Only for the quiet-working-scene goal (b01-c02-s03).
+catalog plan_sandbox_airing_noise 1.
+layers (dyn).
+stages (act).
+include "../../ontology.llp".
+include "../plan.llp".
+pushes(airing, noise, high).

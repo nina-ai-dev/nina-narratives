@@ -1,0 +1,16 @@
+% The plan domain alone, with only what it needs (its effect rules, never the director's). Load it with
+% `metis ontology/plan/sim/world.llp`, or run the trace scripts beside it (ontology/pysim.py plan).
+catalog onto_plan_sim 1.
+layers (dyn).
+stages (act).
+include "../../classes/classes.llp".
+include "../../classes/facts.llp".
+include "../../qualities/qualities.llp".
+include "../../qualities/facts.llp".
+include "../../activity/activity.llp".
+include "../../activity/facts.llp".
+include "../../influence/influence.llp".
+include "../../influence/facts.llp".
+include "../../remedy/remedy.llp".
+include "../../remedy/facts.llp".
+include "../plan.llp".

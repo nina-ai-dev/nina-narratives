@@ -1,0 +1,10 @@
+% The planning sandbox: the composed ontology (all eight domains, as the director has them) and the plan
+% domain's effect rules, which the director never has. The metis shell's `plan GOAL` loads this file:
+%   cd ontology/plan && metis sandbox.llp
+% It answers what deeds would bring a goal about, and asks the same ontology whether the director would let
+% her do each one now (go, held, doubted, turned away).
+catalog plan_sandbox 2.
+layers (dyn).
+stages (act).
+include "../ontology.llp".
+include "plan.llp".

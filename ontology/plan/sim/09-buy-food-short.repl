@@ -1,0 +1,5 @@
+% food short, an entry among the options: added, food there
+assert short(food)
+assert option(add,entry)
+run 20
+state

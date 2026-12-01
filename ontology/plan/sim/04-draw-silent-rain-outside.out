@@ -1,0 +1,3 @@
+level_is(humidity,here,high) 1
+level_is(humidity,outside,high) 1
+option(begin,airing) 1

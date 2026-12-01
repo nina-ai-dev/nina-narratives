@@ -1,0 +1,5 @@
+% food there, cooking among the options: cooked, the food used up
+assert have(food)
+assert option(begin,cooking)
+run 20
+state

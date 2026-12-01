@@ -1,0 +1,2 @@
+level_is(humidity,here,fair) 1
+option(begin,dehumidifying) 1
