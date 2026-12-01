@@ -1,0 +1,5 @@
+% the owner opens a door: never mild, so held for a second look
+assert asked(open,door)
+assert asker(owner)
+run 40
+state

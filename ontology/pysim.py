@@ -75,7 +75,7 @@ def main():
     which = args or ORDER + ["all"]
     total = failed = 0
     for d in which:
-        folder = os.path.join(HERE, "sim") if d == "all" else d if os.path.isdir(d) else os.path.join(HERE, d, "sim")
+        folder = os.path.join(HERE, "sim") if d == "all" else d if os.path.exists(os.path.join(d, "world.llp")) else os.path.join(HERE, d, "sim")
         print(f"{d}:")
         n, bad = run(folder, update)
         if not n:

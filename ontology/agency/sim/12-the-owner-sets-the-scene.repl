@@ -1,0 +1,5 @@
+% the owner changes the home's mode: it goes ahead
+assert asked(set,scene)
+assert asker(owner)
+run 40
+state

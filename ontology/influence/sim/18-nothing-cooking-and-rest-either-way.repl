@@ -1,0 +1,4 @@
+% NOTHING: cooking and rest both here, either way round
+assert joined(cooking,rest,here)
+run 40
+state

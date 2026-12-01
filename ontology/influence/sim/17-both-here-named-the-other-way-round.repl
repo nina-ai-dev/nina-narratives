@@ -1,0 +1,4 @@
+% music and rest both here, named the other way round: the same clash
+assert joined(music,rest,here)
+run 40
+state

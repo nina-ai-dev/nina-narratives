@@ -21,7 +21,7 @@ Python and is the reference; where this text and that script differ, the script 
 | `part(daypart)` | reading | the semantic world | the clock (and the home's mode: night) |
 | `short(class)` | edge | the host of the lists | an item asked for that is not there; a plugin's report |
 | `differ(origin, origin)` | edge | the semantic world | its surprise "a reading against the belief", with the two origins |
-| `started_for`, `over_for`, `dropped_for(class)` | edges | the host of the timers | a timer whose frame says what it is for |
+| `over_for(class)` | edge | the host of the timers | a timer whose frame says what it is for, when it ends and that wait is still its occurrence's |
 
 A place is never in an atom. The world gives `sphere` relative to the place the beat is about: `here` (that room),
 `beside` (a room the map joins to it), `outside`. Which room, which device and which timer ride in the frame.
@@ -54,7 +54,7 @@ The world keeps one row for each occurrence: class, room, since when, from which
 2. With the question go the readings about its place: `at(..)` for every row there, beside it and outside;
    `level_is(..)` for the quality asked about in the spheres that carry it; `part(..)`; `asker(..)`.
 3. The director runs to quiescence. The host reads the conclusions (1.5) and takes everything back except
-   `going(..)` and `awaits(..)`, which are the ontology's own memory and must be in the director's snapshot.
+   `going(..)`, which is the ontology's own memory and must be in the director's snapshot.
 4. A director that errors is a failure, not an answer: every act of that beat fails with `director_failed`.
 
 ### 1.5 What is done with what it concludes

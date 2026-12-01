@@ -1,0 +1,9 @@
+% NOTHING: the cooking ended; what it had waited on is over afterwards (no wait outlives its occurrence)
+assert noted(begin,cooking)
+run 40
+assert noted(end,cooking)
+run 40
+retract next_up(meal)
+assert over_for(cooking)
+run 40
+state

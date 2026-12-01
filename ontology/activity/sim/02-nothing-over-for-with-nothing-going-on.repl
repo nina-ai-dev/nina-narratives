@@ -1,0 +1,4 @@
+% NOTHING: something is over for a cooking, and no cooking goes on
+assert over_for(cooking)
+run 40
+state

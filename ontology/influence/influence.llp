@@ -12,6 +12,8 @@ bwd pushes(class, quality, level).        % while it goes on, it drives the qual
 bwd minds(class, quality, level).         % while it goes on, the quality at that level is bad for it
 bwd pushing(class, quality, level).
 bwd minding(class, quality, level).
+bwd grave(class, quality, level).         % ... and so bad that a person must hear of it (stated for what it minds)
+bwd flaw_grave(class, quality, level).    % grave, and it does not even mind it
 bwd flaw_push(class, quality).            % it pushes one quality both ways
 bwd flaw_self(class, quality, level).     % it makes what it cannot bear
 
@@ -19,6 +21,7 @@ pushing(K, Q, L) :- within(K, J), pushes(J, Q, L).
 minding(K, Q, L) :- within(K, J), minds(J, Q, L).
 flaw_push(K, Q) :- pushing(K, Q, L), pushing(K, Q, M), opposite(L, M).
 flaw_self(K, Q, L) :- pushing(K, Q, L), minding(K, Q, L).
+flaw_grave(K, Q, L) :- grave(K, Q, L), pushing(K, Q, L).
 
 namespace influence produce (dyn).
 type way {oppose draw ease shut_out}.
@@ -32,6 +35,8 @@ pred want_from(way, quality, level, sphere) : influence.
 pred foreseen(class, class, quality, level) : influence.   % a warning: the D to come will be bad for the C
 pred because(class, quality, level) : influence.           % the reason kept with an idea or a doubt
 pred because_from(sphere, quality, level) : influence.
+pred at_risk(class, quality, level) : influence.           % inside a beat: the occurrence here that the level is bad for
+pred alert(class, quality, level) : influence.             % a person must hear of it, whatever else is done
 
 stage act {
   % ── why is it so? ──
@@ -48,6 +53,9 @@ stage act {
   % ── two occurrences: one makes what the other cannot bear ──
   %% The {D} is bad for the {C}.
   clash [dyn] : joined(C, D, here) * minding(C, Q, L) * pushing(D, Q, L)
+    -o cause(Q, L, D, here) * want(oppose, Q, L, D, here) * want(ease, Q, L, D, here).
+  %% The {D} is bad for the {C} (the two named the other way round).
+  clash_back [dyn] : joined(D, C, here) * minding(C, Q, L) * pushing(D, Q, L)
     -o cause(Q, L, D, here) * want(oppose, Q, L, D, here) * want(ease, Q, L, D, here).
   %% The {D} {S} is bad for the {C} here.
   clash_far [dyn] : joined(C, D, S) * carries(Q, S, here) * minding(C, Q, L) * pushing(D, Q, L)

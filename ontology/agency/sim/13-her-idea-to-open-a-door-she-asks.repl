@@ -1,0 +1,4 @@
+% her own idea to open a door: she asks a person
+assert idea(open,door)
+run 40
+state

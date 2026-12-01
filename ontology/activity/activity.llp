@@ -47,10 +47,9 @@ pred over(class) : activity.           % inside a beat: one is over
 pred next_up(class) : activity.        % a hint: this usually follows what just ended
 pred coming(class) : activity.         % a reading: such an occurrence is planned or foretold, soon
 pred part(daypart) : activity.         % a reading: the part of the day now
-pred started_for(class) : activity.    % an occurrence of K started something and waits on it
-pred over_for(class) : activity.       % what it waited on is over
-pred dropped_for(class) : activity.    % ... or was dropped
-pred awaits(class) : activity.         % one token for each wait
+pred over_for(class) : activity.       % an edge: what an occurrence of K waited on is over. WHICH occurrence waits
+                                       % on what is the host's (the frame): it gives this only for a wait that is
+                                       % still that occurrence's. A count here would outlive its occurrence.
 pred short(class) : activity.          % an edge: a supply runs low
 pred wanted_for(class, class) : activity.   % why more of it is wanted
 pred idea(deed, class) : activity.     % something worth doing; who may do it is another matter
@@ -64,12 +63,8 @@ stage act {
   see_end [dyn] : noted(end, K) * going(K) -o over(K).
   %% The {K} is over; a {N} usually follows.
   follow_on [dyn] : over(K) * precedes(K, N) -o next_up(N).
-  %% The {K} waits on something it started.
-  wait [dyn] : started_for(K) * $going(K) -o awaits(K).
   %% What the {K} waited on is over: it can go on.
-  wait_over [dyn] : over_for(K) * awaits(K) * $going(K) * applying(resume, K) -o idea(resume, K).
-  %% What the {K} waited on was dropped.
-  wait_dropped [dyn] : dropped_for(K) * awaits(K) -o ().
+  wait_over [dyn] : over_for(K) * $going(K) * applying(resume, K) -o idea(resume, K).
   %% A {C} is coming and the {S} is short: more is wanted.
   restock [dyn] : short(S) * $coming(C) * using(C, S) * applying(add, S) -o idea(add, S) * wanted_for(S, C).
 }

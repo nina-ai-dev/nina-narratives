@@ -1,0 +1,5 @@
+% the owner opens a window: mild, it goes ahead
+assert asked(open,window)
+assert asker(owner)
+run 40
+state
