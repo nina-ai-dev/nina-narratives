@@ -29,3 +29,7 @@ Literary research corpus with executable formalization candidates, not an operat
 ## Book I formalization review
 
 Executable research candidates and reproducible simulations are in [workspaces/home/scenarios/volume-01/book-01](workspaces/home/scenarios/volume-01/book-01/README.md). Read the [evaluation report](evaluation/book-01/REVIEW.md) for mechanical results, narration failures, preserved counterexamples and questions for the creative team. These proposals are not deployed home rules.
+
+## Licence
+
+Apache-2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)), for everything in this repository: the rules, the ontology and the stories.
