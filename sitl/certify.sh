@@ -13,6 +13,10 @@
 #
 #   METISC, METIS_PY: the compiler and metis-agent's Python (default: the sibling checkouts, as sitl/run.sh)
 set -euo pipefail
+# METIS_CATALOG replaces metisc's catalog root (else the directory it runs in), so one left in the shell makes a
+# composition's own files not found: no live image (metis's baseline run, 2026-12-01). What is certified is the
+# checkout, whatever the shell holds. The scripts below that need one set their own.
+unset METIS_CATALOG
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 PKG=${PKG:-$ROOT/../perotheia-packages}
 export METISC=${METISC:-$PKG/metis-lang/src/metisc}
