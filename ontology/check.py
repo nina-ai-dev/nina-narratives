@@ -109,6 +109,44 @@ BAD = [  # (the flaw, the domain whose knowledge gets the row, the row)
 ]
 
 
+def answered(root):
+    """A request is answered from asked(..), asker(..) and the readings (each pred whose comment says "a reading"). →
+    the rules that could run then, and those of them that use going(..). Predicates only, and going(..) taken as there,
+    so it may name a rule that cannot run, and never misses one that can.
+
+    A Nina whose home requests are not asked about (installed plugins with the gate off, 2026-12-01) is not told what
+    they started: her answers may not depend on it. If a rule here must use going(..), that has to change first."""
+    has = {"asked", "asker", "going"}
+    for d in ORDER:
+        has |= set(re.findall(r"^pred (\w+)[^%\n]*% a reading\b", open(os.path.join(root, d, d + ".llp")).read(), re.M))
+    rules = {}  # each ground event: the predicates it needs, and those it makes
+    for line in sh(METISC, "--wire", os.path.join(root, "sim", "world.llp")).splitlines():
+        if not line.startswith("E "):
+            continue
+        head, *parts = line.split(" ; ")
+        need, make = set(), set()
+        for part in parts:
+            kind, *rest = part.split()
+            if kind not in ("c", "p", "o"):
+                raise SystemExit("check.py: a part of a ground event it does not know: " + part)
+            (make if kind == "o" else need).update(a.split("(")[0] for a in rest[::2])
+        rules.setdefault((head.split()[-1].split("[")[0], frozenset(need)), set()).update(make)
+    ran = set()
+    while True:
+        new = {r for r in rules if r not in ran and r[1] <= has}
+        if not new:
+            return {n for n, _ in ran}, {n for n, need in ran if "going" in need}
+        ran |= new
+        has |= set().union(*(rules[r] for r in new))
+
+
+GOING = [  # (what it tries, the rule added to activity, is it caught?)
+    ("a doubt while one goes on", "weigh(D, K) * $going(K) -o doubt(D, K)", True),
+    ("the same in two steps, by over_for", "weigh(D, K) * applying(resume, K) -o over_for(K)", True),
+    ("what is done, not what is asked", "noted(pause, K) * $going(K) -o next_up(K)", False),
+]
+
+
 def with_row(tmp, name, domain, row):
     root = os.path.join(tmp, name)
     shutil.copytree(SRC, root)
@@ -210,6 +248,22 @@ def main():
                     uses.setdefault(name, {"spent": set(), "read": set()})["read" if dollar else "spent"].add(d)
     print("  atoms spent by rules of more than one domain (one beat's question, answered in steps): " + (", ".join(sorted(f"{n} ({', '.join(sorted(u['spent']))})" for n, u in uses.items() if len(u["spent"]) > 1)) or "none"))
     print("  atoms one rule spends and another only reads (the host gives one question a beat): " + ", ".join(sorted(n for n, u in uses.items() if u["spent"] and u["read"])))
+
+    print("  an answer does not depend on what she has going:")
+    ran, use = answered(root)
+    blind = {"object", "object_usual"} - ran  # the rules that doubt: without them this would prove nothing
+    bad |= bool(use) or bool(blind)
+    print(f"    {len(ran)} rules can run when she is asked; of them use going(..): {', '.join(sorted(use)) or 'none'}" + (f"; NOT FOLLOWED: {sorted(blind)}" if blind else ""))
+    for i, (what, rule, want) in enumerate(GOING):
+        r = os.path.join(tmp, f"going{i}")
+        shutil.copytree(SRC, r)
+        p = os.path.join(r, "activity", "activity.llp")
+        t = open(p).read()
+        open(p, "w").write(t.replace("stage act {\n", f"stage act {{\n  %% .\n  tried [dyn] : {rule}.\n", 1))
+        err = [l for l in sh(METISC, "--diagnostics", os.path.join(r, "sim", "world.llp")).splitlines() if l.startswith("error")]
+        ok = not err and bool(answered(r)[1]) == want
+        bad |= not ok
+        print(f"    {('caught' if want else 'let by') if ok else 'WRONG '}  {what}: {rule}" + (f" ({err[0][:100]})" if err else ""))
 
     print("\n== 4. Nina's existing skills, as deeds on classes (each domain's bridge.yaml, else skills.yaml, against its intent.yaml)")
     import bridges
