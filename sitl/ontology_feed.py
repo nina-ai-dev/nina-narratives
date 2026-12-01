@@ -2,7 +2,7 @@
 
 The director's own program runs in a session of its own, one question a beat (RUNTIME 1.4): the question and its
 readings go in, the rules run to quiescence, the conclusions are read, and everything goes out again but the
-ontology's memory (going, awaits). So nothing left of one question meets the next: not a request that got no answer,
+ontology's memory (going). So nothing left of one question meets the next: not a request that got no answer,
 not a role, not a weigh. (The composition's own director has no host, so no line can be handed to it between ticks;
 a host for it would change the certified image.)
 
@@ -22,8 +22,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-MEMORY = ('going', 'awaits')
-ANSWERS = ('go', 'held', 'weigh', 'doubt', 'because', 'turned_away', 'propose', 'suggest')
+MEMORY = ('going',)
+ANSWERS = ('go', 'held', 'weigh', 'doubt', 'because', 'turned_away', 'propose', 'suggest', 'alert')
 ORIGINS = ('voice', 'task', 'message', 'nina', 'unknown')
 OPEN_ROLE = 'owner'
 

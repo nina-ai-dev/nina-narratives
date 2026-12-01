@@ -107,11 +107,13 @@ def causes():
         yield "%s is %s here, a %s is going on %s" % (q, l, k, s), "influence", ["why(%s,%s)" % (q, l), "at(%s,%s)" % (k, s)], "cause carried", want
 
 def clash():
-    """Two occurrences together: any pair, any sphere, whichever the host names first when both are here."""
+    """Two occurrences together: any pair, any sphere; when both are here, in whichever order the host names them."""
+    bad = lambda c, d, s: {(q, l) for (x, q, l) in minding if x == c and (d, q, l) in pushing and (s == "here" or (q, s, "here") in f("carries"))}
     for c, d, s in itertools.product(K, K, S):
-        qs = {(q, l) for (x, q, l) in minding if x == c and (d, q, l) in pushing and (s == "here" or (q, s, "here") in f("carries"))}
-        want = (lambda got, d=d, s=s, qs=qs: (not got and not qs) or (len(got) == 1 and got <= {"cause(%s,%s,%s,%s)" % (q, l, d, s) for q, l in qs}))
-        yield "a %s here and a %s %s" % (c, d, s), "influence", ["joined(%s,%s,%s)" % (c, d, s)], "cause", want
+        ok = {"cause(%s,%s,%s,%s)" % (q, l, d, s) for q, l in bad(c, d, s)}
+        if s == "here":
+            ok |= {"cause(%s,%s,%s,here)" % (q, l, c) for q, l in bad(d, c, s)}
+        yield "a %s here and a %s %s" % (c, d, s), "influence", ["joined(%s,%s,%s)" % (c, d, s)], "cause", (lambda got, ok=ok: (not got and not ok) or (len(got) == 1 and got <= ok))
 
 def foresee():
     for c, d, s in itertools.product(K, K, S):
@@ -147,6 +149,9 @@ def remedy():
             if s != "here":
                 for (e, j, q2, s2) in f("shields"):
                     if (q2, s2) == (q, s): ideas.add((e, j))
+            if s == "here" and out == l and (q, "outside", "here") in f("carries"):   # it is so outside too, and comes in
+                for (e, j, q2, s2) in f("shields"):
+                    if (q2, s2) == (q, "outside"): ideas.add((e, j))
             yield ("why is %s %s: a %s %s, outside %s" % (q, l, k, s, out), "all", ["why(%s,%s)" % (q, l), "at(%s,%s)" % (k, s)] + (["level_is(%s,outside,%s)" % (q, out)] if out else []),
                    "propose suggest idea", (lambda got, ideas=ideas: check_ideas(got, ideas)))
 
