@@ -4,9 +4,6 @@
 # request says `replays` (the repeated request is checked as itself).
 # This is the alignment only. Nothing at runtime reads it yet: the host that turns a routed request into
 # asked(deed, class) for the director, and a done one into noted(deed, class), is the next step.
-lights:
-  ON: [begin, lighting]
-  OFF: [end, lighting]
 glow:
   COLOUR: [set, lighting]
   SOMETHING: [begin, lighting]

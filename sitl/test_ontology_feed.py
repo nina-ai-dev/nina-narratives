@@ -23,8 +23,8 @@ def feed():
 
 
 def atoms():
-    """(member, command atom, its verb's entry in skills.yaml) of every verb of every package."""
-    sk = of.words(ROOT / 'ontology/skills.yaml')
+    """(member, command atom, its verb's deed and class, or reads) of every verb of every package."""
+    sk = of.bridges.skills(DEVICES)
     for d, verbs in sk.items():
         if isinstance(verbs, dict):
             for row in of.words(DEVICES / d / 'intent.yaml')['map']:

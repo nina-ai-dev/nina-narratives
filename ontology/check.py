@@ -12,7 +12,7 @@
 
 The traces themselves are ontology/pysim.py. METISC: the compiler (default: the sibling perotheia-packages).
 """
-import os, re, shutil, subprocess, sys, tempfile
+import glob, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = HERE
@@ -209,18 +209,17 @@ def main():
     print("  atoms spent by rules of more than one domain (one beat's question, answered in steps): " + (", ".join(sorted(f"{n} ({', '.join(sorted(u['spent']))})" for n, u in uses.items() if len(u["spent"]) > 1)) or "none"))
     print("  atoms one rule spends and another only reads (the host gives one question a beat): " + ", ".join(sorted(n for n, u in uses.items() if u["spent"] and u["read"])))
 
-    print("\n== 4. Nina's existing skills, as deeds on classes (skills.yaml against devices/<domain>/intent.yaml)")
-    import yaml
-    skills = yaml.safe_load(open(os.path.join(HERE, "skills.yaml")))
+    print("\n== 4. Nina's existing skills, as deeds on classes (each domain's bridge.yaml, else skills.yaml, against its intent.yaml)")
+    import bridges
+    skills = bridges.skills()
     n_verbs = n_held = 0
     for dom, m in skills.items():
         ip = os.path.join(HERE, "..", "devices", dom, "intent.yaml")
-        verbs = [("OFF" if v["verb"] is False else "ON" if v["verb"] is True else str(v["verb"])) for v in yaml.safe_load(open(ip))["verbs"]] if os.path.exists(ip) else None
+        verbs = [v["verb"] for v in bridges.words(ip)["verbs"]] if os.path.exists(ip) else None
         if verbs is None:
             print(f"  {dom:12} no intent.yaml found beside the composition"); bad = True; continue
         if isinstance(m, str):
             print(f"  {dom:12} {m}: {', '.join(verbs)}"); continue
-        m = {("OFF" if k is False else "ON" if k is True else str(k)): v for k, v in m.items()}
         wrong = [f"{v} is not mapped" for v in verbs if v not in m] + [f"{v} is not a verb of it" for v in m if v not in verbs]
         held = []
         for v, dk in m.items():
@@ -238,6 +237,16 @@ def main():
         bad |= bool(wrong)
         print(f"  {dom:12} {len(m):2} verbs" + (f"; held for a second look: {', '.join(held)}" if held else "") + (("; WRONG: " + "; ".join(wrong)) if wrong else ""))
     print(f"  {n_verbs} verbs are deeds on classes; {n_held} of them are lasting")
+
+    src = "\n".join(open(p).read() for d in ORDER for p in sorted(glob.glob(os.path.join(HERE, d, "*.llp"))))
+    speaks = " ".join(re.search(r"catalog (\w+) (\d+)\.", open(os.path.join(HERE, "ontology.llp")).read()).groups())
+    match, _ = extents(HERE, ORDER, ["binds", "hints"], schema(HERE)[0])
+    for dom, b in bridges.of().items():
+        why = bridges.check(dom, b, os.path.join(HERE, "..", "devices", dom), {**got, **match}, set(types["class"]), set(pred),
+                            bridges.names(src, "quality"), bridges.names(src, "sphere"), speaks)
+        bad |= bool(why)
+        print(f"  {dom:12} bridge.yaml: " + ("WRONG: " + "; ".join(why) if why else "ok; observes " + (", ".join(
+            f"{o['quality']} {o['sphere']} ({p})" for p, o in (b.get("observes") or {}).items()) or "nothing")))
 
     print("\n== 5. size")
     for extra in (0, 44, 132):

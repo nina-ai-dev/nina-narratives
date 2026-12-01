@@ -15,6 +15,7 @@ a decline; DirectorFailed fails the act, and is never a decline.
 import os
 import re
 import subprocess
+import sys
 import tempfile
 from collections import Counter
 from pathlib import Path
@@ -22,6 +23,9 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'ontology'))
+import bridges  # noqa: E402
+from bridges import words  # noqa: E402
 MEMORY = ('going',)
 ANSWERS = ('go', 'held', 'weigh', 'doubt', 'because', 'turned_away', 'propose', 'suggest', 'alert')
 ORIGINS = ('voice', 'task', 'message', 'nina', 'unknown')
@@ -36,20 +40,15 @@ class Ambiguous(ValueError):
     """One command atom is two different deeds in the ontology's terms: never guessed."""
 
 
-def words(path):
-    """A YAML file with every scalar as it is written: a plain ON or OFF is a verb here, never a boolean."""
-    return yaml.load(Path(path).read_text(), Loader=yaml.BaseLoader)
-
-
 def metisc():
     return os.environ.get('METISC') or str(ROOT / '../perotheia-packages/metis-lang/src/metisc')
 
 
 class Skills:
-    """Each package's command atoms as deeds on classes (ontology/skills.yaml, through its intent.yaml)."""
+    """Each package's command atoms as deeds on classes (its bridge.yaml, else skills.yaml, through its intent.yaml)."""
 
-    def __init__(self, packages, skills=ROOT / 'ontology/skills.yaml'):
-        self.spec, self.deeds, self.ends = words(skills), {}, {}
+    def __init__(self, packages):
+        self.spec, self.deeds, self.ends = bridges.skills(packages), {}, {}
         for d, verbs in self.spec.items():
             f = Path(packages) / d / 'intent.yaml'
             if not isinstance(verbs, dict) or not f.is_file():
