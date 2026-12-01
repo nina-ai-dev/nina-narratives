@@ -7,6 +7,7 @@ is all of them. The script's last `state` is compared with the recorded <name>.o
 
     ontology/pysim.py                 every domain, then the composed traces
     ontology/pysim.py influence       one domain (or `all` for ontology/sim)
+    ontology/pysim.py plugins/kitchen/sim       any folder with a world.llp and traces (a plugin's)
     ontology/pysim.py --update ...    record what the traces give now (review the diff before committing it)
     metis ontology/influence/sim/world.llp < ontology/influence/sim/01-....repl      by hand
 
@@ -49,7 +50,7 @@ def run(folder, update):
     for script in sorted(glob.glob(os.path.join(folder, "*.repl"))):
         n += 1
         got = [final_state(world, script, s) for s in SEEDS]
-        name, want_p = os.path.relpath(script, HERE), script[:-5] + ".out"
+        name, want_p = os.path.relpath(script), script[:-5] + ".out"
         if got[0][0] is None:
             print(f"  FAIL  {name}: no state printed (does the script end with `state`?) {got[0][1]!r}"); bad += 1; continue
         if any(g[0] != got[0][0] for g in got):
@@ -74,7 +75,7 @@ def main():
     which = args or ORDER + ["all"]
     total = failed = 0
     for d in which:
-        folder = os.path.join(HERE, "sim") if d == "all" else os.path.join(HERE, d, "sim")
+        folder = os.path.join(HERE, "sim") if d == "all" else d if os.path.isdir(d) else os.path.join(HERE, d, "sim")
         print(f"{d}:")
         n, bad = run(folder, update)
         if not n:
