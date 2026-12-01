@@ -59,6 +59,23 @@ def test_each_mistake_is_found(tables, edit, says):
     assert any(says in w for w in wrong(tables, edit)), wrong(tables, edit)
 
 
+def test_her_default_and_what_is_not_hers():
+    ok = {'where': {'speed': 'night'}}
+
+    def why(**offers):
+        b = {'domain': 'x', 'offers': {v: {'deed': 'set', 'class': 'airing', **o} for v, o in offers.items()}}
+        got = {k: set() for k in ('binds', 'hints', 'milding', 'lastingly', 'applying')}
+        return '; '.join(bridges.check('x', b, LIGHTS, got, set(), set(), set(), set(), None))
+    says, never = 'a default has no where', 'could never mean it'
+    assert says not in why(A={'default': 'true'}, B=ok) and never not in why(A={'default': 'true'}, B=ok)   # the control
+    assert says in why(A={'default': 'true', **ok}, B={})
+    assert says in why(A={'default': 'true'}, B={'default': 'true'})
+    assert says in why(A={'default': 'true', 'hers': 'false'})
+    assert never in why(A={}, B=ok)
+    assert never not in why(A={}) and never not in why(A={'hers': 'false'}, B={})
+    assert 'is true or false' in why(A={'hers': 'no'})
+
+
 def test_a_devices_own_state_is_no_measure_even_where_it_is_read(tables, monkeypatch):
     real = bridges.words
 

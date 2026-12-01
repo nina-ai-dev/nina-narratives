@@ -13,7 +13,7 @@ concepts:
 # Three verbs begin music. A person names the verb; for her own proposal, one that names no kind is a SOMETHING (her
 # taste chooses), and one that names a kind a PLAY. AGAIN repeats a person's last choice: hers only if she says so.
 offers:
-  SOMETHING: {deed: begin, class: music}
+  SOMETHING: {deed: begin, class: music, default: true}
   PLAY:      {deed: begin, class: music, where: {genre: "*"}}
   AGAIN:     {deed: begin, class: music, where: {repeat: last}}
   STOP:      {deed: end, class: music}

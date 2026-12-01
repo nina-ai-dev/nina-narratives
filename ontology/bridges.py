@@ -58,6 +58,21 @@ def check(dom, b, folder, got, classes, preds, qualities, spheres, speaks):
         if key in seen:
             why.append('%s and %s are one deed, and no where tells them apart' % (seen[key], v))
         seen[key] = v
+    default, many = {}, {}
+    for v, o in offers.items():
+        dk = (o['deed'], o['class'])
+        for flag in ('default', 'hers'):
+            if o.get(flag) not in (None, 'true', 'false'):
+                why.append('%s: %s is true or false' % (v, flag))
+        if o.get('hers') != 'false':
+            many.setdefault(dk, []).append(v)
+        if o.get('default') == 'true':
+            if o.get('where') or o.get('hers') == 'false' or dk in default:
+                why.append('%s: a default has no where, is hers, and is the only one for its deed' % v)
+            default[dk] = v
+    for dk, vs in many.items():   # several verbs for one of her proposals: each says where, or is the default
+        why += ['%s: no where, and not the default of %s %s: her proposal could never mean it' % ((v,) + dk)
+                for v in vs if len(vs) > 1 and not offers[v].get('where') and default.get(dk) != v]
     if not b.get('kind') and set(offers) | set(own) != verbs or set(offers) & set(own):
         why.append('its verbs are %s, the bridge has %s' % (sorted(verbs), sorted(list(offers) + list(own))))
     why += ['own %s: effects: state, or it is a deed' % v for v, o in own.items() if o.get('effects') != 'state']

@@ -1,8 +1,10 @@
-"""A lasting deed is held and weighed, and goes ahead unless a rule can doubt it. Where none can, the hold stops
-nothing. These are all of them, from the ontology's own ground rules, so that none is added or gone unseen.
+"""A lasting deed is held and weighed, and goes ahead unless a rule doubts it; then a person is asked. Where no rule can
+doubt it, it always goes ahead. These are all of them, from the ontology's own ground rules, so that none is added
+or gone unseen.
 
-VACUOUS is a KNOWN GAP, not what is wanted (found 2026-12-01, not decided). When a rule can doubt one of them, or a
-person's yes is always needed, take it off. Never put one on to make this pass: say why, and ask."""
+That they go ahead with no yes is the user's decision (2026-12-01): removals, opening a door or a lock, and
+beginning or ending cooking, washing, cleaning and other procedures. It is about requests: a lasting idea of Nina's
+own is only suggested. A new one on the list is a new decision: ask, never add it to make this pass."""
 import os
 import re
 import subprocess
