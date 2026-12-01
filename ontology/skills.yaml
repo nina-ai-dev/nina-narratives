@@ -11,12 +11,6 @@ glow:
   OFF: [end, lighting]
   BRIGHTER: [raise, lighting]
   DIMMER: [lower, lighting]
-media:
-  ON: [begin, viewing]
-  OFF: [end, viewing]
-  LOUDER: [raise, viewing]
-  QUIETER: [lower, viewing]
-  IR: [set, viewing]
 scenes:
   NIGHT: [set, scene]
   AWAY: [set, scene]
