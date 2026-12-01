@@ -91,7 +91,14 @@ opening a door - doesnt need personal yes" (the question named doors and locks),
 cooking, washing, cleaning and other step-by-step procedures, "no yes every time". So for 15 of the 17 lasting deeds
 no rule can object today, and they go ahead. That is decided, not a gap. Say it as "held, then carried out", never
 as "checked and found safe". A `doubt` still stops a deed until a person says yes (washing and cleaning can be
-doubted). This is about requests. Her own ideas are unchanged: a lasting one is `suggest`, and she may not remove.
+doubted). 
+
+**Her own ideas need no yes either** (the user, 2026-12-01: "don't need my yes. permissive mode is Nina agency
+allowed"). She may do every deed, removing included. A mild idea is `propose`. A lasting one is `propose` with
+`weigh`; where something speaks against it, `own_doubted` turns it into `suggest` in the same beat, so the host never
+sees both. The host acts on `propose` only after the beat has ended without an error, and never on a `weigh` left
+over. This includes the model's ideas, which come back as hers: the model may propose opening a lock, and nothing
+in the ontology objects to it today. The security ontology is where that can be narrowed.
 
 **Humidity is the home's domain's** (the user, 2026-12-01). `left_to_domain(humidity)`: `became(humidity, ..)` raises
 no `why`, so there is no idea, nothing for `Say` and no note for the model. The host still gives `became` and

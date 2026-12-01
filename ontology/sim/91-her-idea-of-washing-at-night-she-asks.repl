@@ -1,0 +1,5 @@
+% her own idea to start the washing at night: something speaks against it, so she asks and does not do it
+assert idea(begin,washing)
+assert part(night)
+run 40
+state

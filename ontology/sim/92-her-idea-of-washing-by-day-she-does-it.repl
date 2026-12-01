@@ -1,0 +1,5 @@
+% control: the same by day: nothing speaks against it, she does it
+assert idea(begin,washing)
+assert part(day)
+run 40
+state

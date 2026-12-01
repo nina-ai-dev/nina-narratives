@@ -1,0 +1,4 @@
+% her own idea to remove something: she may (weighed first)
+assert idea(remove,food)
+run 40
+state

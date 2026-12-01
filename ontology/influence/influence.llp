@@ -13,7 +13,7 @@ bwd minds(class, quality, level).         % while it goes on, the quality at tha
 bwd pushing(class, quality, level).
 bwd minding(class, quality, level).
 bwd grave(class, quality, level).         % ... and so bad that a person must hear of it (stated for what it minds)
-bwd flaw_grave(class, quality, level).    % grave, and it does not even mind it
+bwd flaw_grave(class, quality, level).    % grave, and yet it pushes it there itself (LLP cannot test "not minded")
 bwd flaw_push(class, quality).            % it pushes one quality both ways
 bwd flaw_minded(class, quality).          % it minds a quality that is left to a domain: a clash would be her advice
 bwd flaw_self(class, quality, level).     % it makes what it cannot bear

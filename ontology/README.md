@@ -57,8 +57,9 @@ the same" says that nothing else broke, not that the ontology works.
   levels, spheres, sources, deeds and roles. What two sources disagree about rides beside the atom, not in it.
 - What can be derived is not stated: there is no table of remedies.
 - Deeds are on classes (`begin airing`), not on devices. Each deed is marked `mild` or `lasting`; an unmarked deed is
-  not carried out. A lasting deed that is asked for is held and weighed; her own idea of one is put to a person.
-- She acts on her own ideas where the deed is mild (the user, 2026-12-01).
+  not carried out. A lasting deed, asked for or her own idea, is weighed and then
+  done with no yes from a person; where something speaks against it, a person is asked (the user, 2026-12-01).
+- She acts on her own ideas, mild or lasting (the user, 2026-12-01: "permissive mode", her agency is allowed).
 - Every domain says what would make it inconsistent, as Horn rules (`flaw_*`). LLP cannot test absence, so what is
   merely missing is listed by `check.py` and held by default.
 - One question a beat. In a beat with a question each reading is spent on one explanation, so every cause comes

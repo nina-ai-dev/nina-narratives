@@ -1,0 +1,5 @@
+% her own idea to clean where a meeting goes on: she asks
+assert idea(begin,cleaning)
+assert at(meeting,here)
+run 40
+state
