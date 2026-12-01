@@ -1,0 +1,4 @@
+% a sensor and a report disagree: the sensor still stands, nothing is unsure
+assert differ(reported,sensed)
+run 40
+state

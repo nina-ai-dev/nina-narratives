@@ -27,7 +27,7 @@ namespace evidence produce (dyn).
 pred differ(origin, origin) : evidence.   % an edge: the two say different things about one thing, now
 pred stands(origin) : evidence.           % the one that is believed
 pred overruled(origin) : evidence.        % ... and the one that is not: a surprise worth a word
-pred unsure(origin, origin) : evidence.   % neither is believed over the other: ask
+pred unsure(origin, origin) : evidence.   % neither is believed over the other (peers, or two of one kind): ask
 
 stage act {
   %% {A} is believed over {B}.
@@ -36,4 +36,6 @@ stage act {
   overrule_back [dyn] : differ(A, B) * beats(B, A) -o stands(B) * overruled(A).
   %% {A} and {B} disagree, and neither is believed over the other.
   tie [dyn] : differ(A, B) * peers(A, B) -o unsure(A, B).
+  %% Two {A} sources disagree: neither is believed over the other.
+  tie_same [dyn] : differ(A, A) -o unsure(A, A).
 }

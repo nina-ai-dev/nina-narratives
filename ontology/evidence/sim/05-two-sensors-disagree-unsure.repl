@@ -1,0 +1,4 @@
+% two sensors disagree: neither is believed over the other, so ask
+assert differ(sensed,sensed)
+run 40
+state

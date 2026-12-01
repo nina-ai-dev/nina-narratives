@@ -1,0 +1,4 @@
+% two people say different things: unsure
+assert differ(reported,reported)
+run 40
+state

@@ -26,6 +26,7 @@ in the metis shell (metispy). Level 1 of it runs in the home director (`devices/
     skills.yaml               Nina's existing skills as deeds on classes
     check.py                  consistency, what is left open, the skills, size; and the gate for a candidate row
     pysim.py                  runs the traces
+    gen.py                    every combination of a family through the rules, against an oracle of its own
 
 ## Working on it
 
