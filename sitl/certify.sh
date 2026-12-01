@@ -45,8 +45,11 @@ set +e
 (cd "$ROOT" && METISC="$METISC" "$METIS_PY" ontology/check.py) > "$W/onto" 2>&1; orc=$?
 (cd "$ROOT" && METIS="$(dirname "$METIS_PY")/metis" "$METIS_PY" ontology/pysim.py) > "$W/traces" 2>&1; trc0=$?
 set -e
+(cd "$ROOT" && METIS="$(dirname "$METIS_PY")/metis" "$METIS_PY" ontology/pysim.py plugins/kitchen/sim) > "$W/ktraces" 2>&1 || trc0=1
+(cd "$ROOT" && METISC="$METISC" "$METIS_PY" plugins/kitchen/joint.py) > "$W/joint" 2>&1 || trc0=1
 echo "ontology  $(tail -1 "$W/onto")  $(tail -1 "$W/traces")"
-[ $orc = 0 ] && [ $trc0 = 0 ] || { fail=1; grep -E "FAIL|MISSED|WRONG|ERROR" "$W/onto" "$W/traces" | head -10; }
+echo "kitchen   $(tail -1 "$W/ktraces")  with the ontology: $(tail -1 "$W/joint")"
+[ $orc = 0 ] && [ $trc0 = 0 ] || { fail=1; grep -E "FAIL|MISSED|WRONG|ERROR" "$W/onto" "$W/traces" "$W/ktraces" "$W/joint" | head -10; }
 
 # 2. The composition and the semantic world, every scenario.
 (cd "$ROOT/sitl/semworld-step" && GOWORK=off go build -o semworld-step .)
