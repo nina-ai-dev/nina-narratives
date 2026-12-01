@@ -2,7 +2,9 @@
 # ontology the verb uses is here, none in the shell. A plan rule is known by its shape (it takes option(D,K) and
 # leaves did(D,K)), not by its name.
 
-self: nina                       # the role whose own steps are her ideas, not requests
+self: nina                       # the role whose own steps are her ideas, not requests; the default role
+# held, weighed: a lasting deed is carried out when no rule speaks against it (the user, 2026-12-01). Never
+# "checked" or "safe": for 15 of the 17 lasting deeds no rule could speak against them.
 
 roles:                           # the default options: which rules say a role may do a deed on a class
   - {rule: admit,         role: R,    deed: D, class: K}
@@ -16,8 +18,8 @@ gate:                            # a step for another role: its request (agency:
   ask: "asked({D},{K})"
   answers:                       # the first present wins
     - ["turned_away({D},{K})", "turned away"]
-    - ["doubt({D},{K})",       "doubted: something is against it now"]
-    - ["held({D},{K})",        "held: needs a person's yes"]
+    - ["doubt({D},{K})",       "doubted: something speaks against it; a person is asked"]
+    - ["held({D},{K})",        "held: weighed, nothing speaks against it; it will be done"]
     - ["go({D},{K})",          "go"]
   none: "no answer: the deed is not marked on this class (declined)"
 
