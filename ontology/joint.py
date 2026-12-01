@@ -9,7 +9,7 @@ A step of joint.yaml is one of
   ask: VERB, as: ROLE, slots: {slot: handle}   a request. Asked of the ontology as the bridge says; only when it lets it
                                                through do the domain's rules see its command (intent.yaml's map).
     with: [atom…]                              what the world says of it, to the ontology
-    answer: go | held | doubt | turned_away | none
+    answer: go | held | doubt | turned_away | none, or own: no deed of hers (a question): she is not asked
     rule: light_on[L=l1]                       the rule that ended it ("none": the domain was never asked)
     ends: done | refused | none
   world: [+atom, -atom…]                       what the domain's host reads, before its next beat
@@ -133,7 +133,8 @@ class Joint:
         """→ (the ontology's answer, the rule, how it ended)."""
         verb, o = s['ask'], (self.b.get('offers') or {}).get(s['ask'])
         if o is None:
-            if verb not in (self.b.get('own') or {}):
+            reads = self.b.get('kind') == 'reads' and verb in {v['verb'] for v in self.intent['verbs']}
+            if verb not in (self.b.get('own') or {}) and not reads:
                 raise Failed('%s is no verb of the bridge' % verb)
             return ('own',) + self.act(self.command(verb, s.get('slots') or {}))
         dk = '(%s,%s)' % (o['deed'], o['class'])

@@ -42,6 +42,5 @@ agenda:
   REMOVE: [remove, entry]
 escalate:
   ESCALATE: [begin, task]
-comfort: reads
 temperament: reads
 habits: replays

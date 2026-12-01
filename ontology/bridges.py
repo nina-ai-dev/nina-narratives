@@ -40,6 +40,8 @@ def check(dom, b, folder, got, classes, preds, qualities, spheres, speaks):
         why.append('it speaks %s, this is %s' % (b.get('ontology'), speaks))
     if b.get('domain') != dom:
         why.append('it says it is %s' % b.get('domain'))
+    if b.get('kind') not in (None, 'reads', 'replays') or b.get('kind') and (offers or own):
+        why.append('kind %s: reads or replays, and then it offers nothing and owns nothing' % b.get('kind'))
     usable = set()
     for name, c in (b.get('concepts') or {}).items():
         if c['class'] not in classes or c['match'] not in binds | hints:

@@ -20,11 +20,12 @@ def test_the_domain_and_the_ontology_together(domain):
     out, j = joint.run(os.path.join(DEVICES, domain))
     assert out and [x for x in out if x[1]] == []
     said = {s['ask'] for s in bridges.words(os.path.join(DEVICES, domain, 'joint.yaml'))['steps'] if 'ask' in s}
-    assert said >= set(j.b.get('offers') or {}), 'a verb it offers is never asked'
+    verbs = {v['verb'] for v in j.intent['verbs']} if j.b.get('kind') == 'reads' else set()
+    assert said >= set(j.b.get('offers') or {}) | verbs, 'a verb of its is never asked'
 
 
-def test_every_ported_domain_with_deeds_has_one():
-    assert [d for d, b in bridges.of(DEVICES).items() if b.get('offers') and d not in ALL] == []
+def test_every_ported_domain_has_one():
+    assert [d for d in bridges.of(DEVICES) if d not in ALL] == []
 
 
 ON = {'say': 'on', 'ask': 'ON', 'as': 'owner', 'slots': {'device': 'l1'}, 'answer': 'go', 'rule': 'light_on[L=l1]', 'ends': 'done', 'going': {}}

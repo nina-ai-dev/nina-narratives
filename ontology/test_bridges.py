@@ -43,6 +43,8 @@ def test_the_lights_bridge_is_right(tables):
     (lambda b: b['offers']['ON'].update(deed='remove'), 'does not apply'),
     (lambda b: b['offers']['OFF'].update(deed='begin'), 'no where tells them apart'),
     (lambda b: b['offers'].pop('OFF'), 'its verbs are'),
+    (lambda b: b.update(kind='readss', offers={}), 'reads or replays'),
+    (lambda b: b.update(kind='reads'), 'reads or replays'),
     (lambda b: b['offers'].update(DIM={'deed': 'lower', 'class': 'lighting'}), 'its verbs are'),
     (lambda b: b.update(own={'ON': {'effects': 'state'}}), 'its verbs are'),
     (lambda b: b.update(own={'OFF': {'effects': 'device'}}, offers={'ON': b['offers']['ON']}), 'effects: state'),
