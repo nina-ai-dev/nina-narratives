@@ -1,0 +1,12 @@
+# Cognition rule names and emitted reports (cognition/social_domain.llp).
+domain: social
+ontology: nina_ontology 2
+
+offers: {}
+own:
+  take_addressed_turn: {cmd: take_addressed_turn, effects: state, cites: [V02-C07-S1]}
+reports:
+  displayable_component: {frame: [asset], cites: [V02-C06-S4]}
+  reply_destination: {frame: [message, participant, channel], cites: [V02-C07-S1]}
+  credit_repair: {frame: [task, participant, channel], cites: [V02-C11-S4]}
+noted: {}

@@ -8,7 +8,9 @@ HERE = Path(__file__).resolve().parent
 METISC = os.environ.get('METISC') or str(HERE / '../../perotheia-packages/metis-lang/src/metisc')
 NEEDS_CONSENT = {('begin', 'cooking'), ('begin', 'procedure'), ('end', 'cleaning'), ('end', 'cooking'), ('end', 'procedure'),
            ('end', 'washing'), ('open', 'door'), ('open', 'lock'), ('remove', 'appointment'), ('remove', 'cleaner'),
-           ('remove', 'entry'), ('remove', 'food'), ('remove', 'plan'), ('remove', 'record'), ('remove', 'supply')}
+           ('remove', 'entry'), ('remove', 'food'), ('remove', 'plan'), ('remove', 'record'), ('remove', 'supply'),
+           ('set', 'plan'), ('set', 'appointment'),
+           ('publish', 'record'), ('publish', 'entry'), ('publish', 'plan'), ('publish', 'appointment')}
 
 
 def test_every_unchecked_lasting_deed_asks_for_consent():

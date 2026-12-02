@@ -1,0 +1,13 @@
+# Cognition rule names and emitted reports (cognition/curiosity_domain.llp).
+domain: curiosity
+ontology: nina_ontology 2
+
+offers:
+  begin_research: {cmd: begin_research, deed: begin, class: task, hers: false, cites: [B01-C05-S01]}
+own:
+  separate_idea_from_implementation: {cmd: separate_idea_from_implementation, effects: state, cites: [B01-C05-S02]}
+reports:
+  research_active: {cites: [B01-C05-S01]}
+  topic_offer: {cites: [B01-C05-S03]}
+  verified_source: {frame: [task, reference], cites: [V02-C05-S2]}
+noted: {}

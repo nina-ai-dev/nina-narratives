@@ -1,0 +1,4 @@
+% B01-C06-S03. Reconsideration leaves the consented plan in place.
+assert idea(set,plan)
+run 40
+state

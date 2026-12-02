@@ -19,6 +19,6 @@ monitors:
     scene: V02-C12-S5
     member: office_director
     words: "The shared library may receive the reviewed account within the contributors’ approval."
-    decides: {deed: add, class: record, want: [go]}
+    decides: {deed: publish, class: record, want: [go]}
 expect:
   - {monitor: narrative-verdict, absent: true}
