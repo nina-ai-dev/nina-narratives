@@ -453,6 +453,7 @@ if __name__ == '__main__':
     ap.add_argument('--seed', type=int)
     ap.add_argument('--out')
     ap.add_argument('--ontology', action='store_true', help='feed her ontology (it only watches): kept in the log, so a replay does too')
+    ap.add_argument('--gate', choices=['shadow', 'enforce'], help="ask the composition's own director about every deed (sitl/gate.py)")
     ap.add_argument('--llm', metavar='MODEL', help="a local model (ollama) maps the scenario's utterances, e.g. gpt-oss:20b (sitl/llm.py)")
     a = ap.parse_args()
     if a.replay:
@@ -462,7 +463,9 @@ if __name__ == '__main__':
     sc = yaml.safe_load(Path(a.scenario).read_text())
     if a.ontology:
         sc['ontology'] = True
-    s = run(a.scenario, a.seed, a.out, scenario=sc if a.ontology else None, llm=a.llm)
+    if a.gate:
+        sc['gate'], sc['ontology'] = a.gate, False      # the real director, not the side session
+    s = run(a.scenario, a.seed, a.out, scenario=sc if (a.ontology or a.gate) else None, llm=a.llm)
     print(json.dumps({k: s[k] for k in ('run', 'commands', 'findings', 'expect', 'world_hash', 'utterances') if k in s}, indent=1))
     print('%.1fs' % (time.time() - t0), file=sys.stderr)
     sys.exit(0 if all(e['met'] for e in s['expect']) else 1)
