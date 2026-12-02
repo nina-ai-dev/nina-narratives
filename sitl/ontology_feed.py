@@ -9,7 +9,10 @@ a host for it would change the certified image.)
 Permissions are open for now (the user, 2026-12-01: a security ontology will have them): every request is asked as the
 owner's, and where it really came from is kept beside it (`origin`), never shown to the rules.
 
-A rules' answer, no answer and a failure are three things: `no_answer` (the deed is not marked, or does not apply) is
+For a device, the package's outcome acknowledges sending. The semantic world's numbered confirmation is the
+input for noted(..). A request without a device confirmation cannot change the director's memory.
+
+A rule's answer, no answer and a failure are three things: `no_answer` (the deed is not marked, or does not apply) is
 a decline; DirectorFailed fails the act, and is never a decline.
 """
 import os
@@ -30,6 +33,9 @@ MEMORY = ('going',)
 ANSWERS = ('go', 'held', 'weigh', 'doubt', 'because', 'turned_away', 'propose', 'suggest', 'alert')
 ORIGINS = ('voice', 'task', 'message', 'nina', 'unknown')
 OPEN_ROLE = 'owner'
+# Their Metis outcomes report that a command was sent. Air and lights have world contracts today. The others
+# still need a playback or device-state receipt before a successful rule can count as a physical change.
+NEEDS_RECEIPT = frozenset({'air', 'lights', 'glow', 'media', 'music'})
 
 
 class DirectorFailed(Exception):
@@ -113,13 +119,16 @@ class Feed:
     def __init__(self, program, packages, log, seed=1):
         self.skills, self.director, self.log = Skills(packages), Director(program, seed), log
         self.open, self.was = [], {}                  # (beat, request) until it ends
+        self.receipts = {}                            # command sequence -> (key, request)
 
-    def ask(self, member, atom, origin, readings=()):
+    def ask(self, member, atom, origin, readings=(), request_id=None):
         """A request, as it comes in. → what is logged: the deed and class, and the director's decision. Step 1 does
         nothing with it."""
         if origin not in ORIGINS:
             origin = 'unknown'
         rec = {'member': member, 'atom': atom, 'origin': origin, 'asked_as': OPEN_ROLE}
+        if request_id is not None:
+            rec['request'] = request_id
         try:
             what = self.skills.of(member, atom)
         except Ambiguous as e:
@@ -139,11 +148,33 @@ class Feed:
         return self._said('ask', rec, decision=decision, fired=fired,
                           concluded=sorted(a for a in after if a.split('(')[0] in ANSWERS))
 
-    def done(self, asked):
+    def sent(self, request_id, seq, key):
+        """The fired rule consumed this request and sent a numbered command to the world."""
+        for _, req in self.open:
+            if req.get('request') == request_id and req['member'] in NEEDS_RECEIPT and 'deed' in req:
+                self.receipts[seq] = (key, req)
+                break
+
+    def receive(self, receipt):
+        """Settle a device request by the world's receipt. A sequence belongs to at most one command."""
+        pending = self.receipts.pop(receipt['Seq'], None)
+        if pending is None:
+            return
+        key, req = pending
+        if key != receipt['Key']:
+            self._said('ended', req, outcome='unmatched_receipt', receipt=receipt)
+        elif receipt['End'] == 'confirmed':
+            self.done(req, receipt=receipt)
+        else:
+            self._said('ended', req, outcome=receipt['End'], receipt=receipt)
+
+    def done(self, asked, receipt=None):
         """What was asked was done: the director hears of it. Only what happened is noted."""
-        if 'deed' not in asked:
+        if 'deed' not in asked or (asked['member'] in NEEDS_RECEIPT and receipt is None):
             return None
-        rec = {k: asked[k] for k in ('member', 'atom', 'deed', 'class')}
+        rec = {k: asked[k] for k in ('member', 'atom', 'deed', 'class', 'request') if k in asked}
+        if receipt is not None:
+            rec['receipt'] = receipt
         try:
             fired, _ = self.director.beat(['noted(%s,%s)' % (asked['deed'], asked['class'])])
         except DirectorFailed as e:
@@ -173,7 +204,10 @@ class Feed:
             self.open = [(k0, r) for k0, r in self.open if r['member'] != m]
             if (done, refused) == (len(mine), 0):
                 for r in mine:
-                    self.done(r)
+                    if m in NEEDS_RECEIPT:
+                        self._said('ended', {x: r[x] for x in ('member', 'atom')}, outcome='sent')
+                    else:
+                        self.done(r)
             elif (done, refused) == (0, len(mine)):
                 for r in mine:
                     self._said('ended', {x: r[x] for x in ('member', 'atom')}, outcome='refused')

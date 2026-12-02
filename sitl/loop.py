@@ -42,21 +42,31 @@ WORLD_KINDS = {'ha_state', 'feed_down', 'command', 'conclude', 'settle', 'strain
 class World:
     """semworld-step as a subprocess: one JSON line in, one JSON line out."""
 
-    def __init__(self, world_map, members, log):
+    def __init__(self, world_map, members, log, receive=None):
         cmd = [str(ROOT / 'sitl/semworld-step/semworld-step'), '-map', str(world_map)]
+        if receive is not None:
+            cmd.append('-receipts')
         for name, manifest in members:
             cmd += ['-member', '%s=%s' % (name, manifest)]
         self.p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
-        self.log = log
+        self.log, self.receive = log, receive
 
     def send(self, ev):
         self.p.stdin.write(json.dumps(ev, sort_keys=True) + '\n')
         self.p.stdin.flush()
         reply = json.loads(self.p.stdout.readline())
-        self.log.write(json.dumps({'world': ev, 'reply': {k: reply.get(k) for k in ('seq', 'ok', 'error', 'hash')},
-                                   'surprises': (reply.get('out') or {}).get('Surprises') or []}, sort_keys=True) + '\n')
+        out = reply.get('out') or {}
+        row = {'world': ev, 'reply': {k: reply.get(k) for k in ('seq', 'ok', 'error', 'hash')},
+               'surprises': out.get('Surprises') or []}
+        receipts = out.get('Receipts') or []
+        if receipts:
+            row['receipts'] = receipts
+        self.log.write(json.dumps(row, sort_keys=True) + '\n')
         if not reply['ok']:
             raise RuntimeError('world refused %s: %s' % (ev, reply['error']))
+        if self.receive is not None:
+            for receipt in receipts:
+                self.receive(receipt)
         return reply
 
     def close(self):
@@ -189,13 +199,13 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None):
         header = {'sitl': 1, 'scenario_file': os.path.relpath(Path(scenario_path).resolve(), ROOT),
                   'scenario': sc, 'seed': seed, 'image': live.image.hash}
         log.write(json.dumps(header) + '\n')
-        world = World(base / sc['world_map'], readers, log)
         onto = None                                    # her ontology's feed (RUNTIME step 1): off unless the scenario says
         if sc.get('ontology'):
             program = ws / comp['direct'] / mans[comp['direct']]['program']
             if 'ontology.llp"' not in program.read_text():
                 raise ValueError('ontology: %s does not include it' % comp['direct'])
             onto = Feed(program, ws, lambda rec: log.write(json.dumps({'ontology': rec, 'k': k}, sort_keys=True) + '\n'), seed)
+        world = World(base / sc['world_map'], readers, log, receive=onto.receive if onto else None)
         counts_of = lambda n: dict(live.agents.agents[n].repl.counts)
         try:
             t = 0.0
@@ -242,10 +252,14 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None):
                 for n, h in hosts.items():
                     want, evs = proj.for_member(n, fams, dev_edges)
                     h.give(t, want, lines.get(n) or [], evs + beat_edges.get(n, []))
-                for p in person_cmds if onto else ():       # the copy, at the input: the ontology hears of it first
-                    onto.open.append((k, onto.ask(p['member'], p['atom'], p.get('origin', 'voice'))))
                 for i, p in enumerate(person_cmds):
-                    live.agents.agents[p['member']].host.submit('%s:%d:say%d' % (run_id, k, i), p['atom'])
+                    request_id = '%s:%d:say%d' % (run_id, k, i)
+                    payload = None
+                    if onto:
+                        asked = onto.ask(p['member'], p['atom'], p.get('origin', 'voice'), request_id=request_id)
+                        onto.open.append((k, asked))
+                        payload = {'ontology_request': request_id}
+                    live.agents.agents[p['member']].host.submit(request_id, p['atom'], payload)
                 says += [dict(p, k=k) for p in person_cmds]
                 things = []
                 for task in tasks:
@@ -274,11 +288,9 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None):
                 if onto:
                     onto.before(counts_of)
                 live.tick()
-                if onto:
-                    onto.after(k, counts_of)
                 feed.tick(k)
                 for n, h in sorted(hosts.items()):
-                    for _, rule, args in h.drain():
+                    for _, rule, args, request_id in h.drain():
                         args = list(args)
                         acts.append({'at': t, 'k': k, 'member': n, 'rule': rule, 'args': args, 'channel': channel})
                         log.write(json.dumps({'fired': rule, 'member': n, 'args': args, 'k': k}) + '\n')
@@ -302,12 +314,18 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None):
                         ev = {'at': t, 'kind': 'command', 'id': role, 'var': pred['var'], 'value': pred['value'],
                               'ref': cid}
                         command_members[f"{role}.{pred['var']}"] = n
-                        surprises += [dict(s, k=k) for s in (world.send(ev).get('out') or {}).get('Surprises') or []]
+                        cmd_reply = world.send(ev)
+                        surprises += [dict(s, k=k) for s in (cmd_reply.get('out') or {}).get('Surprises') or []]
+                        if onto and request_id is not None:
+                            onto.sent(request_id, cmd_reply['seq'], f"{role}.{pred['var']}")
                         h.hold[role] = t + float(spec['grace_s'])
                         answer, receipts = ha.call(tool, targs, t, cid, role)
                         log.write(json.dumps({'adapter': 'ha', 'cid': cid, 'tool': tool, 'args': targs,
                                               'answer': answer}, sort_keys=True) + '\n')
-                        pending += [(a, {'at': a, 'kind': 'ha_state', 'ha': s}) for a, s in receipts]
+                        pending += [(a, {'at': a, 'kind': 'ha_state', 'ha': dict(s, updated=a) if onto else s})
+                                    for a, s in receipts]
+                if onto:
+                    onto.after(k, counts_of)
                 t += beat_s
                 k += 1
             for finding in monitors.finish(t - beat_s, k - 1, comparisons):
