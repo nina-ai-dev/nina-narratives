@@ -3,11 +3,11 @@ type role {owner member guest nina service}.
 free(owner). free(member).
 may(guest, begin). may(guest, end). may(guest, pause). may(guest, resume). may(guest, raise). may(guest, lower).
 may(guest, tune).                % the mood; the home's mode is set, and stays barred (the user, 2026-12-01)
-barred(guest, publish). barred(guest, add). barred(guest, remove). barred(guest, set). barred(guest, open). barred(guest, shut).
+barred(guest, publish). barred(guest, invite). barred(guest, add). barred(guest, remove). barred(guest, set). barred(guest, open). barred(guest, shut).
 % Agency for her own ideas. Lasting deeds follow the consent rule in agency.llp (2026-12-02).
 may(nina, begin). may(nina, end). may(nina, pause). may(nina, resume). may(nina, raise). may(nina, lower).
 may(nina, add). may(nina, set). may(nina, tune). may(nina, open). may(nina, shut). may(nina, remove). may(nina, publish). may(nina, invite).
 may(service, add).
 barred(service, begin). barred(service, end). barred(service, pause). barred(service, resume). barred(service, raise).
 barred(service, lower). barred(service, remove). barred(service, set). barred(service, tune). barred(service, open). barred(service, shut).
-barred(service, publish).
+barred(service, publish). barred(service, invite).
