@@ -1,0 +1,6 @@
+% an explicit owner request still needs consent in the office
+assert office_consent
+assert asked(open,door)
+assert asker(owner)
+run 40
+state

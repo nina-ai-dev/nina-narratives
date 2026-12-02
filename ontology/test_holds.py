@@ -14,22 +14,20 @@ NEEDS_CONSENT = {('begin', 'cooking'), ('begin', 'procedure'), ('end', 'cleaning
 def test_every_unchecked_lasting_deed_asks_for_consent():
     out = subprocess.run([METISC, '--wire', str(HERE / 'sim/world.llp')], check=True, capture_output=True, text=True,
                          env=dict(os.environ, METIS_CATALOG=str(HERE / 'sim'))).stdout
-    lasting, checked, deferred = set(), set(), set()
+    lasting, weighed = set(), set()
     for line in out.splitlines():
         if not line.startswith(('E ', 'L ')):
             continue
         name = line.split(' ; ')[0].split()[-1]
         rule = name.split('[')[0]
-        if rule == 'admit_lasting':
-            deeds = lasting
-        elif rule == 'weigh_lasting':
-            deeds = checked
-        elif rule == 'consent_default':
-            deeds = deferred
-        else:
+        if rule not in {'admit_lasting', 'weigh_lasting'}:
             continue
         bindings = dict(re.findall(r'(\w+)=(\w+)', name))
-        deeds.add((bindings['D'], bindings['K']))
-    assert lasting & checked == {('begin', 'washing'), ('begin', 'cleaning')}
-    assert lasting - checked == NEEDS_CONSENT
-    assert lasting <= deferred
+        rows = lasting if rule == 'admit_lasting' else weighed
+        rows.add((bindings['R'], bindings['D'], bindings['K']))
+    home_owner = {(d, k) for r, d, k in lasting if r == 'owner'}
+    assert home_owner == NEEDS_CONSENT | {('begin', 'washing'), ('begin', 'cleaning')}
+    assert {row for row in lasting if row[0] == 'owner'} <= weighed
+    assert {(d, k) for r, d, k in weighed if r != 'owner'} == {
+        ('begin', 'washing'), ('begin', 'cleaning'),
+    }

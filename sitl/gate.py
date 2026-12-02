@@ -85,7 +85,9 @@ class Gate:
         out, self.release_next = self.release_next, []
         if self.asked is None and self.queue:
             p = self.queue.pop(0)
-            role = p.get('role') or 'owner'
+            role = p.get('role') or 'service'
+            if role == 'owner' and p.get('origin') != 'voice':
+                role = 'service'
             if not self.live.take(self.director, ['+asked(%s,%s) 1' % (p['deed'], p['cls']), '+asker(%s) 1' % role], by='world'):
                 raise RuntimeError('gate: the director took no question (does it have a host?)')
             self.asked = dict(p, role=role, k=k)
