@@ -237,6 +237,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                 import llm as L
                 cards = L.Cards(ws, names, mans)
             hers = G.Hers(live, comp['direct'], ws, cards, gated, people, sc['gate'])
+            hers.start_hour = float(sc.get('start_hour', 19))
         world = World(base / sc['world_map'], readers, log, receive=onto.receive if onto else None)
         counts_of = lambda n: dict(live.agents.agents[n].repl.counts)
         try:
@@ -301,6 +302,8 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                 reply = world.send({'at': t, 'kind': 'settle'})
                 surprises += [dict(s, k=k) for s in (reply.get('out') or {}).get('Surprises') or []]
                 fams, dev_edges = proj.project(reply['state'], t)
+                if hers:
+                    hers.world(k, reply['state'], t)
                 lines = (reply.get('out') or {}).get('Lines') or {}
                 for n, h in hosts.items():
                     want, evs = proj.for_member(n, fams, dev_edges)
