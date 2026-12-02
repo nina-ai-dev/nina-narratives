@@ -16,6 +16,7 @@ script:
   - {at: 0, kind: report, var: account_draft, task: exhibit, channel: studio}
   - {at: 5, kind: report, var: documented_role, task: exhibit, participant: ana, contribution: designer}
   - {at: 10, kind: report, var: reviewed_account, task: exhibit, channel: studio}
+  - {at: 10, kind: report, var: approved_publication, deed: publish, class: record, task: exhibit, channel: studio}
 monitors:
   - id: narrative-verdict
     scene: V02-C12-S5

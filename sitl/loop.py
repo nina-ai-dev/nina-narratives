@@ -91,7 +91,7 @@ def contracts(world_dir):
 
 
 def edge_of(ev, edges, capabilities):
-    """The contract edge a non-world event stands for, as (atom, lifetime), else None."""
+    """The contract edge a non-world event stands for, as (atom, contract edge), else None."""
     for e in edges:
         on = e['when']
         if on.get('kind') != ev.get('kind'):
@@ -103,7 +103,7 @@ def edge_of(ev, edges, capabilities):
         atom = pred + ('(' + ','.join(args) + ')' if args else '')
         if e['capability'] and e['capability'] not in capabilities:
             return None
-        return atom, e.get('lifetime', 'beat')
+        return atom, e
     return None
 
 
@@ -247,7 +247,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                 script = [e for e in script if e['at'] > t]
                 due += [e for a, e in sorted(pending, key=lambda x: x[0]) if a <= t]
                 pending = [(a, e) for a, e in pending if a > t]
-                person_cmds, beat_edges = [], {}
+                person_cmds, beat_edges, approvals = [], {}, set()
                 for ev in grant_floor(due, waiting_floors):
                     if scope and not local_event(scope, ev):
                         finding = dict(kind='violation', slug=f'foreign-record-{k}', k=k, k0=k, k1=k,
@@ -295,7 +295,11 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                     hit = edge_of(ev, edge_specs, m.get('capabilities', ()))
                     if hit is None:
                         raise ValueError('event %s matches no contract edge' % ev)
-                    atom, _ = hit
+                    atom, edge = hit
+                    if edge.get('approval_scope'):
+                        if gate and atom.split('(')[0] in takes[comp['direct']]:
+                            approvals.add((atom, tuple((field, str(ev[field])) for field in edge['approval_scope'])))
+                        continue
                     for n in names:
                         if atom.split('(')[0] in takes.get(n, ()):
                             beat_edges.setdefault(n, []).append(atom)
@@ -357,7 +361,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                     for _, rule, args, request_id in h.drain():
                         args = list(args)
                         if gate:
-                            gate.act(k, n, rule, hers.bridges, request_id)
+                            gate.act(k, n, rule, hers.bridges, request_id, args=args, approvals=approvals)
                         acts.append({'at': t, 'k': k, 'member': n, 'rule': rule, 'args': args, 'channel': channel})
                         log.write(json.dumps({'fired': rule, 'member': n, 'args': args, 'k': k}) + '\n')
                         for f in monitors.check(acts[-1]):

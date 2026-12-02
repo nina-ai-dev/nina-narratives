@@ -23,7 +23,10 @@ pred asked(deed, class) : agency.         % an edge: a request
 pred go(deed, class) : agency.            % carry it out
 pred held(deed, class) : agency.          % not yet: weigh(..) was asked; a doubt(..) keeps it held
 pred review_lasting(role, deed, class) : agency. % a lasting deed still needs an objection check
-pred office_consent : agency.              % the office asks for consent to every lasting deed
+pred office_consent : agency.            % the office requires consent to every lasting deed
+pred consented(deed, class) : agency.    % a reading: the world supplies approval for this deed
+pred approved_request(deed, class) : agency.
+pred approved_idea(deed, class) : agency.
 pred turned_away(deed, class) : agency.
 pred propose(deed, class) : agency.       % her own idea, which she may carry out
 pred suggest(deed, class) : agency.       % her own idea, for a person to decide
@@ -41,6 +44,12 @@ stage act {
   own_lasting [dyn] : idea(D, K) * allowed(nina, D) * lastingly(D, K) -o propose(D, K) * review_lasting(nina, D, K).
   %% I weigh {D} for a {K}: the owner asked or there is a check (B01-C06).
   weigh_lasting [dyn] : review_lasting(R, D, K) * reviewable(R, D, K) -o weigh(D, K).
+  %% I can weigh {D} for a {K} after receiving approval (V02-C12-S5).
+  weigh_consented [dyn] : review_lasting(R, D, K) * allowed(R, D) * lastingly(D, K) * $office_consent * $consented(D, K) -o weigh(D, K).
+  %% The people concerned have approved the request to {D} a {K} (V02-C12-S5).
+  recognize_request_approval [dyn] : held(D, K) * $office_consent * $consented(D, K) * lastingly(D, K) -o approved_request(D, K).
+  %% The people concerned have approved my proposal to {D} a {K} (V02-C12-S5).
+  recognize_idea_approval [dyn] : propose(D, K) * $office_consent * $consented(D, K) * lastingly(D, K) -o approved_idea(D, K).
   %% Shall I {D} a {K}? This lasting change needs a person to decide (B01-C06).
   own_doubted [dyn] : propose(D, K) * doubt(D, K) * lastingly(D, K) * allowed(nina, D) -o suggest(D, K).
   %% Shall I {D} a {K}? It is not mine to do.
@@ -48,8 +57,19 @@ stage act {
 }
 
 % These links run after objections. The default covers requests without owner consent or an applicable check.
-% The office also asks for consent to any lasting deed still weighing.
+% The office asks about a request or proposal still waiting. A matching approval moves it out of that
+% state before quiescence. It still weighs, so an ordinary objection can stop it.
 %% I need fresh consent to {D} a {K}: I have no check for this lasting change (B01-C06).
 qui consent_default [dyn] : act * review_lasting(R, D, K) * allowed(R, D) * lastingly(D, K) -o act * doubt(D, K).
 %% I need consent to {D} a {K} here: a suggestion is not a vote (notes/volume-02-setting.md).
-qui consent_office [dyn] : act * weigh(D, K) * lastingly(D, K) * $office_consent -o act * doubt(D, K).
+qui consent_office [dyn] : act * weigh(D, K) * $held(D, K) * lastingly(D, K) * $office_consent -o act * doubt(D, K).
+%% I need consent to {D} a {K} on my own initiative in the office.
+qui consent_office_idea [dyn] : act * weigh(D, K) * $propose(D, K) * lastingly(D, K) * $office_consent -o act * doubt(D, K).
+%% I have approval to {D} a {K}, and there is no objection (V02-C12-S5).
+qui release_approved_request [dyn] : act * approved_request(D, K) * consented(D, K) * weigh(D, K) * lastingly(D, K) -o act * go(D, K).
+%% I have approval for my plan to {D} a {K}, and there is no objection (V02-C12-S5).
+qui release_approved_idea [dyn] : act * approved_idea(D, K) * consented(D, K) * weigh(D, K) * lastingly(D, K) -o act * propose(D, K).
+%% An objection still holds the approved request to {D} a {K}.
+qui hold_approved_request [dyn] : act * approved_request(D, K) * consented(D, K) * $doubt(D, K) * lastingly(D, K) -o act * held(D, K).
+%% I raise the objection to my approved idea to {D} a {K}.
+qui hold_approved_idea [dyn] : act * approved_idea(D, K) * consented(D, K) * doubt(D, K) * lastingly(D, K) -o act * suggest(D, K).

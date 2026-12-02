@@ -76,11 +76,12 @@ class Gate:
             self.log({'gate': 'pass', 'k': k, 'member': p['member'], 'atom': p['atom'], 'why': why})
             return [p]
         p = dict(p, deed=deed[0], cls=deed[1], mark=self.marks.of(*deed))
+        p.pop('approval', None)
         self.queue.append(p)
         go_now = self.mode == 'shadow' or p['mark'] == 'mild'
         return [p] if go_now else []
 
-    def act(self, k, member, rule, bridges, request_id=None):
+    def act(self, k, member, rule, bridges, request_id=None, *, args, approvals):
         """A member's rule fired that its bridge offers as a deed (offers keyed by the rule, G1): asked of the director
         after the fact. A rule that fired cannot be held back, so this is always shadow; to enforce it the rule
         itself must wait for the verdict (the rules' redesign against the ontology)."""
@@ -90,8 +91,17 @@ class Gate:
             if rule in (name, o.get('cmd')) and o.get('deed') and o.get('class'):
                 # A rule-keyed offer describes Nina's own act. `hers` governs reverse routing to a card.
                 role = 'nina' if name == rule or o.get('hers') else 'service'
-                self.queue.append({'member': member, 'atom': rule, 'deed': o['deed'], 'cls': o['class'],
-                                   'mark': self.marks.of(o['deed'], o['class']), 'role': role, 'act': True})
+                deed, cls = o['deed'], o['class']
+                question = {'member': member, 'atom': rule, 'deed': deed, 'cls': cls,
+                            'mark': self.marks.of(deed, cls), 'role': role, 'act': True}
+                scope = o.get('approval_scope')
+                # A world reading belongs to this act and follows it into the question queue.
+                if scope and len(scope) == len(args):
+                    approval = (f'consented({deed},{cls})', tuple(zip(scope, args)))
+                    if approval in approvals:
+                        approvals.remove(approval)
+                        question['approval'] = approval[0]
+                self.queue.append(question)
                 self.log({'gate': 'act', 'k': k, 'member': member, 'rule': rule, 'deed': o['deed'], 'class': o['class']})
                 return
 
@@ -103,7 +113,10 @@ class Gate:
             role = p.get('role') or 'service'
             if role == 'owner' and p.get('origin') != 'voice':
                 role = 'service'
-            if not self.live.take(self.director, ['+asked(%s,%s) 1' % (p['deed'], p['cls']), '+asker(%s) 1' % role], by='world'):
+            lines = ['+asked(%s,%s) 1' % (p['deed'], p['cls']), '+asker(%s) 1' % role]
+            if p.get('approval'):
+                lines.append('+' + p['approval'] + ' 1')
+            if not self.live.take(self.director, lines, by='world'):
                 raise RuntimeError('gate: the director took no question (does it have a host?)')
             self.asked = dict(p, role=role, k=k)
         return out
@@ -119,12 +132,14 @@ class Gate:
         decision = ('turned_away' if 'turned_away' in have else 'doubted' if 'doubt' in have else
                     'go' if 'go' in have else 'held_nothing_against' if 'held' in have else 'no_answer')
         back = ['-%s %d' % (a, n) for a, n in sorted(counts.items())
-                if a.split('(')[0] in ANSWERS + ('asked', 'asker')]
+                if a.split('(')[0] in ANSWERS + ('asked', 'asker', 'consented', 'approved_request', 'approved_idea')]
         if back:
             self.live.take(self.director, back, by='world')
         rec = {'kind': 'ask', 'k': k, 'member': p['member'], 'atom': p['atom'], 'deed': p['deed'], 'class': p['cls'],
                'asker': p['role'], 'mark': p['mark'], 'decision': decision, 'mode': self.mode,
                'concluded': sorted(a for a in counts if a.split('(')[0] in ANSWERS)}
+        if p.get('approval'):
+            rec['approval'] = p['approval']
         acted = 'went'
         if p.get('act'):
             acted = 'already done (a fired rule: asked after the fact)'

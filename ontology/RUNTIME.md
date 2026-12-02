@@ -12,6 +12,7 @@ Python and is the reference; where this text and that script differ, the script 
 | Atom | Kind | Who gives it | From what exists today |
 |---|---|---|---|
 | `asked(deed, class)`, `asker(role)` | request, reading | the host, at the intent route (portlink `Ask`, metishome's gate) | the routed call's domain and verb, through `ontology/skills.yaml` or the plugin's `bridge.yaml` |
+| `consented(deed, class)` | reading | the world contract, scoped to the act before it reaches the director | the contributors’ approval of the reviewed account and its audience (V02-C12-S5) |
 | `noted(deed, class)` | edge | the host, when the deed HAPPENED: `Done(confirmed)`, or for a device `Confirmed` | a call's outcome says only that a command was sent; for a device the reading that confirms it is what happened (nina-lead, step 1: a unit that never starts must not be remembered as going on) |
 | `became(quality, sphere, level)` | edge | the semantic world | a level port crossing a threshold (comfort's damp, chill and heat; presence) |
 | `level_is(quality, sphere, level)` | reading | the semantic world | the same ports' current level; `outside` from the weather feed or an outdoor sensor |
@@ -89,9 +90,12 @@ Two equal proposals in one beat are one. A proposal for a deed already under way
 **Fresh consent for lasting deeds** (the user, 2026-12-02). An explicit owner request supplies consent at home.
 A current objection still requires fresh consent. An indirect proposal, Nina’s own idea or a request by another
 role needs fresh consent when no check applies. Today the applicable checks cover beginning washing and beginning
-cleaning. The office supplies `office_consent` and asks for consent to every lasting deed.
+cleaning. The office supplies `office_consent`. A lasting office deed requires a matching approval from the
+world or a fresh yes. An applicable objection can still hold it. For V02-C12-S5 the world presents the approval
+on the act’s beat. The publication contract matches the account and audience, and the gate carries
+`consented(publish,record)` with that act into its queued question.
 
-For an idea of her own, Nina may carry out an allowed mild deed or a lasting deed that passes the home check.
+For an idea of her own, Nina may carry out an allowed mild deed or a lasting deed that clears the consent and objection checks.
 A lasting idea that requires consent becomes `suggest` within the beat. The host sees the final verdict when
 the director reaches quiescence.
 
