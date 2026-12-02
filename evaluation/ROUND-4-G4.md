@@ -52,3 +52,9 @@ expected living-room receipt expiry and gives one verdict for each of the two re
 These runs observe the cognition rules in shadow. They carry the candidate acts as simulation state and
 record the director’s verdict after the rule fires. The quiet ventilation act proposes a setting. A device
 receipt would provide evidence that the unit lowered its speed.
+
+## Verification
+
+The final live image is `6d82a5c5e5cc`. All 37 recorded SITL regression scenarios match the pinned baseline.
+The 26 contract schemas and their compile probe pass, as do the live semantic world joins. The member contract
+audit still flags the undeclared `mode` and `mood_new` ports. The same findings reproduce on the pre-G4 catalog.
