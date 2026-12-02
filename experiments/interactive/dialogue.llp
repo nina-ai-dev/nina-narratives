@@ -26,6 +26,9 @@ pred expected(class) : story.       % what might still come or begin
 pred dry : story.
 pred heated : story.                % the cooking has heated the flat
 pred outing : story.                % they might step out once
+pred hall_table_task : story.       % the entry on the household's list
+pred hall_table_unreviewed : story. % the review has yet to happen
+pred hall_table_unclaimed : story.  % the conversation gave nobody the task (B05-C03)
 pred on(class) : story.             % the story's truth: what goes on (the host gives her at(C, here) from it, each round)
 pred declined_now : story.          % "not now", for the cause in hand
 pred agreed(deed, class) : story.   % the person agreed to her doubted idea
@@ -37,6 +40,9 @@ stage world {
   heats [dyn] : round * $on(cooking) * calm -o became(temperature, here, high) * heated  @w 2.
   %% The guests arrive: the air in the room grows stale.
   guests [dyn] : round * expected(gathering) -o on(gathering) * became(freshness, here, low).
+  % B05-C03, A task with no owner. The discussion produced ideas and nobody took the work on.
+  %% At dinner they review the hall-table project. They had talked it over, and nobody had taken it on.
+  hall_table_review [dyn] : round * $on(gathering) * $hall_table_task * hall_table_unreviewed -o hall_table_unclaimed.
   %% It starts to rain outside.
   rain [dyn] : round * dry -o on(rain).
   %% Night falls.
@@ -64,6 +70,13 @@ stage world {
   cooking_pause [dyn] : propose(pause, cooking) -o ().
   %% A window is shut.
   shut [dyn] : propose(shut, opening) -o ().
+  %% Nina takes the hall-table task off the list.
+  remove_hall_table_task [dyn] : propose(remove, entry) * $agreed(remove, entry) * hall_table_task -o noted(remove, entry).
+}
+
+stage act {
+  %% Nina considers taking the unclaimed hall-table task off the list.
+  consider_task_removal [dyn] : hall_table_unclaimed * $hall_table_task -o idea(remove, entry).
 }
 
 stage price_remedies {
@@ -90,6 +103,8 @@ qui next_round [dyn] : talk * rounds_left -o world * round.
 #init calm 1
 #init dry 1
 #init outing 1
+#init hall_table_task 1
+#init hall_table_unreviewed 1
 #init expected(gathering) 1
 #init expected(rest) 1
 #init expected(play) 1

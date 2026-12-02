@@ -12,7 +12,8 @@ dialogue.llp is the story world plus her ontology. This driver is the interact p
 - a pivotal moment is a choice in an interactive stage. In price_remedies the person picks one of the ontology's ways
   of helping (choose_remedy, the weights shown as her prior) or "not now". In talk the person says yes or no to her
   own doubted idea. Choosing a way is consent, in a space the ontology generates;
-- the evening's happenings are drawn (seeded); what was agreed is carried out first;
+- a remedy is offered once per round, even when separate causes support it;
+- what was agreed is carried out first, then the scheduled hall-table review or a seeded happening;
 - the transcript is written from the rules' own %% sentences.
 """
 import argparse
@@ -26,11 +27,12 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 STORY_LINKS = ('to_act', 'to_talk', 'next_round')
-SHOWN = ('notice', 'local', 'far', 'clash', 'clash_back', 'choose_remedy', 'not_now', 'own', 'own_lasting', 'own_doubted',
-         'own_barred', 'risk', 'risk_why', 'warn', 'agree', 'refuse', 'consent_default')
+SHOWN = ('notice', 'local', 'far', 'clash', 'clash_back', 'own', 'own_lasting', 'own_doubted',
+         'own_barred', 'risk', 'risk_why', 'warn', 'agree', 'refuse', 'consent_default', 'consider_task_removal')
 KEEP = ('world', 'act', 'talk', 'remedies', 'price_remedies', 'round', 'calm', 'expected', 'dry', 'heated', 'outing',
-        'on', 'rounds_left', 'declined_now', 'agreed', 'refused', 'part', 'level_is', 'going', 'at', 'propose')   # propose: carried out by the world's next stage
-CONSEQUENCES = ('airing_on', 'cooling_on', 'music_lower', 'music_pause', 'cooking_pause', 'shut')
+        'hall_table_task', 'hall_table_unreviewed', 'on', 'rounds_left', 'declined_now', 'agreed', 'refused',
+        'part', 'level_is', 'going', 'at', 'propose')   # propose: carried out by the world's next stage
+CONSEQUENCES = ('airing_on', 'cooling_on', 'music_lower', 'music_pause', 'cooking_pause', 'shut', 'remove_hall_table_task')
 
 
 def docs():
@@ -89,7 +91,10 @@ class Person:
     def consent(self, key, deed, cls, question):
         if self.mode == 'human':
             print('\n' + question)
-            return input('yes / no> ').strip().lower().startswith('y'), 'you'
+            while True:
+                answer = input('yes / no> ').strip().lower()
+                if answer in ('yes', 'y', 'no', 'n'):
+                    return answer.startswith('y'), 'you'
         if self.mode == 'policy':
             return (self.consents == 'all' or '%s:%s' % (deed, cls) in self.consents), 'the person'
         return draw(self.seed, key, [(True, 1), (False, 1)]), 'the sampler'
@@ -116,6 +121,7 @@ def main():
         r = Repl('dialogue.llp', seed=a.seed, plugin='../../ontology/weights.py:make', terminal=True)
     D = docs()
     story, choices, rnd = [], [], 0
+    offered, accepted = set(), set()
     log = lambda kind, text, **more: story.append(dict(kind=kind, text=text, round=rnd, **more))
     for step in range(a.steps):
         ws = r._candidates()
@@ -123,7 +129,7 @@ def main():
             break
         evs = [(i, w, r.events_tbl[i][2].name, r.events_tbl[i][0]) for i, w in ws]
         names = [split(n)[0] for _, _, n, _ in evs]
-        pick, who, menu = None, None, None
+        pick, who, menu, question = None, None, None, None
         if evs[0][3] == 'link':                    # the port's schedule: her ontology's links before the story's
             own = [e for e in evs if split(e[2])[0] not in STORY_LINKS]
             pick = (own or evs)[0][0]
@@ -151,42 +157,72 @@ def main():
                             cls = atom[3:-1]
                             r.do_assert('at(%s,%s)' % (cls, 'outside' if cls == 'rain' else 'here'))
                 ws = r._candidates()
-            if not own and split(evs[0][2])[0] == 'next_round':
+            if link == 'next_round':
                 rnd += 1
-        elif r.stage == 'price_remedies' and any(n in ('choose_remedy', 'not_now') for n in names):
-            options = []
-            for i, w, n, _ in evs:
-                b, args = split(n)
-                label = ('%s the %s' % (args.get('E'), args.get('K'))).replace('_', ' ') if b == 'choose_remedy' else 'not now'
-                options.append((label, i, w))
-            q = "Nina: there is something I could do about it. " + ' / '.join(o[0] for o in options) + '?'
-            pick, who = person.remedy('remedy:%d:%d' % (rnd, step), options, q)
-            menu = [o[0] for o in options]
+                offered.clear()
+                accepted.clear()
+        elif r.stage == 'price_remedies' and 'not_now' in names:
+            remedies = {}
+            for i, w, name, _ in evs:
+                base, args = split(name)
+                if base == 'choose_remedy':
+                    deed = (args['E'], args['K'])
+                    label = ('%s the %s' % deed).replace('_', ' ')
+                    remedies[deed] = (label, i, w)
+                elif base == 'not_now':
+                    decline = ('not now', i, w)
+            already_accepted = next((o for deed, o in remedies.items() if deed in accepted), None)
+            fresh = {deed: o for deed, o in remedies.items() if deed not in offered}
+            if already_accepted:
+                # The ontology still receives a choice for this cause and can keep its explanation.
+                pick = already_accepted[1]
+            elif not fresh:
+                pick = decline[1]
+            else:
+                options = [*fresh.values(), decline]
+                menu = [o[0] for o in options]
+                question = 'Nina: there is something I could do about it. ' + ' / '.join(menu) + '?'
+                pick, who = person.remedy('remedy:%d:%d' % (rnd, step), options, question)
+                offered.update(fresh)
+                accepted.update(deed for deed, (_, i, _) in fresh.items() if pick == i)
         elif r.stage == 'talk' and any(n in ('agree', 'refuse') for n in names):
             i, w, n, _ = next(e for e in evs if split(e[2])[0] in ('agree', 'refuse'))
             _, args = split(n)
             d, k = args.get('D'), args.get('K')
-            q = 'Nina: shall I %s the %s?' % (d, k.replace('_', ' '))
-            yes, who = person.consent('consent:%d:%s:%s' % (rnd, d, k), d, k, q)
+            target = 'the hall-table task from the list' if (d, k) == ('remove', 'entry') else 'the ' + k.replace('_', ' ')
+            question = 'Nina: shall I %s %s?' % (d, target)
+            yes, who = person.consent('consent:%d:%s:%s' % (rnd, d, k), d, k, question)
             want = 'agree' if yes else 'refuse'
             pick = next(e[0] for e in evs if split(e[2])[0] == want and split(e[2])[1] == args)
             menu = ['yes', 'no']
         elif r.stage == 'world':
             done = [e for e in evs if split(e[2])[0] in CONSEQUENCES]
-            pick = (done[0][0] if done else draw(a.seed, 'world:%d' % rnd, [(e[0], e[1]) for e in evs]))
+            review = [e for e in evs if split(e[2])[0] == 'hall_table_review']
+            scheduled = done or review
+            pick = scheduled[0][0] if scheduled else draw(a.seed, 'world:%d' % rnd, [(e[0], e[1]) for e in evs])
         if pick is None:
             name = r._sample()
             if name:
                 base, args = split(name)
                 if base in SHOWN or base in CONSEQUENCES:
-                    log('event', say(D.get(base), args), rule=name)
+                    # Keep the transition in the trace and give it words when talk asks the question.
+                    log('event', '' if base == 'own_doubted' else say(D.get(base), args), rule=name)
             continue
         name = r.events_tbl[pick][2].name
         r._fire(pick, 'forced', ws)
         base, args = split(name)
         if menu is not None:
-            choices.append({'round': rnd, 'menu': menu, 'chosen': base if base != 'choose_remedy' else '%s the %s' % (args.get('E'), args.get('K')), 'by': who})
-            log('choice', '%s chose: %s' % (who.capitalize(), say(D.get(base), args) if base != 'choose_remedy' else '%s the %s' % (args.get('E'), args.get('K').replace('_', ' '))), menu=menu)
+            chosen = base
+            if menu == ['yes', 'no']:
+                log('event', question)
+                answer = 'yes' if base == 'agree' else 'no'
+                line = '%s answered %s.' % (who.capitalize(), answer)
+            else:
+                if base == 'choose_remedy':
+                    chosen = ('%s the %s' % (args['E'], args['K'])).replace('_', ' ')
+                line = '%s chose: %s' % (who.capitalize(), chosen if base == 'choose_remedy' else D[base])
+            choices.append({'round': rnd, 'menu': menu, 'question': question, 'chosen': chosen, 'by': who})
+            log('choice', line, menu=menu)
         elif base in SHOWN or (r.stage == 'world' and base not in STORY_LINKS) or base in CONSEQUENCES:
             log('event', say(D.get(base), args), rule=name)
     final = {a_: n for a_, n in r.counts.items() if n > 0}
@@ -202,7 +238,7 @@ def main():
         elif s['text']:
             lines.append('- %s' % s['text'])
     lines += ['', '**At the end:** ' + ', '.join(sorted(k for k in final if k.split('(')[0] in
-                                                            ('at', 'going', 'agreed', 'refused', 'alert', 'part')))]
+                                                            ('at', 'going', 'agreed', 'refused', 'alert', 'part', 'hall_table_task')))]
     text = '\n'.join(lines) + '\n'
     print(text)
     if out:

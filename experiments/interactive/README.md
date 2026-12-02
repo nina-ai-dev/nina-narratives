@@ -27,15 +27,15 @@ Apache-2.0. The program uses metis's own `#interactive` directive and is written
   `world → act → remedies → price_remedies → talk`; `#interactive price_remedies` and `#interactive talk`.
 - `story.py`: the driver, standing in for a runtime interact port. It schedules the round (the ontology's own links
   first: links take no weights), puts each pivotal menu to the person, draws the happenings (seeded), carries out what
-  was agreed, and writes the story from the rules' `%%` sentences.
+  was agreed, and writes the story from the rules' `%%` sentences. Shared remedies reuse the round's answer.
   - `--person human`: you choose at the terminal.
   - `--person policy`: a simulated person with preferences (`--prefer`, `--consents`).
-  - `--person sample`: every choice drawn by its weight, which is what the runtime does today.
+  - `--person sample`: draws from each new menu by weight.
 - `stories/`: generated evenings, for reading.
 
 ```sh
 source ~/.cache/nina-sitl/pinned/env.sh
-python3 experiments/interactive/story.py --person human --seed 3
+"$METIS_PY" experiments/interactive/story.py --person human --seed 3
 ```
 
 ## What the runtime needs: an interact port (proposal for metis-agent)
@@ -70,7 +70,7 @@ The household's preferences in `--person policy` are simulated, a test only.
 
 ## First findings (2026-12-03)
 
-Stories in `stories/`:
+The original four stories in `stories/` record the first experimental version.
 - `airing-household-s1` and `airing-household-s6`: a person who likes airing and agrees;
 - `cautious-household-s3`: prefers cooling, refuses her lasting ideas;
 - `runtime-today-sampled-s3`: every choice drawn by weight, as the runtime does today.
@@ -84,9 +84,45 @@ Stories in `stories/`:
   unless taken back. The driver had to give fresh readings each round (from the story's truth, `on(C)`) and take
   everything back at the round's end but `going(..)` and the proposals still to be carried out (RUNTIME 1.4). Without
   this, the cooking vanished from the world, or an alert repeated after the cooking was paused.
-- **Open: one question per cause.** When two causes share a remedy (the cooking and the guests both make the air
-  stale), the person is asked twice. A dialogue should merge identical options across causes into one question.
-- **Open: the yes/no on her own lasting ideas (`talk`) was never reached.** This story world gives her no lasting
-  idea; the consent tested so far is the choice among options.
-- **Open:** the cautious household and the sampler happen to tell the same evening at seed 3; more seeds are needed
-  to see the contrast.
+- At seed 3 the cautious household and the sampler made the same choices in this first run.
+
+## Shared remedies and lasting consent (2026-12-03)
+
+The driver remembers which deeds and classes it has offered in the current round. If a later cause supports an
+accepted option, the driver selects it for that cause and preserves the explanation. If the person passed over the
+option, the driver offers only fresh alternatives and uses “not now” when the menu has nothing else. The next
+round starts with a fresh answer. In all six runs the cooking and the guests both explain the stale air, with one
+airing question. The scripted human runs cover both paths. Choosing airing started it once. Saying “not now”
+left that round without airing or a repeat question.
+
+After the guests arrive, the household reviews the hall-table project and finds nobody undertook the work. Nina
+forms `idea(remove,entry)` and the ontology makes it a doubted lasting deed. The experiment asks explicitly whether
+to take the task off the list. Yes removes it in the next world round. No keeps it on the list. The dinner review
+adapts the disputed task and lack of agreement from Volume I, Book V, Chapter III (B05-C03).
+[Canonical chapter](../../narratives/book-05-geometry-of-promises.md#chapter-iii-a-task-with-no-owner)
+
+| Person mode | Seed | Shared airing | Hall-table answer | Hall-table result |
+| --- | --- | --- | --- | --- |
+| Human, scripted | 1 | Airing | Yes | Removed |
+| Human, scripted | 3 | Not now | No | Kept |
+| Policy, default | 1 | Airing | Yes | Removed |
+| Policy, cautious | 3 | Airing | No | Kept |
+| Sample | 1 | Airing | No | Kept |
+| Sample | 3 | Airing | No | Kept |
+
+The six stories and their JSON traces use the names `stories/interactive-{human,policy,sample}-s{1,3}`. The opening
+heat question at seed 3 gets “not now” in all three modes. At seed 1 the policy later chooses cooling for the heat
+while the human and sampler choose airing. The sampler refuses removal at both seeds. The seed 1 human and
+policy runs verify the removal branch.
+
+Run with the pinned Python and pass an output stem to save both formats.
+
+```sh
+"$METIS_PY" experiments/interactive/story.py --person sample --seed 1   --out experiments/interactive/stories/interactive-sample-s1
+```
+
+The human runs supplied these answers at the actual CLI prompts, in order.
+
+- Seed 1 entered `1`, `yes`, `1`, `1` to take airing, remove the task, take airing again for the later heat, and lower the music.
+- Seed 3 entered `3`, `2`, `no`, `2` to defer heat relief and airing, keep the task, and leave the music alone.
+- The policy at seed 3 used `--prefer airing=1,cooling=3,not_now=1,lower=2,pause=1,shut=1 --consents none`. Seed 1 used the defaults.
