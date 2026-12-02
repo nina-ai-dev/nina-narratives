@@ -1,0 +1,101 @@
+% EXPERIMENTAL (2026-12-03): Nina's dialogue as interactive linear logic. A story is generated, and at its pivotal
+% moments the person chooses. The idea is Ceptre's (an interactive stage: the enabled events are a menu, the
+% person picks one), written with metis's own `#interactive` directive and from scratch here (no Ceptre port is
+% copied: those are under the ACSL, this repository under Apache-2.0).
+%
+% Three stages turn in a round:
+%   world  one happening of the evening (sampled): the cooking heats the flat, guests come, it starts to rain,
+%          night falls, someone wants to rest, music plays; or the effect of what was agreed
+%   act    her ontology (ontology/, all eight domains): why is it so, what would help, who may do what
+%   price_remedies  INTERACTIVE: the ontology's own choice point (remedy's choose_remedy, weighted by w_remedy):
+%          the person chooses one of the ways of helping, or says "not now"; the weights are the prior shown
+%   talk   INTERACTIVE: her own lasting idea, doubted, is put to the person: yes or no
+% The driver (story.py) is the interact port: it schedules the round, gives the ontology's own links priority over
+% the story's turn, and puts each pivotal menu to the person (a human, a simulated person, or the sampler).
+% Choosing a way of helping is consent to it, in a wider space than yes or no: the ontology generates the options.
+catalog nina_dialogue 1.
+layers (dyn).
+stages (world act remedies price_remedies talk).
+include "../../ontology/ontology.llp".
+#plugin ../../ontology/weights.py:make
+
+namespace story produce (dyn).
+pred round : story.                 % one happening a round
+pred calm : story.                  % the flat before the cooking heats it
+pred expected(class) : story.       % what might still come or begin
+pred dry : story.
+pred heated : story.                % the cooking has heated the flat
+pred outing : story.                % they might step out once
+pred on(class) : story.             % the story's truth: what goes on (the host gives her at(C, here) from it, each round)
+pred declined_now : story.          % "not now", for the cause in hand
+pred agreed(deed, class) : story.   % the person agreed to her doubted idea
+pred refused(deed, class) : story.
+pred rounds_left : story.           % the story's length, in rounds
+
+stage world {
+  %% The cooking heats the flat.
+  heats [dyn] : round * $on(cooking) * calm -o became(temperature, here, high) * heated  @w 2.
+  %% The guests arrive: the air in the room grows stale.
+  guests [dyn] : round * expected(gathering) -o on(gathering) * became(freshness, here, low).
+  %% It starts to rain outside.
+  rain [dyn] : round * dry -o on(rain).
+  %% Night falls.
+  night [dyn] : round * part(evening) -o part(night).
+  %% Somebody puts music on.
+  music [dyn] : round * expected(play) -o on(play).
+  %% Someone wants to rest while the music plays.
+  rest [dyn] : round * $part(night) * expected(rest) * $on(play) -o on(rest) * joined(rest, play, here).
+  %% The cooking is done: the hob is off.
+  dinner [dyn] : round * $heated * on(cooking) -o noted(end, cooking).
+  %% Everybody steps out onto the balcony; nobody is left by the hob.
+  balcony [dyn] : round * $heated * $on(cooking) * outing -o became(presence, here, low)  @w 3.
+  %% A quiet round: nothing new happens.
+  quiet [dyn] : round -o ()  @w 0.2.
+  % what she proposed and the person agreed to, done
+  %% The airing goes on: the air freshens, the heat goes out.
+  airing_on [dyn] : propose(begin, airing) -o on(airing) * became(freshness, here, fair) * became(temperature, here, fair).
+  %% The cooling goes on: the flat cools.
+  cooling_on [dyn] : propose(begin, cooling) -o on(cooling) * became(temperature, here, fair).
+  %% The music is turned down.
+  music_lower [dyn] : propose(lower, play) -o ().
+  %% The music is paused.
+  music_pause [dyn] : propose(pause, play) * on(play) -o ().
+  %% The cooking is paused.
+  cooking_pause [dyn] : propose(pause, cooking) -o ().
+  %% A window is shut.
+  shut [dyn] : propose(shut, opening) -o ().
+}
+
+stage price_remedies {
+  %% Not now.
+  not_now [dyn] : remedy_pick -o remedy_picked * declined_now.
+}
+
+stage talk {
+  %% "Yes, please": the person agrees that she {D} the {K}.
+  agree [dyn] : suggest(D, K) -o propose(D, K) * agreed(D, K).
+  %% "No": the person does not want her to {D} the {K}.
+  refuse [dyn] : suggest(D, K) -o refused(D, K).
+}
+
+%% Something happened: her ontology looks at it.
+qui to_act [dyn] : world -o act.
+%% Her ontology is done: anything to put to the person?
+qui to_talk [dyn] : act -o talk.
+%% The evening goes on.
+qui next_round [dyn] : talk * rounds_left -o world * round.
+
+#init world 1
+#init round 1
+#init calm 1
+#init dry 1
+#init outing 1
+#init expected(gathering) 1
+#init expected(rest) 1
+#init expected(play) 1
+#init on(cooking) 1
+#init part(evening) 1
+#init level_is(temperature, outside, low) 1
+#init rounds_left 9
+#interactive price_remedies
+#interactive talk
