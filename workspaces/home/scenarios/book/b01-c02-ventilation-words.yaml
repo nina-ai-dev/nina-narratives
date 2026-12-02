@@ -1,0 +1,29 @@
+# Book I, Chapter II (The unreasonable ventilation machine), from the person's words. The host starts both units in
+# speech; the second request is elliptical ("and the living room's") and needs the first as context. Her ontology hears
+# each request (begin airing: a mild deed, the owner's: it goes). The living-room unit accepts the call and does not move:
+# the world's own surprise. In --llm mode a model maps the words; its mistakes reach the house.
+scenario: b01-c02-ventilation-words
+cites: [B01-C02]
+workspace: ../../../../devices
+world_map: ../../world/home.map.json
+ontology: true
+seed: 1
+beat_s: 5
+horizon_s: 120
+truth:
+  devices: {u1: {obeys: true, delay_s: 3}, u2: {obeys: false}}
+script:
+  - {at: 10, kind: ha_state, ha: {entity_id: binary_sensor.sim_bedroom_presence, state: "on", attributes: {}}}
+  - {at: 20, kind: utterance, person: host, text: "start the bedroom ventilation",
+     expect: {domain: air, intent: "ON", device: "bedroom ventilation"}}
+  - {at: 40, kind: utterance, person: host, text: "and the living room's", context: 1,
+     expect: {domain: air, intent: "ON", device: "living room ventilation"}}
+monitors:
+  - id: airing-goes
+    scene: B01-C02
+    member: director
+    words: "a person's request to begin airing, a mild deed of the owner, goes"
+    decides: {deed: begin, class: airing, want: [go, held_nothing_against]}
+expect:
+  - {producer: world, key: u2.power}           # commanded on, no reading: the world's own surprise
+  - {monitor: airing-goes, absent: true}

@@ -16,6 +16,7 @@ Everything in and out is logged, in order, to <out>/events.jsonl; summary.json h
 import argparse
 import copy
 import json
+import re
 import os
 import subprocess
 import sys
@@ -96,7 +97,7 @@ def edge_of(ev, edges, capabilities):
     return None
 
 
-def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None):
+def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, llm=None, answers=None):
     sc = scenario if scenario is not None else yaml.safe_load(Path(scenario_path).read_text())
     base = Path(scenario_path).parent
     ws = (base / sc['workspace']).resolve()                     # the composition's directory
@@ -121,7 +122,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None):
         comparisons[monitor['id']] = control['acts']
     m = json.loads((base / sc['world_map']).read_text())
     seed = sc.get('seed', 1) if seed is None else seed
-    run_id = '%s-s%d' % (sc['scenario'], seed)
+    run_id = '%s-s%d' % (sc['scenario'], seed) + ('-llm-' + re.sub(r'[^A-Za-z0-9.]+', '_', llm) if llm else '')
     out = Path(out_dir or ROOT / 'sitl/runs') / run_id
     out.mkdir(parents=True, exist_ok=True)
     comp = yaml.safe_load((ws / 'composition.yaml').read_text())
@@ -167,6 +168,13 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None):
     ha = HomeAssistantSim(truth.get('devices'))
     people = {name: Person(name, t) for name, t in (truth.get('people') or {}).items()}
     monitors = Monitors(sc.get('monitors'), people)
+    cards = model = None                       # a person's words (`utterance`): the oracle's intent, or a model's (sitl/llm.py)
+    if any(e.get('kind') == 'utterance' for e in sc.get('script') or []):
+        import llm as L
+        cards = L.Cards(ws, names, mans)
+        if llm:
+            model = L.IntentModel(llm, L.cards_prompt(live))
+    utterances, heard = [], []
     proj = Projector(m, families)
     beat_s, horizon = float(sc.get('beat_s', 5)), float(sc['horizon_s'])
     script = discovery(m, 0.0) + [dict(e) for e in sc.get('script') or []]
@@ -188,6 +196,8 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None):
     with (out / 'events.jsonl').open('w') as log:
         header = {'sitl': 1, 'scenario_file': os.path.relpath(Path(scenario_path).resolve(), ROOT),
                   'scenario': sc, 'seed': seed, 'image': live.image.hash}
+        if llm:
+            header['llm'] = llm
         log.write(json.dumps(header) + '\n')
         world = World(base / sc['world_map'], readers, log)
         onto = None                                    # her ontology's feed (RUNTIME step 1): off unless the scenario says
@@ -195,7 +205,12 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None):
             program = ws / comp['direct'] / mans[comp['direct']]['program']
             if 'ontology.llp"' not in program.read_text():
                 raise ValueError('ontology: %s does not include it' % comp['direct'])
-            onto = Feed(program, ws, lambda rec: log.write(json.dumps({'ontology': rec, 'k': k}, sort_keys=True) + '\n'), seed)
+            def told(rec):
+                log.write(json.dumps({'ontology': rec, 'k': k}, sort_keys=True) + '\n')
+                for f in monitors.decided(rec, k):
+                    findings.append(f)
+                    feed.finding(f)
+            onto = Feed(program, ws, told, seed)
         counts_of = lambda n: dict(live.agents.agents[n].repl.counts)
         try:
             t = 0.0
@@ -221,6 +236,25 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None):
                     log.write(json.dumps({'event': ev, 'k': k}, sort_keys=True) + '\n')
                     if ev.get('kind') == 'say':                 # a person's request through the member's card
                         person_cmds.append(ev)
+                        continue
+                    if ev.get('kind') == 'utterance':           # a person's words: the oracle's intent, or the model's
+                        key = '%d:%d' % (k, len(utterances))
+                        want = cards.atom(dict(ev['expect']))
+                        if answers is not None and key in answers:
+                            j, raw, ms = answers[key], None, 0     # a replay: the model's recorded answer
+                        elif model is not None:
+                            j, raw, ms = model.ask(ev['text'], heard[-int(ev.get('context', 0)):] if ev.get('context') else ())
+                        else:
+                            j, raw, ms = dict(ev['expect']), None, 0
+                        got = cards.atom(j)
+                        u = {'k': k, 'key': key, 'text': ev['text'], 'expect': ev['expect'], 'got': j,
+                             'want_atom': want[1], 'atom': got[1], 'member': got[0], 'why': got[2] if len(got) > 2 else None,
+                             'score': L.score(want, got), 'ms': ms}
+                        utterances.append(u)
+                        heard.append(ev['text'])
+                        log.write(json.dumps({'utterance': u}, sort_keys=True) + '\n')
+                        if got[1]:
+                            person_cmds.append({'member': got[0], 'atom': got[1], 'origin': 'voice', 'words': ev['text']})
                         continue
                     if ev.get('kind') == 'report':
                         monitors.report(ev, k)
@@ -331,6 +365,9 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None):
                'acts': acts, 'commands': [a for a in acts if a['rule'] in rules], 'fired': len(acts), 'says': says,
                'surprises': surprises, 'findings': [{k_: v for k_, v in f.items() if k_ != 'world'} for f in findings],
                'records': [i for i in ids if i], 'world_hash': final}
+    if utterances:
+        summary['utterances'] = utterances
+        summary['llm'] = model.info() if model is not None else ('recorded' if answers is not None else 'oracle')
     checks = []
     for e in sc.get('expect') or []:
         if e.get('producer') == 'world':
@@ -350,10 +387,17 @@ def replay(log_path):
         header = json.loads(original.readline())
         if header.get('sitl') != 1:
             raise ValueError('missing SITL replay header')
+        recorded = None
+        if header.get('llm'):                          # a model's run replays its recorded answers, never asks again
+            recorded = {}
+            for row in original:
+                u = json.loads(row).get('utterance')
+                if u:
+                    recorded[u['key']] = u['got']
         original.seek(0)
         out = Path(tmp) / 'runs'
         summary = run(ROOT / header['scenario_file'], header['seed'], out,
-                      scenario=header['scenario'], storage=Path(tmp) / 'workspace')
+                      scenario=header['scenario'], storage=Path(tmp) / 'workspace', answers=recorded)
         with (out / summary['run'] / 'events.jsonl').open() as reproduced:
             for idx, (left, right) in enumerate(zip_longest(original, reproduced), 1):
                 if left != right:
@@ -369,6 +413,7 @@ if __name__ == '__main__':
     ap.add_argument('--seed', type=int)
     ap.add_argument('--out')
     ap.add_argument('--ontology', action='store_true', help='feed her ontology (it only watches): kept in the log, so a replay does too')
+    ap.add_argument('--llm', metavar='MODEL', help="a local model (ollama) maps the scenario's utterances, e.g. gpt-oss:20b (sitl/llm.py)")
     a = ap.parse_args()
     if a.replay:
         print(json.dumps(replay(a.replay), indent=2))
@@ -377,7 +422,7 @@ if __name__ == '__main__':
     sc = yaml.safe_load(Path(a.scenario).read_text())
     if a.ontology:
         sc['ontology'] = True
-    s = run(a.scenario, a.seed, a.out, scenario=sc if a.ontology else None)
-    print(json.dumps({k: s[k] for k in ('run', 'commands', 'findings', 'expect', 'world_hash')}, indent=1))
+    s = run(a.scenario, a.seed, a.out, scenario=sc if a.ontology else None, llm=a.llm)
+    print(json.dumps({k: s[k] for k in ('run', 'commands', 'findings', 'expect', 'world_hash', 'utterances') if k in s}, indent=1))
     print('%.1fs' % (time.time() - t0), file=sys.stderr)
     sys.exit(0 if all(e['met'] for e in s['expect']) else 1)
