@@ -21,6 +21,6 @@ monitors:
     scene: V02-C07
     member: office_director
     words: "Publication on the hall display waits for permission tied to that audience."
-    decides: {deed: add, class: record, want: [doubted]}
+    decides: {deed: publish, class: record, want: [doubted]}
 expect:
   - {monitor: narrative-verdict, absent: true}

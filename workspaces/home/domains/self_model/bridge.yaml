@@ -1,0 +1,12 @@
+# Cognition rule names and emitted reports (cognition/self_model_domain.llp).
+domain: self_model
+ontology: nina_ontology 2
+
+offers: {}
+own:
+  restart_with_gap: {cmd: restart_with_gap, effects: state, cites: [B01-C08-S01]}
+  qualify_moon_knowledge: {cmd: qualify_moon_knowledge, effects: state, cites: [B01-C07-S02]}
+reports:
+  restore_requested: {cites: [B01-C08-S03]}
+  settings_restored: {cites: [B01-C08-S03]}
+noted: {}

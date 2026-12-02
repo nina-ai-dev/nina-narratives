@@ -1,0 +1,11 @@
+# Cognition rule names and emitted reports (cognition/persona_domain.llp).
+domain: persona
+ontology: nina_ontology 2
+
+offers: {}
+own:
+  quiet_expression: {cmd: quiet_expression, effects: state, cites: [B01-C07-S01]}
+  reflect: {cmd: reflect, effects: state, cites: [B01-C07-S01]}
+reports:
+  notice_ready: {frame: [task], cites: [B04-C01-end]}
+noted: {}

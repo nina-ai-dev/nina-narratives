@@ -202,7 +202,7 @@ class Hers:
         """The card request that carries out deed D on class C: the first bridge offer for it, its slots from the frame."""
         for member, b in sorted(self.bridges.items()):
             for verb, o in (b.get('offers') or {}).items():
-                if (o.get('deed'), o.get('class')) == (d, c):
+                if o.get('hers') is not False and (o.get('deed'), o.get('class')) == (d, c):
                     args = {k: (10 if v == '*' else v) for k, v in (o.get('where') or {}).items()}
                     args.setdefault('subject', 'the %s' % c)
                     got = self.cards.atom({'domain': member, 'intent': verb, **args})
