@@ -220,7 +220,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                     findings.append(f)
                     feed.finding(f)
             onto = Feed(program, ws, told, seed)
-        gate = None                                    # the real director asked about every deed (sitl/gate.py)
+        gate = hers = None                             # the real director asked about every deed (sitl/gate.py)
         if sc.get('gate'):
             import gate as G
             from ontology_feed import Skills
@@ -233,6 +233,10 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                         findings.append(f)
                         feed.finding(f)
             gate = G.Gate(live, comp['direct'], Skills(ws), ROOT, sc['gate'], gated, people)
+            if cards is None:
+                import llm as L
+                cards = L.Cards(ws, names, mans)
+            hers = G.Hers(live, comp['direct'], ws, cards, gated, people, sc['gate'])
         world = World(base / sc['world_map'], readers, log, receive=onto.receive if onto else None)
         counts_of = lambda n: dict(live.agents.agents[n].repl.counts)
         try:
@@ -304,6 +308,8 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                 if gate:                                       # held ones wait; released ones go now; the next question is put
                     now = [q for p in person_cmds for q in gate.request(k, p)]
                     person_cmds = gate.before_tick(k) + now
+                    if gate.asked is None:                     # one question a beat: what she was told waits for a free one
+                        hers.tell(k)
                 for i, p in enumerate(person_cmds):
                     request_id = '%s:%d:say%d' % (run_id, k, i)
                     payload = None
@@ -339,6 +345,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                         raise RuntimeError('%s did not take its world lines at beat %d: %s' % (n, k, dos))
                 if onto:
                     onto.before(counts_of)
+                journal_at = len(live.journal.recs)
                 live.tick()
                 feed.tick(k)
                 for n, h in sorted(hosts.items()):
@@ -380,6 +387,10 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                     onto.after(k, counts_of)
                 if gate:
                     gate.after_tick(k)
+                    for r in live.journal.recs[journal_at:]:   # what each member produced: a plugin's reports reach her
+                        if r.get('kind') == 'dlg-trace' and r.get('domain') != comp['direct']:
+                            hers.heard(k, r.get('domain'), [a.lstrip('+') for e in r.get('fired') or [] for a in e.get('produce') or []])
+                    gate.release_next += hers.proposals(k)
                 t += beat_s
                 k += 1
             for finding in monitors.finish(t - beat_s, k - 1, comparisons):

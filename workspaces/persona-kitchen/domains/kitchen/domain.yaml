@@ -6,4 +6,4 @@ program: kitchen.llp
 host: nina_world.host:kitchen
 intent: {spec: intent.yaml}
 clock: {beats: 1, period: 1}
-world: {in: [], out: [laid_out, supplies, lacking_some]}   # from the world: interfaces/world/kitchen.yaml
+world: {in: [], out: [laid_out, supplies, lacking_some, step_is]}   # from the world: interfaces/world/kitchen.yaml

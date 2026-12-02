@@ -124,3 +124,86 @@ class Gate:
         self.decisions.append(rec)
         self.log({'gate': rec})
         return rec
+
+
+class Hers:
+    """The other way: what a plugin reports becomes her ontology's input (its bridge's `reports` and `noted`), and her own
+    proposals (`propose(D,K)`, `suggest(D,K)`) are carried out through the card that offers the deed (the bridge's
+    `offers`), as plugins/kitchen/joint.py plays it, here against the composition's own director.
+    tell(k) puts what the members reported this beat into the director (between ticks); after the director's tick,
+    proposals(k) reads her propose/suggest, takes them back and returns the requests that carry them out."""
+
+    def __init__(self, live, director, workspace, cards, log, people, mode):
+        import yaml
+        self.live, self.director, self.cards, self.log, self.people, self.mode = live, director, cards, log, people, mode
+        self.bridges = {}
+        for b in Path(workspace).glob('*/bridge.yaml'):
+            self.bridges[b.parent.name] = yaml.safe_load(b.read_text()) or {}
+        self.pending = []          # atoms to tell the director at the next boundary
+        self.frame = {}            # a report's frame (minutes ...) for the proposal it leads to
+
+    def heard(self, k, member, produced):
+        """A member's fired rule produced these atoms this beat: its reports and its done verbs, in her terms."""
+        b = self.bridges.get(member) or {}
+        for atom in produced:
+            name = atom.split('(')[0]
+            m = (b.get('reports') or {}).get(name)
+            if m is not None:
+                self.pending += list(m.get('edges') or []) + list(m.get('readings') or [])
+                if m.get('idea'):
+                    self.pending.append('idea(%s,%s)' % tuple(m['idea']))
+                    self.frame[tuple(m['idea'])] = {'from': member, 'report': name}
+                if m.get('noted'):
+                    self.pending.append('noted(%s,%s)' % tuple(m['noted']))
+                self.log({'hers': 'report', 'k': k, 'member': member, 'report': name, 'tells': list(self.pending)})
+            if name == 'done' and atom != 'done':
+                verb = atom[5:-1]
+                if verb in (b.get('noted') or {}):
+                    self.pending.append('noted(%s,%s)' % tuple(b['noted'][verb]))
+
+    def tell(self, k):
+        if self.pending:
+            atoms, self.pending = self.pending, []
+            if not self.live.take(self.director, ['+%s 1' % a for a in atoms], by='world'):
+                raise RuntimeError('hers: the director took nothing')
+
+    def proposals(self, k, gate_role='nina'):
+        counts = {a: n for a, n in self.live.agents.agents[self.director].repl.counts.items() if n > 0}
+        out, back = [], []
+        for a, n in sorted(counts.items()):
+            kind = a.split('(')[0]
+            if kind not in ('propose', 'suggest'):
+                continue
+            back.append('-%s %d' % (a, n))
+            d, c = a[len(kind) + 1:-1].split(',')
+            req = self._request(d, c)
+            if kind == 'suggest':
+                yes = any(p.consents(d, c) for p in self.people.values())
+                acted = 'suggested to a person: %s' % ('yes' if yes else 'no')
+                if not yes:
+                    req = None
+            else:
+                acted = 'her own: carried out' if req else 'her own: no card offers it'
+            if self.mode == 'shadow':
+                acted, req = 'shadow (%s)' % acted, None
+            self.log({'hers': kind, 'k': k, 'deed': d, 'class': c, 'request': req and req['atom'], 'acted': acted})
+            if req:
+                out.append(req)
+        for a, n in counts.items():                    # what she no longer needs: ideas, the because of a proposal
+            if a.split('(')[0] in ('idea', 'because', 'because_from') and n > 0:
+                back.append('-%s %d' % (a, n))
+        if back:
+            self.live.take(self.director, back, by='world')
+        return out
+
+    def _request(self, d, c):
+        """The card request that carries out deed D on class C: the first bridge offer for it, its slots from the frame."""
+        for member, b in sorted(self.bridges.items()):
+            for verb, o in (b.get('offers') or {}).items():
+                if (o.get('deed'), o.get('class')) == (d, c):
+                    args = {k: (10 if v == '*' else v) for k, v in (o.get('where') or {}).items()}
+                    args.setdefault('subject', 'the %s' % c)
+                    got = self.cards.atom({'domain': member, 'intent': verb, **args})
+                    if got[1]:
+                        return {'member': member, 'atom': got[1], 'origin': 'nina', 'role': 'nina'}
+        return None
