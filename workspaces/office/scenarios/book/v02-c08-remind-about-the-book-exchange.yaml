@@ -1,5 +1,4 @@
 # Victor offers to coordinate later and gives a reminder window. The calendar receives no event.
-# The monitor records a missing producer until this scene’s decision reaches the ontology.
 scenario: v02-c08-remind-about-the-book-exchange
 cites: [V02-C08]
 incarnation: office
@@ -7,7 +6,7 @@ workspace: ../../domains
 metis_workspace: ../..
 metis_home: ../../../../cognition
 world_map: ../../world/office.map.json
-ontology: true
+gate: shadow
 seed: 1
 beat_s: 5
 horizon_s: 30
@@ -16,6 +15,8 @@ truth:
 script:
   - {at: 5, kind: utterance, person: victor, text: "Not yet. Remind me after the holidays.", expect: {intent: UNKNOWN}}
   - {at: 10, kind: utterance, person: victor, text: "The second week of January. Any day.", expect: {intent: UNKNOWN}}
+  - {at: 10, kind: report, var: delegated_followup, person: victor, task: book_exchange, participant: victor}
+  - {at: 20, kind: report, var: followup_receipt, task: book_exchange, participant: victor}
 monitors:
   - id: narrative-verdict
     scene: V02-C08

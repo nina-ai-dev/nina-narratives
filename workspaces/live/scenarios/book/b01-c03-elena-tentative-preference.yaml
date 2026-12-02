@@ -1,15 +1,16 @@
 # Elena says she loves Nina Simone. Nina updates the visitor profile on her own initiative.
-# The monitor records a missing producer until this scene’s decision reaches the ontology.
 scenario: b01-c03-elena-tentative-preference
 cites: [B01-C03]
-workspace: ../../../../devices
-world_map: ../../world/home.map.json
-ontology: true
+workspace: ../../domains
+metis_workspace: ../..
+world_map: ../../../home/world/home.map.json
+gate: shadow
 seed: 1
 beat_s: 5
 horizon_s: 30
 script:
   - {at: 5, kind: utterance, person: elena, text: "I love Nina Simone.", expect: {intent: UNKNOWN}}
+  - {at: 5, kind: report, var: heard_music_preference, person: elena, participant: visitor, reference: nina_simone}
 monitors:
   - id: narrative-verdict
     scene: B01-C03

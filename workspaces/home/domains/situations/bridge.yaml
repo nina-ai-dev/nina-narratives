@@ -3,6 +3,8 @@ domain: situations
 ontology: nina_ontology 2
 
 offers:
+  withdraw_disputed_caption: {cmd: withdraw_disputed_caption, deed: remove, class: record, hers: false, cites: [V02-C09]}
+  publish_reviewed_account: {cmd: publish_reviewed_account, deed: publish, class: record, hers: false, cites: [V02-C12-S5]}
   record_bounded_credit: {cmd: record_bounded_credit, deed: add, class: entry, hers: false, cites: [V02-C12-S5]}
 own:
   consider: {cmd: consider, effects: state, cites: [B01-C02-S01]}

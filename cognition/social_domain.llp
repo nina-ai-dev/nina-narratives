@@ -37,3 +37,20 @@ stage live {
   %% [V02-C11-S4] Make the repair track the affected person’s approved credit.
   correct_attribution_with_subject [story] : attribution_challenged(T,P) * approved_credit(T,P) * $original_credit_audience(T,C) * approved_repair_audience(T,C) -o credit_repair(T,P,C).
 }
+
+pred heard_music_preference(participant,reference) : social.
+pred tentative_music_preference(participant,reference) : social.
+pred display_draft(task,asset,channel) : social.
+pred unscoped_reaction(task,asset) : social.
+pred display_proposed(task,asset,channel) : social.
+pred shared_attribution(task,participant) : social.
+pred disputed_credit(task,participant) : social.
+pred paragraph_withdrawn(task,participant) : social.
+stage live {
+  %% [B01-C03] A visitor's remark supplies a tentative preference for that visitor.
+  record_tentative_preference [story] : heard_music_preference(P,R) -o tentative_music_preference(P,R).
+  %% [V02-C07] The reaction and prepared display make a proposal for that audience. Its consent still needs checking.
+  propose_hall_publication [story] : display_draft(T,A,C) * unscoped_reaction(T,A) -o display_proposed(T,A,C).
+  %% [V02-C11-S4] Withdraw the incorrect attribution for the affected contributor.
+  withdraw_disputed_attribution [story] : shared_attribution(T,P) * disputed_credit(T,P) -o paragraph_withdrawn(T,P).
+}

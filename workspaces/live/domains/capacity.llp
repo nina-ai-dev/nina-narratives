@@ -10,7 +10,7 @@ type encounter {home_visit}.
 type message {home_question}.
 type participant {resident visitor}.
 type slot {first_slot revised_slot}.
-type reference {public_link}.
+type reference {public_link nina_simone}.
 type source_record {local_report original_report}.
 type asset {personal_photo}.
 type contribution {contributor}.

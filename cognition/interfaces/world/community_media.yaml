@@ -50,6 +50,12 @@ edges:
   - task
   - participant
   lifetime: consumed
+- {pred: "display_draft(task,asset,channel)", when: {kind: report, var: display_draft}, args: [task, asset, channel], lifetime: consumed}
+- {pred: "unscoped_reaction(task,asset)", when: {kind: report, var: unscoped_reaction}, args: [task, asset], lifetime: consumed}
+- {pred: "library_caption(asset)", when: {kind: report, var: library_caption}, args: [asset], lifetime: consumed}
+- {pred: "caption_disputed(asset)", when: {kind: report, var: caption_disputed}, args: [asset], lifetime: consumed}
+- {pred: "account_draft(task,channel)", when: {kind: report, var: account_draft}, args: [task, channel], lifetime: consumed}
+- {pred: "reviewed_account(task,channel)", when: {kind: report, var: reviewed_account}, args: [task, channel], lifetime: consumed}
 commands: {}
 receipts:
   via: none

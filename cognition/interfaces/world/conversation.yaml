@@ -13,6 +13,13 @@ edges:                           # the person's words, as report events {person,
   - {pred: "renewed(task)",         when: {kind: report, var: renewed},     lifetime: consumed, note: "the person asks again"}
   - {pred: "completion_report(task)", when: {kind: report, var: done},      lifetime: consumed, note: "the person says it is done"}
   - {pred: "addressed(channel)",    when: {kind: report, var: addressed},   lifetime: beat,     note: "the utterance names Nina or is in her session"}
+  - {pred: "consented_plan(task,plan)", when: {kind: report, var: consented_plan}, args: [task, plan], lifetime: consumed}
+  - {pred: "changed_circumstances(task)", when: {kind: report, var: changed_circumstances}, args: [task], lifetime: consumed}
+  - {pred: "task_entry(task)", when: {kind: report, var: task_entry}, args: [task], lifetime: consumed}
+  - {pred: "task_disputed(task)", when: {kind: report, var: task_disputed}, args: [task], lifetime: consumed}
+  - {pred: "no_task_agreement(task)", when: {kind: report, var: no_task_agreement}, args: [task], lifetime: consumed}
+  - {pred: "task_unclaimed(task)", when: {kind: report, var: task_unclaimed}, args: [task], lifetime: consumed}
+  - {pred: "heard_music_preference(participant,reference)", when: {kind: report, var: heard_music_preference}, args: [participant, reference], lifetime: consumed}
 commands:
   say:     {rules: [speak, mention], args: [task], predicts: {var: uttered, value: "{task}"}, grace_s: 5, adapter: {person: hear}}   # the person hears it
   message: {rules: [post_message], args: [channel], predicts: {var: posted,  value: "{text}"}, grace_s: 30, adapter: {mcp: {server: chat, tool: send_message}}}

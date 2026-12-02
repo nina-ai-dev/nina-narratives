@@ -104,22 +104,24 @@ The require monitor checks a time interval, order checks precedence in observed 
 
 ## Ontology judged by the narrative (the book test set)
 
-The ontology's own checks show that it is consistent, not that it is right. The book test set judges it against the
-scenes. Each scenario lives in `workspaces/home/scenarios/book/` (office scenes go in the office's own `scenarios/book/`
-once its director includes the ontology) and has:
-- `cites`: the scene, e.g. `B05-C03`, `V02-C07`;
-- `ontology: true`, so every person's request is asked of her ontology and its answer is logged;
-- the person's words as `utterance` events: `text`, plus `expect`, the intent a careful listener would give (`{domain, intent, slots}`, or `{intent: UNKNOWN}` when the words are no request). `context: N` gives the model the N previous utterances;
-- a **`decides`** monitor for the scene's norm: `{deed, class, want: [go | held_nothing_against | doubted | turned_away | no_answer]}`. A different answer is a finding, and so is a request that never reaches the ontology;
-- `expect`, holding what the scene demands. A finding against it is a surprise to triage, never a reason to edit the scenario.
+The book test set compares recorded verdicts with the scenes. Home scenes use the combined live composition
+under `workspaces/live/scenarios/book/`. Office scenes use their own composition. Each scenario has:
 
-Exemplars: `b01-c02-ventilation-words` (mild deeds go; the world's own surprise) and `b05-c03-task-with-no-owner`
-(a lasting removal waits for confirmation; today a finding, because her own ideas do not reach the feed yet).
+- `cites` for the authored scene, such as `B05-C03` or `V02-C07`.
+- `gate: shadow` to ask the real director about card requests and mapped cognition acts.
+- `utterance` events with the person's words and the expected intent. A typed `report` supplies the scene evidence
+  a cognition member can use. `context: N` passes the preceding N utterances to the model.
+- A `decides` monitor that names the deed, class and acceptable verdicts. A missing or different verdict is a finding.
+- `expect` for the scene's other findings, such as the ventilation command that receives no reading.
+
+Run an individual scene with `sitl/run.sh <scene> --gate shadow`. For B05-C03 the proposal to remove the unowned
+task draws doubt. A later report confirms that nobody wants to undertake it and lets the commitments member
+withdraw the entry in the simulation. The shadow gate observes the decision after the member fires.
 
 ## A language model in the loop (`--llm`)
 
     source ~/.cache/nina-sitl/pinned/env.sh
-    sitl/run.sh workspaces/home/scenarios/book/b01-c02-ventilation-words.yaml --llm gpt-oss:20b
+    sitl/run.sh workspaces/live/scenarios/book/b01-c02-ventilation-words.yaml --llm gpt-oss:20b
     python3 sitl/llm_eval.py --model gpt-oss:20b        # every scenario with utterances: sitl/runs/llm-<model>.json
 
 Without `--llm`, an `utterance` takes its `expect`: that is the oracle, deterministic and certified. With `--llm`, a

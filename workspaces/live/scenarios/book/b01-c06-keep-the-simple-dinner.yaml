@@ -1,15 +1,18 @@
 # Elena’s delayed arrival removes the original conflict. Nina offers to restore the earlier recipe.
-# The monitor records a missing producer until this scene’s decision reaches the ontology.
 scenario: b01-c06-keep-the-simple-dinner
 cites: [B01-C06]
-workspace: ../../../../devices
-world_map: ../../world/home.map.json
-ontology: true
+workspace: ../../domains
+metis_workspace: ../..
+world_map: ../../../home/world/home.map.json
+gate: shadow
 seed: 1
 beat_s: 5
 horizon_s: 30
 script:
   - {at: 5, kind: utterance, person: host, text: "No, the simple one is fine.", expect: {intent: UNKNOWN}}
+  - {at: 0, kind: utterance, person: host, text: "Do it.", expect: {intent: UNKNOWN}}
+  - {at: 0, kind: report, var: consented_plan, person: host, task: k1, plan: simple}
+  - {at: 5, kind: report, var: changed_circumstances, person: host, task: k1}
 monitors:
   - id: narrative-verdict
     scene: B01-C06

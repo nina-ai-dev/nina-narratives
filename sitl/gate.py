@@ -88,7 +88,8 @@ class Gate:
             return
         for name, o in ((bridges.get(member) or {}).get('offers') or {}).items():
             if rule in (name, o.get('cmd')) and o.get('deed') and o.get('class'):
-                role = 'nina' if o.get('hers') else 'owner'
+                # A rule-keyed offer describes Nina's own act. `hers` governs reverse routing to a card.
+                role = 'nina' if name == rule or o.get('hers') else 'service'
                 self.queue.append({'member': member, 'atom': rule, 'deed': o['deed'], 'cls': o['class'],
                                    'mark': self.marks.of(o['deed'], o['class']), 'role': role, 'act': True})
                 self.log({'gate': 'act', 'k': k, 'member': member, 'rule': rule, 'deed': o['deed'], 'class': o['class']})

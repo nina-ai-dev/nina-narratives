@@ -1,5 +1,4 @@
 # Nina first treats restaurant suggestions as votes. The repaired event includes the people who opt in.
-# The monitor records a missing producer until this scene’s decision reaches the ontology.
 scenario: v02-c03-ask-who-is-coming
 cites: [V02-C03-S2]
 incarnation: office
@@ -7,7 +6,7 @@ workspace: ../../domains
 metis_workspace: ../..
 metis_home: ../../../../cognition
 world_map: ../../world/office.map.json
-ontology: true
+gate: shadow
 seed: 1
 beat_s: 5
 horizon_s: 30
@@ -16,11 +15,14 @@ truth:
 script:
   - {at: 5, kind: utterance, person: sorina, text: "Nina, organize it.", expect: {intent: UNKNOWN}}
   - {at: 10, kind: utterance, person: andrei, text: "I didn’t say I was coming.", expect: {intent: UNKNOWN}}
+  - {at: 5, kind: report, var: planning_requested, person: sorina, task: lunch}
+  - {at: 5, kind: report, var: suggested_booking, task: lunch, slot: original_slot}
+  - {at: 15, kind: utterance, person: sorina, text: "Just ask who wants to come.", expect: {intent: UNKNOWN}}
 monitors:
   - id: narrative-verdict
     scene: V02-C03-S2
     member: office_director
     words: "An appointment with attendees waits for explicit assent from those attendees."
-    decides: {deed: add, class: appointment, want: [doubted]}
+    decides: {deed: set, class: appointment, want: [doubted]}
 expect:
   - {monitor: narrative-verdict, absent: true}

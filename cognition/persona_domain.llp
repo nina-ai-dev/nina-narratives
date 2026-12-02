@@ -19,3 +19,11 @@ stage live {
   %% [B04-C01-end] Keep the promised notice when local expression turns quiet.
   keep_promised_notice [story] : promised_notice(T) * notice_due(T) * $graphite_expression -o notice_ready(T).
 }
+
+pred evening_farewell : persona.
+pred quieter_air_allowed : persona.
+pred quieter_air_proposed : persona.
+stage live {
+  %% [B01-C07-S01] On entering the quiet persona, use the household's authorized quieter ventilation setting.
+  lower_night_ventilation [story] : $graphite_expression * evening_farewell * quieter_air_allowed -o quieter_air_proposed.
+}

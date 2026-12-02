@@ -4,9 +4,10 @@
 # the world's own surprise. In --llm mode a model maps the words; its mistakes reach the house.
 scenario: b01-c02-ventilation-words
 cites: [B01-C02]
-workspace: ../../../../devices
-world_map: ../../world/home.map.json
-ontology: true
+workspace: ../../domains
+metis_workspace: ../..
+world_map: ../../../home/world/home.map.json
+gate: shadow
 seed: 1
 beat_s: 5
 horizon_s: 120

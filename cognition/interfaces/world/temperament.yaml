@@ -9,6 +9,8 @@ edges:
     var: quiet_period
   args: []
   lifetime: consumed
+- {pred: evening_farewell, when: {kind: report, var: evening_farewell}, args: [], lifetime: consumed}
+- {pred: quieter_air_allowed, when: {kind: report, var: quieter_air_allowed}, args: [], lifetime: consumed}
 commands: {}
 receipts:
   via: none

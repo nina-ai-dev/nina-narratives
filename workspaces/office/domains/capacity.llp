@@ -1,13 +1,13 @@
 catalog office_capacity 1.
-type task {visit lunch exhibit}.
+type task {visit lunch exhibit book_exchange cake_display}.
 type domain {situations commitments attention social curiosity self_model persona}.
 type plan {original simple}.
 type channel {hall studio sorina_dm doru_dm}.
 type encounter {hall_visit second_visit}.
 type message {box_question other_thread}.
-type participant {mara sorina doru radu andrei ana}.
+type participant {mara sorina doru radu andrei ana victor ioana}.
 type slot {original_slot new_slot}.
 type reference {silver_model charging_article}.
 type source_record {syndicated_copy original_announcement}.
-type asset {red_model cabinet_fallback family_photo}.
+type asset {red_model cabinet_fallback family_photo cake_photo cabinet_photo}.
 type contribution {designer organiser}.

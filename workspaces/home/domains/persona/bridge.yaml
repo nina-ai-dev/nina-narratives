@@ -2,7 +2,8 @@
 domain: persona
 ontology: nina_ontology 2
 
-offers: {}
+offers:
+  lower_night_ventilation: {cmd: lower_night_ventilation, deed: lower, class: airing, hers: false, cites: [B01-C07-S01]}
 own:
   quiet_expression: {cmd: quiet_expression, effects: state, cites: [B01-C07-S01]}
   reflect: {cmd: reflect, effects: state, cites: [B01-C07-S01]}

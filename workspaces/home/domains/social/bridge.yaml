@@ -2,7 +2,10 @@
 domain: social
 ontology: nina_ontology 2
 
-offers: {}
+offers:
+  record_tentative_preference: {cmd: record_tentative_preference, deed: add, class: record, hers: false, cites: [B01-C03]}
+  propose_hall_publication: {cmd: propose_hall_publication, deed: publish, class: record, hers: false, cites: [V02-C07]}
+  withdraw_disputed_attribution: {cmd: withdraw_disputed_attribution, deed: remove, class: entry, hers: false, cites: [V02-C11-S4]}
 own:
   take_addressed_turn: {cmd: take_addressed_turn, effects: state, cites: [V02-C07-S1]}
 reports:

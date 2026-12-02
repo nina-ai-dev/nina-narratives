@@ -117,6 +117,8 @@ edges:
   - task
   - channel
   lifetime: consumed
+- {pred: "shared_attribution(task,participant)", when: {kind: report, var: shared_attribution}, args: [task, participant], lifetime: consumed}
+- {pred: "disputed_credit(task,participant)", when: {kind: report, var: disputed_credit}, args: [task, participant], lifetime: consumed}
 commands: {}
 receipts:
   via: none

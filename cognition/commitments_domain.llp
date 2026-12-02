@@ -64,3 +64,21 @@ stage live {
   %% B01-C01-S03. Keep the reminder spoken until a fresh invitation arrives.
   postpone [story] : ledger(T,spoken) * later(T) -o ledger(T,spoken).
 }
+
+pred task_entry(task) : commitments.
+pred task_disputed(task) : commitments.
+pred no_task_agreement(task) : commitments.
+pred task_unclaimed(task) : commitments.
+pred removal_candidate(task) : commitments.
+pred entry_withdrawn(task) : commitments.
+pred planning_requested(task) : commitments.
+pred suggested_booking(task,slot) : commitments.
+pred booking_proposed(task,slot) : commitments.
+stage live {
+  %% [B05-C03] Review the disputed task and ask about removal when the conversation yielded no agreement.
+  offer_unowned_removal [story] : $task_entry(T) * task_disputed(T) * no_task_agreement(T) -o removal_candidate(T).
+  %% [B05-C03] Remove that entry once nobody wants to undertake it.
+  remove_unowned_entry [story] : task_entry(T) * removal_candidate(T) * task_unclaimed(T) -o entry_withdrawn(T).
+  %% [V02-C03-S2] A request to organize gives Nina an option to propose, with attendance still open.
+  propose_group_booking [story] : planning_requested(T) * suggested_booking(T,S) -o booking_proposed(T,S).
+}
