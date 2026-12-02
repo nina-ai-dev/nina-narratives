@@ -220,6 +220,19 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                     findings.append(f)
                     feed.finding(f)
             onto = Feed(program, ws, told, seed)
+        gate = None                                    # the real director asked about every deed (sitl/gate.py)
+        if sc.get('gate'):
+            import gate as G
+            from ontology_feed import Skills
+            if comp['direct'] not in hosts:
+                raise ValueError('gate: the director %s has no host to take questions through' % comp['direct'])
+            def gated(rec):
+                log.write(json.dumps(rec, sort_keys=True) + '\n')
+                if isinstance(rec.get('gate'), dict):
+                    for f in monitors.decided(rec['gate'], k):
+                        findings.append(f)
+                        feed.finding(f)
+            gate = G.Gate(live, comp['direct'], Skills(ws), ROOT, sc['gate'], gated, people)
         world = World(base / sc['world_map'], readers, log, receive=onto.receive if onto else None)
         counts_of = lambda n: dict(live.agents.agents[n].repl.counts)
         try:
@@ -264,7 +277,9 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                         heard.append(ev['text'])
                         log.write(json.dumps({'utterance': u}, sort_keys=True) + '\n')
                         if got[1]:
-                            person_cmds.append({'member': got[0], 'atom': got[1], 'origin': 'voice', 'words': ev['text']})
+                            who = people.get(ev.get('person'))
+                            person_cmds.append({'member': got[0], 'atom': got[1], 'origin': 'voice', 'words': ev['text'],
+                                                'role': (who.t.get('role') if who else None) or 'owner'})
                         continue
                     if ev.get('kind') == 'report':
                         monitors.report(ev, k)
@@ -286,6 +301,9 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                 for n, h in hosts.items():
                     want, evs = proj.for_member(n, fams, dev_edges)
                     h.give(t, want, lines.get(n) or [], evs + beat_edges.get(n, []))
+                if gate:                                       # held ones wait; released ones go now; the next question is put
+                    now = [q for p in person_cmds for q in gate.request(k, p)]
+                    person_cmds = gate.before_tick(k) + now
                 for i, p in enumerate(person_cmds):
                     request_id = '%s:%d:say%d' % (run_id, k, i)
                     payload = None
@@ -360,6 +378,8 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                                     for a, s in receipts]
                 if onto:
                     onto.after(k, counts_of)
+                if gate:
+                    gate.after_tick(k)
                 t += beat_s
                 k += 1
             for finding in monitors.finish(t - beat_s, k - 1, comparisons):
@@ -383,6 +403,8 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                'acts': acts, 'commands': [a for a in acts if a['rule'] in rules], 'fired': len(acts), 'says': says,
                'surprises': surprises, 'findings': [{k_: v for k_, v in f.items() if k_ != 'world'} for f in findings],
                'records': [i for i in ids if i], 'world_hash': final}
+    if gate:
+        summary['gate'] = gate.decisions
     if utterances:
         summary['utterances'] = utterances
         summary['llm'] = model.info() if model is not None else ('recorded' if answers is not None else 'oracle')

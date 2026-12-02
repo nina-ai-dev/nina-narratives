@@ -1,0 +1,9 @@
+# kitchen (plugins/kitchen) as a member of this composition: its own files linked; only the host is the runtime's
+display: the kitchen
+line: "kitchen: something cooked in steps"
+voice: line
+program: kitchen.llp
+host: nina_world.host:kitchen
+intent: {spec: intent.yaml}
+clock: {beats: 1, period: 1}
+world: {in: [], out: [laid_out, supplies, lacking_some]}   # from the world: interfaces/world/kitchen.yaml

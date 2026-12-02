@@ -48,6 +48,11 @@ class Person:
                               'value': 'yes'})
         return [(e['at'], e) for e in reply]
 
+    def consents(self, deed, cls):
+        """Asked for consent to DEED a CLS (sitl/gate.py): the truth's `consents`, true, or a list of 'deed:class'."""
+        c = self.t.get('consents')
+        return c is True or (isinstance(c, list) and '%s:%s' % (deed, cls) in c)
+
     def truth_at(self, task, at):
         """What the monitors may read: is the task done, is the person away (deferred and not yet back)."""
         done_at = (self.t.get('done') or {}).get(task)

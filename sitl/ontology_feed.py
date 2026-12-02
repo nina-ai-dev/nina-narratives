@@ -54,7 +54,7 @@ class Skills:
     """Each package's command atoms as deeds on classes (its bridge.yaml, else skills.yaml, through its intent.yaml)."""
 
     def __init__(self, packages):
-        self.spec, self.deeds, self.ends = bridges.skills(packages), {}, {}
+        self.spec, self.deeds, self.ends, self.exact = bridges.skills(packages), {}, {}, {}
         for d, verbs in self.spec.items():
             f = Path(packages) / d / 'intent.yaml'
             if not isinstance(verbs, dict) or not f.is_file():
@@ -66,12 +66,15 @@ class Skills:
                 what = verbs.get(row['verb'])
                 what = tuple(what) if isinstance(what, list) else what
                 self.deeds.setdefault((d, pred), {})[row['verb']] = what
+                if '{' not in row['atom']:            # a row with no slot names its atom exactly (kitchen: cmd(start))
+                    self.exact.setdefault((d, row['atom'].replace(' ', '')), {})[row['verb']] = what
 
     def of(self, member, atom):
         """(deed, class), or `reads` / `replays`, or None when nothing says what it is."""
         if isinstance(self.spec.get(member), str):
             return self.spec[member]
-        known = set(self.deeds.get((member, atom.split('(')[0]), {}).values())
+        exact = self.exact.get((member, atom.replace(' ', '')))
+        known = set((exact or self.deeds.get((member, atom.split('(')[0]), {})).values())
         if len(known) > 1:
             raise Ambiguous('%s %s: %s' % (member, atom, sorted(map(str, known))))
         return known.pop() if known else None

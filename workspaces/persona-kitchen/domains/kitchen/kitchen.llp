@@ -1,0 +1,7 @@
+% the kitchen plugin (plugins/kitchen/kitchen.llp) as a member of the persona-with-kitchen composition
+catalog kitchen_member 1.
+include "kitchen_domain.llp".
+include "../shared/home_map.llp".
+% the plugin's own start state: an include's #init lines are not the program's
+#init potential 1
+#init tools_free 1

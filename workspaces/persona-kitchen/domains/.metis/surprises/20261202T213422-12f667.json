@@ -1,0 +1,21 @@
+{
+ "monitor": "owners-cooking-goes",
+ "member": "director",
+ "trace": "traces/kitchen-evening-no-consent-s1-violation-owners-cooking-goes-1-1",
+ "window": [
+  1,
+  1
+ ],
+ "k": 1,
+ "words": "B01-C06: the owner's own request to cook is consent: it goes without a second yes (decided doubted, the scene says held_nothing_against or go)",
+ "reading": "B01-C06: the owner's own request to cook is consent: it goes without a second yes (decided doubted, the scene says held_nothing_against or go)",
+ "who": "world",
+ "source": "runtime:sitl",
+ "finding": "violation",
+ "config": ".metis/traces/kitchen-evening-no-consent-s1-violation-owners-cooking-goes-1-1/config.yaml",
+ "key": "kitchen-evening-no-consent-s1:violation:owners-cooking-goes-1:1",
+ "id": "20261202T213422-12f667",
+ "ts": "2026-12-02T21:34:22.301470+02:00",
+ "status": "open",
+ "run": "kitchen-evening-no-consent-s1"
+}
