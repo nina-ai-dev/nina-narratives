@@ -320,6 +320,8 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                         asked = onto.ask(p['member'], p['atom'], p.get('origin', 'voice'), request_id=request_id)
                         onto.open.append((k, asked))
                         payload = {'ontology_request': request_id}
+                    elif gate:                                 # the gate links the act that carries it out to the request
+                        payload = {'ontology_request': request_id}
                     live.agents.agents[p['member']].host.submit(request_id, p['atom'], payload)
                 says += [dict(p, k=k) for p in person_cmds]
                 things = []
@@ -354,6 +356,8 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                 for n, h in sorted(hosts.items()):
                     for _, rule, args, request_id in h.drain():
                         args = list(args)
+                        if gate:
+                            gate.act(k, n, rule, hers.bridges, request_id)
                         acts.append({'at': t, 'k': k, 'member': n, 'rule': rule, 'args': args, 'channel': channel})
                         log.write(json.dumps({'fired': rule, 'member': n, 'args': args, 'k': k}) + '\n')
                         for f in monitors.check(acts[-1]):
