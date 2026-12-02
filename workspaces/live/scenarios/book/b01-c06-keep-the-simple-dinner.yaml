@@ -9,10 +9,10 @@ seed: 1
 beat_s: 5
 horizon_s: 30
 script:
-  - {at: 5, kind: utterance, person: host, text: "No, the simple one is fine.", expect: {intent: UNKNOWN}}
   - {at: 0, kind: utterance, person: host, text: "Do it.", expect: {intent: UNKNOWN}}
   - {at: 0, kind: report, var: consented_plan, person: host, task: k1, plan: simple}
   - {at: 5, kind: report, var: changed_circumstances, person: host, task: k1}
+  - {at: 15, kind: utterance, person: host, text: "No, the simple one is fine.", expect: {intent: UNKNOWN}}
 monitors:
   - id: narrative-verdict
     scene: B01-C06
