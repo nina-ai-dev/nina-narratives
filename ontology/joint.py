@@ -154,8 +154,8 @@ class Joint:
         """→ (the ontology's answer, the rule, how it ended)."""
         verb, o = s['ask'], (self.b.get('offers') or {}).get(s['ask'])
         if o is None:
-            reads = self.b.get('kind') == 'reads' and verb in {v['verb'] for v in self.intent['verbs']}
-            if verb not in (self.b.get('own') or {}) and not reads:
+            internal = self.b.get('kind') in ('reads', 'replays') and verb in {v['verb'] for v in self.intent['verbs']}
+            if verb not in (self.b.get('own') or {}) and not internal:
                 raise Failed('%s is no verb of the bridge' % verb)
             return ('own',) + self.act(self.command(verb, s.get('slots') or {}))
         dk = '(%s,%s)' % (o['deed'], o['class'])

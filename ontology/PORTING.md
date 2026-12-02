@@ -60,6 +60,12 @@ with what is hard). The kitchen (`plugins/kitchen`) is the worked example: copy 
 | 10 | escalate, habits, temperament (persona) | begin task; replays; reads | habits replays an earlier request: the replayed request is asked as itself, through its own bridge |
 | 11 | communication (its own repository) | to be designed | it has no domain yet: a design question for claudia before any code (who is a sender, what `tell` is, the security ontology the user announced) |
 
+The glow bridge keeps its lighting offers for a person's requests. Nina's existing `her_glow` rule expresses
+`tune mood` only when the light already follows her. The bridge can accept a confirmed report of that expression.
+The current offer format binds proposals to intent verbs, and the glow has no mood-expression intent. The
+director can propose `tune mood`, while the existing expression still enters the glow through `her_mood`.
+Escalation requires a person's explicit goal. The communication bridge remains a [design decision](COMMUNICATION-BRIDGE.md).
+
 The cognition's members (situations, commitments, attention, social, curiosity, self_model, persona) are not
 plugins and are not ported here. Situations' type `source` onto the ontology's `origin` is a separate change.
 
