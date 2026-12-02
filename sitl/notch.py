@@ -83,7 +83,7 @@ def main():
     a = ap.parse_args()
     prefer = [(w.split('=')[0], float(w.split('=')[1])) for w in a.prefer.split(',')]
     ways = [w for w, _ in prefer]
-    out = Path(a.out)
+    out = Path(a.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
 
     def episodes(overlay):
