@@ -1,5 +1,5 @@
 % ontology/agency: who may do what, and what becomes of an idea of her own. She acts on her ideas herself, with no yes
-% from a person for a mild deed. A lasting deed needs a real second look or fresh consent.
+% from a person for a mild deed. An explicit owner request supplies consent at home; an objection can still hold it.
 % Sources merged: schema.org Role, PROV-O (acting on behalf of somebody), FOAF (person, group; "knows" grants nothing).
 % needs: classes activity influence
 catalog onto_agency 2.
@@ -8,18 +8,21 @@ bwd free(role).                   % may do any deed
 bwd may(role, deed).
 bwd barred(role, deed).
 bwd allowed(role, deed).
+bwd reviewable(role, deed, class).
 bwd flaw_may(role, deed).         % allowed and barred
 
 allowed(R, D) :- may(R, D).
 allowed(R, D) :- free(R), applies(D, K).
 flaw_may(R, D) :- allowed(R, D), barred(R, D).
+reviewable(owner, D, K) :- lastingly(D, K).
+reviewable(R, D, K) :- allowed(R, D), lastingly(D, K), can_object(D, K).
 
 namespace agency produce (dyn).
 pred asker(role) : agency.               % a reading: the role of whoever asks
 pred asked(deed, class) : agency.         % an edge: a request
 pred go(deed, class) : agency.            % carry it out
 pred held(deed, class) : agency.          % not yet: weigh(..) was asked; a doubt(..) keeps it held
-pred review_lasting(deed, class) : agency. % a lasting deed still needs an objection check
+pred review_lasting(role, deed, class) : agency. % a lasting deed still needs an objection check
 pred office_consent : agency.              % the office asks for consent to every lasting deed
 pred turned_away(deed, class) : agency.
 pred propose(deed, class) : agency.       % her own idea, which she may carry out
@@ -29,24 +32,24 @@ stage act {
   %% {D} a {K}: yes.
   admit [dyn] : asked(D, K) * applying(D, K) * $asker(R) * allowed(R, D) * milding(D, K) -o go(D, K).
   %% May I {D} a {K}? A lasting change needs a second look (B01-C06).
-  admit_lasting [dyn] : asked(D, K) * applying(D, K) * $asker(R) * allowed(R, D) * lastingly(D, K) -o held(D, K) * review_lasting(D, K).
+  admit_lasting [dyn] : asked(D, K) * applying(D, K) * $asker(R) * allowed(R, D) * lastingly(D, K) -o held(D, K) * review_lasting(R, D, K).
   %% {D} is not for a {R} to ask.
   bar [dyn] : asked(D, K) * applying(D, K) * $asker(R) * barred(R, D) -o turned_away(D, K).
   %% I {D} a {K}.
   own [dyn] : idea(D, K) * allowed(nina, D) * milding(D, K) -o propose(D, K).
   %% I could {D} a {K}. A lasting change needs a second look (B01-C06).
-  own_lasting [dyn] : idea(D, K) * allowed(nina, D) * lastingly(D, K) -o propose(D, K) * review_lasting(D, K).
-  %% I can check whether there is anything against {D} for a {K} (B01-C06).
-  weigh_lasting [dyn] : review_lasting(D, K) * can_object(D, K) -o weigh(D, K).
+  own_lasting [dyn] : idea(D, K) * allowed(nina, D) * lastingly(D, K) -o propose(D, K) * review_lasting(nina, D, K).
+  %% I weigh {D} for a {K}: the owner asked or there is a check (B01-C06).
+  weigh_lasting [dyn] : review_lasting(R, D, K) * reviewable(R, D, K) -o weigh(D, K).
   %% Shall I {D} a {K}? This lasting change needs a person to decide (B01-C06).
   own_doubted [dyn] : propose(D, K) * doubt(D, K) * lastingly(D, K) * allowed(nina, D) -o suggest(D, K).
   %% Shall I {D} a {K}? It is not mine to do.
   own_barred [dyn] : idea(D, K) * applying(D, K) * barred(nina, D) -o suggest(D, K).
 }
 
-% These links run after every applicable objection. The only office cases still weighing have a check that found no
-% current objection. Cases without such a check reach the default link in every incarnation.
+% These links run after objections. The default covers requests without owner consent or an applicable check.
+% The office also asks for consent to any lasting deed still weighing.
 %% I need fresh consent to {D} a {K}: I have no check for this lasting change (B01-C06).
-qui consent_default [dyn] : act * review_lasting(D, K) * lastingly(D, K) -o act * doubt(D, K).
+qui consent_default [dyn] : act * review_lasting(R, D, K) * allowed(R, D) * lastingly(D, K) -o act * doubt(D, K).
 %% I need consent to {D} a {K} here: a suggestion is not a vote (notes/volume-02-setting.md).
-qui consent_office [dyn] : act * weigh(D, K) * lastingly(D, K) * can_object(D, K) * $office_consent -o act * doubt(D, K).
+qui consent_office [dyn] : act * weigh(D, K) * lastingly(D, K) * $office_consent -o act * doubt(D, K).

@@ -1,4 +1,4 @@
-% the owner opens a door: ask for consent without an applicable check
+% the owner opens a door: the explicit request supplies consent
 assert asked(open,door)
 assert asker(owner)
 run 40

@@ -1,0 +1,5 @@
+% a member may open the door, but opening needs consent
+assert asked(open,door)
+assert asker(member)
+run 40
+state

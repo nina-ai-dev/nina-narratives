@@ -77,7 +77,7 @@ def agency():
             if barred(r, d): want = {"turned_away(%s)" % a}
             elif allowed(r, d) and mild(d, k): want = {"go(%s)" % a}
             elif allowed(r, d) and lasting(d, k):
-                verdict = "weigh" if objected(d, k, K) else "doubt"
+                verdict = "weigh" if r == "owner" or objected(d, k, K) else "doubt"
                 want = {"held(%s)" % a, "%s(%s)" % (verdict, a)}
         yield "%s asks to %s a %s" % (r, d, k), "agency", ["asked(%s)" % a, "asker(%s)" % r], "go held weigh doubt turned_away", want
 

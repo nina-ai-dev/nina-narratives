@@ -76,7 +76,7 @@ Anything that decides uses the composition's own director, never a second copy o
 | Conclusion | The host |
 |---|---|
 | `go(deed, class)` | carries the request out |
-| `held(..)` with `weigh(..)` left | the home carries it out after an applicable check finds no objection |
+| `held(..)` with `weigh(..)` left | the home carries it out after weighing consent and objections |
 | `held(..)` with `doubt(..)` | asks for consent and gives the reason when `because(..)` is present. A person's yes is carried out without a second weighing. A plugin's or the model's request is declined |
 | `turned_away(..)` | declines: not allowed |
 | none of these | declines: the deed is not marked, or does not apply |
@@ -86,10 +86,10 @@ Anything that decides uses the composition's own director, never a second copy o
 | a `why(..)` or `short(..)` with nothing concluded | the model's: it may propose, and the proposal comes back as `asked` by `service` |
 Two equal proposals in one beat are one. A proposal for a deed already under way in that place is dropped.
 
-**Fresh consent for lasting deeds** (the user, 2026-12-02). At home, the ontology can clear a lasting deed only
-when an objection rule could apply to its deed and class and no objection fires in that beat. Today this check
-covers beginning washing and beginning cleaning. Every other lasting deed requires consent. The office supplies
-`office_consent`, which also requires consent when an applicable check finds no objection.
+**Fresh consent for lasting deeds** (the user, 2026-12-02). An explicit owner request supplies consent at home.
+A current objection still requires fresh consent. An indirect proposal, Nina’s own idea or a request by another
+role needs fresh consent when no check applies. Today the applicable checks cover beginning washing and beginning
+cleaning. The office supplies `office_consent` and asks for consent to every lasting deed.
 
 For an idea of her own, Nina may carry out an allowed mild deed or a lasting deed that passes the home check.
 A lasting idea that requires consent becomes `suggest` within the beat. The host sees the final verdict when
