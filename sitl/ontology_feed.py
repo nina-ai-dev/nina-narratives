@@ -2,9 +2,8 @@
 
 The director's own program runs in a session of its own, one question a beat (RUNTIME 1.4): the question and its
 readings go in, the rules run to quiescence, the conclusions are read, and everything goes out again but the
-ontology's memory (going). So nothing left of one question meets the next: not a request that got no answer,
-not a role, not a weigh. (The composition's own director has no host, so no line can be handed to it between ticks;
-a host for it would change the certified image.)
+ontology's memory (going). The legacy `--ontology` feed keeps this separate session for its recorded traces.
+The `--gate` modes ask the composition's own director through its runtime host (sitl/gate.py).
 
 Permissions are open for now (the user, 2026-12-01: a security ontology will have them): every request is asked as the
 owner's, and where it really came from is kept beside it (`origin`), never shown to the rules.
@@ -15,11 +14,8 @@ input for noted(..). A request without a device confirmation cannot change the d
 A rule's answer, no answer and a failure are three things: `no_answer` (the deed is not marked, or does not apply) is
 a decline; DirectorFailed fails the act, and is never a decline.
 """
-import os
 import re
-import subprocess
 import sys
-import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -29,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'ontology'))
 import bridges  # noqa: E402
 from bridges import words  # noqa: E402
+from weights import sample  # noqa: E402
 MEMORY = ('going',)
 ANSWERS = ('go', 'held', 'weigh', 'doubt', 'because', 'turned_away', 'propose', 'suggest', 'alert')
 ORIGINS = ('voice', 'task', 'message', 'nina', 'unknown')
@@ -44,10 +41,6 @@ class DirectorFailed(Exception):
 
 class Ambiguous(ValueError):
     """One command atom is two different deeds in the ontology's terms: never guessed."""
-
-
-def metisc():
-    return os.environ.get('METISC') or str(ROOT / '../perotheia-packages/metis-lang/src/metisc')
 
 
 class Skills:
@@ -83,8 +76,8 @@ class Skills:
 class Director:
     """The director's program in a session of its own."""
 
-    def __init__(self, program, seed=1, timeout=30):
-        self.program, self.seed, self.timeout = Path(program).resolve(), seed, timeout
+    def __init__(self, program, seed=1):
+        self.program, self.seed = Path(program).resolve(), seed
         self.start = Counter()
         for a, n in re.findall(r'^#init (\S+)(?: (\d+))?', self.program.read_text(), re.M):
             self.start[a] += int(n or 1)
@@ -93,27 +86,11 @@ class Director:
     def beat(self, atoms):
         """→ (the rules fired, the state after). The memory changes only when the beat is finished."""
         state = self.start + self.memory + Counter(atoms)
-        fd, path = tempfile.mkstemp(suffix='.llp', prefix='onto-beat-')
         try:
-            with os.fdopen(fd, 'w') as f:
-                f.write('catalog beat 1.\nprovenance text "one beat of the director" "2026-12-01".\n')
-                f.write('include "%s".\n' % self.program.name)
-                f.writelines('#init %s %d\n' % (a, n) for a, n in sorted(state.items()))
-                f.write('#steps 200\n#seeds 1\n')
-            try:
-                r = subprocess.run([metisc(), '--run', path], capture_output=True, text=True, stdin=subprocess.DEVNULL,
-                                   timeout=self.timeout, env=dict(os.environ, METIS_CATALOG=str(self.program.parent)))
-            except (subprocess.TimeoutExpired, OSError) as e:
-                raise DirectorFailed(str(e)[:200]) from e
-        finally:
-            os.unlink(path)
-        fired, final = re.search(r'^T 1 (.*)$', r.stdout, re.M), re.search(r'^F 1 (\S+) ?(.*)$', r.stdout, re.M)
-        if r.returncode or not fired or not final:
-            raise DirectorFailed((r.stderr or r.stdout or 'no answer').strip()[:200])
-        after = Counter({a: int(n) for a, n in (x.rsplit(':', 1) for x in final.group(2).split())})
-        rules = [] if fired.group(1) == '-' else [x.split('[')[0] for x in fired.group(1).split()]
-        if len(rules) >= 200:
-            raise DirectorFailed('not quiet after 200 steps')
+            fired, after = sample(self.program, state, seed=self.seed)
+        except (RuntimeError, ValueError, OSError) as exc:
+            raise DirectorFailed(str(exc)[:200]) from exc
+        rules = [name.split('[')[0] for name in fired]
         self.memory = Counter({a: n for a, n in after.items() if a.split('(')[0] in MEMORY})
         return rules, after
 

@@ -27,14 +27,17 @@ W=$(mktemp -d)
 trap 'rm -rf "$W"' EXIT
 fail=0
 
-# 1. The deployed images. workspaces/home and workspaces/office are left out: their compositions predate
-#    today's metisc (link-places: their members' domain files are not beside them), their goldens stale.
-IMAGES="devices workspaces/live/domains workspaces/persona/domains"
+# 1. Rebuild each composition with the source root its manifests use.
+IMAGES="devices workspaces/live/domains workspaces/persona/domains workspaces/persona-kitchen/domains workspaces/home/domains workspaces/office/domains"
 : > "$W/images"
 for d in $IMAGES; do
   want=$(cat "$ROOT/$d/image.golden")
   rm -rf "$ROOT/$d/build"
-  out=$(cd "$ROOT/$d" && METIS_HOME="$ROOT" "$METISC" build . 2>&1) || true
+  source_root="$ROOT"
+  case "$d" in
+    workspaces/home/domains|workspaces/office/domains) source_root="$ROOT/cognition" ;;
+  esac
+  out=$(cd "$ROOT/$d" && METIS_HOME="$source_root" "$METISC" build . 2>&1) || true
   got=$(sed -n 's/^image [a-z0-9_-]* v-\([0-9a-f]*\).*/\1/p' <<<"$out" | head -1)
   rm -rf "$ROOT/$d/build"
   ok=true
@@ -49,7 +52,7 @@ done
 set +e
 (cd "$ROOT" && METISC="$METISC" "$METIS_PY" ontology/check.py) > "$W/onto" 2>&1; orc=$?
 (cd "$ROOT" && METIS="$(dirname "$METIS_PY")/metis" "$METIS_PY" ontology/pysim.py) > "$W/traces" 2>&1; trc0=$?
-(cd "$ROOT" && METISC="$METISC" "$METIS_PY" ontology/gen.py evidence own) > "$W/generated" 2>&1; grc=$?
+(cd "$ROOT" && METISC="$METISC" "$METIS_PY" ontology/gen.py evidence own remedy) > "$W/generated" 2>&1; grc=$?
 set -e
 (cd "$ROOT" && METIS="$(dirname "$METIS_PY")/metis" "$METIS_PY" ontology/pysim.py plugins/kitchen/sim) > "$W/ktraces" 2>&1 || trc0=1
 (cd "$ROOT" && METISC="$METISC" "$METIS_PY" plugins/kitchen/joint.py) > "$W/joint" 2>&1 || trc0=1

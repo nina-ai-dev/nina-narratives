@@ -30,6 +30,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import bridges  # noqa: E402
+from weights import sample  # noqa: E402
 
 KEEP = 'going'
 SAYS = ('propose', 'suggest', 'alert', 'doubt', 'go', 'held', 'turned_away')
@@ -44,8 +45,9 @@ class Failed(Exception):
 class Program:
     """One program, from its own #init lines on; its state goes on from one beat to the next."""
 
-    def __init__(self, path):
+    def __init__(self, path, *, weighted=False):
         self.path, self.state, self.atoms, self.makes = Path(path).resolve(), Counter(), None, {}
+        self.weighted = weighted
         for a, n in re.findall(r'^#init (.+?)(?: (\d+))?\s*(?:%.*)?$', self.path.read_text(), re.M):
             self.state[a.replace(' ', '')] += int(n or 1)
 
@@ -68,6 +70,11 @@ class Program:
 
     def beat(self, atoms=()):
         """→ (the rules that fired, with what they bound, in order; the state after)."""
+        if self.weighted:
+            try:
+                return sample(self.path, self.state + Counter(atoms))
+            except (RuntimeError, ValueError, OSError) as exc:
+                raise Failed(str(exc)) from exc
         fd, case = tempfile.mkstemp(suffix='.llp', prefix='joint-')
         try:
             with os.fdopen(fd, 'w') as f:
@@ -107,7 +114,7 @@ class Joint:
         self.folder = Path(folder).resolve()
         self.b, self.intent = (bridges.words(self.folder / f) for f in ('bridge.yaml', 'intent.yaml'))
         self.domain = Program(self.folder / bridges.words(self.folder / 'domain.yaml')['program'])
-        self.onto = Program(HERE / 'sim' / 'world.llp')
+        self.onto = Program(HERE / 'sim' / 'world.llp', weighted=True)
         self.ends = self.intent.get('outcomes') or {}
         self.sent, self.fired = [], set()
 

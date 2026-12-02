@@ -3,20 +3,25 @@
 The ontology declares one weight port, `w_remedy(deed, class)` (remedy/remedy.llp: which of the ways of helping with
 a cause this household takes). A served program with an unbound port is refused, so every server of the ontology
 binds it: the metis shell through this plugin (`#plugin` in each sim world), the SITL's runtime host
-(sitl/nina_world/host.py) and, in deployment, nina-live's host, all reading the same overlay file.
+(sitl/nina_world/host.py), and the ontology's standalone simulation checks.
 
     base      1.0 for every (deed, class): no preference, every way equally likely
     overlay   NINA_NOTCH=<file> (sitl/notch.py's output, Metis's overlay row format {"rows": [{port, args, notched}]})
 """
 import json
 import os
+from collections import Counter
+from dataclasses import replace
+from functools import lru_cache
+from pathlib import Path
 
 
 def table(path=None):
     path = path or os.environ.get('NINA_NOTCH')
     if not path or not os.path.exists(path):
         return {}
-    rows = json.load(open(path)).get('rows') or []
+    with open(path) as source:
+        rows = json.load(source).get('rows') or []
     return {(r['port'], tuple(r['args'])): float(r['notched']) for r in rows}
 
 
@@ -49,3 +54,25 @@ class Weights:
 
 def make(case=None):
     return Weights(case)
+
+
+@lru_cache(maxsize=None)
+def _program(path):
+    from metis.kernel.artifact import served_doc
+    doc, _, _ = served_doc(path)
+    return doc.catalog.ground({}), doc.ports
+
+
+def sample(path, state, *, seed=1, steps=200):
+    """Run a standalone ontology beat with the same priced choices as the SITL."""
+    from metis.kernel.refsample import DONE, canonical_events, run_trace
+    from metis.lang.compiler import PortPricer
+
+    base, ports = _program(Path(path).resolve())
+    program = replace(base, init=dict(state))
+    policy = PortPricer(ports, {'w_remedy': remedy(table())}).policy(program, canonical=True)
+    trace, (stage, after) = run_trace(program, steps, seed, policy=policy)
+    if stage != DONE:
+        raise RuntimeError(f'{path}: not quiet after {steps} steps')
+    events = canonical_events(program)
+    return [events[i][2].name for i in trace], Counter(dict(after))

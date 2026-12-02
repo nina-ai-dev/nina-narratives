@@ -1,7 +1,7 @@
 % All eight domains as one program, for the composed traces (ontology/pysim.py).
 catalog onto_all_sim 1.
 layers (dyn).
-stages (act).
+stages (act remedies price_remedies).
 include "../ontology.llp".
 % the ontology's weight ports, bound (ontology/weights.py): the base, or the overlay in $NINA_NOTCH
 #plugin ../weights.py:make

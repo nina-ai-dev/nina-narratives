@@ -26,22 +26,47 @@ flaw_ease(D, K, Q) :- eases(D, K, Q), drives(D).
 flaw_shield(D, K, Q) :- shields(D, K, Q, here).
 flaw_draw(K) :- draws(K, S), never(K, function).
 
+% Process one cause at a time. Its options need only the deed and target class. For
+% transport, occurrence is a placeholder for the class; the cause is the reading in S.
+type remedy_source {named transport}.
+bwd remedy_cause(remedy_source, quality, level, class, sphere).
+bwd remedy_opportunity(way, remedy_source, quality, level, class, sphere).
+bwd remedy_without_reading(way).
+remedy_without_reading(oppose). remedy_without_reading(ease). remedy_without_reading(shut_out).
+remedy_cause(named, Q, L, C, here) :- pushing(C, Q, L).
+remedy_cause(named, Q, L, C, S) :- pushing(C, Q, L), carries(Q, S, here).
+remedy_cause(transport, Q, L, occurrence, S) :- carries(Q, S, here), opp(L, M).
+remedy_cause(transport, Q, fair, occurrence, S) :- carries(Q, S, here).
+remedy_opportunity(oppose, T, Q, L, C, S) :- remedy_cause(T, Q, L, C, S), against(K, Q, L), applying(begin, K).
+remedy_opportunity(draw, named, Q, L, C, here) :- remedy_cause(named, Q, L, C, here), draws(K, S), carries(Q, S, here), applying(begin, K).
+remedy_opportunity(ease, named, Q, L, C, S) :- remedy_cause(named, Q, L, C, S), easing(E, C, Q), applying(E, C).
+remedy_opportunity(shut_out, T, Q, L, C, S) :- remedy_cause(T, Q, L, C, S), shields(E, K, Q, S), applying(E, K).
+
+namespace remedy_choice produce (dyn).
+pred remedy_work(way, remedy_source, quality, level, class, sphere) : remedy_choice.
+pred remedy_pending(remedy_source, quality, level, class, sphere) : remedy_choice.
+pred remedy_active(remedy_source, quality, level, class, sphere) : remedy_choice.
+pred remedy_reason(remedy_source, quality, level, class, sphere) : remedy_choice.
+pred remedy_option(deed, class) : remedy_choice.
+pred remedy_selected(deed, class) : remedy_choice.
+pred remedy_idle : remedy_choice.
+pred remedy_pick : remedy_choice.
+pred remedy_picked : remedy_choice.
+
 stage act {
-  %% Against the {C}: a {K} pushes {Q} the other way.
-  by_opposing [dyn] : want(oppose, Q, L, C, S) * pushing(C, Q, L) * against(K, Q, L) * applying(begin, K)
-    -o option(begin, K, C) * because(C, Q, L).
-  %% Against the {C}: a {K} draws from {S}, where {Q} is not {L}.
-  by_drawing [dyn] : want(draw, Q, L, C, here) * pushing(C, Q, L) * draws(K, S) * carries(Q, S, here) * $level_is(Q, S, M) * L <> M
-    * applying(begin, K) -o option(begin, K, C) * because(C, Q, L).
-  %% Against the {C}: {E} it.
-  by_easing [dyn] : want(ease, Q, L, C, S) * easing(E, C, Q) * applying(E, C) -o option(E, C, C) * because(C, Q, L).
-  %% Against the {C} {S}: {E} a {K}.
-  by_shutting [dyn] : want(shut_out, Q, L, C, S) * pushing(C, Q, L) * shields(E, K, Q, S) -o option(E, K, C) * because(C, Q, L).
-  %% Against what comes in from {S}: a {K} pushes {Q} the other way.
-  from_opposing [dyn] : want_from(oppose, Q, L, S) * carries(Q, S, here) * against(K, Q, L) * applying(begin, K)
-    -o idea(begin, K) * because_from(S, Q, L).
-  %% Against what comes in from {S}: {E} a {K}.
-  from_shutting [dyn] : want_from(shut_out, Q, L, S) * shields(E, K, Q, S) -o idea(E, K) * because_from(S, Q, L).
+  %% There is a way to help with the {C}.
+  collect_named_remedy [dyn] : want(W, Q, L, C, S) * remedy_opportunity(W, named, Q, L, C, S) * remedy_without_reading(W)
+    -o remedy_work(W, named, Q, L, C, S) * remedy_pending(named, Q, L, C, S).
+  %% There is better air {S} to draw on.
+  collect_drawing_remedy [dyn] : want(draw, Q, L, C, here) * remedy_opportunity(draw, named, Q, L, C, here)
+    * carries(Q, S, here) * $level_is(Q, S, M) * L <> M
+    -o remedy_work(draw, named, Q, L, C, here) * remedy_pending(named, Q, L, C, here).
+  %% There is a way to help with what travels in from {S}.
+  collect_transport_remedy [dyn] : want_from(W, Q, L, S) * remedy_opportunity(W, transport, Q, L, occurrence, S)
+    -o remedy_work(W, transport, Q, L, occurrence, S) * remedy_pending(transport, Q, L, occurrence, S).
+  %% Several ways would help with the same cause.
+  merge_pending_remedies [dyn] : remedy_pending(T, Q, L, C, S) * remedy_pending(T, Q, L, C, S)
+    * remedy_cause(T, Q, L, C, S) -o remedy_pending(T, Q, L, C, S).
 
   % ── an occurrence at risk ──
   %% {Q} is {L}, and that is bad for the {C}.
@@ -54,19 +79,55 @@ stage act {
   warn [dyn] : at_risk(C, Q, L) * minding(C, Q, L) * within(C, J) * grave(J, Q, L) -o alert(C, Q, L).
 }
 
-% ── one way of helping per cause (2026-12-03) ──
-% The four ways above each give an option, not an idea: helping with one cause in several ways at once was the
-% generated oracle's "duplicate remedies" (F10). When the act stage is quiet every option is there; each cause then
-% opens its occurrence once, and one option for it is chosen. The choice is weighted, w_remedy(deed, class): which way
-% this household takes. It is notched from the household's acceptances and never decides whether a deed is allowed:
-% agency does that, after the choice. Keyed by the occurrence, not by (quality, level), so that it grounds small:
-% an occurrence that is the cause twice (cooking: heat and staleness) gets two choices from one pool of options.
+% Finish collecting causes in act. Pool just the current cause's options in remedies,
+% price the completed pool in remedy_pick, and combine identical deeds before returning to agency.
 weight w_remedy(deed, class).
-%% Every way of helping with the {C} is known: one is to be chosen.
-qui open_cause [dyn] : act * cause(Q, L, C, S) -o act * open(C).
+%% All the causes with a way of helping are known.
+qui start_remedies [dyn] : act * $remedy_pending(T, Q, L, C, S) * remedy_cause(T, Q, L, C, S) -o remedies * remedy_idle.
+stage remedies {
+  %% Consider ways of helping with {Q} being {L}.
+  open_cause [dyn] : remedy_idle * remedy_pending(T, Q, L, C, S) * remedy_cause(T, Q, L, C, S)
+    -o remedy_active(T, Q, L, C, S).
+  %% A {K} pushes {Q} the other way.
+  by_opposing [dyn] : remedy_work(oppose, T, Q, L, C, S) * $remedy_active(T, Q, L, C, S)
+    * remedy_opportunity(oppose, T, Q, L, C, S) * against(K, Q, L) * applying(begin, K) -o remedy_option(begin, K).
+  %% A {K} draws from {S}, where {Q} is better.
+  by_drawing [dyn] : remedy_work(draw, named, Q, L, C, here) * $remedy_active(named, Q, L, C, here)
+    * remedy_opportunity(draw, named, Q, L, C, here) * draws(K, S) * carries(Q, S, here)
+    * $level_is(Q, S, M) * L <> M * applying(begin, K) -o remedy_option(begin, K).
+  %% {E} the {C} itself.
+  by_easing [dyn] : remedy_work(ease, named, Q, L, C, S) * $remedy_active(named, Q, L, C, S)
+    * remedy_opportunity(ease, named, Q, L, C, S) * easing(E, C, Q) * applying(E, C) -o remedy_option(E, C).
+  %% {E} a {K} to keep out what comes from {S}.
+  by_shutting [dyn] : remedy_work(shut_out, T, Q, L, C, S) * $remedy_active(T, Q, L, C, S)
+    * remedy_opportunity(shut_out, T, Q, L, C, S) * shields(E, K, Q, S) * applying(E, K) -o remedy_option(E, K).
+  %% The same way could help this cause.
+  merge_remedy_options [dyn] : remedy_option(E, K) * remedy_option(E, K) * applying(E, K) -o remedy_option(E, K).
+  %% More than one cause points to the same deed: {E} a {K} once.
+  merge_remedies [dyn] : remedy_selected(E, K) * remedy_selected(E, K) * applying(E, K) -o remedy_selected(E, K).
+}
+%% The current cause's options are ready to price.
+qui price_remedy [dyn] : remedies * $remedy_active(T, Q, L, C, S) * remedy_cause(T, Q, L, C, S)
+  -o price_remedies * remedy_pick.
+stage price_remedies {
+  %% {E} a {K}, of the ways that would help.
+  choose_remedy [dyn] : remedy_option(E, K) * remedy_pick * applying(E, K) -o remedy_selected(E, K) * remedy_picked @w w_remedy(E, K).
+  %% The other ways of helping with this cause are passed over.
+  drop_option [dyn] : remedy_option(E, K) * $remedy_picked * applying(E, K) -o ().
+}
+%% No candidate had a positive price. Discard its options without offering a deed.
+qui unpriced_remedy [dyn] : price_remedies * remedy_pick -o price_remedies * remedy_picked.
+%% The choice for this cause is complete; consider the next cause.
+qui finish_remedy [dyn] : price_remedies * remedy_picked * remedy_active(T, Q, L, C, S)
+  * remedy_cause(T, Q, L, C, S) -o remedies * remedy_idle * remedy_reason(T, Q, L, C, S).
+%% The choices are ready for the director.
+qui finish_remedies [dyn] : remedies * remedy_idle -o act.
 stage act {
-  %% For the {C}: {E} a {K}, of the ways that would help.
-  choose_remedy [dyn] : option(E, K, C) * open(C) * applying(E, K) -o idea(E, K) * settled(C)  @w w_remedy(E, K).
-  %% The other ways for the {C} are not taken.
-  drop_option [dyn] : option(E, K, C) * $settled(C) * applying(E, K) -o ().
+  %% The reason for helping with the {C} is kept with the conclusion.
+  keep_remedy_reason [dyn] : remedy_reason(named, Q, L, C, S) * remedy_cause(named, Q, L, C, S) -o because(C, Q, L).
+  %% The reason for helping with what comes in from {S} is kept with the conclusion.
+  keep_transport_reason [dyn] : remedy_reason(transport, Q, L, occurrence, S) * remedy_cause(transport, Q, L, occurrence, S)
+    -o because_from(S, Q, L).
+  %% {E} a {K}, chosen from the ways of helping.
+  offer_remedy [dyn] : remedy_selected(E, K) * applying(E, K) -o idea(E, K).
 }

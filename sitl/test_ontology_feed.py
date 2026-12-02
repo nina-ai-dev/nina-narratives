@@ -1,5 +1,4 @@
 """The ontology's feed (ontology_feed.py, RUNTIME step 1): the mapping, one question a beat, the three kinds of answer."""
-import os
 import sys
 from pathlib import Path
 
@@ -12,7 +11,7 @@ from gate import Gate  # noqa: E402
 ROOT = of.ROOT
 DEVICES = ROOT / 'devices'
 PROGRAM = DEVICES / 'director/director.llp'
-pytestmark = pytest.mark.skipif(not os.path.exists(of.metisc()), reason='no metisc')
+pytest.importorskip('metis')
 
 
 @pytest.fixture
@@ -100,7 +99,10 @@ def test_local_completion_is_remembered(feed):
 def test_a_failure_is_not_a_no_and_changes_nothing(feed, monkeypatch):
     feed.done(feed.ask('timers', 'cmd_timer', 'voice'))
     before = dict(feed.director.memory)
-    monkeypatch.setenv('METISC', '/nonexistent/metisc')
+    def failed(*args, **kwargs):
+        raise RuntimeError('sampler unavailable')
+
+    monkeypatch.setattr(of, 'sample', failed)
     r = feed.ask('timers', 'cmd_timers_off', 'voice')
     assert r['decision'] == 'director_failed' and dict(feed.director.memory) == before
     monkeypatch.undo()

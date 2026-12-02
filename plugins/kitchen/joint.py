@@ -21,6 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ONTO = os.path.join(HERE, "..", "..", "ontology")
 sys.path.insert(0, ONTO)
 import check as C
+from weights import sample
 
 KEEP_ONTO, KEEP_KITCHEN = ("going(",), ("potential", "under_way", "waiting", "paused", "tools_", "supplies")
 B = yaml.safe_load(open(os.path.join(HERE, "bridge.yaml")))
@@ -34,17 +35,21 @@ def say(ok, what, got=""):
 
 
 class Prog:
-    def __init__(self, world, keep, start=()):
+    def __init__(self, world, keep, start=(), *, weighted=False):
         self.world, self.keep, self.state = world, keep, Counter(start)
+        self.weighted = weighted
 
     def beat(self, *atoms):
         st = self.state + Counter(atoms)
-        p = os.path.join(os.path.dirname(self.world), "joint_case.llp")
-        src = re.sub(r"(?m)^#.*\n", "", open(self.world).read())
-        open(p, "w").write(src + "".join(f"#init {a} {n}\n" for a, n in st.items()) + "#steps 40\n#seeds 1\n")
-        out = subprocess.run([C.METISC, "--run", p], capture_output=True, text=True).stdout
-        os.remove(p)
-        fin = Counter({k: int(v) for k, v in (x.rsplit(":", 1) for x in re.search(r"^F 1 \S+ ?(.*)$", out, re.M).group(1).split())})
+        if self.weighted:
+            _, fin = sample(self.world, st)
+        else:
+            p = os.path.join(os.path.dirname(self.world), "joint_case.llp")
+            src = re.sub(r"(?m)^#.*\n", "", open(self.world).read())
+            open(p, "w").write(src + "".join(f"#init {a} {n}\n" for a, n in st.items()) + "#steps 40\n#seeds 1\n")
+            out = subprocess.run([C.METISC, "--run", p], capture_output=True, text=True).stdout
+            os.remove(p)
+            fin = Counter({k: int(v) for k, v in (x.rsplit(":", 1) for x in re.search(r"^F 1 \S+ ?(.*)$", out, re.M).group(1).split())})
         new = sorted(a for a in fin - st if not a.startswith(self.keep + ("want(", "want_from(")))
         self.state = Counter({a: n for a, n in fin.items() if a.startswith(self.keep)})
         return new, fin
@@ -52,7 +57,7 @@ class Prog:
 
 class Link:
     def __init__(self):
-        self.onto = Prog(os.path.join(ONTO, "sim", "world.llp"), KEEP_ONTO)
+        self.onto = Prog(os.path.join(ONTO, "sim", "world.llp"), KEEP_ONTO, weighted=True)
         self.kitchen = Prog(os.path.join(HERE, "sim", "world.llp"), KEEP_KITCHEN, ["potential", "tools_free"])
         self.log = []
 

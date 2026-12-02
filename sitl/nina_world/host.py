@@ -50,16 +50,13 @@ class WorldHost:
     # the runtime's face
     def bind(self, reg):
         """A director that includes the ontology declares its weight port (w_remedy): bind it, the base or the notched
-        overlay (ontology/weights.py, NINA_NOTCH). A member that declares no such port refuses it, and that is fine."""
+        overlay (ontology/weights.py, NINA_NOTCH)."""
         import importlib.util
         from pathlib import Path
         spec = importlib.util.spec_from_file_location('nina_onto_weights', Path(__file__).resolve().parents[2] / 'ontology/weights.py')
         w = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(w)
-        try:
-            reg.weight('w_remedy', w.remedy(w.table()))
-        except Exception:
-            pass
+        reg.weight('w_remedy', w.remedy(w.table()))
 
     def _corrections(self, counts):
         dos = []

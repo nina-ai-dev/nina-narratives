@@ -1,4 +1,5 @@
 catalog office_director 1.
+stages (act settle remedies price_remedies).
 include "iface/director_domain.llp".
 include "../capacity.llp".
 include "../../../../ontology/ontology.llp".

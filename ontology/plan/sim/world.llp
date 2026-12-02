@@ -2,7 +2,7 @@
 % `metis ontology/plan/sim/world.llp`, or run the trace scripts beside it (ontology/pysim.py plan).
 catalog onto_plan_sim 1.
 layers (dyn).
-stages (act).
+stages (act remedies price_remedies).
 include "../../classes/classes.llp".
 include "../../classes/facts.llp".
 include "../../qualities/qualities.llp".

@@ -38,9 +38,6 @@ pred cause(quality, level, class, sphere) : influence.     % an explanation: the
 pred carried(quality, level, sphere) : influence.          % an explanation: it is so in that sphere, and travels in
 pred want(way, quality, level, class, sphere) : influence. % inside a beat: one way of helping, still to be tried
 pred want_from(way, quality, level, sphere) : influence.
-pred option(deed, class, class) : influence.   % inside a beat: a way of helping with an occurrence, not chosen yet
-pred settled(class) : influence.               % inside a beat: a way was chosen for the occurrence
-pred open(class) : influence.                  % inside a beat: every option for the occurrence is known
 pred foreseen(class, class, quality, level) : influence.   % a warning: the D to come will be bad for the C
 pred because(class, quality, level) : influence.           % the reason kept with an idea or a doubt
 pred because_from(sphere, quality, level) : influence.

@@ -2,7 +2,7 @@
 % trace scripts beside it (ontology/pysim.py). Edit the includes when the domain's needs change.
 catalog onto_remedy_sim 1.
 layers (dyn).
-stages (act).
+stages (act remedies price_remedies).
 include "../../classes/classes.llp".
 include "../../classes/facts.llp".
 include "../../qualities/qualities.llp".

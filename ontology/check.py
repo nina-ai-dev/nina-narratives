@@ -106,7 +106,8 @@ def closure(root, d):
 def program(root, domains, extra=""):
     """A program of these domains, in the fixed order: schema, then knowledge, for each."""
     ds = [d for d in ORDER if d in domains]
-    return HEAD + "".join(f'include "{d}/{d}.llp".\ninclude "{d}/facts.llp".\n' for d in ds) + extra
+    header = HEAD.replace("stages (act).", "stages (act remedies price_remedies).") if "remedy" in ds else HEAD
+    return header + "".join(f'include "{d}/{d}.llp".\ninclude "{d}/facts.llp".\n' for d in ds) + extra
 
 
 def write(root, name, text):
@@ -232,7 +233,8 @@ def gate(domain, row):
             folder = os.path.join(root, "sim") if d == "all" else os.path.join(root, d, "sim")
             for script in sorted(f for f in os.listdir(folder) if f.endswith(".repl")):
                 got, _ = pysim.final_state(os.path.join(folder, "world.llp"), os.path.join(folder, script), 1)
-                if "".join(a + "\n" for a in got or []) != open(os.path.join(folder, script[:-5] + ".out")).read():
+                want = open(os.path.join(folder, script[:-5] + ".out")).read().split("---\n")
+                if got is None or "".join(a + "\n" for a in got) not in want:
                     changed.append(f"{d}/{script[:-5]}")
         return True, "consistent; " + (f"changes {len(changed)} trace(s): {', '.join(changed)}" if changed else "changes no trace") + "; for a person to approve"
     finally:

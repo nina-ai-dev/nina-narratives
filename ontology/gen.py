@@ -2,14 +2,17 @@
 """Generated tests of the ontology (nina-lead): every combination a domain can be given, against an oracle of its own.
 
 The oracle reads only the knowledge (*/facts.llp) and says in Python what the README says must be concluded; the real
-rules run in metisc, each case with several seeds. A case fails when the rules conclude something else, or when the
-seeds disagree (the answer is then a matter of chance). Most cases must conclude nothing.
+rules run with several seeds. Every deterministic case expects the same conclusion for each seed. The remedy
+oracle checks each weighted selection against that cause’s independently derived candidates.
 
     METISC=... ontology/gen.py [agency own evidence causes clash foresee weigh remedy activity]
 """
 import itertools, os, re, subprocess, sys, tempfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from weights import sample
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 METISC = os.environ.get("METISC") or os.path.join(HERE, "../../perotheia-packages/metis-lang/src/metisc")
@@ -47,12 +50,15 @@ drives = {d for (d,) in f("drives")}
 # ── the rules ──
 def run(world, atoms):
     """The final state (without the inputs kept by a read) for each seed."""
+    if world == "all":
+        return [sample(Path(HERE) / "sim/world.llp", Counter(atoms), seed=seed)[1]
+                for seed in range(1, SEEDS + 1)]
     fd, path = tempfile.mkstemp(suffix=".llp", dir=TMP)
     with os.fdopen(fd, "w") as h:
         h.write('catalog gen 1.\nprovenance text "generated" "2026-12-01".\ninclude "world.llp".\n')
         h.write("".join("#init %s %d\n" % (a, n) for a, n in Counter(atoms).items()))
         h.write("#steps 60\n#seeds %d\n" % SEEDS)
-    cwd = os.path.join(HERE, "sim") if world == "all" else os.path.join(HERE, world, "sim")
+    cwd = os.path.join(HERE, world, "sim")
     r = subprocess.run([METISC, "--run", path], capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=120,
                        env={**os.environ, "METIS_CATALOG": cwd})
     os.remove(path)
@@ -148,33 +154,46 @@ def weigh():
             yield "%s a %s, %s" % (d, k, p), "influence", ["weigh(%s)" % a, "part(%s)" % p], "doubt weigh", {"doubt(%s)" % a} if bad else {"weigh(%s)" % a}
 
 def remedy():
-    """All eight together, from a question to what she would do: every cause, with each level outside (or none known)."""
+    """For each cause, one appropriate choice. One deed that helps two causes is offered once."""
     for (k, q, l), s in itertools.product(sorted(pushing), S):
-        if not (s == "here" or (q, s, "here") in f("carries")): continue
+        if not (s == "here" or (q, s, "here") in f("carries")):
+            continue
+        opposing = {("begin", j) for j, prop, level in pushing
+                    if prop == q and "function" in UP[j] and (level, l) in opp and applying("begin", j)}
+        easing = {(e, k) for e, j, prop in f("eases")
+                  if prop == q and j in UP[k] and applying(e, k)}
         for out in L + [None]:
-            if s != "here" and out: continue
-            ideas = set()
-            for (j, q2, m) in pushing:
-                if q2 == q and "function" in UP[j] and (m, l) in opp and applying("begin", j): ideas.add(("begin", j))
-            if s == "here" and out and out != l and (q, "outside", "here") in f("carries"):
-                for (j, sp) in f("draws"):
-                    if sp == "outside" and applying("begin", j): ideas.add(("begin", j))
-            for (e, j, q2) in f("eases"):
-                if q2 == q and j in UP[k] and applying(e, k): ideas.add((e, k))
+            if s != "here" and out:
+                continue
+            occurrence = opposing | easing
+            transported = set()
             if s != "here":
-                for (e, j, q2, s2) in f("shields"):
-                    if (q2, s2) == (q, s): ideas.add((e, j))
-            if s == "here" and out == l and (q, "outside", "here") in f("carries"):   # it is so outside too, and comes in
-                for (e, j, q2, s2) in f("shields"):
-                    if (q2, s2) == (q, "outside"): ideas.add((e, j))
-            yield ("why is %s %s: a %s %s, outside %s" % (q, l, k, s, out), "all", ["why(%s,%s)" % (q, l), "at(%s,%s)" % (k, s)] + (["level_is(%s,outside,%s)" % (q, out)] if out else []),
-                   "propose suggest idea", (lambda got, ideas=ideas: check_ideas(got, ideas)))
+                occurrence |= shields(q, s)
+            elif (q, "outside", "here") in f("carries"):
+                if out == l:
+                    transported = opposing | shields(q, "outside")
+                elif out:
+                    occurrence |= {("begin", j) for j, sp in f("draws") if sp == "outside" and applying("begin", j)}
+            choices = [candidates for candidates in (occurrence, transported) if candidates]
+            expected = {frozenset(outcome) for outcome in itertools.product(*choices)}
+            question = [f"why({q},{l})", f"at({k},{s})"]
+            if out:
+                question.append(f"level_is({q},outside,{out})")
+            yield (f"why is {q} {l}: a {k} {s}, outside {out}", "all", question, "propose suggest idea",
+                   lambda got, expected=expected: check_ideas(got, expected))
+    yield ("washing makes it humid and disturbs somebody resting", "all",
+           ["why(humidity,high)", "at(washing,here)", "joined(rest,washing,here)"],
+           "propose suggest idea", {"propose(begin,dehumidifying)", "propose(pause,washing)"})
 
-def check_ideas(got, ideas):
-    """Each way of helping finds at most one deed, so what comes out is some of the ideas, one for each way that has any."""
-    said = {re.match(r"(?:propose|suggest|idea)\((\w+),(\w+)\)", a).groups() for a in got}
-    ways = lambda xs: len({("begin" if d == "begin" else d) for d, _ in xs})
-    return said <= ideas and bool(said) == bool(ideas) and not any(a.startswith("idea(") for a in got) and ways(said) == ways(ideas)
+
+def shields(quality, sphere):
+    return {(e, j) for e, j, q, s in f("shields") if (q, s) == (quality, sphere) and applying(e, j)}
+
+
+def check_ideas(got, expected):
+    proposed = [re.fullmatch(r"(?:propose|suggest)\((\w+),(\w+)\)", atom) for atom in got]
+    return all(proposed) and frozenset(m.groups() for m in proposed) in expected
+
 
 def activity():
     """Begin, end, begin again: every class; and what is short for what is coming, also two that are coming."""
@@ -193,25 +212,34 @@ def activity():
 
 FAMILIES = [agency, own, evidence, causes, clash, foresee, weigh, remedy, activity]
 
-def one(case):
+def one(case, weighted=False):
     label, world, atoms, names, want = case
     try:
         seen = conclusions(run(world, atoms), set(names.split()))
     except Exception as e:
         return label, "ERROR %s" % str(e)[:160], False
-    if len(set(seen)) > 1:
+    if not weighted and len(set(seen)) > 1:
         return label, "CHANCE: " + " | ".join(sorted({" ".join(sorted(a for a, _ in x)) or "nothing" for x in seen})), None
-    got = {a for a, _ in seen[0]}
-    good = want(got) if callable(want) else got == want
-    if any(n > 1 for _, n in seen[0]): return label, "TWICE: %s" % sorted(seen[0]), False
-    return label, None if good else "got %s%s" % (sorted(got) or "nothing", "" if callable(want) else ", want %s" % (sorted(want) or "nothing")), bool(got)
+    for seed, result in enumerate(seen, 1):
+        got = {a for a, _ in result}
+        if any(n > 1 for _, n in result):
+            return label, f"TWICE (seed {seed}): {sorted(result)}", False
+        good = want(got) if callable(want) else got == want
+        if not good:
+            expected = "" if callable(want) else f", want {sorted(want) or 'nothing'}"
+            return label, f"seed {seed}: got {sorted(got) or 'nothing'}{expected}", bool(got)
+    return label, None, any(seen)
+
 
 def main(argv):
     bad = total = 0
     for fam in [x for x in FAMILIES if not argv or x.__name__ in argv]:
         cases = list(fam())
-        with ThreadPoolExecutor(min(24, os.cpu_count() or 4)) as ex:
-            res = list(ex.map(one, cases))
+        if fam is remedy:
+            res = [one(case, weighted=True) for case in cases]
+        else:
+            with ThreadPoolExecutor(min(24, os.cpu_count() or 4)) as ex:
+                res = list(ex.map(one, cases))
         wrong = [(l, w) for l, w, _ in res if w]
         quiet = sum(1 for _, w, some in res if not w and some is False)
         total += len(res); bad += len(wrong)
