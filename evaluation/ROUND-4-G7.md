@@ -85,5 +85,4 @@ sitl/run.sh <scene> --gate <shadow-or-enforce>
   xargs "$METIS_PY" sitl/regress.py
 ```
 
-All 96 ontology traces, 15 planner traces and seven kitchen traces pass on seeds 1, 2 and 3. The kitchen joint passes.
-All 37 recorded SITL baselines match their acts, commands, findings, expectations and world hashes. The 89 catalog and SITL tests pass.
+The ontology check reports `CONSISTENT`. All 96 ontology traces, 15 planner traces and seven kitchen traces pass on seeds 1, 2 and 3. The kitchen joint passes. All 37 recorded SITL baselines match their acts, commands, findings, expectations and world hashes. The 89 catalog and SITL tests pass.
