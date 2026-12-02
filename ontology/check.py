@@ -180,6 +180,8 @@ def answered(root):
         need, make = set(), set()
         for part in parts:
             kind, *rest = part.split()
+            if kind == "w":                            # a weight reference (remedy's w_remedy): no predicate
+                continue
             if kind not in ("c", "p", "o"):
                 raise SystemExit("check.py: a part of a ground event it does not know: " + part)
             (make if kind == "o" else need).update(a.split("(")[0] for a in rest[::2])

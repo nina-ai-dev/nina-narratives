@@ -29,14 +29,14 @@ flaw_draw(K) :- draws(K, S), never(K, function).
 stage act {
   %% Against the {C}: a {K} pushes {Q} the other way.
   by_opposing [dyn] : want(oppose, Q, L, C, S) * pushing(C, Q, L) * against(K, Q, L) * applying(begin, K)
-    -o idea(begin, K) * because(C, Q, L).
+    -o option(begin, K, C) * because(C, Q, L).
   %% Against the {C}: a {K} draws from {S}, where {Q} is not {L}.
   by_drawing [dyn] : want(draw, Q, L, C, here) * pushing(C, Q, L) * draws(K, S) * carries(Q, S, here) * $level_is(Q, S, M) * L <> M
-    * applying(begin, K) -o idea(begin, K) * because(C, Q, L).
+    * applying(begin, K) -o option(begin, K, C) * because(C, Q, L).
   %% Against the {C}: {E} it.
-  by_easing [dyn] : want(ease, Q, L, C, S) * easing(E, C, Q) * applying(E, C) -o idea(E, C) * because(C, Q, L).
+  by_easing [dyn] : want(ease, Q, L, C, S) * easing(E, C, Q) * applying(E, C) -o option(E, C, C) * because(C, Q, L).
   %% Against the {C} {S}: {E} a {K}.
-  by_shutting [dyn] : want(shut_out, Q, L, C, S) * pushing(C, Q, L) * shields(E, K, Q, S) -o idea(E, K) * because(C, Q, L).
+  by_shutting [dyn] : want(shut_out, Q, L, C, S) * pushing(C, Q, L) * shields(E, K, Q, S) -o option(E, K, C) * because(C, Q, L).
   %% Against what comes in from {S}: a {K} pushes {Q} the other way.
   from_opposing [dyn] : want_from(oppose, Q, L, S) * carries(Q, S, here) * against(K, Q, L) * applying(begin, K)
     -o idea(begin, K) * because_from(S, Q, L).
@@ -52,4 +52,21 @@ stage act {
     -o idea(E, C) * because(C, Q, L) * at_risk(C, Q, L).
   %% The {C} must not be left like this: a person must hear of it.
   warn [dyn] : at_risk(C, Q, L) * minding(C, Q, L) * within(C, J) * grave(J, Q, L) -o alert(C, Q, L).
+}
+
+% ── one way of helping per cause (2026-12-03) ──
+% The four ways above each give an option, not an idea: helping with one cause in several ways at once was the
+% generated oracle's "duplicate remedies" (F10). When the act stage is quiet every option is there; each cause then
+% opens its occurrence once, and one option for it is chosen. The choice is weighted, w_remedy(deed, class): which way
+% this household takes. It is notched from the household's acceptances and never decides whether a deed is allowed:
+% agency does that, after the choice. Keyed by the occurrence, not by (quality, level), so that it grounds small:
+% an occurrence that is the cause twice (cooking: heat and staleness) gets two choices from one pool of options.
+weight w_remedy(deed, class).
+%% Every way of helping with the {C} is known: one is to be chosen.
+qui open_cause [dyn] : act * cause(Q, L, C, S) -o act * open(C).
+stage act {
+  %% For the {C}: {E} a {K}, of the ways that would help.
+  choose_remedy [dyn] : option(E, K, C) * open(C) * applying(E, K) -o idea(E, K) * settled(C)  @w w_remedy(E, K).
+  %% The other ways for the {C} are not taken.
+  drop_option [dyn] : option(E, K, C) * $settled(C) * applying(E, K) -o ().
 }

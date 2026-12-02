@@ -3,3 +3,5 @@ catalog onto_all_sim 1.
 layers (dyn).
 stages (act).
 include "../ontology.llp".
+% the ontology's weight ports, bound (ontology/weights.py): the base, or the overlay in $NINA_NOTCH
+#plugin ../weights.py:make

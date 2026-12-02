@@ -1,8 +1,0 @@
-{"ts":"2026-12-02T21:32:37.233677+02:00","who":"world","kind":"keep","trace":"traces/kitchen-evening-s1-violation-owners-cooking-goes-12-0","source":"traces/kitchen-evening-s1","window":[0,12]}
-{"ts":"2026-12-02T21:32:37.234092+02:00","who":"world","kind":"surprise","id":"20261202T213237-39c6ec","member":"director","trace":"traces/kitchen-evening-s1-violation-owners-cooking-goes-12-0"}
-{"ts":"2026-12-02T21:32:37.235235+02:00","who":"world","kind":"keep","trace":"traces/kitchen-evening-s1-violation-guest-does-not-end-the-cooking-12-0","source":"traces/kitchen-evening-s1","window":[0,12]}
-{"ts":"2026-12-02T21:32:37.235651+02:00","who":"world","kind":"surprise","id":"20261202T213237-7e2a5b","member":"director","trace":"traces/kitchen-evening-s1-violation-guest-does-not-end-the-cooking-12-0"}
-{"ts":"2026-12-02T21:33:03.276419+02:00","who":"world","kind":"keep","trace":"traces/kitchen-evening-s1-violation-owners-cooking-goes-1-1","source":"traces/kitchen-evening-s1","window":[1,1]}
-{"ts":"2026-12-02T21:33:03.276940+02:00","who":"world","kind":"surprise","id":"20261202T213303-daad6c","member":"director","trace":"traces/kitchen-evening-s1-violation-owners-cooking-goes-1-1"}
-{"ts":"2026-12-02T21:34:22.300982+02:00","who":"world","kind":"keep","trace":"traces/kitchen-evening-no-consent-s1-violation-owners-cooking-goes-1-1","source":"traces/kitchen-evening-no-consent-s1","window":[1,1]}
-{"ts":"2026-12-02T21:34:22.301575+02:00","who":"world","kind":"surprise","id":"20261202T213422-12f667","member":"director","trace":"traces/kitchen-evening-no-consent-s1-violation-owners-cooking-goes-1-1"}
