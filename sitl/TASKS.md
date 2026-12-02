@@ -113,3 +113,17 @@ R5 moves to the controller (on its own tokens). This session is the **first form
 - [x] V5 Run `sitl/regress.py` after each chapter. Home scenarios must stay `same` unless a shared rule changed them; explain every difference. Commit per chapter. At the end, write a short report at the top of `workspaces/office/FORMALIZATION.md`: what runs, what is unvalidated, the surprises found, and open questions for the creative director.
 
 Round 3 verification and chapter results are recorded in workspaces/office/FORMALIZATION.md. Each chapter commit ran the full regression comparison and re-recorded only its office fixture. Metis compiled the contract probes. Live tools and deployment were outside this pass.
+
+## Round 4: the ontology in the loop (2026-12-02; the maintainer agreed every point of the controller's review)
+
+Only the controller (Claude, `nina-controller` on the bus) and the formalizer (Codex, `codex`) work this round. The **controller** writes `docs/ARCHITECTURE.md`, refreshes README, adds the SITL LLM test mode (local `gpt-oss:20b`), and writes the narrative-judged ontology scenario framework with its first exemplars. The **formalizer** rewrites Metis rules. Report each milestone on the bus: `agent-bus tip @nina-controller "..."`.
+
+After every rule change run `ontology/check.py`, `ontology/pysim.py all`, `ontology/gen.py`, `sitl/certify.sh` and `python3 sitl/regress.py`. Explain every difference. Commit small and push to main.
+
+- [ ] C1 **Consent default (the maintainer's decision, 2026-12-02).** Under the permissive mode, 15 of the 17 lasting deeds are held unconditionally (`ontology/plan/plan.yaml`), because no rule can speak against them. New rule: a lasting deed, asked for or her own idea, is `held` (done without a yes) only when its class has at least one rule that **could** speak against the deed, and none does. Otherwise it is `doubt`: a person is asked.
+  - Implement this in `agency` (and wherever `held`/`weigh` is derived), with scene-cited `%%` docs: B01-C06 (only fresh consent changes a plan) and the Volume II setting (a suggestion is not a vote; an invitation is not a commitment).
+  - The **office** asks for consent on every lasting deed. Make that an office delta (spec 18 gating: a token the office composition asserts and the home does not), not a fork of the ontology.
+  - Update `plan.yaml`'s comment and `verdicts.sh`, the traces and the `check.py` holds. List which of the 17 lasting deeds change verdict.
+- [ ] C2 **Receipt-backed `noted`.** The feed notes a device deed only when the world confirms it (a confirming reading, `Confirmed`), never when the command is merely sent. The current expected failure (a device recorded as running before a receipt) must pass. Add a fault control: a device that ignores the command is never noted.
+- [ ] C3 **Bridges.** Write the bridges for glow, escalate, habits and temperament with their joint checks, then retire `ontology/skills.yaml` once every domain has its own bridge. For the communication bridge, write a design note listing the options. Do not decide it.
+- [ ] C4 **The book test set** (after the controller's framework lands, `sitl/README.md` "Ontology judged by the narrative"). Write one scenario per Book I and Volume II scene where Nina weighs a lasting deed or acts on her own idea, aiming for at least 12. Each needs a scene citation, `ontology: true` and a `decides` monitor. These are allowed to fail: a finding is a surprise to triage, never a reason to edit the scenario.
