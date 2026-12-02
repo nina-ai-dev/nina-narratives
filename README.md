@@ -6,24 +6,31 @@ The literature is the source, not the output of the rules. We author plausible a
 
 ## Repository map
 
-- `narratives/`: canonical fiction, starting with Book I.
+Start with [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the parts fit, where each lives, how it is tested.
+
+- `narratives/`: canonical fiction. Volume I (books 01–09, the home) and Volume II (`volume-02/`, the office).
 - `persona/`: character and temperament continuity.
-- `counterfactuals/`: authored alternate histories, distinct from observed events.
-- `catalog/`: candidate domain specifications; executable Metis packages only after validation.
-- `evaluation/`: criteria, generated traces and held-out evaluation protocol.
-- `methodology/`: division of labor, extraction and refinement process.
+- `ontology/`: Nina's abstract knowledge in eight reasoning domains, and the bridges to the plugins' domains.
+- `cognition/`: generic behaviour rules derived from the books (`aspects/`: the extraction by aspect).
+- `interfaces/`: member interfaces and world contracts (the semantic world is the only way in or out).
+- `workspaces/`: compositions. `live` (the deployed catalog), `persona` (her own domains, no plugin), `home` and `office` (research).
+- `devices/`: the device half of the composition. Most packages are links to the plugin repositories.
+- `plugins/`: plugin domains in design (the kitchen), until they have repositories of their own.
+- `sitl/`: the simulator, certification, the language-model test mode and the task list (`TASKS.md`).
+- `counterfactuals/`, `evaluation/`, `methodology/`, `notes/`: alternate histories, evaluation material, method, design notes.
 - `AGENTS.md`: instructions for contributing agents.
 
 ## Related projects
 
 - [nina-live](https://github.com/nina-ai-dev/nina-live): operational agent, event log, semantic world and persona.
 - [nina-ha-integration](https://github.com/nina-ai-dev/nina-ha-integration) (was acasa): home integration and deployment.
+- [nina-plugins](https://github.com/nina-ai-dev/nina-plugins): the plugin marketplace. The plugins are [nina-ha-plugin](https://github.com/nina-ai-dev/nina-ha-plugin), [nina-google-plugin](https://github.com/nina-ai-dev/nina-google-plugin) and [nina-communication-plugin](https://github.com/nina-ai-dev/nina-communication-plugin). Check them out beside this repository.
 - [metis-catalog](https://github.com/metis-lang-dev/metis-catalog): shared symbolic domain packages.
 - [Claudia](https://claudia.gallery): creative inspiration; Nina is an original fictional character.
 
 ## Status
 
-Literary research corpus with executable formalization candidates, not an operational deployment. Stories are fiction; their events and characters are not evidence about real people. No empirical probabilities are inferred from authored frequencies. No license has yet been selected.
+A literary corpus and the symbolic catalog derived from it, certified in CI on every push (`sitl/certify.sh`). Parts of it are deployed through nina-live (`workspaces/live`). Stories are fiction; their events and characters are not evidence about real people. No empirical probabilities are inferred from authored frequencies. Known gaps are listed in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#known-gaps-2026-12-02).
 
 
 ## Book I formalization review
