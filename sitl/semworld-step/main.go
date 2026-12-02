@@ -47,6 +47,7 @@ type reply struct {
 
 func main() {
 	mapPath := flag.String("map", "", "the home's map (home.map.json)")
+	receipts := flag.Bool("receipts", false, "return receipts for numbered commands")
 	var joins []string
 	flag.Func("member", "NAME=domain.yaml, a member reading the world's ports (repeatable)", func(s string) error {
 		joins = append(joins, s)
@@ -59,6 +60,7 @@ func main() {
 	m, err := home.LoadMap(*mapPath)
 	fail(err)
 	h := home.New(m, home.DefaultParams)
+	h.Receipts = *receipts
 	join := func(name, path string) error {
 		man, err := sw.ReadManifest(path, name)
 		if err != nil {
@@ -96,13 +98,16 @@ func main() {
 			var ev home.Event
 			if err := json.Unmarshal(line, &ev); err != nil {
 				r.OK, r.Error = false, err.Error()
-			} else if o, err := h.Apply(ev); err != nil {
-				r.OK, r.Error = false, err.Error()
 			} else {
-				r.Out = &o
-				if ev.Kind == "settle" {
-					st := h.State()
-					r.State = &st
+				ev.Seq = int64(seq)
+				if o, err := h.Apply(ev); err != nil {
+					r.OK, r.Error = false, err.Error()
+				} else {
+					r.Out = &o
+					if ev.Kind == "settle" {
+						st := h.State()
+						r.State = &st
+					}
 				}
 			}
 		}
