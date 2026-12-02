@@ -101,3 +101,40 @@ The suite now includes sixteen home cognition scenarios, the ventilation control
 Use `sitl/run.sh --replay sitl/runs/b01-completed-s1/events.jsonl` after running the scenario. Replay rebuilds the outside from the recorded scenario and seed in temporary trace storage and compares every log row, including intermediate world hashes, listener deliveries and final findings. It uses the current compiled image and world map. The transcript header identifies the image. A changed image or divergent row fails replay. Older transcripts need a new run to supply the header.
 
 The require monitor checks a time interval, order checks precedence in observed acts, and never_reads runs a control with one changed private truth field and compares the selected member and channel. An inactive member can pass a negative monitor. Read its trace alongside positive requirements before drawing a conclusion about competence. These are finite experiments.
+
+## Ontology judged by the narrative (the book test set)
+
+The ontology's own checks show that it is consistent, not that it is right. The book test set judges it against the
+scenes. Each scenario lives in `workspaces/home/scenarios/book/` (office scenes go in the office's own `scenarios/book/`
+once its director includes the ontology) and has:
+- `cites`: the scene, e.g. `B05-C03`, `V02-C07`;
+- `ontology: true`, so every person's request is asked of her ontology and its answer is logged;
+- the person's words as `utterance` events: `text`, plus `expect`, the intent a careful listener would give (`{domain, intent, slots}`, or `{intent: UNKNOWN}` when the words are no request). `context: N` gives the model the N previous utterances;
+- a **`decides`** monitor for the scene's norm: `{deed, class, want: [go | held_nothing_against | doubted | turned_away | no_answer]}`. A different answer is a finding, and so is a request that never reaches the ontology;
+- `expect`, holding what the scene demands. A finding against it is a surprise to triage, never a reason to edit the scenario.
+
+Exemplars: `b01-c02-ventilation-words` (mild deeds go; the world's own surprise) and `b05-c03-task-with-no-owner`
+(a lasting removal waits for confirmation; today a finding, because her own ideas do not reach the feed yet).
+
+## A language model in the loop (`--llm`)
+
+    source ~/.cache/nina-sitl/pinned/env.sh
+    sitl/run.sh workspaces/home/scenarios/book/b01-c02-ventilation-words.yaml --llm gpt-oss:20b
+    python3 sitl/llm_eval.py --model gpt-oss:20b        # every scenario with utterances: sitl/runs/llm-<model>.json
+
+Without `--llm`, an `utterance` takes its `expect`: that is the oracle, deterministic and certified. With `--llm`, a
+local model behind ollama gets the cards' own intent prompt (`orchestrator.intent_turn`, as the voice model gets it)
+and maps the words. Its answer goes through the member's card mapper into the house, so a wrong intent has
+consequences the monitors see. Each utterance is scored (`same | other | none`; rightly none is `same`) and logged.
+`--replay` uses the logged answers and never asks the model again. Model runs are kept apart (`<run>-llm-<model>`) and
+are not certification.
+
+First result (`gpt-oss:20b`, think low, temperature 0): the plain request is right. The elliptical "and the living
+room's" is mapped to the bedroom again, so the living-room unit is never commanded and the world's expected surprise
+does not come.
+
+## The pinned toolchain
+
+`sitl/pinned.sh` builds the CI's toolchain (every Metis repository at its `PIN_*`, `metisc`, metis-agent's Python)
+in `~/.cache/nina-sitl/pinned`, cloning local checkouts with `--shared` (they are never touched). Then run
+`source ~/.cache/nina-sitl/pinned/env.sh`. Results that differ from CI usually mean a local toolchain.
