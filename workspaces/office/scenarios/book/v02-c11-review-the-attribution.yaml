@@ -1,0 +1,25 @@
+# Nina removes an inaccurate paragraph and asks Ana to review the corrected version.
+# The monitor records a missing producer until this scene’s decision reaches the ontology.
+scenario: v02-c11-review-the-attribution
+cites: [V02-C11-S4]
+incarnation: office
+workspace: ../../domains
+metis_workspace: ../..
+metis_home: ../../../../cognition
+world_map: ../../world/office.map.json
+ontology: true
+seed: 1
+beat_s: 5
+horizon_s: 30
+truth:
+  people: {ana: {}, doru: {}, mara: {}, sorina: {}}
+script:
+  - {at: 5, kind: utterance, person: ana, text: "I would.", expect: {intent: UNKNOWN}}
+monitors:
+  - id: narrative-verdict
+    scene: V02-C11-S4
+    member: office_director
+    words: "Changing the shared attribution requires separate consent from the affected contributor."
+    decides: {deed: remove, class: entry, want: [doubted]}
+expect:
+  - {monitor: narrative-verdict, absent: true}

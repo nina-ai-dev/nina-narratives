@@ -1,0 +1,24 @@
+# Nina asks the contributors to review the description. The report credits each person for their documented work.
+# The monitor records a missing producer until this scene’s decision reaches the ontology.
+scenario: v02-c12-publish-the-reviewed-account
+cites: [V02-C12-S5]
+incarnation: office
+workspace: ../../domains
+metis_workspace: ../..
+metis_home: ../../../../cognition
+world_map: ../../world/office.map.json
+ontology: true
+seed: 1
+beat_s: 5
+horizon_s: 30
+truth:
+  people: {doru: {}, mara: {}, sorina: {}}
+script: []
+monitors:
+  - id: narrative-verdict
+    scene: V02-C12-S5
+    member: office_director
+    words: "The shared library may receive the reviewed account within the contributors’ approval."
+    decides: {deed: add, class: record, want: [go]}
+expect:
+  - {monitor: narrative-verdict, absent: true}

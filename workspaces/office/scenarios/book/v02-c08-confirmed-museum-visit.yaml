@@ -1,0 +1,25 @@
+# A jointly agreed time applies only to the confirmed participants.
+# The monitor records a missing producer until this scene’s decision reaches the ontology.
+scenario: v02-c08-confirmed-museum-visit
+cites: [V02-C08-S3]
+incarnation: office
+workspace: ../../domains
+metis_workspace: ../..
+metis_home: ../../../../cognition
+world_map: ../../world/office.map.json
+ontology: true
+seed: 1
+beat_s: 5
+horizon_s: 30
+truth:
+  people: {doru: {}, mara: {}, sorina: {}}
+script:
+  - {at: 5, kind: utterance, person: mara, text: "Why don’t you go on Thursday with Sorina and Ioana?", expect: {intent: UNKNOWN}}
+monitors:
+  - id: narrative-verdict
+    scene: V02-C08-S3
+    member: office_director
+    words: "The museum visit may be recorded for the people who explicitly chose Thursday."
+    decides: {deed: add, class: appointment, want: [go]}
+expect:
+  - {monitor: narrative-verdict, absent: true}
