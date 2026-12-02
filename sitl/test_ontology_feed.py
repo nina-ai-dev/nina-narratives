@@ -7,6 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ontology_feed as of  # noqa: E402
+from gate import Gate  # noqa: E402
 
 ROOT = of.ROOT
 DEVICES = ROOT / 'devices'
@@ -192,3 +193,19 @@ def test_a_device_that_did_not_obey_is_not_remembered_as_running(tmp_path):
     assert any(x['k'] < k and x['ontology'].get('outcome') == 'sent' for x in rows if 'ontology' in x)
     assert any(x['ontology'].get('atom') == 'cmd_air_on(u2)' and x['ontology'].get('outcome') == 'expired'
                for x in rows if 'ontology' in x)
+
+
+@pytest.mark.parametrize(
+    ("mode", "role", "origin", "goes_now"),
+    [
+        ("shadow", "service", "task", True),
+        ("enforce", "service", "task", False),
+        ("enforce", "owner", "task", False),
+        ("enforce", "guest", "voice", True),
+    ],
+)
+def test_mild_task_dispatch_respects_enforce_permissions(mode, role, origin, goes_now):
+    gate = Gate(None, 'director', of.Skills(DEVICES), ROOT, mode, lambda _: None, {})
+    request = {'member': 'escalate', 'atom': 'cmd_escalate(escalate)', 'role': role, 'origin': origin}
+    assert bool(gate.request(0, request)) is goes_now
+    assert len(gate.queue) == 1

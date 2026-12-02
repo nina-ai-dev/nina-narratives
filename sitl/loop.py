@@ -37,7 +37,7 @@ from person_sim import Person  # noqa: E402
 from project import Projector  # noqa: E402
 from ontology_feed import Feed  # noqa: E402
 
-WORLD_KINDS = {'ha_state', 'feed_down', 'command', 'conclude', 'settle', 'strain'}
+WORLD_KINDS = {'ha_state', 'feed_down', 'command', 'conclude', 'set', 'settle', 'strain'}
 
 
 class World:
@@ -194,6 +194,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
     pending = []                                   # (at, event): replies and receipts not yet due
     acts, surprises, findings, says = [], [], [], []
     command_members = {}
+    replays_next = []
     feed = RuntimeFeed(workspace, 'sitl', domain=comp.get('name', 'home'))
     feed.start()
     feed.run_started(run_id, 'traces/' + run_id, dict(scenario=sc['scenario'], seed=seed))
@@ -247,7 +248,8 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                 script = [e for e in script if e['at'] > t]
                 due += [e for a, e in sorted(pending, key=lambda x: x[0]) if a <= t]
                 pending = [(a, e) for a, e in pending if a > t]
-                person_cmds, beat_edges, approvals = [], {}, set()
+                person_cmds, replays_next = replays_next, []
+                beat_edges, approvals, recalls = {}, set(), {}
                 for ev in grant_floor(due, waiting_floors):
                     if scope and not local_event(scope, ev):
                         finding = dict(kind='violation', slug=f'foreign-record-{k}', k=k, k0=k, k1=k,
@@ -296,6 +298,11 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                     if hit is None:
                         raise ValueError('event %s matches no contract edge' % ev)
                     atom, edge = hit
+                    if gate and edge.get('replay_intent') and 'found' in takes.get('habits', ()):
+                        member, command, *_ = cards.atom(ev[edge['replay_intent']])
+                        if member != ev['domain'] or not command:
+                            raise ValueError(f'history report does not name a card of {ev["domain"]}')
+                        recalls[member] = command
                     if edge.get('approval_scope'):
                         if gate and atom.split('(')[0] in takes[comp['direct']]:
                             approvals.add((atom, tuple((field, str(ev[field])) for field in edge['approval_scope'])))
@@ -362,6 +369,10 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                         args = list(args)
                         if gate:
                             gate.act(k, n, rule, hers.bridges, request_id, args=args, approvals=approvals)
+                            if n == 'habits' and rule == 'replay_it' and args[0] in recalls:
+                                request = {'member': args[0], 'atom': recalls.pop(args[0]), 'origin': 'replay', 'role': 'nina'}
+                                replays_next.append(request)
+                                log.write(json.dumps({'replay_selected': request, 'k': k}) + '\n')
                         acts.append({'at': t, 'k': k, 'member': n, 'rule': rule, 'args': args, 'channel': channel})
                         log.write(json.dumps({'fired': rule, 'member': n, 'args': args, 'k': k}) + '\n')
                         for f in monitors.check(acts[-1]):

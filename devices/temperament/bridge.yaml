@@ -1,5 +1,18 @@
-# These verbs adjust the conversation's temperament. They issue no outside deed.
+# An explicit expressive wish is tune(mood). The moment and return to one's own voice are local state.
 plugin: temperament
 domain: temperament
 ontology: nina_ontology 2
-kind: reads
+
+concepts:
+  expressive_mood: {match: broad, class: mood, labels: {en: {pref: expressive mood, alt: [tone]}}}
+
+offers:
+  MOOD: {deed: tune, class: mood, cmd: wish, hers: false, cites: [B04-C02-end]}
+own:
+  MOMENT: {effects: state}
+  YOURSELF: {effects: state}
+reports:
+  held: {frame: [temper]}
+  wished: {frame: [temper]}
+  free: {}
+noted: {}

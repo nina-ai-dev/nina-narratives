@@ -8,7 +8,7 @@ answer is read from its own state, then the question and the answer are taken ba
 the next (a role left from an earlier question would answer for another asker).
 
     shadow   the verdict is logged; every request goes as it would without the gate
-    enforce  mild deeds go at once and are noted; a lasting deed waits for the verdict:
+    enforce  mild deeds with permission go at once and are noted; other deeds wait for the verdict:
              go / held -> it goes; doubted -> the person is asked (their truth says if they consent);
              turned away / no answer -> it does not go, and Nina says why
 A request the bridges do not make a deed of (a step inside a procedure, a reading) passes untouched in both modes.
@@ -21,17 +21,25 @@ ANSWERS = ('go', 'held', 'weigh', 'doubt', 'because', 'turned_away', 'propose', 
 
 
 class Marks:
-    """mild / lasting from the ontology's activity facts, through the classes' is_a (the deed's class or an ancestor)."""
+    """The ontology's deed marks and role permissions used for immediate mild deeds."""
 
     def __init__(self, root):
         o = Path(root) / 'ontology'
         acts = (o / 'activity/facts.llp').read_text()
         classes = (o / 'classes/facts.llp').read_text()
+        agency = re.sub(r'%[^\n]*', '', (o / 'agency/facts.llp').read_text())
+        self.free = set(re.findall(r'\bfree\((\w+)\)', agency))
+        self.may = set(re.findall(r'\bmay\((\w+),\s*(\w+)\)', agency))
+        self.barred = set(re.findall(r'\bbarred\((\w+),\s*(\w+)\)', agency))
         self.mild = set(re.findall(r'\bmild\((\w+),\s*(\w+)\)', acts))
         self.lasting = set(re.findall(r'\blasting\((\w+),\s*(\w+)\)', acts))
         self.parent = {}
         for c, p in re.findall(r'\bis_a\((\w+),\s*(\w+)\)', classes):
             self.parent.setdefault(c, []).append(p)
+
+    def permits(self, role, deed):
+        grant = (role, deed)
+        return grant not in self.barred and (role in self.free or grant in self.may)
 
     def _up(self, k):
         seen, todo = [], [k]
@@ -69,6 +77,11 @@ class Gate:
             return None, 'ambiguous: %s' % e
         return (what, None) if isinstance(what, tuple) else (None, what)
 
+    @staticmethod
+    def _role(p):
+        role = p.get('role') or 'service'
+        return 'service' if role == 'owner' and p.get('origin') != 'voice' else role
+
     def request(self, k, p):
         """A request at beat k. -> the requests that go now."""
         deed, why = self._deed(p)
@@ -77,8 +90,8 @@ class Gate:
             return [p]
         p = dict(p, deed=deed[0], cls=deed[1], mark=self.marks.of(*deed))
         p.pop('approval', None)
-        self.queue.append(p)
-        go_now = self.mode == 'shadow' or p['mark'] == 'mild'
+        go_now = self.mode == 'shadow' or (p['mark'] == 'mild' and self.marks.permits(self._role(p), p['deed']))
+        self.queue.append(dict(p, went_now=go_now))
         return [p] if go_now else []
 
     def act(self, k, member, rule, bridges, request_id=None, *, args, approvals):
@@ -88,9 +101,10 @@ class Gate:
         if request_id is not None:                      # it carries out a request already asked: not asked twice
             return
         for name, o in ((bridges.get(member) or {}).get('offers') or {}).items():
-            if rule in (name, o.get('cmd')) and o.get('deed') and o.get('class'):
+            own_rule = name == rule or rule in o.get('fired', ())
+            if (own_rule or rule == o.get('cmd')) and o.get('deed') and o.get('class'):
                 # A rule-keyed offer describes Nina's own act. `hers` governs reverse routing to a card.
-                role = 'nina' if name == rule or o.get('hers') else 'service'
+                role = 'nina' if own_rule or o.get('hers') else 'service'
                 deed, cls = o['deed'], o['class']
                 question = {'member': member, 'atom': rule, 'deed': deed, 'cls': cls,
                             'mark': self.marks.of(deed, cls), 'role': role, 'act': True}
@@ -110,9 +124,7 @@ class Gate:
         out, self.release_next = self.release_next, []
         if self.asked is None and self.queue:
             p = self.queue.pop(0)
-            role = p.get('role') or 'service'
-            if role == 'owner' and p.get('origin') != 'voice':
-                role = 'service'
+            role = self._role(p)
             lines = ['+asked(%s,%s) 1' % (p['deed'], p['cls']), '+asker(%s) 1' % role]
             if p.get('approval'):
                 lines.append('+' + p['approval'] + ' 1')
@@ -143,7 +155,7 @@ class Gate:
         acted = 'went'
         if p.get('act'):
             acted = 'already done (a fired rule: asked after the fact)'
-        elif self.mode == 'enforce' and p['mark'] != 'mild':
+        elif not p['went_now']:
             if decision in ('go', 'held_nothing_against'):
                 self.release_next.append(p)
                 acted = 'goes'

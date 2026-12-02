@@ -1,0 +1,14 @@
+# B03-C01. A fixture-supplied result of looking up a previously resolved request.
+family: persona_history
+version: 1
+owner: host
+ports: {}
+edges:
+  - pred: found(domain)
+    when: {kind: report, var: remembered_call}
+    args: [domain]
+    replay_intent: request
+    lifetime: beat
+commands: {}
+receipts: {via: none}
+consumers: [habits]

@@ -1,4 +1,4 @@
 steps:
   - {say: "Nina steadies her tone in a technical conversation", ask: MOMENT, as: owner, slots: {moment: technical}, answer: own, rule: "steady[K=technical,T=focus]", ends: done, going: {}}
-  - {say: "the person asks for a playful tone", ask: MOOD, as: owner, slots: {mood: playful}, answer: own, rule: "wish_held[T=playful,A=focus]", ends: done, going: {}}
+  - {say: "the person asks for a playful tone", ask: MOOD, as: owner, slots: {mood: playful}, answer: go, rule: "wish_held[T=playful,A=focus]", ends: done, going: {}}
   - {say: "the person releases the held mood", ask: YOURSELF, as: owner, answer: own, rule: "natural_wished[A=playful]", ends: done, going: {}}

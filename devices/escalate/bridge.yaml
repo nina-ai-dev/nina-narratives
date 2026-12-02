@@ -8,3 +8,9 @@ concepts:
 
 offers:
   ESCALATE: {deed: begin, class: task, hers: false}
+
+own: {}
+reports:
+  done: {frame: [escalate_act]}
+  refused: {frame: [escalate_act]}
+noted: {}    # Admission and refusal are the runner's outcomes; a result comes separately.

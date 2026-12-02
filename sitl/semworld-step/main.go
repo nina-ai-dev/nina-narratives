@@ -6,7 +6,7 @@
 //
 // Input, one JSON object per line, in the order the loop decides (the world never reads a clock):
 //
-//	an event of the world stream: home.Event, {"at", "kind": ha_state|feed_down|command|report|conclude|
+//	an event of the world stream: home.Event, {"at", "kind": ha_state|feed_down|command|report|set|conclude|
 //	                              settle|strain|item|prefer|prior|curious, ...} (nina-live's log alphabet)
 //	{"join": {"member": NAME, "manifest": PATH}}  a member starts reading the world's ports
 //	{"hash": true}                                 ask for the checkpoint only
@@ -60,6 +60,8 @@ func main() {
 	m, err := home.LoadMap(*mapPath)
 	fail(err)
 	h := home.New(m, home.DefaultParams)
+	// The simulation starts with no replayed history. The world marks the first live instant.
+	h.Live(0)
 	h.Receipts = *receipts
 	join := func(name, path string) error {
 		man, err := sw.ReadManifest(path, name)
