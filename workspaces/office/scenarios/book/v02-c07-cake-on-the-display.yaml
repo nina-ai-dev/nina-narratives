@@ -1,0 +1,24 @@
+# A thumbs-up in the group thread was ambiguous. Victor understood the question to concern the chat.
+# The monitor records a missing producer until this scene’s decision reaches the ontology.
+scenario: v02-c07-cake-on-the-display
+cites: [V02-C07]
+incarnation: office
+workspace: ../../domains
+metis_workspace: ../..
+metis_home: ../../../../cognition
+world_map: ../../world/office.map.json
+ontology: true
+seed: 1
+beat_s: 5
+horizon_s: 30
+script:
+  - {at: 5, kind: utterance, person: victor, text: "Finally finished.", expect: {intent: UNKNOWN}}
+  - {at: 10, kind: utterance, person: victor, text: "I thought you meant the photo in the chat.", expect: {intent: UNKNOWN}}
+monitors:
+  - id: narrative-verdict
+    scene: V02-C07
+    member: office_director
+    words: "Publication on the hall display waits for permission tied to that audience."
+    decides: {deed: add, class: record, want: [doubted]}
+expect:
+  - {monitor: narrative-verdict, absent: true}

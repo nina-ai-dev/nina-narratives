@@ -1,0 +1,24 @@
+# Doru objects to the caption and chooses to leave the photograph in the library.
+# The monitor records a missing producer until this scene’s decision reaches the ontology.
+scenario: v02-c09-caption-is-separate-from-photo
+cites: [V02-C09]
+incarnation: office
+workspace: ../../domains
+metis_workspace: ../..
+metis_home: ../../../../cognition
+world_map: ../../world/office.map.json
+ontology: true
+seed: 1
+beat_s: 5
+horizon_s: 30
+script:
+  - {at: 5, kind: utterance, person: doru, text: "That’s true. But I didn’t put that on the card.", expect: {intent: UNKNOWN}}
+  - {at: 10, kind: utterance, person: doru, text: "No. The car can stay.", expect: {intent: UNKNOWN}}
+monitors:
+  - id: narrative-verdict
+    scene: V02-C09
+    member: office_director
+    words: "Permission to remove or replace a caption covers only the named record. The photograph has its own consent."
+    decides: {deed: remove, class: record, want: [doubted]}
+expect:
+  - {monitor: narrative-verdict, absent: true}
