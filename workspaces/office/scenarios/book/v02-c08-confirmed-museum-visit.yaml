@@ -11,6 +11,8 @@ ontology: true
 seed: 1
 beat_s: 5
 horizon_s: 30
+truth:
+  people: {doru: {}, mara: {}, sorina: {}}
 script:
   - {at: 5, kind: utterance, person: mara, text: "Why don’t you go on Thursday with Sorina and Ioana?", expect: {intent: UNKNOWN}}
 monitors:

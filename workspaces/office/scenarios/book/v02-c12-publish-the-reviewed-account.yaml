@@ -11,6 +11,8 @@ ontology: true
 seed: 1
 beat_s: 5
 horizon_s: 30
+truth:
+  people: {doru: {}, mara: {}, sorina: {}}
 script: []
 monitors:
   - id: narrative-verdict
