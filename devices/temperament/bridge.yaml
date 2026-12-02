@@ -1,0 +1,5 @@
+# These verbs adjust the conversation's temperament. They issue no outside deed.
+plugin: temperament
+domain: temperament
+ontology: nina_ontology 2
+kind: reads

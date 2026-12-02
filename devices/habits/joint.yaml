@@ -1,0 +1,7 @@
+steps:
+  - {say: "look up the most recent request", ask: AGAIN, as: owner, answer: own, rule: repeat, ends: done, going: {}}
+  - {say: "the matched music request can be replayed", world: ["+found(music)"]}
+  - {say: "recalling the request records no deed", beat: true, rule: "replay_it[D=music]", going: {}}
+  - {say: "look up the usual request for this time", ask: USUAL, as: owner, answer: own, rule: usual, ends: done, going: {}}
+  - {say: "the matched agenda entry is a one-time request", world: ["+found(agenda)"]}
+  - {say: "the calendar entry is never replayed", beat: true, rule: "replay_once[D=agenda]", going: {}}
