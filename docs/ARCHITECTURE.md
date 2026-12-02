@@ -53,6 +53,104 @@ with one of **go**, **held** (a lasting deed nothing speaks against), **doubted*
 or no answer (a decline). `ontology/RUNTIME.md` is the design for feeding it at runtime. Step 1 (watch only) is in the
 SITL. Porting a plugin: `ontology/PORTING.md`.
 
+## How the ontology is linked (the decided model, 2026-12-02)
+
+The ontology says **what is, what is possible, and how to do it**. It neither extracts nor executes. Four concerns,
+each with one owner and one interface:
+
+| concern | owner | sees | never sees | gives |
+|---|---|---|---|---|
+| **Language**: words ↔ claims | the live model (an intent on a card); optionally a small model in the background (variant B) | words, the cards, the ontology's vocabulary as an output schema | rules, permissions | intents; claims as world events with their source |
+| **World**: individuals, facts, relationships, events, history | the semantic world | every event and every individual | nothing hidden, but it decides nothing | class-level readings and edges through the bridges' concept maps |
+| **Decision**: may I, how | the persona director, with the ontology inside it; `plan` beside it as a query | classes, deeds, roles, qualities | individuals, devices, plugins, words | verdicts (go, held, doubted, turned away); plans as deeds on classes |
+| **Execution**: doing it | the plugins' own images, through **ontolink** | their devices and vocabulary | the persona's types | outcomes and receipts, back as world events |
+
+**Where the link runs:** in the runtime, as one component (metis-agent `go/pkg/ontolink`, which no runtime imports yet).
+It sits between the persona director and each plugin image. It is the only place a concrete intent becomes a deed on
+a class and back, through the plugin's `bridge.yaml`: deterministic, with no model in the decision path.
+
+**One gate for every deed**, whatever its source: a person's card intent, Nina's own idea, a plugin's proposal, the
+task runner's goal.
+1. The link translates the deed and asks the persona director, `asked(deed, class)` with the asker's role.
+2. **Mild deeds** go at once and are noted afterwards. **Lasting deeds** wait for the verdict:
+   - go or held: the plugin is asked;
+   - doubted: Nina asks the person;
+   - turned away: she refuses and says why.
+3. A receipt from the world makes it `noted`. A sent command alone is never noted.
+
+**Plan** (`metispy plan`, `ontology/plan/`) is a query beside the director: a goal in, options as deeds on classes
+out, each option through the same gate.
+
+**Model claims are world events.** What a model extracts ("the cooking is unattended") enters the semantic world
+with `source: model`. The evidence domain ranks it below a sensor and below a person's own word, and a disagreement
+becomes a doubt. A model never writes to the rules.
+
+### The agent framework underneath
+
+Metis decides; pi-core (the agent loop and its LLM) talks and uses tools. In the next release pi-core may gain
+**memories**. These are history, so they belong to the semantic world's record (facts, relationships, events), not
+to a second store the rules cannot see.
+
+```
+                     External input
+                           │
+                   Semantic perception  (models as perceivers: their claims are world events with a source)
+                           │
+                 ┌─────────▼─────────┐
+                 │  Semantic world   │  facts · relationships · events · history (pi-core's memories land here)
+                 └─────────┬─────────┘
+                         query
+               ┌───────────▼───────────┐
+               │ Metis cognitive bridge │  context construction · hypothesis generation ·
+               │  (ontolink + plan)     │  counterfactual broker · trace interpretation
+               └─────┬────────────┬─────┘
+                     │            ▼
+                     │   ┌──────────────────┐
+                     │   │ Domain logic     │  the persona director with the ontology; the plugins;
+                     │   │ (Metis)          │  simulations, what-if
+                     │   └────────┬─────────┘
+                     │      inference traces, verdicts
+                     ▼            ▼
+                 ┌──────────────────┐
+                 │ pi-core (LLM)    │  conversation and tools; executes only what the gate let through
+                 └────────┬─────────┘
+                   tools / conversation
+```
+
+The cognitive bridge is the only component that both reads the world and talks to Metis. It is where the four
+concerns meet.
+- `ontolink` gives **context construction**: deeds and classes from intents and readings.
+- `plan` gives **hypothesis generation**: what would help.
+- `metis why` and the what-if verbs are the **counterfactual broker**.
+- **Trace interpretation** turns inference traces into words for pi-core.
+
+### Variants (for evaluation, not decided)
+
+- **A, the deterministic link (chosen).** The bridge maps card intents to deeds. No model is involved in linking.
+- **B, small-model perception (uncertain; build only if A leaves a measured gap).** A small background model
+  (local gpt-oss:20b, or hosted Gemma, as in nina-live `design/gemma/SUBCONSCIOUS.md`) reads the conversation and
+  emits claims in the ontology's vocabulary as world events. Worth building only if the book scenes show requests or
+  facts that A cannot reach (the "never asked" findings that remain after step 2 below). Judged by the same book
+  monitors, with and without it.
+- **C, the director extracts relationships from the card itself** (the earlier two-card idea). Rejected: it puts
+  language into the decision layer and duplicates the bridge.
+- **Sequential gate for every deed.** Rejected for mild deeds (latency with nothing lasting at stake). Kept for lasting ones.
+
+### Introduction, step by step
+
+Each step is checked two ways:
+- **golden** (`sitl/certify.sh` on the pinned toolchain): nothing unintended changed;
+- **qualitative**: the book scenes' `decides` monitors, before and after. Does the ontology now decide where the
+  scene expects it, and is it more often right?
+
+The steps:
+1. **Shadow, persona only.** The real director is asked; its verdict is logged and changes nothing. The SITL's side
+   session is retired.
+2. **Enforced, persona only**, behind a switch: her own domains and her own ideas.
+3. **Plugins.** Each bridge is enforced at install; its joint check is part of certification.
+4. **Plan** as a query beside the director, its options gated.
+5. **Variant B**, only if the measurements ask for it.
+
 ## Testing: three levels
 
 | level | what runs | determinism | where |
@@ -85,6 +183,9 @@ or worktrees, never in a shared one another agent is testing in.
 
 - **The ontology is not yet tested against the narrative.** Its checks are internal (consistency, its own traces and
   oracle). The book scenarios with `decides` monitors (`workspaces/home/scenarios/book/`) are the start of that test.
+- **The ontology decides nothing yet.** Across 43 SITL run traces (1,443 firings), no ontology rule fired inside a
+  composition. No runtime imports `ontolink`, so in deployment nothing feeds the director's ontology. The SITL's
+  watch-only feed asks a separate copy of it. See "How the ontology is linked", step 1.
 - **Her own ideas do not reach the feed:** only a person's requests are asked of the ontology (RUNTIME step 1).
 - **A sent command was being noted as done.** Receipt-backed `noted` is in progress (Round 4, C2).
 - **Consent for lasting deeds:** under the permissive mode most lasting deeds were held unconditionally. The consent
