@@ -12,6 +12,8 @@ bwd pushes(class, quality, level).        % while it goes on, it drives the qual
 bwd minds(class, quality, level).         % while it goes on, the quality at that level is bad for it
 bwd pushing(class, quality, level).
 bwd minding(class, quality, level).
+bwd objection(deed, class, class, quality, level).
+bwd can_object(deed, class).
 bwd grave(class, quality, level).         % ... and so bad that a person must hear of it (stated for what it minds)
 bwd flaw_grave(class, quality, level).    % grave, and yet it pushes it there itself (LLP cannot test "not minded")
 bwd flaw_push(class, quality).            % it pushes one quality both ways
@@ -20,6 +22,8 @@ bwd flaw_self(class, quality, level).     % it makes what it cannot bear
 
 pushing(K, Q, L) :- within(K, J), pushes(J, Q, L).
 minding(K, Q, L) :- within(K, J), minds(J, Q, L).
+objection(D, K, R, Q, L) :- drives(D), pushing(K, Q, L), minding(R, Q, L).
+can_object(D, K) :- objection(D, K, R, Q, L).
 flaw_push(K, Q) :- pushing(K, Q, L), pushing(K, Q, M), opposite(L, M).
 flaw_minded(K, Q) :- left_to_domain(Q), minding(K, Q, L).
 flaw_self(K, Q, L) :- pushing(K, Q, L), minding(K, Q, L).
@@ -71,7 +75,7 @@ stage act {
 
   % ── a deed that waits for a second look ──
   %% {D} a {K} would be bad for the {R} going on here.
-  object [dyn] : weigh(D, K) * drives(D) * $at(R, here) * pushing(K, Q, L) * minding(R, Q, L) -o doubt(D, K) * because(K, Q, L).
+  object [dyn] : weigh(D, K) * $at(R, here) * objection(D, K, R, Q, L) -o doubt(D, K) * because(K, Q, L).
   %% {D} a {K} would be bad for the {R} this part of the day is for.
-  object_usual [dyn] : weigh(D, K) * drives(D) * $part(P) * expects(P, R) * pushing(K, Q, L) * minding(R, Q, L) -o doubt(D, K) * because(K, Q, L).
+  object_usual [dyn] : weigh(D, K) * $part(P) * expects(P, R) * objection(D, K, R, Q, L) -o doubt(D, K) * because(K, Q, L).
 }

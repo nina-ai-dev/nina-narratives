@@ -4,8 +4,7 @@ free(owner). free(member).
 may(guest, begin). may(guest, end). may(guest, pause). may(guest, resume). may(guest, raise). may(guest, lower).
 may(guest, tune).                % the mood; the home's mode is set, and stays barred (the user, 2026-12-01)
 barred(guest, add). barred(guest, remove). barred(guest, set). barred(guest, open). barred(guest, shut).
-% herself (the user, 2026-12-01: "don't need my yes. permissive mode is Nina agency allowed"): every deed, removing
-% too. A lasting one is weighed first (agency.llp). The security ontology may narrow this later.
+% Agency for her own ideas. Lasting deeds follow the consent rule in agency.llp (2026-12-02).
 may(nina, begin). may(nina, end). may(nina, pause). may(nina, resume). may(nina, raise). may(nina, lower).
 may(nina, add). may(nina, set). may(nina, tune). may(nina, open). may(nina, shut). may(nina, remove).
 may(service, add).

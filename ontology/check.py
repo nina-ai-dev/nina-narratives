@@ -121,7 +121,7 @@ def answered(root):
         has |= set(re.findall(r"^pred (\w+)[^%\n]*% a reading\b", open(os.path.join(root, d, d + ".llp")).read(), re.M))
     rules = {}  # each ground event: the predicates it needs, and those it makes
     for line in sh(METISC, "--wire", os.path.join(root, "sim", "world.llp")).splitlines():
-        if not line.startswith("E "):
+        if not line.startswith(("E ", "L ")):
             continue
         head, *parts = line.split(" ; ")
         need, make = set(), set()
@@ -223,7 +223,7 @@ def main():
     print("  flaws with no bad row tried:", sorted(set(names) - {f for f, _, _ in BAD}) or "none")
 
     print("\n== 3. what is left open")
-    got, _ = extents(root, ORDER, ["applying", "milding", "lastingly", "allowed", "barred", "beats", "peers", "within"], bwd)
+    got, _ = extents(root, ORDER, ["applying", "milding", "lastingly", "allowed", "barred", "beats", "peers", "within", "can_object"], bwd)
     types = {}
     for d in ORDER:
         for n, b in re.findall(r"^type (\w+) \{([^}]*)\}", open(os.path.join(root, d, "facts.llp")).read(), re.M):
@@ -232,6 +232,10 @@ def main():
     un = sorted((d, k) for d, k in got["applying"] if k in leaf and (d, k) not in got["milding"] | got["lastingly"])
     print(f"  classes {len(types['class'])} ({len(leaf)} with nothing under them), deeds {len(types['deed'])}, qualities {len(types['quality'])}")
     print(f"  deeds that apply to a lowest class and are not marked mild or lasting (so not carried out): {len(un)}: " + ", ".join(f"{d} {k}" for d, k in un))
+    lasting = got["applying"] & got["lastingly"]
+    unchecked = sorted(lasting - got["can_object"])
+    print(f"  lasting deeds that require fresh consent without an objection check: {len(unchecked)} of {len(lasting)}: "
+          + ", ".join(f"{d} {k}" for d, k in unchecked))
     gaps = [(r, d) for r in types["role"] for d in types["deed"] if ((r, d) in got["allowed"]) + ((r, d) in got["barred"]) != 1]
     bad |= bool(gaps)
     print(f"  role and deed pairs neither allowed nor barred, or both: {len(gaps)} {gaps or ''}")

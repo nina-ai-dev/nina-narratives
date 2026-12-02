@@ -60,13 +60,13 @@ def test_an_unknown_atom_and_package_are_unmapped_and_questions_are_not_asked(fe
 
 
 def test_every_skill_gets_an_answer(feed):
-    """go for each deed easily taken back; the one lasting deed (agenda's REMOVE) held, nothing against it."""
+    """go for each deed easily taken back; the one lasting deed (agenda's REMOVE) needs consent."""
     got = {}
     for d, pred, entry in atoms():
         if isinstance(entry, list):
             got[(d, pred)] = (feed.ask(d, pred + '(x)', 'voice')['decision'], tuple(entry))
-    assert {k: v for k, v in got.items() if v[0] not in ('go', 'held_nothing_against')} == {}
-    assert [k for k, v in got.items() if v[0] == 'held_nothing_against'] == [('agenda', 'cmd_remove')]
+    assert {k: v for k, v in got.items() if v[0] not in ('go', 'doubted')} == {}
+    assert [k for k, v in got.items() if v[0] == 'doubted'] == [('agenda', 'cmd_remove')]
 
 
 def test_the_origin_is_kept_and_the_rules_never_see_it(feed):

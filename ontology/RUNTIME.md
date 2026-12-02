@@ -76,29 +76,24 @@ Anything that decides uses the composition's own director, never a second copy o
 | Conclusion | The host |
 |---|---|
 | `go(deed, class)` | carries the request out |
-| `held(..)` with `weigh(..)` left | carries it out, with no yes from a person. The user decided this (below) |
-| `held(..)` with `doubt(..)` and `because(..)` | does not carry it out; she says the reason and asks; a person's yes is carried out without a second weighing; a plugin's or the model's request is declined |
+| `held(..)` with `weigh(..)` left | the home carries it out after an applicable check finds no objection |
+| `held(..)` with `doubt(..)` | asks for consent and gives the reason when `because(..)` is present. A person's yes is carried out without a second weighing. A plugin's or the model's request is declined |
 | `turned_away(..)` | declines: not allowed |
 | none of these | declines: the deed is not marked, or does not apply |
 | `propose(deed, class)` | carries it out as hers: the one skill or plugin offering that deed on that class in the place of the beat; no second gate; `noted` when done; a refusal by the member's rules is final |
-| `suggest(deed, class)` with `because(..)` | she says it; a yes comes back as that person's request |
+| `suggest(deed, class)` | asks a person to decide and gives the reason when `because(..)` is present |
 | `cause`, `carried`, `foreseen`, `next_up`, `stands`, `overruled`, `unsure`, `wanted_for` | context for her voice and the log's `cause` column |
 | a `why(..)` or `short(..)` with nothing concluded | the model's: it may propose, and the proposal comes back as `asked` by `service` |
 Two equal proposals in one beat are one. A proposal for a deed already under way in that place is dropped.
 
-**Held, with `weigh` left: the user's decision** (2026-12-01, told to claudia directly). "Removing anything, or
-opening a door - doesnt need personal yes" (the question named doors and locks), and for starting or stopping
-cooking, washing, cleaning and other step-by-step procedures, "no yes every time". So for 15 of the 17 lasting deeds
-no rule can object today, and they go ahead. That is decided, not a gap. Say it as "held, then carried out", never
-as "checked and found safe". A `doubt` still stops a deed until a person says yes (washing and cleaning can be
-doubted). 
+**Fresh consent for lasting deeds** (the user, 2026-12-02). At home, the ontology can clear a lasting deed only
+when an objection rule could apply to its deed and class and no objection fires in that beat. Today this check
+covers beginning washing and beginning cleaning. Every other lasting deed requires consent. The office supplies
+`office_consent`, which also requires consent when an applicable check finds no objection.
 
-**Her own ideas need no yes either** (the user, 2026-12-01: "don't need my yes. permissive mode is Nina agency
-allowed"). She may do every deed, removing included. A mild idea is `propose`. A lasting one is `propose` with
-`weigh`; where something speaks against it, `own_doubted` turns it into `suggest` in the same beat, so the host never
-sees both. The host acts on `propose` only after the beat has ended without an error, and never on a `weigh` left
-over. This includes the model's ideas, which come back as hers: the model may propose opening a lock, and nothing
-in the ontology objects to it today. The security ontology is where that can be narrowed.
+For an idea of her own, Nina may carry out an allowed mild deed or a lasting deed that passes the home check.
+A lasting idea that requires consent becomes `suggest` within the beat. The host sees the final verdict when
+the director reaches quiescence.
 
 **Humidity is the home's domain's** (the user, 2026-12-01). `left_to_domain(humidity)`: `became(humidity, ..)` raises
 no `why`, so there is no idea, nothing for `Say` and no note for the model. The host still gives `became` and

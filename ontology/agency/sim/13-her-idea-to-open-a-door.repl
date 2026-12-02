@@ -1,4 +1,4 @@
-% her own idea to open a door: she does it, weighed first (no yes needed)
+% her idea to open a door becomes a suggestion
 assert idea(open,door)
 run 40
 state

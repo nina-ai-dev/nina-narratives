@@ -1,0 +1,7 @@
+% the owner wants to start washing by day: in the office, a lasting deed still needs consent
+assert office_consent
+assert asked(begin,washing)
+assert asker(owner)
+assert part(day)
+run 40
+state
