@@ -1,7 +1,7 @@
 # composition — Nina live (the redesign's W4, notes/step3-cognition-live.md): ONE catalog, its packages isolated and
 # testable in their own workspaces (devices/, workspaces/home/), assembled here under one director, the planner
-# attention. The device packages are their own (links); the cognition members' programs are theirs, but their
-# capacity is this workspace's (capacity.llp: the task slots). metisc build . writes the image under build/.
+# attention. The cognition entry files include the shared rules with this workspace's task slots. Keep each entry
+# file local so metisc and metispy resolve its capacity from the same directory.
 name: live
 capacity: shared/home_map.llp
 interfaces: [iface/home.llp, interfaces/members/reminders.llp, interfaces/members/research.llp]

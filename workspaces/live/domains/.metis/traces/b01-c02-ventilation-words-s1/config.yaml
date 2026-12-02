@@ -1,0 +1,32 @@
+domains:
+  consult: false
+  records: null
+  seed: 1
+  tick: true
+scenario: b01-c02-ventilation-words
+v3:
+  catalog: []
+  image: /tmp/nina-t1-t2.1oxf6h/g4/workspaces/live/domains
+  loaded:
+  - lights
+  - air
+  - media
+  - comfort
+  - scenes
+  - timers
+  - agenda
+  - music
+  - habits
+  - glow
+  - temperament
+  - escalate
+  - situations
+  - commitments
+  - attention
+  - social
+  - curiosity
+  - self_model
+  - persona
+  - director
+  prompt:
+  - ../go/grammar/v3-orchestrator.txt

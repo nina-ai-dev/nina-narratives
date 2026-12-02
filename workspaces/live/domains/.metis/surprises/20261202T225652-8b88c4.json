@@ -1,0 +1,27 @@
+{
+ "world": {
+  "kind": "probabilistic",
+  "key": "u2.power",
+  "why": "commanded on, no reading after 15 s",
+  "at": 55,
+  "k": 11
+ },
+ "member": "air",
+ "trace": "traces/b01-c02-ventilation-words-s1-violation-world-u2.power-11-11",
+ "window": [
+  11,
+  11
+ ],
+ "k": 11,
+ "words": "world (probabilistic): u2.power commanded on, no reading after 15 s",
+ "reading": "world (probabilistic): u2.power commanded on, no reading after 15 s",
+ "who": "world",
+ "source": "runtime:sitl",
+ "finding": "violation",
+ "config": ".metis/traces/b01-c02-ventilation-words-s1-violation-world-u2.power-11-11/config.yaml",
+ "key": "b01-c02-ventilation-words-s1:violation:world-u2.power-11:11",
+ "id": "20261202T225652-8b88c4",
+ "ts": "2026-12-02T22:56:52.717370+02:00",
+ "status": "open",
+ "run": "b01-c02-ventilation-words-s1"
+}
