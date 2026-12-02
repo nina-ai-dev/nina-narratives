@@ -80,6 +80,20 @@ class Gate:
         go_now = self.mode == 'shadow' or p['mark'] == 'mild'
         return [p] if go_now else []
 
+    def act(self, k, member, rule, bridges, request_id=None):
+        """A member's rule fired that its bridge offers as a deed (offers keyed by the rule, G1): asked of the director
+        after the fact. A rule that fired cannot be held back, so this is always shadow; to enforce it the rule
+        itself must wait for the verdict (the rules' redesign against the ontology)."""
+        if request_id is not None:                      # it carries out a request already asked: not asked twice
+            return
+        for name, o in ((bridges.get(member) or {}).get('offers') or {}).items():
+            if rule in (name, o.get('cmd')) and o.get('deed') and o.get('class'):
+                role = 'nina' if o.get('hers') else 'owner'
+                self.queue.append({'member': member, 'atom': rule, 'deed': o['deed'], 'cls': o['class'],
+                                   'mark': self.marks.of(o['deed'], o['class']), 'role': role, 'act': True})
+                self.log({'gate': 'act', 'k': k, 'member': member, 'rule': rule, 'deed': o['deed'], 'class': o['class']})
+                return
+
     def before_tick(self, k):
         """Put the next question to the director (between ticks). -> the requests released by earlier verdicts."""
         out, self.release_next = self.release_next, []
@@ -111,7 +125,9 @@ class Gate:
                'asker': p['role'], 'mark': p['mark'], 'decision': decision, 'mode': self.mode,
                'concluded': sorted(a for a in counts if a.split('(')[0] in ANSWERS)}
         acted = 'went'
-        if self.mode == 'enforce' and p['mark'] != 'mild':
+        if p.get('act'):
+            acted = 'already done (a fired rule: asked after the fact)'
+        elif self.mode == 'enforce' and p['mark'] != 'mild':
             if decision in ('go', 'held_nothing_against'):
                 self.release_next.append(p)
                 acted = 'goes'
@@ -191,8 +207,9 @@ class Hers:
             m = max(rh)
             seen['humidity'] = 'high' if m >= 65 else 'low' if m <= 40 else 'fair'
         for q, lv in sorted(seen.items()):
-            if self.levels.get(q) not in (None, lv):
-                self.questions.append(['became(%s,here,%s)' % (q, lv)])
+            if self.levels.get(q) not in (None, lv):            # the edge keeps the readings of its own beat
+                self.questions.append(['became(%s,here,%s)' % (q, lv)] + ['at(%s,here)' % c for c in self.register]
+                                      + ['part(%s)' % self.part(t)])
                 self.log({'hers': 'edge', 'k': k, 'became': [q, 'here', lv], 'going': list(self.register)})
             self.levels[q] = lv
         self.now_part = self.part(t)
@@ -202,7 +219,7 @@ class Hers:
         if self.pending:
             atoms, self.pending = self.pending, []
         elif self.questions:
-            atoms = self.questions.pop(0) + ['at(%s,here)' % c for c in self.register] + ['part(%s)' % getattr(self, 'now_part', 'day')]
+            atoms = self.questions.pop(0)
         else:
             return
         if not self.live.take(self.director, ['+%s 1' % a for a in atoms], by='world'):
