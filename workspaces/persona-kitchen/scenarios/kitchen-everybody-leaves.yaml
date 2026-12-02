@@ -1,0 +1,22 @@
+# The risotto is on, the host leaves the rooms. The semantic world's presence falls (the radar): an edge,
+# became(presence,here,low), with what goes on (at(cooking,here), from the kitchen's noted start) and the part of the
+# day. Her ontology finds unattended cooking: an idea, and a proposal to pause it, carried out by the kitchen's PAUSE
+# (joint.py's "everybody leaves: she proposes to pause the cooking"). The kitchen may refuse while a step waits.
+scenario: kitchen-everybody-leaves
+cites: [B01-C06]
+workspace: ../domains
+world_map: ../../home/world/home.map.json
+gate: enforce
+start_hour: 19
+seed: 1
+beat_s: 30
+horizon_s: 900
+truth:
+  people:
+    host: {role: owner, consents: true}
+script:
+  - {at: 2,  kind: ha_state, ha: {entity_id: binary_sensor.sim_living_presence, state: "on", attributes: {}}}
+  - {at: 3,  kind: report, person: host, var: laid_out, value: yes}
+  - {at: 3,  kind: report, person: host, var: supplies, value: yes}
+  - {at: 30, kind: utterance, person: host, text: "let's cook the risotto", expect: {domain: kitchen, intent: COOK, recipe: risotto}}
+  - {at: 60, kind: ha_state, ha: {entity_id: binary_sensor.sim_living_presence, state: "off", attributes: {}}}

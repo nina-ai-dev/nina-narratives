@@ -143,6 +143,10 @@ class Hers:
             self.bridges[b.parent.name] = yaml.safe_load(b.read_text()) or {}
         self.pending = []          # atoms to tell the director at the next boundary
         self.frame = {}            # a report's frame (minutes ...) for the proposal it leads to
+        self.register = []         # what goes on (RUNTIME 1.3): classes begun and not ended, from noted(begin|end, K)
+        self.questions = []        # the world's edges, one a beat (RUNTIME 1.4)
+        self.levels = {}           # quality -> the level last seen, for its edges
+        self.start_hour = 19.0     # the scenario's clock: seconds from this hour of the day
 
     def heard(self, k, member, produced):
         """A member's fired rule produced these atoms this beat: its reports and its done verbs, in her terms."""
@@ -157,17 +161,52 @@ class Hers:
                     self.frame[tuple(m['idea'])] = {'from': member, 'report': name}
                 if m.get('noted'):
                     self.pending.append('noted(%s,%s)' % tuple(m['noted']))
+                    self._registered(*m['noted'])
                 self.log({'hers': 'report', 'k': k, 'member': member, 'report': name, 'tells': list(self.pending)})
             if name == 'done' and atom != 'done':
                 verb = atom[5:-1]
                 if verb in (b.get('noted') or {}):
                     self.pending.append('noted(%s,%s)' % tuple(b['noted'][verb]))
+                    self._registered(*b['noted'][verb])
+                    self.log({'hers': 'noted', 'k': k, 'member': member, 'verb': verb, 'going': list(self.register)})
+
+    def _registered(self, deed, cls):
+        if deed == 'begin' and cls not in self.register:
+            self.register.append(cls)
+        elif deed == 'end' and cls in self.register:
+            self.register.remove(cls)
+
+    def part(self, t):
+        h = (self.start_hour + t / 3600.0) % 24
+        return 'morning' if 6 <= h < 12 else 'day' if 12 <= h < 18 else 'evening' if 18 <= h < 22 else 'night'
+
+    def world(self, k, state, t):
+        """The semantic world's state at this settle: a quality whose level changed is an edge, became(Q, here, L)."""
+        presence = [v for v in (state.get('Presence') or {}).values() if v]
+        seen = {}
+        if presence:
+            seen['presence'] = 'high' if 'occupied' in presence else 'low'
+        rh = [c.get('RH') for c in (state.get('Climate') or {}).values() if c and c.get('RH') is not None]
+        if rh:
+            m = max(rh)
+            seen['humidity'] = 'high' if m >= 65 else 'low' if m <= 40 else 'fair'
+        for q, lv in sorted(seen.items()):
+            if self.levels.get(q) not in (None, lv):
+                self.questions.append(['became(%s,here,%s)' % (q, lv)])
+                self.log({'hers': 'edge', 'k': k, 'became': [q, 'here', lv], 'going': list(self.register)})
+            self.levels[q] = lv
+        self.now_part = self.part(t)
 
     def tell(self, k):
+        """At most one thing a beat into the director: a report's atoms, else one world edge with its readings."""
         if self.pending:
             atoms, self.pending = self.pending, []
-            if not self.live.take(self.director, ['+%s 1' % a for a in atoms], by='world'):
-                raise RuntimeError('hers: the director took nothing')
+        elif self.questions:
+            atoms = self.questions.pop(0) + ['at(%s,here)' % c for c in self.register] + ['part(%s)' % getattr(self, 'now_part', 'day')]
+        else:
+            return
+        if not self.live.take(self.director, ['+%s 1' % a for a in atoms], by='world'):
+            raise RuntimeError('hers: the director took nothing')
 
     def proposals(self, k, gate_role='nina'):
         counts = {a: n for a, n in self.live.agents.agents[self.director].repl.counts.items() if n > 0}
@@ -192,7 +231,7 @@ class Hers:
             if req:
                 out.append(req)
         for a, n in counts.items():                    # what she no longer needs: ideas, the because of a proposal
-            if a.split('(')[0] in ('idea', 'because', 'because_from') and n > 0:
+            if a.split('(')[0] in ('idea', 'because', 'because_from', 'became', 'at', 'part', 'level_is', 'noted') and n > 0:
                 back.append('-%s %d' % (a, n))
         if back:
             self.live.take(self.director, back, by='world')
