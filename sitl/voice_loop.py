@@ -1,6 +1,8 @@
-"""EXPERIMENTAL: the voice loop in the SITL. A held card goes to Nina's voice (sitl/voice: a pi-core agent, Google Flash directly), a simulated person answers in free speech (a local model playing the scenario's person, who never sees
-the option ids), and the dialogue gate judges her tool proposals. The next beat receives the committed inputs;
-what the home did comes back to her as NEWS."""
+"""SITL voice through pi-core and a separate local model playing the person.
+
+The dialogue gate judges Nina's proposals before the next beat receives the
+committed inputs. The home reports the result back to Nina as news.
+"""
 import json
 import select
 import socket
@@ -209,10 +211,13 @@ def card_specs(workspace, members, manifests):
     return out
 
 
+PERSON_MODEL = 'qwen3:4b'
+
+
 class Person:
     """The scenario's person, played by a local model (ollama) from their `persona`; deterministic (temperature 0)."""
 
-    def __init__(self, name, persona, model='gpt-oss:20b', lines=(), replay=None):
+    def __init__(self, name, persona, model=PERSON_MODEL, lines=(), replay=None):
         self.name, self.persona, self.model, self.heard = name, persona, model, []
         self.tape, self.replay = [], replay
         self.lines = list(lines)             # a test's scripted words, said first (in order), before the model plays
@@ -237,7 +242,8 @@ class Person:
             system += ('\nHere is the draft plan you can see. Reply to the current question in your own words. '
                        'Choose just one step, and leave later decisions for their own cards. '
                        'When asked to confirm a step, make your yes or no clear.\n' + '\n'.join(context))
-        body = {'model': self.model, 'stream': False, 'options': {'temperature': 0, 'seed': 1}, 'think': 'low',
+        thinking = 'low' if self.model.startswith('gpt-oss:') else False
+        body = {'model': self.model, 'stream': False, 'options': {'temperature': 0, 'seed': 1}, 'think': thinking,
                 'messages': [{'role': 'system', 'content': system}] + self.heard[-6:]}
         req = urllib.request.Request('http://127.0.0.1:11434/api/chat', data=json.dumps(body).encode(),
                                      headers={'Content-Type': 'application/json'})

@@ -165,9 +165,9 @@ A separate sample run at seed 2 exercised “Stop here” after two refusals and
 
 ## Planning in conversation
 
-`story.py --person voice --persona "…"` opens the dinner experiment. One pi-core session with Google Gemini 3.5 Flash voices the rule cards,
-and one local gpt-oss:20b session plays the host. The SITL reads the Google key from
-`~/.config/fsttm/gemini.key` and tries Gemini 3.5 Flash-Lite if Flash errors or returns an empty response. Each card includes the current menu, agreed steps
+`story.py --person voice --persona "…"` opens the dinner experiment. Pi-core uses Ollama's
+`gpt-oss:20b` as Nina's voice, and a separate local model, `qwen3:4b`, plays the host.
+Each card includes the current menu, agreed steps
 and open decisions. The host receives that public context and hears Nina's question. The rule option labels and IDs
 go to Flash, which selects a grounded option through
 `choose`. The driver records wishes outside the card in the transcript. Only a valid choice advances the plan.
@@ -187,7 +187,7 @@ requests. The Markdown stories keep the reported dialogue beside the plan state.
 | [Keep it simple](stories/plan-voice-simple.md) | 7 | 21 | 38.2 s | Kept the simple menu after Elena's message and finished the cooking plan. |
 | [Change their mind](stories/plan-voice-change.md) | 8 | 24 | 42.1 s | Restored the roast vegetables after Elena's message, confirmed the change and finished the cooking plan. |
 
-These runs used seed 1. Both kept music open as an optional decision. The change-minded run retired the simpler
+These archived runs used seed 1, Gemini Flash for Nina, and local gpt-oss:20b for the host. Both kept music open as an optional decision. The change-minded run retired the simpler
 menu when the host confirmed the replacement. The earlier choice stays in the conversation history. The model
 calls accounted for 33.6 seconds and 37.8 seconds. Cooking entered the draft after an explicit yes. The substitute
 and timer each entered the draft after a single clear choice.

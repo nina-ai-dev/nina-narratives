@@ -10,7 +10,7 @@
 //
 // The host drives speech over stdin/stdout. Only the dialogue gate submits an action.
 //
-// Google uses ~/.config/fsttm/gemini.key. An explicit OpenRouter model uses OPENROUTER_API_KEY.
+// The local Ollama endpoint is the default. Google uses ~/.config/fsttm/gemini.key. An explicit OpenRouter model uses OPENROUTER_API_KEY.
 package main
 
 import (
@@ -111,7 +111,8 @@ func user(text string) ai.UserMessage {
 }
 
 const (
-	defaultModel = "google/gemini-3.5-flash"
+	defaultModel = "ollama/gpt-oss:20b"
+	googleFlash  = "google/gemini-3.5-flash"
 	fallbackID   = "gemini-3.5-flash-lite"
 )
 
@@ -182,6 +183,9 @@ func emptySpeech(message *ai.AssistantMessage) bool {
 }
 
 func voiceKey(provider string) (string, error) {
+	if provider == "ollama" {
+		return "ollama", nil // The local OpenAI-compatible endpoint requires no credential.
+	}
 	if provider != "google" {
 		return os.Getenv(strings.ToUpper(provider) + "_API_KEY"), nil
 	}
@@ -302,6 +306,14 @@ func main() {
 	flag.Parse()
 	prov, id, _ := strings.Cut(*model, "/")
 	m := ai.GetModel(prov, id)
+	if prov == "ollama" && id != "" {
+		m = &ai.Model{
+			ID: id, Name: id, Api: "openai-completions", Provider: "ollama",
+			BaseURL: "http://127.0.0.1:11434/v1", Input: []string{"text"},
+			ContextWindow: 8192, MaxTokens: 1536,
+			Compat: json.RawMessage(`{"supportsDeveloperRole":false,"supportsStore":false}`),
+		}
+	}
 	if m == nil {
 		fmt.Fprintf(os.Stderr, "voice: no model %s in pi's catalog\n", *model)
 		os.Exit(2)
@@ -318,7 +330,7 @@ func main() {
 		return s
 	}
 	var stream agent.StreamFn
-	if *model == defaultModel {
+	if *model == googleFlash {
 		lite := ai.GetModel("google", fallbackID)
 		if lite == nil {
 			fmt.Fprintln(os.Stderr, "voice: Google Flash-Lite missing from pi's catalog")

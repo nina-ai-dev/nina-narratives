@@ -8,9 +8,8 @@ world_map: ../../home/world/home.map.json
 gate: enforce
 runtime: interactive
 voice:                                   # EXPERIMENTAL: the voice loop (sitl/voice_loop.py, sitl/voice)
-  model: google/gemini-3.5-flash    # Nina's voice: a pi-core agent
-  person_model: gpt-oss:20b                    # the person, played locally from their persona
-  intent_model: gpt-oss:20b
+  model: ollama/gpt-oss:20b    # Nina's voice: a pi-core agent
+  person_model: qwen3:4b                    # the person, played locally from their persona
   turns: 1                                     # one exchange: a "wait a moment" leaves the card open
 outside: {temperature: low}
 start_hour: 19

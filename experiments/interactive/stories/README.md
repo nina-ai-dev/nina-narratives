@@ -28,7 +28,10 @@ sitl/run.sh workspaces/persona-kitchen/scenarios/hot-kitchen-steer.yaml
 python3 sitl/voice_story.py sitl/runs/hot-kitchen-steer-s1/events.jsonl
 ```
 
-The voice (Flash) and the person (gpt-oss) are models, so a rerun tells a slightly different story.
+The default voice uses `ollama/gpt-oss:20b` through the OpenAI-compatible endpoint at
+`127.0.0.1:11434`. The simulated person uses local `qwen3:4b`. Archived experiments may use different models.
 
-The voice reads the Google key from `~/.config/fsttm/gemini.key`. A scenario can opt into OpenRouter with an explicit
-`voice.model: openrouter/google/gemini-3.5-flash` and `OPENROUTER_API_KEY` in the environment.
+Run a Google parity check with `--voice-model google/gemini-3.5-flash`. The voice reads the key from
+`~/.config/fsttm/gemini.key` and falls back to Google Flash-Lite if Flash errors, times out or returns no answer.
+OpenRouter requires an explicit `--voice-model openrouter/google/gemini-3.5-flash` and
+`OPENROUTER_API_KEY` in the environment.
