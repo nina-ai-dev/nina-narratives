@@ -107,7 +107,7 @@ def edge_of(ev, edges, capabilities):
     return None
 
 
-def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, llm=None, answers=None):
+def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, llm=None, answers=None, card_answers=None):
     sc = scenario if scenario is not None else yaml.safe_load(Path(scenario_path).read_text())
     base = Path(scenario_path).parent
     ws = (base / sc['workspace']).resolve()                     # the composition's directory
@@ -222,7 +222,6 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                     feed.finding(f)
             onto = Feed(program, ws, told, seed)
         gate = hers = None
-        ports = {}                             # the real director asked about every deed (sitl/gate.py)
         if sc.get('gate'):
             import gate as G
             from ontology_feed import Skills
@@ -418,18 +417,31 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                     onto.after(k, counts_of)
                 for member, port in sorted(ports.items()):    # a held menu becomes a card; its answer fires next beat
                     if port.menu is not None and port.answer is None:
-                        c = (CARD.reworded(port.menu, sc['card_model']) if sc.get('card_model') else CARD.plain(port.menu))
-                        who = next(iter(people.values()), None)
-                        chosen = who.picks('%d:%s' % (k, member), c['options']) if who else c['options'][0]
-                        port.answer_with(chosen['id'])
-                        log.write(json.dumps({'card': c, 'k': k, 'member': member, 'answer': chosen['id'],
-                                              'answered_by': who.name if who else 'first'}, sort_keys=True) + '\n')
+                        if card_answers is None:
+                            c = (CARD.reworded(port.menu, sc['card_model']) if sc.get('card_model') else CARD.plain(port.menu))
+                            who = next(iter(people.values()), None)
+                            chosen = who.picks('%d:%s' % (k, member), c['options']) if who else c['options'][0]
+                            reply = {'card': c, 'k': k, 'member': member, 'answer': chosen['id'],
+                                     'answered_by': who.name if who else 'first'}
+                        else:
+                            reply = card_answers.get((k, member))
+                            if reply is None:
+                                raise ValueError(f'replay: missing answer for {member} card at beat {k}')
+                            if [o['id'] for o in reply['card']['options']] != [name for name, _ in port.menu['options']]:
+                                raise ValueError(f'replay: {member} card options changed at beat {k}')
+                        port.answer_with(reply['answer'])
+                        log.write(json.dumps(reply, sort_keys=True) + '\n')
                 if gate:
-                    gate.after_tick(k)
+                    director_port = ports.get(comp['direct'])
+                    director_held = director_port is not None and director_port.menu is not None
+                    # A held choice can interrupt the director before its agency checks finish.
+                    if not director_held:
+                        gate.after_tick(k)
                     for r in live.journal.recs[journal_at:]:   # what each member produced: a plugin's reports reach her
                         if r.get('kind') == 'dlg-trace' and r.get('domain') != comp['direct']:
                             hers.heard(k, r.get('domain'), [a.lstrip('+') for e in r.get('fired') or [] for a in e.get('produce') or []])
-                    gate.release_next += hers.proposals(k)
+                    if not director_held:
+                        gate.release_next += hers.proposals(k)
                 t += beat_s
                 k += 1
             for finding in monitors.finish(t - beat_s, k - 1, comparisons):
@@ -477,17 +489,20 @@ def replay(log_path):
         header = json.loads(original.readline())
         if header.get('sitl') != 1:
             raise ValueError('missing SITL replay header')
-        recorded = None
-        if header.get('llm'):                          # a model's run replays its recorded answers, never asks again
-            recorded = {}
-            for row in original:
-                u = json.loads(row).get('utterance')
-                if u:
-                    recorded[u['key']] = u['got']
+        recorded = {} if header.get('llm') else None
+        recorded_cards = {}
+        for row in original:
+            record = json.loads(row)
+            if recorded is not None and record.get('utterance'):
+                u = record['utterance']
+                recorded[u['key']] = u['got']
+            if 'card' in record:
+                recorded_cards[record['k'], record['member']] = record
         original.seek(0)
         out = Path(tmp) / 'runs'
         summary = run(ROOT / header['scenario_file'], header['seed'], out,
-                      scenario=header['scenario'], storage=Path(tmp) / 'workspace', answers=recorded)
+                      scenario=header['scenario'], storage=Path(tmp) / 'workspace', answers=recorded,
+                      card_answers=recorded_cards)
         with (out / summary['run'] / 'events.jsonl').open() as reproduced:
             for idx, (left, right) in enumerate(zip_longest(original, reproduced), 1):
                 if left != right:

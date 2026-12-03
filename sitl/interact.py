@@ -10,10 +10,10 @@ hook would (experiments/interactive/README.md, "What the runtime needs"):
 - **one step later:** the runtime puts the menu to the person as a card (sitl/card.py) between beats. Other members
   and her ontology go on meanwhile; the timing rules can fire;
 - **fire:** at the next beat, the person's answer is an event of the menu, and the port fires it (kind
-  `interactive`), recorded in the trace like any firing; no answer, and the menu stays held (or `default` fires the
-  sampler's draw).
+  `interactive`), recorded in the trace like any firing. A change to the visible state or enabled options retires the menu and
+  its answer before the member can act on it.
 
-Nothing bypasses her gate: the menu holds only what her rules made enabled, and the answer must name one of them.
+A card can select an enabled remedy event. The director's agency rules still decide what the resulting idea can do.
 """
 import re
 from pathlib import Path
@@ -44,35 +44,38 @@ class Port:
         self._candidates, self._sample = repl._candidates, repl._sample
         repl._candidates, repl._sample = self.candidates, self.sample
 
-    def _choice(self, ws):
-        return (bool(ws) and self.repl.stage in self.stages and self.repl.events_tbl[ws[0][0]][0] == 'clause'
-                and any(self.repl.events_tbl[i][2].name.split('[')[0] in self.choices for i, _ in ws))
+    def _menu_for(self, ws):
+        if self.repl.stage not in self.stages:
+            return None, []
+        options = [(i, w) for i, w in ws if self.repl.events_tbl[i][0] == 'clause'
+                   and self.repl.events_tbl[i][2].name.split('[', 1)[0] in self.choices]
+        if not options:
+            return None, []
+        menu = {'member': self.member, 'stage': self.repl.stage,
+                'options': [(self.repl.events_tbl[i][2].name, w) for i, w in options],
+                'state': sorted(a for a, n in self.repl.counts.items()
+                                if n > 0 and a.split('(')[0] in self.show)}
+        return menu, options
 
     def candidates(self):
         ws = self._candidates()
-        if not self._choice(ws):
-            return ws
-        if self.answer is not None:
-            return ws                        # the answer is in: let the watch step, and sample() fires it
-        if self.menu is None:
-            self.menu = {'member': self.member, 'stage': self.repl.stage,
-                         'options': [(self.repl.events_tbl[i][2].name, w) for i, w in ws],
-                         'state': sorted(a for a, n in self.repl.counts.items()
-                                         if n > 0 and a.split('(')[0] in self.show)}
-        return []                            # held: the member is quiet, the beat ends
+        menu, options = self._menu_for(ws)
+        if self.menu is not None and menu != self.menu:
+            self.history.append({'stale': self.answer, 'menu': self.menu})
+            self.menu = self.answer = None
+        if menu is None:
+            return ws                         # ordinary events and housekeeping
+        self.menu = menu
+        return options if self.answer is not None else []
 
     def sample(self):
-        ws = self._candidates()
-        if not self._choice(ws) or self.answer is None:
+        ws = self.candidates()
+        if self.answer is None:
             return self._sample()
-        name, self.answer = self.answer, None
-        pick = next((i for i, _ in ws if self.repl.events_tbl[i][2].name == name), None)
-        if pick is None:                     # the world moved on: the answer no longer names an enabled event
-            self.history.append({'stale': name})
-            self.menu = None
-            return self._sample()
+        name = self.answer
+        pick = next(i for i, _ in ws if self.repl.events_tbl[i][2].name == name)
         self.history.append({'menu': self.menu, 'chosen': name})
-        self.menu = None
+        self.menu = self.answer = None
         return self.repl._fire(pick, 'interactive', ws)
 
     def answer_with(self, name):
