@@ -26,3 +26,13 @@ steps:
   - {say: "cancel number two: only it", ask: CANCEL, as: owner, slots: {number: k2}, answer: go, rule: "cancel_one[T=k2]", ends: done, going: {}}
   - {say: "cancel number four: no timer has it", ask: CANCEL, as: owner, slots: {number: k4}, answer: go, rule: "cancel_unset[T=k4]", ends: refused, going: {}}
   - {say: "cancel, no number, several set: she asks which", ask: CANCEL, as: owner, slots: {}, answer: go, rule: cancel_which, ends: refused, going: {}}
+  - {say: "the host restores a countdown and the cancel arrives on its first beat", world: ["+held(k2)"]}
+  - {say: "number two is restored before the request can see a free slot", ask: CANCEL, as: owner, slots: {number: k2}, answer: go, rule: "cancel_one[T=k2]", ends: done, going: {}}
+  - {say: "the host restores a waiting reminder", world: ["+held_for(k4,night)"]}
+  - {say: "cancel the restored waiting reminder", ask: CANCEL, as: owner, slots: {number: k4}, answer: go, rule: "cancel_one_reminder[T=k4,S=night]", ends: done, going: {}}
+  - {say: "the home is awake and a night reminder becomes ready", world: ["+home_mode(yes,home)"]}
+  - {say: "set the reminder", ask: REMIND, as: owner, slots: {occasion: night}, answer: go, rule: "remind_set[S=night,T=k4]", ends: done, going: {}}
+  - {say: "cancel the ready reminder by number", ask: CANCEL, as: owner, slots: {number: k4}, answer: go, rule: "cancel_one_ready[T=k4,S=night]", ends: done, going: {}}
+  - {say: "the last timer rings before the numberless cancel is processed", world: ["-several_set", "+one_set(k1)", "+due(k1)"]}
+  - {say: "the only timer rings", beat: true, rule: "ring[T=k1]", going: {}}
+  - {say: "the old count must not leave the command pending", ask: CANCEL, as: owner, slots: {}, answer: go, rule: "cancel_only_gone[T=k1]", ends: refused, going: {}}

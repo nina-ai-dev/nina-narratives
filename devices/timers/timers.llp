@@ -82,8 +82,6 @@ stage serve {
   cancel_one_reminder [dyn] : cmd_cancel(T) * waiting(T, S) -o free(T) * cancelled(T) * done(timers).
   %% I cancel the reminder of {T}.
   cancel_one_ready [dyn] : cmd_cancel(T) * ready(T, S) -o free(T) * cancelled(T) * done(timers).
-  %% No timer has that number.
-  cancel_unset [dyn] : cmd_cancel(T) * $free(T) -o refused(timers).
   %% I cancel {T}, the only one set.
   cancel_only [dyn] : cmd_cancel_which * $one_set(T) * counting(T) -o free(T) * cancelled(T) * done(timers).
   %% I cancel {T}, the only one set, which came back.
@@ -109,8 +107,6 @@ stage serve {
   cancel_ready [dyn] : $clearing * ready(T, S) -o free(T) * cancelled(T).
   %% Here is what is set.
   query [dyn] : cmd_timers_query -o said(timers).
-  %% {T} had already rung.
-  due_gone [dyn] : due(T) * $free(T) -o ().
 
   %% {T} carries on after a restart.
   restore [dyn] : held(T) * free(T) -o counting(T) * kept(T).
@@ -119,6 +115,13 @@ stage serve {
   %% {T} carries on after a restart, and comes back.
   restore_every [dyn] : held_every(T) * free(T) -o repeating(T) * kept(T).
 }
+
+%% No timer has that number.
+qui cancel_unset [dyn] : serve * cmd_cancel(T) * $free(T) -o serve * refused(timers).
+%% The only timer had already rung.
+qui cancel_only_gone [dyn] : serve * cmd_cancel_which * $one_set(T) * $free(T) -o serve * refused(timers).
+%% {T} had already rung.
+qui due_gone [dyn] : serve * due(T) * $free(T) -o serve.
 
 #init free(k1) 1
 #init free(k2) 1
