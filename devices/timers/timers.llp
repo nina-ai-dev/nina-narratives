@@ -33,7 +33,12 @@ pred held_every(timer) : home.       % … one that comes back
 pred cmd_timer : home.               % a countdown (its minutes and subject: the payload)
 pred cmd_every : home.               % one that comes back (its clock time and days, or its period; its subject)
 pred cmd_remind(scene) : home.       % a reminder for the S mode (its subject: the payload)
-pred cmd_timers_off : home.          % cancel them all
+pred cmd_timers_off : home.          % cancel them all (CANCEL_ALL: the person asked for all)
+pred cmd_cancel(timer) : home.       % cancel one: its number, the slot's (the voice sees them numbered)
+pred cmd_cancel_which : home.        % cancel one, its number not said
+pred one_set(timer) : home.          % the host: exactly one is set, T
+pred several_set : home.             % the host: more than one is set
+pred none_set : home.                % the host: none is set
 pred cmd_timers_query : home.        % what is set
 pred clearing : home.                % a cancel under way (the host retracts it the next beat)
 
@@ -69,6 +74,29 @@ stage serve {
   %% Reminder: {T}.
   remind [dyn] : $home_mode(yes, S) * ready(T, S) -o free(T) * rang(T).
 
+  %% I cancel {T}.
+  cancel_one [dyn] : cmd_cancel(T) * counting(T) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel {T}, which came back.
+  cancel_one_every [dyn] : cmd_cancel(T) * repeating(T) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel the reminder of {T}.
+  cancel_one_reminder [dyn] : cmd_cancel(T) * waiting(T, S) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel the reminder of {T}.
+  cancel_one_ready [dyn] : cmd_cancel(T) * ready(T, S) -o free(T) * cancelled(T) * done(timers).
+  %% No timer has that number.
+  cancel_unset [dyn] : cmd_cancel(T) * $free(T) -o refused(timers).
+  %% I cancel {T}, the only one set.
+  cancel_only [dyn] : cmd_cancel_which * $one_set(T) * counting(T) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel {T}, the only one set, which came back.
+  cancel_only_every [dyn] : cmd_cancel_which * $one_set(T) * repeating(T) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel the reminder of {T}, the only one set.
+  cancel_only_reminder [dyn] : cmd_cancel_which * $one_set(T) * waiting(T, S) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel the reminder of {T}, the only one set.
+  cancel_only_ready [dyn] : cmd_cancel_which * $one_set(T) * ready(T, S) -o free(T) * cancelled(T) * done(timers).
+  %% Which one? Tell me its number.
+  cancel_which [dyn] : cmd_cancel_which * $several_set -o refused(timers).
+  %% No timer, alarm or reminder is set.
+  cancel_nothing [dyn] : cmd_cancel_which * $none_set -o refused(timers).
+
   %% I cancel the timers and the reminders.
   cancel_all [dyn] : cmd_timers_off -o clearing * done(timers).
   %% I cancel {T}.
@@ -98,3 +126,4 @@ stage serve {
 #init free(k4) 1
 #init free(k5) 1
 #init free(k6) 1
+#init none_set 1
