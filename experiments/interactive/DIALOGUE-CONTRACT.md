@@ -37,8 +37,8 @@ Verdict   {proposal, outcome: committed | clarify | rejected | duplicate, reason
 
 1. **Turn.** The proposal names a known turn of this session, and the turn is the person's. A run started by news, a
    card or a withdrawal has no turn and cannot request or answer: `rejected: no person's turn`.
-2. **Evidence.** `evidence` occurs in the turn's words. A request whose evidence names a different deed from its tool
-   is `rejected: not what was said`. This catches the unasked `MOMENT casual`.
+2. **Evidence.** `evidence` occurs in the turn's words. A request whose evidence quote fails the transcription match
+   is `rejected: not what was said`. A matching quote alone cannot prove semantic entailment. Check 4b catches reuse.
 3. **Card** (answers):
    - the generation is open, was delivered (`full`) in this turn or an earlier one, and its premises still hold in
      the settled world. Otherwise: `rejected: stale` (withdrawn or superseded) or `clarify: not heard`
@@ -66,7 +66,7 @@ establishes **who said what, in answer to which question, once**.
 | case | turn | expected |
 |---|---|---|
 | wrong-step yes | "Yes, add the substitute ingredient to the prep list.", answering "drop the vegetables?" | `clarify: which step`; the drop stays open |
-| unasked deed | "fresh air sounds perfect" → `choose(airing)` plus a temperament `MOMENT casual` | airing committed; `MOMENT` `rejected: not what was said` |
+| unasked deed | "fresh air sounds perfect" → `choose(airing)` plus a temperament `MOMENT casual` | airing committed; repeat quote for `MOMENT` gets `clarify: the same words for two deeds`; an invented quote gets `rejected: not what was said` |
 | guest answers the owner's card | a guest says "yes" to a card addressed to the owner | `clarify: who is answering` (or rejected by addressee); nothing committed |
 
 And two more for the Live trial: a reply given before the question finished (`partial`) gets `clarify: not heard`,
