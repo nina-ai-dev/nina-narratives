@@ -296,10 +296,10 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
         def pass_card_requests(told, when, person):
             passed_on({'calls': [{x: v for x, v in w.items() if x != 'card'} for w in told if isinstance(w, dict)],
                        'told': [w for w in told if isinstance(w, str)]}, when, person)
-        if sc.get('voice') and card_answers is None:
+        if sc.get('dialogue_inputs') or (sc.get('voice') and card_answers is None):
             import voice_loop as V
-            from dialogue_gate import DialogueGate, request_intent
-            vc = sc['voice']
+            from dialogue_gate import DialogueGate, is_observation, request_intent
+            vc = sc.get('voice') or {}
             roles = {n: person.t.get('role') for n, person in people.items()}
             addressees = vc.get('addressees', [n for n, role in roles.items() if role == 'owner'])
             # A simulated respondent is a named fixture participant. Multiple eligible
@@ -308,7 +308,8 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
             t0 = (truth.get('people') or {}).get(name, {})
 
             def record_claim(turn, proposal, verdict):
-                claim = dict(by='model', turn=turn, proposal=proposal, verdict=verdict)
+                claim = dict(by='nina' if is_observation(proposal) else 'model',
+                             turn=turn, proposal=proposal, verdict=verdict)
                 # Record the sourced interpretation as a world conclusion, never the asserted deed.
                 world.send(dict(at=t, kind='conclude', member='dialogue', rule='model_interpretation',
                                 fact=json.dumps(claim, sort_keys=True, ensure_ascii=False), on=True))
@@ -327,10 +328,11 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                 submissions.append((turn, proposal, card))
 
             dialogue = DialogueGate(run_id, roles, record_claim, valid_card, enqueue_submission)
-            voice = V.Voice(vc.get('model'), gate=dialogue, addressees=addressees,
-                            scripted=vc.get('scripted'), replay=dialogue_tape and dialogue_tape['voice'].copy())
-            speaker = V.Person(name, t0.get('persona', ''), vc.get('person_model', 'gpt-oss:20b'),
-                               t0.get('lines') or (), replay=dialogue_tape and dialogue_tape['person'].copy())
+            if sc.get('voice'):
+                voice = V.Voice(vc.get('model'), gate=dialogue, addressees=addressees,
+                                scripted=vc.get('scripted'), replay=dialogue_tape and dialogue_tape['voice'].copy())
+                speaker = V.Person(name, t0.get('persona', ''), vc.get('person_model', 'gpt-oss:20b'),
+                                   t0.get('lines') or (), replay=dialogue_tape and dialogue_tape['person'].copy())
         def submit_dialogue():
             # Only the dialogue gate populates submissions. The transcript is presentation.
             for turn, p, card in submissions:
@@ -343,6 +345,12 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                     continue
                 args = request_intent(p)
                 when = t + beat_s
+                if p['kind'] == 'observation':
+                    member, atom, *_ = cards.atom(args)
+                    if atom:
+                        pending.append((when, dict(at=when, kind='say', member=member, atom=atom,
+                                                   origin='nina', role='nina', dialogue_turn=turn['id'])))
+                    continue
                 pending.append((when, dict(at=when, kind='utterance', origin='voice-card', expect=args,
                                            text=turn['words'], person=turn['speaker']['id'], dialogue_turn=turn['id'])))
             submissions.clear()
@@ -428,6 +436,12 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                         surprises += [dict(s, k=k) for s in (rep.get('out') or {}).get('Surprises') or []]
                         continue
                     log.write(json.dumps({'event': ev, 'k': k}, sort_keys=True) + '\n')
+                    if ev.get('kind') == 'dialogue_turn':
+                        dialogue.turn(ev['live'], ev['text'], ev.get('person'), t)
+                        continue
+                    if ev.get('kind') == 'dialogue_tool':
+                        dialogue.judge(ev['proposal'])
+                        continue
                     if ev.get('kind') == 'plan_dinner':
                         # Run the same beside-director planning query as the interactive story.
                         from metis.lang.repl import Repl

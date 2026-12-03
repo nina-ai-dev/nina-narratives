@@ -7,7 +7,11 @@ def story(path, title):
     out = ['# ' + title, '']
     for line in open(path):
         r = json.loads(line)
-        if 'utterance' in r:
+        if r.get('dialogue', {}).get('by') == 'nina':
+            c = r['dialogue']
+            out.append('- beat %d. *Nina reads the moment:* %s → %s.' % (
+                r['k'], json.dumps(c['proposal']['args'], sort_keys=True), c['verdict']['outcome']))
+        elif 'utterance' in r:
             u = r['utterance']
             src = {'voice': ' (a wish Nina passed on)', 'voice-card': ' (through her voice\'s card call)'}.get(u.get('origin'), '')
             got = u.get('atom') or 'no request understood: %s' % u.get('why')

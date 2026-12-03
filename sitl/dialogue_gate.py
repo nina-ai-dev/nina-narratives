@@ -21,6 +21,14 @@ def request_intent(proposal):
     return dict(proposal['args'], domain=proposal['tool'])
 
 
+# Member and verb from the temperament card. Its other verbs are requests.
+OBSERVATIONS = frozenset({('temperament', 'MOMENT')})
+
+
+def is_observation(p):
+    return p.get('kind') in ('request', 'observation') and (p.get('tool'), (p.get('args') or {}).get('intent')) in OBSERVATIONS
+
+
 class DialogueGate:
     def __init__(self, session, roles, record=None, current=None, submit=None):
         self.session, self.roles = session, roles
@@ -35,18 +43,14 @@ class DialogueGate:
     def turn(self, ident, words, speaker, at):
         person = speaker if speaker in self.roles else None
         role = self.roles.get(person)
-        turn = dict(id=ident, session=self.session, words=words, at=at,
+        key = f'{len(self.turns) + 1}.{ident}'
+        turn = dict(id=key, live=ident, session=self.session, words=words, at=at,
                     speaker={'id': person, 'role': role if role in ('owner', 'member', 'guest') else None,
                              'evidence': 'name' if person else 'unknown'},
                     heard=[dict(card=c, generation=g, delivered=d)
                            for (c, g, who), d in self.heard.items() if who == person])
-        if ident in self.turns:
-            original = self.turns[ident]
-            if original['words'] != words or original['speaker'] != turn['speaker']:
-                raise ValueError(f'conflicting dialogue turn {ident}')
-            turn = original
-        self.turns[ident] = turn
-        self.active = ident
+        self.turns[key] = turn
+        self.active = key
         return turn
 
     def publish(self, card):
@@ -69,6 +73,8 @@ class DialogueGate:
         turn = self.turns.get(p.get('turn'))
         out, reason = self._check(turn, p)
         verdict = dict(outcome=out, reason=reason)
+        if is_observation(p):
+            p = dict(p, kind='observation')
         self.record(turn, p, verdict)
         if out == 'committed':
             self.submit(turn, p)
@@ -79,6 +85,8 @@ class DialogueGate:
     def _check(self, turn, p):
         if not turn or turn['id'] != self.active:
             return 'rejected', "no person's turn"
+        if is_observation(p):
+            return 'committed', 'her observation'
         quote = p.get('evidence')
         if not isinstance(quote, str) or not quote.strip():
             return 'clarify', 'no evidence'

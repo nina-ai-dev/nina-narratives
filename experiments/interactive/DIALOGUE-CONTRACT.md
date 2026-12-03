@@ -14,7 +14,7 @@ cases can be replayed in both.
 ## Records
 
 ```
-Turn      {id, session, speaker: {id | null, evidence: voice|face|name|unknown}, words, at,
+Turn      {id, live, session, speaker: {id | null, evidence: voice|face|name|unknown}, words, at,
            heard: [{card, generation, delivered: full | partial | none}]}
           what Live actually delivered before the person spoke; Live owns the floor and reports it
 
@@ -22,7 +22,7 @@ Card      {card, generation, addressees: [person], kind: choice | confirm, optio
            premises: [world event refs], state: [...]}
           a generation is immutable; any change publishes a new generation, and the old one is retired
 
-Proposal  {turn, kind: answer | request | wait | none,
+Proposal  {turn, kind: answer | request | observation | wait | none,
            card, generation, option,                 # kind answer
            tool, args,                               # kind request (a home card verb, or delegate)
            evidence: "<quote from words>",           # the words that carry this meaning; must occur in Turn.words
@@ -65,7 +65,7 @@ Verdict   {proposal, outcome: committed | clarify | rejected | duplicate, reason
 The gate holds no policy about deeds: mild or lasting, consent, office approval all belong to agency. It only
 establishes **who said what, in answer to which question, once**.
 
-## The three disputes every implementation must replay (each leaves the deed uncommitted)
+## Three disputed requests and one observation to replay
 
 | case | turn | expected |
 |---|---|---|
@@ -77,10 +77,10 @@ establishes **who said what, in answer to which question, once**.
 And two more for the Live trial: a reply given before the question finished (`partial`) gets `clarify: not heard`,
 and the same reply delivered twice after a reconnect gets one `committed` and one `duplicate`.
 
-## What the deployed path showed (nina-live, branch `dialogue-gate`, a26fe9c)
+## What the deployed path showed (nina-live, branch `dialogue-gate`, c4f508a)
 
 - **Live's tool functions see no call id and no turn id.** The gate follows the dialogue's event stream (`turn`,
-  with `note: true` for a NOTE) and gives a tool call the current turn, waiting briefly for the turn's event.
+  with `note: true` for a NOTE) and gives a tool call the current turn, waiting briefly for the turn's event. Live restarts its numbering at 1 per session. The gate assigns each observed turn its own key and retains the Live number as provenance. A retry of a proposal keeps its original gate key.
 - **The voice supplies `evidence` and `also`** as two optional arguments the gate adds to each asking tool's
   declaration (`attended`, a package's card, `delegate`). The reads and the director's routing are not gated.
 - **Evidence is matched against the transcription.** Live quotes from audio, and the turn's text is the ASR. So the
@@ -106,7 +106,8 @@ The world records each proposal and verdict as a sourced interpretation before s
 | Scenario | Observed outcome |
 | --- | --- |
 | [Wrong-step yes](../../workspaces/persona-kitchen/scenarios/dialogue-wrong-step.yaml) | Nina can offer the simpler dinner. The confirmation names the ingredient. The gate asks which step, the draft menu remains undecided, and the card stays open. |
-| [Unasked temperament change](../../workspaces/persona-kitchen/scenarios/dialogue-unasked.yaml) | The director receives one airing selection. Reusing the same quote for temperament yields clarification. No temperament intent is submitted. |
+| [Two ventilation requests](../../workspaces/persona-kitchen/scenarios/dialogue-two-ventilation-requests.yaml) | “Yeah, please” supports ON. In the fixture the air member refuses because the unit is unspecified. OFF then reuses that turn and quote, gets clarification, and never reaches the member. |
+| [Steering observation](../../workspaces/persona-kitchen/scenarios/dialogue-steering-observation.yaml) | The director receives one airing selection. Nina records `MOMENT casual` as her own observation and submits it to the temperament member with her role. The person's quote remains available for the airing selection. |
 | [Guest at the owner's card](../../workspaces/persona-kitchen/scenarios/dialogue-guest.yaml) | The floor identifies the visitor. The card is addressed to the host. The gate asks who is answering and submits no choice. |
 
 The text SITL can record delivery of a complete card turn or a scripted interruption. Actual audio delivery remains the Live trial's measurement. The gate also relies on the interpreter to supply `also` accurately. In a fresh kitchen run, the person chose airing first and mentioned cooling later. Flash quoted the airing clause and supplied an empty `also`. The gate accepted airing. A separate live trial with an empty Flash turn held the dinner card. These cases distinguish an interpreter's omission from a failure of correlation or replay.

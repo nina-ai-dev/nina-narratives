@@ -116,9 +116,6 @@ run's last poll is counted as `leftover`, cleared, and the card is asked on its 
 - She promises before the home acts ("I'll get the windows open"). The news corrects her.
 - She read "give me a minute" as a timer request. The prompt now says that waiting is not a request.
 - She passed a question to the home. The prompt now says that a question is not a wish.
-- She called the temperament card unasked (`MOMENT casual`) after “fresh air sounds perfect.” That call came
-  from the `hear` run that handled the person's words. The run-origin hook permits home calls in that run, so
-  this case still needs a check on what the person asked for.
 - A small model reading her words for an intent invented domains. Her own card calls fixed that.
 - At temperature 0 she once gave an empty reply.
 
@@ -128,9 +125,7 @@ run's last poll is counted as `leftover`, cleared, and the card is asked on its 
   yet to receive cannot withdraw a card.
 - **Withdrawal covers the indoor reading and local end receipts.** A change in outside conditions or a cause
   that the director has yet to hear ended can still leave an offer open.
-- **Unasked acts.** The `BeforeToolCall` hook blocks home-card calls in runs the person did not start: news,
-  withdrawals and cards (02a9ede). In a run the person started, a misread request still reaches the home
-  (`MOMENT casual` in the steering story). There, her ontology's gate is the only guard.
+- **Multiple requests.** A ventilation OFF after a refused ON needs its own evidence. The dialogue gate asks for clarification when the voice gives both the same quote. In the steering story, `MOMENT casual` is Nina's silent observation of the exchange. Its source is Nina and the temperament card's rules judge it. [Dialogue contract](DIALOGUE-CONTRACT.md)
 - **Steer depends on timing.** Whether a card lands in her run depends on how long she talks. Deployment needs the
   same leftover rule.
 - **Hold or async per choice?** `hold` suits a story or a planning session, where the person is the pace. `async`

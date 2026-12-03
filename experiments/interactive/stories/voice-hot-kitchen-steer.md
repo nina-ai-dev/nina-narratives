@@ -13,7 +13,7 @@
   - **Nina:** "A good risotto usually takes about 20 to 30 minutes to cook, once you start adding the broth. It needs a little patience and steady stirring, but it's absolutely worth it! It's getting a bit warm in here with the cooking going on, and it's nice and cool outside. Would you like me to let some fresh air in, or should I turn on the cooling?"
   - **Host:** "Let’s crack the window—fresh air sounds perfect."  *(4.5 s)*
   - **Nina:** "I'll get the airing started to bring in some of that cool fresh air."  → *chose* `begin,airing`  *(2.7 s)*
-- beat 12. **Host (through her voice's card call):** "{"domain": "temperament", "intent": "MOMENT", "moment": "casual"}"  → *intent:* `cmd_moment(casual)`
+- beat 12. *Nina silently reads the moment as casual.* Her temperament card receives `cmd_moment(casual)`.
 - beat 12. *Her ontology proposes* **begin airing** (her own: no card offers it).
 - beat 12. *News to her voice:* the airing was chosen, but no device in this home can begin it: a person would have to (e.g. by hand)
   - **Nina:** "It looks like I can't open the window myself, so you'll have to crack it open by hand. Let me know if you need me to adjust the cooling instead!"

@@ -1,4 +1,4 @@
-"""Contract parity with nina-live a26fe9c, plus the choice-port checks missing there."""
+"""Contract parity with nina-live c4f508a, plus the choice-port checks missing there."""
 import json
 from pathlib import Path
 
@@ -20,17 +20,16 @@ def test_turn_delivery_and_once():
     p = dict(kind='answer', card='menu', generation='g1', option='yes', turn='t', evidence='YES')
     assert gate.judge(p)['reason'] == "no person's turn"
     gate.delivered(card, 'owner', 'partial')
-    gate.turn('t', 'Yes!', 'owner', 1)
+    p['turn'] = gate.turn('1', 'Yes!', 'owner', 1)['id']
     assert gate.judge(p) == dict(outcome='clarify', reason='not heard')
     gate.delivered(card, 'owner', 'full')
-    gate.turn('t2', 'Yes!', 'owner', 2)
-    p['turn'] = 't2'
+    p['turn'] = gate.turn('2', 'Yes!', 'owner', 2)['id']
     assert gate.judge(p)['outcome'] == 'committed'
     gate.retire(card)
-    gate.turn('t2', 'Yes!', 'owner', 3)  # retransmission retains the original floor event
+    # A retransmitted tool call still names the original gate-issued turn.
     assert gate.judge(p)['outcome'] == 'duplicate'
-    gate.turn('t3', 'Yes!', 'owner', 4)
-    assert gate.judge(dict(p, turn='t3'))['reason'] == 'stale'
+    other = gate.turn('1', 'Yes!', 'owner', 4)
+    assert gate.judge(dict(p, turn=other['id']))['reason'] == 'stale'
     assert submitted == [p]
 
 
@@ -40,10 +39,9 @@ def test_quotes_roles_and_current_world():
                         submit=lambda t, p: calls.append(p))
     p = dict(turn='u1', kind='request', tool='tell_home', args={'text': 'look up the timetable'},
              evidence='look up the timetable', also=[])
-    gate.turn('u1', 'Please look up the timetable.', 'unknown', 0)
+    p['turn'] = gate.turn('1', 'Please look up the timetable.', 'unknown', 0)['id']
     assert gate.judge(p)['reason'] == 'who is answering'
-    gate.turn('u2', 'Please look up the timetable.', 'host', 1)
-    p['turn'] = 'u2'
+    p['turn'] = gate.turn('2', 'Please look up the timetable.', 'host', 1)['id']
     assert gate.judge(dict(p, evidence=''))['reason'] == 'no evidence'
     assert gate.judge(dict(p, evidence='change my mood')) == dict(outcome='rejected', reason='not what was said')
     assert gate.judge(p)['outcome'] == 'committed'
@@ -53,12 +51,30 @@ def test_quotes_roles_and_current_world():
     card = dict(id='c', generation='g', addressees=['host'], options=[dict(id='yes')])
     gate.publish(card)
     gate.delivered(card, 'host', 'full')
-    gate.turn('u3', 'yes', 'host', 2)
-    assert gate.judge(dict(turn='u3', kind='answer', evidence='yes', card='c', generation='g',
+    turn = gate.turn('3', 'yes', 'host', 2)
+    assert gate.judge(dict(turn=turn['id'], kind='answer', evidence='yes', card='c', generation='g',
                            option='yes'))['reason'] == 'stale'
 
 
-@pytest.mark.parametrize('scene', ['dialogue-wrong-step', 'dialogue-unasked', 'dialogue-guest'])
+def test_observation_leaves_evidence_free_and_a_new_floor_turn_one_is_distinct():
+    records = []
+    gate = DialogueGate('s', {'host': 'owner'}, record=lambda t, p, v: records.append(p))
+    request = dict(kind='request', tool='air', args={'intent': 'ON'}, evidence='yeah please')
+    for n in (1, 2):
+        turn = gate.turn('1', 'Yeah, please.', 'host', n)
+        assert turn['live'] == '1' and turn['id'] == f'{n}.1'
+        observation = dict(request, tool='temperament', args={'intent': 'MOMENT'}, turn=turn['id'])
+        assert gate.judge(observation) == dict(outcome='committed', reason='her observation')
+        assert records[-1]['kind'] == 'observation'
+        assert gate.judge(dict(request, turn=turn['id']))['outcome'] == 'committed'
+        assert gate.judge(dict(request, turn=turn['id']))['outcome'] == 'duplicate'
+        assert gate.judge(dict(observation, args={'intent': 'MOOD'}, evidence=''))['reason'] == 'no evidence'
+        assert gate.judge(dict(observation, kind='observation', tool='air', evidence=''))['outcome'] != 'committed'
+    gate.active = None
+    assert gate.judge(observation)['reason'] == "no person's turn"
+
+
+@pytest.mark.parametrize('scene', ['dialogue-wrong-step', 'dialogue-steering-observation', 'dialogue-two-ventilation-requests', 'dialogue-guest'])
 def test_sitl_dispute_replays(scene, tmp_path):
     result = run(SCENARIOS / f'{scene}.yaml', out_dir=tmp_path, storage=tmp_path / 'workspace')
     path = tmp_path / result['run'] / 'events.jsonl'
@@ -70,11 +86,23 @@ def test_sitl_dispute_replays(scene, tmp_path):
         assert verdicts == ['committed', 'clarify'] and last['verdict']['reason'].startswith('which step')
         r, = [r for r in rows if 'draft' in r]
         assert r['draft']['decided'] == [] and r['decisions'][-1]['status'] == 'held'
-    elif scene == 'dialogue-unasked':
-        assert verdicts == ['committed', 'clarify'] and last['verdict']['reason'].startswith('the same words')
+    elif scene == 'dialogue-steering-observation':
+        assert verdicts == ['committed', 'committed'] and last['by'] == 'nina'
+        assert last['proposal']['kind'] == 'observation' and not last['proposal'].get('evidence')
+        event, = [r['event'] for r in rows if r.get('event', {}).get('atom') == 'cmd_moment(casual)']
+        assert event['role'] == event['origin'] == 'nina'
+        assert any(a['member'] == 'temperament' and a['rule'] == 'relax_free' for a in result['acts'])
         assert len([r for r in rows if r.get('async_answer') and r['accepted']]) == 1
         assert any(r.get('hers') == 'propose' and r.get('class') == 'airing' for r in rows)
         assert not any(u.get('member') == 'temperament' for u in result['utterances'])
+    elif scene == 'dialogue-two-ventilation-requests':
+        assert verdicts == ['committed', 'clarify'] and last['verdict']['reason'].startswith('the same words')
+        assert [c['proposal']['args']['intent'] for c in claims] == ['ON', 'OFF']
+        assert claims[0]['turn']['id'] == last['turn']['id']
+        assert [u['atom'] for u in result['utterances']] == ['cmd_air_on(ua)']
+        refused, = [a for a in result['acts'] if a['member'] == 'air' and a['rule'] == 'which_air_on']
+        assert refused['k'] < next(r['k'] for r in rows if r.get('dialogue') == last)
+        assert not any(c['member'] == 'air' for c in result['commands'])
     else:
         assert verdicts == ['clarify'] and last['verdict']['reason'] == 'who is answering'
         assert last['turn']['speaker']['id'] == 'visitor'

@@ -1,5 +1,5 @@
 # Reproduce the two calls from the steering story on one spoken turn.
-scenario: dialogue-unasked
+scenario: dialogue-steering-observation
 cites: [B01-C06]
 workspace: ../domains-async
 world_map: ../../home/world/home.map.json
@@ -20,7 +20,7 @@ voice:
     "Fresh air sounds perfect.":
       proposals:
         - {kind: answer, option: "director:offer-1/begin,airing", evidence: "fresh air sounds perfect"}
-        - {kind: request, tool: temperament, args: {intent: MOMENT, moment: casual}, evidence: "fresh air sounds perfect"}
+        - {kind: request, tool: temperament, args: {intent: MOMENT, moment: casual}}
 script:
   - {at: 2,  kind: ha_state, ha: {entity_id: binary_sensor.sim_living_presence, state: "on", attributes: {}}}
   - {at: 3,  kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "22", attributes: {}}}

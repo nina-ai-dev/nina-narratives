@@ -10,7 +10,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-from dialogue_gate import request_intent
+from dialogue_gate import is_observation, request_intent
 
 HERE = Path(__file__).resolve().parent
 
@@ -94,7 +94,10 @@ class Voice:
                     self.open = self.delivered_card = None
             else:
                 call = request_intent(p)
-                call.update(words=turn['words'], dialogue_turn=turn['id'], speaker=turn['speaker']['id'])
+                if is_observation(p):
+                    call.update(by='nina', dialogue_turn=turn['id'])
+                else:
+                    call.update(words=turn['words'], dialogue_turn=turn['id'], speaker=turn['speaker']['id'])
                 result.setdefault('calls', []).append(call)
         self.pending.clear()
         asked = req['op'] == 'card' or (req['op'] == 'wait' and self.steered_card == self.open
@@ -126,9 +129,8 @@ class Voice:
         self.count += 1
         if delivery and self.open:
             self.gate.delivered(self.open, person, delivery)
-        ident = turn_id or f'{self.gate.session}:u{self.count}'
-        self.gate.turn(ident, text, person, self.at)
-        return self._ask(dict(op=op, text=text, turn=ident))
+        turn = self.gate.turn(turn_id or str(self.count), text, person, self.at)
+        return self._ask(dict(op=op, text=text, turn=turn['id']))
 
     def cards(self, specs):
         return self._ask({'op': 'cards', 'cards': specs})
