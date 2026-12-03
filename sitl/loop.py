@@ -107,7 +107,7 @@ def edge_of(ev, edges, capabilities):
     return None
 
 
-def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, llm=None, answers=None, card_answers=None, voice_records=None):
+def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, llm=None, answers=None, card_answers=None, voice_records=None, dialogue_tape=None):
     sc = scenario if scenario is not None else yaml.safe_load(Path(scenario_path).read_text())
     base = Path(scenario_path).parent
     ws = (base / sc['workspace']).resolve()                     # the composition's directory
@@ -178,14 +178,12 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
     ha = HomeAssistantSim(truth.get('devices'))
     people = {name: Person(name, t) for name, t in (truth.get('people') or {}).items()}
     monitors = Monitors(sc.get('monitors'), people)
-    cards = model = wish_model = None          # a person's words (`utterance`): the oracle's intent, or a model's (sitl/llm.py)
+    cards = model = None          # a person's words (`utterance`): the oracle's intent, or a model's (sitl/llm.py)
     if any(e.get('kind') == 'utterance' for e in sc.get('script') or []) or sc.get('voice'):
         import llm as L
         cards = L.Cards(ws, names, mans)
         if llm:
             model = L.IntentModel(llm, L.cards_prompt(live))
-        if card_answers is None and (sc.get('voice') or {}).get('intent_model'):  # reads the wishes her voice passes on (no oracle for them)
-            wish_model = L.IntentModel(sc['voice']['intent_model'], L.cards_prompt(live))
     utterances, heard = [], []
     proj = Projector(m, families)
     beat_s, horizon = float(sc.get('beat_s', 5)), float(sc['horizon_s'])
@@ -275,6 +273,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
         running = None                                 # a voice run beside the beats (voice.concurrent): steered into
         async_answers, published_async = [], set()
         active_async = None
+        submissions = []
 
         def queue_async(answer):
             nonlocal active_async
@@ -299,31 +298,122 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                        'told': [w for w in told if isinstance(w, str)]}, when, person)
         if sc.get('voice') and card_answers is None:
             import voice_loop as V
+            from dialogue_gate import DialogueGate, request_intent
             vc = sc['voice']
-            voice = V.Voice(vc.get('model'))
-            name, t0 = next(iter((truth.get('people') or {}).items()))
-            speaker = V.Person(name, t0.get('persona', ''), vc.get('person_model', 'gpt-oss:20b'), t0.get('lines') or ())
-            voice.cards(V.card_specs(ws, [n for n in names if n != comp['direct']], mans))
+            roles = {n: person.t.get('role') for n, person in people.items()}
+            addressees = vc.get('addressees', [n for n, role in roles.items() if role == 'owner'])
+            # A simulated respondent is a named fixture participant. Multiple eligible
+            # speakers require an explicit floor selection for an automatic response.
+            name = vc.get('person', addressees[0] if len(addressees) == 1 else None)
+            t0 = (truth.get('people') or {}).get(name, {})
+
+            def record_claim(turn, proposal, verdict):
+                claim = dict(by='model', turn=turn, proposal=proposal, verdict=verdict)
+                # Record the sourced interpretation as a world conclusion, never the asserted deed.
+                world.send(dict(at=t, kind='conclude', member='dialogue', rule='model_interpretation',
+                                fact=json.dumps(claim, sort_keys=True, ensure_ascii=False), on=True))
+                log.write(json.dumps(dict(dialogue=claim, k=k), sort_keys=True) + '\n')
+
+            def valid_card(card):
+                if card.get('async_by'):
+                    return ports[card['async_by']].current(card['id'], hers.levels if hers else {})
+                held = card.get('held_by')
+                if held:
+                    return ports[held].menu == card['premises']['menu']
+                return True
+
+            def enqueue_submission(turn, proposal):
+                card = dialogue.cards.get((proposal.get('card'), proposal.get('generation')), {})
+                submissions.append((turn, proposal, card))
+
+            dialogue = DialogueGate(run_id, roles, record_claim, valid_card, enqueue_submission)
+            voice = V.Voice(vc.get('model'), gate=dialogue, addressees=addressees,
+                            scripted=vc.get('scripted'), replay=dialogue_tape and dialogue_tape['voice'].copy())
+            speaker = V.Person(name, t0.get('persona', ''), vc.get('person_model', 'gpt-oss:20b'),
+                               t0.get('lines') or (), replay=dialogue_tape and dialogue_tape['person'].copy())
+        def submit_dialogue():
+            # Only the dialogue gate populates submissions. The transcript is presentation.
+            for turn, p, card in submissions:
+                if p['kind'] == 'answer':
+                    if card.get('async_by'):
+                        queue_async(p['option'])
+                    elif card.get('held_by'):
+                        ports[card['held_by']].answer_with(p['option'])
+                    # A beside-director planning query consumes its own committed choice.
+                    continue
+                args = request_intent(p)
+                when = t + beat_s
+                pending.append((when, dict(at=when, kind='utterance', origin='voice-card', expect=args,
+                                           text=turn['words'], person=turn['speaker']['id'], dialogue_turn=turn['id'])))
+            submissions.clear()
+
         def passed_on(r, at, person):
-            """What her voice passed to the home: a card's call (an intent, mapped by the card) or bare words."""
+            """Reproduce pre-contract logs. New runs submit only through submit_dialogue."""
+            if voice is not None:
+                return
             for c in r.get('calls') or []:
-                words = c.get('words') or json.dumps(c, sort_keys=True)
-                pending.append((at, {'at': at, 'kind': 'utterance', 'person': person, 'text': words,
+                c = dict(c)
+                who = c.pop('speaker', person)
+                turn_id = c.pop('dialogue_turn', None)
+                words = c.pop('words', None) or json.dumps(c, sort_keys=True)
+                pending.append((at, {'at': at, 'kind': 'utterance', 'person': who, 'text': words,
+                                     **({'dialogue_turn': turn_id} if turn_id else {}),
                                      'origin': 'voice-card', 'expect': c}))
             for w in r.get('told') or []:
                 pending.append((at, {'at': at, 'kind': 'utterance', 'person': person, 'text': w, 'origin': 'voice'}))
-        speaker_name = next(iter(people), None)
+        def hear_event(ev):
+            nonlocal running
+            rec = {'speak': ev['text'], 'k': k}
+            if voice_records is not None:
+                rec = dict(recorded_voice(('speak', k, ev['text'])))
+            if running is not None:
+                pending.append((t + beat_s, dict(ev, at=t + beat_s)))
+                log.write(json.dumps(dict(rec, deferred=True), sort_keys=True) + '\n')
+                return
+            if (voice is not None and sc['voice'].get('concurrent')) or rec.get('concurrent'):
+                if voice is not None:
+                    voice.hear_async(ev['text'], ev.get('person'), ev.get('delivery'), ev.get('turn'))
+                running = {'k': k, 'text': ev['text'], 'person': ev.get('person'), 'steered': [],
+                           'card': None, 'withdraw': None}
+                log.write(json.dumps(dict(rec, concurrent=True), sort_keys=True) + '\n')
+                return
+            if voice is not None:
+                r = voice.hear(ev['text'], ev.get('person'), ev.get('delivery'), ev.get('turn'))
+                rec.update(nina=r.get('say'), ms=r.get('ms'), told=r.get('told'),
+                           chosen=r.get('chosen') or None, calls=r.get('calls'))
+            if voice is not None or voice_records is not None:
+                passed_on(rec, t + beat_s, ev.get('person'))
+                if rec.get('chosen') and voice is None:
+                    cid = queue_async(rec['chosen'])
+                    if cid:
+                        rec['answer_card'] = cid
+                    else:
+                        for port in ports.values():
+                            if port.menu is not None and port.answer is None and \
+                                    rec['chosen'] in [n for n, _ in port.menu['options']]:
+                                port.answer_with(rec['chosen'])
+            if voice and rec.get('chosen') and '/' in rec['chosen']:
+                rec['answer_card'] = rec['chosen'].split('/', 1)[0]
+            log.write(json.dumps(rec, sort_keys=True) + '\n')
+            return
+
+        speaker_name = speaker.name if speaker else next(iter(people), None)
         world = World(base / sc['world_map'], readers, log, receive=onto.receive if onto else None)
         counts_of = lambda n: dict(live.agents.agents[n].repl.counts)
         try:
             t = 0.0
+            if voice:
+                voice.cards(V.card_specs(ws, [n for n in names if n != comp['direct']], mans))
             while t <= horizon:
+                if voice:
+                    voice.at = t
                 due = [e for e in script if e['at'] <= t]
                 script = [e for e in script if e['at'] > t]
                 due += [e for a, e in sorted(pending, key=lambda x: x[0]) if a <= t]
                 pending = [(a, e) for a, e in pending if a > t]
                 person_cmds, replays_next = replays_next, []
                 beat_edges, approvals, recalls = {}, set(), {}
+                spoken = []
                 for ev in grant_floor(due, waiting_floors):
                     if scope and not local_event(scope, ev):
                         finding = dict(kind='violation', slug=f'foreign-record-{k}', k=k, k0=k, k1=k,
@@ -338,37 +428,26 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                         surprises += [dict(s, k=k) for s in (rep.get('out') or {}).get('Surprises') or []]
                         continue
                     log.write(json.dumps({'event': ev, 'k': k}, sort_keys=True) + '\n')
+                    if ev.get('kind') == 'plan_dinner':
+                        # Run the same beside-director planning query as the interactive story.
+                        from metis.lang.repl import Repl
+                        import runpy
+                        import io
+                        planner = ROOT / 'experiments/interactive'
+                        tell_plan = runpy.run_path(str(planner / 'story.py'))['tell_plan']
+                        r = Repl(planner / 'plan_together.llp', seed=seed, terminal=True, stdout=io.StringIO(),
+                                 plugin=str(ROOT / 'ontology/weights.py') + ':make')
+                        _, decisions, _, draft = tell_plan(
+                            r, None, argparse.Namespace(steps=3000),
+                            lambda card: V.converse(voice, speaker, card, card['context'],
+                                                    turns=vc.get('turns', 3), share_context=True))
+                        log.write(json.dumps(dict(draft=draft, decisions=decisions, k=k), sort_keys=True) + '\n')
+                        continue
+                    if ev.get('kind') == 'speak' and voice:
+                        spoken.append(ev)
+                        continue
                     if ev.get('kind') == 'speak':
-                        rec = {'speak': ev['text'], 'k': k}
-                        if voice_records is not None:
-                            rec = dict(recorded_voice(('speak', k, ev['text'])))
-                        if running is not None:
-                            pending.append((t + beat_s, dict(ev, at=t + beat_s)))
-                            log.write(json.dumps(dict(rec, deferred=True), sort_keys=True) + '\n')
-                            continue
-                        if (voice is not None and sc['voice'].get('concurrent')) or rec.get('concurrent'):
-                            if voice is not None:
-                                voice.hear_async(ev['text'])
-                            running = {'k': k, 'text': ev['text'], 'person': ev.get('person'), 'steered': [],
-                                       'card': None, 'withdraw': None}
-                            log.write(json.dumps(dict(rec, concurrent=True), sort_keys=True) + '\n')
-                            continue
-                        if voice is not None:
-                            r = voice.hear(ev['text'])
-                            rec.update(nina=r.get('say'), ms=r.get('ms'), told=r.get('told'),
-                                       chosen=r.get('chosen') or None, calls=r.get('calls'))
-                        if voice is not None or voice_records is not None:
-                            passed_on(rec, t + beat_s, ev.get('person'))
-                            if rec.get('chosen'):
-                                cid = queue_async(rec['chosen'])
-                                if cid:
-                                    rec['answer_card'] = cid
-                                else:
-                                    for port in ports.values():
-                                        if port.menu is not None and port.answer is None and \
-                                                rec['chosen'] in [n for n, _ in port.menu['options']]:
-                                            port.answer_with(rec['chosen'])
-                        log.write(json.dumps(rec, sort_keys=True) + '\n')
+                        hear_event(ev)
                         continue
                     if ev.get('kind') == 'say':                 # a person's request through the member's card
                         person_cmds.append(ev)
@@ -378,8 +457,8 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                         want = cards.atom(dict(ev['expect'])) if ev.get('expect') else (None, None)
                         if answers is not None and key in answers:
                             j, raw, ms = answers[key]['got'], None, answers[key]['ms']
-                        elif ev.get('origin') == 'voice' and wish_model is not None:
-                            j, raw, ms = wish_model.ask(ev['text'])
+                        elif ev.get('dialogue_turn'):
+                            j, raw, ms = dict(ev['expect']), None, 0
                         elif model is not None:
                             j, raw, ms = model.ask(ev['text'], heard[-int(ev.get('context', 0)):] if ev.get('context') else ())
                         else:
@@ -393,8 +472,12 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                         log.write(json.dumps({'utterance': u}, sort_keys=True) + '\n')
                         if got[1]:
                             who = people.get(ev.get('person'))
+                            if who is None or not who.t.get('role'):
+                                log.write(json.dumps({'k': k, 'unresolved_speaker': ev.get('person'),
+                                                      'intent': got[1]}, sort_keys=True) + '\n')
+                                continue
                             person_cmds.append({'member': got[0], 'atom': got[1], 'origin': 'voice', 'words': ev['text'],
-                                                'role': (who.t.get('role') if who else None) or 'owner'})
+                                                'role': who.t['role']})
                         continue
                     if ev.get('kind') == 'report':
                         monitors.report(ev, k)
@@ -419,6 +502,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                         if atom.split('(')[0] in takes.get(n, ()):
                             beat_edges.setdefault(n, []).append(atom)
                 reply = world.send({'at': t, 'kind': 'settle'})
+                settled_seq = reply['seq']
                 surprises += [dict(s, k=k) for s in (reply.get('out') or {}).get('Surprises') or []]
                 fams, dev_edges = proj.project(reply['state'], t)
                 if hers:
@@ -441,6 +525,9 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                         director_port.notice_ends(ended)
                 # A reply is evaluated with this beat's settled readings, even when the
                 # corresponding world edge is still waiting behind a director question.
+                for ev in spoken:
+                    hear_event(ev)
+                submit_dialogue()
                 for member, cid, option in async_answers:
                     accepted = ports[member].choose(cid, option, hers.levels if hers else {})
                     if accepted:
@@ -545,6 +632,8 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                                       if ended else '%s is no longer %s here' % cause)
                             if active_async == cid:
                                 active_async = None
+                                if voice is not None:
+                                    voice.retire()
                                 if running is not None:
                                     running['withdraw'] = reason
                                 elif voice is not None:
@@ -565,6 +654,9 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                                  'options': [{'id': '%s/%s,%s' % (cid, *o),
                                               'words': '%s the %s' % (o[0], o[1].replace('_', ' '))}
                                              for o in oc['options']]}
+                            if voice:
+                                c.update(generation=cid, addressees=voice.addressees, kind='choice', async_by=member,
+                                         premises=dict(world_seq=settled_seq, quality=q, level=level))
                             if card_answers is not None:
                                 rec = card_answers.get((k, member, cid))
                                 if rec is None and running is not None:
@@ -597,7 +689,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                             if sc.get('voice'):
                                 active_async = cid
                                 pass_card_requests(rec.get('told') or [], t + beat_s, speaker_name)
-                            if rec['answer']:
+                            if rec['answer'] and voice is None:
                                 queue_async(rec['answer'])
                             published_async.add(cid)
                             log.write(json.dumps(rec, sort_keys=True) + '\n')
@@ -610,14 +702,13 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                             asked.add(sig)
                             c = CARD.plain(port.menu)
                             c['id'] = 'k%d:%s' % (k, member)
+                            c.update(held_by=member, premises=dict(world_seq=settled_seq, menu=port.menu))
                             chosen, talk, told = V.converse(voice, speaker, c, c['context'])
                             reply = {'card': c, 'k': k, 'member': member, 'answer': chosen, 'answered_by': speaker.name,
                                      'voice': talk, 'told': told}
                             passed_on({'calls': [{x: v for x, v in w.items() if x != 'card'} for w in told if isinstance(w, dict)],
                                        'told': [w for w in told if isinstance(w, str)]}, t + beat_s, speaker.name)
                             log.write(json.dumps(reply, sort_keys=True) + '\n')
-                            if chosen:
-                                port.answer_with(chosen)
                             continue
                         if card_answers is None:
                             c = (CARD.reworded(port.menu, sc['card_model']) if sc.get('card_model') else CARD.plain(port.menu))
@@ -681,7 +772,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                             raise ValueError(f'replay: voice steering changed at beat {k}')
                     passed_on(rec, t + beat_s, running['person'])
                     pass_card_requests(rec.get('told2') or [], t + beat_s, speaker_name)
-                    if rec.get('chosen'):
+                    if rec.get('chosen') and voice is None:
                         cid = queue_async(rec['chosen'])
                         if cid:
                             rec['answer_card'] = cid
@@ -694,7 +785,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                         rec = {'voice_news': told_now, 'k': k, 'nina': r.get('say'), 'ms': r.get('ms'), 'error': r.get('error')}
                         if (r.get('say') or '').rstrip().endswith('?'):
                             words, ms = speaker.reply(r['say'])
-                            r2 = voice.hear(words)
+                            r2 = voice.hear(words, speaker.name)
                             rec.update(person=words, person_ms=ms, nina2=r2.get('say'), told=r2.get('told'),
                                        chosen=r2.get('chosen') or None, calls=r2.get('calls'))
                     else:
@@ -702,18 +793,24 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                         if rec['voice_news'] != told_now:
                             raise ValueError(f'replay: voice news changed at beat {k}')
                     passed_on(rec, t + beat_s, speaker_name)
-                    if rec.get('chosen'):
+                    if rec.get('chosen') and voice is None:
                         queue_async(rec['chosen'])
                     log.write(json.dumps(rec, sort_keys=True) + '\n')
+                submit_dialogue()
                 t += beat_s
                 k += 1
             if voice is not None:
-                voice.close()
+                if voice.replay or speaker.replay:
+                    raise ValueError('unused dialogue replay inputs')
+                log.write(json.dumps({'dialogue_tape': {'voice': voice.tape, 'person': speaker.tape}},
+                                     sort_keys=True) + '\n')
             for finding in monitors.finish(t - beat_s, k - 1, comparisons):
                 findings.append(finding)
                 feed.finding(finding)
             final = world.send({'hash': True})['hash']
         finally:
+            if voice:
+                voice.close()
             world.close()
     for s in surprises:                                # the world's own surprises, as the workspace's records
         findings.append({'kind': 'violation', 'slug': 'world-%s-%d' % (s['key'], s['k']), 'k': s['k'], 'k0': s['k'],
@@ -755,8 +852,11 @@ def replay(log_path):
         if header.get('sitl') != 1:
             raise ValueError('missing SITL replay header')
         recorded, recorded_cards, voice_records = {}, {}, {}
+        dialogue_tape = None
         for row in original:
             record = json.loads(row)
+            if 'dialogue_tape' in record:
+                dialogue_tape = record['dialogue_tape']
             if record.get('utterance'):
                 u = record['utterance']
                 recorded[u['key']] = u
@@ -774,7 +874,8 @@ def replay(log_path):
         out = Path(tmp) / 'runs'
         summary = run(ROOT / header['scenario_file'], header['seed'], out,
                       scenario=header['scenario'], storage=Path(tmp) / 'workspace', answers=recorded,
-                      card_answers=recorded_cards, voice_records=voice_records)
+                      card_answers=None if dialogue_tape else recorded_cards,
+                      voice_records=None if dialogue_tape else voice_records, dialogue_tape=dialogue_tape)
         with (out / summary['run'] / 'events.jsonl').open() as reproduced:
             for idx, (left, right) in enumerate(zip_longest(original, reproduced), 1):
                 if left != right:

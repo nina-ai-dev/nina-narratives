@@ -1,0 +1,27 @@
+# The saved B01-C06 planning transcript, turns 1–2, with the interpreter inputs recorded.
+scenario: dialogue-wrong-step
+cites: [B01-C06]
+workspace: ../domains
+world_map: ../../home/world/home.map.json
+gate: enforce
+runtime: interactive
+seed: 1
+beat_s: 30
+horizon_s: 30
+truth:
+  people:
+    host:
+      role: owner
+      lines: ["Skip the vegetables.", "Yes, add the substitute ingredient to the prep list."]
+voice:
+  addressees: [host]
+  turns: 1
+  scripted:
+    "Skip the vegetables.":
+      proposals:
+        - {kind: answer, option: "choose_lasting_step[S=simplify,D=set,K=plan]", evidence: "Skip the vegetables"}
+    "Yes, add the substitute ingredient to the prep list.":
+      proposals:
+        - {kind: answer, option: "consent_to_step[S=simplify,D=set,K=plan]", evidence: "Yes", also: ["add the substitute ingredient"]}
+script:
+  - {at: 0, kind: plan_dinner}

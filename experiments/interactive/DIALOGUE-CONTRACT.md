@@ -91,3 +91,17 @@ and the same reply delivered twice after a reconnect gets one `committed` and on
   the verdict to the voice.
 - **Open:** a reconnect may give the same words a new turn id, so `once` keyed on the turn would not see the
   duplicate. The Live trial decides.
+
+## SITL implementation and replay
+
+Flash supplies the proposal to pi's tool hook. The hook waits for the Python dialogue gate's verdict on a private socket. A clarification returns to Flash during the same turn. The SITL gets the speaker's name from the simulated floor and the role from the household's person record. An absent person or role cannot authorize a request. A committed home-card request carries the original words to the next beat. A committed `tell_home` passes the goal to the task-runner card. Agency checks the resulting intent. [Dialogue gate](../../sitl/dialogue_gate.py) · [Voice hook](../../sitl/voice/main.go)
+
+The world records each proposal and verdict as a sourced interpretation before submission. For new recordings, `sitl/run.sh --replay EVENTS` feeds the original speaker turns and raw model proposals through the gate again and compares the entire event log. Older recordings retain their original replay path. The scripted dispute fixtures exercise the real dinner query and kitchen director without a model call. [SITL replay tests](../../sitl/test_dialogue_gate.py)
+
+| Scenario | Observed outcome |
+| --- | --- |
+| [Wrong-step yes](../../workspaces/persona-kitchen/scenarios/dialogue-wrong-step.yaml) | Nina can offer the simpler dinner. The confirmation names the ingredient. The gate asks which step, the draft menu remains undecided, and the card stays open. |
+| [Unasked temperament change](../../workspaces/persona-kitchen/scenarios/dialogue-unasked.yaml) | The director receives one airing selection. Reusing the same quote for temperament yields clarification. No temperament intent is submitted. |
+| [Guest at the owner's card](../../workspaces/persona-kitchen/scenarios/dialogue-guest.yaml) | The floor identifies the visitor. The card is addressed to the host. The gate asks who is answering and submits no choice. |
+
+The text SITL can record delivery of a complete card turn or a scripted interruption. Actual audio delivery remains the Live trial's measurement. The gate also relies on the interpreter to supply `also` accurately. In a fresh kitchen run, the person chose airing first and mentioned cooling later. Flash quoted the airing clause and supplied an empty `also`. The gate accepted airing. A separate live trial with an empty Flash turn held the dinner card. These cases distinguish an interpreter's omission from a failure of correlation or replay.

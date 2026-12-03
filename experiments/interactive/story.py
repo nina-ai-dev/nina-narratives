@@ -332,7 +332,8 @@ def tell_plan(r, person, a, converse=None):
                 question = '\n'.join([*framing, 'Nina: ' + prompt])
                 record['question'] = question
                 event_ids = {r.events_tbl[i][2].name: i for _, i, _ in options}
-                card = {'id': f'dinner:{turn + 1}:{r.stage}', 'context': framing, 'question': prompt,
+                card = {'id': f'dinner:{turn + 1}:{r.stage}',
+                        'kind': 'confirm' if r.stage == 'plan_consent' else 'choice', 'context': framing, 'question': prompt,
                         'options': [{'id': r.events_tbl[i][2].name, 'words': label} for label, i, _ in options]}
                 chosen, talk, requests = converse(card)
                 pick = event_ids.get(chosen)
@@ -406,7 +407,10 @@ def main():
         import voice_loop
 
         host = voice_loop.Person('host', a.persona)
-        voice = voice_loop.Voice()
+        from dialogue_gate import DialogueGate
+        claims = []
+        gate = DialogueGate('dinner', {'host': 'owner'}, lambda t, p, v: claims.append(dict(turn=t, proposal=p, verdict=v)))
+        voice = voice_loop.Voice(gate=gate, addressees=['host'])
         home = ['We are making a draft dinner plan for Elena. The printer repair ran long.',
                 'Cards record decisions and consent for the plan. Cooking, timers, music and messages happen later.',
                 'Ask before choosing on each card. Wait for the person to answer that card.']
@@ -414,6 +418,7 @@ def main():
             story, choices, final, plan = tell_plan(
                 r, person, a, lambda card: voice_loop.converse(
                     voice, host, card, home, turns=a.voice_turns, share_context=True))
+            plan['dialogue'] = claims
         finally:
             voice.close()
     else:

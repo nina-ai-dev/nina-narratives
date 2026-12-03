@@ -1,25 +1,134 @@
 """EXPERIMENTAL: the voice loop in the SITL. A held card goes to Nina's voice (sitl/voice: a pi-core agent, Flash via
 OpenRouter), a simulated person answers in free speech (a local model playing the scenario's person, who never sees
-the option ids), and her `choose` answers the card. A wish she passes on (`tell_home`) becomes an utterance at the next
-beat (the loop's second step), and what the home did comes back to her as NEWS."""
+the option ids), and the dialogue gate judges her tool proposals. The next beat receives the committed inputs;
+what the home did comes back to her as NEWS."""
 import json
+import select
+import socket
 import subprocess
 import time
 import urllib.request
 from pathlib import Path
 
+from dialogue_gate import request_intent
+
 HERE = Path(__file__).resolve().parent
 
 
 class Voice:
-    def __init__(self, model=None, env=None):
-        cmd = [str(HERE / 'voice' / 'voice')] + (['-model', model] if model else [])
-        self.p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=env)
+    def __init__(self, model=None, env=None, *, gate, addressees, replay=None, scripted=None):
+        self.gate, self.addressees = gate, list(addressees)
+        self.replay, self.scripted, self.tape = replay, scripted, []
+        self.pending, self.count, self.at = [], 0, 0
+        self.open = self.delivered_card = self.steered_card = self.p = None
+        if replay is None and scripted is None:
+            self.sock, child = socket.socketpair()
+            self.rpc = self.sock.makefile('rwb', buffering=0)
+            try:
+                cmd = [str(HERE / 'voice' / 'voice'), '-gate-fd', str(child.fileno())]
+                if model:
+                    cmd += ['-model', model]
+                self.p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                          pass_fds=(child.fileno(),), text=True, env=env)
+            finally:
+                child.close()
+
+    def _trial_reply(self, req):
+        """Recorded interpreter inputs for a deterministic scenario. Verdicts are always recomputed."""
+        op = req['op']
+        if op == 'card':
+            return {'say': req['card']['question']}, []
+        row = self.scripted.get(req.get('text', '')) or {}
+        proposals = []
+        for raw in row.get('proposals', []):
+            proposal = dict(raw, turn=req.get('turn', ''), also=raw.get('also', []))
+            if proposal['kind'] == 'answer' and self.open:
+                proposal.update(card=self.open['id'], generation=self.open['generation'])
+            proposals.append(proposal)
+        return {'say': row.get('say', '')}, proposals
 
     def _ask(self, req):
-        self.p.stdin.write(json.dumps(req) + '\n')
-        self.p.stdin.flush()
-        return json.loads(self.p.stdout.readline())
+        proposals = []
+
+        def judge(p):
+            proposals.append(p)
+            v = self.gate.judge(p)
+            if v['outcome'] == 'committed':
+                self.pending.append((p, self.gate.turns[p['turn']]))
+            return v
+
+        if self.replay is not None:
+            row = self.replay.pop(0)
+            if json.dumps(req, sort_keys=True) != json.dumps(row['request'], sort_keys=True):
+                raise ValueError(f'voice replay request changed: {req}')
+            raw = row['response']
+            for p in row['proposals']:
+                judge(p)
+        elif self.scripted is not None:
+            raw, inputs = self._trial_reply(req)
+            for p in inputs:
+                judge(p)
+        else:
+            self.p.stdin.write(json.dumps(req) + '\n')
+            self.p.stdin.flush()
+            while True:
+                ready, _, _ = select.select([self.sock, self.p.stdout], [], [])
+                if self.sock in ready:
+                    line = self.rpc.readline()
+                    if not line:
+                        raise RuntimeError('voice gate socket closed')
+                    self.rpc.write((json.dumps(judge(json.loads(line))) + '\n').encode())
+                if self.p.stdout in ready:
+                    raw = json.loads(self.p.stdout.readline())
+                    break
+        self.tape.append(dict(request=req, response=raw, proposals=proposals))
+        # The transport supplies speech. Only a committed proposal can supply an action.
+        result = {k: v for k, v in raw.items() if k not in ('chosen', 'calls', 'told')}
+        if req['op'] in ('cards', 'home', 'steer', 'hear_async'):
+            return result
+        for p, turn in self.pending:
+            if p['kind'] == 'answer':
+                result['chosen'] = p['option']
+                if self.open:
+                    self.gate.retire(self.open)
+                    self.open = self.delivered_card = None
+            else:
+                call = request_intent(p)
+                call.update(words=turn['words'], dialogue_turn=turn['id'], speaker=turn['speaker']['id'])
+                result.setdefault('calls', []).append(call)
+        self.pending.clear()
+        asked = req['op'] == 'card' or (req['op'] == 'wait' and self.steered_card == self.open
+                                         and result.get('landed') and not result.get('leftover'))
+        if self.open and asked and result.get('say') and not result.get('error'):
+            self.delivered_card = self.open
+            for recipient in self.open['addressees']:
+                self.gate.delivered(self.open, recipient, 'full')
+        if req['op'] == 'wait':
+            self.steered_card = None
+        return result
+
+    def publish(self, card):
+        card.setdefault('generation', card['id'])
+        card.setdefault('addressees', self.addressees)
+        card.setdefault('kind', 'choice')
+        if self.open and self.open != card:
+            self.gate.retire(self.open)
+            self.delivered_card = None
+        self.open = card
+        self.gate.publish(card)
+
+    def retire(self):
+        if self.open:
+            self.gate.retire(self.open)
+        self.open = self.delivered_card = None
+
+    def _person_turn(self, op, text, person, delivery=None, turn_id=None):
+        self.count += 1
+        if delivery and self.open:
+            self.gate.delivered(self.open, person, delivery)
+        ident = turn_id or f'{self.gate.session}:u{self.count}'
+        self.gate.turn(ident, text, person, self.at)
+        return self._ask(dict(op=op, text=text, turn=ident))
 
     def cards(self, specs):
         return self._ask({'op': 'cards', 'cards': specs})
@@ -28,32 +137,50 @@ class Voice:
         return self._ask({'op': 'home', 'lines': lines})
 
     def card(self, card):
+        self.publish(card)
+        self.gate.active = None
         return self._ask({'op': 'card', 'card': card})
 
-    def hear(self, text):
-        return self._ask({'op': 'hear', 'text': text})
+    def hear(self, text, person, delivery=None, turn_id=None):
+        return self._person_turn('hear', text, person, delivery, turn_id)
 
-    def hear_async(self, text):
-        return self._ask({'op': 'hear_async', 'text': text})
+    def hear_async(self, text, person, delivery=None, turn_id=None):
+        return self._person_turn('hear_async', text, person, delivery, turn_id)
 
     def steer(self, text=None, card=None):
-        return self._ask({'op': 'steer', 'text': text or '', 'card': card})
+        if card:
+            card.setdefault('generation', card['id'])
+            card.setdefault('addressees', self.addressees)
+        result = self._ask({'op': 'steer', 'text': text or '', 'card': card})
+        if card and result.get('steered'):
+            self.publish(card)
+            self.steered_card = card
+        return result
 
     def wait(self):
         return self._ask({'op': 'wait'})
 
     def withdraw(self, why):
+        self.retire()
+        self.gate.active = None
         return self._ask({'op': 'withdraw', 'text': why})
 
     def news(self, text):
+        self.gate.active = None
         return self._ask({'op': 'news', 'text': text})
 
     def close(self):
+        if self.p is None:
+            return
         try:
             self.p.stdin.close()
             self.p.wait(timeout=5)
         except Exception:
             self.p.kill()
+            self.p.wait()
+        finally:
+            self.rpc.close()
+            self.sock.close()
 
 
 def card_specs(workspace, members, manifests):
@@ -81,15 +208,23 @@ def card_specs(workspace, members, manifests):
 class Person:
     """The scenario's person, played by a local model (ollama) from their `persona`; deterministic (temperature 0)."""
 
-    def __init__(self, name, persona, model='gpt-oss:20b', lines=()):
+    def __init__(self, name, persona, model='gpt-oss:20b', lines=(), replay=None):
         self.name, self.persona, self.model, self.heard = name, persona, model, []
+        self.tape, self.replay = [], replay
         self.lines = list(lines)             # a test's scripted words, said first (in order), before the model plays
 
     def reply(self, said, context=(), card=False):
+        if self.replay is not None:
+            row = self.replay.pop(0)
+            if row['said'] != said:
+                raise ValueError('replayed person heard different words')
+            self.tape.append(row)
+            return row['text'], row['ms']
         self.heard.append({'role': 'user', 'content': said})
         if self.lines and card:              # the scripted words answer a card, never small talk
             text = self.lines.pop(0)
             self.heard.append({'role': 'assistant', 'content': text})
+            self.tape.append(dict(said=said, text=text, ms=0))
             return text, 0
         system = ('You play a person at home, talking with Nina, the home companion. ' + self.persona +
                   ' Answer what Nina just said in one short spoken sentence, in your own words, as people talk at '
@@ -106,7 +241,9 @@ class Person:
         with urllib.request.urlopen(req, timeout=180) as r:
             text = json.load(r)['message']['content'].strip().strip('"')
         self.heard.append({'role': 'assistant', 'content': text})
-        return text, int((time.time() - t) * 1000)
+        ms = int((time.time() - t) * 1000)
+        self.tape.append(dict(said=said, text=text, ms=ms))
+        return text, ms
 
 
 def converse(voice, person, card, home, turns=3, share_context=False):
@@ -134,7 +271,7 @@ def converse(voice, person, card, home, turns=3, share_context=False):
         words, ms = (person.reply(r['say'], context=public, card=True) if share_context
                      else person.reply(r['say'], card=True))
         talk.append({person.name: words, 'ms': ms})
-        r = voice.hear(words)
+        r = voice.hear(words, person.name)
         record(r)
         if r.get('chosen') and not r.get('error'):
             return r['chosen'], talk, told
@@ -150,7 +287,7 @@ def go_on(voice, person, r, turns=3):
             break
         words, ms = person.reply(r['say'], card=True)
         talk.append({person.name: words, 'ms': ms})
-        r = voice.hear(words)
+        r = voice.hear(words, person.name)
         talk.append({'nina': r.get('say'), 'ms': r.get('ms'), 'chosen': r.get('chosen') or None,
                      'blocked': r.get('blocked'), 'error': r.get('error')})
         told += (r.get('told') or []) + [dict(c, card=True) for c in r.get('calls') or []]

@@ -5,17 +5,10 @@
 //   - TransformContext: before each request, HOME now (the home's lines and the open CARD) is put in front of the
 //     transcript, replaced every time;
 //   - Steer: news from the home (a consequence of the answer) during a run, delivered before the next request;
-//   - BeforeToolCall: `choose` requires a reply to the open card. Home card tools require a run begun by the
-//     person. The home still applies its own gate to the resulting intent;
-//   - tools: `choose` answers the card (the runtime fires it at the member's next beat); `tell_home` carries a new
-//     wish of the person's back to the rules as an utterance (the loop's second step).
+//   - BeforeToolCall: send each interpretation, its turn and evidence to the dialogue
+//     gate on the inherited socket. A noncommitted verdict goes back to pi as a refusal.
 //
-// The SITL drives it over JSON lines on stdin/stdout, one answer per request:
-//
-//	{"op":"home","lines":[..]}            the home's lines now (no answer needed: {"ok":true})
-//	{"op":"card","card":{..}}             a held decision: Nina asks the person → {"say":..}
-//	{"op":"hear","text":".."}             the person speaks → {"say":..,"chosen":id|"","told":[..]}
-//	{"op":"news","text":".."}             what the home did → {"say":..}
+// The host drives speech over stdin/stdout. Only the dialogue gate submits an action.
 //
 // Keys come from the environment (GEMINI_API_KEY); the model from -model (default google/gemini-3.5-flash).
 package main
@@ -42,10 +35,11 @@ type option struct {
 }
 
 type card struct {
-	ID       string   `json:"id"`
-	Context  []string `json:"context"`
-	Question string   `json:"question"`
-	Options  []option `json:"options"`
+	ID         string   `json:"id"`
+	Generation string   `json:"generation"`
+	Context    []string `json:"context"`
+	Question   string   `json:"question"`
+	Options    []option `json:"options"`
 }
 
 type cardTool struct {
@@ -56,20 +50,18 @@ type cardTool struct {
 
 type req struct {
 	Op    string     `json:"op"`
+	Turn  string     `json:"turn"`
 	Cards []cardTool `json:"cards"`
-	Lines []string `json:"lines"`
-	Card  *card    `json:"card"`
-	Text  string   `json:"text"`
+	Lines []string   `json:"lines"`
+	Card  *card      `json:"card"`
+	Text  string     `json:"text"`
 }
 
 type out struct {
 	Say     string   `json:"say"`
-	Chosen  string   `json:"chosen"`
-	Told    []string `json:"told,omitempty"`
-	Calls   []map[string]any `json:"calls,omitempty"`
-	Steered *bool            `json:"steered,omitempty"`
-	Landed  int              `json:"landed,omitempty"`   // steered messages the run took up
-	Left    int              `json:"leftover,omitempty"` // steered after its last request: not heard, cleared
+	Steered *bool    `json:"steered,omitempty"`
+	Landed  int      `json:"landed,omitempty"`   // steered messages the run took up
+	Left    int      `json:"leftover,omitempty"` // steered after its last request: not heard, cleared
 	Blocked []string `json:"blocked,omitempty"`
 	Ms      int64    `json:"ms"`
 	Err     string   `json:"error,omitempty"`
@@ -91,25 +83,25 @@ that is a new wish or request for the home (not an answer to the card), call the
 the kitchen...) with the person's words; "tell_home" only when no card fits. A question to you ("how long does a
 risotto take?") is not a wish for the home: answer it yourself.
 
-After "choose" or "tell_home", say what will happen, never that it is done: you do not act yourself, the home does,
+Every tool proposal needs evidence: quote the words of the current speaker that support it. In also, list every other step their reply mentions. A yes followed by a different action still names that other step. Ask which step they mean if the gate returns clarify.
+
+After "choose" or "tell_home", say what was requested, never that it is done: you do not act yourself, the home does,
 and it tells you in NEWS. NEWS from the home is what the home did; tell the person in a few words only if it matters
 to them, and never contradict it.`
 
 type voice struct {
-	mu     sync.Mutex
-	home   []string
-	open   *card
-	replyCard string
-	fromPerson bool
-	chosen string
-	told   []string
-	calls  []map[string]any
-	block  []string
-	cards  []agent.AgentTool
-	ag     *agent.Agent
-	run    chan out // the result of a run going on beside the beats (hear_async), nil when none
-	steers int      // messages steered into that run
-	active bool     // that run is still talking (under mu)
+	mu        sync.Mutex
+	home      []string
+	open      *card
+	replyCard *card
+	turn      string
+	judge     func(map[string]any) (map[string]string, error)
+	block     []string
+	cards     []agent.AgentTool
+	ag        *agent.Agent
+	run       chan out // the result of a run going on beside the beats (hear_async), nil when none
+	steers    int      // messages steered into that run
+	active    bool     // that run is still talking (under mu)
 }
 
 func user(text string) ai.UserMessage {
@@ -168,79 +160,75 @@ func (v *voice) homeNow() string {
 func (v *voice) cardTools(cs []cardTool) []agent.AgentTool {
 	var out []agent.AgentTool
 	for _, c := range cs {
-		c := c
-		b, _ := json.Marshal(c.Parameters)
-		out = append(out, agent.AgentTool{Name: c.Name, Description: c.Description, Parameters: schema(string(b)),
-			Execute: func(ctx context.Context, id string, p map[string]any, _ agent.ToolUpdateFunc) (agent.AgentToolResult, error) {
-				call := map[string]any{"domain": c.Name}
-				for k, x := range p {
-					call[k] = x
-				}
-				v.mu.Lock()
-				v.calls = append(v.calls, call)
-				v.mu.Unlock()
-				return agent.AgentToolResult{Content: ai.ContentList{ai.TextContent{Text: "passed to the home; it tells you in NEWS what it did"}}}, nil
-			}})
+		out = append(out, proposalTool(c.Name, c.Description, c.Parameters))
+
 	}
 	return out
 }
 
+// Pi calls the dialogue gate synchronously, so a clarification reaches this same spoken turn.
+func proposalTool(name, description string, parameters map[string]any) agent.AgentTool {
+	props := parameters["properties"].(map[string]any)
+	props["evidence"] = map[string]any{"type": "string", "description": "Quote the person's words supporting this call."}
+	props["also"] = map[string]any{"type": "array", "items": map[string]string{"type": "string"}, "description": "Other steps named by those words."}
+	encoded, _ := json.Marshal(parameters)
+	return agent.AgentTool{Name: name, Description: description, Parameters: schema(string(encoded)), ExecutionMode: agent.ToolSequential,
+		Execute: func(_ context.Context, _ string, _ map[string]any, _ agent.ToolUpdateFunc) (agent.AgentToolResult, error) {
+			return agent.AgentToolResult{Content: ai.ContentList{ai.TextContent{Text: "Interpretation submitted; wait for the home's verdict."}}}, nil
+		}}
+}
+
 func (v *voice) tools() []agent.AgentTool {
+	param := func(key string) map[string]any {
+		return map[string]any{"type": "object", "properties": map[string]any{key: map[string]string{"type": "string"}}, "required": []string{key, "evidence"}}
+	}
 	return append([]agent.AgentTool{
-		{Name: "choose", Description: "Answer the open card with the option the person meant.",
-			Parameters: schema(`{"type":"object","properties":{"option":{"type":"string","description":"the option's id, exactly as the card gives it"}},"required":["option"]}`),
-			Execute: func(ctx context.Context, id string, p map[string]any, _ agent.ToolUpdateFunc) (agent.AgentToolResult, error) {
-				o, _ := p["option"].(string)
-				v.mu.Lock()
-				v.chosen, v.open = o, nil
-				v.mu.Unlock()
-				return agent.AgentToolResult{Content: ai.ContentList{ai.TextContent{Text: "answered; the home will act on it"}}}, nil
-			}},
-		{Name: "tell_home", Description: "Carry a new wish or request of the person's to the home's rules.",
-			Parameters: schema(`{"type":"object","properties":{"text":{"type":"string","description":"the person's words"}},"required":["text"]}`),
-			Execute: func(ctx context.Context, id string, p map[string]any, _ agent.ToolUpdateFunc) (agent.AgentToolResult, error) {
-				t, _ := p["text"].(string)
-				v.mu.Lock()
-				v.told = append(v.told, t)
-				v.mu.Unlock()
-				return agent.AgentToolResult{Content: ai.ContentList{ai.TextContent{Text: "passed to the home"}}}, nil
-			}},
+		proposalTool("choose", "Answer with the exact option ID.", param("option")),
+		proposalTool("tell_home", "Pass a new open-ended request to the home's task runner.", param("text")),
 	}, v.cards...)
 }
 
 func (v *voice) beforeToolCall(_ context.Context, call agent.BeforeToolCallContext) *agent.BeforeToolCallResult {
 	v.mu.Lock()
 	defer v.mu.Unlock()
-
-	switch name := call.ToolCall.Name; name {
-	case "tell_home":
-		return nil
-	case "choose":
-		option, _ := call.Args["option"].(string)
-		if v.replyCard != "" && v.open != nil && v.open.ID == v.replyCard {
-			for _, candidate := range v.open.Options {
-				if candidate.ID == option {
-					return nil
-				}
-			}
+	args := map[string]any{}
+	for k, arg := range call.Args {
+		if k != "evidence" && k != "also" {
+			args[k] = arg
 		}
-		v.block = append(v.block, option)
-		return &agent.BeforeToolCallResult{Block: true, Reason: "choose only an option of the open card in response to the person"}
-	default:
-		if !v.fromPerson {
-			for _, card := range v.cards {
-				if card.Name == name {
-					v.block = append(v.block, name)
-					return &agent.BeforeToolCallResult{Block: true, Reason: "a home card can be called only in a run the person started"}
-				}
-			}
-		}
-		return nil
 	}
+	name := call.ToolCall.Name
+	also := call.Args["also"]
+	if also == nil {
+		also = []string{}
+	}
+	p := map[string]any{"turn": v.turn, "kind": "request", "tool": name, "args": args, "evidence": call.Args["evidence"], "also": also}
+	if name == "choose" {
+		p["kind"] = "answer"
+		p["option"] = args["option"]
+		if v.replyCard != nil {
+			p["card"] = v.replyCard.ID
+			p["generation"] = v.replyCard.Generation
+		}
+	}
+	verdict, err := v.judge(p)
+	if err != nil || verdict["outcome"] != "committed" {
+		reason := verdict["outcome"] + ": " + verdict["reason"]
+		if err != nil {
+			reason = "dialogue gate unavailable"
+		}
+		v.block = append(v.block, name)
+		return &agent.BeforeToolCallResult{Block: true, Reason: reason}
+	}
+	if name == "choose" {
+		v.open = nil
+	}
+	return nil
 }
 
 func main() {
 	model := flag.String("model", "openrouter/google/gemini-3.5-flash", "provider/model in pi's catalog (openrouter: its key, OPENROUTER_API_KEY)")
+	gateFD := flag.Int("gate-fd", -1, "inherited dialogue gate socket")
 	flag.Parse()
 	prov, id, _ := strings.Cut(*model, "/")
 	m := ai.GetModel(prov, id)
@@ -248,7 +236,22 @@ func main() {
 		fmt.Fprintf(os.Stderr, "voice: no model %s in pi's catalog\n", *model)
 		os.Exit(2)
 	}
-	v := &voice{}
+	fd := *gateFD
+	if fd < 0 {
+		fmt.Fprintln(os.Stderr, "voice needs a dialogue gate")
+		os.Exit(2)
+	}
+	pipe := os.NewFile(uintptr(fd), "dialogue-gate")
+	defer pipe.Close()
+	send, recv := json.NewEncoder(pipe), json.NewDecoder(pipe)
+	v := &voice{judge: func(p map[string]any) (map[string]string, error) {
+		if err := send.Encode(p); err != nil {
+			return nil, err
+		}
+		var verdict map[string]string
+		err := recv.Decode(&verdict)
+		return verdict, err
+	}}
 	timeout := 45000
 	v.ag = agent.NewAgent(agent.AgentOptions{
 		InitialState: &agent.AgentState{SystemPrompt: system, Model: m, Tools: v.tools(), ThinkingLevel: "low"},
@@ -340,11 +343,14 @@ func main() {
 			r.Op = "hear"
 		}
 		v.mu.Lock()
-		said, v.chosen, v.told, v.block, v.calls = nil, "", nil, nil, nil
-		v.fromPerson = r.Op == "hear"
-		v.replyCard = ""
-		if v.fromPerson && v.open != nil {
-			v.replyCard = v.open.ID
+		said, v.block = nil, nil
+		v.turn = ""
+		if r.Op == "hear" {
+			v.turn = r.Turn
+		}
+		v.replyCard = nil
+		if v.turn != "" && v.open != nil {
+			v.replyCard = v.open
 		}
 		v.mu.Unlock()
 		var text string
@@ -385,7 +391,7 @@ func main() {
 			v.ag.WaitForIdle()
 			cancel()
 			v.mu.Lock()
-			o := out{Say: strings.Join(said, " "), Chosen: v.chosen, Told: v.told, Calls: v.calls, Blocked: v.block, Ms: time.Since(t0).Milliseconds()}
+			o := out{Say: strings.Join(said, " "), Blocked: v.block, Ms: time.Since(t0).Milliseconds()}
 			v.mu.Unlock()
 			if err != nil {
 				o.Err = err.Error()

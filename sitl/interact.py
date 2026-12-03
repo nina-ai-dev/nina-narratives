@@ -191,6 +191,16 @@ class AsyncPort:
             del self.cards[cid]
         return out
 
+    def current(self, cid, levels):
+        card = self.cards.get(cid)
+        if not card:
+            return False
+        q, level = card['cause']
+        if levels.get(q) != level or card['cause'] in self._atoms('withdrawn'):
+            return False
+        ended = self._atoms('offer_ended')
+        return not any((s[-1],) in ended for s in self._atoms('offer_support') if s[2:4] == card['cause'])
+
     def choose(self, cid, option, levels):
         card = self.cards.get(cid)
         if card is None or option not in card['options']:

@@ -2,43 +2,30 @@ package main
 
 import (
 	"context"
-	"testing"
-
 	"github.com/sky-valley/pi/agent"
 	"github.com/sky-valley/pi/ai"
+	"testing"
 )
 
-func TestHomeCardRequiresPersonStartedRun(t *testing.T) {
-	v := &voice{cards: []agent.AgentTool{{Name: "temperament"}}}
-	call := agent.BeforeToolCallContext{ToolCall: ai.ToolCall{Name: "temperament"}}
-	if result := v.beforeToolCall(context.Background(), call); result == nil || !result.Block {
-		t.Fatal("home card permitted in a home-started run")
-	}
-	if len(v.block) != 1 || v.block[0] != "temperament" {
-		t.Fatalf("blocked calls = %v", v.block)
-	}
-	v.fromPerson = true
-	if result := v.beforeToolCall(context.Background(), call); result != nil {
-		t.Fatal("home card was blocked in a person-started run")
-	}
-}
-
-func TestHomeCardGuardKeepsConversationTools(t *testing.T) {
-	v := &voice{open: &card{ID: "offer", Options: []option{{ID: "airing"}}}}
-	ctx := context.Background()
-	tell := agent.BeforeToolCallContext{ToolCall: ai.ToolCall{Name: "tell_home"}}
-	if v.beforeToolCall(ctx, tell) != nil {
-		t.Fatal("tell_home was blocked by the home card guard")
-	}
-	choose := agent.BeforeToolCallContext{
-		ToolCall: ai.ToolCall{Name: "choose"},
-		Args:     map[string]any{"option": "airing"},
-	}
-	if result := v.beforeToolCall(ctx, choose); result == nil || !result.Block {
-		t.Fatal("choose was permitted without a reply")
-	}
-	v.fromPerson, v.replyCard = true, "offer"
-	if v.beforeToolCall(ctx, choose) != nil {
-		t.Fatal("valid reply was blocked")
+func TestEveryAskingToolUsesDialogueVerdict(t *testing.T) {
+	for _, name := range []string{"choose", "tell_home", "temperament"} {
+		called := false
+		v := voice{turn: "u1", replyCard: &card{ID: "c", Generation: "g"}, open: &card{ID: "c", Generation: "g"}, judge: func(p map[string]any) (map[string]string, error) {
+			called = true
+			if p["turn"] != "u1" || p["evidence"] != "yes" || p["tool"] != name {
+				t.Fatalf("bad proposal %v", p)
+			}
+			if name == "choose" && (p["generation"] != "g" || p["option"] != "yes") {
+				t.Fatalf("bad choice %v", p)
+			}
+			if _, ok := p["args"].(map[string]any)["also"]; ok {
+				t.Fatal("evidence metadata leaked into intent")
+			}
+			return map[string]string{"outcome": "clarify", "reason": "which step"}, nil
+		}}
+		result := v.beforeToolCall(context.Background(), agent.BeforeToolCallContext{ToolCall: ai.ToolCall{Name: name}, Args: map[string]any{"option": "yes", "evidence": "yes", "also": []string{"ingredient"}}})
+		if !called || result == nil || !result.Block || v.open == nil {
+			t.Fatalf("%s bypassed verdict", name)
+		}
 	}
 }
