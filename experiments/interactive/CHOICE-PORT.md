@@ -128,6 +128,9 @@ run's last poll is counted as `leftover`, cleared, and the card is asked on its 
   yet to receive cannot withdraw a card.
 - **Withdrawal covers the indoor reading and local end receipts.** A change in outside conditions or a cause
   that the director has yet to hear ended can still leave an offer open.
+- **Unasked acts.** The `BeforeToolCall` hook blocks home-card calls in runs the person did not start: news,
+  withdrawals and cards (02a9ede). In a run the person started, a misread request still reaches the home
+  (`MOMENT casual` in the steering story). There, her ontology's gate is the only guard.
 - **Steer depends on timing.** Whether a card lands in her run depends on how long she talks. Deployment needs the
   same leftover rule.
 - **Hold or async per choice?** `hold` suits a story or a planning session, where the person is the pace. `async`
