@@ -33,6 +33,15 @@ class Voice:
     def hear(self, text):
         return self._ask({'op': 'hear', 'text': text})
 
+    def hear_async(self, text):
+        return self._ask({'op': 'hear_async', 'text': text})
+
+    def steer(self, text=None, card=None):
+        return self._ask({'op': 'steer', 'text': text or '', 'card': card})
+
+    def wait(self):
+        return self._ask({'op': 'wait'})
+
     def withdraw(self, why):
         return self._ask({'op': 'withdraw', 'text': why})
 
@@ -130,3 +139,19 @@ def converse(voice, person, card, home, turns=3, share_context=False):
         if r.get('chosen') and not r.get('error'):
             return r['chosen'], talk, told
     return None, talk, told
+
+
+def go_on(voice, person, r, turns=3):
+    """A card conversation that began inside another run (the card was steered in): from her reply r, the person
+    answers, until she chooses (or the turns run out)."""
+    talk, told = [], []
+    for _ in range(turns):
+        if r.get('chosen') or not (r.get('say') or '').rstrip().endswith('?') or r.get('error'):
+            break
+        words, ms = person.reply(r['say'], card=True)
+        talk.append({person.name: words, 'ms': ms})
+        r = voice.hear(words)
+        talk.append({'nina': r.get('say'), 'ms': r.get('ms'), 'chosen': r.get('chosen') or None,
+                     'blocked': r.get('blocked'), 'error': r.get('error')})
+        told += (r.get('told') or []) + [dict(c, card=True) for c in r.get('calls') or []]
+    return r.get('chosen') or None, talk, told

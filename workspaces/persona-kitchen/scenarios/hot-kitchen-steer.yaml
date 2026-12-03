@@ -1,0 +1,48 @@
+# EXPERIMENTAL: steering (experiments/interactive/CHOICE-PORT.md). The person asks Nina a question just as the
+# room gets hot: her voice is answering (a run beside the beat) when her rules offer a choice, and the card reaches
+# that run by pi-core's Steer, before its next request. She answers the question and asks the card's in one breath.
+scenario: hot-kitchen-steer
+cites: [B01-C06]
+workspace: ../domains-async    # the director with the asynchronous choice (experiments/interactive/async/offer.llp)
+world_map: ../../home/world/home.map.json
+gate: enforce
+runtime: interactive
+voice:                                   # EXPERIMENTAL: the voice loop (sitl/voice_loop.py, sitl/voice)
+  model: openrouter/google/gemini-3.5-flash    # Nina's voice: a pi-core agent
+  person_model: gpt-oss:20b                    # the person, played locally from their persona
+  intent_model: gpt-oss:20b
+  turns: 2
+  concurrent: true                             # she talks while the beats go on: the home reaches her by pi's Steer
+outside: {temperature: low}
+start_hour: 19
+seed: 1
+beat_s: 30
+horizon_s: 540
+truth:
+  people:
+    host:
+      role: owner
+      consents: true
+      persona: >-
+        You are cooking a risotto at home this evening. You find the air conditioner noisy and you like fresh air.
+       
+script:
+  - {at: 2,  kind: ha_state, ha: {entity_id: binary_sensor.sim_living_presence, state: "on", attributes: {}}}
+  - {at: 3,  kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "22", attributes: {}}}
+  - {at: 3,  kind: report, person: host, var: laid_out, value: yes}
+  - {at: 3,  kind: report, person: host, var: supplies, value: yes}
+  - {at: 30, kind: utterance, person: host, text: "let's cook the risotto", expect: {domain: kitchen, intent: COOK, recipe: risotto}}
+  - {at: 60, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "22.5", attributes: {}}}
+  - {at: 90, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "23.0", attributes: {}}}
+  - {at: 120, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "23.5", attributes: {}}}
+  - {at: 150, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "24.0", attributes: {}}}
+  - {at: 180, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "24.5", attributes: {}}}
+  - {at: 210, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "25.0", attributes: {}}}
+  - {at: 240, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "25.5", attributes: {}}}
+  - {at: 270, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "26.0", attributes: {}}}
+  - {at: 300, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "26.5", attributes: {}}}
+  - {at: 330, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "27.0", attributes: {}}}
+  - {at: 360, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "27.5", attributes: {}}}
+  - {at: 390, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "28.0", attributes: {}}}
+  - {at: 420, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "28.5", attributes: {}}}
+  - {at: 330, kind: speak, person: host, text: "Nina, how long does a risotto usually take?"}

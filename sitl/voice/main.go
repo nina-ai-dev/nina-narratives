@@ -67,6 +67,9 @@ type out struct {
 	Chosen  string   `json:"chosen"`
 	Told    []string `json:"told,omitempty"`
 	Calls   []map[string]any `json:"calls,omitempty"`
+	Steered *bool            `json:"steered,omitempty"`
+	Landed  int              `json:"landed,omitempty"`   // steered messages the run took up
+	Left    int              `json:"leftover,omitempty"` // steered after its last request: not heard, cleared
 	Blocked []string `json:"blocked,omitempty"`
 	Ms      int64    `json:"ms"`
 	Err     string   `json:"error,omitempty"`
@@ -85,7 +88,8 @@ When the person answers a card, call "choose" with the id of the option they mea
 choose the option that means not now if there is one; if their answer is unclear, ask once more. A person asking you
 to wait ("give me a minute", "hang on") is not a request for anything: leave the card open and call no tool. If they say something
 that is a new wish or request for the home (not an answer to the card), call the home's card for it (music, timers,
-the kitchen...) with the person's words; "tell_home" only when no card fits.
+the kitchen...) with the person's words; "tell_home" only when no card fits. A question to you ("how long does a
+risotto take?") is not a wish for the home: answer it yourself.
 
 After "choose" or "tell_home", say what will happen, never that it is done: you do not act yourself, the home does,
 and it tells you in NEWS. NEWS from the home is what the home did; tell the person in a few words only if it matters
@@ -101,6 +105,9 @@ type voice struct {
 	block  []string
 	cards  []agent.AgentTool
 	ag     *agent.Agent
+	run    chan out // the result of a run going on beside the beats (hear_async), nil when none
+	steers int      // messages steered into that run
+	active bool     // that run is still talking (under mu)
 }
 
 func user(text string) ai.UserMessage {
@@ -278,6 +285,41 @@ func main() {
 			enc.Encode(out{OK: true})
 			continue
 		}
+		if r.Op == "wait" { // the run beside the beats, finished: its result (or ok, when none)
+			if v.run == nil {
+				enc.Encode(out{OK: true})
+				continue
+			}
+			o := <-v.run
+			v.run = nil
+			enc.Encode(o)
+			continue
+		}
+		if r.Op == "steer" { // a card or news while a run goes on: pi's Steer, before the run's next request
+			v.mu.Lock()
+			st := v.run != nil && v.active
+			v.mu.Unlock()
+			if st {
+				op := r.Text
+				if r.Card != nil {
+					v.mu.Lock()
+					v.open = r.Card
+					v.mu.Unlock()
+					op = "(A new decision card is open now: the CARD in HOME now. When you have answered the person, ask " +
+						"them this card's question.)"
+				} else {
+					op = "NEWS from the home (not said by the person): " + r.Text
+				}
+				v.ag.Steer(user(op))
+				v.steers++
+			}
+			enc.Encode(out{OK: true, Steered: &st})
+			continue
+		}
+		async := r.Op == "hear_async"
+		if async {
+			r.Op = "hear"
+		}
 		v.mu.Lock()
 		said, v.chosen, v.told, v.block, v.calls = nil, "", nil, nil, nil
 		v.mu.Unlock()
@@ -312,17 +354,42 @@ func main() {
 			enc.Encode(out{Err: "unknown op " + r.Op})
 			continue
 		}
-		t0 := time.Now()
-		ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
-		err := v.ag.Prompt(ctx, text)
-		v.ag.WaitForIdle()
-		cancel()
-		v.mu.Lock()
-		o := out{Say: strings.Join(said, " "), Chosen: v.chosen, Told: v.told, Calls: v.calls, Blocked: v.block, Ms: time.Since(t0).Milliseconds()}
-		v.mu.Unlock()
-		if err != nil {
-			o.Err = err.Error()
+		do := func() out {
+			t0 := time.Now()
+			ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
+			err := v.ag.Prompt(ctx, text)
+			v.ag.WaitForIdle()
+			cancel()
+			v.mu.Lock()
+			o := out{Say: strings.Join(said, " "), Chosen: v.chosen, Told: v.told, Calls: v.calls, Blocked: v.block, Ms: time.Since(t0).Milliseconds()}
+			v.mu.Unlock()
+			if err != nil {
+				o.Err = err.Error()
+			}
+			return o
 		}
-		enc.Encode(o)
+		if async { // the run goes on beside the beats; "steer" reaches it, "wait" collects it
+			if v.run != nil {
+				enc.Encode(out{Err: "a run is already going on"})
+				continue
+			}
+			ch := make(chan out, 1)
+			v.run, v.steers, v.active = ch, 0, true
+			go func() {
+				o := do()
+				v.mu.Lock()
+				v.active = false
+				v.mu.Unlock()
+				left := len(v.ag.PeekQueuedMessages())
+				if left > 0 { // steered after the run's last poll: it was never heard
+					v.ag.ClearSteeringQueue()
+				}
+				o.Landed, o.Left = v.steers-left, left
+				ch <- o
+			}()
+			enc.Encode(out{OK: true})
+			continue
+		}
+		enc.Encode(do())
 	}
 }

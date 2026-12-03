@@ -272,6 +272,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
             log.write(json.dumps(dict(rec, k=0), sort_keys=True) + '\n')
         voice = speaker = None                         # EXPERIMENTAL: the voice loop (sitl/voice_loop.py)
         news, asked = [], set()
+        running = None                                 # a voice run beside the beats (voice.concurrent): steered into
         if sc.get('voice') and card_answers is None:
             import voice_loop as V
             vc = sc['voice']
@@ -314,6 +315,11 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                     log.write(json.dumps({'event': ev, 'k': k}, sort_keys=True) + '\n')
                     if ev.get('kind') == 'speak':               # words to her voice: a card's answer, or a wish it passes on
                         rec = {'speak': ev['text'], 'k': k}
+                        if voice is not None and sc['voice'].get('concurrent') and running is None:
+                            voice.hear_async(ev['text'])             # she answers while the beat goes on
+                            running = {'k': k, 'text': ev['text'], 'person': ev.get('person'), 'steered': [], 'card': None}
+                            log.write(json.dumps(dict(rec, concurrent=True), sort_keys=True) + '\n')
+                            continue
                         if voice is not None:
                             r = voice.hear(ev['text'])
                             rec.update(nina=r.get('say'), ms=r.get('ms'), told=r.get('told'), chosen=r.get('chosen') or None)
@@ -492,6 +498,11 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                                  'options': [{'id': '%s,%s' % o, 'words': '%s the %s' % (o[0], o[1].replace('_', ' '))}
                                              for o in oc['options']]}
                             rec = {'card': c, 'k': k, 'member': member, 'mode': 'async', 'cause': oc['cause']}
+                            if running is not None and running['card'] is None and voice.steer(card=c).get('steered'):
+                                running['steered'].append('card ' + oc['id'])   # pi's Steer: into the run going on
+                                running['card'] = (port, oc['id'], c)
+                                log.write(json.dumps(dict(rec, steered=True), sort_keys=True) + '\n')
+                                continue
                             if voice is not None:
                                 chosen, talk, told = V.converse(voice, speaker, c, c['context'],
                                                                 turns=int(sc['voice'].get('turns', 3)))
@@ -548,6 +559,36 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                             hers.heard(k, r.get('domain'), [a.lstrip('+') for e in r.get('fired') or [] for a in e.get('produce') or []])
                     if not director_held:
                         gate.release_next += hers.proposals(k)
+                if running is not None and news and voice.steer(text='; '.join(news)).get('steered'):
+                    running['steered'].append('news: ' + '; '.join(news))
+                    news[:] = []
+                if running is not None:                      # the run beside the beat, collected at its end
+                    r = voice.wait()
+                    rec = {'run_end': running['text'], 'k': k, 'since': running['k'], 'steered': running['steered'],
+                           'nina': r.get('say'), 'ms': r.get('ms'), 'calls': r.get('calls'), 'told': r.get('told'),
+                           'chosen': r.get('chosen') or None, 'error': r.get('error')}
+                    passed_on(r, t + beat_s, running['person'])
+                    rec.update(landed=r.get('landed', 0), leftover=r.get('leftover', 0))
+                    if running['card'] is not None and r.get('leftover'):   # the card came too late for that run
+                        cport, cid, c = running['card']
+                        chosen, talk, told = V.converse(voice, speaker, c, c['context'], turns=int(sc['voice'].get('turns', 3)))
+                        rec.update(voice=talk, told2=told, chosen=chosen, card_after='the run ended before the card')
+                        if chosen and cid in cport.cards:
+                            cport.choose(cid, tuple(chosen.split(',')))
+                            rec['card'] = cid
+                    elif running['card'] is not None:
+                        cport, cid, c = running['card']
+                        chosen = r.get('chosen') or None
+                        if not chosen:
+                            chosen, talk, told = V.go_on(voice, speaker, r, turns=int(sc['voice'].get('turns', 3)))
+                            rec.update(voice=talk, told2=told, chosen=chosen)
+                            passed_on({'calls': [{x: v for x, v in w.items() if x != 'card'} for w in told if isinstance(w, dict)],
+                                       'told': [w for w in told if isinstance(w, str)]}, t + beat_s, speaker.name)
+                        if chosen and cid in cport.cards:
+                            cport.choose(cid, tuple(chosen.split(',')))
+                            rec['card'] = cid
+                    log.write(json.dumps(rec, sort_keys=True) + '\n')
+                    running = None
                 if voice is not None and news:
                     told_now, news[:] = list(news), []
                     r = voice.news('; '.join(told_now))
