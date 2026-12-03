@@ -49,8 +49,12 @@ Verdict   {proposal, outcome: committed | clarify | rejected | duplicate, reason
    stays open. This catches dinner turn 2, "Yes, add the substitute ingredient…".
 4b. **One quote, one deed.** The same evidence given for two different deeds in one turn is `clarify: the same
    words for two deeds`. The gate cannot tell which meaning is right without interpreting (it must not); it can see
-   that one quote carries two. This is what catches the unasked `MOMENT casual` when the voice quotes "fresh air
-   sounds perfect" for both calls.
+   that one quote carries two. The real case, from her log: a "yeah, please" after a refused ventilation ON was
+   used again for ventilation OFF.
+4c. **Her observations are not requests.** A deed that is her own reading of the conversation needs no quote, uses
+   up none of the person's words, and is recorded as her sourced claim (`by: nina`). The card's rules and agency
+   judge it. Example: the temperament card's `MOMENT` ("call this, silently and before you answer"). The voice
+   calls it unasked by design.
 5. **Once.** `(turn, card, generation)` answers once, and `(turn, tool, args)` requests once. A repeat is
    `duplicate`. This covers a reconnect that delivers the same reply twice.
 6. **Record and submit.** The interpretation goes into the semantic world as a sourced claim (`claim(turn, by:
@@ -66,7 +70,8 @@ establishes **who said what, in answer to which question, once**.
 | case | turn | expected |
 |---|---|---|
 | wrong-step yes | "Yes, add the substitute ingredient to the prep list.", answering "drop the vegetables?" | `clarify: which step`; the drop stays open |
-| unasked deed | "fresh air sounds perfect" → `choose(airing)` plus a temperament `MOMENT casual` | airing committed; repeat quote for `MOMENT` gets `clarify: the same words for two deeds`; an invented quote gets `rejected: not what was said` |
+| one quote, two requests | "yeah, please" → ventilation ON (refused), then ventilation OFF with the same quote | ON as asked; OFF gets `clarify: the same words for two deeds`; an invented quote gets `rejected: not what was said` |
+| her observation | "fresh air sounds perfect" → `choose(airing)` plus `MOMENT casual` | airing committed; `MOMENT` recorded as her claim (4c), with no quote asked and no words used up |
 | guest answers the owner's card | a guest says "yes" to a card addressed to the owner | `clarify: who is answering` (or rejected by addressee); nothing committed |
 
 And two more for the Live trial: a reply given before the question finished (`partial`) gets `clarify: not heard`,
