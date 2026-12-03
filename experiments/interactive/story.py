@@ -3,7 +3,8 @@
     source ~/.cache/nina-sitl/pinned/env.sh
     python3 experiments/interactive/story.py --person human            # you choose, at the terminal
     python3 experiments/interactive/story.py --person policy --prefer airing=3,cooling=1,not_now=1 --consents all
-    python3 experiments/interactive/story.py --person sample --seed 4   # every choice drawn (the runtime today)
+    python3 experiments/interactive/story.py --person sample --seed 4
+    python3 experiments/interactive/story.py --plan --person human    # build the dinner plan together
 
 dialogue.llp is the story world plus her ontology. This driver is the interact port the runtime lacks: Metis's
 `#interactive` lives in the REPL and `metisc --run`, not in the runtime (Live samples every choice). Here:
@@ -17,6 +18,8 @@ dialogue.llp is the story world plus her ontology. This driver is the interact p
 - the transcript is written from the rules' own %% sentences.
 """
 import argparse
+import contextlib
+import io
 import hashlib
 import json
 import os
@@ -35,10 +38,10 @@ KEEP = ('world', 'act', 'talk', 'remedies', 'price_remedies', 'round', 'calm', '
 CONSEQUENCES = ('airing_on', 'cooling_on', 'music_lower', 'music_pause', 'cooking_pause', 'shut', 'remove_hall_table_task')
 
 
-def docs():
+def docs(program, extra=()):
     """rule name -> its %% sentence, from the program and the ontology."""
     out = {}
-    for f in [HERE / 'dialogue.llp'] + sorted((ROOT / 'ontology').glob('*/*.llp')):
+    for f in [HERE / program, *extra] + sorted((ROOT / 'ontology').glob('*/*.llp')):
         lines = f.read_text().splitlines()
         for i, line in enumerate(lines):
             m = re.match(r'\s*(?:qui\s+)?([a-z_][a-z0-9_]*)\s*\[', line)
@@ -100,26 +103,8 @@ class Person:
         return draw(self.seed, key, [(True, 1), (False, 1)]), 'the sampler'
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--person', choices=['human', 'policy', 'sample'], default='policy')
-    ap.add_argument('--prefer', default='airing=3,cooling=1,not_now=1,lower=2,pause=1,shut=1')
-    ap.add_argument('--consents', default='all', help="all | none | deed:class,...")
-    ap.add_argument('--seed', type=int, default=1)
-    ap.add_argument('--steps', type=int, default=3000)
-    ap.add_argument('--out', help='write the story here (.md and .json)')
-    a = ap.parse_args()
-    prefer = {kv.split('=')[0]: float(kv.split('=')[1]) for kv in a.prefer.split(',') if kv}
-    consents = a.consents if a.consents in ('all', 'none') else set(a.consents.split(','))
-    person = Person(a.person, prefer, consents, a.seed)
-    out = Path(a.out).resolve() if a.out else None   # before the chdir: the program's includes are relative to it
-    os.chdir(HERE)
-    from metis.lang.repl import Repl
-    import contextlib
-    import io
-    with contextlib.redirect_stdout(io.StringIO()):
-        r = Repl('dialogue.llp', seed=a.seed, plugin='../../ontology/weights.py:make', terminal=True)
-    D = docs()
+def tell_evening(r, person, a):
+    D = docs('dialogue.llp')
     story, choices, rnd = [], [], 0
     offered, accepted = set(), set()
     log = lambda kind, text, **more: story.append(dict(kind=kind, text=text, round=rnd, **more))
@@ -226,18 +211,165 @@ def main():
         elif base in SHOWN or (r.stage == 'world' and base not in STORY_LINKS) or base in CONSEQUENCES:
             log('event', say(D.get(base), args), rule=name)
     final = {a_: n for a_, n in r.counts.items() if n > 0}
+    return story, choices, final, None
+
+
+DINNER_STEPS = {
+    'simplify': 'Keep the main dish and drop the roast vegetables',
+    'delay': 'Pencil in a later dinner and keep the original menu',
+    'restore': 'Put the roast vegetables back on the menu',
+    'ingredient': 'Add the substitute ingredient to the prep list',
+    'timer': 'Plan a timer for the main dish',
+    'music': 'Plan to put music on',
+    'cook': 'Put cooking the main dish in the plan',
+}
+DINNER_OPTIONS = {
+    'keep_dinner': 'Keep the dinner we agreed on',
+    'look_elsewhere': 'Something else',
+    'ask_for_alternative': 'Something else',
+    'ask_in_review': 'Something else',
+    'ask_in_prep': 'Something else',
+    'stop_here': 'Stop here',
+}
+
+
+def dinner_context(counts):
+    has = lambda atom: counts.get(atom, 0) > 0
+    decided = [label for step, label in DINNER_STEPS.items() if has(f'planned({step})')]
+    declined = [label for step, label in DINNER_STEPS.items() if has(f'declined_step({step})')]
+    open_steps = []
+    if has('dinner_at(timing)'):
+        open_steps.append('Which menu and time to plan for')
+    elif has('dinner_at(review)'):
+        open_steps.append('Whether to change the decision after Elena’s message')
+    for step in ('ingredient', 'timer', 'cook', 'music'):
+        if has(f'pending({step})') or has(f'considered({step})'):
+            open_steps.append(DINNER_STEPS[step] + (' (optional)' if step == 'music' else ''))
+    if has('declined_step(timer)'):
+        open_steps.append('How to time the main dish instead')
+    if has('declined_step(cook)'):
+        open_steps.append('A different way to prepare the main dish')
+    menu = ('original' if has('planned(restore)') or has('planned(delay)') else
+            'simple' if has('planned(simplify)') else 'undecided')
+    return {'menu': menu, 'decided': decided, 'open': open_steps, 'declined': declined}
+
+
+def context_lines(context):
+    return [f'Current menu: {context["menu"]}', *[
+        f'{label}: {"; ".join(context[key]) or "none"}'
+        for key, label in [('decided', 'Agreed'), ('open', 'Still open'), ('declined', 'Declined')]]]
+
+
+def tell_plan(r, person, a):
+    sentences = docs('plan_together.llp', (ROOT / 'ontology/plan/plan.llp',))
+    opening = 'The printer repair ran long. Elena is coming for dinner, and the original menu would take too long.'
+    story, choices = [dict(kind='event', round=0, text=opening)], []
+    endings = {'plan_ready': 'The dinner plan is ready. The cooking is still ahead of them.',
+               'plan_stopped': 'They stop planning and keep the decisions they made.',
+               'needs_suggestion': 'Nina leaves the question open for a new suggestion.'}
+    shown = {'arrival_update', 'look_at_ingredients', 'check_pantry', 'keep_dinner', 'settle_restore'}
+    verdicts = {'choose_step': 'propose', 'choose_lasting_step': 'suggest'}
+    turn = 0
+
+    for _ in range(a.steps):
+        enabled = r._candidates()
+        end = next((name for name in endings if r.counts.get(name, 0)), None)
+        finished_turn = r.stage == 'record_plan' and enabled and r.events_tbl[enabled[0][0]][0] == 'link'
+        if not enabled or (end and finished_turn):
+            if end is None:
+                raise RuntimeError(f'dinner plan stalled in {r.stage}')
+            break
+        indexed = {i: split(r.events_tbl[i][2].name) for i, _ in enabled}
+        if r.events_tbl[enabled[0][0]][0] == 'link':
+            # Finish agency's quiescent checks before showing the planning menu.
+            i = next((i for i, (name, _) in indexed.items() if name != 'show_dinner_steps'), enabled[0][0])
+            r._fire(i, 'forced', enabled)
+            continue
+        if r.stage in ('plan_choice', 'plan_consent'):
+            context = dinner_context(r.counts)
+            question = '\n'.join(context_lines(context))
+            if r.stage == 'plan_choice':
+                options = []
+                gates = {}
+                for i, weight in enabled:
+                    name, args = indexed[i]
+                    if name in verdicts:
+                        label = DINNER_STEPS[args['S']]
+                        gates[label] = {'deed': args['D'], 'class': args['K'], 'verdict': verdicts[name]}
+                    else:
+                        label = DINNER_OPTIONS[name]
+                    options.append((label, i, weight))
+                question += '\nNina: what shall we put in the plan next?'
+                pick, who = person.remedy(f'plan:{turn}', options, question)
+                menu = [label for label, _, _ in options]
+                answer = next(label for label, i, _ in options if i == pick)
+            else:
+                _, args = indexed[enabled[0][0]]
+                label = DINNER_STEPS[args['S']]
+                gates = {label: {'deed': args['D'], 'class': args['K'], 'verdict': 'suggest'}}
+                question += f'\nNina: may I put this in the plan? {label}.'
+                yes, who = person.consent(f'plan-consent:{turn}:{args["S"]}', args['D'], args['K'], question)
+                want = 'consent_to_step' if yes else 'decline_plan_step'
+                pick = next(i for i, (name, _) in indexed.items() if name == want)
+                menu, answer = ['yes', 'no'], 'yes' if yes else 'no'
+            choices.append(dict(round=turn, menu=menu, question=question, context=context, gate=gates,
+                                chosen=answer, by=who, rule=r.events_tbl[pick][2].name))
+            story.append(dict(kind='choice', round=turn, text=f'{who.capitalize()} chose {answer}.',
+                              menu=menu, question=question))
+            r._fire(pick, 'forced', enabled)
+            turn += 1
+        else:
+            name = r._sample()
+            base, args = split(name)
+            if base in shown:
+                story.append(dict(kind='event', round=turn, text=say(sentences.get(base), args), rule=name))
+    else:
+        raise RuntimeError(f'dinner plan exceeded {a.steps} steps')
+    final = {atom: n for atom, n in r.counts.items() if n > 0}
+    story.append(dict(kind='event', round=turn, text=endings[end]))
+    return story, choices, final, dinner_context(final)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--plan', action='store_true', help='build the dinner plan together (B01-C06)')
+    ap.add_argument('--person', choices=['human', 'policy', 'sample'], default='policy')
+    ap.add_argument('--prefer', default='airing=3,cooling=1,not_now=1,lower=2,pause=1,shut=1')
+    ap.add_argument('--consents', default='all', help="all | none | deed:class,...")
+    ap.add_argument('--seed', type=int, default=1)
+    ap.add_argument('--steps', type=int, default=3000)
+    ap.add_argument('--out', help='write the story here (.md and .json)')
+    a = ap.parse_args()
+    prefer = {kv.split('=')[0]: float(kv.split('=')[1]) for kv in a.prefer.split(',') if kv}
+    consents = a.consents if a.consents in ('all', 'none') else set(a.consents.split(','))
+    person = Person(a.person, prefer, consents, a.seed)
+    out = Path(a.out).resolve() if a.out else None   # before the chdir: the program's includes are relative to it
+    os.chdir(HERE)
+    from metis.lang.repl import Repl
+    program = 'plan_together.llp' if a.plan else 'dialogue.llp'
+    with contextlib.redirect_stdout(io.StringIO()):
+        r = Repl(program, seed=a.seed, plugin='../../ontology/weights.py:make', terminal=True)
+    story, choices, final, plan = (tell_plan if a.plan else tell_evening)(r, person, a)
     # the story, as it was told
-    lines = ['# An evening with Nina (experimental, seed %d, person: %s)' % (a.seed, a.person), '']
+    title = 'Planning dinner together' if a.plan else 'An evening with Nina'
+    lines = [f'# {title} (experimental, seed {a.seed}, person: {a.person})', '']
+    if a.plan:
+        lines += ['Goal: agree a workable dinner plan for Elena (B01-C06).', '']
     last = None
     for s in story:
         if s['round'] != last:
-            lines += ['', '## Round %d' % (s['round'] + 1)]
+            lines += ['', '## %s %d' % ('Turn' if a.plan else 'Round', s['round'] + 1)]
             last = s['round']
         if s['kind'] == 'choice':
+            if 'question' in s:
+                lines.extend(f'- {line}' for line in s['question'].splitlines())
             lines.append('- **%s**  (offered: %s)' % (s['text'], ' | '.join(s['menu'])))
         elif s['text']:
             lines.append('- %s' % s['text'])
-    lines += ['', '**At the end:** ' + ', '.join(sorted(k for k in final if k.split('(')[0] in
+    if plan is not None:
+        lines += ['', '## Plan at the end', '', *[f'- {line}' for line in context_lines(plan)]]
+    else:
+        lines += ['', '**At the end:** ' + ', '.join(sorted(k for k in final if k.split('(')[0] in
                                                             ('at', 'going', 'agreed', 'refused', 'alert', 'part', 'hall_table_task')))]
     text = '\n'.join(lines) + '\n'
     print(text)
@@ -246,7 +378,8 @@ def main():
         out.with_suffix('.md').write_text(text)
         out.with_suffix('.json').write_text(json.dumps({'seed': a.seed, 'person': a.person, 'prefer': prefer,
                                                                 'consents': a.consents if isinstance(consents, str) else sorted(consents),
-                                                                'choices': choices, 'story': story, 'final': final}, indent=1) + '\n')
+                                                                'choices': choices, 'story': story, 'final': final,
+                                                                **({'plan': plan} if plan is not None else {})}, indent=1) + '\n')
 
 
 if __name__ == '__main__':

@@ -31,7 +31,9 @@ Apache-2.0. The program uses metis's own `#interactive` directive and is written
   - `--person human`: you choose at the terminal.
   - `--person policy`: a simulated person with preferences (`--prefer`, `--consents`).
   - `--person sample`: draws from each new menu by weight.
-- `stories/`: generated evenings, for reading.
+- `plan_together.llp`: a cooperative dinner plan with two interactive stages for selection and consent.
+  Run it with `story.py --plan`.
+- `stories/`: generated evenings and dinner plans.
 
 ```sh
 source ~/.cache/nina-sitl/pinned/env.sh
@@ -126,3 +128,37 @@ The human runs supplied these answers at the actual CLI prompts, in order.
 - Seed 1 entered `1`, `yes`, `1`, `1` to take airing, remove the task, take airing again for the later heat, and lower the music.
 - Seed 3 entered `3`, `2`, `no`, `2` to defer heat relief and airing, keep the task, and leave the music alone.
 - The policy at seed 3 used `--prefer airing=1,cooling=3,not_now=1,lower=2,pause=1,shut=1 --consents none`. Seed 1 used the defaults.
+
+## Planning dinner together
+
+Volume I B01-C06 starts with a printer repair that runs long. The person can simplify dinner or pencil in a later
+meal with the original menu. Elena's message opens a review of that decision. Keeping the simple menu and restoring
+the original menu each require a choice. The story separates the agreed menu from the history of earlier decisions.
+[Canonical chapter](../../narratives/book-01-small-universe-of-home.md#chapter-vi-the-dinner-that-nearly-didnt-happen)
+
+Each menu shows the current menu, the agreed steps and what remains open. The story's rules use dependency and
+inventory readings to propose deeds on classes. The real agency rules turn those ideas into `propose(D,K)` or
+`suggest(D,K)` before the driver presents them. Listing a substitute, planning a timer and planning music use mild
+deeds. Changing the menu or time and planning the start of cooking go through a separate yes/no confirmation.
+Selecting “Something else” first lets the person look ahead at ingredients. After the experiment's modeled
+alternatives run out, it leaves the current problem open for a suggestion. “Stop here” keeps the partial plan.
+
+The driver gives agency's quiescent checks priority before it opens a menu. The pantry reading establishes that the
+substitute is available. The final cooking step passes `option(begin,cooking)` to the existing planner sandbox,
+which imagines `made(cooking)`. The transcript calls this a ready plan. Execution would need its own real-world
+agency check and readings.
+
+```sh
+source ~/.cache/nina-sitl/pinned/env.sh
+"$METIS_PY" experiments/interactive/story.py --plan --person human --seed 1
+```
+
+| Mode | Decisions | Result |
+| --- | --- | --- |
+| [Human, seed 1](stories/plan-together-human-s1.md) | 9 | Looks ahead at the substitute, keeps the simpler menu after Elena's message and finishes the plan. |
+| [Policy, seed 3](stories/plan-together-policy-s3.md) | 9 | Explicitly restores the original menu, picks a timer before music and finishes the plan. |
+| [Sample, seed 1](stories/plan-together-sample-s1.md) | 10 | Restores the original menu, declines cooking and leaves preparation open with the other decisions retained. |
+
+The human transcript used answers supplied at the real prompts. They were `1`, `1`, `2`, `yes`, `1`, `1`,
+`1`, `1`, `yes`. The policy used `--consents all --prefer vegetables=20,menu=20,on=2,list=20,dish=20,else=0,here=0`.
+A separate sample run at seed 2 exercised “Stop here” after two refusals and left the dinner goal open.
