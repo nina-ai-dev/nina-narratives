@@ -221,7 +221,8 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                     findings.append(f)
                     feed.finding(f)
             onto = Feed(program, ws, told, seed)
-        gate = hers = None                             # the real director asked about every deed (sitl/gate.py)
+        gate = hers = None
+        ports = {}                             # the real director asked about every deed (sitl/gate.py)
         if sc.get('gate'):
             import gate as G
             from ontology_feed import Skills
@@ -239,6 +240,14 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                 cards = L.Cards(ws, names, mans)
             hers = G.Hers(live, comp['direct'], ws, cards, gated, people, sc['gate'])
             hers.start_hour = float(sc.get('start_hour', 19))
+            hers.outside = dict(sc.get('outside') or {})
+        ports = {}                                     # EXPERIMENTAL: the interact port (sitl/interact.py)
+        if sc.get('interactive'):
+            import interact as I
+            import card as CARD
+            for member, stages in sc['interactive'].items():
+                ports[member] = I.Port(member, live.agents.agents[member].repl, stages,
+                                       show=('at', 'became', 'level_is', 'part', 'because', 'alert', 'going', 'why', 'remedy_active'))
         world = World(base / sc['world_map'], readers, log, receive=onto.receive if onto else None)
         counts_of = lambda n: dict(live.agents.agents[n].repl.counts)
         try:
@@ -407,6 +416,14 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                                     for a, s in receipts]
                 if onto:
                     onto.after(k, counts_of)
+                for member, port in sorted(ports.items()):    # a held menu becomes a card; its answer fires next beat
+                    if port.menu is not None and port.answer is None:
+                        c = (CARD.reworded(port.menu, sc['card_model']) if sc.get('card_model') else CARD.plain(port.menu))
+                        who = next(iter(people.values()), None)
+                        chosen = who.picks('%d:%s' % (k, member), c['options']) if who else c['options'][0]
+                        port.answer_with(chosen['id'])
+                        log.write(json.dumps({'card': c, 'k': k, 'member': member, 'answer': chosen['id'],
+                                              'answered_by': who.name if who else 'first'}, sort_keys=True) + '\n')
                 if gate:
                     gate.after_tick(k)
                     for r in live.journal.recs[journal_at:]:   # what each member produced: a plugin's reports reach her

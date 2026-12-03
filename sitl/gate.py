@@ -191,6 +191,7 @@ class Hers:
         self.questions = []        # the world's edges, one a beat (RUNTIME 1.4)
         self.levels = {}           # quality -> the level last seen, for its edges
         self.start_hour = 19.0     # the scenario's clock: seconds from this hour of the day
+        self.outside = {}          # the weather's levels outside (the scenario's `outside`): readings with each edge
 
     def heard(self, k, member, produced):
         """A member's fired rule produced these atoms this beat: its reports and its done verbs, in her terms."""
@@ -230,6 +231,10 @@ class Hers:
         seen = {}
         if presence:
             seen['presence'] = 'high' if 'occupied' in presence else 'low'
+        tc = [c.get('C') for c in (state.get('Climate') or {}).values() if c and c.get('C') is not None]
+        if tc:
+            m = max(tc)
+            seen['temperature'] = 'high' if m >= 26 else 'low' if m <= 18 else 'fair'
         rh = [c.get('RH') for c in (state.get('Climate') or {}).values() if c and c.get('RH') is not None]
         if rh:
             m = max(rh)
@@ -237,7 +242,8 @@ class Hers:
         for q, lv in sorted(seen.items()):
             if self.levels.get(q) not in (None, lv):            # the edge keeps the readings of its own beat
                 self.questions.append(['became(%s,here,%s)' % (q, lv)] + ['at(%s,here)' % c for c in self.register]
-                                      + ['part(%s)' % self.part(t)])
+                                      + ['part(%s)' % self.part(t)]
+                                      + ['level_is(%s,outside,%s)' % kv for kv in sorted(self.outside.items())])
                 self.log({'hers': 'edge', 'k': k, 'became': [q, 'here', lv], 'going': list(self.register)})
             self.levels[q] = lv
         self.now_part = self.part(t)
