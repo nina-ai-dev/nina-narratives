@@ -188,6 +188,7 @@ class Hers:
         self.pending = []          # atoms to tell the director at the next boundary
         self.frame = {}            # a report's frame (minutes ...) for the proposal it leads to
         self.register = []         # what goes on (RUNTIME 1.3): classes begun and not ended, from noted(begin|end, K)
+        self.ended = set()         # end receipts since the last director beat
         self.questions = []        # the world's edges, one a beat (RUNTIME 1.4)
         self.levels = {}           # quality -> the level last seen, for its edges
         self.start_hour = 19.0     # the scenario's clock: seconds from this hour of the day
@@ -218,8 +219,14 @@ class Hers:
     def _registered(self, deed, cls):
         if deed == 'begin' and cls not in self.register:
             self.register.append(cls)
-        elif deed == 'end' and cls in self.register:
-            self.register.remove(cls)
+        elif deed == 'end':
+            self.ended.add(cls)
+            if cls in self.register:
+                self.register.remove(cls)
+
+    def drain_ended(self):
+        ended, self.ended = self.ended, set()
+        return ended
 
     def part(self, t):
         h = (self.start_hour + t / 3600.0) % 24

@@ -5,8 +5,8 @@
 //   - TransformContext: before each request, HOME now (the home's lines and the open CARD) is put in front of the
 //     transcript, replaced every time;
 //   - Steer: news from the home (a consequence of the answer) during a run, delivered before the next request;
-//   - BeforeToolCall: `choose` is blocked unless it names an option of the open card. That is the agent-level half
-//     of the gate: the model can word a choice, never invent one;
+//   - BeforeToolCall: `choose` requires a reply to the open card. Home card tools require a run begun by the
+//     person. The home still applies its own gate to the resulting intent;
 //   - tools: `choose` answers the card (the runtime fires it at the member's next beat); `tell_home` carries a new
 //     wish of the person's back to the rules as an utterance (the loop's second step).
 //
@@ -100,6 +100,7 @@ type voice struct {
 	home   []string
 	open   *card
 	replyCard string
+	fromPerson bool
 	chosen string
 	told   []string
 	calls  []map[string]any
@@ -207,6 +208,37 @@ func (v *voice) tools() []agent.AgentTool {
 	}, v.cards...)
 }
 
+func (v *voice) beforeToolCall(_ context.Context, call agent.BeforeToolCallContext) *agent.BeforeToolCallResult {
+	v.mu.Lock()
+	defer v.mu.Unlock()
+
+	switch name := call.ToolCall.Name; name {
+	case "tell_home":
+		return nil
+	case "choose":
+		option, _ := call.Args["option"].(string)
+		if v.replyCard != "" && v.open != nil && v.open.ID == v.replyCard {
+			for _, candidate := range v.open.Options {
+				if candidate.ID == option {
+					return nil
+				}
+			}
+		}
+		v.block = append(v.block, option)
+		return &agent.BeforeToolCallResult{Block: true, Reason: "choose only an option of the open card in response to the person"}
+	default:
+		if !v.fromPerson {
+			for _, card := range v.cards {
+				if card.Name == name {
+					v.block = append(v.block, name)
+					return &agent.BeforeToolCallResult{Block: true, Reason: "a home card can be called only in a run the person started"}
+				}
+			}
+		}
+		return nil
+	}
+}
+
 func main() {
 	model := flag.String("model", "openrouter/google/gemini-3.5-flash", "provider/model in pi's catalog (openrouter: its key, OPENROUTER_API_KEY)")
 	flag.Parse()
@@ -231,23 +263,7 @@ func main() {
 		TransformContext: func(ctx context.Context, ms []agent.AgentMessage) []agent.AgentMessage {
 			return append([]agent.AgentMessage{user(v.homeNow())}, ms...)
 		},
-		BeforeToolCall: func(ctx context.Context, c agent.BeforeToolCallContext) *agent.BeforeToolCallResult {
-			if c.ToolCall.Name != "choose" {
-				return nil
-			}
-			o, _ := c.Args["option"].(string)
-			v.mu.Lock()
-			defer v.mu.Unlock()
-			if v.replyCard != "" && v.open != nil && v.open.ID == v.replyCard {
-				for _, x := range v.open.Options {
-					if x.ID == o {
-						return nil
-					}
-				}
-			}
-			v.block = append(v.block, o)
-			return &agent.BeforeToolCallResult{Block: true, Reason: "choose only an option of the open card in response to the person"}
-		},
+		BeforeToolCall: v.beforeToolCall,
 	})
 	var said []string
 	v.ag.Subscribe(func(_ context.Context, e agent.AgentEvent) error {
@@ -325,8 +341,9 @@ func main() {
 		}
 		v.mu.Lock()
 		said, v.chosen, v.told, v.block, v.calls = nil, "", nil, nil, nil
+		v.fromPerson = r.Op == "hear"
 		v.replyCard = ""
-		if r.Op == "hear" && v.open != nil {
+		if v.fromPerson && v.open != nil {
 			v.replyCard = v.open.ID
 		}
 		v.mu.Unlock()

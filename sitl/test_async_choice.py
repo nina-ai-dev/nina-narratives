@@ -1,5 +1,6 @@
 """A delayed reply consumes only the offers on the card's reading."""
 from collections import Counter
+import io
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -54,7 +55,7 @@ def test_reply_on_new_reading_or_withdrawn_card_cannot_select_a_reoffer():
 
     live.repl.counts[AIRING_HOT] = 0
     live.repl.counts['withdrawn(temperature,high)'] = 2
-    assert port.withdrawn() == [(hot['id'], ('temperature', 'high'))]
+    assert port.withdrawn() == [(hot['id'], ('temperature', 'high'), [])]
     assert set(port.cards) == {stale['id']}
     assert live.repl.counts['withdrawn(temperature,high)'] == 0
 
@@ -64,3 +65,44 @@ def test_reply_on_new_reading_or_withdrawn_card_cannot_select_a_reoffer():
     assert new['id'] != hot['id']
     assert not port.choose(hot['id'], ('begin', 'airing'), {'temperature': 'high'})
     assert port.choose(new['id'], ('begin', 'airing'), {'temperature': 'high'})
+
+
+def test_end_receipt_retires_card_before_its_rules_run():
+    live = Live([AIRING_HOT, AIRING_STALE, 'offer_support(begin,airing,temperature,high,cooking)'])
+    port = AsyncPort('director', live, ['price_remedies'])
+    port.new_cards()
+    _, hot = port.cards.values()
+    port.notice_ends({'cooking'})
+    assert not port.choose(hot['id'], ('begin', 'airing'), {'temperature': 'high'})
+
+    live.repl.counts[AIRING_HOT] = 0
+    live.repl.counts['withdrawn_end(temperature,high,cooking)'] = 1
+    assert port.withdrawn() == [(hot['id'], ('temperature', 'high'), ['cooking'])]
+    assert live.repl.counts[AIRING_STALE] == 1
+    port.clear_unused_answers()
+    assert live.repl.counts['offer_ended(cooking)'] == 0
+
+
+def test_end_receipt_withdraws_only_the_ended_occurrences_support():
+    from metis.lang.repl import Repl
+
+    root = Path(__file__).resolve().parents[1]
+    director = root / 'workspaces/persona-kitchen/domains-async/director/director.llp'
+    program = Repl(director, terminal=True, plugin=str(root / 'ontology/weights.py') + ':make',
+                   stdout=io.StringIO())
+    for atom in (
+        'going(cooking)', 'noted(end,cooking)', 'offer_ended(cooking)',
+        'offer_support(begin,airing,temperature,high,cooking)',
+        'offer_support(begin,cooling,temperature,high,cooking)',
+        'offer_support(begin,cooling,temperature,high,heating)',
+        AIRING_HOT, COOLING_HOT, COOLING_HOT,
+        'chosen(begin,airing,temperature,high)',
+    ):
+        program.onecmd('assert ' + atom)
+    program.onecmd('run 40')
+    assert not program.counts.get('going(cooking)')
+    assert not program.counts.get(AIRING_HOT)
+    assert not program.counts.get('propose(begin,airing)')
+    assert program.counts[COOLING_HOT] == 1
+    assert program.counts['offer_support(begin,cooling,temperature,high,heating)'] == 1
+    assert program.counts['withdrawn_end(temperature,high,cooking)'] == 2

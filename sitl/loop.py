@@ -432,6 +432,13 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                     person_cmds = gate.before_tick(k) + now
                     if gate.asked is None:                     # one question a beat: what she was told waits for a free one
                         hers.tell(k)
+                if hers:
+                    ended = hers.drain_ended()
+                    director_port = ports.get(comp['direct'])
+                    if getattr(director_port, 'mode', None) == 'async':
+                        # The activity rules spend noted(end,C). Give the offer rules an independent
+                        # reading from that same receipt before accepting a reply.
+                        director_port.notice_ends(ended)
                 # A reply is evaluated with this beat's settled readings, even when the
                 # corresponding world edge is still waiting behind a director question.
                 for member, cid, option in async_answers:
@@ -527,17 +534,21 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                 for member, port in sorted(ports.items()):    # a held menu becomes a card; its answer fires next beat
                     if getattr(port, 'mode', 'hold') == 'async':
                         port.clear_unused_answers()
-                        for cid, cause in port.withdrawn():
+                        for cid, cause, ended in port.withdrawn():
                             if cid not in published_async:
                                 continue
                             published_async.remove(cid)
                             rec = {'card_withdrawn': cid, 'cause': list(cause), 'k': k, 'member': member}
+                            if ended:
+                                rec['ended'] = ended
+                            reason = ('the ' + ' and the '.join(cls.replace('_', ' ') for cls in ended) + ' ended'
+                                      if ended else '%s is no longer %s here' % cause)
                             if active_async == cid:
                                 active_async = None
                                 if running is not None:
-                                    running['withdraw'] = '%s is no longer %s here' % cause
+                                    running['withdraw'] = reason
                                 elif voice is not None:
-                                    r = voice.withdraw('%s is no longer %s here' % cause)
+                                    r = voice.withdraw(reason)
                                     rec.update(nina=r.get('say'), ms=r.get('ms'))
                             if voice_records is not None:
                                 saved = recorded_voice(('withdraw', k, cid))

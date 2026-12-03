@@ -60,8 +60,10 @@ def story(path, title):
         elif 'speak' in r and r.get('concurrent'):
             out.append('- beat %d. **Host (to Nina):** "%s"  *(her voice answers while the beat goes on)*' % (r['k'], r['speak']))
         elif 'card_withdrawn' in r:
-            out.append('- beat %d. *Her rules withdraw the offer* (card `%s`): %s is no longer %s.' % (
-                r['k'], r['card_withdrawn'], r['cause'][0], r['cause'][1]))
+            reason = ('the ' + ' and the '.join(r['ended']) + ' ended' if r.get('ended')
+                      else '%s is no longer %s' % tuple(r['cause']))
+            out.append('- beat %d. *Her rules withdraw the offer* (card `%s`): %s.' % (
+                r['k'], r['card_withdrawn'], reason))
             if r.get('nina'):
                 out.append('  - **Nina:** "%s"' % r['nina'])
         elif 'speak' in r:

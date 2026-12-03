@@ -1,0 +1,46 @@
+# EXPERIMENTAL, B01-C06: the cooking heats the flat. Here the owner stops the cooking while
+# the indoor temperature remains high. The kitchen's end receipt should withdraw the card.
+scenario: hot-kitchen-async-ended
+cites: [B01-C06]
+workspace: ../domains-async    # the director with the asynchronous choice (experiments/interactive/async/offer.llp)
+world_map: ../../home/world/home.map.json
+gate: enforce
+runtime: interactive
+voice:                                   # EXPERIMENTAL: the voice loop (sitl/voice_loop.py, sitl/voice)
+  model: openrouter/google/gemini-3.5-flash    # Nina's voice: a pi-core agent
+  person_model: gpt-oss:20b                    # the person, played locally from their persona
+  intent_model: gpt-oss:20b
+  turns: 1                                     # one exchange: a "wait a moment" leaves the card open
+outside: {temperature: low}
+start_hour: 19
+seed: 1
+beat_s: 30
+horizon_s: 540
+truth:
+  people:
+    host:
+      role: owner
+      consents: true
+      lines: ["Hang on, I'm stirring. Give me a minute."]   # the first answer, scripted: the card stays open
+      persona: >-
+        You are cooking a risotto at home this evening and you are busy stirring: you do not want to decide anything
+        right now, so you ask Nina to wait a moment.
+
+script:
+  - {at: 2,  kind: ha_state, ha: {entity_id: binary_sensor.sim_living_presence, state: "on", attributes: {}}}
+  - {at: 3,  kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "22", attributes: {}}}
+  - {at: 3,  kind: report, person: host, var: laid_out, value: yes}
+  - {at: 3,  kind: report, person: host, var: supplies, value: yes}
+  - {at: 30, kind: utterance, person: host, text: "let's cook the risotto", expect: {domain: kitchen, intent: COOK, recipe: risotto}}
+  - {at: 60, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "22.5", attributes: {}}}
+  - {at: 90, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "23.0", attributes: {}}}
+  - {at: 120, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "23.5", attributes: {}}}
+  - {at: 150, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "24.0", attributes: {}}}
+  - {at: 180, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "24.5", attributes: {}}}
+  - {at: 210, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "25.0", attributes: {}}}
+  - {at: 240, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "25.5", attributes: {}}}
+  - {at: 270, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "26.0", attributes: {}}}
+  - {at: 300, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "26.5", attributes: {}}}
+  - {at: 330, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "27.0", attributes: {}}}
+  - {at: 420, kind: utterance, person: host, text: "turn off the hob and stop the cooking",
+     expect: {domain: kitchen, intent: STOP}}

@@ -61,7 +61,7 @@ is wired through pi's own mechanisms, as nina-live's tasks are wired to Metis's 
 | pi mechanism | its use |
 |---|---|
 | `TransformContext` | HOME now (the home's lines and the open card) goes in front of every request, replaced each time |
-| `BeforeToolCall` | blocks a `choose` that names no option of the open card: the agent-level half of the gate |
+| `BeforeToolCall` | ties `choose` to a reply to the open card and blocks home card tools in runs started by news, an offer, or withdrawal |
 | tools | `choose` answers the card; each member's intent card is a tool, as the deployed voice holds them |
 | NEWS (`Prompt` now; `Steer` once the voice runs beside the beats) | what the home did comes back to her |
 
@@ -106,6 +106,7 @@ run's last poll is counted as `leftover`, cleared, and the card is asked on its 
 |---|---|
 | `voice-hot-kitchen` | hold mode: the card through her voice; free speech chooses; "you'll have to open it yourself"; a jazz wish goes through the music card and her gate |
 | `voice-hot-kitchen-async-withdraw` | "give me a minute": the offer waits while the director goes on; the room cools; her rules withdraw it; "never mind" |
+| `hot-kitchen-async-ended` | the hob goes off while the temperature stays high; the cooking receipt withdraws the offer |
 | `voice-hot-kitchen-async-later` | "give me a minute", then three beats later "just open a window": the open card is answered |
 | `voice-hot-kitchen-steer` | a question and a card in one breath: the card steered into her answer |
 | `plan-voice-simple`, `plan-voice-change` (Codex) | the dinner plan built together over 7–8 cards and more than 20 spoken turns, the plan state on every card |
@@ -115,7 +116,9 @@ run's last poll is counted as `leftover`, cleared, and the card is asked on its 
 - She promises before the home acts ("I'll get the windows open"). The news corrects her.
 - She read "give me a minute" as a timer request. The prompt now says that waiting is not a request.
 - She passed a question to the home. The prompt now says that a question is not a wish.
-- She called the temperament card unasked (`MOMENT casual`).
+- She called the temperament card unasked (`MOMENT casual`) after “fresh air sounds perfect.” That call came
+  from the `hear` run that handled the person's words. The run-origin hook permits home calls in that run, so
+  this case still needs a check on what the person asked for.
 - A small model reading her words for an intent invented domains. Her own card calls fixed that.
 - At temperature 0 she once gave an empty reply.
 
@@ -123,8 +126,8 @@ run's last poll is counted as `leftover`, cleared, and the card is asked on its 
 
 - **Card identity.** Async cards have a fresh ID for each publication. Readings that the director and host have
   yet to receive cannot withdraw a card.
-- **Withdrawal covers one case.** It works when a quality changes level. A cause that ends without a level edge (the
-  cooking stops) does not withdraw yet.
+- **Withdrawal covers the indoor reading and local end receipts.** A change in outside conditions or a cause
+  that the director has yet to hear ended can still leave an offer open.
 - **Steer depends on timing.** Whether a card lands in her run depends on how long she talks. Deployment needs the
   same leftover rule.
 - **Hold or async per choice?** `hold` suits a story or a planning session, where the person is the pace. `async`
@@ -154,6 +157,11 @@ Both attempts were refused. Both logs replayed byte-for-byte. The steered-card r
 needed a new spoken answer after it appeared. The kitchen composition can propose airing; it has no ventilation member. [Original late-answer story](stories/voice-hot-kitchen-async-later.md) ·
 [Original withdrawal story](stories/voice-hot-kitchen-async-withdraw.md)
 
-The experiment invalidates the specific indoor quality and level the offer addresses. A change to a different
-premise, such as the outside air or an occurrence ending while the room remains hot, still needs its own
-invalidation rule. This is SITL replay; a native trace would also need the choice-port binding and its inputs.
+The kitchen bridge reports `noted(end,cooking)` after STOP. The activity rule consumes it to finish the
+occurrence. The async director receives an independent reading from the same receipt and withdraws the
+local occurrence's support before taking an answer. If another cause still supports an option, it can open
+on a fresh card. In `hot-kitchen-async-ended` the kitchen stopped at beat 15, the card withdrew at beat 16,
+and the temperature never left high after beat 11. The recorded run replayed exactly.
+
+The experiment still needs explicit invalidation for other premises such as the outside air. This is SITL
+replay; a native trace would also need the choice-port binding and its inputs.

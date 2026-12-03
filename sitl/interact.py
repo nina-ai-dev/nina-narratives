@@ -172,12 +172,22 @@ class AsyncPort:
             cid = f'{self.member}:offer-{self.n}'
             self.cards[cid] = {'id': cid, 'options': sorted(options), 'cause': cause, 'state': state}
 
+    def notice_ends(self, classes):
+        self._take([f'+offer_ended({cls}) 1' for cls in sorted(classes)])
+
     def withdrawn(self):
-        """The rules removed the offers. Return the associated card IDs and consume notice counts."""
-        withdrawn = self._atoms('withdrawn')
-        self._take(['-withdrawn(%s,%s) %d' % (*cause, n) for cause, n in sorted(withdrawn.items())])
-        out = [(cid, c['cause']) for cid, c in self.cards.items() if c['cause'] in withdrawn]
-        for cid, _ in out:
+        """Close the old card when its reading or one of its supporting occurrences changes."""
+        changed = self._atoms('withdrawn')
+        endings = self._atoms('withdrawn_end')
+        back = ['-withdrawn(%s,%s) %d' % (*cause, n) for cause, n in sorted(changed.items())]
+        back += ['-withdrawn_end(%s,%s,%s) %d' % (*cause, n) for cause, n in sorted(endings.items())]
+        self._take(back)
+        ended_by_scope = {}
+        for q, level, cls in sorted(endings):
+            ended_by_scope.setdefault((q, level), []).append(cls)
+        out = [(cid, c['cause'], [] if c['cause'] in changed else ended_by_scope[c['cause']])
+               for cid, c in self.cards.items() if c['cause'] in changed or c['cause'] in ended_by_scope]
+        for cid, _, _ in out:
             del self.cards[cid]
         return out
 
@@ -188,14 +198,24 @@ class AsyncPort:
         q, level = card['cause']
         key = (*option, q, level)
         offers = self._atoms('offered')
-        if key not in offers or levels.get(q, level) != level or card['cause'] in self._atoms('withdrawn'):
+        support = {s: n for s, n in self._atoms('offer_support').items() if s[2:4] == card['cause']}
+        ended = self._atoms('offer_ended')
+        if (key not in offers or levels.get(q, level) != level or card['cause'] in self._atoms('withdrawn')
+                or any((s[-1],) in ended for s in support)):
             return False
-        back = ['-offered(%s,%s,%s,%s) %d' % (*o, n) for o, n in sorted(offers.items())
-                if o[2:] == card['cause'] and o != key]
+        back = []
+        for o, n in sorted(offers.items()):
+            if o[2:] == card['cause']:
+                surplus = n - (o == key)
+                if surplus:
+                    back.append('-offered(%s,%s,%s,%s) %d' % (*o, surplus))
+        back += ['-offer_support(%s,%s,%s,%s,%s) %d' % (*s, n) for s, n in sorted(support.items())]
         self._take(['+chosen(%s,%s,%s,%s) 1' % key, *back])
         del self.cards[cid]
         return True
 
     def clear_unused_answers(self):
-        """An injected answer lasts one director tick, even if its supporting offer disappeared."""
-        self._take(['-chosen(%s,%s,%s,%s) %d' % (*o, n) for o, n in sorted(self._atoms('chosen').items())])
+        """Reply and end readings last one director tick."""
+        back = ['-chosen(%s,%s,%s,%s) %d' % (*o, n) for o, n in sorted(self._atoms('chosen').items())]
+        back += ['-offer_ended(%s) %d' % (*o, n) for o, n in sorted(self._atoms('offer_ended').items())]
+        self._take(back)
