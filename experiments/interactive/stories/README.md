@@ -35,3 +35,5 @@ Run a Google parity check with `--voice-model google/gemini-3.5-flash`. The voic
 `~/.config/fsttm/gemini.key` and falls back to Google Flash-Lite if Flash errors, times out or returns no answer.
 OpenRouter requires an explicit `--voice-model openrouter/google/gemini-3.5-flash` and
 `OPENROUTER_API_KEY` in the environment.
+
+[Voice parity results](../VOICE-PARITY.md) give the recorded outcomes and turn times for both providers.
