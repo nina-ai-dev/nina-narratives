@@ -59,3 +59,20 @@ func TestFlashFallbackUsesOneAssistantResult(t *testing.T) {
 		})
 	}
 }
+
+func TestGoogleToolContinuationKeepsItsModel(t *testing.T) {
+	flash := &ai.Model{ID: googleFlash}
+	lite := &ai.Model{ID: fallbackID}
+	for _, origin := range []*ai.Model{flash, lite} {
+		var tried []*ai.Model
+		stream := flashWithFallback(lite, func(_ context.Context, model *ai.Model, _ ai.Context, _ *ai.SimpleStreamOptions) *ai.AssistantMessage {
+			tried = append(tried, model)
+			return &ai.AssistantMessage{Model: model.ID, StopReason: ai.StopError}
+		})
+		transcript := ai.TranscriptContext{Messages: []ai.Message{ai.AssistantMessage{Model: origin.ID}, ai.ToolResultMessage{}}}
+		stream(context.Background(), flash, transcript, nil).Result()
+		if len(tried) != 1 || tried[0] != origin {
+			t.Fatalf("tool continuation of %s did not stay on its model", origin.ID)
+		}
+	}
+}

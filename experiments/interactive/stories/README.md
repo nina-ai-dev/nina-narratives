@@ -29,7 +29,7 @@ python3 sitl/voice_story.py sitl/runs/hot-kitchen-steer-s1/events.jsonl
 ```
 
 The default voice uses `ollama/gpt-oss:20b` through the OpenAI-compatible endpoint at
-`127.0.0.1:11434`. The simulated person uses local `qwen3:4b`. Archived experiments may use different models.
+`127.0.0.1:11434`. The simulated person uses local `gemma4:e4b`. Archived experiments may use different models.
 
 Run a Google parity check with `--voice-model google/gemini-3.5-flash`. The voice reads the key from
 `~/.config/fsttm/gemini.key` and falls back to Google Flash-Lite if Flash errors, times out or returns no answer.

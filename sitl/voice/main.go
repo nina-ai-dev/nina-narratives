@@ -152,8 +152,21 @@ func flashWithFallback(lite *ai.Model, complete func(context.Context, *ai.Model,
 			message := complete(requestCtx, m, request, opts)
 			return message, requestCtx.Err() == context.DeadlineExceeded
 		}
+		// Google signs tool calls for the model that made them. Continue an open
+		// tool exchange with that model, including one started on Flash-Lite.
+		continuing := len(request.Messages) > 0 && request.Messages[len(request.Messages)-1].MessageRole() == ai.RoleToolResult
+		if continuing {
+			for i := len(request.Messages) - 2; i >= 0; i-- {
+				if prior := assistantMessage(request.Messages[i]); prior != nil {
+					if prior.Model == lite.ID {
+						model = lite
+					}
+					break
+				}
+			}
+		}
 		result, timedOut := attempt(model)
-		if ctx.Err() == nil && (timedOut || result == nil || result.StopReason == ai.StopError || emptySpeech(result)) {
+		if !continuing && ctx.Err() == nil && (timedOut || result == nil || result.StopReason == ai.StopError || emptySpeech(result)) {
 			result, _ = attempt(lite)
 		}
 		if result == nil || emptySpeech(result) {

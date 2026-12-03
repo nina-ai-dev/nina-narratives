@@ -166,7 +166,7 @@ A separate sample run at seed 2 exercised “Stop here” after two refusals and
 ## Planning in conversation
 
 `story.py --person voice --persona "…"` opens the dinner experiment. Pi-core uses Ollama's
-`gpt-oss:20b` as Nina's voice, and a separate local model, `qwen3:4b`, plays the host.
+`gpt-oss:20b` as Nina's voice, and a separate local model, `gemma4:e4b`, plays the host.
 Each card includes the current menu, agreed steps
 and open decisions. The host receives that public context and hears Nina's question. The rule option labels and IDs
 go to Flash, which selects a grounded option through
