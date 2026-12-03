@@ -8,7 +8,7 @@ world_map: ../../home/world/home.map.json
 gate: enforce
 runtime: interactive
 voice:                                   # EXPERIMENTAL: the voice loop (sitl/voice_loop.py, sitl/voice)
-  model: openrouter/google/gemini-3.5-flash    # Nina's voice: a pi-core agent
+  model: google/gemini-3.5-flash    # Nina's voice: a pi-core agent
   person_model: gpt-oss:20b                    # the person, played locally from their persona
   intent_model: gpt-oss:20b
   turns: 2

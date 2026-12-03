@@ -165,8 +165,9 @@ A separate sample run at seed 2 exercised “Stop here” after two refusals and
 
 ## Planning in conversation
 
-`story.py --person voice --persona "…"` opens the dinner experiment. One pi-core session with Gemini Flash voices
-the rule cards and one local gpt-oss:20b session plays the host. Each card includes the current menu, agreed steps
+`story.py --person voice --persona "…"` opens the dinner experiment. One pi-core session with Google Gemini 3.5 Flash voices the rule cards,
+and one local gpt-oss:20b session plays the host. The SITL reads the Google key from
+`~/.config/fsttm/gemini.key` and tries Gemini 3.5 Flash-Lite if Flash errors or returns an empty response. Each card includes the current menu, agreed steps
 and open decisions. The host receives that public context and hears Nina's question. The rule option labels and IDs
 go to Flash, which selects a grounded option through
 `choose`. The driver records wishes outside the card in the transcript. Only a valid choice advances the plan.
@@ -174,9 +175,6 @@ If the conversation ends without one, the transcript ends with the card still he
 
 ```sh
 source ~/.cache/nina-sitl/pinned/env.sh
-set -a
-. ~/.config/metis/openrouter.env
-set +a
 (cd sitl/voice && GOTOOLCHAIN=go1.26.11 GOPROXY=off GOFLAGS=-mod=mod go build -o voice .)
 "$METIS_PY" experiments/interactive/story.py --person voice --persona "$persona" --seed 1 --out /tmp/plan-voice
 ```

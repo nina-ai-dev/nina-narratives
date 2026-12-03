@@ -29,3 +29,33 @@ func TestEveryAskingToolUsesDialogueVerdict(t *testing.T) {
 		}
 	}
 }
+
+func TestFlashFallbackUsesOneAssistantResult(t *testing.T) {
+	flash := &ai.Model{ID: "gemini-3.5-flash"}
+	lite := &ai.Model{ID: fallbackID}
+	for _, test := range []struct {
+		name      string
+		primary   *ai.AssistantMessage
+		wantModel string
+	}{
+		{"provider error", &ai.AssistantMessage{StopReason: ai.StopError}, lite.ID},
+		{"empty speech", &ai.AssistantMessage{StopReason: ai.StopStop}, lite.ID},
+		{"tool call", &ai.AssistantMessage{StopReason: ai.StopToolUse, Content: ai.ContentList{ai.ToolCall{Name: "choose"}}}, flash.ID},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			test.primary.Model = flash.ID
+			stream := flashWithFallback(lite, func(_ context.Context, model *ai.Model, _ ai.Context, _ *ai.SimpleStreamOptions) *ai.AssistantMessage {
+				if model == flash {
+					return test.primary
+				}
+				return &ai.AssistantMessage{
+					Model: model.ID, StopReason: ai.StopStop, Content: ai.ContentList{ai.TextContent{Text: "I heard you."}},
+				}
+			})
+			result := stream(context.Background(), flash, ai.TranscriptContext{}, nil).Result()
+			if result.Model != test.wantModel {
+				t.Fatalf("got %q, want %q", result.Model, test.wantModel)
+			}
+		})
+	}
+}

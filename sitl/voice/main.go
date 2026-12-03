@@ -10,7 +10,7 @@
 //
 // The host drives speech over stdin/stdout. Only the dialogue gate submits an action.
 //
-// Keys come from the environment (GEMINI_API_KEY); the model from -model (default google/gemini-3.5-flash).
+// Google uses ~/.config/fsttm/gemini.key. An explicit OpenRouter model uses OPENROUTER_API_KEY.
 package main
 
 import (
@@ -20,6 +20,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strings"
 	"sync"
 	"time"
@@ -59,6 +60,7 @@ type req struct {
 
 type out struct {
 	Say     string   `json:"say"`
+	Models  []string `json:"models,omitempty"`
 	Steered *bool    `json:"steered,omitempty"`
 	Landed  int      `json:"landed,omitempty"`   // steered messages the run took up
 	Left    int      `json:"leftover,omitempty"` // steered after its last request: not heard, cleared
@@ -108,26 +110,94 @@ func user(text string) ai.UserMessage {
 	return ai.UserMessage{Content: ai.ContentList{ai.TextContent{Text: text}}, Timestamp: time.Now().UnixMilli()}
 }
 
-func textOf(m agent.AgentMessage) string {
-	var cs ai.ContentList
+const (
+	defaultModel = "google/gemini-3.5-flash"
+	fallbackID   = "gemini-3.5-flash-lite"
+)
+
+func assistantMessage(m agent.AgentMessage) *ai.AssistantMessage {
 	switch x := m.(type) {
 	case ai.AssistantMessage:
-		cs = x.Content
+		return &x
 	case *ai.AssistantMessage:
-		cs = x.Content
+		return x
 	default:
-		return ""
+		return nil
 	}
-	var b []string
-	for _, c := range cs {
+}
+
+func textOf(message *ai.AssistantMessage) string {
+	var lines []string
+	for _, c := range message.Content {
 		switch t := c.(type) {
 		case ai.TextContent:
-			b = append(b, t.Text)
+			lines = append(lines, t.Text)
 		case *ai.TextContent:
-			b = append(b, t.Text)
+			lines = append(lines, t.Text)
 		}
 	}
-	return strings.TrimSpace(strings.Join(b, " "))
+	return strings.TrimSpace(strings.Join(lines, " "))
+}
+
+// The SITL consumes complete utterances. Try Lite before exposing any text or
+// tool call from the failed request, so pi executes at most one result.
+func flashWithFallback(lite *ai.Model, complete func(context.Context, *ai.Model, ai.Context, *ai.SimpleStreamOptions) *ai.AssistantMessage) agent.StreamFn {
+	return func(ctx context.Context, model *ai.Model, transcript ai.TranscriptContext, opts *ai.SimpleStreamOptions) *ai.AssistantMessageEventStream {
+		request := ai.Context{Messages: transcript.Messages}
+		// Pi's Google adapter does not apply its TimeoutMs to HTTP.
+		attempt := func(m *ai.Model) (*ai.AssistantMessage, bool) {
+			requestCtx, cancel := context.WithTimeout(ctx, 15*time.Second)
+			defer cancel()
+			message := complete(requestCtx, m, request, opts)
+			return message, requestCtx.Err() == context.DeadlineExceeded
+		}
+		result, timedOut := attempt(model)
+		if ctx.Err() == nil && (timedOut || result == nil || result.StopReason == ai.StopError || emptySpeech(result)) {
+			result, _ = attempt(lite)
+		}
+		if result == nil || emptySpeech(result) {
+			return ai.ErrorStream(model, fmt.Errorf("Google returned an empty response"))
+		}
+		stream := ai.NewAssistantMessageEventStream()
+		if result.StopReason == ai.StopError || result.StopReason == ai.StopAborted {
+			stream.Push(ai.AssistantMessageEvent{Type: ai.EventError, Reason: result.StopReason, Error: result})
+		} else {
+			stream.Push(ai.AssistantMessageEvent{Type: ai.EventDone, Reason: result.StopReason, Message: result})
+		}
+		return stream
+	}
+}
+
+func emptySpeech(message *ai.AssistantMessage) bool {
+	if message.StopReason != ai.StopStop || textOf(message) != "" {
+		return false
+	}
+	for _, c := range message.Content {
+		switch c.(type) {
+		case ai.ToolCall, *ai.ToolCall:
+			return false
+		}
+	}
+	return true
+}
+
+func voiceKey(provider string) (string, error) {
+	if provider != "google" {
+		return os.Getenv(strings.ToUpper(provider) + "_API_KEY"), nil
+	}
+	dir, err := os.UserHomeDir()
+	if err != nil {
+		return "", err
+	}
+	b, err := os.ReadFile(filepath.Join(dir, ".config", "fsttm", "gemini.key"))
+	if err != nil {
+		return "", err
+	}
+	key := strings.TrimSpace(string(b))
+	if key == "" {
+		return "", fmt.Errorf("empty Gemini key file")
+	}
+	return key, nil
 }
 
 func schema(js string) *ai.Schema {
@@ -227,7 +297,7 @@ func (v *voice) beforeToolCall(_ context.Context, call agent.BeforeToolCallConte
 }
 
 func main() {
-	model := flag.String("model", "openrouter/google/gemini-3.5-flash", "provider/model in pi's catalog (openrouter: its key, OPENROUTER_API_KEY)")
+	model := flag.String("model", defaultModel, "provider/model in pi's catalog (OpenRouter requires an explicit model)")
 	gateFD := flag.Int("gate-fd", -1, "inherited dialogue gate socket")
 	flag.Parse()
 	prov, id, _ := strings.Cut(*model, "/")
@@ -235,6 +305,26 @@ func main() {
 	if m == nil {
 		fmt.Fprintf(os.Stderr, "voice: no model %s in pi's catalog\n", *model)
 		os.Exit(2)
+	}
+	key, err := voiceKey(prov)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "voice: %v\n", err)
+		os.Exit(2)
+	}
+	scrub := func(s string) string {
+		if key != "" {
+			return strings.ReplaceAll(s, key, "[redacted]")
+		}
+		return s
+	}
+	var stream agent.StreamFn
+	if *model == defaultModel {
+		lite := ai.GetModel("google", fallbackID)
+		if lite == nil {
+			fmt.Fprintln(os.Stderr, "voice: Google Flash-Lite missing from pi's catalog")
+			os.Exit(2)
+		}
+		stream = flashWithFallback(lite, ai.CompleteSimple)
 	}
 	fd := *gateFD
 	if fd < 0 {
@@ -253,32 +343,42 @@ func main() {
 		return verdict, err
 	}}
 	timeout := 45000
+	maxTokens := 1536
 	v.ag = agent.NewAgent(agent.AgentOptions{
 		InitialState: &agent.AgentState{SystemPrompt: system, Model: m, Tools: v.tools(), ThinkingLevel: "low"},
-		GetApiKey: func(p string) string {
-			if p == "google" {
-				return os.Getenv("GEMINI_API_KEY")
-			}
-			return os.Getenv(strings.ToUpper(p) + "_API_KEY")
-		},
+		GetApiKey:    func(string) string { return key },
+		StreamFn:     stream,
 		TimeoutMs:    timeout,
+		MaxTokens:    &maxTokens,
 		SteeringMode: agent.QueueAll,
 		TransformContext: func(ctx context.Context, ms []agent.AgentMessage) []agent.AgentMessage {
 			return append([]agent.AgentMessage{user(v.homeNow())}, ms...)
 		},
 		BeforeToolCall: v.beforeToolCall,
 	})
-	var said []string
+	var said, models []string
+	var responseError string
 	v.ag.Subscribe(func(_ context.Context, e agent.AgentEvent) error {
 		if os.Getenv("VOICE_DEBUG") != "" {
 			b, _ := json.Marshal(e.Message)
-			fmt.Fprintf(os.Stderr, "ev %s %.3000s\n", e.Type, b)
+			fmt.Fprintf(os.Stderr, "ev %s %.3000s\n", e.Type, scrub(string(b)))
 		}
 		if e.Type == agent.EvMessageEnd {
-			if t := textOf(e.Message); t != "" {
-				v.mu.Lock()
-				said = append(said, t)
-				v.mu.Unlock()
+			message := assistantMessage(e.Message)
+			if message == nil {
+				return nil
+			}
+			v.mu.Lock()
+			defer v.mu.Unlock()
+			models = append(models, message.Model)
+			if message.StopReason == ai.StopError || message.StopReason == ai.StopAborted {
+				responseError = scrub(message.ErrorMessage)
+				if responseError == "" {
+					responseError = string(message.StopReason)
+				}
+			}
+			if t := textOf(message); t != "" {
+				said = append(said, scrub(t))
 			}
 		}
 		return nil
@@ -343,7 +443,7 @@ func main() {
 			r.Op = "hear"
 		}
 		v.mu.Lock()
-		said, v.block = nil, nil
+		said, models, v.block, responseError = nil, nil, nil, ""
 		v.turn = ""
 		if r.Op == "hear" {
 			v.turn = r.Turn
@@ -391,10 +491,10 @@ func main() {
 			v.ag.WaitForIdle()
 			cancel()
 			v.mu.Lock()
-			o := out{Say: strings.Join(said, " "), Blocked: v.block, Ms: time.Since(t0).Milliseconds()}
+			o := out{Say: strings.Join(said, " "), Models: models, Err: responseError, Blocked: v.block, Ms: time.Since(t0).Milliseconds()}
 			v.mu.Unlock()
 			if err != nil {
-				o.Err = err.Error()
+				o.Err = scrub(err.Error())
 			}
 			return o
 		}

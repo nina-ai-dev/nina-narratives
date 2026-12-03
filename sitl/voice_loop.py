@@ -1,5 +1,4 @@
-"""EXPERIMENTAL: the voice loop in the SITL. A held card goes to Nina's voice (sitl/voice: a pi-core agent, Flash via
-OpenRouter), a simulated person answers in free speech (a local model playing the scenario's person, who never sees
+"""EXPERIMENTAL: the voice loop in the SITL. A held card goes to Nina's voice (sitl/voice: a pi-core agent, Google Flash directly), a simulated person answers in free speech (a local model playing the scenario's person, who never sees
 the option ids), and the dialogue gate judges her tool proposals. The next beat receives the committed inputs;
 what the home did comes back to her as NEWS."""
 import json
@@ -76,10 +75,13 @@ class Voice:
                 if self.sock in ready:
                     line = self.rpc.readline()
                     if not line:
-                        raise RuntimeError('voice gate socket closed')
+                        raise RuntimeError('voice exited before returning a dialogue verdict')
                     self.rpc.write((json.dumps(judge(json.loads(line))) + '\n').encode())
                 if self.p.stdout in ready:
-                    raw = json.loads(self.p.stdout.readline())
+                    line = self.p.stdout.readline()
+                    if not line:
+                        raise RuntimeError('voice exited before returning a response')
+                    raw = json.loads(line)
                     break
         self.tape.append(dict(request=req, response=raw, proposals=proposals))
         # The transport supplies speech. Only a committed proposal can supply an action.

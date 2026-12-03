@@ -22,7 +22,6 @@ Each runtime story is rendered from its run's `events.jsonl` by `sitl/voice_stor
 `workspaces/persona-kitchen/scenarios/hot-kitchen-*.yaml`. To run one:
 
 ```sh
-set -a; . ~/.config/metis/openrouter.env; set +a      # OPENROUTER_API_KEY (never printed)
 source ~/.cache/nina-sitl/pinned/env.sh
 (cd sitl/voice && GOTOOLCHAIN=go1.26.11 GOPROXY=off GOFLAGS=-mod=mod go build -o voice .)
 sitl/run.sh workspaces/persona-kitchen/scenarios/hot-kitchen-steer.yaml
@@ -30,3 +29,6 @@ python3 sitl/voice_story.py sitl/runs/hot-kitchen-steer-s1/events.jsonl
 ```
 
 The voice (Flash) and the person (gpt-oss) are models, so a rerun tells a slightly different story.
+
+The voice reads the Google key from `~/.config/fsttm/gemini.key`. A scenario can opt into OpenRouter with an explicit
+`voice.model: openrouter/google/gemini-3.5-flash` and `OPENROUTER_API_KEY` in the environment.
