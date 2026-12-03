@@ -209,9 +209,7 @@ class AsyncPort:
         key = (*option, q, level)
         offers = self._atoms('offered')
         support = {s: n for s, n in self._atoms('offer_support').items() if s[2:4] == card['cause']}
-        ended = self._atoms('offer_ended')
-        if (key not in offers or levels.get(q, level) != level or card['cause'] in self._atoms('withdrawn')
-                or any((s[-1],) in ended for s in support)):
+        if key not in offers or not self.current(cid, levels):
             return False
         back = []
         for o, n in sorted(offers.items()):

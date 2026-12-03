@@ -51,6 +51,7 @@ def test_reply_on_new_reading_or_withdrawn_card_cannot_select_a_reoffer():
     port = AsyncPort('director', live, ['price_remedies'])
     port.new_cards()
     stale, hot = port.cards.values()
+    assert not port.choose(hot['id'], ('begin', 'airing'), {})
     assert not port.choose(hot['id'], ('begin', 'airing'), {'temperature': 'fair'})
 
     live.repl.counts[AIRING_HOT] = 0
