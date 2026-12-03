@@ -5,6 +5,7 @@
     python3 experiments/interactive/story.py --person policy --prefer airing=3,cooling=1,not_now=1 --consents all
     python3 experiments/interactive/story.py --person sample --seed 4
     python3 experiments/interactive/story.py --plan --person human    # build the dinner plan together
+    python3 experiments/interactive/story.py --person voice --persona "Keep dinner simple."
 
 dialogue.llp is the story world plus her ontology. This driver is the interact port the runtime lacks: Metis's
 `#interactive` lives in the REPL and `metisc --run`, not in the runtime (Live samples every choice). Here:
@@ -260,13 +261,14 @@ def context_lines(context):
         for key, label in [('decided', 'Agreed'), ('open', 'Still open'), ('declined', 'Declined')]]]
 
 
-def tell_plan(r, person, a):
+def tell_plan(r, person, a, converse=None):
     sentences = docs('plan_together.llp', (ROOT / 'ontology/plan/plan.llp',))
     opening = 'The printer repair ran long. Elena is coming for dinner, and the original menu would take too long.'
     story, choices = [dict(kind='event', round=0, text=opening)], []
     endings = {'plan_ready': 'The dinner plan is ready. The cooking is still ahead of them.',
                'plan_stopped': 'They stop planning and keep the decisions they made.',
-               'needs_suggestion': 'Nina leaves the question open for a new suggestion.'}
+               'needs_suggestion': 'Nina leaves the question open for a new suggestion.',
+               'plan_held': 'The card is still open. The plan waits at this decision.'}
     shown = {'arrival_update', 'look_at_ingredients', 'check_pantry', 'keep_dinner', 'settle_restore'}
     verdicts = {'choose_step': 'propose', 'choose_lasting_step': 'suggest'}
     turn = 0
@@ -287,7 +289,7 @@ def tell_plan(r, person, a):
             continue
         if r.stage in ('plan_choice', 'plan_consent'):
             context = dinner_context(r.counts)
-            question = '\n'.join(context_lines(context))
+            framing = context_lines(context)
             if r.stage == 'plan_choice':
                 options = []
                 gates = {}
@@ -299,23 +301,63 @@ def tell_plan(r, person, a):
                     else:
                         label = DINNER_OPTIONS[name]
                     options.append((label, i, weight))
-                question += '\nNina: what shall we put in the plan next?'
-                pick, who = person.remedy(f'plan:{turn}', options, question)
-                menu = [label for label, _, _ in options]
-                answer = next(label for label, i, _ in options if i == pick)
+                prompt = 'What shall we put in the plan next?'
             else:
                 _, args = indexed[enabled[0][0]]
                 label = DINNER_STEPS[args['S']]
                 gates = {label: {'deed': args['D'], 'class': args['K'], 'verdict': 'suggest'}}
-                question += f'\nNina: may I put this in the plan? {label}.'
+                prompt = f'May I put this in the plan? {label}.'
+                answers = {indexed[i][0]: (i, weight) for i, weight in enabled}
+                options = [('yes', *answers['consent_to_step']), ('no', *answers['decline_plan_step'])]
+            # Keep the terminal and policy prompts as before.
+            question = '\n'.join([*framing, 'Nina: ' + prompt[0].lower() + prompt[1:]])
+            menu = [label for label, _, _ in options]
+            record = dict(round=turn, menu=menu, question=question, context=context, gate=gates)
+            if converse is not None:
+                if r.stage == 'plan_choice':
+                    if r.counts.get('dinner_at(timing)', 0):
+                        prompt = 'Which menu and dinner time should we plan for?'
+                    elif r.counts.get('dinner_at(review)', 0):
+                        prompt = 'Elena will arrive forty minutes later. Shall we keep our dinner decision or reconsider it?'
+                    else:
+                        prompt = 'Which one of these preparation steps should we put into the plan next?'
+                if r.counts.get('elena_later', 0):
+                    framing.append('Elena says she will arrive forty minutes later.')
+                if r.counts.get('have(food)', 0):
+                    framing.append('A substitute ingredient is available in the cupboard.')
+                if r.stage == 'plan_choice' and any(gate['verdict'] == 'suggest' for gate in gates.values()):
+                    framing.append('A lasting step on this card will get a separate confirmation question.')
+                question = '\n'.join([*framing, 'Nina: ' + prompt])
+                record['question'] = question
+                event_ids = {r.events_tbl[i][2].name: i for _, i, _ in options}
+                card = {'id': f'dinner:{turn + 1}:{r.stage}', 'context': framing, 'question': prompt,
+                        'options': [{'id': r.events_tbl[i][2].name, 'words': label} for label, i, _ in options]}
+                chosen, talk, requests = converse(card)
+                pick = event_ids.get(chosen)
+                record.update(card=card, voice=talk, requests=requests, chosen_id=chosen)
+                who = 'the host'
+                if pick is None:
+                    record.update(status='held', chosen=None, by='voice', rule=None)
+                    choices.append(record)
+                    story.append(dict(kind='choice', round=turn, text='Decision held.', menu=menu,
+                                      question=question, voice=talk))
+                    end = 'plan_held'
+                    break
+            elif r.stage == 'plan_choice':
+                pick, who = person.remedy(f'plan:{turn}', options, question)
+            else:
                 yes, who = person.consent(f'plan-consent:{turn}:{args["S"]}', args['D'], args['K'], question)
-                want = 'consent_to_step' if yes else 'decline_plan_step'
-                pick = next(i for i, (name, _) in indexed.items() if name == want)
-                menu, answer = ['yes', 'no'], 'yes' if yes else 'no'
-            choices.append(dict(round=turn, menu=menu, question=question, context=context, gate=gates,
-                                chosen=answer, by=who, rule=r.events_tbl[pick][2].name))
-            story.append(dict(kind='choice', round=turn, text=f'{who.capitalize()} chose {answer}.',
-                              menu=menu, question=question))
+                pick = options[0 if yes else 1][1]
+            answer = next(label for label, i, _ in options if i == pick)
+            record.update(chosen=answer, by=who, rule=r.events_tbl[pick][2].name)
+            choices.append(record)
+            line = f'Nina recorded {answer}.' if converse is not None else f'{who.capitalize()} chose {answer}.'
+            row = dict(kind='choice', round=turn, text=line,
+                       menu=menu, question=question)
+            if converse is not None:
+                row['voice'] = talk
+                record['status'] = 'chosen'
+            story.append(row)
             r._fire(pick, 'forced', enabled)
             turn += 1
         else:
@@ -333,13 +375,21 @@ def tell_plan(r, person, a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--plan', action='store_true', help='build the dinner plan together (B01-C06)')
-    ap.add_argument('--person', choices=['human', 'policy', 'sample'], default='policy')
+    ap.add_argument('--person', choices=['human', 'policy', 'sample', 'voice'], default='policy')
     ap.add_argument('--prefer', default='airing=3,cooling=1,not_now=1,lower=2,pause=1,shut=1')
     ap.add_argument('--consents', default='all', help="all | none | deed:class,...")
     ap.add_argument('--seed', type=int, default=1)
+    ap.add_argument('--persona', help='free-text persona for the gpt-oss host in voice mode')
+    ap.add_argument('--voice-turns', type=int, default=3, help='maximum host replies to each voice card')
     ap.add_argument('--steps', type=int, default=3000)
     ap.add_argument('--out', help='write the story here (.md and .json)')
     a = ap.parse_args()
+    if a.person == 'voice':
+        if not (a.persona and a.persona.strip()):
+            ap.error('--person voice requires --persona')
+        if a.voice_turns < 1:
+            ap.error('--voice-turns must be at least one')
+        a.plan = True
     prefer = {kv.split('=')[0]: float(kv.split('=')[1]) for kv in a.prefer.split(',') if kv}
     consents = a.consents if a.consents in ('all', 'none') else set(a.consents.split(','))
     person = Person(a.person, prefer, consents, a.seed)
@@ -349,7 +399,23 @@ def main():
     program = 'plan_together.llp' if a.plan else 'dialogue.llp'
     with contextlib.redirect_stdout(io.StringIO()):
         r = Repl(program, seed=a.seed, plugin='../../ontology/weights.py:make', terminal=True)
-    story, choices, final, plan = (tell_plan if a.plan else tell_evening)(r, person, a)
+    if a.person == 'voice':
+        sys.path.insert(0, str(ROOT / 'sitl'))
+        import voice_loop
+
+        host = voice_loop.Person('host', a.persona)
+        voice = voice_loop.Voice()
+        home = ['We are making a draft dinner plan for Elena. The printer repair ran long.',
+                'Cards record decisions and consent for the plan. Cooking, timers, music and messages happen later.',
+                'Ask before choosing on each card. Wait for the person to answer that card.']
+        try:
+            story, choices, final, plan = tell_plan(
+                r, person, a, lambda card: voice_loop.converse(
+                    voice, host, card, home, turns=a.voice_turns, share_context=True))
+        finally:
+            voice.close()
+    else:
+        story, choices, final, plan = (tell_plan if a.plan else tell_evening)(r, person, a)
     # the story, as it was told
     title = 'Planning dinner together' if a.plan else 'An evening with Nina'
     lines = [f'# {title} (experimental, seed {a.seed}, person: {a.person})', '']
@@ -363,7 +429,18 @@ def main():
         if s['kind'] == 'choice':
             if 'question' in s:
                 lines.extend(f'- {line}' for line in s['question'].splitlines())
-            lines.append('- **%s**  (offered: %s)' % (s['text'], ' | '.join(s['menu'])))
+            if 'voice' in s:
+                lines.append('- Offered: ' + ' | '.join(s['menu']))
+                for speech in s['voice']:
+                    for key, speaker in (('nina', 'Nina'), ('host', 'Host')):
+                        if speech.get(key):
+                            duration = f" ({speech['ms'] / 1000:.1f} s)" if speech.get('ms') is not None else ''
+                            lines.append(f'- **{speaker}:** {speech[key]}{duration}')
+                    if speech.get('error'):
+                        lines.append(f"- Voice error: {speech['error']}")
+                lines.append(f"- **{s['text']}**")
+            else:
+                lines.append('- **%s**  (offered: %s)' % (s['text'], ' | '.join(s['menu'])))
         elif s['text']:
             lines.append('- %s' % s['text'])
     if plan is not None:
@@ -379,7 +456,9 @@ def main():
         out.with_suffix('.json').write_text(json.dumps({'seed': a.seed, 'person': a.person, 'prefer': prefer,
                                                                 'consents': a.consents if isinstance(consents, str) else sorted(consents),
                                                                 'choices': choices, 'story': story, 'final': final,
-                                                                **({'plan': plan} if plan is not None else {})}, indent=1) + '\n')
+                                                                **({'plan': plan} if plan is not None else {}),
+                                                                **({'persona': a.persona, 'voice_turns': a.voice_turns}
+                                                                   if a.person == 'voice' else {})}, indent=1) + '\n')
 
 
 if __name__ == '__main__':

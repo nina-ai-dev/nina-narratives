@@ -286,7 +286,17 @@ func main() {
 			v.mu.Lock()
 			v.open = r.Card
 			v.mu.Unlock()
-			text = "(A decision from the home's rules is waiting: the CARD in HOME now. Ask the person.)"
+			if r.Card == nil {
+				enc.Encode(out{Err: "card request needs a card"})
+				continue
+			}
+			words := make([]string, 0, len(r.Card.Options))
+			for _, option := range r.Card.Options {
+				words = append(words, option.Words)
+			}
+			text = fmt.Sprintf("(A new decision card %q is open now, even if the previous card was answered. "+
+				"Ask the person this card's question and wait for their reply. Question: %s Options: %s.)",
+				r.Card.ID, r.Card.Question, strings.Join(words, " | "))
 		case "hear":
 			text = r.Text
 		case "news":

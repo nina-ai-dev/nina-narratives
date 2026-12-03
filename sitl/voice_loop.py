@@ -72,11 +72,15 @@ class Person:
     def __init__(self, name, persona, model='gpt-oss:20b'):
         self.name, self.persona, self.model, self.heard = name, persona, model, []
 
-    def reply(self, said):
+    def reply(self, said, context=()):
         self.heard.append({'role': 'user', 'content': said})
         system = ('You play a person at home, talking with Nina, the home companion. ' + self.persona +
                   ' Answer what Nina just said in one short spoken sentence, in your own words, as people talk at '
                   'home. Do not repeat her phrasing. Output only your words.')
+        if context:
+            system += ('\nThe current card and the draft plan you can see follow. Reply to this card alone. '
+                       'Use an offered choice, and keep later decisions for their own cards. '
+                       'When asked to confirm a step, make your yes or no clear.\n' + '\n'.join(context))
         body = {'model': self.model, 'stream': False, 'options': {'temperature': 0, 'seed': 1}, 'think': 'low',
                 'messages': [{'role': 'system', 'content': system}] + self.heard[-6:]}
         req = urllib.request.Request('http://127.0.0.1:11434/api/chat', data=json.dumps(body).encode(),
@@ -88,22 +92,32 @@ class Person:
         return text, int((time.time() - t) * 1000)
 
 
-def converse(voice, person, card, home, turns=3):
+def converse(voice, person, card, home, turns=3, share_context=False):
     """One card's conversation: Nina asks, the person answers, until she chooses (or the turns run out)."""
     voice.home(home)
     talk, told = [], []
+
+    def record(reply):
+        talk.append({'nina': reply.get('say'), 'ms': reply.get('ms'), 'chosen': reply.get('chosen') or None,
+                     'blocked': reply.get('blocked'), 'error': reply.get('error')})
+        told.extend(reply.get('told') or [])
+        told.extend(dict(c, card=True) for c in reply.get('calls') or [])
+
     r = voice.card(card)
-    talk.append({'nina': r.get('say'), 'ms': r.get('ms'), 'error': r.get('error')})
+    record(r)
+    if r.get('chosen'):
+        talk[-1]['premature_choice'] = True
+        return None, talk, told
+    public = []
+    if share_context:
+        public = [*card['context'], card['question'], 'Options: ' + ' | '.join(o['words'] for o in card['options'])]
     for _ in range(turns):
-        if not r.get('say'):
+        if not r.get('say') or r.get('error'):
             break
-        words, ms = person.reply(r['say'])
+        words, ms = (person.reply(r['say'], context=public) if share_context else person.reply(r['say']))
         talk.append({person.name: words, 'ms': ms})
         r = voice.hear(words)
-        told += r.get('told') or []
-        told += [dict(c, card=True) for c in r.get('calls') or []]
-        talk.append({'nina': r.get('say'), 'ms': r.get('ms'), 'chosen': r.get('chosen') or None,
-                     'blocked': r.get('blocked'), 'error': r.get('error')})
-        if r.get('chosen'):
+        record(r)
+        if r.get('chosen') and not r.get('error'):
             return r['chosen'], talk, told
     return None, talk, told

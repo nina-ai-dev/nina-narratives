@@ -162,3 +162,42 @@ source ~/.cache/nina-sitl/pinned/env.sh
 The human transcript used answers supplied at the real prompts. They were `1`, `1`, `2`, `yes`, `1`, `1`,
 `1`, `1`, `yes`. The policy used `--consents all --prefer vegetables=20,menu=20,on=2,list=20,dish=20,else=0,here=0`.
 A separate sample run at seed 2 exercised “Stop here” after two refusals and left the dinner goal open.
+
+## Planning in conversation
+
+`story.py --person voice --persona "…"` opens the dinner experiment. One pi-core session with Gemini Flash voices
+the rule cards and one local gpt-oss:20b session plays the host. Each card includes the current menu, agreed steps
+and open decisions. The host sees the public context and option words. Flash selects a grounded option through
+`choose`. The driver records wishes outside the card in the transcript. Only a valid choice advances the plan.
+If the conversation ends without one, the transcript ends with the card still held.
+
+```sh
+source ~/.cache/nina-sitl/pinned/env.sh
+set -a
+. ~/.config/metis/openrouter.env
+set +a
+(cd sitl/voice && GOTOOLCHAIN=go1.26.11 GOPROXY=off GOFLAGS=-mod=mod go build -o voice .)
+"$METIS_PY" experiments/interactive/story.py --person voice --persona "$persona" --seed 1 --out /tmp/plan-voice
+```
+
+The two JSON traces include their full persona prompts, cards, spoken exchanges, tool selections and any extra
+requests. The Markdown stories keep the reported dialogue beside the plan state.
+
+| Host persona | Rule cards | Spoken messages | Wall time | Result |
+| --- | ---: | ---: | ---: | --- |
+| [Keep it simple](stories/plan-voice-simple.md) | 7 | 21 | 35.2 s | Kept the simple menu after Elena's message and finished the cooking plan. |
+| [Change their mind](stories/plan-voice-change.md) | 8 | 24 | 39.5 s | Restored the roast vegetables after Elena's message, confirmed the change and finished the cooking plan. |
+
+These runs used seed 1. Both kept music open as an optional decision. Each selected event matched the host's
+spoken answer, and cooking entered the draft only after the separate yes. The measured model calls accounted
+for 30.8 seconds and 34.6 seconds respectively. Both runs left actual cooking ahead of the household.
+
+The voice still sometimes treated a proposal as settled. In the simple-menu run it said “I've updated the plan”
+after the first preference, while the next card still showed the menu as undecided and asked for confirmation.
+The change-minded run called a timer option “set a timer” on one card. The grounded event recorded a timer in
+the plan. In the simple run the simulated host skipped its stated preference to plan music first.
+
+In the first pilots, Flash treated the confirmation as an old card and tried to pass on requests for steps
+outside it. Those decisions stayed held. Giving each new card its own question and using a specific question
+for the review after Elena's message made the next decision clearer. An intermediate simple-menu run reached
+preparation and then held on an empty Flash turn. The saved simple-menu run is the subsequent sequential run.
