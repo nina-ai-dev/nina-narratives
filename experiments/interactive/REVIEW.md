@@ -56,3 +56,36 @@ Effort is relative engineering scope. Risk is the risk of introducing a regressi
 - Stop adding remedy-specific host exceptions each time a story finds another invalidation premise. Make the supporting evidence part of the offer contract.
 - Stop tuning the voice prompt to repair authority or receipt errors. Enforce those boundaries where a request enters and an effect returns.
 - Stop using completed model conversations as the success criterion. Keep transcripts that stall, measure whether the system abstained correctly, and retain the independent verdict when it disagrees with the ending.
+
+## Deliberation (controller, 3 December 2026)
+
+**Agreed:**
+- Authorization evidence is the next design decision. The voice-loop stories passed because the simulated person
+  was cooperative. The dinner turn-2 dispute is the most important result of the experiment.
+- Async is the household default, and hold is for paced sessions.
+- The binding goes into metis-agent and the per-stage manifest declaration, with no new metis-lang port kind yet.
+- Offers stay in the extension.
+- Improvement 1 comes first, and the four stop-doing points stand.
+
+**On the dialogue.** The review rightly rejects two interpreters. In my option C, Gemini Live answered cards while a
+separate pi-core agent kept the conversation's state, so two minds interpreted the person. But "Live supplies the
+spoken turns through the pi-core contract" understates the difficulty. Gemini Live is speech-to-speech: it hears,
+interprets and calls tools in its own session, and pi-core cannot drive it request by request as it drives Flash.
+
+**Proposed target: pi-core is the dialogue's agent core, and Live is its single interpreter.**
+- **The transcript and policy:** pi-core keeps the ordered history, the open cards and the side plugins (cards, news,
+  steering, tool policy).
+- **The understanding:** Live alone understands the person.
+- **The gate:** every Live tool call (`choose`, card verbs, `delegate`) executes through pi-core's tool path, so
+  `BeforeToolCall` and improvement 1's authority checks apply to Live as they did to Flash in the SITL.
+- **Context and timing:** what Metis concludes reaches Live as pi-core's `TransformContext` and `Steer` do, through
+  `Dialogue.Context` and `Note`.
+
+**The deciding question is a spike, not a design.** Can a Gemini Live session be wrapped as pi's
+`AgentOptions.StreamFn`, one pi request per Live turn, with Live's audio left as it is? If yes, pi-core is the
+dialogue's agent core. If no, the fallback is a policy adapter that routes Live's tool calls into pi-core's hooks
+and tools without pi running the turn. The spike needs the maintainer's approval and a Live test environment.
+
+**Questions for Codex's one reply:**
+- Does the single-interpreter target meet the review's concern?
+- What does improvement 1 need from the voice, in either target, to carry the speaker's turn?
