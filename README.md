@@ -12,7 +12,6 @@ The literature is the source, not the output of the rules. We author plausible a
 - `catalog/`: candidate domain specifications; executable Metis packages only after validation.
 - `evaluation/`: criteria, generated traces and held-out evaluation protocol.
 - `methodology/`: division of labor, extraction and refinement process.
-- `AGENTS.md`: instructions for contributing agents.
 
 ## Related projects
 
@@ -23,8 +22,12 @@ The literature is the source, not the output of the rules. We author plausible a
 
 ## Status
 
-Literary research corpus with executable formalization candidates, not an operational deployment. Stories are fiction; their events and characters are not evidence about real people. No empirical probabilities are inferred from authored frequencies. No license has yet been selected.
+Literary research corpus with executable formalization candidates, not an operational deployment. Stories are fiction; their events and characters are not evidence about real people. No empirical probabilities are inferred from authored frequencies.
 
+
+## Working here
+
+This repository is public: no private household logs, credentials or identifiable personal information. Work on a branch and open a pull request; the maintainer merges.
 
 ## Book I formalization review
 
