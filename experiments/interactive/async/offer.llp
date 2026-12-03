@@ -1,0 +1,30 @@
+% EXPERIMENTAL: the asynchronous choice (experiments/interactive/CHOICE-PORT.md, "Holding freezes the member").
+% A held stage, as Ceptre's #interactive holds it, stops the member's whole pipeline until the person answers: no
+% verdict, no proposal, no timing rule can run meanwhile. Here the choice is left to the person without holding:
+% when the runtime can reach a person (person_chooses), each way of helping is OFFERED and the director goes on;
+% the person's answer comes later as a reading (chosen), and an offer whose cause has passed is WITHDRAWN.
+% The runtime masks choose_remedy while it binds the port (choice surgery as a mask, spec 10).
+catalog onto_offer 1.
+types (class quality level deed).
+% Narrow facts: the director's wiring overflows its stack on wide option facts (found 2026-12-02, and again here with
+% offered(E, K, Q, L)), and on any rule of seven variables: the offer and the note of its cause are two rules.
+pred person_chooses : remedy_choice.             % the runtime binds a choice port: a person can be asked
+pred offered(deed, class) : remedy_choice.       % a way of helping offered to the person
+pred offer_cause(quality, level) : remedy_choice.% what an offer is for (one per offer)
+pred chosen(deed, class) : remedy_choice.        % a reading: the person chose it
+pred withdrawn(quality, level) : remedy_choice.  % what the offers were for has passed
+pred offer_pending : remedy_choice.              % an offer whose cause is still to be noted
+
+stage price_remedies {
+  %% I offer to {E} a {K}: the person chooses.
+  offer_remedy_choice [dyn] : remedy_option(E, K) * $remedy_pick * $person_chooses * applying(E, K)
+    -o offered(E, K) * offer_pending.
+  %% The offer is for {Q} being {L}.
+  note_offer_cause [dyn] : offer_pending * $remedy_active(T, Q, L, C, S) -o offer_cause(Q, L).
+}
+stage act {
+  %% The person chose to {E} a {K}.
+  take_choice [dyn] : chosen(E, K) * offered(E, K) * applying(E, K) -o remedy_selected(E, K).
+  %% {Q} is {M} now: what I offered for it being {L} no longer helps.
+  withdraw_offer [dyn] : offer_cause(Q, L) * $became(Q, here, M) * L <> M -o withdrawn(Q, L).
+}

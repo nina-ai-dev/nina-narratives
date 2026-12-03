@@ -82,10 +82,10 @@ def test_choice_port_binds_only_where_a_person_can_be_reached(tmp_path):
     (tmp_path / 'director' / 'choices.yaml').write_text(
         'port: choice\nstages:\n  price_remedies: {rules: [choose_remedy], when_isolated: sample}\n')
     decls = {'director': I.declared(tmp_path, 'director')}
-    assert decls['director'] == {'price_remedies': {'rules': ['choose_remedy'], 'when_isolated': 'sample'}}
-    attach = lambda member, stages, rules: (member, tuple(stages), tuple(rules))
+    assert decls['director'] == {'price_remedies': {'rules': ['choose_remedy'], 'when_isolated': 'sample', 'mode': 'hold'}}
+    attach = lambda member, stages, rules, mode: (member, tuple(stages), tuple(rules), mode)
     ports, recs = I.bind('interactive', decls, attach)
-    assert ports == {'director': ('director', ('price_remedies',), ('choose_remedy',))}
+    assert ports == {'director': ('director', ('price_remedies',), ('choose_remedy',), 'hold')}
     assert recs[0]['choice_port'] == 'bound'
     ports, recs = I.bind('isolated', decls, attach)
     assert ports == {} and recs[0]['choice_port'] == 'unbound' and recs[0]['fallback'] == 'sample'
@@ -94,8 +94,8 @@ def test_choice_port_binds_only_where_a_person_can_be_reached(tmp_path):
 def test_an_isolated_runtime_refuses_a_choice_that_needs_a_person(tmp_path):
     import pytest
     import interact as I
-    decls = {'director': {'price_remedies': {'rules': ['choose_remedy'], 'when_isolated': 'refuse'}}}
+    decls = {'director': {'price_remedies': {'rules': ['choose_remedy'], 'when_isolated': 'refuse', 'mode': 'async'}}}
     with pytest.raises(ValueError, match='cannot reach'):
         I.bind('isolated', decls, lambda *a: None)
-    ports, _ = I.bind('interactive', decls, lambda *a: 'port')
-    assert ports == {'director': 'port'}
+    ports, recs = I.bind('interactive', decls, lambda *a: a[-1])
+    assert ports == {'director': 'async'} and recs[0]['mode'] == 'async'
