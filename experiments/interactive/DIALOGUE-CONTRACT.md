@@ -47,6 +47,10 @@ Verdict   {proposal, outcome: committed | clarify | rejected | duplicate, reason
      the owner's: `clarify: who is answering`.
 4. **Referent.** If `also` names another step or option, the answer is ambiguous: `clarify: which step`, and the card
    stays open. This catches dinner turn 2, "Yes, add the substitute ingredient…".
+4b. **One quote, one deed.** The same evidence given for two different deeds in one turn is `clarify: the same
+   words for two deeds`. The gate cannot tell which meaning is right without interpreting (it must not); it can see
+   that one quote carries two. This is what catches the unasked `MOMENT casual` when the voice quotes "fresh air
+   sounds perfect" for both calls.
 5. **Once.** `(turn, card, generation)` answers once, and `(turn, tool, args)` requests once. A repeat is
    `duplicate`. This covers a reconnect that delivers the same reply twice.
 6. **Record and submit.** The interpretation goes into the semantic world as a sourced claim (`claim(turn, by:
@@ -67,3 +71,23 @@ establishes **who said what, in answer to which question, once**.
 
 And two more for the Live trial: a reply given before the question finished (`partial`) gets `clarify: not heard`,
 and the same reply delivered twice after a reconnect gets one `committed` and one `duplicate`.
+
+## What the deployed path showed (nina-live, branch `dialogue-gate`, a26fe9c)
+
+- **Live's tool functions see no call id and no turn id.** The gate follows the dialogue's event stream (`turn`,
+  with `note: true` for a NOTE) and gives a tool call the current turn, waiting briefly for the turn's event.
+- **The voice supplies `evidence` and `also`** as two optional arguments the gate adds to each asking tool's
+  declaration (`attended`, a package's card, `delegate`). The reads and the director's routing are not gated.
+- **Evidence is matched against the transcription.** Live quotes from audio, and the turn's text is the ASR. So the
+  match requires 70% of the quote's words, ignoring case and punctuation.
+- **What was delivered** is not reported per card. After a cut, it arrives as the next turn's `context` ("the person
+  heard only: …"). The gate records it as `Turn.heard`. Card checks wait until the choice port reaches the voice.
+- **Speakers are unresolved.** Every request asks as the owner: the maintainer's decision of 2026-12-01, until a
+  security ontology. The gate records `speaker: unresolved` and changes no role.
+- **Tasks:** a delegated task's tool calls pass pi's `BeforeToolCall` (a side plugin of the agent core). They are
+  Nina's proposals, with the delegating turn as their source, and they are never blocked by the gate: agency
+  decides.
+- **Shadow first:** `gate: ""` records claims and verdicts (log stream `gate`) and blocks nothing; `enforce` returns
+  the verdict to the voice.
+- **Open:** a reconnect may give the same words a new turn id, so `once` keyed on the turn would not see the
+  duplicate. The Live trial decides.
