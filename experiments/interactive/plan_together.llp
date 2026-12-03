@@ -113,8 +113,8 @@ stage record_plan {
   settle_simple [dyn] : dinner_at(timing) * $planned(simplify) -o dinner_at(review) * timing_decided * removed_step(delay) * pending(restore).
   %% Keep the original menu and pencil in a later dinner.
   settle_delay [dyn] : dinner_at(timing) * $planned(delay) -o dinner_at(review) * timing_decided * removed_step(simplify).
-  %% The person chose to put the original menu back.
-  settle_restore [dyn] : dinner_at(review) * $planned(restore) -o dinner_at(prep).
+  %% The person replaced the simpler menu with the original menu.
+  settle_restore [dyn] : dinner_at(review) * planned(simplify) * $planned(restore) -o dinner_at(prep).
   %% Retire the other route to this decision.
   retire_step [dyn] : removed_step(S) * pending(S) * dinner_deed(S, D, K) -o ().
   %% No earlier suggestion follows us into the next choice.

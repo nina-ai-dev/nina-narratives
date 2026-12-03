@@ -1,30 +1,44 @@
-% EXPERIMENTAL: the asynchronous choice (experiments/interactive/CHOICE-PORT.md, "Holding freezes the member").
-% A held stage, as Ceptre's #interactive holds it, stops the member's whole pipeline until the person answers: no
-% verdict, no proposal, no timing rule can run meanwhile. Here the choice is left to the person without holding:
-% when the runtime can reach a person (person_chooses), each way of helping is OFFERED and the director goes on;
-% the person's answer comes later as a reading (chosen), and an offer whose cause has passed is WITHDRAWN.
-% The runtime masks choose_remedy while it binds the port (choice surgery as a mask, spec 10).
+% EXPERIMENTAL: an asynchronous remedy choice, without holding the director.
+% A card concerns a qualitative reading. Several occurrences explaining the same reading
+% can share it. A deed that helps two different readings belongs to both offer sets.
 catalog onto_offer 1.
 types (class quality level deed).
-% Narrow facts: the director's wiring overflows its stack on wide option facts (found 2026-12-02, and again here with
-% offered(E, K, Q, L)), and on any rule of seven variables: the offer and the note of its cause are two rules.
-pred person_chooses : remedy_choice.             % the runtime binds a choice port: a person can be asked
-pred offered(deed, class) : remedy_choice.       % a way of helping offered to the person
-pred offer_cause(quality, level) : remedy_choice.% what an offer is for (one per offer)
-pred chosen(deed, class) : remedy_choice.        % a reading: the person chose it
-pred withdrawn(quality, level) : remedy_choice.  % what the offers were for has passed
-pred offer_pending : remedy_choice.              % an offer whose cause is still to be noted
+
+bwd offer_case(quality, level).
+bwd offerable(deed, class, quality, level).
+offer_case(Q, L) :- remedy_cause(T, Q, L, C, S).
+offerable(begin, K, Q, L) :- offer_case(Q, L), against(K, Q, L), applying(begin, K).
+offerable(begin, K, Q, L) :- remedy_cause(named, Q, L, C, here), draws(K, S), carries(Q, S, here), applying(begin, K).
+offerable(E, C, Q, L) :- remedy_cause(named, Q, L, C, S), easing(E, C, Q), applying(E, C).
+offerable(E, K, Q, L) :- offer_case(Q, L), shields(E, K, Q, S), applying(E, K).
+
+pred person_chooses : remedy_choice.
+pred offering(quality, level) : remedy_choice.
+pred offered(deed, class, quality, level) : remedy_choice.
+pred chosen(deed, class, quality, level) : remedy_choice.
+pred withdrawn(quality, level) : remedy_choice.
 
 stage price_remedies {
-  %% I offer to {E} a {K}: the person chooses.
-  offer_remedy_choice [dyn] : remedy_option(E, K) * $remedy_pick * $person_chooses * applying(E, K)
-    -o offered(E, K) * offer_pending.
-  %% The offer is for {Q} being {L}.
-  note_offer_cause [dyn] : offer_pending * $remedy_active(T, Q, L, C, S) -o offer_cause(Q, L).
+  %% Offer the ways that are available for this reading.
+  start_offering [dyn] : remedy_pick * $person_chooses * $remedy_active(T, Q, L, C, S)
+    * remedy_cause(T, Q, L, C, S) -o offering(Q, L).
+  %% I offer to {E} a {K} while {Q} is {L}.
+  offer_remedy_choice [dyn] : remedy_option(E, K) * $offering(Q, L) * offerable(E, K, Q, L)
+    -o offered(E, K, Q, L).
 }
+%% The available options have been offered. The director can go on.
+qui finish_offering [dyn] : price_remedies * offering(Q, L) * offer_case(Q, L) -o price_remedies * remedy_picked.
+
 stage act {
-  %% The person chose to {E} a {K}.
-  take_choice [dyn] : chosen(E, K) * offered(E, K) * applying(E, K) -o remedy_selected(E, K).
-  %% {Q} is {M} now: what I offered for it being {L} no longer helps.
-  withdraw_offer [dyn] : offer_cause(Q, L) * $became(Q, here, M) * L <> M -o withdrawn(Q, L).
+  %% Several occurrences support the same deed for this reading.
+  merge_same_offer [dyn] : offered(E, K, Q, L) * offered(E, K, Q, L) * offerable(E, K, Q, L)
+    -o offered(E, K, Q, L).
+  %% {Q} is {M} now, so the offer for {Q} being {L} is withdrawn.
+  withdraw_offer [dyn] : offered(E, K, Q, L) * $became(Q, here, M) * offerable(E, K, Q, L) * L <> M
+    -o withdrawn(Q, L).
+  %% The reading changed before this answer could be used.
+  withdraw_choice [dyn] : chosen(E, K, Q, L) * $became(Q, here, M) * offerable(E, K, Q, L) * L <> M -o ().
 }
+%% The person chose to {E} a {K} for {Q} being {L}. Agency now considers the idea.
+qui take_choice [dyn] : act * chosen(E, K, Q, L) * offered(E, K, Q, L) * offerable(E, K, Q, L)
+  -o act * remedy_selected(E, K).

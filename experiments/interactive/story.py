@@ -325,8 +325,10 @@ def tell_plan(r, person, a, converse=None):
                     framing.append('Elena says she will arrive forty minutes later.')
                 if r.counts.get('have(food)', 0):
                     framing.append('A substitute ingredient is available in the cupboard.')
-                if r.stage == 'plan_choice' and any(gate['verdict'] == 'suggest' for gate in gates.values()):
-                    framing.append('A lasting step on this card will get a separate confirmation question.')
+                if r.stage == 'plan_choice':
+                    if any(gate['verdict'] == 'suggest' for gate in gates.values()):
+                        framing.append('A lasting step on this card will get a separate confirmation question.')
+                    framing.append('For a mild step the first clear choice is enough. Acknowledge it without asking again.')
                 question = '\n'.join([*framing, 'Nina: ' + prompt])
                 record['question'] = question
                 event_ids = {r.events_tbl[i][2].name: i for _, i, _ in options}

@@ -81,7 +81,7 @@ So the port has two modes (`mode:` in `choices.yaml`):
 | mode | the program | the person's answer | while the person thinks |
 |---|---|---|---|
 | `hold` | the stage's choice is held; the member is quiet | the chosen event, fired at the next beat (kind `interactive`) | the member is frozen |
-| `async` | the choice is **offered**: `offered(E, K)` with its cause `offer_cause(Q, L)` (`async/offer.llp`), and the director goes on | a **reading**, `chosen(E, K)`; `take_choice` makes it `remedy_selected`, then her idea, agency's gate, `propose` | her rules go on; `withdraw_offer` retracts an offer whose quality has changed |
+| `async` | the choice is **offered**: `offered(E, K, Q, L)` for the quality and level (`async/offer.llp`), and the director goes on | a **reading**, `chosen(E, K, Q, L)`; `take_choice` makes it `remedy_selected`, then her idea, agency's gate, `propose` | her rules go on; `withdraw_offer` retracts an offer whose quality has changed |
 
 In async mode the runtime does three things:
 - it asserts `person_chooses` when it binds the port, so the program knows a person can be asked;
@@ -90,8 +90,8 @@ In async mode the runtime does three things:
   card. The answer is an input like consent (G5), not a forced event. Replay is replay of readings.
 
 `async/offer.llp` adds rules to the existing stages (`price_remedies`, `act`) and leaves the ontology core unchanged.
-The offer is two rules: one rule with seven variables overflows the director's wiring in metisc
-(`no wire: Stack overflow`), as wide option facts did before. That is an upstream finding.
+A rule first projects the active cause to its quality and level. The option rules use this narrow scope, with
+static guards that bound their grounding.
 
 ## Steering: talking while the home thinks
 
@@ -121,8 +121,8 @@ run's last poll is counted as `leftover`, cleared, and the card is asked on its 
 
 ## Open
 
-- **Card identity.** A card is identified by its member, stage, options and visible state. Readings that are not in
-  the director's state cannot withdraw it yet.
+- **Card identity.** Async cards have a fresh ID for each publication. Readings that the director and host have
+  yet to receive cannot withdraw a card.
 - **Withdrawal covers one case.** It works when a quality changes level. A cause that ends without a level edge (the
   cooking stops) does not withdraw yet.
 - **Steer depends on timing.** Whether a card lands in her run depends on how long she talks. Deployment needs the
@@ -131,3 +131,29 @@ run's last poll is counted as `leftover`, cleared, and the card is asked on its 
   suits the home.
 - **Upstream.** The binding belongs in metis-agent (the domain agent's sampler policy), and the declaration belongs
   in the manifest spec. Both are proposals for the maintainer.
+
+## Asynchronous remedy offers
+
+The async director offers each deed with the quality and level it addresses. Occurrences explaining the same reading
+can share a card. Airing offered for high temperature and airing offered for low freshness belong to separate cards.
+A card publishes a fixed option set with a fresh ID. A reply names that card and one of its options. The host checks
+the current settled reading before handing over the reply. The rules remove invalidated offers before their
+quiescent `take_choice` can accept a reply. The accepted deed becomes `remedy_selected`, then `idea`, then goes
+through normal agency. Any unused reply is removed at the end of the director tick.
+
+At `ea04236`, independent `offered(E,K)` and `offer_cause(Q,L)` counts could attach several unrelated options to
+the first cause. A late reply could match multiple cards with the same deed. Grouped offers now have one scope in
+the rule state, and closing a card removes only its scope. The voice can have one published card at a time; other
+offers can wait without holding the director.
+
+SITL replay keeps the original runtime binding. It feeds back recorded cards, spoken replies, withdrawal and news
+responses, and any forwarded requests in their original order. It runs the rules with those inputs, without a new
+model call. The late-reply control recorded the offer at beat 11 and executed `take_choice`, `offer_remedy` and
+agency's `own` at beat 14. A second control tried the old card on the withdrawal beat and again one beat later.
+Both attempts were refused. Both logs replayed byte-for-byte. The steered-card run also replayed, and the card
+needed a new spoken answer after it appeared. The kitchen composition can propose airing; it has no ventilation member. [Original late-answer story](stories/voice-hot-kitchen-async-later.md) ·
+[Original withdrawal story](stories/voice-hot-kitchen-async-withdraw.md)
+
+The experiment invalidates the specific indoor quality and level the offer addresses. A change to a different
+premise, such as the outside air or an occurrence ending while the room remains hot, still needs its own
+invalidation rule. This is SITL replay; a native trace would also need the choice-port binding and its inputs.

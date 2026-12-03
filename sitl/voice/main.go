@@ -99,6 +99,7 @@ type voice struct {
 	mu     sync.Mutex
 	home   []string
 	open   *card
+	replyCard string
 	chosen string
 	told   []string
 	calls  []map[string]any
@@ -237,7 +238,7 @@ func main() {
 			o, _ := c.Args["option"].(string)
 			v.mu.Lock()
 			defer v.mu.Unlock()
-			if v.open != nil {
+			if v.replyCard != "" && v.open != nil && v.open.ID == v.replyCard {
 				for _, x := range v.open.Options {
 					if x.ID == o {
 						return nil
@@ -245,7 +246,7 @@ func main() {
 				}
 			}
 			v.block = append(v.block, o)
-			return &agent.BeforeToolCallResult{Block: true, Reason: "not an option of the open card: choose one of the card's ids, or ask again"}
+			return &agent.BeforeToolCallResult{Block: true, Reason: "choose only an option of the open card in response to the person"}
 		},
 	})
 	var said []string
@@ -298,13 +299,10 @@ func main() {
 		if r.Op == "steer" { // a card or news while a run goes on: pi's Steer, before the run's next request
 			v.mu.Lock()
 			st := v.run != nil && v.active
-			v.mu.Unlock()
 			if st {
 				op := r.Text
 				if r.Card != nil {
-					v.mu.Lock()
 					v.open = r.Card
-					v.mu.Unlock()
 					op = "(A new decision card is open now: the CARD in HOME now. When you have answered the person, ask " +
 						"them this card's question.)"
 				} else {
@@ -313,7 +311,12 @@ func main() {
 				v.ag.Steer(user(op))
 				v.steers++
 			}
+			v.mu.Unlock()
 			enc.Encode(out{OK: true, Steered: &st})
+			continue
+		}
+		if v.run != nil {
+			enc.Encode(out{Err: "collect the current voice run before starting another"})
 			continue
 		}
 		async := r.Op == "hear_async"
@@ -322,6 +325,10 @@ func main() {
 		}
 		v.mu.Lock()
 		said, v.chosen, v.told, v.block, v.calls = nil, "", nil, nil, nil
+		v.replyCard = ""
+		if r.Op == "hear" && v.open != nil {
+			v.replyCard = v.open.ID
+		}
 		v.mu.Unlock()
 		var text string
 		switch r.Op {
@@ -369,22 +376,19 @@ func main() {
 			return o
 		}
 		if async { // the run goes on beside the beats; "steer" reaches it, "wait" collects it
-			if v.run != nil {
-				enc.Encode(out{Err: "a run is already going on"})
-				continue
-			}
 			ch := make(chan out, 1)
 			v.run, v.steers, v.active = ch, 0, true
 			go func() {
 				o := do()
 				v.mu.Lock()
 				v.active = false
+				steers := v.steers
 				v.mu.Unlock()
 				left := len(v.ag.PeekQueuedMessages())
 				if left > 0 { // steered after the run's last poll: it was never heard
 					v.ag.ClearSteeringQueue()
 				}
-				o.Landed, o.Left = v.steers-left, left
+				o.Landed, o.Left = steers-left, left
 				ch <- o
 			}()
 			enc.Encode(out{OK: true})

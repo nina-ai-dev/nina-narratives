@@ -19,7 +19,7 @@
     "Keep the main dish and drop the roast vegetables",
     "Stop here"
    ],
-   "question": "Current menu: undecided\nAgreed: none\nStill open: Which menu and time to plan for; Add the substitute ingredient to the prep list; Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nA lasting step on this card will get a separate confirmation question.\nNina: Which menu and dinner time should we plan for?",
+   "question": "Current menu: undecided\nAgreed: none\nStill open: Which menu and time to plan for; Add the substitute ingredient to the prep list; Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nA lasting step on this card will get a separate confirmation question.\nFor a mild step the first clear choice is enough. Acknowledge it without asking again.\nNina: Which menu and dinner time should we plan for?",
    "context": {
     "menu": "undecided",
     "decided": [],
@@ -51,7 +51,8 @@
      "Agreed: none",
      "Still open: Which menu and time to plan for; Add the substitute ingredient to the prep list; Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)",
      "Declined: none",
-     "A lasting step on this card will get a separate confirmation question."
+     "A lasting step on this card will get a separate confirmation question.",
+     "For a mild step the first clear choice is enough. Acknowledge it without asking again."
     ],
     "question": "Which menu and dinner time should we plan for?",
     "options": [
@@ -75,19 +76,19 @@
    },
    "voice": [
     {
-     "nina": "Since the printer repair ran a bit long, what would you like to do for dinner? We can pencil in a later dinner and keep the original menu, keep the main dish but drop the roast vegetables, look for something else entirely, or just stop here.",
-     "ms": 1926,
+     "nina": "Since the printer repair ran a bit long, what should we do about dinner tonight? We could pencil in a later dinner and keep the original menu, keep the main dish but drop the roast vegetables, look for something else entirely, or just stop here.",
+     "ms": 1978,
      "chosen": null,
      "blocked": null,
      "error": null
     },
     {
-     "host": "Let\u2019s keep the main dish but drop the roast vegetables.",
-     "ms": 526
+     "host": "Let\u2019s keep the main dish and just drop the roast vegetables.",
+     "ms": 499
     },
     {
-     "nina": "I've updated the plan to keep the main dish and drop the roast vegetables.",
-     "ms": 2114,
+     "nina": "I'll update the plan to keep the main dish and skip the roast vegetables.",
+     "ms": 2952,
      "chosen": "choose_lasting_step[S=simplify,D=set,K=plan]",
      "blocked": null,
      "error": null
@@ -148,19 +149,19 @@
    },
    "voice": [
     {
-     "nina": "Would you like me to go ahead and put that in the plan?",
-     "ms": 1397,
+     "nina": "Should we go ahead and put this in the plan?",
+     "ms": 1582,
      "chosen": null,
      "blocked": null,
      "error": null
     },
     {
-     "host": "Yes.",
-     "ms": 226
+     "host": "Yes, add the substitute ingredient to the prep list.",
+     "ms": 360
     },
     {
-     "nina": "I'll add that to the plan for you.",
-     "ms": 2153,
+     "nina": "I'll go ahead and add that to the plan for you.",
+     "ms": 2464,
      "chosen": "consent_to_step[S=simplify,D=set,K=plan]",
      "blocked": null,
      "error": null
@@ -181,7 +182,7 @@
     "Something else",
     "Stop here"
    ],
-   "question": "Current menu: simple\nAgreed: Keep the main dish and drop the roast vegetables\nStill open: Whether to change the decision after Elena\u2019s message; Add the substitute ingredient to the prep list; Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nElena says she will arrive forty minutes later.\nA lasting step on this card will get a separate confirmation question.\nNina: Elena will arrive forty minutes later. Shall we keep our dinner decision or reconsider it?",
+   "question": "Current menu: simple\nAgreed: Keep the main dish and drop the roast vegetables\nStill open: Whether to change the decision after Elena\u2019s message; Add the substitute ingredient to the prep list; Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nElena says she will arrive forty minutes later.\nA lasting step on this card will get a separate confirmation question.\nFor a mild step the first clear choice is enough. Acknowledge it without asking again.\nNina: Elena will arrive forty minutes later. Shall we keep our dinner decision or reconsider it?",
    "context": {
     "menu": "simple",
     "decided": [
@@ -211,7 +212,8 @@
      "Still open: Whether to change the decision after Elena\u2019s message; Add the substitute ingredient to the prep list; Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)",
      "Declined: none",
      "Elena says she will arrive forty minutes later.",
-     "A lasting step on this card will get a separate confirmation question."
+     "A lasting step on this card will get a separate confirmation question.",
+     "For a mild step the first clear choice is enough. Acknowledge it without asking again."
     ],
     "question": "Elena will arrive forty minutes later. Shall we keep our dinner decision or reconsider it?",
     "options": [
@@ -235,19 +237,19 @@
    },
    "voice": [
     {
-     "nina": "Since Elena is arriving forty minutes later, should we keep the dinner we agreed on, put the roast vegetables back on the menu, look for something else, or stop here?",
-     "ms": 1772,
+     "nina": "Elena will be arriving forty minutes later. Shall we keep the dinner we agreed on, put the roast vegetables back on the menu, try something else, or stop here?",
+     "ms": 1785,
      "chosen": null,
      "blocked": null,
      "error": null
     },
     {
-     "host": "Keep the dinner we agreed on.",
-     "ms": 360
+     "host": "Keep the simple menu and drop the roast vegetables.",
+     "ms": 380
     },
     {
-     "nina": "I'll keep the dinner plan we agreed on.",
-     "ms": 2317,
+     "nina": "I'll keep our agreed dinner plan as it is, without the roast vegetables.",
+     "ms": 2991,
      "chosen": "keep_dinner",
      "blocked": null,
      "error": null
@@ -269,7 +271,7 @@
     "Something else",
     "Stop here"
    ],
-   "question": "Current menu: simple\nAgreed: Keep the main dish and drop the roast vegetables\nStill open: Add the substitute ingredient to the prep list; Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nElena says she will arrive forty minutes later.\nA substitute ingredient is available in the cupboard.\nNina: Which one of these preparation steps should we put into the plan next?",
+   "question": "Current menu: simple\nAgreed: Keep the main dish and drop the roast vegetables\nStill open: Add the substitute ingredient to the prep list; Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nElena says she will arrive forty minutes later.\nA substitute ingredient is available in the cupboard.\nFor a mild step the first clear choice is enough. Acknowledge it without asking again.\nNina: Which one of these preparation steps should we put into the plan next?",
    "context": {
     "menu": "simple",
     "decided": [
@@ -308,7 +310,8 @@
      "Still open: Add the substitute ingredient to the prep list; Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)",
      "Declined: none",
      "Elena says she will arrive forty minutes later.",
-     "A substitute ingredient is available in the cupboard."
+     "A substitute ingredient is available in the cupboard.",
+     "For a mild step the first clear choice is enough. Acknowledge it without asking again."
     ],
     "question": "Which one of these preparation steps should we put into the plan next?",
     "options": [
@@ -336,19 +339,19 @@
    },
    "voice": [
     {
-     "nina": "Which preparation step should we add to the plan next? We can add the substitute ingredient to the prep list, plan to put music on, plan a timer for the main dish, do something else, or stop here.",
-     "ms": 1761,
+     "nina": "What preparation step should we add to the plan next? We can add the substitute ingredient to the prep list, plan to put some music on, plan a timer for the main dish, do something else, or stop here.",
+     "ms": 2104,
      "chosen": null,
      "blocked": null,
      "error": null
     },
     {
      "host": "Add the substitute ingredient to the prep list.",
-     "ms": 515
+     "ms": 427
     },
     {
      "nina": "I'll add the substitute ingredient to the prep list.",
-     "ms": 2316,
+     "ms": 2424,
      "chosen": "choose_step[S=ingredient,D=add,K=entry]",
      "blocked": null,
      "error": null
@@ -369,7 +372,7 @@
     "Something else",
     "Stop here"
    ],
-   "question": "Current menu: simple\nAgreed: Keep the main dish and drop the roast vegetables; Add the substitute ingredient to the prep list\nStill open: Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nElena says she will arrive forty minutes later.\nA substitute ingredient is available in the cupboard.\nNina: Which one of these preparation steps should we put into the plan next?",
+   "question": "Current menu: simple\nAgreed: Keep the main dish and drop the roast vegetables; Add the substitute ingredient to the prep list\nStill open: Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nElena says she will arrive forty minutes later.\nA substitute ingredient is available in the cupboard.\nFor a mild step the first clear choice is enough. Acknowledge it without asking again.\nNina: Which one of these preparation steps should we put into the plan next?",
    "context": {
     "menu": "simple",
     "decided": [
@@ -403,7 +406,8 @@
      "Still open: Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)",
      "Declined: none",
      "Elena says she will arrive forty minutes later.",
-     "A substitute ingredient is available in the cupboard."
+     "A substitute ingredient is available in the cupboard.",
+     "For a mild step the first clear choice is enough. Acknowledge it without asking again."
     ],
     "question": "Which one of these preparation steps should we put into the plan next?",
     "options": [
@@ -427,19 +431,19 @@
    },
    "voice": [
     {
-     "nina": "Which step would you like to put into the plan next? We can plan to put music on, plan a timer for the main dish, choose something else, or stop here.",
-     "ms": 1637,
+     "nina": "What step would you like to put into the plan next? We can plan to put some music on, plan a timer for the main dish, choose something else, or stop here.",
+     "ms": 1747,
      "chosen": null,
      "blocked": null,
      "error": null
     },
     {
      "host": "Plan a timer for the main dish.",
-     "ms": 448
+     "ms": 329
     },
     {
-     "nina": "I've scheduled a timer for the main dish in the plan.",
-     "ms": 1995,
+     "nina": "I'll add the timer for the main dish to our plan.",
+     "ms": 3128,
      "chosen": "choose_step[S=timer,D=begin,K=timer]",
      "blocked": null,
      "error": null
@@ -460,7 +464,7 @@
     "Something else",
     "Stop here"
    ],
-   "question": "Current menu: simple\nAgreed: Keep the main dish and drop the roast vegetables; Add the substitute ingredient to the prep list; Plan a timer for the main dish\nStill open: Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nElena says she will arrive forty minutes later.\nA substitute ingredient is available in the cupboard.\nA lasting step on this card will get a separate confirmation question.\nNina: Which one of these preparation steps should we put into the plan next?",
+   "question": "Current menu: simple\nAgreed: Keep the main dish and drop the roast vegetables; Add the substitute ingredient to the prep list; Plan a timer for the main dish\nStill open: Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nElena says she will arrive forty minutes later.\nA substitute ingredient is available in the cupboard.\nA lasting step on this card will get a separate confirmation question.\nFor a mild step the first clear choice is enough. Acknowledge it without asking again.\nNina: Which one of these preparation steps should we put into the plan next?",
    "context": {
     "menu": "simple",
     "decided": [
@@ -495,7 +499,8 @@
      "Declined: none",
      "Elena says she will arrive forty minutes later.",
      "A substitute ingredient is available in the cupboard.",
-     "A lasting step on this card will get a separate confirmation question."
+     "A lasting step on this card will get a separate confirmation question.",
+     "For a mild step the first clear choice is enough. Acknowledge it without asking again."
     ],
     "question": "Which one of these preparation steps should we put into the plan next?",
     "options": [
@@ -519,19 +524,19 @@
    },
    "voice": [
     {
-     "nina": "Which preparation step should we add next? We can plan to put music on, put cooking the main dish in the plan, choose something else, or stop here.",
-     "ms": 1777,
+     "nina": "What's the next step we should add? We can plan to put music on, put cooking the main dish in the plan, choose something else, or stop here.",
+     "ms": 1403,
      "chosen": null,
      "blocked": null,
      "error": null
     },
     {
      "host": "Put cooking the main dish in the plan.",
-     "ms": 764
+     "ms": 430
     },
     {
-     "nina": "I will add cooking the main dish to our dinner plan.",
-     "ms": 2468,
+     "nina": "I'll add cooking the main dish to the plan.",
+     "ms": 2257,
      "chosen": "choose_lasting_step[S=cook,D=begin,K=cooking]",
      "blocked": null,
      "error": null
@@ -595,19 +600,19 @@
    },
    "voice": [
     {
-     "nina": "Should I add cooking the main dish to the plan?",
-     "ms": 1428,
+     "nina": "Should we go ahead and put cooking the main dish in the plan?",
+     "ms": 1724,
      "chosen": null,
      "blocked": null,
      "error": null
     },
     {
      "host": "Yes.",
-     "ms": 244
+     "ms": 259
     },
     {
-     "nina": "I'll go ahead and put that in the plan for you.",
-     "ms": 2624,
+     "nina": "I'll add cooking the main dish to the plan.",
+     "ms": 2419,
      "chosen": "consent_to_step[S=cook,D=begin,K=cooking]",
      "blocked": null,
      "error": null
@@ -637,22 +642,22 @@
     "Keep the main dish and drop the roast vegetables",
     "Stop here"
    ],
-   "question": "Current menu: undecided\nAgreed: none\nStill open: Which menu and time to plan for; Add the substitute ingredient to the prep list; Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nA lasting step on this card will get a separate confirmation question.\nNina: Which menu and dinner time should we plan for?",
+   "question": "Current menu: undecided\nAgreed: none\nStill open: Which menu and time to plan for; Add the substitute ingredient to the prep list; Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nA lasting step on this card will get a separate confirmation question.\nFor a mild step the first clear choice is enough. Acknowledge it without asking again.\nNina: Which menu and dinner time should we plan for?",
    "voice": [
     {
-     "nina": "Since the printer repair ran a bit long, what would you like to do for dinner? We can pencil in a later dinner and keep the original menu, keep the main dish but drop the roast vegetables, look for something else entirely, or just stop here.",
-     "ms": 1926,
+     "nina": "Since the printer repair ran a bit long, what should we do about dinner tonight? We could pencil in a later dinner and keep the original menu, keep the main dish but drop the roast vegetables, look for something else entirely, or just stop here.",
+     "ms": 1978,
      "chosen": null,
      "blocked": null,
      "error": null
     },
     {
-     "host": "Let\u2019s keep the main dish but drop the roast vegetables.",
-     "ms": 526
+     "host": "Let\u2019s keep the main dish and just drop the roast vegetables.",
+     "ms": 499
     },
     {
-     "nina": "I've updated the plan to keep the main dish and drop the roast vegetables.",
-     "ms": 2114,
+     "nina": "I'll update the plan to keep the main dish and skip the roast vegetables.",
+     "ms": 2952,
      "chosen": "choose_lasting_step[S=simplify,D=set,K=plan]",
      "blocked": null,
      "error": null
@@ -670,19 +675,19 @@
    "question": "Current menu: undecided\nAgreed: none\nStill open: Which menu and time to plan for; Add the substitute ingredient to the prep list; Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nNina: May I put this in the plan? Keep the main dish and drop the roast vegetables.",
    "voice": [
     {
-     "nina": "Would you like me to go ahead and put that in the plan?",
-     "ms": 1397,
+     "nina": "Should we go ahead and put this in the plan?",
+     "ms": 1582,
      "chosen": null,
      "blocked": null,
      "error": null
     },
     {
-     "host": "Yes.",
-     "ms": 226
+     "host": "Yes, add the substitute ingredient to the prep list.",
+     "ms": 360
     },
     {
-     "nina": "I'll add that to the plan for you.",
-     "ms": 2153,
+     "nina": "I'll go ahead and add that to the plan for you.",
+     "ms": 2464,
      "chosen": "consent_to_step[S=simplify,D=set,K=plan]",
      "blocked": null,
      "error": null
@@ -705,22 +710,22 @@
     "Something else",
     "Stop here"
    ],
-   "question": "Current menu: simple\nAgreed: Keep the main dish and drop the roast vegetables\nStill open: Whether to change the decision after Elena\u2019s message; Add the substitute ingredient to the prep list; Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nElena says she will arrive forty minutes later.\nA lasting step on this card will get a separate confirmation question.\nNina: Elena will arrive forty minutes later. Shall we keep our dinner decision or reconsider it?",
+   "question": "Current menu: simple\nAgreed: Keep the main dish and drop the roast vegetables\nStill open: Whether to change the decision after Elena\u2019s message; Add the substitute ingredient to the prep list; Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nElena says she will arrive forty minutes later.\nA lasting step on this card will get a separate confirmation question.\nFor a mild step the first clear choice is enough. Acknowledge it without asking again.\nNina: Elena will arrive forty minutes later. Shall we keep our dinner decision or reconsider it?",
    "voice": [
     {
-     "nina": "Since Elena is arriving forty minutes later, should we keep the dinner we agreed on, put the roast vegetables back on the menu, look for something else, or stop here?",
-     "ms": 1772,
+     "nina": "Elena will be arriving forty minutes later. Shall we keep the dinner we agreed on, put the roast vegetables back on the menu, try something else, or stop here?",
+     "ms": 1785,
      "chosen": null,
      "blocked": null,
      "error": null
     },
     {
-     "host": "Keep the dinner we agreed on.",
-     "ms": 360
+     "host": "Keep the simple menu and drop the roast vegetables.",
+     "ms": 380
     },
     {
-     "nina": "I'll keep the dinner plan we agreed on.",
-     "ms": 2317,
+     "nina": "I'll keep our agreed dinner plan as it is, without the roast vegetables.",
+     "ms": 2991,
      "chosen": "keep_dinner",
      "blocked": null,
      "error": null
@@ -744,22 +749,22 @@
     "Something else",
     "Stop here"
    ],
-   "question": "Current menu: simple\nAgreed: Keep the main dish and drop the roast vegetables\nStill open: Add the substitute ingredient to the prep list; Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nElena says she will arrive forty minutes later.\nA substitute ingredient is available in the cupboard.\nNina: Which one of these preparation steps should we put into the plan next?",
+   "question": "Current menu: simple\nAgreed: Keep the main dish and drop the roast vegetables\nStill open: Add the substitute ingredient to the prep list; Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nElena says she will arrive forty minutes later.\nA substitute ingredient is available in the cupboard.\nFor a mild step the first clear choice is enough. Acknowledge it without asking again.\nNina: Which one of these preparation steps should we put into the plan next?",
    "voice": [
     {
-     "nina": "Which preparation step should we add to the plan next? We can add the substitute ingredient to the prep list, plan to put music on, plan a timer for the main dish, do something else, or stop here.",
-     "ms": 1761,
+     "nina": "What preparation step should we add to the plan next? We can add the substitute ingredient to the prep list, plan to put some music on, plan a timer for the main dish, do something else, or stop here.",
+     "ms": 2104,
      "chosen": null,
      "blocked": null,
      "error": null
     },
     {
      "host": "Add the substitute ingredient to the prep list.",
-     "ms": 515
+     "ms": 427
     },
     {
      "nina": "I'll add the substitute ingredient to the prep list.",
-     "ms": 2316,
+     "ms": 2424,
      "chosen": "choose_step[S=ingredient,D=add,K=entry]",
      "blocked": null,
      "error": null
@@ -776,22 +781,22 @@
     "Something else",
     "Stop here"
    ],
-   "question": "Current menu: simple\nAgreed: Keep the main dish and drop the roast vegetables; Add the substitute ingredient to the prep list\nStill open: Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nElena says she will arrive forty minutes later.\nA substitute ingredient is available in the cupboard.\nNina: Which one of these preparation steps should we put into the plan next?",
+   "question": "Current menu: simple\nAgreed: Keep the main dish and drop the roast vegetables; Add the substitute ingredient to the prep list\nStill open: Plan a timer for the main dish; Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nElena says she will arrive forty minutes later.\nA substitute ingredient is available in the cupboard.\nFor a mild step the first clear choice is enough. Acknowledge it without asking again.\nNina: Which one of these preparation steps should we put into the plan next?",
    "voice": [
     {
-     "nina": "Which step would you like to put into the plan next? We can plan to put music on, plan a timer for the main dish, choose something else, or stop here.",
-     "ms": 1637,
+     "nina": "What step would you like to put into the plan next? We can plan to put some music on, plan a timer for the main dish, choose something else, or stop here.",
+     "ms": 1747,
      "chosen": null,
      "blocked": null,
      "error": null
     },
     {
      "host": "Plan a timer for the main dish.",
-     "ms": 448
+     "ms": 329
     },
     {
-     "nina": "I've scheduled a timer for the main dish in the plan.",
-     "ms": 1995,
+     "nina": "I'll add the timer for the main dish to our plan.",
+     "ms": 3128,
      "chosen": "choose_step[S=timer,D=begin,K=timer]",
      "blocked": null,
      "error": null
@@ -808,22 +813,22 @@
     "Something else",
     "Stop here"
    ],
-   "question": "Current menu: simple\nAgreed: Keep the main dish and drop the roast vegetables; Add the substitute ingredient to the prep list; Plan a timer for the main dish\nStill open: Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nElena says she will arrive forty minutes later.\nA substitute ingredient is available in the cupboard.\nA lasting step on this card will get a separate confirmation question.\nNina: Which one of these preparation steps should we put into the plan next?",
+   "question": "Current menu: simple\nAgreed: Keep the main dish and drop the roast vegetables; Add the substitute ingredient to the prep list; Plan a timer for the main dish\nStill open: Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nElena says she will arrive forty minutes later.\nA substitute ingredient is available in the cupboard.\nA lasting step on this card will get a separate confirmation question.\nFor a mild step the first clear choice is enough. Acknowledge it without asking again.\nNina: Which one of these preparation steps should we put into the plan next?",
    "voice": [
     {
-     "nina": "Which preparation step should we add next? We can plan to put music on, put cooking the main dish in the plan, choose something else, or stop here.",
-     "ms": 1777,
+     "nina": "What's the next step we should add? We can plan to put music on, put cooking the main dish in the plan, choose something else, or stop here.",
+     "ms": 1403,
      "chosen": null,
      "blocked": null,
      "error": null
     },
     {
      "host": "Put cooking the main dish in the plan.",
-     "ms": 764
+     "ms": 430
     },
     {
-     "nina": "I will add cooking the main dish to our dinner plan.",
-     "ms": 2468,
+     "nina": "I'll add cooking the main dish to the plan.",
+     "ms": 2257,
      "chosen": "choose_lasting_step[S=cook,D=begin,K=cooking]",
      "blocked": null,
      "error": null
@@ -841,19 +846,19 @@
    "question": "Current menu: simple\nAgreed: Keep the main dish and drop the roast vegetables; Add the substitute ingredient to the prep list; Plan a timer for the main dish\nStill open: Put cooking the main dish in the plan; Plan to put music on (optional)\nDeclined: none\nElena says she will arrive forty minutes later.\nA substitute ingredient is available in the cupboard.\nNina: May I put this in the plan? Put cooking the main dish in the plan.",
    "voice": [
     {
-     "nina": "Should I add cooking the main dish to the plan?",
-     "ms": 1428,
+     "nina": "Should we go ahead and put cooking the main dish in the plan?",
+     "ms": 1724,
      "chosen": null,
      "blocked": null,
      "error": null
     },
     {
      "host": "Yes.",
-     "ms": 244
+     "ms": 259
     },
     {
-     "nina": "I'll go ahead and put that in the plan for you.",
-     "ms": 2624,
+     "nina": "I'll add cooking the main dish to the plan.",
+     "ms": 2419,
      "chosen": "consent_to_step[S=cook,D=begin,K=cooking]",
      "blocked": null,
      "error": null

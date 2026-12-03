@@ -95,8 +95,8 @@ class Person:
                   ' Answer what Nina just said in one short spoken sentence, in your own words, as people talk at '
                   'home. Do not repeat her phrasing. Output only your words.')
         if context:
-            system += ('\nThe current card and the draft plan you can see follow. Reply to this card alone. '
-                       'Use an offered choice, and keep later decisions for their own cards. '
+            system += ('\nHere is the draft plan you can see. Reply to the current question in your own words. '
+                       'Choose just one step, and leave later decisions for their own cards. '
                        'When asked to confirm a step, make your yes or no clear.\n' + '\n'.join(context))
         body = {'model': self.model, 'stream': False, 'options': {'temperature': 0, 'seed': 1}, 'think': 'low',
                 'messages': [{'role': 'system', 'content': system}] + self.heard[-6:]}
@@ -127,7 +127,7 @@ def converse(voice, person, card, home, turns=3, share_context=False):
         return None, talk, told
     public = []
     if share_context:
-        public = [*card['context'], card['question'], 'Options: ' + ' | '.join(o['words'] for o in card['options'])]
+        public = card['context']
     for _ in range(turns):
         if not r.get('say') or r.get('error'):
             break

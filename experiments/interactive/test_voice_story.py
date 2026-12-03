@@ -44,8 +44,8 @@ def test_turn_limit_passes_public_card_context_and_keeps_answer_open():
             'question': 'Shall we keep it?', 'options': [{'id': 'internal-yes', 'words': 'Keep it'}]}
     heard = []
 
-    def reply(said, context):
-        assert context == [*card['context'], card['question'], 'Options: Keep it']
+    def reply(said, context, card):
+        assert card and context == ['Current menu: simple', 'Agreed: main dish']
         heard.append(said)
         return 'I am still deciding.', 10
 
