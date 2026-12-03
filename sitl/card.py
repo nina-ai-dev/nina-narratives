@@ -4,10 +4,9 @@ A raw event menu is unfair to a person: what the choice is about stays outside. 
   context   the state the choice is about, in words (the facts the REPL's `state` would show, filtered)
   question  what Nina asks
   options   one per enabled event, in words; the event name stays the answer's key
-Without a model the words are the rules' own %% sentences. With a small model (ollama, e.g. gpt-oss:20b) the card is
-reworded in Nina's voice; the model may only word it: its answer is checked to hold exactly the menu's options
-(no option added, none dropped), else the plain card is used. Deployment would carry the card through the voice
-model (Gemini Live) and bring the answer back as an utterance; the SITL's person answers it directly.
+The options always use the rules' own words so that each label describes the event it selects. A small model
+(e.g. gpt-oss:20b via Ollama) can reword the question. Deployment would carry the card through the voice model
+(Gemini Live) and bring the answer back as an utterance. The SITL's person answers it directly.
 """
 import json
 import re
@@ -60,14 +59,13 @@ def plain(menu, D=None):
 
 
 def reworded(menu, model, persona=None, timeout=120):
-    """The plain card, reworded by a small model; refused unless it keeps exactly the options' ids."""
+    """Reword the question and keep the rule-generated choices."""
     card = plain(menu)
     system = ('You are Nina, a warm, concise home companion who lives with the person. From the facts, say in one short '
-              'sentence what you noticed and why, then ask which of the options they would like. Word each option as a '
-              'short phrase you would say aloud (e.g. "open the windows for some cool air"). You may not add, drop or '
-              'change the meaning of any option. Answer with JSON only: '
-              '{"question": "...", "options": [{"id": "<the id given>", "words": "..."}]}.\n' + (persona or ''))
-    user = json.dumps({'facts': card['context'], 'options': [{'id': o['id'], 'meaning': o['words']} for o in card['options']]})
+              'sentence what you noticed and why, then ask which option they would like. '
+              'The options are shown separately in the rules’ words. Answer with JSON only: '
+              '{"question": "..."}.\n' + (persona or ''))
+    user = json.dumps({'facts': card['context'], 'options': [o['words'] for o in card['options']]})
     body = {'model': model, 'stream': False, 'format': 'json', 'options': {'temperature': 0, 'seed': 1}, 'think': 'low',
             'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}]}
     t = time.time()
@@ -78,13 +76,10 @@ def reworded(menu, model, persona=None, timeout=120):
             got = json.loads(json.load(r)['message']['content'])
     except Exception as e:                   # no model, no JSON: the plain card stands
         return dict(card, refused='model: %s' % str(e)[:80])
-    ids = [o['id'] for o in card['options']]
-    if sorted(o.get('id') for o in got.get('options') or []) != sorted(ids) or not got.get('question'):
-        return dict(card, refused='the model changed the options')
-    words = {o['id']: o.get('words') or o['id'] for o in got['options']}
-    return {'context': card['context'], 'question': got['question'],
-            'options': [dict(o, words=words[o['id']]) for o in card['options']],
-            'by': model, 'ms': int((time.time() - t) * 1000)}
+    question = got.get('question') if isinstance(got, dict) else None
+    if not isinstance(question, str) or not question.strip():
+        return dict(card, refused='the model did not return a question')
+    return dict(card, question=question.strip(), by=model, ms=int((time.time() - t) * 1000))
 
 
 def show(card):
