@@ -1,0 +1,69 @@
+# The dialogue contract (decided 2026-12-03): one interpreter, one submission point, one authority
+
+The maintainer approved the split of `REVIEW.md` (main question):
+
+- **Gemini Live** owns the spoken turn and is the **only** interpreter of what the person says. Flash plays it in
+  the text SITL.
+- **pi-core** owns the continuity between turns. One side plugin, the **dialogue gate**, receives the interpreter's
+  proposals, then correlates, dedupes, records and submits each one once.
+- **The Metis director** owns the authority to act.
+
+This contract is shared by the SITL (`sitl/`, Codex) and nina-live (the controller), so that the same disputed
+cases can be replayed in both.
+
+## Records
+
+```
+Turn      {id, session, speaker: {id | null, evidence: voice|face|name|unknown}, words, at,
+           heard: [{card, generation, delivered: full | partial | none}]}
+          what Live actually delivered before the person spoke; Live owns the floor and reports it
+
+Card      {card, generation, addressees: [person], kind: choice | confirm, options: [{id, meaning}],
+           premises: [world event refs], state: [...]}
+          a generation is immutable; any change publishes a new generation, and the old one is retired
+
+Proposal  {turn, kind: answer | request | wait | none,
+           card, generation, option,                 # kind answer
+           tool, args,                               # kind request (a home card verb, or delegate)
+           evidence: "<quote from words>",           # the words that carry this meaning; must occur in Turn.words
+           also: ["<other step or option the words mention>"]}
+          made by the interpreter (a tool call: choose, a card verb, tell_home); never by anyone else
+
+Verdict   {proposal, outcome: committed | clarify | rejected | duplicate, reason}
+          returned to the interpreter as the tool's result; recorded in the world
+```
+
+## The dialogue gate: checks, in order
+
+1. **Turn.** The proposal names a known turn of this session, and the turn is the person's. A run started by news, a
+   card or a withdrawal has no turn and cannot request or answer: `rejected: no person's turn`.
+2. **Evidence.** `evidence` occurs in the turn's words. A request whose evidence names a different deed from its tool
+   is `rejected: not what was said`. This catches the unasked `MOMENT casual`.
+3. **Card** (answers):
+   - the generation is open, was delivered (`full`) in this turn or an earlier one, and its premises still hold in
+     the settled world. Otherwise: `rejected: stale` (withdrawn or superseded) or `clarify: not heard`
+     (`partial`/`none`);
+   - the speaker is among the addressees, with a resolved role. An unknown speaker gets an unresolved role, never
+     the owner's: `clarify: who is answering`.
+4. **Referent.** If `also` names another step or option, the answer is ambiguous: `clarify: which step`, and the card
+   stays open. This catches dinner turn 2, "Yes, add the substitute ingredient…".
+5. **Once.** `(turn, card, generation)` answers once, and `(turn, tool, args)` requests once. A repeat is
+   `duplicate`. This covers a reconnect that delivers the same reply twice.
+6. **Record and submit.** The interpretation goes into the semantic world as a sourced claim (`claim(turn, by:
+   model, interpretation)`). Then exactly one submission goes to the director: an answer becomes the reading
+   `chosen(...)` for that generation, and a request becomes an intent with `origin: voice` and the speaker's
+   resolved role. The director's verdict (agency) decides what happens, and the gate never does.
+
+The gate holds no policy about deeds: mild or lasting, consent, office approval all belong to agency. It only
+establishes **who said what, in answer to which question, once**.
+
+## The three disputes every implementation must replay (each leaves the deed uncommitted)
+
+| case | turn | expected |
+|---|---|---|
+| wrong-step yes | "Yes, add the substitute ingredient to the prep list.", answering "drop the vegetables?" | `clarify: which step`; the drop stays open |
+| unasked deed | "fresh air sounds perfect" → `choose(airing)` plus a temperament `MOMENT casual` | airing committed; `MOMENT` `rejected: not what was said` |
+| guest answers the owner's card | a guest says "yes" to a card addressed to the owner | `clarify: who is answering` (or rejected by addressee); nothing committed |
+
+And two more for the Live trial: a reply given before the question finished (`partial`) gets `clarify: not heard`,
+and the same reply delivered twice after a reconnect gets one `committed` and one `duplicate`.
