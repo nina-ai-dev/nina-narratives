@@ -261,8 +261,13 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
         runtime = 'replay' if card_answers is not None else sc.get('runtime') or (
             'interactive' if sc.get('interactive') or sc.get('voice') else 'isolated')
         show = ('at', 'became', 'level_is', 'part', 'because', 'alert', 'going', 'why', 'remedy_active')
-        ports, bound = I.bind(runtime, decls, lambda member, stages, rules: I.Port(
-            member, live.agents.agents[member].repl, stages, show=show, choices=rules))
+        def attach(member, stages, rules, mode):
+            if mode == 'async':
+                p = I.AsyncPort(member, live, stages, show=show + ('offer_cause',), choices=rules)
+                p.bind()
+                return p
+            return I.Port(member, live.agents.agents[member].repl, stages, show=show, choices=rules)
+        ports, bound = I.bind(runtime, decls, attach)
         for rec in bound:
             log.write(json.dumps(dict(rec, k=0), sort_keys=True) + '\n')
         voice = speaker = None                         # EXPERIMENTAL: the voice loop (sitl/voice_loop.py)
@@ -272,7 +277,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
             vc = sc['voice']
             voice = V.Voice(vc.get('model'))
             name, t0 = next(iter((truth.get('people') or {}).items()))
-            speaker = V.Person(name, t0.get('persona', ''), vc.get('person_model', 'gpt-oss:20b'))
+            speaker = V.Person(name, t0.get('persona', ''), vc.get('person_model', 'gpt-oss:20b'), t0.get('lines') or ())
             voice.cards(V.card_specs(ws, [n for n in names if n != comp['direct']], mans))
         def passed_on(r, at, person):
             """What her voice passed to the home: a card's call (an intent, mapped by the card) or bare words."""
@@ -316,6 +321,13 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                             passed_on(r, t + beat_s, ev.get('person'))
                             if r.get('chosen'):
                                 for port in ports.values():
+                                    if getattr(port, 'mode', 'hold') == 'async':
+                                        o = tuple(r['chosen'].split(','))
+                                        for cid, c in list(port.cards.items()):
+                                            if o in c['options']:
+                                                port.choose(cid, o)
+                                                rec['card'] = cid
+                                        continue
                                     if port.menu is not None and port.answer is None and \
                                             r['chosen'] in [n for n, _ in port.menu['options']]:
                                         port.answer_with(r['chosen'])
@@ -467,6 +479,33 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                 if onto:
                     onto.after(k, counts_of)
                 for member, port in sorted(ports.items()):    # a held menu becomes a card; its answer fires next beat
+                    if getattr(port, 'mode', 'hold') == 'async':  # offered, not held: cards come and go with the offers
+                        for cid, cause in port.withdrawn():
+                            rec = {'card_withdrawn': cid, 'cause': list(cause), 'k': k, 'member': member}
+                            if voice is not None:
+                                r = voice.withdraw('%s is no longer %s here' % cause)
+                                rec.update(nina=r.get('say'), ms=r.get('ms'))
+                            log.write(json.dumps(rec, sort_keys=True) + '\n')
+                        for oc in port.new_cards():
+                            c = {'id': oc['id'], 'context': [CARD.fact(a) for a in oc['state']],
+                                 'question': 'There is something I could do about it. Which would you like?',
+                                 'options': [{'id': '%s,%s' % o, 'words': '%s the %s' % (o[0], o[1].replace('_', ' '))}
+                                             for o in oc['options']]}
+                            rec = {'card': c, 'k': k, 'member': member, 'mode': 'async', 'cause': oc['cause']}
+                            if voice is not None:
+                                chosen, talk, told = V.converse(voice, speaker, c, c['context'],
+                                                                turns=int(sc['voice'].get('turns', 3)))
+                                rec.update(voice=talk, told=told, answer=chosen, answered_by=speaker.name)
+                                passed_on({'calls': [{x: v for x, v in w.items() if x != 'card'} for w in told if isinstance(w, dict)],
+                                           'told': [w for w in told if isinstance(w, str)]}, t + beat_s, speaker.name)
+                            else:
+                                who = next(iter(people.values()), None)
+                                chosen = (who.picks('%d:%s' % (k, member), c['options']) if who else c['options'][0])['id']
+                                rec.update(answer=chosen, answered_by=who.name if who else 'first')
+                            if chosen:
+                                port.choose(oc['id'], tuple(chosen.split(',')))
+                            log.write(json.dumps(rec, sort_keys=True) + '\n')
+                        continue
                     if port.menu is not None and port.answer is None:
                         sig = (member, tuple(n for n, _ in port.menu['options']), tuple(port.menu['state']))
                         if voice is not None and card_answers is None:
@@ -513,7 +552,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                     told_now, news[:] = list(news), []
                     r = voice.news('; '.join(told_now))
                     rec = {'voice_news': told_now, 'k': k, 'nina': r.get('say'), 'ms': r.get('ms'), 'error': r.get('error')}
-                    if r.get('say'):                          # the person may answer her, with a new wish
+                    if (r.get('say') or '').rstrip().endswith('?'):   # she asked: the person answers, maybe with a wish
                         words, ms = speaker.reply(r['say'])
                         r2 = voice.hear(words)
                         rec.update(person=words, person_ms=ms, nina2=r2.get('say'), told=r2.get('told'),

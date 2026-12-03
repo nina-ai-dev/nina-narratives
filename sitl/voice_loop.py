@@ -33,6 +33,9 @@ class Voice:
     def hear(self, text):
         return self._ask({'op': 'hear', 'text': text})
 
+    def withdraw(self, why):
+        return self._ask({'op': 'withdraw', 'text': why})
+
     def news(self, text):
         return self._ask({'op': 'news', 'text': text})
 
@@ -69,11 +72,16 @@ def card_specs(workspace, members, manifests):
 class Person:
     """The scenario's person, played by a local model (ollama) from their `persona`; deterministic (temperature 0)."""
 
-    def __init__(self, name, persona, model='gpt-oss:20b'):
+    def __init__(self, name, persona, model='gpt-oss:20b', lines=()):
         self.name, self.persona, self.model, self.heard = name, persona, model, []
+        self.lines = list(lines)             # a test's scripted words, said first (in order), before the model plays
 
-    def reply(self, said, context=()):
+    def reply(self, said, context=(), card=False):
         self.heard.append({'role': 'user', 'content': said})
+        if self.lines and card:              # the scripted words answer a card, never small talk
+            text = self.lines.pop(0)
+            self.heard.append({'role': 'assistant', 'content': text})
+            return text, 0
         system = ('You play a person at home, talking with Nina, the home companion. ' + self.persona +
                   ' Answer what Nina just said in one short spoken sentence, in your own words, as people talk at '
                   'home. Do not repeat her phrasing. Output only your words.')
@@ -114,7 +122,8 @@ def converse(voice, person, card, home, turns=3, share_context=False):
     for _ in range(turns):
         if not r.get('say') or r.get('error'):
             break
-        words, ms = (person.reply(r['say'], context=public) if share_context else person.reply(r['say']))
+        words, ms = (person.reply(r['say'], context=public, card=True) if share_context
+                     else person.reply(r['say'], card=True))
         talk.append({person.name: words, 'ms': ms})
         r = voice.hear(words)
         record(r)

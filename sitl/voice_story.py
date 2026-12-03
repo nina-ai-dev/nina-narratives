@@ -22,7 +22,8 @@ def story(path, title):
             out.append('- beat %d. *Her ontology proposes* **%s %s** (%s).' % (r['k'], r['deed'], r['class'], r.get('acted')))
         elif 'card' in r and 'voice' in r:
             c = r['card']
-            out.append('- beat %d. **A choice is held** (card `%s`)' % (r['k'], c.get('id')))
+            out.append('- beat %d. **%s** (card `%s`)' % (r['k'], 'A choice is offered; the director goes on' if r.get('mode') == 'async'
+                       else 'A choice is held', c.get('id')))
             out.append('  - *what it is about:* ' + '; '.join(c['context']))
             out.append('  - *options from her rules:* ' + ' | '.join(o['words'] for o in c['options']))
             for turn in r['voice']:
@@ -39,10 +40,15 @@ def story(path, title):
             if r.get('told'):
                 out.append('  - *passed to the home for the next beat:* ' + '; '.join('"%s"' % w for w in r['told']))
             if not r.get('answer'):
-                out.append('  - *no answer: the choice stays held*')
+                out.append('  - *no answer: the card stays open*' if r.get('mode') == 'async' else '  - *no answer: the choice stays held*')
+        elif 'card_withdrawn' in r:
+            out.append('- beat %d. *Her rules withdraw the offer* (card `%s`): %s is no longer %s.' % (
+                r['k'], r['card_withdrawn'], r['cause'][0], r['cause'][1]))
+            if r.get('nina'):
+                out.append('  - **Nina:** "%s"' % r['nina'])
         elif 'speak' in r:
             out.append('- beat %d. **Host (to Nina):** "%s"' % (r['k'], r['speak']))
-            out.append('  - **Nina:** "%s"%s' % (r.get('nina'), ('  → *chose* `%s`' % r['chosen']) if r.get('chosen') else ''))
+            out.append('  - **Nina:** "%s"%s' % (r.get('nina'), ('  → *chose* `%s`%s' % (r['chosen'], (' on the open card `%s`' % r['card']) if r.get('card') else '')) if r.get('chosen') else ''))
             if r.get('told'):
                 out.append('  - *passed to the home for the next beat:* ' + '; '.join('"%s"' % w for w in r['told']))
             for c in r.get('calls') or []:

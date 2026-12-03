@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WORDS = {  # the context's facts, in words
     'at': '{0} is going on {1}', 'became': '{0} became {2} {1}', 'level_is': '{0} is {2} {1}', 'part': 'it is {0}',
     'because': 'the {0} makes {1} {2}', 'going': '{0} goes on', 'on': '{0} goes on', 'alert': 'the {0} must not be left: {1} is {2}',
-    'why': '{0} is {1} here', 'cause': 'the {2} makes {0} {1} {3}', 'remedy_active': 'the {3} makes {1} {2} {4}',
+    'why': '{0} is {1} here', 'offer_cause': 'what I offer is for {0} being {1}', 'cause': 'the {2} makes {0} {1} {3}', 'remedy_active': 'the {3} makes {1} {2} {4}',
 }
 
 

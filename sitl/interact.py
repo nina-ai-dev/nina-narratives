@@ -47,7 +47,8 @@ def declared(workspace, member):
     d = yaml.safe_load(f.read_text()) or {}
     if d.get('port') != 'choice':
         raise ValueError('%s: choices.yaml declares port %r, not choice' % (member, d.get('port')))
-    return {st: {'rules': list(x.get('rules') or []), 'when_isolated': x.get('when_isolated', 'sample')}
+    return {st: {'rules': list(x.get('rules') or []), 'when_isolated': x.get('when_isolated', 'sample'),
+                 'mode': x.get('mode', 'hold')}
             for st, x in (d.get('stages') or {}).items()}
 
 
@@ -59,8 +60,9 @@ def bind(runtime, decls, attach):
     ports, recs = {}, []
     for member, d in sorted(decls.items()):
         if 'choice' in RUNTIMES[runtime]:
-            ports[member] = attach(member, list(d), sorted({r for x in d.values() for r in x['rules']}))
-            recs.append({'choice_port': 'bound', 'member': member, 'stages': sorted(d), 'runtime': runtime})
+            mode = 'async' if any(x.get('mode') == 'async' for x in d.values()) else 'hold'
+            ports[member] = attach(member, list(d), sorted({r for x in d.values() for r in x['rules']}), mode)
+            recs.append({'choice_port': 'bound', 'member': member, 'stages': sorted(d), 'runtime': runtime, 'mode': mode})
             continue
         refuse = sorted(st for st, x in d.items() if x['when_isolated'] == 'refuse')
         if refuse:
@@ -121,3 +123,89 @@ class Port:
         if self.menu is None or name not in [o for o, _ in self.menu['options']]:
             raise ValueError('not an option of the published menu: %s' % name)
         self.answer = name
+
+
+class AsyncPort:
+    """The choice left to a person without holding (experiments/interactive/async/offer.llp). The port masks the
+    stage's choice rules, so the program OFFERS each way (offered(E, K), offer_cause(Q, L)) and goes on. The host turns
+    new offers into a card, asserts chosen(E, K) when the person answers, and closes a card whose cause the program
+    WITHDREW (withdrawn(Q, L)). Nothing is fired on the person's behalf; the answer is a reading, as consent is."""
+
+    mode = 'async'
+
+    def __init__(self, member, live, stages, show=None, choices=('choose_remedy',)):
+        self.member, self.live, self.stages, self.choices = member, live, set(stages), set(choices)
+        self.repl = live.agents.agents[member].repl
+        self.show = show or ()
+        self.cards = {}                       # id -> {'options': [(deed, class)], 'cause': (Q, L), 'state': [...]}
+        self.carded = set()                   # offered atoms already on a card
+        self.n = 0
+        self._candidates = self.repl._candidates
+        self.repl._candidates = self.candidates
+        self.menu = self.answer = None        # (the hold port's interface: never held)
+
+    def candidates(self):
+        ws = self._candidates()
+        if self.repl.stage not in self.stages:
+            return ws
+        return [(i, w) for i, w in ws if not (self.repl.events_tbl[i][0] == 'clause'
+                and self.repl.events_tbl[i][2].name.split('[', 1)[0] in self.choices)]
+
+    def bind(self):
+        self.live.take(self.member, ['+person_chooses 1'], by='world')
+
+    def _atoms(self, pred):
+        out = []
+        for a, n in self.repl.counts.items():
+            if n > 0 and a.startswith(pred + '('):
+                out += [tuple(x.strip() for x in a[len(pred) + 1:-1].split(','))] * n
+        return out
+
+    def new_cards(self):
+        """The offers not yet on a card, grouped by their cause -> [card]."""
+        offers = [o for o in sorted(set(self._atoms('offered'))) if o not in self.carded]
+        if not offers:
+            return []
+        causes = sorted(set(self._atoms('offer_cause')) - {c['cause'] for c in self.cards.values()})
+        cause = causes[0] if causes else None
+        self.n += 1
+        cid = 'offer-%d' % self.n
+        state = sorted(a for a, n in self.repl.counts.items() if n > 0 and a.split('(')[0] in self.show)
+        self.cards[cid] = {'options': offers, 'cause': cause, 'state': state}
+        self.carded |= set(offers)
+        return [dict(self.cards[cid], id=cid)]
+
+    def withdrawn(self):
+        """The cards whose cause the program withdrew -> [(id, cause)]; their offers are taken back."""
+        out = []
+        for q, l in sorted(set(self._atoms('withdrawn'))):
+            back = ['-withdrawn(%s,%s) %d' % (q, l, self._atoms('withdrawn').count((q, l)))]
+            for cid, c in list(self.cards.items()):
+                if c['cause'] == (q, l):
+                    back += self._close(cid)
+                    out.append((cid, (q, l)))
+            self.live.take(self.member, back, by='world')
+        return out
+
+    def _close(self, cid):
+        c = self.cards.pop(cid)
+        have = self._atoms('offered')
+        back = ['-offered(%s,%s) 1' % o for o in c['options'] if o in have]
+        if c['cause'] and c['cause'] in self._atoms('offer_cause'):
+            back.append('-offer_cause(%s,%s) %d' % (c['cause'][0], c['cause'][1],
+                                                    self._atoms('offer_cause').count(c['cause'])))
+        return back
+
+    def choose(self, cid, option):
+        """The person chose an option of the card: chosen(E, K) is asserted; the card's other offers are passed over."""
+        c = self.cards[cid]
+        e, k = option
+        if option not in c['options']:
+            raise ValueError('not an option of card %s: %s' % (cid, option))
+        rest = dict(c, options=[o for o in c['options'] if o != option])
+        self.cards[cid] = rest
+        back = self._close(cid)
+        self.live.take(self.member, ['+chosen(%s,%s) 1' % (e, k)] + back, by='world')
+
+    def decline(self, cid):
+        self.live.take(self.member, self._close(cid), by='world')

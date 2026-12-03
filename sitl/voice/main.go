@@ -82,7 +82,8 @@ and why, and offer the options (all of them, none added), each said as a person 
 air in" rather than "begin the airing"). You never decide a card yourself.
 
 When the person answers a card, call "choose" with the id of the option they meant. If they want to wait or decline,
-choose the option that means not now if there is one; if their answer is unclear, ask once more. If they say something
+choose the option that means not now if there is one; if their answer is unclear, ask once more. A person asking you
+to wait ("give me a minute", "hang on") is not a request for anything: leave the card open and call no tool. If they say something
 that is a new wish or request for the home (not an answer to the card), call the home's card for it (music, timers,
 the kitchen...) with the person's words; "tell_home" only when no card fits.
 
@@ -301,6 +302,12 @@ func main() {
 			text = r.Text
 		case "news":
 			text = "NEWS from the home (not said by the person): " + r.Text
+		case "withdraw":
+			v.mu.Lock()
+			v.open = nil
+			v.mu.Unlock()
+			text = "NEWS from the home (not said by the person): the decision you asked about is withdrawn, it no longer helps: " +
+				r.Text + ". If you asked the person and they have not answered, tell them in a few words."
 		default:
 			enc.Encode(out{Err: "unknown op " + r.Op})
 			continue
