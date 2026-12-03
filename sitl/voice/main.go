@@ -108,26 +108,28 @@ func user(text string) ai.UserMessage {
 	return ai.UserMessage{Content: ai.ContentList{ai.TextContent{Text: text}}, Timestamp: time.Now().UnixMilli()}
 }
 
-func textOf(m agent.AgentMessage) string {
-	var cs ai.ContentList
+func assistantMessage(m agent.AgentMessage) *ai.AssistantMessage {
 	switch x := m.(type) {
 	case ai.AssistantMessage:
-		cs = x.Content
+		return &x
 	case *ai.AssistantMessage:
-		cs = x.Content
+		return x
 	default:
-		return ""
+		return nil
 	}
-	var b []string
-	for _, c := range cs {
+}
+
+func textOf(m *ai.AssistantMessage) string {
+	var lines []string
+	for _, c := range m.Content {
 		switch t := c.(type) {
 		case ai.TextContent:
-			b = append(b, t.Text)
+			lines = append(lines, t.Text)
 		case *ai.TextContent:
-			b = append(b, t.Text)
+			lines = append(lines, t.Text)
 		}
 	}
-	return strings.TrimSpace(strings.Join(b, " "))
+	return strings.TrimSpace(strings.Join(lines, " "))
 }
 
 func schema(js string) *ai.Schema {
@@ -253,6 +255,7 @@ func main() {
 		return verdict, err
 	}}
 	timeout := 45000
+	maxTokens := 1536 // Bound the provider credit reservation for a short spoken turn.
 	v.ag = agent.NewAgent(agent.AgentOptions{
 		InitialState: &agent.AgentState{SystemPrompt: system, Model: m, Tools: v.tools(), ThinkingLevel: "low"},
 		GetApiKey: func(p string) string {
@@ -262,6 +265,7 @@ func main() {
 			return os.Getenv(strings.ToUpper(p) + "_API_KEY")
 		},
 		TimeoutMs:    timeout,
+		MaxTokens:    &maxTokens,
 		SteeringMode: agent.QueueAll,
 		TransformContext: func(ctx context.Context, ms []agent.AgentMessage) []agent.AgentMessage {
 			return append([]agent.AgentMessage{user(v.homeNow())}, ms...)
@@ -269,16 +273,27 @@ func main() {
 		BeforeToolCall: v.beforeToolCall,
 	})
 	var said []string
+	var responseError string
 	v.ag.Subscribe(func(_ context.Context, e agent.AgentEvent) error {
 		if os.Getenv("VOICE_DEBUG") != "" {
 			b, _ := json.Marshal(e.Message)
 			fmt.Fprintf(os.Stderr, "ev %s %.3000s\n", e.Type, b)
 		}
 		if e.Type == agent.EvMessageEnd {
-			if t := textOf(e.Message); t != "" {
-				v.mu.Lock()
+			m := assistantMessage(e.Message)
+			if m == nil {
+				return nil
+			}
+			v.mu.Lock()
+			defer v.mu.Unlock()
+			if m.StopReason == ai.StopError || m.StopReason == ai.StopAborted {
+				responseError = m.ErrorMessage
+				if responseError == "" {
+					responseError = string(m.StopReason)
+				}
+			}
+			if t := textOf(m); t != "" {
 				said = append(said, t)
-				v.mu.Unlock()
 			}
 		}
 		return nil
@@ -343,7 +358,7 @@ func main() {
 			r.Op = "hear"
 		}
 		v.mu.Lock()
-		said, v.block = nil, nil
+		said, v.block, responseError = nil, nil, ""
 		v.turn = ""
 		if r.Op == "hear" {
 			v.turn = r.Turn
@@ -391,7 +406,7 @@ func main() {
 			v.ag.WaitForIdle()
 			cancel()
 			v.mu.Lock()
-			o := out{Say: strings.Join(said, " "), Blocked: v.block, Ms: time.Since(t0).Milliseconds()}
+			o := out{Say: strings.Join(said, " "), Blocked: v.block, Err: responseError, Ms: time.Since(t0).Milliseconds()}
 			v.mu.Unlock()
 			if err != nil {
 				o.Err = err.Error()
