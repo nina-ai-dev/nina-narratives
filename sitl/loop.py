@@ -252,12 +252,19 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
             hers.start_hour = float(sc.get('start_hour', 19))
             hers.outside = dict(sc.get('outside') or {})
         ports = {}                                     # EXPERIMENTAL: the interact port (sitl/interact.py)
-        if sc.get('interactive'):
-            import interact as I
-            import card as CARD
-            for member, stages in sc['interactive'].items():
-                ports[member] = I.Port(member, live.agents.agents[member].repl, stages,
-                                       show=('at', 'became', 'level_is', 'part', 'because', 'alert', 'going', 'why', 'remedy_active'))
+        import interact as I
+        import card as CARD
+        decls = {n: I.declared(ws, n) for n in names}
+        decls = {n: d for n, d in decls.items() if d}
+        for member, stages in (sc.get('interactive') or {}).items():  # the scenario may still name them (older runs)
+            decls.setdefault(member, {st: {'rules': ['choose_remedy'], 'when_isolated': 'sample'} for st in stages})
+        runtime = 'replay' if card_answers is not None else sc.get('runtime') or (
+            'interactive' if sc.get('interactive') or sc.get('voice') else 'isolated')
+        show = ('at', 'became', 'level_is', 'part', 'because', 'alert', 'going', 'why', 'remedy_active')
+        ports, bound = I.bind(runtime, decls, lambda member, stages, rules: I.Port(
+            member, live.agents.agents[member].repl, stages, show=show, choices=rules))
+        for rec in bound:
+            log.write(json.dumps(dict(rec, k=0), sort_keys=True) + '\n')
         voice = speaker = None                         # EXPERIMENTAL: the voice loop (sitl/voice_loop.py)
         news, asked = [], set()
         if sc.get('voice') and card_answers is None:

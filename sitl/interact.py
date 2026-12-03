@@ -33,6 +33,44 @@ def interactive_stages(program):
     return out
 
 
+# A runtime's ports: which a runtime can bind. The choice port needs a person the runtime can reach (a voice, a screen,
+# a simulated person); an isolated runtime (goldens, certification, a batch or unattended run) has none.
+RUNTIMES = {'interactive': {'choice'}, 'replay': {'choice'}, 'isolated': set()}
+
+
+def declared(workspace, member):
+    """A member's choice port declaration (<member>/choices.yaml): {stage: {rules, when_isolated}}, or {}."""
+    import yaml
+    f = Path(workspace) / member / 'choices.yaml'
+    if not f.exists():
+        return {}
+    d = yaml.safe_load(f.read_text()) or {}
+    if d.get('port') != 'choice':
+        raise ValueError('%s: choices.yaml declares port %r, not choice' % (member, d.get('port')))
+    return {st: {'rules': list(x.get('rules') or []), 'when_isolated': x.get('when_isolated', 'sample')}
+            for st, x in (d.get('stages') or {}).items()}
+
+
+def bind(runtime, decls, attach):
+    """Link the members' choice ports to a runtime -> (ports, records). An isolated runtime leaves a port unbound
+    (its stages are sampled, as Live does) unless a stage declares `when_isolated: refuse`: then it does not link."""
+    if runtime not in RUNTIMES:
+        raise ValueError('runtime %r: one of %s' % (runtime, sorted(RUNTIMES)))
+    ports, recs = {}, []
+    for member, d in sorted(decls.items()):
+        if 'choice' in RUNTIMES[runtime]:
+            ports[member] = attach(member, list(d), sorted({r for x in d.values() for r in x['rules']}))
+            recs.append({'choice_port': 'bound', 'member': member, 'stages': sorted(d), 'runtime': runtime})
+            continue
+        refuse = sorted(st for st, x in d.items() if x['when_isolated'] == 'refuse')
+        if refuse:
+            raise ValueError('link: %s declares choices %s that need a person, and this runtime (%s) cannot reach '
+                             'one' % (member, refuse, runtime))
+        recs.append({'choice_port': 'unbound', 'member': member, 'stages': sorted(d), 'runtime': runtime,
+                     'fallback': 'sample'})
+    return ports, recs
+
+
 class Port:
     def __init__(self, member, repl, stages, show=None, choices=('choose_remedy',)):
         self.member, self.repl, self.stages = member, repl, set(stages)
