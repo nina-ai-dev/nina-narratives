@@ -1,0 +1,43 @@
+# A hot kitchen, through Nina's voice (EXPERIMENTAL: the choice port + the voice loop on pi-core)
+
+- beat 1. **Host:** "let's cook the risotto"  → *intent:* `cmd(start)`
+- beat 1. *Her ontology on "begin cooking":* held nothing against → goes.
+- beat 1. *News to her voice:* begin cooking: goes
+  - **Nina:** "The kitchen is ready! Let's get started on that recipe."
+  - **Host:** "Great, let’s fire up the stove and start cooking!"
+  - **Nina:** "I've sent that to the kitchen. Let's get cooking!"
+- beat 2. **Host (through her voice's card call):** "{"domain": "kitchen", "intent": "COOK"}"  → *intent:* `cmd(start)`
+- beat 2. *Her ontology on "begin cooking":* held nothing against → goes.
+- beat 2. *News to her voice:* begin cooking: goes
+  - **Nina:** "The stove is heating up. What are we making today?"
+  - **Host:** "We’re whipping up a creamy mushroom risotto tonight."
+  - **Nina:** "Mm, mushroom risotto sounds delicious! I'll load up the recipe for us."
+- beat 3. **Host (through her voice's card call):** "{"domain": "kitchen", "intent": "COOK", "recipe": "creamy mushroom risotto"}"  → *intent:* `cmd(start)`
+- beat 3. *Her ontology on "begin cooking":* held nothing against → goes.
+- beat 3. *News to her voice:* begin cooking: goes
+  - **Nina:** "Alright, the kitchen is ready to guide us through the mushroom risotto. Let me know when you're ready for the first step!"
+  - **Host:** "Ready when you are—let’s start with the first step!"
+  - **Nina:** "First step, coming right up. Let's see what we need to do."
+- beat 4. **Host (through her voice's card call):** "{"domain": "kitchen", "intent": "NEXT"}"  → *intent:* `cmd(next)`
+- beat 11. *The world:* temperature became **high** here.
+- beat 11. **A choice is held** (card `k11:director`)
+  - *what it is about:* cooking goes on; temperature is low outside; it is evening; the cooking makes temperature high here; temperature is high here
+  - *options from her rules:* begin the airing | begin the cooling
+  - **Nina:** "It's getting a bit warm in here with the cooking. Since it's nice and cool outside tonight, would you like me to open things up to let some fresh air in, or should I turn on the cooling?"  *(2.0 s)*
+  - **Host:** "Let’s crack the windows open and let the cool night air in."  *(0.4 s)*
+  - **Nina:** "I'll get the airing started to let that cool night air in."  → *chose* `choose_remedy[E=begin,K=airing]`  *(3.3 s)*
+- beat 12. *Her ontology proposes* **begin airing** (her own: no card offers it).
+- beat 12. *News to her voice:* the airing was chosen, but no device in this home can begin it: a person would have to (e.g. by hand)
+  - **Nina:** "It looks like I can't open the windows automatically, so you'll just need to slide them open yourself to get that cool breeze going."
+  - **Host:** "Got it—I'll slide the windows open for that fresh breeze."
+  - **Nina:** "Perfect, that should help cool things down in here. Let me know when you're ready to move on to the next step of the risotto!"
+- beat 14. **Host (to Nina):** "Nina, could you put on some jazz while I stir this?"
+  - **Nina:** "Some smooth jazz coming right up to cook to!"
+  - *her voice calls the music card:* `{"genre": "jazz", "intent": "PLAY"}`
+- beat 15. **Host (through her voice's card call):** "{"domain": "music", "genre": "jazz", "intent": "PLAY"}"  → *intent:* `cmd_play(jazz)`
+- beat 15. *Her ontology on "begin music":* go → went.
+- beat 15. *News to her voice:* begin music: went
+  - **Nina:** "There we go, some jazz is playing. Happy cooking!"
+  - **Host:** "Thanks, Nina—happy cooking!"
+  - **Nina:** "You're welcome! Just say the word when you're ready for the next step."
+
