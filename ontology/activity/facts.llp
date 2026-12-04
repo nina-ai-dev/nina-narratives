@@ -1,5 +1,5 @@
 catalog onto_activity_facts 2.
-type deed {begin end pause resume raise lower add remove set tune open shut}.
+type deed {begin end pause resume raise lower add remove set tune open shut install revise arm disarm retire}.
 applies(begin, activity). applies(end, activity). applies(begin, function). applies(end, function).
 applies(pause, procedure). applies(resume, procedure). applies(pause, play). applies(resume, play).
 applies(raise, play). applies(lower, play). applies(raise, function). applies(lower, function).
@@ -27,3 +27,9 @@ type daypart {morning day evening night}.
 uses_up(cooking, food). uses_up(washing, cleaner). uses_up(cleaning, cleaner).
 precedes(cooking, meal). precedes(meal, cleaning).
 expects(night, rest).
+
+% The HA configuration server edits a standing plan. Arming its triggers is distinct from a run.
+% Applicability is descriptive. These deeds have no mild/lasting classification pending agency review.
+applies(install, automation_definition). applies(revise, automation_definition).
+applies(arm, automation_definition). applies(disarm, automation_definition).
+applies(retire, automation_definition).
