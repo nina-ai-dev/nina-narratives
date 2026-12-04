@@ -11,3 +11,7 @@ may(service, add).
 barred(service, begin). barred(service, end). barred(service, pause). barred(service, resume). barred(service, raise).
 barred(service, lower). barred(service, remove). barred(service, set). barred(service, tune). barred(service, open). barred(service, shut).
 barred(service, publish). barred(service, invite).
+% Configuration has no delegated or autonomous authority pending the plugin policy review.
+barred(guest, install). barred(guest, revise). barred(guest, arm). barred(guest, disarm). barred(guest, retire).
+barred(service, install). barred(service, revise). barred(service, arm). barred(service, disarm). barred(service, retire).
+barred(nina, install). barred(nina, revise). barred(nina, arm). barred(nina, disarm). barred(nina, retire).

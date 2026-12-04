@@ -3,7 +3,7 @@ catalog onto_classes_facts 1.
 type class {thing
   agent person group service
   place
-  object device opening window door lock supply food cleaner tool record plan appointment entry
+  object device opening window door lock supply food cleaner tool record plan appointment entry automation_definition
   occurrence activity function phenomenon
   procedure cooking washing cleaning
   gathering meeting meal
@@ -18,6 +18,7 @@ is_a(person, agent). is_a(group, agent). is_a(service, agent).
 is_a(device, object). is_a(opening, object). is_a(window, opening).
 % a door and a lock are not openings like a window: what they let in is people (the user, 2026-12-01)
 is_a(door, object). is_a(lock, object). is_a(supply, object). is_a(tool, object). is_a(record, object).
+is_a(automation_definition, plan).
 is_a(plan, record). is_a(appointment, plan). is_a(entry, record).
 is_a(activity, occurrence).      % somebody does it
 is_a(function, occurrence).      % something works (saref: a device's function)
