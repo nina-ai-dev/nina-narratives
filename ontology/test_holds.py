@@ -10,7 +10,9 @@ NEEDS_CONSENT = {('begin', 'cooking'), ('begin', 'procedure'), ('end', 'cleaning
            ('end', 'washing'), ('open', 'door'), ('open', 'lock'), ('remove', 'appointment'), ('remove', 'cleaner'),
            ('remove', 'entry'), ('remove', 'food'), ('remove', 'plan'), ('remove', 'record'), ('remove', 'supply'),
            ('set', 'plan'), ('set', 'appointment'),
-           ('publish', 'record'), ('publish', 'entry'), ('publish', 'plan'), ('publish', 'appointment')}
+           ('publish', 'record'), ('publish', 'entry'), ('publish', 'plan'), ('publish', 'appointment'),
+           # an automation definition is a plan (classes): a plan's lasting deeds ask for consent on it too
+           ('set', 'automation_definition'), ('remove', 'automation_definition'), ('publish', 'automation_definition')}
 
 
 def test_every_unchecked_lasting_deed_asks_for_consent():
