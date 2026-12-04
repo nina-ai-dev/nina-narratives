@@ -44,8 +44,11 @@ class Failed(Exception):
 class Program:
     """One program, from its own #init lines on; its state goes on from one beat to the next."""
 
-    def __init__(self, path):
+    def __init__(self, path, shared_root=None):
         self.path, self.state, self.atoms, self.makes = Path(path).resolve(), Counter(), None, {}
+        self.env = dict(os.environ, METIS_CATALOG=str(self.path.parent))
+        if shared_root is not None and not self.env.get('METIS_HOME'):
+            self.env['METIS_HOME'] = str(shared_root)
         for a, n in re.findall(r'^#init (.+?)(?: (\d+))?\s*(?:%.*)?$', self.path.read_text(), re.M):
             self.state[a.replace(' ', '')] += int(n or 1)
 
@@ -54,7 +57,7 @@ class Program:
         ever read it, and a step with it would pass and say nothing."""
         if self.atoms is None:
             r = subprocess.run([METISC, '--wire', str(self.path)], capture_output=True, text=True, timeout=60,
-                               env=dict(os.environ, METIS_CATALOG=str(self.path.parent)))
+                               env=self.env)
             lines = [x for x in r.stdout.splitlines() if x.startswith('E ')]
             for x in lines:   # E n n n NAME ; c atoms used ; o atoms made ; p atoms read
                 head, *parts = x.split(' ; ')
@@ -75,7 +78,7 @@ class Program:
                 f.writelines('#init %s %d\n' % (a, n) for a, n in sorted((self.state + Counter(atoms)).items()))
                 f.write('#steps 200\n#seeds 1\n')
             r = subprocess.run([METISC, '--run', case], capture_output=True, text=True, timeout=60,
-                               env=dict(os.environ, METIS_CATALOG=str(self.path.parent)))
+                               env=self.env)
         finally:
             os.unlink(case)
         t, f = re.search(r'^T 1 (.*)$', r.stdout, re.M), re.search(r'^F 1 (\S+) ?(.*)$', r.stdout, re.M)
@@ -104,9 +107,13 @@ def left(atom):
 
 class Joint:
     def __init__(self, folder):
-        self.folder = Path(folder).resolve()
+        folder = Path(folder).absolute()
+        self.folder = folder.resolve()
         self.b, self.intent = (bridges.words(self.folder / f) for f in ('bridge.yaml', 'intent.yaml'))
-        self.domain = Program(self.folder / bridges.words(self.folder / 'domain.yaml')['program'])
+        # A linked plugin includes ../shared and ../iface. In a separate
+        # worktree its own sibling links may point at a differently named checkout.
+        shared_root = folder.parent / 'shared' if folder.is_symlink() else None
+        self.domain = Program(self.folder / bridges.words(self.folder / 'domain.yaml')['program'], shared_root)
         self.onto = Program(HERE / 'sim' / 'world.llp')
         self.ends = self.intent.get('outcomes') or {}
         self.sent, self.fired = [], set()
