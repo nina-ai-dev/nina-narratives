@@ -62,6 +62,7 @@ echo "kitchen   $(tail -1 "$W/ktraces")  with the ontology: $(tail -1 "$W/joint"
 
 # 2. The composition and the semantic world, every scenario.
 (cd "$ROOT/sitl/semworld-step" && GOWORK=off go build -o semworld-step .)
+(cd "$ROOT/sitl/voice" && GOWORK=off go build -o voice .)   # the kitchen's voice scenarios (the voice loop's pi stand-in)
 set +e
 (cd "$ROOT" && "$METIS_PY" sitl/regress.py) > "$W/regress" 2>&1
 rc=$?
