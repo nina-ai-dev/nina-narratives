@@ -107,7 +107,7 @@ def edge_of(ev, edges, capabilities):
     return None
 
 
-def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, llm=None, answers=None, card_answers=None, voice_records=None, dialogue_tape=None):
+def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, llm=None, answers=None, card_answers=None, voice_records=None, dialogue_tape=None, recover_steering=True):
     sc = scenario if scenario is not None else yaml.safe_load(Path(scenario_path).read_text())
     base = Path(scenario_path).parent
     ws = (base / sc['workspace']).resolve()                     # the composition's directory
@@ -209,6 +209,8 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                   'scenario': sc, 'seed': seed, 'image': live.image.hash}
         if llm:
             header['llm'] = llm
+        if sc.get('voice') and recover_steering:
+            header['recover_steering'] = True
         log.write(json.dumps(header) + '\n')
         onto = None                                    # her ontology's feed (RUNTIME step 1): off unless the scenario says
         if sc.get('ontology'):
@@ -766,11 +768,14 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                                'chosen': r.get('chosen') or None, 'error': r.get('error'),
                                'landed': r.get('landed', 0), 'leftover': r.get('leftover', 0)}
                         c = running['card']
-                        if c is not None:
+                        if c is not None and not running['withdraw']:
                             turns = int(sc['voice'].get('turns', 3))
-                            if r.get('leftover'):
+                            empty = not (r.get('say') or '').strip()
+                            if r.get('leftover') or (recover_steering and (r.get('error') or empty)):
+                                why = ('the run ended before the card' if r.get('leftover') else
+                                       'the steered run produced no usable speech')
                                 chosen, talk, told = V.converse(voice, speaker, c, c['context'], turns=turns)
-                                rec.update(voice=talk, told2=told, chosen=chosen, card_after='the run ended before the card')
+                                rec.update(voice=talk, told2=told, chosen=chosen, card_after=why)
                             elif not rec['chosen']:
                                 chosen, talk, told = V.go_on(voice, speaker, r, turns=turns)
                                 rec.update(voice=talk, told2=told, chosen=chosen)
@@ -889,7 +894,8 @@ def replay(log_path):
         summary = run(ROOT / header['scenario_file'], header['seed'], out,
                       scenario=header['scenario'], storage=Path(tmp) / 'workspace', answers=recorded,
                       card_answers=None if dialogue_tape else recorded_cards,
-                      voice_records=None if dialogue_tape else voice_records, dialogue_tape=dialogue_tape)
+                      voice_records=None if dialogue_tape else voice_records, dialogue_tape=dialogue_tape,
+                      recover_steering=header.get('recover_steering', False))
         with (out / summary['run'] / 'events.jsonl').open() as reproduced:
             for idx, (left, right) in enumerate(zip_longest(original, reproduced), 1):
                 if left != right:
