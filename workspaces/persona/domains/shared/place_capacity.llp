@@ -1,0 +1,4 @@
+% Abstract premises state supplied by the active place binding.
+catalog place_capacity 1.
+type domain {timers music habits temperament escalate}.
+type scene {present absent quiet}.

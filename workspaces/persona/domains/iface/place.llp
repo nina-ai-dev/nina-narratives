@@ -1,0 +1,7 @@
+catalog place_iface 1.
+namespace place_iface produce (dyn).
+pred ask_timers : place_iface.
+pred ask_music : place_iface.
+pred ask_habits : place_iface.
+pred ask_temperament : place_iface.
+pred ask_escalate : place_iface.

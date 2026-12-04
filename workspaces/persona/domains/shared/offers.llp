@@ -1,1 +1,3 @@
-../../../../devices/shared/offers.llp
+% Genres available to the persona's music member. gx carries the listener's own words.
+catalog offers 1.
+type offer {jazz classical ambient lofi rock pop electronic news world gx}.

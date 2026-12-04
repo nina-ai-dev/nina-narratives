@@ -1,0 +1,5 @@
+# The persona's place contract
+
+The standalone image routes five intent signals, one for each of timers, music, habits, temperament and escalation. Its capacity declares these member names and three modes. A premises provider can project its own state onto the belief port `place_mode` with keys `present`, `absent` or `quiet`, and onto `place_mood` with one of the moods declared in the world interface. Omit readings for unknown state. The rules require a positive level to react. A timer can count down without premises, while an arrival reminder needs the world to report a different mode and then arrival. [Capacity](domains/shared/place_capacity.llp) · [Routing interface](domains/iface/place.llp) · [World readings](domains/shared/place_world.llp)
+
+The house keeps its own contract and its existing images. Its device slots, topology predicates and routing signals live in nina-ha-plugin. The catalog paths in devices and live resolve to those files through sibling-checkout links. The kitchen fixtures also exercise the house vocabulary. Choosing and loading a premises image in the deployed host belongs to the runtime binding.

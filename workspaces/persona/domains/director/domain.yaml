@@ -1,6 +1,5 @@
-# director — the home's director: a scene's wishes routed to the packages that carry them out
 display: the director
-line: "the director: a scene's wishes to the lights, the air and the media"
+line: "the director: routes a person's requests to the persona's cards"
 voice: line
 program: director.llp
 host: nina_world.host:director

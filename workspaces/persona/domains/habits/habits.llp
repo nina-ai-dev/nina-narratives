@@ -1,0 +1,41 @@
+% Habits: "again" and "the usual", in any domain (the user, 2026-11-24: "fuzzy matching on the last
+% use is just another domain: a cross-domain skill reusing the last intent"). The host keeps every
+% card call from the log (stream call) and, for a request, finds the call meant: "again" is the
+% most recent, "the usual" the most frequent at this time of day, the person's words narrowing
+% either (a fuzzy match over the calls' words). The composition declares which earlier intents may be repeated.
+% The call is answered at once (the host's finding comes a beat later), and what was found, or why
+% nothing is repeated, is the next line.
+catalog habits 1.
+provenance text "habits: again and the usual, in any domain, from the history of the person's requests" "2026-11-24".
+layers (dyn).
+stages (serve).
+include "../shared/place_world.llp".
+include "../iface/place.llp".   % the person's intent through the director (ask_habits)
+
+type habits_act {habits}.
+
+bwd repeatable(domain).
+bwd once(domain).
+include "../shared/again.llp".   % which domains: each composition says, for the domains it has
+
+pred cmd_repeat : place.          % "again" (the person's words: the payload)
+pred cmd_usual : place.           % "the usual"
+pred seeking : place.
+pred found(domain) : place.       % the host: the call meant is in this domain
+pred nothing : place.             % the host: no call matches
+pred replay(domain) : place.
+pred done(habits_act) : place.
+pred refused(habits_act) : place.
+
+stage serve {
+  %% Let me see what you did last.
+  repeat [dyn] : cmd_repeat -o seeking * done(habits).
+  %% Let me see what you usually do at this hour.
+  usual [dyn] : cmd_usual -o seeking * done(habits).
+  %% As before: {D}.
+  replay_it [dyn] : found(D) * seeking * $repeatable(D) -o replay(D).
+  %% I won't repeat that: it would put it on {D} twice.
+  replay_once [dyn] : found(D) * seeking * $once(D) -o ().
+  %% I don't know what you mean yet: you haven't asked me for it before.
+  replay_none [dyn] : nothing * seeking -o ().
+}

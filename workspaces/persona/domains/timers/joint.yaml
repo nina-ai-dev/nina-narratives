@@ -1,0 +1,38 @@
+# The timers and Nina's ontology together (ontology/joint.py says what a step is). What is expected is from the rules.
+# One slot is left free, so that which timer is taken is no choice. Nothing is noted (see bridge.yaml): going stays {}.
+steps:
+  - {say: "only one slot is free", world: ["-free(k2)", "-free(k3)", "-free(k4)", "-free(k5)", "-free(k6)"]}
+  - {say: "a guest may set a timer", ask: SET, as: guest, slots: {}, answer: go, rule: "set[T=k1]", ends: done, going: {}}
+  - {say: "no slot is free: the host says so", world: [+full]}
+  - {say: "so an alarm is refused", ask: ALARM, as: owner, slots: {}, answer: go, rule: set_full, ends: refused, going: {}}
+  - {say: "its time comes", world: ["-full", "+due(k1)"]}
+  - {say: "it rings with no request, and she is not told it ended", beat: true, rule: "ring[T=k1]", going: {}}
+  - {say: "a service is barred; the timers are never asked", ask: SET, as: service, slots: {}, answer: turned_away, rule: none, ends: none, going: {}}
+  - {say: "one that comes back", ask: REPEAT, as: owner, slots: {}, answer: go, rule: "every_set[T=k1]", ends: done, going: {}}
+  - {say: "its time comes", world: ["+due(k1)"]}
+  - {say: "it rings, and goes on", beat: true, rule: "ring_every[T=k1]", going: {}}
+  - {say: "a guest may cancel: the outcome is cancel_all's, and the cancel of each timer follows it", ask: CANCEL_ALL, as: guest, slots: {}, answer: go, rule: cancel_all, ends: done, going: {}}
+  - {say: "the host ends the clearing, and the slot is free again", world: [-clearing, "-free(k1)", "+free(k1)"]}
+  - {say: "a reminder for quiet time", ask: REMIND, as: owner, slots: {occasion: quiet}, answer: go, rule: "remind_set[S=quiet,T=k1]", ends: done, going: {}}
+  - {say: "what is set is a question: she is not asked", ask: QUERY, as: guest, slots: {}, answer: own, rule: query, ends: done, going: {}}
+  # one cancelled by its number, not all (the user, 2026-12-03: a "cancel the router timer" took the alarm too)
+  - {say: "one is set now: the host says so", world: ["-none_set", "+one_set(k1)"]}
+  - {say: "cancel, no number said: the only one set is cancelled", ask: CANCEL, as: owner, slots: {}, answer: go, rule: "cancel_only_reminder[T=k1,S=quiet]", ends: done, going: {}}
+  - {say: "the host says none is set", world: ["-one_set(k1)", "+none_set"]}
+  - {say: "a timer: the slot freed is the only one", ask: SET, as: owner, slots: {}, answer: go, rule: "set[T=k1]", ends: done, going: {}}
+  - {say: "another slot frees", world: ["+free(k2)"]}
+  - {say: "and another timer", ask: SET, as: owner, slots: {}, answer: go, rule: "set[T=k2]", ends: done, going: {}}
+  - {say: "the host says several", world: ["-none_set", "+several_set", "+free(k4)"]}
+  - {say: "cancel number two: only it", ask: CANCEL, as: owner, slots: {number: k2}, answer: go, rule: "cancel_one[T=k2]", ends: done, going: {}}
+  - {say: "cancel number four: no timer has it", ask: CANCEL, as: owner, slots: {number: k4}, answer: go, rule: "cancel_unset[T=k4]", ends: refused, going: {}}
+  - {say: "cancel, no number, several set: she asks which", ask: CANCEL, as: owner, slots: {}, answer: go, rule: cancel_which, ends: refused, going: {}}
+  - {say: "the host restores a countdown and the cancel arrives on its first beat", world: ["+held(k2)"]}
+  - {say: "number two is restored before the request can see a free slot", ask: CANCEL, as: owner, slots: {number: k2}, answer: go, rule: "cancel_one[T=k2]", ends: done, going: {}}
+  - {say: "the host restores a waiting reminder", world: ["+held_for(k4,quiet)"]}
+  - {say: "cancel the restored waiting reminder", ask: CANCEL, as: owner, slots: {number: k4}, answer: go, rule: "cancel_one_reminder[T=k4,S=quiet]", ends: done, going: {}}
+  - {say: "the premises reports presence and the quiet-time reminder becomes ready", world: ["+place_mode(yes,present)"]}
+  - {say: "set the reminder", ask: REMIND, as: owner, slots: {occasion: quiet}, answer: go, rule: "remind_set[S=quiet,T=k4]", ends: done, going: {}}
+  - {say: "cancel the ready reminder by number", ask: CANCEL, as: owner, slots: {number: k4}, answer: go, rule: "cancel_one_ready[T=k4,S=quiet]", ends: done, going: {}}
+  - {say: "the last timer rings before the numberless cancel is processed", world: ["-several_set", "+one_set(k1)", "+due(k1)"]}
+  - {say: "the only timer rings", beat: true, rule: "ring[T=k1]", going: {}}
+  - {say: "the old count must not leave the command pending", ask: CANCEL, as: owner, slots: {}, answer: go, rule: "cancel_only_gone[T=k1]", ends: refused, going: {}}

@@ -1,0 +1,131 @@
+% Timers: countdowns and alarms, periodic ones, and reminders for when the place changes its mode (nina-live,
+% 2026-11-24; docs/DOMAINS.md: time and reminders, release 0.1). The rules keep each timer's lifecycle; the
+% host (nina-live timers/) keeps what the program cannot: the minutes, the subject and the time, which come
+% with the call as its payload. A slot is taken by the rules (free → counting, repeating or waiting), so two
+% timers never share one. The time is the semantic world's: the host sets an entry in the world's schedule
+% (one-shot, or periodic: a cron spec, a period), the world fires it on its own clock (the redesign's W5) and
+% the host asserts due(T) once for each firing; it asserts full when no slot is free, and retracts what lasts
+% one beat. A reminder arms on a different place mode, then rings on its requested mode.
+catalog timers 1.
+provenance text "timers: countdowns at a word, and reminders for when the place changes mode" "2026-11-24".
+layers (dyn fallback).
+stages (serve).
+include "../shared/place_world.llp".
+include "../iface/place.llp".
+
+namespace timer_state produce (dyn fallback).
+
+type timer {k1 k2 k3 k4 k5 k6}.
+type timers_act {timers}.
+
+pred free(timer) : timer_state.
+pred counting(timer) : timer_state.
+pred repeating(timer) : timer_state.         % an alarm or a reminder that comes back (daily, on weekdays, every n minutes)
+pred waiting(timer, scene) : timer_state.   % a reminder for when the place goes to its S mode
+pred ready(timer, scene) : timer_state.     % … the place is in another mode now: it rings when the mode turns S
+pred due(timer) : timer_state.              % the host: its time has come (the world's schedule fired it)
+pred full : timer_state.                    % the host: no slot is free
+pred held(timer) : timer_state.             % the host, after a restart: a countdown it remembers
+pred held_for(timer, scene) : timer_state.  % … a reminder it remembers
+pred held_every(timer) : timer_state.       % … one that comes back
+
+pred cmd_timer : timer_state.               % a countdown (its minutes and subject: the payload)
+pred cmd_every : timer_state.               % one that comes back (its clock time and days, or its period; its subject)
+pred cmd_remind(scene) : timer_state.       % a reminder for the S mode (its subject: the payload)
+pred cmd_timers_off : timer_state.          % cancel them all (CANCEL_ALL: the person asked for all)
+pred cmd_cancel(timer) : timer_state.       % cancel one: its number, the slot's (the voice sees them numbered)
+pred cmd_cancel_which : timer_state.        % cancel one, its number not said
+pred one_set(timer) : timer_state.          % the host: exactly one is set, T
+pred several_set : timer_state.             % the host: more than one is set
+pred none_set : timer_state.                % the host: none is set
+pred cmd_timers_query : timer_state.        % what is set
+pred clearing : timer_state.                % a cancel under way (the host retracts it the next beat)
+
+pred done(timers_act) : timer_state.
+pred refused(timers_act) : timer_state.
+pred said(timers_act) : timer_state.
+pred started(timer) : timer_state.
+pred armed(timer, scene) : timer_state.
+pred rang(timer) : timer_state.
+pred cancelled(timer) : timer_state.
+pred kept(timer) : timer_state.
+
+stage serve {
+  %% I set a timer for {T}.
+  set [dyn] : cmd_timer * free(T) -o counting(T) * started(T) * done(timers).
+  %% I can't set another timer: all six are in use.
+  set_full [dyn] : cmd_timer * $full -o refused(timers).
+  %% I set {T}; it comes back.
+  every_set [dyn] : cmd_every * free(T) -o repeating(T) * started(T) * done(timers).
+  %% I can't set another one: all six are in use.
+  every_full [dyn] : cmd_every * $full -o refused(timers).
+  %% I'll remind you of {T} when the place goes to its {S} mode.
+  remind_set [dyn] : cmd_remind(S) * free(T) -o waiting(T, S) * armed(T, S) * done(timers).
+  %% I can't keep another reminder: all six slots are in use.
+  remind_full [dyn] : cmd_remind(S) * $full -o refused(timers).
+
+  %% Time's up: {T}.
+  ring [dyn] : due(T) * counting(T) -o free(T) * rang(T).
+  %% Time's up: {T}. It comes back.
+  ring_every [dyn] : due(T) * $repeating(T) -o rang(T).
+  %% The place is in another mode: the reminder rings when it turns {S}.
+  arm [dyn] : $place_mode(yes, X) * waiting(T, S) * other(X, S) -o ready(T, S).
+  %% Reminder: {T}.
+  remind [dyn] : $place_mode(yes, S) * ready(T, S) -o free(T) * rang(T).
+
+  %% I cancel {T}.
+  cancel_one [dyn] : cmd_cancel(T) * counting(T) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel {T}, which came back.
+  cancel_one_every [dyn] : cmd_cancel(T) * repeating(T) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel the reminder of {T}.
+  cancel_one_reminder [dyn] : cmd_cancel(T) * waiting(T, S) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel the reminder of {T}.
+  cancel_one_ready [dyn] : cmd_cancel(T) * ready(T, S) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel {T}, the only one set.
+  cancel_only [dyn] : cmd_cancel_which * $one_set(T) * counting(T) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel {T}, the only one set, which came back.
+  cancel_only_every [dyn] : cmd_cancel_which * $one_set(T) * repeating(T) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel the reminder of {T}, the only one set.
+  cancel_only_reminder [dyn] : cmd_cancel_which * $one_set(T) * waiting(T, S) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel the reminder of {T}, the only one set.
+  cancel_only_ready [dyn] : cmd_cancel_which * $one_set(T) * ready(T, S) -o free(T) * cancelled(T) * done(timers).
+  %% Which one? Tell me its number.
+  cancel_which [dyn] : cmd_cancel_which * $several_set -o refused(timers).
+  %% No timer, alarm or reminder is set.
+  cancel_nothing [dyn] : cmd_cancel_which * $none_set -o refused(timers).
+
+  %% I cancel the timers and the reminders.
+  cancel_all [dyn] : cmd_timers_off -o clearing * done(timers).
+  %% I cancel {T}.
+  cancel [dyn] : $clearing * counting(T) -o free(T) * cancelled(T).
+  %% I cancel {T}, which came back.
+  cancel_every [dyn] : $clearing * repeating(T) -o free(T) * cancelled(T).
+  %% I cancel the reminder of {T}.
+  cancel_reminder [dyn] : $clearing * waiting(T, S) -o free(T) * cancelled(T).
+  %% I cancel the reminder of {T}.
+  cancel_ready [dyn] : $clearing * ready(T, S) -o free(T) * cancelled(T).
+  %% Here is what is set.
+  query [dyn] : cmd_timers_query -o said(timers).
+
+  %% No timer has that number.
+  cancel_unset [fallback] : cmd_cancel(T) * $free(T) -o refused(timers).
+  %% The only timer had already rung.
+  cancel_only_gone [fallback] : cmd_cancel_which * $one_set(T) * $free(T) -o refused(timers).
+  %% {T} had already rung.
+  due_gone [fallback] : due(T) * $free(T) -o ().
+
+  %% {T} carries on after a restart.
+  restore [dyn] : held(T) * free(T) -o counting(T) * kept(T).
+  %% The reminder of {T} carries on after a restart.
+  restore_reminder [dyn] : held_for(T, S) * free(T) -o waiting(T, S) * kept(T).
+  %% {T} carries on after a restart, and comes back.
+  restore_every [dyn] : held_every(T) * free(T) -o repeating(T) * kept(T).
+}
+
+#init free(k1) 1
+#init free(k2) 1
+#init free(k3) 1
+#init free(k4) 1
+#init free(k5) 1
+#init free(k6) 1
+#init none_set 1

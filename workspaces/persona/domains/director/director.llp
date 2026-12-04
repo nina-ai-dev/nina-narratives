@@ -15,7 +15,7 @@ specialist(music).
 specialist(habits).
 planner(temperament).
 specialist(escalate).
-% the person's intents, one kind per card (iface/home.llp): the director wakes and forwards them; its
+% the person's intents, one kind per card (iface/place.llp): the director wakes and forwards them; its
 % attention is then the card the person last spoke to.
 handles(timers, ask_timers).
 handles(music, ask_music).

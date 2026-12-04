@@ -1,0 +1,50 @@
+catalog place_world 1.
+include "place_capacity.llp".
+namespace place produce (dyn).
+bwd other(scene,scene).
+other(present,absent). other(present,quiet). other(absent,present). other(absent,quiet). other(quiet,present). other(quiet,absent).
+type sure {no yes}.
+type mood {calm cozy focus lively sleep wake none}.
+pred place_mode(sure, scene) : place.
+pred place_mood(sure, mood) : place.
+pred mode_b(scene) : place.        % the beliefs on the world's ports mode and mood (one key per value), quantised by the levels
+pred mood_b(mood) : place.
+bwd othermood(mood, mood).
+pred swept(scene) : place.          % a package's latch: the mode it last swept for
+pred moodseen(mood) : place.        % … the mood it last expressed
+othermood(calm, cozy).
+othermood(calm, focus).
+othermood(calm, lively).
+othermood(calm, sleep).
+othermood(calm, wake).
+othermood(cozy, calm).
+othermood(cozy, focus).
+othermood(cozy, lively).
+othermood(cozy, sleep).
+othermood(cozy, wake).
+othermood(focus, calm).
+othermood(focus, cozy).
+othermood(focus, lively).
+othermood(focus, sleep).
+othermood(focus, wake).
+othermood(lively, calm).
+othermood(lively, cozy).
+othermood(lively, focus).
+othermood(lively, sleep).
+othermood(lively, wake).
+othermood(sleep, calm).
+othermood(sleep, cozy).
+othermood(sleep, focus).
+othermood(sleep, lively).
+othermood(sleep, wake).
+othermood(wake, calm).
+othermood(wake, cozy).
+othermood(wake, focus).
+othermood(wake, lively).
+othermood(wake, sleep).
+othermood(none, calm).
+othermood(none, cozy).
+othermood(none, focus).
+othermood(none, lively).
+othermood(none, sleep).
+othermood(none, wake).

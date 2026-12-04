@@ -1,0 +1,1 @@
+nature: {ask_timers: signal, ask_music: signal, ask_habits: signal, ask_temperament: signal, ask_escalate: signal}

@@ -24,6 +24,13 @@ def test_the_domain_and_the_ontology_together(domain):
     assert said >= set(j.b.get('offers') or {}) | verbs, 'a verb of its is never asked'
 
 
+@pytest.mark.parametrize('domain', ['timers', 'music', 'habits', 'temperament', 'escalate'])
+def test_unbound_persona_member_and_ontology(domain):
+    folder = os.path.join(HERE, '..', 'workspaces', 'persona', 'domains', domain)
+    results, _ = joint.run(folder)
+    assert results and not [errors for _, errors in results if errors]
+
+
 def test_every_ported_domain_has_one():
     assert [d for d in bridges.of(DEVICES) if d not in ALL] == []
 
