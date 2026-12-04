@@ -1,5 +1,7 @@
 # Architecture
 
+> **Historical document.** This records the December 2 catalog design. The [current architecture](../README.md) supersedes its implementation status.
+
 How Nina's symbolic side is put together, where each part lives, and how it is tested. Written for a newcomer, and
 for a plugin author who has never seen this repository. Details are in the documents each section links.
 Revision: nina-narratives `5fe9d30` (2026-12-02).

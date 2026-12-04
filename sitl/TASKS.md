@@ -1,5 +1,7 @@
 # Implementation tasks for the formalizer (Codex)
 
+> **Historical document.** This is a dated assignment and results log. The [current architecture](../README.md) supersedes its implementation status.
+
 Assigned by the controller for the maintainer, 2026-11-26 (baseline in `sitl/baseline.json`). Work on `main`, commit and push in small steps, and record each outcome here: tick the box and add one line with the commit, what passed and what is **not run**. Read `interfaces/README.md` and `sitl/README.md` first. Load `$metis-language`, `$metis-loop` and `$metis-workspace`, and use the `metis` MCP tools for linting, triage (`trace_kind`) and gating (`pack_propose`).
 
 **Top-down only.** Generic behaviour rules are derived from the narrative (Volume I `narratives/book-0*.md`, Volume II `narratives/volume-02/`). nina-live is not a reference: `devices/` is frozen alignment material, touched only when a contract needs it. Availability is the world's, after discovery. A rule change follows the loop: surprise → case → pack → gates → the maintainer's approval. Never edit a rule to make a scenario pass.

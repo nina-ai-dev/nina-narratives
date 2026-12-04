@@ -1,5 +1,7 @@
 # Serving this catalog from a runtime
 
+> **Historical document.** This records the original runtime migration plan. The [current architecture](README.md) supersedes its implementation status.
+
 This is a brief for the agent maintaining nina-live/acasa. It describes the intermediate step that lets one runtime switch between its own catalog (`nina-live/catalog/domains`) and this one, then retire its own. The reference is this repository: `interfaces/README.md` (the contracts and the four runtime duties) and `sitl/` (a working runtime in Python that serves this catalog against simulated adapters).
 
 ## What the catalog expects

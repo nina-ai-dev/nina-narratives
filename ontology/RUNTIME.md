@@ -1,5 +1,7 @@
 # Feeding the ontology at runtime, and the scenarios that prove it
 
+> **Historical document.** This preserves the original feed design and acceptance cases. The [current architecture](../README.md) supersedes its implementation status.
+
 Design for nina-lead to implement (claudia, s-968cccb5, 2026-12-01). Today both directors include the ontology and
 nothing feeds it: no rule of it fires in any scenario. This says what must reach it, from whom, in which beat, and
 what is done with what it concludes. `plugins/kitchen/joint.py` plays the whole of it for one plugin in 150 lines of

@@ -1,45 +1,59 @@
 # The Life and Times of Nina
 
-Literary experiences and a top-down symbolic cognition catalog for Nina, a persistent artificial home companion.
+This repository holds the books about Nina and the rule catalog used to ask whether she could behave as the stories describe. Volume I follows a persistent companion at home. Volume II places her in a community studio, where a visitor, a contributor and a manager have different standing. A scene supplies a situation and a standard for judging an outcome. Its frequency in the fiction supplies no empirical probability. Start with the [books](narratives/), [character notes](persona/) and [method](methodology/README.md).
 
-The literature is the source, not the output of the rules. We author plausible and surprising experiences, formalize candidate mechanisms in Metis, sample generative traces, and compare them with independent narratives and consented real observations.
+## From a scene to a decision
 
-## Repository map
+1. A scenario supplies the people's words, readings and external events, with separate truth and expectations for the simulator. The semantic world projects readings to members through contracts. A specialist can report what happened or propose an act. The director coordinates the specialists. [World contracts](interfaces/) · [Simulator](sitl/loop.py)
+2. A member's `bridge.yaml` describes its vocabulary in Nina's terms. For example, switching on ventilation can mean the deed **begin** on the class **airing**. A bridge can also identify an idea as Nina's own, or say what a report establishes. The ontology lives in this repository. A composition includes its rules in the director, so the SITL can ask that director about a concrete request between ticks. [Bridge reader](ontology/bridges.py) · [Gate](sitl/gate.py)
+3. Agency considers the deed, its class, who asked and any objections. A permitted mild act can proceed immediately. At home the owner's explicit request for a lasting change supplies consent, subject to objections. Nina's ideas, indirect requests and requests by others do not inherit that consent. The office requires consent for every lasting change. The contributors' review in V02-C12 supplies an approval reading for publication. In V02-C09 the photograph has no such approval. A rule cannot manufacture that reading. [Agency rules](ontology/agency/agency.llp) · [Book-scene verdicts](evaluation/ROUND-4-G7.md)
+4. In shadow mode the request proceeds and the verdict is recorded. In enforce mode a request mapped to a deed can proceed, await consent or be refused. The verdict `held_nothing_against` releases a reviewed request. A fired member rule observed through a bridge is already past the point where it could be stopped, so that path only records a verdict. A world command and evidence of its effect are separate events. [Gate implementation](sitl/gate.py) · [World host](sitl/nina_world/)
 
-Start with [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the parts fit, where each lives, how it is tested.
+### What the ontology reasons about
 
-- `narratives/`: canonical fiction. Volume I (books 01–09, the home) and Volume II (`volume-02/`, the office).
-- `persona/`: character and temperament continuity.
-- `ontology/`: Nina's abstract knowledge in eight reasoning domains, and the bridges to the plugins' domains.
-- `cognition/`: generic behaviour rules derived from the books (`aspects/`: the extraction by aspect).
-- `interfaces/`: member interfaces and world contracts (the semantic world is the only way in or out).
-- `workspaces/`: compositions. `live` (the deployed catalog), `persona` (her own domains, no plugin), `home` and `office` (research).
-- `devices/`: the device half of the composition. Most packages are links to the plugin repositories.
-- `plugins/`: plugin domains in design (the kitchen), until they have repositories of their own.
-- `sitl/`: the simulator, certification, the language-model test mode and the task list (`TASKS.md`).
-- `counterfactuals/`, `evaluation/`, `methodology/`, `notes/`: alternate histories, evaluation material, method, design notes.
+| Domain | Question it answers |
+| --- | --- |
+| Classes | What kind of thing is this, and which kinds exclude one another? |
+| Qualities | What can be observed here, nearby or outside, and at what level? |
+| Evidence | Which source carries more weight when accounts disagree? |
+| Activity | Which deeds apply to this class, which changes last, and when does an occurrence begin or end? |
+| Influence | What could cause this reading, disturb another activity or give grounds for an objection? |
+| Remedy | Which available deed might help? The director makes one weighted choice per cause. |
+| Agency | Who may ask for the deed, and should Nina act, ask or decline? |
+| Meaning | How does an external concept correspond to Nina's vocabulary? |
 
-## Related projects
+Each domain keeps its relations and rules in LLP, its knowledge rows in `facts.llp`, and its example traces under `sim/`. The shared entry point includes all eight. The planning sandbox beside them explores possible next steps. Cooperative planning, held menus and asynchronous offers are exercised as interactive stories. Their transcripts and critiques are research evidence, with separate runtime work required for deployment. [Ontology entry point](ontology/ontology.llp) · [Term alignments](ontology/meaning/align.yaml) · [Planning](ontology/plan/) · [Interactive experiments and stories](experiments/interactive/README.md)
 
-- [nina-live](https://github.com/nina-ai-dev/nina-live): operational agent, event log, semantic world and persona.
-- [nina-ha-integration](https://github.com/nina-ai-dev/nina-ha-integration) (was acasa): home integration and deployment.
-- [nina-plugins](https://github.com/nina-ai-dev/nina-plugins): the plugin marketplace. The plugins are [nina-ha-plugin](https://github.com/nina-ai-dev/nina-ha-plugin), [nina-google-plugin](https://github.com/nina-ai-dev/nina-google-plugin) and [nina-communication-plugin](https://github.com/nina-ai-dev/nina-communication-plugin). Check them out beside this repository.
-- [metis-catalog](https://github.com/metis-lang-dev/metis-catalog): shared symbolic domain packages.
-- [Claudia](https://claudia.gallery): creative inspiration; Nina is an original fictional character.
+In the dinner-plan experiment the person can choose a next step, change an earlier decision or stop. A card carries what is agreed and what is open. A held stage waits for an answer. With an asynchronous offer the director keeps ticking, so a change in the world can withdraw the offer before the person answers. Generation and delivery evidence let the host check which question they heard. The text SITL can use a pi-driven voice and a simulated person. The deployed voice uses Gemini Live. [Plan rules](experiments/interactive/plan_together.llp) · [Dialogue contract](experiments/interactive/DIALOGUE-CONTRACT.md) · [Recorded stories](experiments/interactive/stories/README.md)
 
-## Status
+## Which composition to use
 
-A literary corpus and the symbolic catalog derived from it, certified in CI on every push (`sitl/certify.sh`). Parts of it are deployed through nina-live (`workspaces/live`). Stories are fiction; their events and characters are not evidence about real people. No empirical probabilities are inferred from authored frequencies. Known gaps are listed in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#known-gaps-2026-12-02).
+| Location | Contents |
+| --- | --- |
+| [devices](devices/) | Device and persona packages assembled under a home director. Linked packages resolve into sibling plugin repositories. |
+| [workspaces/live](workspaces/live/domains/composition.yaml) | Device members and cognition together, with attention as planner. The six home book scenarios here exercise this composition. |
+| [workspaces/home](workspaces/home/) and [workspaces/office](workspaces/office/) | Research compositions for home and studio cognition. The studio has seven specialists under its office director. Shared cognitive rules live in [cognition](cognition/). |
+| [workspaces/persona](workspaces/persona/domains/composition.yaml) | Timers, music, habits, temperament and escalation under their director. This manifest still imports the house capacity and interface. |
+| [workspaces/persona-kitchen](workspaces/persona-kitchen/) | A kitchen extension for testing remedies, world changes and dialogue choices. Its standalone joint check runs the plugin with the ontology. |
 
+The intended separation between persona, premises and provider is recorded in [Premises and roles](methodology/PREMISES-AND-ROLES.md) and [Skills and providers](methodology/SKILLS-AND-PROVIDERS.md). The [nina-live README](https://github.com/nina-ai-dev/nina-live#readme) describes the Go host, its current gates and provider paths.
 
-## Working here
+## Running and interpreting the checks
 
-This repository is public: no private household logs, credentials or identifiable personal information. Work on a branch and open a pull request; the maintainer merges.
+Use the sibling checkouts and versions listed in the [catalog workflow](.github/workflows/catalog.yml). With the plugin links resolved and the workflow prerequisites installed, the usual local commands are
 
-## Book I formalization review
+```sh
+sitl/pinned.sh
+source "${PINNED:-$HOME/.cache/nina-sitl/pinned}/env.sh"
+sitl/run.sh workspaces/live/scenarios/book/b01-c06-keep-the-simple-dinner.yaml --gate shadow
+"$METIS_PY" sitl/regress.py
+sitl/certify.sh
+```
 
-Executable research candidates and reproducible simulations are in [workspaces/home/scenarios/volume-01/book-01](workspaces/home/scenarios/volume-01/book-01/README.md). Read the [evaluation report](evaluation/book-01/REVIEW.md) for mechanical results, narration failures, preserved counterexamples and questions for the creative team. These proposals are not deployed home rules.
+[Certification](sitl/certify.sh) rebuilds six images and compares their hashes with their goldens. It runs ontology consistency and alignment checks, seeded traces, generated evidence/agency/remedy cases, kitchen simulations and a joint run. It builds the semantic-world helper, runs scenario regression and selected SITL, bridge and joint tests, and writes `sitl/runs/certificate.json` by default. It runs without a language model.
 
-## Licence
+[Regression](sitl/regress.py) compares acts, commands, findings, expectations and the final world hash with [the baseline](sitl/baseline.json). A repeatable unwanted outcome can match the baseline. Investigate NEW, GONE, CHANGED and ERROR results, and review FIRST scenarios before accepting a new baseline. A structural surprise goes to [metis-loop](https://github.com/metis-lang-dev/metis-loop) with its trace and cited scene. Propose a rule pack, run its gates, obtain a human ruling and recertify. Keep independent evaluation episodes and negative findings. [Book I evaluation](evaluation/book-01/REVIEW.md)
 
-Apache-2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)), for everything in this repository: the rules, the ontology and the stories.
+**What is established.** The recorded G7 integration run matched all thirteen book scenes in shadow and enforce, including fourteen verdicts in each mode. That is a result for the revisions in the report. CI exercises the catalog at its own pins. Model interpretation, deployed device effects and household consent require their own evidence. Open work includes removing the persona composition's house dependencies and binding provider writes to director decisions and receipts. [G7 matrix](evaluation/ROUND-4-G7.md) · [Proposal-service design](experiments/interactive/PLUGINS-MCP-AGENT.md)
+
+Keep private household logs, credentials and identifying details out of this public repository. Rules, ontology and stories are distributed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE).

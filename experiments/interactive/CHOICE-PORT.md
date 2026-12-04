@@ -1,5 +1,7 @@
 # EXPERIMENTAL: the choice port, a runtime capability
 
+> **Historical document.** This records the choice-port experiments and their original upstream assumptions. The [current architecture](../../README.md) supersedes its implementation status.
+
 Status: an experiment on branch `experiment/interactive-dialogue` (2026-12-03). It is a proposal, not a decided design.
 Nothing upstream (metis-lang, metispy, metis-agent) or in nina-live is changed.
 
