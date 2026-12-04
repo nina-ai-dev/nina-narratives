@@ -3,7 +3,9 @@
 % no trace; for a person to approve. Only for the quiet-working-scene goal (b01-c02-s03).
 catalog plan_sandbox_airing_noise 1.
 layers (dyn).
-stages (act).
+stages (act remedies price_remedies).
 include "../../ontology.llp".
 include "../plan.llp".
 pushes(airing, noise, high).
+
+#plugin ../../weights.py:make

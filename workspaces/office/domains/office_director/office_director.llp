@@ -1,6 +1,9 @@
 catalog office_director 1.
+stages (act settle remedies price_remedies).
 include "iface/director_domain.llp".
 include "../capacity.llp".
+include "../../../../ontology/ontology.llp".
+#init office_consent 1
 type kind {reminder_offer uttered topic_offer}.
 planner(attention).
 specialist(situations).

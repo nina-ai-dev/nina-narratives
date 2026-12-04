@@ -3,7 +3,8 @@
 
 A trace is a script of REPL commands (`assert`, `run`, `retract`, `state`; `%` starts a comment) beside the world it
 is loaded into: ontology/<domain>/sim/world.llp is that domain with only the domains it needs, ontology/sim/world.llp
-is all of them. The script's last `state` is compared with the recorded <name>.out, for each seed.
+is all of them. The script's last `state` must match a complete recorded result for each seed. A trace that
+allows a weighted choice records its permitted states in <name>.out, separated by a line containing only `---`.
 
     ontology/pysim.py                 every domain, then the composed traces
     ontology/pysim.py influence       one domain (or `all` for ontology/sim)
@@ -31,13 +32,16 @@ def metis():
     return p if os.path.exists(p) else "metis"
 
 
-def final_state(world, script, seed):
-    # from the world's own folder: the shell looks for packages around where it is started
-    out = subprocess.run([metis(), os.path.basename(world), "--seed", str(seed)], input=open(script).read(), capture_output=True, text=True,
-                         cwd=os.path.dirname(world)).stdout
-    blocks = re.findall(r"llp> stage \([^)]*\)\n((?:  .*\n)*)", out)
+def replay(world, script):
+    # From the world's own folder: the shell looks for packages around where it is started.
+    return subprocess.run([metis(), os.path.basename(world)], input=script, capture_output=True, text=True,
+                          cwd=os.path.dirname(world))
+
+
+def state_from(output):
+    blocks = re.findall(r"llp> stage (?:\([^)]*\)|\w+)\n((?:  .*\n)*)", output)
     if not blocks:
-        return None, out[-400:]
+        return None, output[-400:]
     atoms = []
     for a in blocks[-1].split():
         name, _, n = a.partition(":") if re.search(r":\d+$", a) else (a, "", "1")
@@ -45,28 +49,63 @@ def final_state(world, script, seed):
     return sorted(atoms), ""
 
 
+def final_state(world, script, seed):
+    with open(script) as source:
+        result = replay(world, f"seed {seed}\n" + source.read())
+    return state_from(result.stdout or result.stderr)
+
+
+def trace_states(world, scripts):
+    # Load and ground the world once. Each trial resets its state, plugin and sampler seed.
+    trials = []
+    for script in scripts:
+        with open(script) as source:
+            commands = source.read()
+        trials.extend(f"reset\nseed {seed}\n{commands.rstrip()}\n" for seed in SEEDS)
+    result = replay(world, "".join(trials))
+    sections = re.split(r"llp> seed \d+\n", result.stdout)[1:]
+    if result.returncode or len(sections) != len(trials):
+        return [(None, (result.stderr or result.stdout)[-400:])] * len(trials)
+    # The reset command prints the next trial's initial state. Keep only the trace's output.
+    return [state_from(section.rsplit("llp> stage ", 1)[0]) if i < len(sections) - 1 else state_from(section)
+            for i, section in enumerate(sections)]
+
+
 def run(folder, update):
-    world, bad, n = os.path.join(folder, "world.llp"), 0, 0
-    for script in sorted(glob.glob(os.path.join(folder, "*.repl"))):
-        n += 1
-        got = [final_state(world, script, s) for s in SEEDS]
+    world = os.path.join(folder, "world.llp")
+    scripts = sorted(glob.glob(os.path.join(folder, "*.repl")))
+    if not scripts:
+        return 0, 0
+    states = trace_states(world, scripts)
+    bad = 0
+    for i, script in enumerate(scripts):
+        got = states[i * len(SEEDS):(i + 1) * len(SEEDS)]
         name, want_p = os.path.relpath(script), script[:-5] + ".out"
-        if got[0][0] is None:
-            print(f"  FAIL  {name}: no state printed (does the script end with `state`?) {got[0][1]!r}"); bad += 1; continue
-        if any(g[0] != got[0][0] for g in got):
-            print(f"  FAIL  {name}: the seeds disagree"); bad += 1; continue
-        text = "".join(a + "\n" for a in got[0][0])
-        if update:
-            open(want_p, "w").write(text)
         want = open(want_p).read() if os.path.exists(want_p) else None
-        if want != text:
+        permitted = [] if want is None else want.split("---\n")
+        if update and len(permitted) <= 1 and got[0][0] is not None and all(g == got[0] for g in got):
+            want = "".join(a + "\n" for a in got[0][0])
+            open(want_p, "w").write(want)
+            permitted = [want]
+        for seed, (atoms, error) in zip(SEEDS, got):
+            text = "".join(a + "\n" for a in atoms) if atoms is not None else None
+            if atoms is None:
+                print(f"  FAIL  {name}, seed {seed}: no state printed {error!r}")
+            elif want is None:
+                print(f"  FAIL  {name}: no recorded .out (run with --update, then review it)")
+            elif text not in permitted:
+                closest = min(permitted, key=lambda p: len(set(p.splitlines()) ^ set(atoms)))
+                gone = ", ".join(sorted(set(closest.splitlines()) - set(atoms)))
+                new = ", ".join(sorted(set(atoms) - set(closest.splitlines())))
+                print(f"  FAIL  {name}, seed {seed}\n        gone: {gone}\n        new:  {new}")
+            else:
+                continue
             bad += 1
-            print(f"  FAIL  {name}" + (": no recorded .out (run with --update, then review it)" if want is None else
-                  "\n        gone: " + ", ".join(sorted(set(want.split("\n")) - set(text.split("\n")))) + "\n        new:  " + ", ".join(sorted(set(text.split("\n")) - set(want.split("\n"))))))
+            break
         else:
             title = open(script).readline().lstrip("% ").strip()
             print(f"  pass  {os.path.basename(script):44} {title}")
-    return n, bad
+    return len(scripts), bad
 
 
 def main():

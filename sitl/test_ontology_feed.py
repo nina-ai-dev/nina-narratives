@@ -1,5 +1,4 @@
 """The ontology's feed (ontology_feed.py, RUNTIME step 1): the mapping, one question a beat, the three kinds of answer."""
-import os
 import sys
 from pathlib import Path
 
@@ -7,11 +6,12 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ontology_feed as of  # noqa: E402
+from gate import Gate  # noqa: E402
 
 ROOT = of.ROOT
 DEVICES = ROOT / 'devices'
 PROGRAM = DEVICES / 'director/director.llp'
-pytestmark = pytest.mark.skipif(not os.path.exists(of.metisc()), reason='no metisc')
+pytest.importorskip('metis')
 
 
 @pytest.fixture
@@ -60,7 +60,7 @@ def test_an_unknown_atom_and_package_are_unmapped_and_questions_are_not_asked(fe
 
 
 def test_every_skill_gets_an_answer(feed):
-    """go for each deed easily taken back; the one lasting deed (agenda's REMOVE) held, nothing against it."""
+    """Mild deeds go. An explicit owner request supplies consent for Agenda REMOVE."""
     got = {}
     for d, pred, entry in atoms():
         if isinstance(entry, list):
@@ -89,21 +89,24 @@ def test_nothing_of_one_question_meets_the_next(feed):
     assert not [a for a in after if a.startswith('doubt')]
 
 
-def test_only_what_was_done_is_remembered(feed):
-    r = feed.ask('music', 'cmd_play(g1)', 'voice')
+def test_local_completion_is_remembered(feed):
+    r = feed.ask('timers', 'cmd_timer', 'voice')
     assert r['decision'] == 'go' and not feed.director.memory
-    assert feed.done(r)['memory'] == {'going(music)': 1}
-    assert feed.done(feed.ask('music', 'cmd_off', 'voice'))['memory'] == {}
+    assert feed.done(r)['memory'] == {'going(timer)': 1}
+    assert feed.done(feed.ask('timers', 'cmd_timers_off', 'voice'))['memory'] == {}
 
 
 def test_a_failure_is_not_a_no_and_changes_nothing(feed, monkeypatch):
-    feed.done(feed.ask('music', 'cmd_play(g1)', 'voice'))
+    feed.done(feed.ask('timers', 'cmd_timer', 'voice'))
     before = dict(feed.director.memory)
-    monkeypatch.setenv('METISC', '/nonexistent/metisc')
-    r = feed.ask('music', 'cmd_off', 'voice')
+    def failed(*args, **kwargs):
+        raise RuntimeError('sampler unavailable')
+
+    monkeypatch.setattr(of, 'sample', failed)
+    r = feed.ask('timers', 'cmd_timers_off', 'voice')
     assert r['decision'] == 'director_failed' and dict(feed.director.memory) == before
     monkeypatch.undo()
-    assert feed.ask('music', 'cmd_off', 'voice')['decision'] == 'go'
+    assert feed.ask('timers', 'cmd_timers_off', 'voice')['decision'] == 'go'
 
 
 def test_no_answer_is_its_own_decision(feed):
@@ -124,12 +127,12 @@ def ends(feed, requests, before, after, k=1):
     return [(r['kind'], r.get('outcome')) for r in feed.seen[n:]]
 
 
-def test_an_outcome_is_noted_once_and_a_refusal_is_not(feed):
+def test_a_device_outcome_reports_sent_or_refused(feed):
     air = ('air', 'cmd_air_on(u1)')
-    assert ends(feed, [air], {}, {'done(on)': 1}) == [('noted', None)]
-    assert feed.director.memory == {'going(airing)': 1} and not feed.open
+    assert ends(feed, [air], {}, {'done(on)': 1}) == [('ended', 'sent')]
+    assert not feed.director.memory and not feed.open
     assert ends(feed, [air], {}, {'refused(on)': 1}) == [('ended', 'refused')]
-    assert feed.director.memory == {'going(airing)': 1}
+    assert not feed.director.memory
 
 
 def test_an_old_outcome_is_not_this_requests(feed):
@@ -142,7 +145,7 @@ def test_an_old_outcome_is_not_this_requests(feed):
 
 def test_two_requests_are_never_mixed_up(feed):
     two = [('air', 'cmd_air_on(u1)'), ('air', 'cmd_air_on(u2)')]
-    assert ends(feed, two, {}, {'done(on)': 2}) == [('noted', None)] * 2
+    assert ends(feed, two, {}, {'done(on)': 2}) == [('ended', 'sent')] * 2
     feed.director.memory.clear()
     assert ends(feed, two, {}, {'done(on)': 1, 'refused(on)': 1}) == [('ended', 'unmatched')]
     assert ends(feed, two, {}, {'done(on)': 1}) == [('ended', 'unmatched')]
@@ -152,21 +155,59 @@ def test_two_requests_are_never_mixed_up(feed):
 def test_each_package_says_it_in_its_own_words(feed):
     said = feed.skills.ends
     assert said['music'] == {'ok': 'done', 'no': 'refused'} and said['air']['done'] == 'done'
-    assert ends(feed, [('music', 'cmd_play(g1)')], {}, {'ok(music)': 1}) == [('noted', None)]
+    assert ends(feed, [('music', 'cmd_play(g1)')], {}, {'ok(music)': 1}) == [('ended', 'sent')]
 
 
-@pytest.mark.xfail(strict=True, reason='RUNTIME 1.1 notes an act when its call ends done; for a device that is only '
-                                       '"sent". Before step 2: noted comes with the reading that confirms it')
+def test_only_the_world_receipt_for_the_request_notes_it_once(feed):
+    bedroom = feed.ask('air', 'cmd_air_on(u1)', 'voice', request_id='bedroom')
+    living_room = feed.ask('air', 'cmd_air_on(u2)', 'voice', request_id='living-room')
+    feed.open = [(0, bedroom), (0, living_room)]
+    feed.sent('bedroom', 5, 'u1.power')
+    feed.sent('living-room', 6, 'u2.power')
+
+    feed.receive({'Seq': 9, 'Key': 'u1.power', 'End': 'confirmed'})
+    feed.receive({'Seq': 6, 'Key': 'u2.power', 'End': 'expired'})
+    assert not feed.director.memory
+    receipt = {'Seq': 5, 'Key': 'u1.power', 'End': 'confirmed'}
+    feed.receive(receipt)
+    feed.receive(receipt)
+    feed.receive({'Seq': 6, 'Key': 'u2.power', 'End': 'confirmed'})
+    noted = [row for row in feed.seen if row['kind'] == 'noted']
+    assert [row['request'] for row in noted] == ['bedroom']
+    assert feed.director.memory == {'going(airing)': 1}
+
+
 def test_a_device_that_did_not_obey_is_not_remembered_as_running(tmp_path):
-    """b01-c02-ventilation: u2 takes the call and does not move, and Nina must not say it runs."""
+    """The bedroom unit confirms the command. The living-room unit ignores it and expires."""
     import json
     import subprocess
     sc = ROOT / 'workspaces/home/scenarios/devices/b01-c02-ventilation.yaml'
     r = subprocess.run([str(ROOT / 'sitl/run.sh'), str(sc), '--ontology', '--out', str(tmp_path)], capture_output=True, text=True)
-    assert r.stdout.strip().startswith('{'), r.stderr[-300:]
-    run = json.loads(r.stdout[:r.stdout.rindex('}') + 1])['run']
-    rows = [json.loads(line) for line in (tmp_path / run / 'events.jsonl').open()]
-    noted = [x['ontology'] for x in rows if x.get('ontology', {}).get('kind') == 'noted']
-    if not noted:
-        pytest.fail('CONTROL: nothing was noted at all')
-    assert noted[-1]['memory'] == {'going(airing)': 1}
+    assert r.returncode == 0, r.stderr[-500:]
+    run = json.loads(r.stdout)['run']
+    rows = [json.loads(line) for line in (tmp_path / run / 'events.jsonl').read_text().splitlines()]
+    noted = [(x['k'], x['ontology']) for x in rows if x.get('ontology', {}).get('kind') == 'noted']
+    assert [rec['atom'] for _, rec in noted] == ['cmd_air_on(u1)']
+    k, rec = noted[0]
+    assert rec['receipt']['Key'] == 'u1.power'
+    assert rec['receipt']['End'] == 'confirmed'
+    assert rec['memory'] == {'going(airing)': 1}
+    assert any(x['k'] < k and x['ontology'].get('outcome') == 'sent' for x in rows if 'ontology' in x)
+    assert any(x['ontology'].get('atom') == 'cmd_air_on(u2)' and x['ontology'].get('outcome') == 'expired'
+               for x in rows if 'ontology' in x)
+
+
+@pytest.mark.parametrize(
+    ("mode", "role", "origin", "goes_now"),
+    [
+        ("shadow", "service", "task", True),
+        ("enforce", "service", "task", False),
+        ("enforce", "owner", "task", False),
+        ("enforce", "guest", "voice", True),
+    ],
+)
+def test_mild_task_dispatch_respects_enforce_permissions(mode, role, origin, goes_now):
+    gate = Gate(None, 'director', of.Skills(DEVICES), ROOT, mode, lambda _: None, {})
+    request = {'member': 'escalate', 'atom': 'cmd_escalate(escalate)', 'role': role, 'origin': origin}
+    assert bool(gate.request(0, request)) is goes_now
+    assert len(gate.queue) == 1

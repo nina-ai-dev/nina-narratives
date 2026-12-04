@@ -43,3 +43,16 @@ stage live {
   %% [V02-C12-S5] Record the documented role under the contributor’s consent.
   record_bounded_credit [story] : documented_role(T,P,R) * $publication_consent(T,P) -o credited_contribution(T,P,R).
 }
+
+pred library_caption(asset) : situations.
+pred caption_disputed(asset) : situations.
+pred caption_withdrawn(asset) : situations.
+pred account_draft(task,channel) : situations.
+pred reviewed_account(task,channel) : situations.
+pred account_published(task,channel) : situations.
+stage live {
+  %% [V02-C09] Remove the disputed caption attached to this photograph.
+  withdraw_disputed_caption [story] : library_caption(A) * caption_disputed(A) -o caption_withdrawn(A).
+  %% [V02-C12-S5] Use the contributors' review of the account for the original audience.
+  publish_reviewed_account [story] : account_draft(T,C) * reviewed_account(T,C) -o account_published(T,C).
+}

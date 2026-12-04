@@ -1,2 +1,1 @@
-propose(remove,food) 1
-weigh(remove,food) 1
+suggest(remove,food) 1

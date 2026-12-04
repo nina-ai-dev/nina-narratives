@@ -1,4 +1,4 @@
-% the owner ends the cooking: held for a second look
+% the owner ends the cooking: the explicit request supplies consent
 assert asked(end,cooking)
 assert asker(owner)
 run 40

@@ -1,1 +1,8 @@
-../../../home/domains/persona/domain.yaml
+program: persona.llp
+display: persona
+line: Book I persona
+voice: third
+clock: {beats: 1}
+shared: {}
+host: nina_world.host:persona
+world: {in: [], out: [quiet_period, promised_notice, notice_due, evening_farewell, quieter_air_allowed]}

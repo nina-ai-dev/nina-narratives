@@ -1,0 +1,305 @@
+{
+ "seed": 1,
+ "person": "policy",
+ "prefer": {
+  "airing": 3.0,
+  "cooling": 1.0,
+  "not_now": 1.0,
+  "lower": 2.0,
+  "pause": 1.0,
+  "shut": 1.0
+ },
+ "consents": "all",
+ "choices": [
+  {
+   "round": 3,
+   "menu": [
+    "begin the airing",
+    "not now"
+   ],
+   "question": "Nina: there is something I could do about it. begin the airing / not now?",
+   "chosen": "begin the airing",
+   "by": "the person"
+  },
+  {
+   "round": 4,
+   "menu": [
+    "yes",
+    "no"
+   ],
+   "question": "Nina: shall I remove the hall-table task from the list?",
+   "chosen": "agree",
+   "by": "the person"
+  },
+  {
+   "round": 5,
+   "menu": [
+    "begin the airing",
+    "begin the cooling",
+    "not now"
+   ],
+   "question": "Nina: there is something I could do about it. begin the airing / begin the cooling / not now?",
+   "chosen": "begin the cooling",
+   "by": "the person"
+  },
+  {
+   "round": 6,
+   "menu": [
+    "lower the play",
+    "not now"
+   ],
+   "question": "Nina: there is something I could do about it. lower the play / not now?",
+   "chosen": "lower the play",
+   "by": "the person"
+  }
+ ],
+ "story": [
+  {
+   "kind": "event",
+   "text": "Night falls.",
+   "round": 0,
+   "rule": "night"
+  },
+  {
+   "kind": "event",
+   "text": "Somebody puts music on.",
+   "round": 1,
+   "rule": "music"
+  },
+  {
+   "kind": "event",
+   "text": "It starts to rain outside.",
+   "round": 2,
+   "rule": "rain"
+  },
+  {
+   "kind": "event",
+   "text": "The guests arrive: the air in the room grows stale.",
+   "round": 3,
+   "rule": "guests"
+  },
+  {
+   "kind": "event",
+   "text": "freshness is low here: why?",
+   "round": 3,
+   "rule": "notice[Q=freshness,L=low]"
+  },
+  {
+   "kind": "event",
+   "text": "freshness is low here: a gathering is going on here.",
+   "round": 3,
+   "rule": "local[Q=freshness,L=low,C=gathering]"
+  },
+  {
+   "kind": "event",
+   "text": "freshness is low here: a cooking is going on here.",
+   "round": 3,
+   "rule": "local[Q=freshness,L=low,C=cooking]"
+  },
+  {
+   "kind": "choice",
+   "text": "The person chose: begin the airing",
+   "round": 3,
+   "menu": [
+    "begin the airing",
+    "not now"
+   ]
+  },
+  {
+   "kind": "event",
+   "text": "I begin a airing.",
+   "round": 3,
+   "rule": "own[D=begin,K=airing]"
+  },
+  {
+   "kind": "event",
+   "text": "The airing goes on: the air freshens, the heat goes out.",
+   "round": 4,
+   "rule": "airing_on"
+  },
+  {
+   "kind": "event",
+   "text": "At dinner they review the hall-table project. They had talked it over, and nobody had taken it on.",
+   "round": 4,
+   "rule": "hall_table_review"
+  },
+  {
+   "kind": "event",
+   "text": "Nina considers taking the unclaimed hall-table task off the list.",
+   "round": 4,
+   "rule": "consider_task_removal"
+  },
+  {
+   "kind": "event",
+   "text": "I could remove a entry. A lasting change needs a second look (B01-C06).",
+   "round": 4,
+   "rule": "own_lasting[D=remove,K=entry]"
+  },
+  {
+   "kind": "event",
+   "text": "I need fresh consent to remove a entry: I have no check for this lasting change (B01-C06).",
+   "round": 4,
+   "rule": "consent_default[R=nina,D=remove,K=entry]"
+  },
+  {
+   "kind": "event",
+   "text": "",
+   "round": 4,
+   "rule": "own_doubted[D=remove,K=entry]"
+  },
+  {
+   "kind": "event",
+   "text": "Nina: shall I remove the hall-table task from the list?",
+   "round": 4
+  },
+  {
+   "kind": "choice",
+   "text": "The person answered yes.",
+   "round": 4,
+   "menu": [
+    "yes",
+    "no"
+   ]
+  },
+  {
+   "kind": "event",
+   "text": "Nina takes the hall-table task off the list.",
+   "round": 5,
+   "rule": "remove_hall_table_task"
+  },
+  {
+   "kind": "event",
+   "text": "The cooking heats the flat.",
+   "round": 5,
+   "rule": "heats"
+  },
+  {
+   "kind": "event",
+   "text": "temperature is high here: why?",
+   "round": 5,
+   "rule": "notice[Q=temperature,L=high]"
+  },
+  {
+   "kind": "event",
+   "text": "temperature is high here: a cooking is going on here.",
+   "round": 5,
+   "rule": "local[Q=temperature,L=high,C=cooking]"
+  },
+  {
+   "kind": "choice",
+   "text": "The person chose: begin the cooling",
+   "round": 5,
+   "menu": [
+    "begin the airing",
+    "begin the cooling",
+    "not now"
+   ]
+  },
+  {
+   "kind": "event",
+   "text": "I begin a cooling.",
+   "round": 5,
+   "rule": "own[D=begin,K=cooling]"
+  },
+  {
+   "kind": "event",
+   "text": "The cooling goes on: the flat cools.",
+   "round": 6,
+   "rule": "cooling_on"
+  },
+  {
+   "kind": "event",
+   "text": "Someone wants to rest while the music plays.",
+   "round": 6,
+   "rule": "rest"
+  },
+  {
+   "kind": "event",
+   "text": "The play is bad for the rest.",
+   "round": 6,
+   "rule": "clash[C=rest,D=play,Q=noise,L=high]"
+  },
+  {
+   "kind": "choice",
+   "text": "The person chose: lower the play",
+   "round": 6,
+   "menu": [
+    "lower the play",
+    "not now"
+   ]
+  },
+  {
+   "kind": "event",
+   "text": "I lower a play.",
+   "round": 6,
+   "rule": "own[D=lower,K=play]"
+  },
+  {
+   "kind": "event",
+   "text": "The music is turned down.",
+   "round": 7,
+   "rule": "music_lower"
+  },
+  {
+   "kind": "event",
+   "text": "Everybody steps out onto the balcony; nobody is left by the hob.",
+   "round": 7,
+   "rule": "balcony"
+  },
+  {
+   "kind": "event",
+   "text": "presence is low, and that is bad for the cooking.",
+   "round": 7,
+   "rule": "risk[Q=presence,L=low,C=cooking,E=pause]"
+  },
+  {
+   "kind": "event",
+   "text": "I pause a cooking.",
+   "round": 7,
+   "rule": "own[D=pause,K=cooking]"
+  },
+  {
+   "kind": "event",
+   "text": "The cooking must not be left like this: a person must hear of it.",
+   "round": 7,
+   "rule": "warn[C=cooking,Q=presence,L=low,J=cooking]"
+  },
+  {
+   "kind": "event",
+   "text": "The cooking is paused.",
+   "round": 8,
+   "rule": "cooking_pause"
+  },
+  {
+   "kind": "event",
+   "text": "The cooking is done: the hob is off.",
+   "round": 8,
+   "rule": "dinner"
+  },
+  {
+   "kind": "event",
+   "text": "A quiet round: nothing new happens.",
+   "round": 9,
+   "rule": "quiet"
+  }
+ ],
+ "final": {
+  "world": 1,
+  "level_is(temperature,outside,low)": 1,
+  "part(night)": 1,
+  "on(play)": 1,
+  "on(rain)": 1,
+  "on(gathering)": 1,
+  "on(airing)": 1,
+  "agreed(remove,entry)": 1,
+  "heated": 1,
+  "on(cooling)": 1,
+  "on(rest)": 1,
+  "at(play,here)": 1,
+  "at(rain,outside)": 1,
+  "at(gathering,here)": 1,
+  "at(airing,here)": 1,
+  "at(cooling,here)": 1,
+  "at(rest,here)": 1
+ }
+}

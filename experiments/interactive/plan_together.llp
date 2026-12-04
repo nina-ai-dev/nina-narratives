@@ -1,0 +1,145 @@
+% EXPERIMENTAL, Volume I B01-C06 (The dinner that nearly didn't happen).
+% Goal: agree a workable dinner plan after the printer repair ran long. Elena's later arrival
+% reopens the original menu as a possibility. It does not erase the decision to simplify.
+% All effects are planning records. The included sandbox can imagine the cooking step.
+catalog nina_plan_together 1.
+layers (dyn).
+stages (prepare act remedies price_remedies plan_choice plan_consent record_plan).
+include "../../ontology/ontology.llp".
+include "../../ontology/plan/plan.llp".
+#plugin ../../ontology/weights.py:make
+
+type dinner_step { simplify delay restore ingredient timer music cook }.
+type dinner_phase { timing review prep }.
+bwd dinner_deed(dinner_step, deed, class).
+bwd planning_step(dinner_phase, dinner_step).
+dinner_deed(simplify, set, plan).
+dinner_deed(delay, set, appointment).
+dinner_deed(restore, set, plan).
+dinner_deed(ingredient, add, entry).
+dinner_deed(timer, begin, timer).
+dinner_deed(music, begin, music).
+dinner_deed(cook, begin, cooking).
+planning_step(timing, simplify). planning_step(timing, delay). planning_step(review, restore).
+planning_step(prep, ingredient). planning_step(prep, timer). planning_step(prep, music).
+
+namespace dinner produce (dyn).
+pred dinner_at(dinner_phase) : dinner.
+pred pending(dinner_step) : dinner.
+pred considered(dinner_step) : dinner.
+pred planned(dinner_step) : dinner.
+pred declined_step(dinner_step) : dinner.
+pred removed_step(dinner_step) : dinner.
+pred timing_decided : dinner.
+pred elena_later : dinner.
+pred look_ahead : dinner.
+pred alternative_left : dinner.
+pred pantry_substitute : dinner.
+pred planning_pass : dinner.
+pred plan_turn : dinner.
+pred confirm_step(dinner_step) : dinner.
+pred chosen_step(dinner_step) : dinner.
+pred refused_step(dinner_step) : dinner.
+pred turn_done : dinner.
+pred continue_plan : dinner.
+pred imagine_cooking : dinner.
+pred needs_suggestion : dinner.
+pred plan_stopped : dinner.
+pred plan_ready : dinner.
+
+stage prepare {
+  %% Elena writes that she will arrive forty minutes later.
+  arrival_update [dyn] : timing_decided -o elena_later.
+  %% Check whether {S} can be offered.
+  consider_step [dyn] : pending(S) * $dinner_at(P) * planning_step(P, S) * dinner_deed(S, D, K) -o considered(S) * idea(D, K).
+  %% The cook checks the cupboard. There is enough if we swap the ingredient.
+  look_at_ingredients [dyn] : pantry_substitute * pending(ingredient) * $look_ahead * $dinner_at(timing)
+    -o have(food) * considered(ingredient) * idea(add, entry).
+  %% The cook finds a substitute for the ingredient that was set aside for another dish.
+  check_pantry [dyn] : pantry_substitute * $dinner_at(prep) -o have(food).
+  %% With a substitute and a timer in the plan, check the cooking step.
+  consider_cook [dyn] : pending(cook) * $dinner_at(prep) * $planned(ingredient) * $planned(timer) * $have(food)
+    -o considered(cook) * idea(begin, cooking).
+}
+%% Take the available ideas through agency.
+qui check_dinner_steps [dyn] : prepare -o act * planning_pass.
+%% The agency checks have finished. Offer a decision.
+qui show_dinner_steps [dyn] : act * planning_pass -o plan_choice * plan_turn.
+
+stage plan_choice {
+  %% Put {S} into the plan.
+  choose_step [dyn] : plan_turn * $considered(S) * $propose(D, K) * dinner_deed(S, D, K) * milding(D, K)
+    -o chosen_step(S) * turn_done @w 6.
+  %% Consider {S}, which needs your agreement.
+  choose_lasting_step [dyn] : plan_turn * $considered(S) * $suggest(D, K) * dinner_deed(S, D, K) * lastingly(D, K) * allowed(nina, D)
+    -o confirm_step(S) @w 6.
+  %% Keep the earlier dinner decision.
+  keep_dinner [dyn] : plan_turn * dinner_at(review) * $elena_later -o dinner_at(prep) * removed_step(restore) * turn_done @w 6.
+  %% Something else. Look ahead at which ingredient could be swapped.
+  look_elsewhere [dyn] : plan_turn * alternative_left * $dinner_at(timing) * $pending(ingredient) -o look_ahead * turn_done @w 0.4.
+  %% Something else. Leave this decision open for a new suggestion.
+  ask_for_alternative [dyn] : plan_turn * $look_ahead * $dinner_at(timing) -o needs_suggestion * turn_done @w 0.4.
+  %% Something else. Leave this decision open for a new suggestion.
+  ask_in_review [dyn] : plan_turn * $dinner_at(review) -o needs_suggestion * turn_done @w 0.4.
+  %% Something else. Leave this decision open for a new suggestion.
+  ask_in_prep [dyn] : plan_turn * $dinner_at(prep) -o needs_suggestion * turn_done @w 0.4.
+  %% Stop here. Keep the decisions already written down.
+  stop_here [dyn] : plan_turn -o plan_stopped * turn_done @w 0.3.
+}
+%% Put that lasting plan step to the person.
+qui confirm_dinner_step [dyn] : plan_choice * $confirm_step(S) * dinner_deed(S, D, K) -o plan_consent.
+%% Carry this answer into the plan.
+qui record_dinner_choice [dyn] : plan_choice * turn_done -o record_plan * continue_plan.
+
+stage plan_consent {
+  %% Yes, put {S} into the plan.
+  consent_to_step [dyn] : confirm_step(S) * $suggest(D, K) * dinner_deed(S, D, K) -o chosen_step(S) * turn_done.
+  %% No, leave {S} out.
+  decline_plan_step [dyn] : confirm_step(S) * $suggest(D, K) * dinner_deed(S, D, K) -o refused_step(S) * turn_done.
+}
+%% Carry the consent answer into the plan.
+qui record_dinner_consent [dyn] : plan_consent * turn_done -o record_plan * continue_plan.
+
+stage record_plan {
+  %% Carry each still-open step to the next turn.
+  keep_pending [dyn] : considered(S) * dinner_deed(S, D, K) -o pending(S).
+  %% Put the step in the sandbox plan.
+  note_plan_step [dyn] : chosen_step(S) * pending(S) * planning_step(P, S) -o planned(S).
+  %% Put cooking in the plan and prepare the sandbox's imagined effect.
+  note_cooking [dyn] : chosen_step(cook) * pending(cook) * continue_plan -o planned(cook) * imagine_cooking.
+  %% Keep the declined step separate from the decisions.
+  note_decline [dyn] : refused_step(S) * pending(S) * dinner_deed(S, D, K) -o declined_step(S).
+  %% Record the earlier decision and move on to the new message.
+  settle_simple [dyn] : dinner_at(timing) * $planned(simplify) -o dinner_at(review) * timing_decided * removed_step(delay) * pending(restore).
+  %% Keep the original menu and pencil in a later dinner.
+  settle_delay [dyn] : dinner_at(timing) * $planned(delay) -o dinner_at(review) * timing_decided * removed_step(simplify).
+  %% The person replaced the simpler menu with the original menu.
+  settle_restore [dyn] : dinner_at(review) * planned(simplify) * $planned(restore) -o dinner_at(prep).
+  %% Retire the other route to this decision.
+  retire_step [dyn] : removed_step(S) * pending(S) * dinner_deed(S, D, K) -o ().
+  %% No earlier suggestion follows us into the next choice.
+  clear_suggestion [dyn] : suggest(D, K) * dinner_deed(S, D, K) -o ().
+  %% A doubt was evidence for the last question.
+  clear_doubt [dyn] : doubt(D, K) * dinner_deed(S, D, K) -o ().
+  %% No earlier proposal follows us into the next choice.
+  clear_proposal [dyn] : propose(D, K) * dinner_deed(S, D, K) -o ().
+}
+%% Imagine the agreed cooking step in the sandbox, then review the plan.
+qui check_dinner_goal [dyn] : record_plan * imagine_cooking -o act * option(begin, cooking).
+%% The plan is ready. This is the imagined result of the sandbox.
+qui dinner_goal [dyn] : act * $made(cooking) -o plan_choice * plan_ready.
+%% Review the decisions and check what can come next.
+qui next_dinner_turn [dyn] : record_plan * continue_plan -o prepare.
+
+#init prepare 1
+#init dinner_at(timing) 1
+#init alternative_left 1
+#init pending(simplify) 1
+#init pending(delay) 1
+#init pending(ingredient) 1
+#init pending(timer) 1
+#init pending(music) 1
+#init pending(cook) 1
+#init pantry_substitute 1
+#interactive plan_choice
+#interactive plan_consent

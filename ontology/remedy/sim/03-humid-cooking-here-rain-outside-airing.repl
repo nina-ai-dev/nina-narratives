@@ -1,4 +1,4 @@
-% humid, cooking here, rain outside: airing does not help
+% Cooking and rain both make it humid: three explanations support one offer to dehumidify.
 assert why(humidity,high)
 assert at(cooking,here)
 assert at(rain,outside)

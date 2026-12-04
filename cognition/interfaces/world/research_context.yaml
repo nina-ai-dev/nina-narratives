@@ -39,6 +39,9 @@ edges:
     var: conversational_opening
   args: []
   lifetime: consumed
+- {pred: shared_interest, when: {kind: report, var: shared_interest}, args: [], lifetime: consumed}
+- {pred: research_budget, when: {kind: report, var: research_budget}, args: [], lifetime: consumed}
+- {pred: tasks_clear, when: {kind: report, var: tasks_clear}, args: [], lifetime: consumed}
 commands: {}
 receipts:
   via: none

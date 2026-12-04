@@ -1,0 +1,6 @@
+% her idea to start washing by day becomes a suggestion in the office
+assert office_consent
+assert idea(begin,washing)
+assert part(day)
+run 40
+state

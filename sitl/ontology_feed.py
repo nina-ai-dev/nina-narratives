@@ -2,21 +2,20 @@
 
 The director's own program runs in a session of its own, one question a beat (RUNTIME 1.4): the question and its
 readings go in, the rules run to quiescence, the conclusions are read, and everything goes out again but the
-ontology's memory (going). So nothing left of one question meets the next: not a request that got no answer,
-not a role, not a weigh. (The composition's own director has no host, so no line can be handed to it between ticks;
-a host for it would change the certified image.)
+ontology's memory (going). The legacy `--ontology` feed keeps this separate session for its recorded traces.
+The `--gate` modes ask the composition's own director through its runtime host (sitl/gate.py).
 
 Permissions are open for now (the user, 2026-12-01: a security ontology will have them): every request is asked as the
 owner's, and where it really came from is kept beside it (`origin`), never shown to the rules.
 
-A rules' answer, no answer and a failure are three things: `no_answer` (the deed is not marked, or does not apply) is
+For a device, the package's outcome acknowledges sending. The semantic world's numbered confirmation is the
+input for noted(..). A request without a device confirmation cannot change the director's memory.
+
+A rule's answer, no answer and a failure are three things: `no_answer` (the deed is not marked, or does not apply) is
 a decline; DirectorFailed fails the act, and is never a decline.
 """
-import os
 import re
-import subprocess
 import sys
-import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -26,10 +25,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'ontology'))
 import bridges  # noqa: E402
 from bridges import words  # noqa: E402
+from weights import sample  # noqa: E402
 MEMORY = ('going',)
 ANSWERS = ('go', 'held', 'weigh', 'doubt', 'because', 'turned_away', 'propose', 'suggest', 'alert')
 ORIGINS = ('voice', 'task', 'message', 'nina', 'unknown')
 OPEN_ROLE = 'owner'
+# Their Metis outcomes report that a command was sent. Air and lights have world contracts today. The others
+# still need a playback or device-state receipt before a successful rule can count as a physical change.
+NEEDS_RECEIPT = frozenset({'air', 'lights', 'glow', 'media', 'music'})
 
 
 class DirectorFailed(Exception):
@@ -40,15 +43,11 @@ class Ambiguous(ValueError):
     """One command atom is two different deeds in the ontology's terms: never guessed."""
 
 
-def metisc():
-    return os.environ.get('METISC') or str(ROOT / '../perotheia-packages/metis-lang/src/metisc')
-
-
 class Skills:
     """Each package's command atoms as deeds on classes (its bridge.yaml, else skills.yaml, through its intent.yaml)."""
 
     def __init__(self, packages):
-        self.spec, self.deeds, self.ends = bridges.skills(packages), {}, {}
+        self.spec, self.deeds, self.ends, self.exact = bridges.skills(packages), {}, {}, {}
         for d, verbs in self.spec.items():
             f = Path(packages) / d / 'intent.yaml'
             if not isinstance(verbs, dict) or not f.is_file():
@@ -60,12 +59,15 @@ class Skills:
                 what = verbs.get(row['verb'])
                 what = tuple(what) if isinstance(what, list) else what
                 self.deeds.setdefault((d, pred), {})[row['verb']] = what
+                if '{' not in row['atom']:            # a row with no slot names its atom exactly (kitchen: cmd(start))
+                    self.exact.setdefault((d, row['atom'].replace(' ', '')), {})[row['verb']] = what
 
     def of(self, member, atom):
         """(deed, class), or `reads` / `replays`, or None when nothing says what it is."""
         if isinstance(self.spec.get(member), str):
             return self.spec[member]
-        known = set(self.deeds.get((member, atom.split('(')[0]), {}).values())
+        exact = self.exact.get((member, atom.replace(' ', '')))
+        known = set((exact or self.deeds.get((member, atom.split('(')[0]), {})).values())
         if len(known) > 1:
             raise Ambiguous('%s %s: %s' % (member, atom, sorted(map(str, known))))
         return known.pop() if known else None
@@ -74,8 +76,8 @@ class Skills:
 class Director:
     """The director's program in a session of its own."""
 
-    def __init__(self, program, seed=1, timeout=30):
-        self.program, self.seed, self.timeout = Path(program).resolve(), seed, timeout
+    def __init__(self, program, seed=1):
+        self.program, self.seed = Path(program).resolve(), seed
         self.start = Counter()
         for a, n in re.findall(r'^#init (\S+)(?: (\d+))?', self.program.read_text(), re.M):
             self.start[a] += int(n or 1)
@@ -84,27 +86,11 @@ class Director:
     def beat(self, atoms):
         """→ (the rules fired, the state after). The memory changes only when the beat is finished."""
         state = self.start + self.memory + Counter(atoms)
-        fd, path = tempfile.mkstemp(suffix='.llp', prefix='onto-beat-')
         try:
-            with os.fdopen(fd, 'w') as f:
-                f.write('catalog beat 1.\nprovenance text "one beat of the director" "2026-12-01".\n')
-                f.write('include "%s".\n' % self.program.name)
-                f.writelines('#init %s %d\n' % (a, n) for a, n in sorted(state.items()))
-                f.write('#steps 200\n#seeds 1\n')
-            try:
-                r = subprocess.run([metisc(), '--run', path], capture_output=True, text=True, stdin=subprocess.DEVNULL,
-                                   timeout=self.timeout, env=dict(os.environ, METIS_CATALOG=str(self.program.parent)))
-            except (subprocess.TimeoutExpired, OSError) as e:
-                raise DirectorFailed(str(e)[:200]) from e
-        finally:
-            os.unlink(path)
-        fired, final = re.search(r'^T 1 (.*)$', r.stdout, re.M), re.search(r'^F 1 (\S+) ?(.*)$', r.stdout, re.M)
-        if r.returncode or not fired or not final:
-            raise DirectorFailed((r.stderr or r.stdout or 'no answer').strip()[:200])
-        after = Counter({a: int(n) for a, n in (x.rsplit(':', 1) for x in final.group(2).split())})
-        rules = [] if fired.group(1) == '-' else [x.split('[')[0] for x in fired.group(1).split()]
-        if len(rules) >= 200:
-            raise DirectorFailed('not quiet after 200 steps')
+            fired, after = sample(self.program, state, seed=self.seed)
+        except (RuntimeError, ValueError, OSError) as exc:
+            raise DirectorFailed(str(exc)[:200]) from exc
+        rules = [name.split('[')[0] for name in fired]
         self.memory = Counter({a: n for a, n in after.items() if a.split('(')[0] in MEMORY})
         return rules, after
 
@@ -113,13 +99,16 @@ class Feed:
     def __init__(self, program, packages, log, seed=1):
         self.skills, self.director, self.log = Skills(packages), Director(program, seed), log
         self.open, self.was = [], {}                  # (beat, request) until it ends
+        self.receipts = {}                            # command sequence -> (key, request)
 
-    def ask(self, member, atom, origin, readings=()):
+    def ask(self, member, atom, origin, readings=(), request_id=None):
         """A request, as it comes in. → what is logged: the deed and class, and the director's decision. Step 1 does
         nothing with it."""
         if origin not in ORIGINS:
             origin = 'unknown'
         rec = {'member': member, 'atom': atom, 'origin': origin, 'asked_as': OPEN_ROLE}
+        if request_id is not None:
+            rec['request'] = request_id
         try:
             what = self.skills.of(member, atom)
         except Ambiguous as e:
@@ -139,11 +128,33 @@ class Feed:
         return self._said('ask', rec, decision=decision, fired=fired,
                           concluded=sorted(a for a in after if a.split('(')[0] in ANSWERS))
 
-    def done(self, asked):
+    def sent(self, request_id, seq, key):
+        """The fired rule consumed this request and sent a numbered command to the world."""
+        for _, req in self.open:
+            if req.get('request') == request_id and req['member'] in NEEDS_RECEIPT and 'deed' in req:
+                self.receipts[seq] = (key, req)
+                break
+
+    def receive(self, receipt):
+        """Settle a device request by the world's receipt. A sequence belongs to at most one command."""
+        pending = self.receipts.pop(receipt['Seq'], None)
+        if pending is None:
+            return
+        key, req = pending
+        if key != receipt['Key']:
+            self._said('ended', req, outcome='unmatched_receipt', receipt=receipt)
+        elif receipt['End'] == 'confirmed':
+            self.done(req, receipt=receipt)
+        else:
+            self._said('ended', req, outcome=receipt['End'], receipt=receipt)
+
+    def done(self, asked, receipt=None):
         """What was asked was done: the director hears of it. Only what happened is noted."""
-        if 'deed' not in asked:
+        if 'deed' not in asked or (asked['member'] in NEEDS_RECEIPT and receipt is None):
             return None
-        rec = {k: asked[k] for k in ('member', 'atom', 'deed', 'class')}
+        rec = {k: asked[k] for k in ('member', 'atom', 'deed', 'class', 'request') if k in asked}
+        if receipt is not None:
+            rec['receipt'] = receipt
         try:
             fired, _ = self.director.beat(['noted(%s,%s)' % (asked['deed'], asked['class'])])
         except DirectorFailed as e:
@@ -173,7 +184,10 @@ class Feed:
             self.open = [(k0, r) for k0, r in self.open if r['member'] != m]
             if (done, refused) == (len(mine), 0):
                 for r in mine:
-                    self.done(r)
+                    if m in NEEDS_RECEIPT:
+                        self._said('ended', {x: r[x] for x in ('member', 'atom')}, outcome='sent')
+                    else:
+                        self.done(r)
             elif (done, refused) == (0, len(mine)):
                 for r in mine:
                     self._said('ended', {x: r[x] for x in ('member', 'atom')}, outcome='refused')

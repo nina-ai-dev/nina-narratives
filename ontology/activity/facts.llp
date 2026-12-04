@@ -1,9 +1,15 @@
 catalog onto_activity_facts 2.
-type deed {begin end pause resume raise lower add remove set tune open shut}.
+type deed {begin end pause resume raise lower add remove set tune open shut publish invite install revise arm disarm retire}.
 applies(begin, activity). applies(end, activity). applies(begin, function). applies(end, function).
 applies(pause, procedure). applies(resume, procedure). applies(pause, play). applies(resume, play).
 applies(raise, play). applies(lower, play). applies(raise, function). applies(lower, function).
 applies(set, function). applies(set, play).
+% B01-C06-S03. Replacing an agreed plan needs fresh consent when proposed by Nina.
+applies(set, plan). lasting(set, plan).
+% V02-C07, V02-C12-S5. Sharing a record with an audience is a separate deed (schema.org ShareAction).
+applies(publish, record). lasting(publish, record).
+% V02-C03-S2. Asking if a person will attend is mild (schema.org InviteAction).
+applies(invite, person). mild(invite, person).
 % tune: give the mood another character. A deed of its own, because who may set is not who may tune. Not begin: each
 % change would leave one more going(mood) that nothing ends
 applies(tune, mood).
@@ -27,3 +33,9 @@ type daypart {morning day evening night}.
 uses_up(cooking, food). uses_up(washing, cleaner). uses_up(cleaning, cleaner).
 precedes(cooking, meal). precedes(meal, cleaning).
 expects(night, rest).
+
+% The HA configuration server edits a standing plan. Arming its triggers is distinct from a run.
+% Applicability is descriptive. These deeds have no mild/lasting classification pending agency review.
+applies(install, automation_definition). applies(revise, automation_definition).
+applies(arm, automation_definition). applies(disarm, automation_definition).
+applies(retire, automation_definition).

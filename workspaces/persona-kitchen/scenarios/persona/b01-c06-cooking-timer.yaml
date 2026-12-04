@@ -1,0 +1,31 @@
+# Nina manages timers while cooking. This adaptation supplies one explicit timer request.
+scenario: b01-c06-cooking-timer
+cites: [B01-C06]
+workspace: ../../domains
+metis_workspace: ../..
+world_map: ../../../home/world/home.map.json
+gate: shadow
+seed: 1
+beat_s: 5
+horizon_s: 25
+truth:
+  people:
+    host: {role: owner}
+    matei: {role: guest}
+script:
+  - {at: 5, kind: utterance, person: host, text: "Set a timer for five minutes for the pasta.",
+     expect: {domain: timers, intent: SET, minutes: 5, subject: pasta}}
+monitors:
+  - id: timer-starts
+    scene: B01-C06
+    member: director
+    words: "An ordinary cooking timer can start."
+    decides: {deed: begin, class: timer, want: [go]}
+  - id: timer-slot-starts
+    scene: B01-C06
+    member: timers
+    words: "The episode reaches timers rule set."
+    require: {rule: set, by: 15}
+expect:
+  - {monitor: timer-starts, absent: true}
+  - {monitor: timer-slot-starts, absent: true}

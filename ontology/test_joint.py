@@ -20,7 +20,7 @@ def test_the_domain_and_the_ontology_together(domain):
     out, j = joint.run(os.path.join(DEVICES, domain))
     assert out and [x for x in out if x[1]] == []
     said = {s['ask'] for s in bridges.words(os.path.join(DEVICES, domain, 'joint.yaml'))['steps'] if 'ask' in s}
-    verbs = {v['verb'] for v in j.intent['verbs']} if j.b.get('kind') == 'reads' else set()
+    verbs = {v['verb'] for v in j.intent['verbs']} if j.b.get('kind') in ('reads', 'replays') else set()
     assert said >= set(j.b.get('offers') or {}) | verbs, 'a verb of its is never asked'
 
 

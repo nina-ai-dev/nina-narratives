@@ -1,0 +1,39 @@
+# EXPERIMENTAL: the runtime interact port (sitl/interact.py) on the real composition. The risotto heats the living
+# room while it is cool outside. Her ontology finds two ways of helping (cooling, airing) at the director's choice
+# point (price_remedies), which this runtime holds as a card: one step later the person answers, and the director
+# fires the chosen way at its next beat. The room warms by half a degree every 30 s: the semantic world refuses a
+# reading beyond 4 sd of its estimate, so a thermometer must report in small steps.
+scenario: hot-kitchen-card-voiced
+cites: [B01-C06]
+workspace: ../domains
+world_map: ../../home/world/home.map.json
+gate: enforce
+interactive: {director: [price_remedies]}
+card_model: gpt-oss:20b                  # the card worded by a local small model (sitl/card.py), its options checked
+outside: {temperature: low}
+start_hour: 19
+seed: 1
+beat_s: 30
+horizon_s: 540
+truth:
+  people:
+    host: {role: owner, consents: true, picks: {airing: 3, cooling: 1, now: 1}}
+script:
+  - {at: 2,  kind: ha_state, ha: {entity_id: binary_sensor.sim_living_presence, state: "on", attributes: {}}}
+  - {at: 3,  kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "22", attributes: {}}}
+  - {at: 3,  kind: report, person: host, var: laid_out, value: yes}
+  - {at: 3,  kind: report, person: host, var: supplies, value: yes}
+  - {at: 30, kind: utterance, person: host, text: "let's cook the risotto", expect: {domain: kitchen, intent: COOK, recipe: risotto}}
+  - {at: 60, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "22.5", attributes: {}}}
+  - {at: 90, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "23.0", attributes: {}}}
+  - {at: 120, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "23.5", attributes: {}}}
+  - {at: 150, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "24.0", attributes: {}}}
+  - {at: 180, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "24.5", attributes: {}}}
+  - {at: 210, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "25.0", attributes: {}}}
+  - {at: 240, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "25.5", attributes: {}}}
+  - {at: 270, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "26.0", attributes: {}}}
+  - {at: 300, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "26.5", attributes: {}}}
+  - {at: 330, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "27.0", attributes: {}}}
+  - {at: 360, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "27.5", attributes: {}}}
+  - {at: 390, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "28.0", attributes: {}}}
+  - {at: 420, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "28.5", attributes: {}}}

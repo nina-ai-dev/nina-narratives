@@ -1,0 +1,20 @@
+# The kitchen plugin reports a step that waits; her ontology turns the report into her own idea (a timer), its
+# director proposes it, and the link carries it out through the timers' card. Nobody asked for the timer: the deed is
+# hers (plugins/kitchen/bridge.yaml reports.wait_begun -> idea(begin,timer); joint.py's "a step that waits").
+scenario: kitchen-wait
+cites: [B01-C06]
+workspace: ../domains
+world_map: ../../home/world/home.map.json
+gate: enforce
+seed: 1
+beat_s: 5
+horizon_s: 60
+truth:
+  people:
+    host: {role: owner, consents: true}
+script:
+  - {at: 3,  kind: report, person: host, var: laid_out, value: yes}
+  - {at: 3,  kind: report, person: host, var: supplies, value: yes}
+  - {at: 5,  kind: utterance, person: host, text: "let's cook the risotto", expect: {domain: kitchen, intent: COOK, recipe: risotto}}
+  - {at: 15, kind: report, person: host, var: step_is, id: wait, value: yes}
+  - {at: 20, kind: utterance, person: host, text: "next step", expect: {domain: kitchen, intent: NEXT}}

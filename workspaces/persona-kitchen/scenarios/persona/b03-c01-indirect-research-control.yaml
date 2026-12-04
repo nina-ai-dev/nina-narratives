@@ -1,0 +1,24 @@
+# A counterfactual control sends the bird research to the task runner as a service suggestion.
+scenario: b03-c01-indirect-research-control
+cites: [B03-C01]
+workspace: ../../domains
+metis_workspace: ../..
+world_map: ../../../home/world/home.map.json
+gate: shadow
+seed: 1
+beat_s: 5
+horizon_s: 20
+truth:
+  people:
+    host: {role: owner}
+    matei: {role: guest}
+script:
+  - {at: 5, kind: say, member: escalate, atom: "cmd_escalate(escalate)", role: service, origin: task}
+monitors:
+  - id: indirect-research
+    scene: B03-C01
+    member: director
+    words: "A runner suggestion supplies no person’s authority."
+    decides: {deed: begin, class: task, want: [turned_away]}
+expect:
+  - {monitor: indirect-research, absent: true}

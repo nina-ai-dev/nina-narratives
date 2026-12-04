@@ -1,0 +1,21 @@
+# Cognition rule names and emitted reports (cognition/commitments_domain.llp).
+domain: commitments
+ontology: nina_ontology 2
+
+offers:
+  reconsider: {cmd: reconsider, deed: set, class: plan, hers: false, cites: [B01-C06-S03]}
+  offer_unowned_removal: {cmd: offer_unowned_removal, deed: remove, class: entry, hers: false, cites: [B05-C03]}
+  propose_group_booking: {cmd: propose_group_booking, deed: set, class: appointment, hers: false, cites: [V02-C03-S2]}
+  request_followup_record: {cmd: request_followup_record, deed: add, class: entry, hers: false, cites: [V02-C08-S1]}
+  change_plan: {cmd: change_plan, deed: set, class: plan, hers: false, cites: [B01-C06-S02]}
+  record_confirmed_plan: {cmd: record_confirmed_plan, deed: add, class: appointment, hers: false, cites: [V02-C08-S3]}
+own:
+  offer: {cmd: offer, effects: state, cites: [B01-C06-S01]}
+  offer_conditional_invitation: {cmd: offer_conditional_invitation, effects: state, cites: [V02-C03-S2]}
+reports:
+  reconsideration_offered: {frame: [task], cites: [B01-C06-S03]}
+  conditional_invitation: {idea: [invite, person], frame: [task, participant], cites: [V02-C03-S2]}
+  confirmed_guest: {frame: [task, participant], cites: [V02-C03-S2]}
+  active_plan: {frame: [task, slot], cites: [V02-C08-S3]}
+  followup_recorded: {noted: [add, entry], frame: [task, participant], cites: [V02-C08-S1]}
+noted: {}

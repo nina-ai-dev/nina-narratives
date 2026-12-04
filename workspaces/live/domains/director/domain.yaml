@@ -4,4 +4,5 @@ display: the director
 line: "the director: the person's goals to the cards, the cognition's offers to attention"
 voice: line
 program: director.llp
+host: nina_world.host:director
 clock: {beats: 1}

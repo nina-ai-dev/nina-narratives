@@ -1,4 +1,4 @@
-% cold, frost outside: heat, and shut
+% Frost makes it cold inside: choose to heat or shut the opening.
 assert why(temperature,low)
 assert at(frost,outside)
 run 40

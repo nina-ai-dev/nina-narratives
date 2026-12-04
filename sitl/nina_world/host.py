@@ -31,7 +31,8 @@ class WorldHost:
         self.retract = ()          # preds whose tokens a beat leaves and the next retracts (outcomes, edges)
         self.hold = {}             # role -> world time its grace ends: the program owns that belief until then
         self.owned = ()            # preds the program switches itself (read back only after the grace)
-        self.fired = []            # (beat, rule, args) fired since the loop last drained them
+        self.fired = []            # (beat, rule, args, request id) since the last drain
+        self.request_id = None
         self.taken = []            # the composition's own lines (the director's forwards), for the next tick
         self.now = 0.0
         self.due, self.script, self.last = (), {}, None    # AgentHost's faces (a hosted script: none here)
@@ -48,7 +49,14 @@ class WorldHost:
 
     # the runtime's face
     def bind(self, reg):
-        pass
+        """A director that includes the ontology declares its weight port (w_remedy): bind it, the base or the notched
+        overlay (ontology/weights.py, NINA_NOTCH)."""
+        import importlib.util
+        from pathlib import Path
+        spec = importlib.util.spec_from_file_location('nina_onto_weights', Path(__file__).resolve().parents[2] / 'ontology/weights.py')
+        w = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(w)
+        reg.weight('w_remedy', w.remedy(w.table()))
 
     def _corrections(self, counts):
         dos = []
@@ -94,8 +102,12 @@ class WorldHost:
     def sync(self, counts):
         return self._corrections(counts)
 
+    def take_payload(self, payload):
+        self.request_id = payload.get('ontology_request')
+
     def on_event(self, name, args):
-        self.fired.append((self.beat, name.split('[')[0].split('-')[0], tuple(args)))
+        self.fired.append((self.beat, name.split('[')[0].split('-')[0], tuple(args), self.request_id))
+        self.request_id = None
 
     def world(self, lines):
         """The composition's own lines (Live.take: the director's forwards and relays), for the next tick. Not a door

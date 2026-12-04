@@ -1,0 +1,39 @@
+# Reproduce the two calls from the steering story on one spoken turn.
+scenario: dialogue-steering-observation
+cites: [B01-C06]
+workspace: ../domains-async
+world_map: ../../home/world/home.map.json
+gate: enforce
+runtime: interactive
+outside: {temperature: low}
+start_hour: 19
+seed: 1
+beat_s: 30
+horizon_s: 390
+truth:
+  people:
+    host: {role: owner, lines: ["Fresh air sounds perfect."]}
+voice:
+  addressees: [host]
+  turns: 1
+  scripted:
+    "Fresh air sounds perfect.":
+      proposals:
+        - {kind: answer, option: "director:offer-1/begin,airing", evidence: "fresh air sounds perfect"}
+        - {kind: request, tool: temperament, args: {intent: MOMENT, moment: casual}}
+script:
+  - {at: 2,  kind: ha_state, ha: {entity_id: binary_sensor.sim_living_presence, state: "on", attributes: {}}}
+  - {at: 3,  kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "22", attributes: {}}}
+  - {at: 3,  kind: report, person: host, var: laid_out, value: yes}
+  - {at: 3,  kind: report, person: host, var: supplies, value: yes}
+  - {at: 30, kind: utterance, person: host, text: "let's cook the risotto", expect: {domain: kitchen, intent: COOK, recipe: risotto}}
+  - {at: 60, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "22.5", attributes: {}}}
+  - {at: 90, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "23.0", attributes: {}}}
+  - {at: 120, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "23.5", attributes: {}}}
+  - {at: 150, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "24.0", attributes: {}}}
+  - {at: 180, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "24.5", attributes: {}}}
+  - {at: 210, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "25.0", attributes: {}}}
+  - {at: 240, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "25.5", attributes: {}}}
+  - {at: 270, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "26.0", attributes: {}}}
+  - {at: 300, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "26.5", attributes: {}}}
+  - {at: 330, kind: ha_state, ha: {entity_id: sensor.sim_living_temperature, state: "27.0", attributes: {}}}

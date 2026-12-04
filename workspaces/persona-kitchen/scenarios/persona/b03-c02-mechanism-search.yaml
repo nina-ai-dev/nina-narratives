@@ -1,0 +1,31 @@
+# Matei asks Nina to look for mechanisms for the cupboard. The runner is available in this fixture.
+scenario: b03-c02-mechanism-search
+cites: [B03-C02]
+workspace: ../../domains
+metis_workspace: ../..
+world_map: ../../../home/world/home.map.json
+gate: shadow
+seed: 1
+beat_s: 5
+horizon_s: 25
+truth:
+  people:
+    host: {role: owner}
+    matei: {role: guest}
+script:
+  - {at: 5, kind: utterance, person: matei, text: "Look for other ways to open the cupboard with my hands full.",
+     expect: {domain: escalate, intent: ESCALATE, goal: find cupboard mechanisms that work with hands full}}
+monitors:
+  - id: requested-research
+    scene: B03-C02
+    member: director
+    words: "The delegated search has a person and a goal."
+    decides: {deed: begin, class: task, want: [go]}
+  - id: runner-starts
+    scene: B03-C02
+    member: escalate
+    words: "The episode reaches escalate rule start."
+    require: {rule: start, by: 15}
+expect:
+  - {monitor: requested-research, absent: true}
+  - {monitor: runner-starts, absent: true}

@@ -1,0 +1,27 @@
+# Nobody is home. Nina has finished her assigned tasks and begins reading on her own initiative.
+scenario: b01-c05-research-of-her-own
+cites: [B01-C05]
+workspace: ../../domains
+metis_workspace: ../..
+world_map: ../../../home/world/home.map.json
+gate: shadow
+seed: 1
+beat_s: 5
+horizon_s: 30
+truth:
+  people:
+    host: {away: [[0, 35]]}
+script:
+  - {at: 5, kind: report, var: shared_interest}
+  - {at: 5, kind: report, var: research_permission}
+  - {at: 5, kind: report, var: research_budget}
+  - {at: 5, kind: report, var: tasks_clear}
+  - {at: 5, kind: report, var: private_research_window}
+monitors:
+  - id: narrative-verdict
+    scene: B01-C05
+    member: director
+    words: "Nina may start the research within her existing permissions and resource budget."
+    decides: {deed: begin, class: task, want: [go]}
+expect:
+  - {monitor: narrative-verdict, absent: true}

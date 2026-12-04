@@ -1,0 +1,16 @@
+# An explicit goal from a person is needed. A proposal with only the class task gives the runner no goal.
+plugin: escalate
+domain: escalate
+ontology: nina_ontology 2
+
+concepts:
+  open_task: {match: exact, class: task, labels: {en: {pref: open-ended task, alt: [goal]}}}
+
+offers:
+  ESCALATE: {deed: begin, class: task, hers: false}
+
+own: {}
+reports:
+  done: {frame: [escalate_act]}
+  refused: {frame: [escalate_act]}
+noted: {}    # Admission and refusal are the runner's outcomes; a result comes separately.

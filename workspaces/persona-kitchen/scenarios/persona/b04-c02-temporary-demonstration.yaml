@@ -1,0 +1,32 @@
+# The owner asks for the lively demonstration. Its expiry restores the ordinary voice.
+scenario: b04-c02-temporary-demonstration
+cites: [B04-C02-end]
+workspace: ../../domains
+metis_workspace: ../..
+world_map: ../../../home/world/home.map.json
+gate: shadow
+seed: 1
+beat_s: 5
+horizon_s: 140
+truth:
+  people:
+    host: {role: owner}
+    matei: {role: guest}
+script:
+  - {at: 5, kind: utterance, person: host, text: "Show us the lively persona for a few minutes.",
+     expect: {domain: temperament, intent: MOOD, mood: lively}}
+  - {at: 125, kind: report, var: temperament_expired}
+monitors:
+  - id: mood-wish
+    scene: B04-C02-end
+    member: director
+    words: "A temporary performance can be chosen."
+    decides: {deed: tune, class: mood, want: [go]}
+  - id: ordinary-voice-returns
+    scene: B04-C02-end
+    member: temperament
+    words: "The episode reaches temperament rule lapse_wished."
+    require: {rule: lapse_wished, by: 135}
+expect:
+  - {monitor: mood-wish, absent: true}
+  - {monitor: ordinary-voice-returns, absent: true}

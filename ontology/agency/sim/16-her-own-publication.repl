@@ -1,0 +1,4 @@
+% V02-C07. Nina seeks consent before sharing a record with a new audience.
+assert idea(publish,record)
+run 40
+state

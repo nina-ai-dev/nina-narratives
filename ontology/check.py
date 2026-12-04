@@ -5,9 +5,11 @@
   2. the flaw_* relations each domain defines are empty; one bad row for each shows it can fire
   3. what is left open (LLP cannot test absence, so it is listed here and held by default)
   4. Nina's existing skills as deeds on classes
-  5. size, as classes are added
+  5. public vocabulary alignment coverage
+  6. size, as classes are added
 
     ontology/check.py                              all of the above; exit 1 on a flaw
+    ontology/check.py alignment                    just the public vocabulary coverage check
     ontology/check.py gate DOMAIN 'row(a, b).'     a candidate row: compiles? consistent? which traces change?
 
 The traces themselves are ontology/pysim.py. METISC: the compiler (default: the sibling perotheia-packages).
@@ -43,6 +45,57 @@ def needs(root, d):
     return [x for x in m.group(1).split() if x != "-"]
 
 
+def type_terms(root):
+    types = {}
+    for domain in ORDER:
+        with open(os.path.join(root, domain, "facts.llp")) as facts:
+            for name, body in re.findall(r"^type (\w+) \{([^}]*)\}", facts.read(), re.M):
+                types[name] = re.sub(r"%[^\n]*", "", body).split()
+    return types
+
+
+def check_alignment(root):
+    from pathlib import Path
+    from urllib.parse import urlsplit
+    import yaml
+
+    terms = type_terms(root)
+    terms["relation"] = ("ahead", "coming", "over_for", "noted")
+    path = Path(root) / "meaning" / "align.yaml"
+    try:
+        table = yaml.safe_load(path.read_text())
+    except (OSError, yaml.YAMLError) as exc:
+        print(f"  {path.name}: {exc}")
+        return False
+    if not isinstance(table, dict):
+        print(f"  {path.name}: expected a mapping by ontology type")
+        return False
+
+    failures = [f"unknown alignment group {name}" for name in sorted(set(table) - set(terms))]
+    mapped = local = 0
+    for name, expected in terms.items():
+        rows = table.get(name, {})
+        if not isinstance(rows, dict):
+            failures.append(f"{name}: expected an alignment for each term")
+            continue
+        failures.extend(f"{name}.{term}: unknown term" for term in sorted(set(rows) - set(expected)))
+        for term in expected:
+            row = rows.get(term)
+            if isinstance(row, dict) and set(row) == {"nina_only"} and isinstance(row["nina_only"], str) and row["nina_only"].strip():
+                local += 1
+            elif (isinstance(row, dict) and set(row) == {"iri", "match"}
+                    and isinstance(row["iri"], str) and not any(char.isspace() for char in row["iri"])
+                    and urlsplit(row["iri"]).scheme in {"http", "https"} and urlsplit(row["iri"]).netloc
+                    and row["match"] in terms["match"]):
+                mapped += 1
+            else:
+                failures.append(f"{name}.{term}: needs an absolute IRI and SKOS match, or a nina_only reason")
+    print(f"  alignment: {mapped} external mappings, {local} local terms, {len(failures)} findings")
+    for failure in failures:
+        print(f"    {failure}")
+    return not failures
+
+
 def closure(root, d):
     out = []
     for n in needs(root, d):
@@ -53,7 +106,8 @@ def closure(root, d):
 def program(root, domains, extra=""):
     """A program of these domains, in the fixed order: schema, then knowledge, for each."""
     ds = [d for d in ORDER if d in domains]
-    return HEAD + "".join(f'include "{d}/{d}.llp".\ninclude "{d}/facts.llp".\n' for d in ds) + extra
+    header = HEAD.replace("stages (act).", "stages (act remedies price_remedies).") if "remedy" in ds else HEAD
+    return header + "".join(f'include "{d}/{d}.llp".\ninclude "{d}/facts.llp".\n' for d in ds) + extra
 
 
 def write(root, name, text):
@@ -121,12 +175,14 @@ def answered(root):
         has |= set(re.findall(r"^pred (\w+)[^%\n]*% a reading\b", open(os.path.join(root, d, d + ".llp")).read(), re.M))
     rules = {}  # each ground event: the predicates it needs, and those it makes
     for line in sh(METISC, "--wire", os.path.join(root, "sim", "world.llp")).splitlines():
-        if not line.startswith("E "):
+        if not line.startswith(("E ", "L ")):
             continue
         head, *parts = line.split(" ; ")
         need, make = set(), set()
         for part in parts:
             kind, *rest = part.split()
+            if kind == "w":                            # a weight reference (remedy's w_remedy): no predicate
+                continue
             if kind not in ("c", "p", "o"):
                 raise SystemExit("check.py: a part of a ground event it does not know: " + part)
             (make if kind == "o" else need).update(a.split("(")[0] for a in rest[::2])
@@ -177,7 +233,8 @@ def gate(domain, row):
             folder = os.path.join(root, "sim") if d == "all" else os.path.join(root, d, "sim")
             for script in sorted(f for f in os.listdir(folder) if f.endswith(".repl")):
                 got, _ = pysim.final_state(os.path.join(folder, "world.llp"), os.path.join(folder, script), 1)
-                if "".join(a + "\n" for a in got or []) != open(os.path.join(folder, script[:-5] + ".out")).read():
+                want = open(os.path.join(folder, script[:-5] + ".out")).read().split("---\n")
+                if got is None or "".join(a + "\n" for a in got) not in want:
                     changed.append(f"{d}/{script[:-5]}")
         return True, "consistent; " + (f"changes {len(changed)} trace(s): {', '.join(changed)}" if changed else "changes no trace") + "; for a person to approve"
     finally:
@@ -185,6 +242,8 @@ def gate(domain, row):
 
 
 def main():
+    if sys.argv[1:2] == ["alignment"]:
+        return 0 if check_alignment(SRC) else 1
     if sys.argv[1:2] == ["gate"]:
         ok, why = gate(sys.argv[2], sys.argv[3])
         print(why)
@@ -223,15 +282,16 @@ def main():
     print("  flaws with no bad row tried:", sorted(set(names) - {f for f, _, _ in BAD}) or "none")
 
     print("\n== 3. what is left open")
-    got, _ = extents(root, ORDER, ["applying", "milding", "lastingly", "allowed", "barred", "beats", "peers", "within"], bwd)
-    types = {}
-    for d in ORDER:
-        for n, b in re.findall(r"^type (\w+) \{([^}]*)\}", open(os.path.join(root, d, "facts.llp")).read(), re.M):
-            types[n] = b.split()
+    got, _ = extents(root, ORDER, ["applying", "milding", "lastingly", "allowed", "barred", "beats", "peers", "within", "can_object"], bwd)
+    types = type_terms(root)
     leaf = [k for k in types["class"] if not any(a != k and b == k for a, b in got["within"])]
     un = sorted((d, k) for d, k in got["applying"] if k in leaf and (d, k) not in got["milding"] | got["lastingly"])
     print(f"  classes {len(types['class'])} ({len(leaf)} with nothing under them), deeds {len(types['deed'])}, qualities {len(types['quality'])}")
     print(f"  deeds that apply to a lowest class and are not marked mild or lasting (so not carried out): {len(un)}: " + ", ".join(f"{d} {k}" for d, k in un))
+    lasting = got["applying"] & got["lastingly"]
+    unchecked = sorted(lasting - got["can_object"])
+    print(f"  lasting deeds that require fresh consent without an objection check: {len(unchecked)} of {len(lasting)}: "
+          + ", ".join(f"{d} {k}" for d, k in unchecked))
     gaps = [(r, d) for r in types["role"] for d in types["deed"] if ((r, d) in got["allowed"]) + ((r, d) in got["barred"]) != 1]
     bad |= bool(gaps)
     print(f"  role and deed pairs neither allowed nor barred, or both: {len(gaps)} {gaps or ''}")
@@ -304,7 +364,10 @@ def main():
         print(f"  {dom:12} bridge.yaml: " + ("WRONG: " + "; ".join(why) if why else "ok; observes " + (", ".join(
             f"{o['quality']} {o['sphere']} {o['level']} ({p})" for p, o in (b.get("observes") or {}).items()) or "nothing")))
 
-    print("\n== 5. size")
+    print("\n== 5. meaning alignment")
+    bad |= not check_alignment(SRC)
+
+    print("\n== 6. size")
     for extra in (0, 44, 132):
         r = os.path.join(tmp, f"big{extra}")
         shutil.copytree(SRC, r)

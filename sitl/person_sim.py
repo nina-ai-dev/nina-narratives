@@ -48,6 +48,25 @@ class Person:
                               'value': 'yes'})
         return [(e['at'], e) for e in reply]
 
+    def picks(self, key, options):
+        """An interactive card: the option this person takes, by the truth's `picks` {word: weight} (an option's
+        words containing the word), drawn and addressed by the card's key; unlisted options weigh 1."""
+        import hashlib
+        prefs = self.t.get('picks') or {}
+        ws = [(o, max([w for word, w in prefs.items() if word in o['words']] or [1.0])) for o in options]
+        u = int(hashlib.sha256(('%s:%s' % (self.name, key)).encode()).hexdigest()[:12], 16) / float(1 << 48)
+        acc, total = 0.0, sum(w for _, w in ws)
+        for o, w in ws:
+            acc += w / total
+            if u < acc:
+                return o
+        return ws[-1][0]
+
+    def consents(self, deed, cls):
+        """Asked for consent to DEED a CLS (sitl/gate.py): the truth's `consents`, true, or a list of 'deed:class'."""
+        c = self.t.get('consents')
+        return c is True or (isinstance(c, list) and '%s:%s' % (deed, cls) in c)
+
     def truth_at(self, task, at):
         """What the monitors may read: is the task done, is the person away (deferred and not yet back)."""
         done_at = (self.t.get('done') or {}).get(task)

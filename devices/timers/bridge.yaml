@@ -19,7 +19,15 @@ offers:
   REPEAT: {deed: begin, class: timer, where: {at: "*", every: "*"}}
   REMIND: {deed: begin, class: timer, where: {occasion: "*"}}
   CANCEL: {deed: end, class: timer, where: {number: "*"}}   # one: hers names it by its number
-  CANCEL_ALL: {deed: end, class: timer}
+  CANCEL_ALL: {deed: end, class: timer, hers: "false"}   # a person's only: all of them, never her proposal
 
 own:
   QUERY: {effects: state}
+
+reports:
+  started: {frame: [timer]}
+  armed: {frame: [timer, scene]}
+  rang: {frame: [timer]}
+  cancelled: {frame: [timer]}
+  kept: {frame: [timer]}
+noted: {}    # A per-slot lifetime with an end receipt is needed before noting starts.
