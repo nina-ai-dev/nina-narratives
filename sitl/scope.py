@@ -1,8 +1,18 @@
 """Enforce the incarnation boundary before loading state or delivering an event."""
 
 
+def incarnation(workspace):
+    """Which incarnation a composition is: its own name (composition.yaml), not the folder it was checked out in
+    (the Office Worker's repository is nina-office-worker, its composition office)."""
+    import yaml
+    try:
+        return (yaml.safe_load((workspace / 'composition.yaml').read_text()) or {}).get('name') or workspace.parent.name
+    except FileNotFoundError:
+        return workspace.parent.name
+
+
 def check_paths(scope, workspace, world_map, record_root):
-    if workspace.parent.name != scope or record_root != workspace.parent or not world_map.is_relative_to(record_root):
+    if incarnation(workspace) != scope or record_root != workspace.parent or not world_map.is_relative_to(record_root):
         raise ValueError(f'{scope} scenario references another workspace or world map')
 
 
