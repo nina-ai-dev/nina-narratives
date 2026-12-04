@@ -50,9 +50,11 @@ drives = {d for (d,) in f("drives")}
 # ── the rules ──
 def run(world, atoms):
     """The final state (without the inputs kept by a read) for each seed."""
-    if world == "all":
-        return [sample(Path(HERE) / "sim/world.llp", Counter(atoms), seed=seed)[1]
-                for seed in range(1, SEEDS + 1)]
+    # every world compiled once (metispy, kept), each case a run of it: metisc --run compiled the whole ontology per
+    # case (4 s by 2026-12-04), and the agency world's thousand cases outran CI's 30 minutes
+    world_llp = Path(HERE) / ("sim" if world == "all" else os.path.join(world, "sim")) / "world.llp"
+    if world == "all" or not os.environ.get("GEN_METISC"):
+        return [sample(world_llp, Counter(atoms), seed=seed)[1] for seed in range(1, SEEDS + 1)]
     fd, path = tempfile.mkstemp(suffix=".llp", dir=TMP)
     with os.fdopen(fd, "w") as h:
         h.write('catalog gen 1.\nprovenance text "generated" "2026-12-01".\ninclude "world.llp".\n')
@@ -237,6 +239,8 @@ def main(argv):
         cases = list(fam())
         if fam is remedy:
             res = [one(case, weighted=True) for case in cases]
+        elif not os.environ.get("GEN_METISC"):  # in this process, its program kept: threads only fight over the GIL
+            res = [one(case) for case in cases]
         else:
             with ThreadPoolExecutor(min(24, os.cpu_count() or 4)) as ex:
                 res = list(ex.map(one, cases))
