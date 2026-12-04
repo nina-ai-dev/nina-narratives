@@ -161,7 +161,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
     live = Live(cfg, NoModel())
     live.handle_due = lambda *_: None
     hosts = dict(nh.REGISTRY)
-    rules, edge_specs, families = contracts(ROOT / 'interfaces/world')
+    rules, edge_specs, families = contracts((base / sc['world_contracts']).resolve() if sc.get('world_contracts') else ROOT / 'interfaces/world')
     edge_preds = {e['pred'].split('(')[0]: e.get('lifetime', 'beat') for e in edge_specs}
     takes = {n: set((mans[n].get('world') or {}).get('out') or []) for n in names}
     for name, preds in takes.items():
