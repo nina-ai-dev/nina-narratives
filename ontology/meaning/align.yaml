@@ -20,6 +20,7 @@ class:
   record: {iri: "http://www.w3.org/ns/prov#Entity", match: broad}
   plan: {iri: "http://www.w3.org/ns/prov#Plan", match: close}
   appointment: {iri: "https://schema.org/Event", match: related}
+  automation_definition: {iri: "http://www.w3.org/ns/prov#Plan", match: broad}
   entry: {iri: "https://schema.org/ListItem", match: close}
   occurrence: {iri: "https://schema.org/Event", match: close}
   activity: {iri: "http://www.w3.org/ns/prov#Activity", match: close}
@@ -84,6 +85,11 @@ deed:
   shut: {iri: "https://saref.etsi.org/core/Command", match: related}
   publish: {iri: "https://schema.org/ShareAction", match: close}
   invite: {iri: "https://schema.org/InviteAction", match: exact}
+  install: {iri: "https://schema.org/InstallAction", match: related}
+  revise: {iri: "https://schema.org/UpdateAction", match: close}
+  arm: {iri: "https://schema.org/ActivateAction", match: close}
+  disarm: {iri: "https://schema.org/DeactivateAction", match: close}
+  retire: {iri: "https://schema.org/DeleteAction", match: related}
 daypart:
   morning: {iri: "http://www.w3.org/2006/time#ProperInterval", match: broad}
   day: {iri: "http://www.w3.org/2006/time#ProperInterval", match: broad}
