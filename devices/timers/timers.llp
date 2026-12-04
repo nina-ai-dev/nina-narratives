@@ -11,40 +11,47 @@
 % fires while the mode is away (set while away already, at once).
 catalog timers 1.
 provenance text "timers: countdowns at a word, and reminders for when the home goes away, to night or back home" "2026-11-24".
-layers (dyn).
+layers (dyn fallback).
 stages (serve).
 include "../shared/home_world.llp".
 include "../iface/home.llp".
 
+namespace timer_state produce (dyn fallback).
+
 type timer {k1 k2 k3 k4 k5 k6}.
 type timers_act {timers}.
 
-pred free(timer) : home.
-pred counting(timer) : home.
-pred repeating(timer) : home.         % an alarm or a reminder that comes back (daily, on weekdays, every n minutes)
-pred waiting(timer, scene) : home.   % a reminder for when the home goes to its S mode
-pred ready(timer, scene) : home.     % … the home is in another mode now: it rings when the mode turns S
-pred due(timer) : home.              % the host: its time has come (the world's schedule fired it)
-pred full : home.                    % the host: no slot is free
-pred held(timer) : home.             % the host, after a restart: a countdown it remembers
-pred held_for(timer, scene) : home.  % … a reminder it remembers
-pred held_every(timer) : home.       % … one that comes back
+pred free(timer) : timer_state.
+pred counting(timer) : timer_state.
+pred repeating(timer) : timer_state.         % an alarm or a reminder that comes back (daily, on weekdays, every n minutes)
+pred waiting(timer, scene) : timer_state.   % a reminder for when the home goes to its S mode
+pred ready(timer, scene) : timer_state.     % … the home is in another mode now: it rings when the mode turns S
+pred due(timer) : timer_state.              % the host: its time has come (the world's schedule fired it)
+pred full : timer_state.                    % the host: no slot is free
+pred held(timer) : timer_state.             % the host, after a restart: a countdown it remembers
+pred held_for(timer, scene) : timer_state.  % … a reminder it remembers
+pred held_every(timer) : timer_state.       % … one that comes back
 
-pred cmd_timer : home.               % a countdown (its minutes and subject: the payload)
-pred cmd_every : home.               % one that comes back (its clock time and days, or its period; its subject)
-pred cmd_remind(scene) : home.       % a reminder for the S mode (its subject: the payload)
-pred cmd_timers_off : home.          % cancel them all
-pred cmd_timers_query : home.        % what is set
-pred clearing : home.                % a cancel under way (the host retracts it the next beat)
+pred cmd_timer : timer_state.               % a countdown (its minutes and subject: the payload)
+pred cmd_every : timer_state.               % one that comes back (its clock time and days, or its period; its subject)
+pred cmd_remind(scene) : timer_state.       % a reminder for the S mode (its subject: the payload)
+pred cmd_timers_off : timer_state.          % cancel them all (CANCEL_ALL: the person asked for all)
+pred cmd_cancel(timer) : timer_state.       % cancel one: its number, the slot's (the voice sees them numbered)
+pred cmd_cancel_which : timer_state.        % cancel one, its number not said
+pred one_set(timer) : timer_state.          % the host: exactly one is set, T
+pred several_set : timer_state.             % the host: more than one is set
+pred none_set : timer_state.                % the host: none is set
+pred cmd_timers_query : timer_state.        % what is set
+pred clearing : timer_state.                % a cancel under way (the host retracts it the next beat)
 
-pred done(timers_act) : home.
-pred refused(timers_act) : home.
-pred said(timers_act) : home.
-pred started(timer) : home.
-pred armed(timer, scene) : home.
-pred rang(timer) : home.
-pred cancelled(timer) : home.
-pred kept(timer) : home.
+pred done(timers_act) : timer_state.
+pred refused(timers_act) : timer_state.
+pred said(timers_act) : timer_state.
+pred started(timer) : timer_state.
+pred armed(timer, scene) : timer_state.
+pred rang(timer) : timer_state.
+pred cancelled(timer) : timer_state.
+pred kept(timer) : timer_state.
 
 stage serve {
   %% I set a timer for {T}.
@@ -69,6 +76,27 @@ stage serve {
   %% Reminder: {T}.
   remind [dyn] : $home_mode(yes, S) * ready(T, S) -o free(T) * rang(T).
 
+  %% I cancel {T}.
+  cancel_one [dyn] : cmd_cancel(T) * counting(T) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel {T}, which came back.
+  cancel_one_every [dyn] : cmd_cancel(T) * repeating(T) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel the reminder of {T}.
+  cancel_one_reminder [dyn] : cmd_cancel(T) * waiting(T, S) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel the reminder of {T}.
+  cancel_one_ready [dyn] : cmd_cancel(T) * ready(T, S) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel {T}, the only one set.
+  cancel_only [dyn] : cmd_cancel_which * $one_set(T) * counting(T) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel {T}, the only one set, which came back.
+  cancel_only_every [dyn] : cmd_cancel_which * $one_set(T) * repeating(T) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel the reminder of {T}, the only one set.
+  cancel_only_reminder [dyn] : cmd_cancel_which * $one_set(T) * waiting(T, S) -o free(T) * cancelled(T) * done(timers).
+  %% I cancel the reminder of {T}, the only one set.
+  cancel_only_ready [dyn] : cmd_cancel_which * $one_set(T) * ready(T, S) -o free(T) * cancelled(T) * done(timers).
+  %% Which one? Tell me its number.
+  cancel_which [dyn] : cmd_cancel_which * $several_set -o refused(timers).
+  %% No timer, alarm or reminder is set.
+  cancel_nothing [dyn] : cmd_cancel_which * $none_set -o refused(timers).
+
   %% I cancel the timers and the reminders.
   cancel_all [dyn] : cmd_timers_off -o clearing * done(timers).
   %% I cancel {T}.
@@ -81,8 +109,13 @@ stage serve {
   cancel_ready [dyn] : $clearing * ready(T, S) -o free(T) * cancelled(T).
   %% Here is what is set.
   query [dyn] : cmd_timers_query -o said(timers).
+
+  %% No timer has that number.
+  cancel_unset [fallback] : cmd_cancel(T) * $free(T) -o refused(timers).
+  %% The only timer had already rung.
+  cancel_only_gone [fallback] : cmd_cancel_which * $one_set(T) * $free(T) -o refused(timers).
   %% {T} had already rung.
-  due_gone [dyn] : due(T) * $free(T) -o ().
+  due_gone [fallback] : due(T) * $free(T) -o ().
 
   %% {T} carries on after a restart.
   restore [dyn] : held(T) * free(T) -o counting(T) * kept(T).
@@ -98,3 +131,4 @@ stage serve {
 #init free(k4) 1
 #init free(k5) 1
 #init free(k6) 1
+#init none_set 1
