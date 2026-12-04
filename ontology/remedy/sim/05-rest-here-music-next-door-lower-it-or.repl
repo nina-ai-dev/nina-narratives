@@ -1,4 +1,4 @@
-% rest here, music next door: lower it, or shut
+% Music next door disturbs rest: choose to lower the music or shut the opening.
 assert joined(rest,music,beside)
 run 40
 state

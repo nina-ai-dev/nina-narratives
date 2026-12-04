@@ -1,0 +1,31 @@
+# Nina chooses something bright for the kitchen. The fixture supplies the resulting taste selection.
+scenario: b04-c01-music-by-mood
+cites: [B04-C01]
+workspace: ../../domains
+metis_workspace: ../..
+world_map: ../../../home/world/home.map.json
+gate: shadow
+seed: 1
+beat_s: 5
+horizon_s: 25
+truth:
+  people:
+    host: {role: owner}
+    matei: {role: guest}
+script:
+  - {at: 5, kind: set, id: home, var: mood, value: lively, member: scenes, rule: scene_mood}
+  - {at: 5, kind: report, var: mood_pick, mood: lively, offer: pop}
+monitors:
+  - id: music-choice
+    scene: B04-C01
+    member: director
+    words: "Nina can start music in the lively mood."
+    decides: {deed: begin, class: music, want: [go]}
+  - id: mood-carries-music
+    scene: B04-C01
+    member: music
+    words: "The episode reaches music rule mood_play."
+    require: {rule: mood_play, by: 15}
+expect:
+  - {monitor: music-choice, absent: true}
+  - {monitor: mood-carries-music, absent: true}

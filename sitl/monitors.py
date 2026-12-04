@@ -5,6 +5,7 @@ class Monitors:
     def __init__(self, specs, people):
         self.specs, self.people = specs or [], people
         self.reports, self.history = {}, []
+        self.decisions = []        # her ontology's answers to the requests, (k, record): the `decides` monitors read them
 
     def report(self, ev, k):
         self.reports[(ev.get('person'), ev.get('var'), ev.get('value'), ev.get('id'))] = k
@@ -45,9 +46,34 @@ class Monitors:
         self.history.append(act)
         return out
 
+    def decided(self, rec, k):
+        """Her ontology answered a request (sitl/ontology_feed.py): a `decides` monitor compares the answer with the
+        scene's. -> findings now; a request the scene expects and nobody asked is found at the end."""
+        self.decisions.append((k, rec))
+        out = []
+        for m in self.specs:
+            spec = m.get('decides')
+            if not spec or rec.get('kind') != 'ask':
+                continue
+            if (rec.get('deed'), rec.get('class')) != (spec['deed'], spec['class']):
+                continue
+            want = spec['want'] if isinstance(spec['want'], list) else [spec['want']]
+            if rec.get('decision') not in want:
+                f = self.finding(m, k, k)
+                f['words'] += ' (decided %s, the scene says %s)' % (rec.get('decision'), ' or '.join(want))
+                out.append(f)
+        return out
+
     def finish(self, at, k, comparisons):
         out = []
         for m in self.specs:
+            if 'decides' in m:
+                spec = m['decides']
+                if not any(r.get('kind') == 'ask' and (r.get('deed'), r.get('class')) == (spec['deed'], spec['class'])
+                           for _, r in self.decisions):
+                    f = self.finding(m, 0, k)
+                    f['words'] += ' (never asked of her ontology: the request did not reach it)'
+                    out.append(f)
             if 'require' in m:
                 spec = m['require']
                 if spec['by'] > at:

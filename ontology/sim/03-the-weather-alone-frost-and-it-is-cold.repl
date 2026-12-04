@@ -1,4 +1,4 @@
-% the weather alone: frost, and it is cold inside
+% Frost makes it cold inside: she proposes heating or shutting the opening.
 assert became(temperature,here,low)
 assert at(frost,outside)
 run 40

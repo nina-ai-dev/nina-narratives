@@ -30,6 +30,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import bridges  # noqa: E402
+from weights import sample  # noqa: E402
 
 KEEP = 'going'
 SAYS = ('propose', 'suggest', 'alert', 'doubt', 'go', 'held', 'turned_away')
@@ -44,8 +45,9 @@ class Failed(Exception):
 class Program:
     """One program, from its own #init lines on; its state goes on from one beat to the next."""
 
-    def __init__(self, path, shared_root=None):
+    def __init__(self, path, shared_root=None, *, weighted=False):
         self.path, self.state, self.atoms, self.makes = Path(path).resolve(), Counter(), None, {}
+        self.weighted = weighted
         self.env = dict(os.environ, METIS_CATALOG=str(self.path.parent))
         if shared_root is not None and not self.env.get('METIS_HOME'):
             self.env['METIS_HOME'] = str(shared_root)
@@ -71,6 +73,11 @@ class Program:
 
     def beat(self, atoms=()):
         """→ (the rules that fired, with what they bound, in order; the state after)."""
+        if self.weighted:
+            try:
+                return sample(self.path, self.state + Counter(atoms))
+            except (RuntimeError, ValueError, OSError) as exc:
+                raise Failed(str(exc)) from exc
         fd, case = tempfile.mkstemp(suffix='.llp', prefix='joint-')
         try:
             with os.fdopen(fd, 'w') as f:
@@ -114,7 +121,7 @@ class Joint:
         # worktree its own sibling links may point at a differently named checkout.
         shared_root = folder.parent / 'shared' if folder.is_symlink() else None
         self.domain = Program(self.folder / bridges.words(self.folder / 'domain.yaml')['program'], shared_root)
-        self.onto = Program(HERE / 'sim' / 'world.llp')
+        self.onto = Program(HERE / 'sim' / 'world.llp', weighted=True)
         self.ends = self.intent.get('outcomes') or {}
         self.sent, self.fired = [], set()
 
@@ -161,8 +168,8 @@ class Joint:
         """→ (the ontology's answer, the rule, how it ended)."""
         verb, o = s['ask'], (self.b.get('offers') or {}).get(s['ask'])
         if o is None:
-            reads = self.b.get('kind') == 'reads' and verb in {v['verb'] for v in self.intent['verbs']}
-            if verb not in (self.b.get('own') or {}) and not reads:
+            internal = self.b.get('kind') in ('reads', 'replays') and verb in {v['verb'] for v in self.intent['verbs']}
+            if verb not in (self.b.get('own') or {}) and not internal:
                 raise Failed('%s is no verb of the bridge' % verb)
             return ('own',) + self.act(self.command(verb, s.get('slots') or {}))
         dk = '(%s,%s)' % (o['deed'], o['class'])

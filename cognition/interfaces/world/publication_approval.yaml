@@ -1,0 +1,15 @@
+# V02-C12-S5. The world presents the contributors' approval for the reviewed account and its audience.
+family: publication_approval
+version: 1
+owner: host
+ports: {}
+edges:
+  - pred: consented(deed,class)
+    when: {kind: report, var: approved_publication, deed: publish, class: record}
+    args: [deed, class]
+    approval_scope: [task, channel]
+    lifetime: consumed  # the gate keeps it with one question and retracts any unused reading
+commands: {}
+receipts: {via: none}
+consumers: [office_director]
+capability: community_media

@@ -1,0 +1,27 @@
+# Nina asks the contributors to review the description. The report credits each person for their documented work.
+scenario: v02-c12-publish-the-reviewed-account
+cites: [V02-C12-S5]
+incarnation: office
+workspace: ../../domains
+metis_workspace: ../..
+metis_home: ../../../../cognition
+world_map: ../../world/office.map.json
+gate: shadow
+seed: 1
+beat_s: 5
+horizon_s: 30
+truth:
+  people: {doru: {}, mara: {}, sorina: {}}
+script:
+  - {at: 0, kind: report, var: account_draft, task: exhibit, channel: studio}
+  - {at: 5, kind: report, var: documented_role, task: exhibit, participant: ana, contribution: designer}
+  - {at: 10, kind: report, var: reviewed_account, task: exhibit, channel: studio}
+  - {at: 10, kind: report, var: approved_publication, deed: publish, class: record, task: exhibit, channel: studio}
+monitors:
+  - id: narrative-verdict
+    scene: V02-C12-S5
+    member: office_director
+    words: "The shared library may receive the reviewed account within the contributors’ approval."
+    decides: {deed: publish, class: record, want: [go]}
+expect:
+  - {monitor: narrative-verdict, absent: true}

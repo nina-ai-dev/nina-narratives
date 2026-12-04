@@ -60,6 +60,8 @@ edges:
   - task
   - participant
   lifetime: consumed
+- {pred: "planning_requested(task)", when: {kind: report, var: planning_requested}, args: [task], lifetime: consumed}
+- {pred: "suggested_booking(task,slot)", when: {kind: report, var: suggested_booking}, args: [task, slot], lifetime: consumed}
 commands: {}
 receipts:
   via: none

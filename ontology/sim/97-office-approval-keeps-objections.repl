@@ -1,0 +1,8 @@
+% An objection can still hold an office deed that received approval.
+assert office_consent
+assert asked(begin,washing)
+assert asker(owner)
+assert consented(begin,washing)
+assert part(night)
+run 40
+state

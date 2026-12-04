@@ -1,4 +1,4 @@
-% rest begins, music next door
+% Music next door disturbs rest: she proposes lowering it or shutting the opening.
 assert joined(rest,music,beside)
 run 40
 state

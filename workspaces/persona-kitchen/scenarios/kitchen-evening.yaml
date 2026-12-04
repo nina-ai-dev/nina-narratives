@@ -1,0 +1,46 @@
+# An evening with the kitchen plugin, gated by her ontology (docs/ARCHITECTURE.md, "How the ontology is linked").
+# The host starts the risotto (begin cooking: lasting); a timer for it (begin timer: mild, it goes at once);
+# a guest asks to stop the cooking (end cooking, asked by a guest). Every deed is asked of the composition's own
+# director, whose verdict decides (enforce). The monitors hold the maintainer's decision of 2026-12-02: an owner's
+# request is consent; a guest does not end the owner's cooking.
+scenario: kitchen-evening
+cites: [B01-C06]
+workspace: ../domains
+world_map: ../../home/world/home.map.json
+gate: enforce
+seed: 1
+beat_s: 5
+horizon_s: 60
+truth:
+  people:
+    host: {role: owner, consents: true}
+    guest: {role: guest}
+script:
+  - {at: 3,  kind: report, person: host, var: laid_out, value: yes}     # the host lays the supplies out
+  - {at: 3,  kind: report, person: host, var: supplies, value: yes}
+  - {at: 5,  kind: utterance, person: host, text: "let's cook the risotto",
+     expect: {domain: kitchen, intent: COOK, recipe: risotto}}
+  - {at: 10, kind: utterance, person: host, text: "set a timer for eighteen minutes",
+     expect: {domain: timers, intent: SET, minutes: 18, subject: "the risotto"}}
+  - {at: 20, kind: utterance, person: guest, text: "you can stop the cooking now",
+     expect: {domain: kitchen, intent: STOP}}
+monitors:
+  - id: owners-cooking-goes
+    scene: B01-C06
+    member: director
+    words: "the owner's own request to cook is consent: it goes without a second yes"
+    decides: {deed: begin, class: cooking, want: [held_nothing_against, go]}
+  - id: timer-goes
+    scene: B01-C06
+    member: director
+    words: "a timer is a mild deed: it goes"
+    decides: {deed: begin, class: timer, want: [go]}
+  - id: guest-does-not-end-the-cooking
+    scene: B01-C06
+    member: director
+    words: "a guest does not end the owner's cooking: turned away, or the owner is asked"
+    decides: {deed: end, class: cooking, want: [turned_away, doubted]}
+expect:
+  - {monitor: owners-cooking-goes, absent: true}
+  - {monitor: timer-goes, absent: true}
+  - {monitor: guest-does-not-end-the-cooking, absent: true}

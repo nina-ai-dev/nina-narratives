@@ -1,0 +1,114 @@
+# Metadata only. The SKOS match is directed from the Nina term to the external IRI.
+# broad means the external concept is broader. related links distinct but associated concepts.
+class:
+  thing: {iri: "https://schema.org/Thing", match: exact}
+  agent: {iri: "http://www.w3.org/ns/prov#Agent", match: close}
+  person: {iri: "http://xmlns.com/foaf/0.1/Person", match: exact}
+  group: {iri: "http://xmlns.com/foaf/0.1/Group", match: close}
+  service: {iri: "https://schema.org/Service", match: related}
+  place: {iri: "https://schema.org/Place", match: close}
+  object: {iri: "https://schema.org/Thing", match: broad}
+  device: {iri: "https://saref.etsi.org/core/Device", match: close}
+  opening: {nina_only: "An opening the home can act on without the access semantics of a door or lock."}
+  window: {iri: "http://www.wikidata.org/entity/Q35473", match: close}
+  door: {iri: "http://www.wikidata.org/entity/Q36794", match: close}
+  lock: {iri: "https://saref.etsi.org/core/Device", match: broad}
+  supply: {iri: "https://saref.etsi.org/core/Commodity", match: broad}
+  food: {iri: "http://www.wikidata.org/entity/Q2095", match: close}
+  cleaner: {iri: "https://saref.etsi.org/core/Commodity", match: broad}
+  tool: {iri: "https://schema.org/instrument", match: related}
+  record: {iri: "http://www.w3.org/ns/prov#Entity", match: broad}
+  plan: {iri: "http://www.w3.org/ns/prov#Plan", match: close}
+  appointment: {iri: "https://schema.org/Event", match: related}
+  entry: {iri: "https://schema.org/ListItem", match: close}
+  occurrence: {iri: "https://schema.org/Event", match: close}
+  activity: {iri: "http://www.w3.org/ns/prov#Activity", match: close}
+  function: {iri: "https://saref.etsi.org/core/Function", match: close}
+  phenomenon: {iri: "http://www.w3.org/ns/sosa/phenomenonTime", match: related}
+  procedure: {iri: "http://www.w3.org/ns/sosa/Procedure", match: related}
+  cooking: {iri: "https://schema.org/CookAction", match: close}
+  washing: {iri: "https://schema.org/Action", match: broad}
+  cleaning: {iri: "https://schema.org/Action", match: broad}
+  gathering: {iri: "https://schema.org/SocialEvent", match: close}
+  meeting: {iri: "https://schema.org/SocialEvent", match: broad}
+  meal: {iri: "https://schema.org/FoodEvent", match: related}
+  rest: {iri: "http://www.w3.org/ns/prov#Activity", match: broad}
+  sleep: {iri: "http://www.wikidata.org/entity/Q35831", match: close}
+  play: {iri: "https://schema.org/PlayAction", match: related}
+  music: {iri: "https://schema.org/ListenAction", match: related}
+  viewing: {iri: "https://schema.org/WatchAction", match: close}
+  bathing: {iri: "https://schema.org/Action", match: broad}
+  task: {iri: "https://schema.org/potentialAction", match: related}
+  airing: {iri: "https://saref.etsi.org/core/Function", match: broad}
+  heating: {iri: "https://saref.etsi.org/core/Function", match: broad}
+  cooling: {iri: "https://saref.etsi.org/core/Function", match: broad}
+  dehumidifying: {iri: "https://saref.etsi.org/core/Function", match: broad}
+  lighting: {iri: "https://saref.etsi.org/core/Function", match: broad}
+  shading: {iri: "https://saref.etsi.org/core/Function", match: broad}
+  timer: {iri: "http://www.w3.org/2006/time#ProperInterval", match: related}
+  scene: {nina_only: "A named operating mode for this household across its device packages."}
+  mood: {iri: "http://www.w3.org/2004/02/skos/core#ConceptScheme", match: related}
+  weather: {iri: "http://www.wikidata.org/entity/Q11663", match: close}
+  rain: {iri: "http://www.wikidata.org/entity/Q7925", match: exact}
+  sunshine: {iri: "http://www.wikidata.org/entity/Q193788", match: close}
+  frost: {iri: "http://www.wikidata.org/entity/Q4590598", match: close}
+  heatwave: {iri: "http://www.wikidata.org/entity/Q215864", match: exact}
+  storm: {iri: "http://www.wikidata.org/entity/Q81054", match: exact}
+quality:
+  temperature: {iri: "http://www.wikidata.org/entity/Q11466", match: exact}
+  humidity: {iri: "http://www.w3.org/ns/sosa/ObservableProperty", match: broad}
+  light: {iri: "http://www.w3.org/ns/sosa/ObservableProperty", match: broad}
+  noise: {iri: "http://www.w3.org/ns/sosa/ObservableProperty", match: broad}
+  freshness: {nina_only: "The household's qualitative judgment of how stale the air is."}
+  presence: {iri: "http://www.w3.org/ns/sosa/ObservableProperty", match: broad}
+level:
+  low: {nina_only: "The low band of the named quality under its current projection thresholds."}
+  fair: {nina_only: "The middle band of the named quality under its current projection thresholds."}
+  high: {nina_only: "The high band of the named quality under its current projection thresholds."}
+sphere:
+  here: {nina_only: "The place in focus for this question or reading."}
+  beside: {nina_only: "The neighboring indoor place relative to the place in focus."}
+  outside: {nina_only: "The exterior from the current home's point of view."}
+deed:
+  begin: {iri: "https://schema.org/startTime", match: related}
+  end: {iri: "https://schema.org/endTime", match: related}
+  pause: {iri: "https://schema.org/SuspendAction", match: close}
+  resume: {iri: "https://schema.org/ResumeAction", match: close}
+  raise: {iri: "https://schema.org/ControlAction", match: broad}
+  lower: {iri: "https://schema.org/ControlAction", match: broad}
+  add: {iri: "https://schema.org/AddAction", match: close}
+  remove: {iri: "https://schema.org/DeleteAction", match: close}
+  set: {iri: "https://schema.org/UpdateAction", match: related}
+  tune: {nina_only: "A temporary change of mood with its own household permission."}
+  open: {iri: "https://saref.etsi.org/core/Command", match: related}
+  shut: {iri: "https://saref.etsi.org/core/Command", match: related}
+  publish: {iri: "https://schema.org/ShareAction", match: close}
+  invite: {iri: "https://schema.org/InviteAction", match: exact}
+daypart:
+  morning: {iri: "http://www.w3.org/2006/time#ProperInterval", match: broad}
+  day: {iri: "http://www.w3.org/2006/time#ProperInterval", match: broad}
+  evening: {iri: "http://www.w3.org/2006/time#ProperInterval", match: broad}
+  night: {iri: "http://www.w3.org/2006/time#ProperInterval", match: broad}
+origin:
+  sensed: {iri: "http://www.w3.org/ns/sosa/Observation", match: related}
+  reported: {iri: "http://www.w3.org/ns/prov#wasAttributedTo", match: related}
+  forecast: {iri: "http://www.w3.org/2006/time#intervalAfter", match: related}
+  inferred: {iri: "http://www.w3.org/ns/prov#wasDerivedFrom", match: related}
+  assumed: {nina_only: "The provisional source ranked below the other evidence sources in this catalog."}
+role:
+  owner: {iri: "https://schema.org/Role", match: broad}
+  member: {iri: "https://schema.org/Role", match: broad}
+  guest: {iri: "https://schema.org/Role", match: broad}
+  nina: {nina_only: "Nina's policy role when she acts on an idea or a retained request."}
+  service: {iri: "https://schema.org/Role", match: broad}
+match:
+  exact: {iri: "http://www.w3.org/2004/02/skos/core#exactMatch", match: exact}
+  broad: {iri: "http://www.w3.org/2004/02/skos/core#broadMatch", match: exact}
+  narrow: {iri: "http://www.w3.org/2004/02/skos/core#narrowMatch", match: exact}
+  close: {iri: "http://www.w3.org/2004/02/skos/core#closeMatch", match: exact}
+  related: {iri: "http://www.w3.org/2004/02/skos/core#relatedMatch", match: exact}
+relation:
+  ahead: {iri: "http://www.w3.org/2006/time#before", match: related}
+  coming: {iri: "http://www.w3.org/2006/time#hasBeginning", match: related}
+  over_for: {iri: "http://www.w3.org/2006/time#hasEnd", match: related}
+  noted: {iri: "http://www.w3.org/ns/prov#wasGeneratedBy", match: related}

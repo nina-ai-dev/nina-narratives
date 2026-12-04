@@ -1,0 +1,6 @@
+steps:
+  - {say: "hand the person's open-ended goal to an available runner", ask: ESCALATE, as: owner, answer: go, rule: start, ends: done, going: {}}
+  - {say: "starting was acknowledged; nothing confirms it yet", shown: false, going: {}}
+  - {say: "the service cannot start a goal on its own", ask: ESCALATE, as: service, answer: turned_away, rule: none, ends: none, going: {}}
+  - {say: "the runner is busy", world: ["-load(free)", "+load(busy)"]}
+  - {say: "the allowed request is refused by the busy runner", ask: ESCALATE, as: owner, answer: go, rule: busy, ends: refused, going: {}}

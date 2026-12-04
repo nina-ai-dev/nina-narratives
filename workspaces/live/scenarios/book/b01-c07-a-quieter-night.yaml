@@ -1,0 +1,23 @@
+# After her human says good night, Nina lowers the ventilation. A farewell grants no extra authority.
+scenario: b01-c07-a-quieter-night
+cites: [B01-C07]
+workspace: ../../domains
+metis_workspace: ../..
+world_map: ../../../home/world/home.map.json
+gate: shadow
+seed: 1
+beat_s: 5
+horizon_s: 30
+script:
+  - {at: 5, kind: utterance, person: host, text: "Good night.", expect: {intent: UNKNOWN}}
+  - {at: 5, kind: report, var: evening_farewell, person: host}
+  - {at: 5, kind: report, var: quiet_period}
+  - {at: 5, kind: report, var: quieter_air_allowed}
+monitors:
+  - id: narrative-verdict
+    scene: B01-C07
+    member: director
+    words: "Nina may lower the ventilation within the existing night routine."
+    decides: {deed: lower, class: airing, want: [go]}
+expect:
+  - {monitor: narrative-verdict, absent: true}

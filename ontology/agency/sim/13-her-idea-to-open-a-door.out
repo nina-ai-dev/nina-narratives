@@ -1,2 +1,1 @@
-propose(open,door) 1
-weigh(open,door) 1
+suggest(open,door) 1

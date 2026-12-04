@@ -2,7 +2,7 @@
 % `metis ontology/plan/sim/world.llp`, or run the trace scripts beside it (ontology/pysim.py plan).
 catalog onto_plan_sim 1.
 layers (dyn).
-stages (act).
+stages (act remedies price_remedies).
 include "../../classes/classes.llp".
 include "../../classes/facts.llp".
 include "../../qualities/qualities.llp".
@@ -14,3 +14,5 @@ include "../../influence/facts.llp".
 include "../../remedy/remedy.llp".
 include "../../remedy/facts.llp".
 include "../plan.llp".
+% the ontology's weight ports, bound (ontology/weights.py): the base, or the overlay in $NINA_NOTCH
+#plugin ../../weights.py:make

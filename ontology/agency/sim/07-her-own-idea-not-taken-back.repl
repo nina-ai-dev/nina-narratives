@@ -1,4 +1,4 @@
-% her own idea, not taken back: she does it, weighed first (no yes needed)
+% her idea to end cooking becomes a suggestion
 assert idea(end,cooking)
 run 40
 state

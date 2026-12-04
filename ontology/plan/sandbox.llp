@@ -5,6 +5,8 @@
 % her do each one now (go, held, doubted, turned away).
 catalog plan_sandbox 2.
 layers (dyn).
-stages (act).
+stages (act remedies price_remedies).
 include "../ontology.llp".
 include "plan.llp".
+
+#plugin ../weights.py:make

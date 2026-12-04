@@ -1,0 +1,39 @@
+# The host replays the bird recording. This adaptation uses a voice request and the history host’s matched card.
+scenario: b03-c01-recording-again
+cites: [B03-C01]
+workspace: ../../domains
+metis_workspace: ../..
+world_map: ../../../home/world/home.map.json
+gate: shadow
+seed: 1
+beat_s: 5
+horizon_s: 30
+truth:
+  people:
+    host: {role: owner}
+    matei: {role: guest}
+script:
+  - {at: 5, kind: utterance, person: host, text: "Put that recording on again.",
+     expect: {domain: habits, intent: AGAIN, words: the bird recording}}
+  - {at: 10, kind: report, var: remembered_call, domain: music,
+     request: {domain: music, intent: PLAY, genre: bird recording, words: the blackbird recording}}
+monitors:
+  - id: recording-replay
+    scene: B03-C01
+    member: director
+    words: "The resolved recording can be played again."
+    decides: {deed: begin, class: music, want: [go]}
+  - id: history-resolves
+    scene: B03-C01
+    member: habits
+    words: "The episode reaches habits rule replay_it."
+    require: {rule: replay_it, by: 20}
+  - id: recording-request-arrives
+    scene: B03-C01
+    member: music
+    words: "The episode reaches music rule play."
+    require: {rule: play, by: 25}
+expect:
+  - {monitor: recording-replay, absent: true}
+  - {monitor: history-resolves, absent: true}
+  - {monitor: recording-request-arrives, absent: true}

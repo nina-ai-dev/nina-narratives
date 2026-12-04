@@ -23,3 +23,11 @@ offers:
 
 own:
   QUERY: {effects: state}
+
+reports:
+  started: {frame: [timer]}
+  armed: {frame: [timer, scene]}
+  rang: {frame: [timer]}
+  cancelled: {frame: [timer]}
+  kept: {frame: [timer]}
+noted: {}    # A per-slot lifetime with an end receipt is needed before noting starts.

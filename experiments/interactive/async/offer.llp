@@ -1,0 +1,75 @@
+% EXPERIMENTAL: an asynchronous remedy choice, without holding the director.
+% A card concerns a qualitative reading. Several occurrences explaining the same reading
+% can share it. A deed that helps two different readings belongs to both offer sets.
+catalog onto_offer 1.
+types (class quality level deed).
+
+bwd offer_case(quality, level).
+bwd offerable(deed, class, quality, level).
+offer_case(Q, L) :- remedy_cause(T, Q, L, C, S).
+offerable(begin, K, Q, L) :- offer_case(Q, L), against(K, Q, L), applying(begin, K).
+offerable(begin, K, Q, L) :- remedy_cause(named, Q, L, C, here), draws(K, S), carries(Q, S, here), applying(begin, K).
+offerable(E, C, Q, L) :- remedy_cause(named, Q, L, C, S), easing(E, C, Q), applying(E, C).
+offerable(E, K, Q, L) :- offer_case(Q, L), shields(E, K, Q, S), applying(E, K).
+
+% The local occurrence is grounded separately so an end receipt can remove
+% just its support. The simulated heat during dinner preparation follows B01-C06's warmer flat.
+bwd other_source(remedy_source, sphere).
+other_source(named, beside). other_source(named, outside).
+other_source(transport, beside). other_source(transport, outside).
+bwd local_offer(deed, class, quality, level, class).
+local_offer(begin, K, Q, L, C) :- remedy_cause(named, Q, L, C, here), against(K, Q, L), applying(begin, K).
+local_offer(begin, K, Q, L, C) :- remedy_cause(named, Q, L, C, here), draws(K, S), carries(Q, S, here), applying(begin, K).
+local_offer(E, C, Q, L, C) :- remedy_cause(named, Q, L, C, here), easing(E, C, Q), applying(E, C).
+local_offer(E, K, Q, L, C) :- remedy_cause(named, Q, L, C, here), shields(E, K, Q, here), applying(E, K).
+
+pred person_chooses : remedy_choice.
+pred offering(quality, level) : remedy_choice.
+pred offering_here(quality, level, class) : remedy_choice.
+pred offered(deed, class, quality, level) : remedy_choice.
+pred chosen(deed, class, quality, level) : remedy_choice.
+pred withdrawn(quality, level) : remedy_choice.
+pred offer_support(deed, class, quality, level, class) : remedy_choice.
+pred offer_ended(class) : remedy_choice.
+pred withdrawn_end(quality, level, class) : remedy_choice.
+
+stage price_remedies {
+  %% Offer the ways that are available for this reading.
+  start_offering [dyn] : remedy_pick * $person_chooses * $remedy_active(T, Q, L, C, S)
+    * remedy_cause(T, Q, L, C, S) * other_source(T, S) -o offering(Q, L).
+  %% Offer the ways that help with the {C} here.
+  start_offering_here [dyn] : remedy_pick * $person_chooses * $remedy_active(named, Q, L, C, here)
+    * remedy_cause(named, Q, L, C, here) -o offering_here(Q, L, C).
+  %% I offer to {E} a {K} while {Q} is {L}.
+  offer_remedy_choice [dyn] : remedy_option(E, K) * $offering(Q, L) * offerable(E, K, Q, L)
+    -o offered(E, K, Q, L).
+  %% I offer to {E} a {K} because the {C} makes {Q} {L}.
+  offer_from_here [dyn] : remedy_option(E, K) * $offering_here(Q, L, C) * local_offer(E, K, Q, L, C)
+    -o offered(E, K, Q, L) * offer_support(E, K, Q, L, C).
+}
+%% The available options have been offered. The director can go on.
+qui finish_offering [dyn] : price_remedies * offering(Q, L) * offer_case(Q, L) -o price_remedies * remedy_picked.
+
+%% The options for this local cause are ready.
+qui finish_offering_here [dyn] : price_remedies * offering_here(Q, L, C) * remedy_cause(named, Q, L, C, here)
+  -o price_remedies * remedy_picked.
+
+stage act {
+  %% The offer for the {C} was already recorded.
+  merge_same_support [dyn] : offer_support(E, K, Q, L, C) * offer_support(E, K, Q, L, C) * offered(E, K, Q, L)
+    * local_offer(E, K, Q, L, C) -o offer_support(E, K, Q, L, C).
+  %% The {C} ended, so withdraw what I offered for its effect on {Q}.
+  withdraw_ended_offer [dyn] : offer_support(E, K, Q, L, C) * offered(E, K, Q, L) * $offer_ended(C)
+    * local_offer(E, K, Q, L, C) -o withdrawn_end(Q, L, C).
+  %% The reading changed, so the support belonging to the former reading expires.
+  withdraw_support [dyn] : offer_support(E, K, Q, L, C) * $became(Q, here, M)
+    * local_offer(E, K, Q, L, C) * L <> M -o ().
+  %% {Q} is {M} now, so the offer for {Q} being {L} is withdrawn.
+  withdraw_offer [dyn] : offered(E, K, Q, L) * $became(Q, here, M) * offerable(E, K, Q, L) * L <> M
+    -o withdrawn(Q, L).
+  %% The reading changed before this answer could be used.
+  withdraw_choice [dyn] : chosen(E, K, Q, L) * $became(Q, here, M) * offerable(E, K, Q, L) * L <> M -o ().
+}
+%% The person chose to {E} a {K} for {Q} being {L}. Agency now considers the idea.
+qui take_choice [dyn] : act * chosen(E, K, Q, L) * offered(E, K, Q, L) * offerable(E, K, Q, L)
+  -o act * remedy_selected(E, K).

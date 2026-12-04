@@ -1,0 +1,21 @@
+# Replay the two interpretations on one floor turn. The device fixture gives ON a
+# reproducible refusal: the bare "ventilation" does not identify which unit to start.
+scenario: dialogue-two-ventilation-requests
+workspace: ../../../devices
+world_map: ../../home/world/home.map.json
+gate: enforce
+dialogue_inputs: true
+seed: 1
+beat_s: 5
+horizon_s: 35
+truth:
+  people:
+    host: {role: owner}
+script:
+  - {at: 0, kind: dialogue_turn, live: "1", person: host, text: "yeah, please"}
+  - at: 0
+    kind: dialogue_tool
+    proposal: {turn: "1.1", kind: request, tool: air, args: {intent: "ON", device: ventilation}, evidence: "yeah, please"}
+  - at: 30
+    kind: dialogue_tool
+    proposal: {turn: "1.1", kind: request, tool: air, args: {intent: "OFF", device: ventilation}, evidence: "yeah, please"}

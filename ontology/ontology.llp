@@ -1,5 +1,5 @@
 % Nina's ontology, composed: every reasoning domain once, in the order of what needs what. A program that wants the
-% ontology includes this file after its own layers and stages (which must have a stage "act" and a layer "dyn").
+% ontology includes this file after its own layers and stages (which must have stages "act", "remedies" and "price_remedies" and a layer "dyn").
 catalog nina_ontology 2.
 include "classes/classes.llp".       include "classes/facts.llp".
 include "qualities/qualities.llp".   include "qualities/facts.llp".

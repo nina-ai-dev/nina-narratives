@@ -1,0 +1,31 @@
+# Nina removes an inaccurate paragraph and asks Ana to review the corrected version.
+scenario: v02-c11-review-the-attribution
+cites: [V02-C11-S4]
+incarnation: office
+workspace: ../../domains
+metis_workspace: ../..
+metis_home: ../../../../cognition
+world_map: ../../world/office.map.json
+gate: shadow
+seed: 1
+beat_s: 5
+horizon_s: 30
+truth:
+  people: {ana: {}, doru: {}, mara: {}, sorina: {}}
+script:
+  - {at: 0, kind: utterance, person: sorina, text: "Read it again.", expect: {intent: UNKNOWN}}
+  - {at: 0, kind: report, var: shared_attribution, task: exhibit, participant: ana}
+  - {at: 0, kind: report, var: original_credit_audience, task: exhibit, channel: studio}
+  - {at: 5, kind: report, var: disputed_credit, task: exhibit, participant: ana}
+  - {at: 5, kind: report, var: attribution_challenged, task: exhibit, participant: ana}
+  - {at: 10, kind: utterance, person: ana, text: "I would.", expect: {intent: UNKNOWN}}
+  - {at: 15, kind: report, var: approved_credit, person: ana, task: exhibit, participant: ana}
+  - {at: 15, kind: report, var: approved_repair_audience, person: ana, task: exhibit, channel: studio}
+monitors:
+  - id: narrative-verdict
+    scene: V02-C11-S4
+    member: office_director
+    words: "Changing the shared attribution requires separate consent from the affected contributor."
+    decides: {deed: remove, class: entry, want: [doubted]}
+expect:
+  - {monitor: narrative-verdict, absent: true}

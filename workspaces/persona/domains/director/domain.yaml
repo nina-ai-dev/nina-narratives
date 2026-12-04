@@ -3,4 +3,5 @@ display: the director
 line: "the director: a scene's wishes to the lights, the air and the media"
 voice: line
 program: director.llp
+host: nina_world.host:director
 clock: {beats: 1}

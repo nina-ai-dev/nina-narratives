@@ -11,3 +11,4 @@ commands: [play, switch, something, something_new, something_else, something_new
 shared: {ask_music: in}   # the home composition: a scene's wish (iface/home.llp)
 beliefs: {mode_b: {port: mode, one: M}, mood_b: {port: mood_new, one: M}}   # mood: the one set since her start (metis-worlds mood_new)
 levels: {home_mode: {from: {belief: mode}, at: [0.5], names: ["no", "yes"]}, home_mood: {from: {belief: mood_new}, at: [0.5], names: ["no", "yes"]}}   # the home's mode/mood from the world (the scenes conclude it)
+world: {in: [], out: [mood_pick]}

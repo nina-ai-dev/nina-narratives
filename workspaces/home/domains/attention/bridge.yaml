@@ -1,0 +1,13 @@
+# Cognition rule names and emitted reports (cognition/attention_domain.llp).
+domain: attention
+ontology: nina_ontology 2
+
+offers: {}
+own:
+  enqueue: {cmd: enqueue, effects: state, cites: [B01-C06-S01]}
+  save_topic: {cmd: save_topic, effects: state, cites: [B01-C05-S03]}
+  withdraw: {cmd: withdraw, effects: state, cites: [B01-C08-S02]}
+reports:
+  eligible_prompt: {frame: [task, channel], cites: [V02-C04-S2]}
+  uttered: {frame: [task], cites: [B01-C01-S03]}
+noted: {}

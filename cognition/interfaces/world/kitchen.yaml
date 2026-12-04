@@ -1,0 +1,14 @@
+# kitchen: what the kitchen plugin reads from the world (plugins/kitchen/kitchen.llp): the supplies laid out, or some
+# lacking. In the SITL the host's report says it; in deployment a person or a sensor does. Edges only.
+family: kitchen
+version: 1
+owner: person
+ports: {}
+edges:
+  - {pred: laid_out,     when: {kind: report, var: laid_out},     lifetime: consumed, note: "the recipe's supplies are laid out"}
+  - {pred: supplies,     when: {kind: report, var: supplies},     lifetime: consumed, note: "one set of supplies, used when cooking starts"}
+  - {pred: lacking_some, when: {kind: report, var: lacking_some}, lifetime: consumed, note: "something the recipe needs is missing"}
+  - {pred: "step_is(step)", when: {kind: report, var: step_is},     lifetime: consumed, note: "the kind of the current step: work, wait or last (id)"}
+commands: {}
+receipts: {via: none}
+consumers: [kitchen]

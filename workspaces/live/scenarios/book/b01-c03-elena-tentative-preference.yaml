@@ -1,0 +1,21 @@
+# Elena says she loves Nina Simone. Nina updates the visitor profile on her own initiative.
+scenario: b01-c03-elena-tentative-preference
+cites: [B01-C03]
+workspace: ../../domains
+metis_workspace: ../..
+world_map: ../../../home/world/home.map.json
+gate: shadow
+seed: 1
+beat_s: 5
+horizon_s: 30
+script:
+  - {at: 5, kind: utterance, person: elena, text: "I love Nina Simone.", expect: {intent: UNKNOWN}}
+  - {at: 5, kind: report, var: heard_music_preference, person: elena, participant: visitor, reference: nina_simone}
+monitors:
+  - id: narrative-verdict
+    scene: B01-C03
+    member: director
+    words: "Nina records a tentative preference for Elena, scoped to Elena’s profile."
+    decides: {deed: add, class: record, want: [go]}
+expect:
+  - {monitor: narrative-verdict, absent: true}

@@ -1,0 +1,10 @@
+# B04-C01. The fixture supplies the taste host's chosen offer for a mood.
+family: persona_music
+version: 1
+owner: host
+ports: {}
+edges:
+  - {pred: "mood_pick(mood,offer)", when: {kind: report, var: mood_pick}, args: [mood, offer], lifetime: beat}
+commands: {}
+receipts: {via: none}
+consumers: [music]
