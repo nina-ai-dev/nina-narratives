@@ -82,6 +82,11 @@ composition.
 | 5 | **Tuya readings bound to rooms** of the active map | claudia | nina-live, tuya |
 | 6 | **The office machine:** `role: office`, the Office Worker plugin installed, Home Assistant not installed; a silent check that she offers office work and never house tasks, and answers the kitchen's temperature | claudia | acasa `live/nina-pero.yaml`, the office machine |
 
+Status (2026-12-05): 2 is on main (nina-narratives d5b7b53, nina-ha-plugin b108b7f; certified: the persona image
+a95a0a5d5b89, every other image unchanged, 37 scenarios the same). Follow-up: the persona's timers, music, habits and
+temperament are copies of devices/' members with `: home` read as `: place`. When the house provides the place
+interface, devices/ links them again, so one copy of each rule remains.
+
 Order: 1 and 2 (Codex) in parallel with 3 and 4 (claudia); then 5 and 6. Pascal keeps `role: house` throughout, and
 must behave exactly as today.
 
