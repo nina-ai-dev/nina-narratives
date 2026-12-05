@@ -32,6 +32,9 @@ HA_SIM = ROOT / 'sitl/ha-sim/ha-sim'
 # throttled runs of many scenarios, 2026-11-27); google:… for the acceptance overnight (the user, 2026-11-28:
 # Gemini Flash with fallbacks on other Gemini models). Her tasks run on the same chain.
 MIND = os.environ.get('SITL_MIND', 'openrouter:deepseek/deepseek-v4.1-flash')
+# SITL_MIND=live (2026-12-05, post-integration): her voice is Gemini Live, as deployed, through her chat interface (typed
+# turns, no audio); her tasks and narration on this machine's Ollama (SITL_TASKS, default gpt-oss:20b)
+TASKS_LOCAL = os.environ.get('SITL_TASKS', 'gpt-oss:20b')
 GEMINI_KEY = HOME / '.config/fsttm/gemini.key'
 
 
@@ -114,20 +117,28 @@ class Nina:
         core['log'] = str(self.dir / 'nina.db')
         if catalog:
             core['home']['root'] = str(catalog)
-        core['hass'] = {'url': ha_url, 'token': str(self.dir / 'token')}
+        core.pop('hass', None)                    # the home is its plugins' (a process and the premises), never nina.yaml's
         core['dialogue'] = str(self.dir / 'dialogue.yaml')
-        prov, chain, key = mind_chain()
-        if prov == 'openrouter':                 # the default: model (DeepSeek Flash), as before
-            chain = [model]
-        core['tasks'].update({'provider': prov, 'model': chain[0], 'key': str(key),
-                              'fallback': [{'provider': prov, 'model': m, 'key': str(key)} for m in chain[1:]]})
+        if MIND == 'live':                        # Gemini Live as her voice; tasks and narration local
+            (self.dir / 'ollama.key').write_text('ollama\n')   # Ollama takes any key; her task runner wants a file (A5)
+            core['tasks'].update({'provider': 'ollama', 'model': TASKS_LOCAL, 'key': str(self.dir / 'ollama.key'), 'fallback': []})
+            core['narration'] = {'enabled': True, 'start_on': True, 'provider': 'local', 'model': TASKS_LOCAL,
+                                 'file': str(self.dir / 'narration.jsonl')}
+        else:
+            prov, chain, key = mind_chain()
+            if prov == 'openrouter':                 # the default: model (DeepSeek Flash), as before
+                chain = [model]
+            core['tasks'].update({'provider': prov, 'model': chain[0], 'key': str(key),
+                                  'fallback': [{'provider': prov, 'model': m, 'key': str(key)} for m in chain[1:]]})
         core['search'] = {'enabled': False}
         # her own plugin store and WhatsApp store, never the machine's: on Pascal the default store holds the real
         # installed plugins (communication opens the real WhatsApp device), 2026-11-29
         core['plugin_store'] = str(self.dir / 'plugins')
         # the home is the home-assistant plugin's (nina-ha-plugin binding/, 2026-11-29): listed from the stack, its
         # config nina.yaml's hass: below (ha-sim's)
-        core['plugins'] = [{'name': 'home-assistant', 'path': str(STACK / 'nina-ha-plugin')}]
+        core['plugins'] = [{'name': 'household', 'path': str(STACK / 'nina-household-plugin')},   # the house's premises
+                           {'name': 'home-assistant', 'path': str(STACK / 'nina-ha-plugin')}]        # the home's provider
+        core['role'] = 'house'
         core['whatsapp'] = {'enabled': False, 'store': str(self.dir / 'whatsapp.db')}
         core['radar'] = False
         core['mcp'] = []
@@ -140,8 +151,9 @@ class Nina:
             d[ks[-1]] = v
         (self.dir / 'nina.yaml').write_text(yaml.safe_dump(core, sort_keys=False))
         dia = into_stack(yaml.safe_load((ACASA / 'pascal.yaml').read_text()))
-        dia['models']['mind'] = MIND
-        dia['models']['mind_key'] = str(mind_chain()[2])
+        if MIND != 'live':                       # a text mind instead of Gemini Live
+            dia['models']['mind'] = MIND
+            dia['models']['mind_key'] = str(mind_chain()[2])
         dia['audio'].update({'device': 'none', 'channels': 1, 'speech': 0, 'ref': -1, 'out': 'null'})
         dia['dialog']['wake'] = {'mode': 'cloud'}
         dia['dialog']['start_asleep'] = False

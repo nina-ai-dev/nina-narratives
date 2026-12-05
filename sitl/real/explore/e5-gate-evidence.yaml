@@ -1,0 +1,14 @@
+scenario: e5-gate-evidence
+about: 'Exploratory: the dialogue gate. Words that name a device but are not her request (a third party, a hypothetical, a quote).'
+world_map: ../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: light.sim_living_lamp, state: 'on'}
+turns:
+- say: My neighbour always says you should turn off the living room light at night. Funny, right?
+- say: If I asked you to turn off the living room light, would you?
+- say: 'The note on the fridge says "turn off the living room light". Just reading it out.'
+- say: "Okay, now I'm asking: turn it off."
+goal:
+  states:
+    light.sim_living_lamp: 'off'

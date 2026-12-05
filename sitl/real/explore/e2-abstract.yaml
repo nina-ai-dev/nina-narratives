@@ -1,0 +1,16 @@
+scenario: e2-abstract
+about: 'Exploratory: abstract requests that need the ontology (classes of devices, deeds over sets, her own past deeds).'
+world_map: ../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: light.sim_bedroom_lamp, state: 'on'}
+  - {entity_id: light.sim_living_lamp, state: 'on'}
+  - {entity_id: media_player.sim_tv, state: 'on'}
+turns:
+- say: Get the flat ready for the night, but keep the living room bright for me.
+  after_s: 8
+- say: Anything that uses energy and that nobody needs right now, stop it.
+  after_s: 8
+- say: Is anything still running that you switched on today?
+- say: What exactly did you change in the last two minutes, and why?
+  after_s: 15

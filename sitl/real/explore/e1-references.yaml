@@ -1,0 +1,15 @@
+scenario: e1-references
+about: 'Exploratory (post-integration): references to her own earlier actions, an undo, a why, and "as it was".'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: Turn on the bedroom light.
+- say: Now do the same in the living room.
+- say: Actually, undo the first thing you did.
+- say: Why did you do that?
+  after_s: 15
+- say: Make the lights like they were before I started talking to you.
+  after_s: 10
+goal:
+  states:
+    light.sim_bedroom_lamp: 'off'
+    light.sim_living_lamp: 'off'

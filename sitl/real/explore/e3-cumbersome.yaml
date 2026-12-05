@@ -1,0 +1,11 @@
+scenario: e3-cumbersome
+about: 'Exploratory: conditional negations, a timer defined from an earlier one, an ambiguous cancel, a guarded list write.'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: Don't switch the bedroom light on, but if it's dark in there I want to be able to see.
+- say: Set a timer for five minutes.
+- say: No wait, make another one, the same as the last one but twice as long.
+- say: Cancel the timer you set before the one I asked for last.
+- say: Put milk on the shopping list unless it's already there, and tell me what else is on it.
+- say: Which timers are running now, and why is each one there?
+  after_s: 10

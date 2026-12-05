@@ -29,6 +29,7 @@ clone git@github.com:nina-ai-dev/nina-narratives.git nina-narratives main   # he
 clone git@github.com:nina-ai-dev/nina-ha-plugin.git nina-ha-plugin main         # her plugins: devices/<pkg> links into them
 clone git@github.com:nina-ai-dev/nina-google-plugin.git nina-google-plugin main
 clone git@github.com:nina-ai-dev/nina-communication-plugin.git nina-communication-plugin main
+clone git@github.com:nina-ai-dev/nina-household-plugin.git nina-household-plugin main   # the house's premises: its charter, map and home interface (2026-12-05)
 clone git@github.com:metis-lang-dev/metis-lang.git perotheia-packages/metis-lang master
 clone git@github.com:metis-lang-dev/metis-loop.git perotheia-packages/metis-loop master
 clone git@github.com:metis-lang-dev/metis-agent.git perotheia-packages/metis-agent main
