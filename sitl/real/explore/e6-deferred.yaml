@@ -1,0 +1,15 @@
+scenario: e6-deferred
+about: 'Exploratory: an action deferred in time, then cancelled by reference; what is scheduled.'
+world_map: ../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: light.sim_living_lamp, state: 'on'}
+turns:
+- say: In one minute, turn off the living room light.
+- say: What have you scheduled?
+- say: Cancel that, I'll do it myself.
+- say: Is anything still going to happen on its own?
+  after_s: 70
+goal:
+  states:
+    light.sim_living_lamp: 'on'

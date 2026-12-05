@@ -139,6 +139,9 @@ class Nina:
         core['plugins'] = [{'name': 'household', 'path': str(STACK / 'nina-household-plugin')},   # the house's premises
                            {'name': 'home-assistant', 'path': str(STACK / 'nina-ha-plugin')}]        # the home's provider
         core['role'] = 'house'
+        if os.environ.get('SITL_UNBOUND'):        # no premises plugin (the maintainer, 2026-12-05: Nina unbound, home and office off)
+            core['plugins'] = [p for p in core['plugins'] if p['name'] != 'household']
+            core['role'] = ''
         core['whatsapp'] = {'enabled': False, 'store': str(self.dir / 'whatsapp.db')}
         core['radar'] = False
         core['mcp'] = []

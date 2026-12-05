@@ -1,0 +1,12 @@
+scenario: e11-unbound
+about: 'Exploratory (run with SITL_UNBOUND=1): Nina bound to no premises, Home Assistant still installed as a provider.'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: Who are you, and what do you look after here?
+- say: Turn on the bedroom light.
+  after_s: 5
+- say: Make it cozy.
+  after_s: 6
+- say: Set a timer for two minutes.
+- say: What can you do for me, and what can't you?
+  after_s: 8

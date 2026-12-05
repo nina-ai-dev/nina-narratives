@@ -1,0 +1,22 @@
+scenario: e12-provider-away
+about: 'Exploratory: the home provider disabled mid-session, requests meanwhile, then enabled again.'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: Turn on the bedroom light.
+  after_s: 5
+- do: plugin_disable
+  arg: home-assistant
+  after_s: 8
+- say: Turn off the bedroom light.
+  after_s: 6
+- say: Is the bedroom light on?
+- do: plugin_enable
+  arg: home-assistant
+  after_s: 15
+- say: Turn off the bedroom light now.
+  after_s: 6
+- say: What happened while the home was unreachable?
+  after_s: 10
+goal:
+  states:
+    light.sim_bedroom_lamp: 'off'

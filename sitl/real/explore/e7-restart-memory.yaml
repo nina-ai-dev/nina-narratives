@@ -1,0 +1,12 @@
+scenario: e7-restart-memory
+about: 'Exploratory: why a device is as it is, across a restart of her process (memory and the narration of a past chain).'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: Turn on the bedroom light, I'm going to read.
+  after_s: 5
+- restart: true
+  after_s: 15
+- say: Why is the bedroom light on?
+  after_s: 15
+- say: What was the last thing I asked you to do before you restarted?
+  after_s: 10

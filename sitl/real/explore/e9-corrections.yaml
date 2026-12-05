@@ -1,0 +1,13 @@
+scenario: e9-corrections
+about: 'Exploratory: self-corrections in one breath, and a contradiction (on and off).'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: Turn on the living room light, no, the bedroom one, actually both, wait, neither.
+  after_s: 6
+- say: Turn the TV on and then off again.
+  after_s: 6
+- say: So what is on now?
+goal:
+  states:
+    light.sim_bedroom_lamp: 'off'
+    light.sim_living_lamp: 'off'

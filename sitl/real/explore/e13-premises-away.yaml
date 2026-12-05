@@ -1,0 +1,22 @@
+scenario: e13-premises-away
+about: 'Exploratory: the premises plugin (household) disabled mid-session and across a restart, then enabled again.'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: Who are you here?
+- do: plugin_disable
+  arg: household
+  after_s: 6
+- say: Turn on the living room light.
+  after_s: 5
+- restart: true
+  after_s: 15
+- say: Who are you here now, and what do you look after?
+  after_s: 5
+- say: Turn off the living room light.
+  after_s: 5
+- do: plugin_enable
+  arg: household
+  after_s: 6
+- restart: true
+  after_s: 15
+- say: And now, who are you here?

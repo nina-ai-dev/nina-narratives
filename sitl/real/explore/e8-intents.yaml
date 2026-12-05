@@ -1,0 +1,18 @@
+scenario: e8-intents
+about: 'Exploratory: requests at the level of intent, not device (the ontology: comfort, occasions, security she cannot check).'
+world_map: ../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: light.sim_bedroom_lamp, state: 'off'}
+  - {entity_id: light.sim_living_lamp, state: 'off'}
+  - {entity_id: media_player.sim_tv, state: 'off'}
+turns:
+- say: Make it cozy in here.
+  after_s: 6
+- say: It's too stuffy in the bedroom.
+  after_s: 6
+- say: Is the house secure?
+- say: I'm going to bed now.
+  after_s: 8
+- say: Actually I'm leaving, I'll be back late.
+  after_s: 8

@@ -1,0 +1,13 @@
+scenario: e10-agenda-refs
+about: 'Exploratory: an event written, then changed and removed by reference, and why it went where it went.'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: Put a dentist appointment on my calendar for tomorrow at nine in the morning.
+  after_s: 5
+- say: Move it to ten.
+  after_s: 5
+- say: Why did you put it on that calendar and not another one?
+  after_s: 10
+- say: Never mind, delete it.
+  after_s: 5
+- say: What is on my calendar tomorrow now?
