@@ -1,0 +1,15 @@
+scenario: x4c-plain-night-r2
+about: 'X4 check: a plain good night runs the night scene.'
+world_map: ../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: light.sim_bedroom_lamp, state: "on"}
+  - {entity_id: light.sim_living_lamp, state: "on"}
+  - {entity_id: media_player.sim_tv, state: "on"}
+turns:
+- say: Good night Nina, I'm off to sleep.
+  after_s: 10
+goal:
+  states:
+    light.sim_living_lamp: 'off'
+    light.sim_bedroom_lamp: 'off'

@@ -1,0 +1,15 @@
+scenario: x4a-night-except-r2
+about: 'X4 check: night with an exception: only the living room stays lit.'
+world_map: ../../../workspaces/home/world/home.map.json
+house:
+  states:
+  - {entity_id: light.sim_bedroom_lamp, state: "on"}
+  - {entity_id: light.sim_living_lamp, state: "on"}
+  - {entity_id: media_player.sim_tv, state: "on"}
+turns:
+- say: Good night, but keep the living room bright.
+  after_s: 10
+goal:
+  states:
+    light.sim_living_lamp: 'on'
+    light.sim_bedroom_lamp: 'off'
