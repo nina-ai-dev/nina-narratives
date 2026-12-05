@@ -1,0 +1,10 @@
+scenario: x14-question
+about: 'X14 check: a state question never actuates; a polite request still does (asked which: the bedroom).'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: Is the bedroom ventilation running?
+  after_s: 6
+- say: Is it possible to turn on the fan?
+  after_s: 6
+- say: The bedroom one.
+  after_s: 6
