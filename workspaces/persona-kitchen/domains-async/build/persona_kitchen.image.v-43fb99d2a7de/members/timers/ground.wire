@@ -1,0 +1,302 @@
+# metis ground-wire artifact — catalog timers v1; GENERATED, do not edit.
+N 1 0
+B weight mode
+E 0 -1 1 set[T=k1] ; c cmd_timer 1 free(k1) 1 ; o counting(k1) 1 done(timers) 1 started(k1) 1
+E 0 -1 1 set[T=k2] ; c cmd_timer 1 free(k2) 1 ; o counting(k2) 1 done(timers) 1 started(k2) 1
+E 0 -1 1 set[T=k3] ; c cmd_timer 1 free(k3) 1 ; o counting(k3) 1 done(timers) 1 started(k3) 1
+E 0 -1 1 set[T=k4] ; c cmd_timer 1 free(k4) 1 ; o counting(k4) 1 done(timers) 1 started(k4) 1
+E 0 -1 1 set[T=k5] ; c cmd_timer 1 free(k5) 1 ; o counting(k5) 1 done(timers) 1 started(k5) 1
+E 0 -1 1 set[T=k6] ; c cmd_timer 1 free(k6) 1 ; o counting(k6) 1 done(timers) 1 started(k6) 1
+E 0 -1 1 set_full ; c cmd_timer 1 ; o refused(timers) 1 ; p full 1
+E 0 -1 1 every_set[T=k1] ; c cmd_every 1 free(k1) 1 ; o done(timers) 1 repeating(k1) 1 started(k1) 1
+E 0 -1 1 every_set[T=k2] ; c cmd_every 1 free(k2) 1 ; o done(timers) 1 repeating(k2) 1 started(k2) 1
+E 0 -1 1 every_set[T=k3] ; c cmd_every 1 free(k3) 1 ; o done(timers) 1 repeating(k3) 1 started(k3) 1
+E 0 -1 1 every_set[T=k4] ; c cmd_every 1 free(k4) 1 ; o done(timers) 1 repeating(k4) 1 started(k4) 1
+E 0 -1 1 every_set[T=k5] ; c cmd_every 1 free(k5) 1 ; o done(timers) 1 repeating(k5) 1 started(k5) 1
+E 0 -1 1 every_set[T=k6] ; c cmd_every 1 free(k6) 1 ; o done(timers) 1 repeating(k6) 1 started(k6) 1
+E 0 -1 1 every_full ; c cmd_every 1 ; o refused(timers) 1 ; p full 1
+E 0 -1 1 remind_set[S=home,T=k1] ; c cmd_remind(home) 1 free(k1) 1 ; o armed(k1,home) 1 done(timers) 1 waiting(k1,home) 1
+E 0 -1 1 remind_set[S=home,T=k2] ; c cmd_remind(home) 1 free(k2) 1 ; o armed(k2,home) 1 done(timers) 1 waiting(k2,home) 1
+E 0 -1 1 remind_set[S=home,T=k3] ; c cmd_remind(home) 1 free(k3) 1 ; o armed(k3,home) 1 done(timers) 1 waiting(k3,home) 1
+E 0 -1 1 remind_set[S=home,T=k4] ; c cmd_remind(home) 1 free(k4) 1 ; o armed(k4,home) 1 done(timers) 1 waiting(k4,home) 1
+E 0 -1 1 remind_set[S=home,T=k5] ; c cmd_remind(home) 1 free(k5) 1 ; o armed(k5,home) 1 done(timers) 1 waiting(k5,home) 1
+E 0 -1 1 remind_set[S=home,T=k6] ; c cmd_remind(home) 1 free(k6) 1 ; o armed(k6,home) 1 done(timers) 1 waiting(k6,home) 1
+E 0 -1 1 remind_set[S=night,T=k1] ; c cmd_remind(night) 1 free(k1) 1 ; o armed(k1,night) 1 done(timers) 1 waiting(k1,night) 1
+E 0 -1 1 remind_set[S=night,T=k2] ; c cmd_remind(night) 1 free(k2) 1 ; o armed(k2,night) 1 done(timers) 1 waiting(k2,night) 1
+E 0 -1 1 remind_set[S=night,T=k3] ; c cmd_remind(night) 1 free(k3) 1 ; o armed(k3,night) 1 done(timers) 1 waiting(k3,night) 1
+E 0 -1 1 remind_set[S=night,T=k4] ; c cmd_remind(night) 1 free(k4) 1 ; o armed(k4,night) 1 done(timers) 1 waiting(k4,night) 1
+E 0 -1 1 remind_set[S=night,T=k5] ; c cmd_remind(night) 1 free(k5) 1 ; o armed(k5,night) 1 done(timers) 1 waiting(k5,night) 1
+E 0 -1 1 remind_set[S=night,T=k6] ; c cmd_remind(night) 1 free(k6) 1 ; o armed(k6,night) 1 done(timers) 1 waiting(k6,night) 1
+E 0 -1 1 remind_set[S=away,T=k1] ; c cmd_remind(away) 1 free(k1) 1 ; o armed(k1,away) 1 done(timers) 1 waiting(k1,away) 1
+E 0 -1 1 remind_set[S=away,T=k2] ; c cmd_remind(away) 1 free(k2) 1 ; o armed(k2,away) 1 done(timers) 1 waiting(k2,away) 1
+E 0 -1 1 remind_set[S=away,T=k3] ; c cmd_remind(away) 1 free(k3) 1 ; o armed(k3,away) 1 done(timers) 1 waiting(k3,away) 1
+E 0 -1 1 remind_set[S=away,T=k4] ; c cmd_remind(away) 1 free(k4) 1 ; o armed(k4,away) 1 done(timers) 1 waiting(k4,away) 1
+E 0 -1 1 remind_set[S=away,T=k5] ; c cmd_remind(away) 1 free(k5) 1 ; o armed(k5,away) 1 done(timers) 1 waiting(k5,away) 1
+E 0 -1 1 remind_set[S=away,T=k6] ; c cmd_remind(away) 1 free(k6) 1 ; o armed(k6,away) 1 done(timers) 1 waiting(k6,away) 1
+E 0 -1 1 remind_full[S=home] ; c cmd_remind(home) 1 ; o refused(timers) 1 ; p full 1
+E 0 -1 1 remind_full[S=night] ; c cmd_remind(night) 1 ; o refused(timers) 1 ; p full 1
+E 0 -1 1 remind_full[S=away] ; c cmd_remind(away) 1 ; o refused(timers) 1 ; p full 1
+E 0 -1 1 ring[T=k1] ; c counting(k1) 1 due(k1) 1 ; o free(k1) 1 rang(k1) 1
+E 0 -1 1 ring[T=k2] ; c counting(k2) 1 due(k2) 1 ; o free(k2) 1 rang(k2) 1
+E 0 -1 1 ring[T=k3] ; c counting(k3) 1 due(k3) 1 ; o free(k3) 1 rang(k3) 1
+E 0 -1 1 ring[T=k4] ; c counting(k4) 1 due(k4) 1 ; o free(k4) 1 rang(k4) 1
+E 0 -1 1 ring[T=k5] ; c counting(k5) 1 due(k5) 1 ; o free(k5) 1 rang(k5) 1
+E 0 -1 1 ring[T=k6] ; c counting(k6) 1 due(k6) 1 ; o free(k6) 1 rang(k6) 1
+E 0 -1 1 ring_every[T=k1] ; c due(k1) 1 ; o rang(k1) 1 ; p repeating(k1) 1
+E 0 -1 1 ring_every[T=k2] ; c due(k2) 1 ; o rang(k2) 1 ; p repeating(k2) 1
+E 0 -1 1 ring_every[T=k3] ; c due(k3) 1 ; o rang(k3) 1 ; p repeating(k3) 1
+E 0 -1 1 ring_every[T=k4] ; c due(k4) 1 ; o rang(k4) 1 ; p repeating(k4) 1
+E 0 -1 1 ring_every[T=k5] ; c due(k5) 1 ; o rang(k5) 1 ; p repeating(k5) 1
+E 0 -1 1 ring_every[T=k6] ; c due(k6) 1 ; o rang(k6) 1 ; p repeating(k6) 1
+E 0 -1 1 arm[X=home,T=k1,S=night] ; c waiting(k1,night) 1 ; o ready(k1,night) 1 ; p home_mode(yes,home) 1
+E 0 -1 1 arm[X=home,T=k1,S=away] ; c waiting(k1,away) 1 ; o ready(k1,away) 1 ; p home_mode(yes,home) 1
+E 0 -1 1 arm[X=home,T=k2,S=night] ; c waiting(k2,night) 1 ; o ready(k2,night) 1 ; p home_mode(yes,home) 1
+E 0 -1 1 arm[X=home,T=k2,S=away] ; c waiting(k2,away) 1 ; o ready(k2,away) 1 ; p home_mode(yes,home) 1
+E 0 -1 1 arm[X=home,T=k3,S=night] ; c waiting(k3,night) 1 ; o ready(k3,night) 1 ; p home_mode(yes,home) 1
+E 0 -1 1 arm[X=home,T=k3,S=away] ; c waiting(k3,away) 1 ; o ready(k3,away) 1 ; p home_mode(yes,home) 1
+E 0 -1 1 arm[X=home,T=k4,S=night] ; c waiting(k4,night) 1 ; o ready(k4,night) 1 ; p home_mode(yes,home) 1
+E 0 -1 1 arm[X=home,T=k4,S=away] ; c waiting(k4,away) 1 ; o ready(k4,away) 1 ; p home_mode(yes,home) 1
+E 0 -1 1 arm[X=home,T=k5,S=night] ; c waiting(k5,night) 1 ; o ready(k5,night) 1 ; p home_mode(yes,home) 1
+E 0 -1 1 arm[X=home,T=k5,S=away] ; c waiting(k5,away) 1 ; o ready(k5,away) 1 ; p home_mode(yes,home) 1
+E 0 -1 1 arm[X=home,T=k6,S=night] ; c waiting(k6,night) 1 ; o ready(k6,night) 1 ; p home_mode(yes,home) 1
+E 0 -1 1 arm[X=home,T=k6,S=away] ; c waiting(k6,away) 1 ; o ready(k6,away) 1 ; p home_mode(yes,home) 1
+E 0 -1 1 arm[X=night,T=k1,S=home] ; c waiting(k1,home) 1 ; o ready(k1,home) 1 ; p home_mode(yes,night) 1
+E 0 -1 1 arm[X=night,T=k1,S=away] ; c waiting(k1,away) 1 ; o ready(k1,away) 1 ; p home_mode(yes,night) 1
+E 0 -1 1 arm[X=night,T=k2,S=home] ; c waiting(k2,home) 1 ; o ready(k2,home) 1 ; p home_mode(yes,night) 1
+E 0 -1 1 arm[X=night,T=k2,S=away] ; c waiting(k2,away) 1 ; o ready(k2,away) 1 ; p home_mode(yes,night) 1
+E 0 -1 1 arm[X=night,T=k3,S=home] ; c waiting(k3,home) 1 ; o ready(k3,home) 1 ; p home_mode(yes,night) 1
+E 0 -1 1 arm[X=night,T=k3,S=away] ; c waiting(k3,away) 1 ; o ready(k3,away) 1 ; p home_mode(yes,night) 1
+E 0 -1 1 arm[X=night,T=k4,S=home] ; c waiting(k4,home) 1 ; o ready(k4,home) 1 ; p home_mode(yes,night) 1
+E 0 -1 1 arm[X=night,T=k4,S=away] ; c waiting(k4,away) 1 ; o ready(k4,away) 1 ; p home_mode(yes,night) 1
+E 0 -1 1 arm[X=night,T=k5,S=home] ; c waiting(k5,home) 1 ; o ready(k5,home) 1 ; p home_mode(yes,night) 1
+E 0 -1 1 arm[X=night,T=k5,S=away] ; c waiting(k5,away) 1 ; o ready(k5,away) 1 ; p home_mode(yes,night) 1
+E 0 -1 1 arm[X=night,T=k6,S=home] ; c waiting(k6,home) 1 ; o ready(k6,home) 1 ; p home_mode(yes,night) 1
+E 0 -1 1 arm[X=night,T=k6,S=away] ; c waiting(k6,away) 1 ; o ready(k6,away) 1 ; p home_mode(yes,night) 1
+E 0 -1 1 arm[X=away,T=k1,S=home] ; c waiting(k1,home) 1 ; o ready(k1,home) 1 ; p home_mode(yes,away) 1
+E 0 -1 1 arm[X=away,T=k1,S=night] ; c waiting(k1,night) 1 ; o ready(k1,night) 1 ; p home_mode(yes,away) 1
+E 0 -1 1 arm[X=away,T=k2,S=home] ; c waiting(k2,home) 1 ; o ready(k2,home) 1 ; p home_mode(yes,away) 1
+E 0 -1 1 arm[X=away,T=k2,S=night] ; c waiting(k2,night) 1 ; o ready(k2,night) 1 ; p home_mode(yes,away) 1
+E 0 -1 1 arm[X=away,T=k3,S=home] ; c waiting(k3,home) 1 ; o ready(k3,home) 1 ; p home_mode(yes,away) 1
+E 0 -1 1 arm[X=away,T=k3,S=night] ; c waiting(k3,night) 1 ; o ready(k3,night) 1 ; p home_mode(yes,away) 1
+E 0 -1 1 arm[X=away,T=k4,S=home] ; c waiting(k4,home) 1 ; o ready(k4,home) 1 ; p home_mode(yes,away) 1
+E 0 -1 1 arm[X=away,T=k4,S=night] ; c waiting(k4,night) 1 ; o ready(k4,night) 1 ; p home_mode(yes,away) 1
+E 0 -1 1 arm[X=away,T=k5,S=home] ; c waiting(k5,home) 1 ; o ready(k5,home) 1 ; p home_mode(yes,away) 1
+E 0 -1 1 arm[X=away,T=k5,S=night] ; c waiting(k5,night) 1 ; o ready(k5,night) 1 ; p home_mode(yes,away) 1
+E 0 -1 1 arm[X=away,T=k6,S=home] ; c waiting(k6,home) 1 ; o ready(k6,home) 1 ; p home_mode(yes,away) 1
+E 0 -1 1 arm[X=away,T=k6,S=night] ; c waiting(k6,night) 1 ; o ready(k6,night) 1 ; p home_mode(yes,away) 1
+E 0 -1 1 remind[S=home,T=k1] ; c ready(k1,home) 1 ; o free(k1) 1 rang(k1) 1 ; p home_mode(yes,home) 1
+E 0 -1 1 remind[S=home,T=k2] ; c ready(k2,home) 1 ; o free(k2) 1 rang(k2) 1 ; p home_mode(yes,home) 1
+E 0 -1 1 remind[S=home,T=k3] ; c ready(k3,home) 1 ; o free(k3) 1 rang(k3) 1 ; p home_mode(yes,home) 1
+E 0 -1 1 remind[S=home,T=k4] ; c ready(k4,home) 1 ; o free(k4) 1 rang(k4) 1 ; p home_mode(yes,home) 1
+E 0 -1 1 remind[S=home,T=k5] ; c ready(k5,home) 1 ; o free(k5) 1 rang(k5) 1 ; p home_mode(yes,home) 1
+E 0 -1 1 remind[S=home,T=k6] ; c ready(k6,home) 1 ; o free(k6) 1 rang(k6) 1 ; p home_mode(yes,home) 1
+E 0 -1 1 remind[S=night,T=k1] ; c ready(k1,night) 1 ; o free(k1) 1 rang(k1) 1 ; p home_mode(yes,night) 1
+E 0 -1 1 remind[S=night,T=k2] ; c ready(k2,night) 1 ; o free(k2) 1 rang(k2) 1 ; p home_mode(yes,night) 1
+E 0 -1 1 remind[S=night,T=k3] ; c ready(k3,night) 1 ; o free(k3) 1 rang(k3) 1 ; p home_mode(yes,night) 1
+E 0 -1 1 remind[S=night,T=k4] ; c ready(k4,night) 1 ; o free(k4) 1 rang(k4) 1 ; p home_mode(yes,night) 1
+E 0 -1 1 remind[S=night,T=k5] ; c ready(k5,night) 1 ; o free(k5) 1 rang(k5) 1 ; p home_mode(yes,night) 1
+E 0 -1 1 remind[S=night,T=k6] ; c ready(k6,night) 1 ; o free(k6) 1 rang(k6) 1 ; p home_mode(yes,night) 1
+E 0 -1 1 remind[S=away,T=k1] ; c ready(k1,away) 1 ; o free(k1) 1 rang(k1) 1 ; p home_mode(yes,away) 1
+E 0 -1 1 remind[S=away,T=k2] ; c ready(k2,away) 1 ; o free(k2) 1 rang(k2) 1 ; p home_mode(yes,away) 1
+E 0 -1 1 remind[S=away,T=k3] ; c ready(k3,away) 1 ; o free(k3) 1 rang(k3) 1 ; p home_mode(yes,away) 1
+E 0 -1 1 remind[S=away,T=k4] ; c ready(k4,away) 1 ; o free(k4) 1 rang(k4) 1 ; p home_mode(yes,away) 1
+E 0 -1 1 remind[S=away,T=k5] ; c ready(k5,away) 1 ; o free(k5) 1 rang(k5) 1 ; p home_mode(yes,away) 1
+E 0 -1 1 remind[S=away,T=k6] ; c ready(k6,away) 1 ; o free(k6) 1 rang(k6) 1 ; p home_mode(yes,away) 1
+E 0 -1 1 cancel_one[T=k1] ; c cmd_cancel(k1) 1 counting(k1) 1 ; o cancelled(k1) 1 done(timers) 1 free(k1) 1
+E 0 -1 1 cancel_one[T=k2] ; c cmd_cancel(k2) 1 counting(k2) 1 ; o cancelled(k2) 1 done(timers) 1 free(k2) 1
+E 0 -1 1 cancel_one[T=k3] ; c cmd_cancel(k3) 1 counting(k3) 1 ; o cancelled(k3) 1 done(timers) 1 free(k3) 1
+E 0 -1 1 cancel_one[T=k4] ; c cmd_cancel(k4) 1 counting(k4) 1 ; o cancelled(k4) 1 done(timers) 1 free(k4) 1
+E 0 -1 1 cancel_one[T=k5] ; c cmd_cancel(k5) 1 counting(k5) 1 ; o cancelled(k5) 1 done(timers) 1 free(k5) 1
+E 0 -1 1 cancel_one[T=k6] ; c cmd_cancel(k6) 1 counting(k6) 1 ; o cancelled(k6) 1 done(timers) 1 free(k6) 1
+E 0 -1 1 cancel_one_every[T=k1] ; c cmd_cancel(k1) 1 repeating(k1) 1 ; o cancelled(k1) 1 done(timers) 1 free(k1) 1
+E 0 -1 1 cancel_one_every[T=k2] ; c cmd_cancel(k2) 1 repeating(k2) 1 ; o cancelled(k2) 1 done(timers) 1 free(k2) 1
+E 0 -1 1 cancel_one_every[T=k3] ; c cmd_cancel(k3) 1 repeating(k3) 1 ; o cancelled(k3) 1 done(timers) 1 free(k3) 1
+E 0 -1 1 cancel_one_every[T=k4] ; c cmd_cancel(k4) 1 repeating(k4) 1 ; o cancelled(k4) 1 done(timers) 1 free(k4) 1
+E 0 -1 1 cancel_one_every[T=k5] ; c cmd_cancel(k5) 1 repeating(k5) 1 ; o cancelled(k5) 1 done(timers) 1 free(k5) 1
+E 0 -1 1 cancel_one_every[T=k6] ; c cmd_cancel(k6) 1 repeating(k6) 1 ; o cancelled(k6) 1 done(timers) 1 free(k6) 1
+E 0 -1 1 cancel_one_reminder[T=k1,S=home] ; c cmd_cancel(k1) 1 waiting(k1,home) 1 ; o cancelled(k1) 1 done(timers) 1 free(k1) 1
+E 0 -1 1 cancel_one_reminder[T=k1,S=night] ; c cmd_cancel(k1) 1 waiting(k1,night) 1 ; o cancelled(k1) 1 done(timers) 1 free(k1) 1
+E 0 -1 1 cancel_one_reminder[T=k1,S=away] ; c cmd_cancel(k1) 1 waiting(k1,away) 1 ; o cancelled(k1) 1 done(timers) 1 free(k1) 1
+E 0 -1 1 cancel_one_reminder[T=k2,S=home] ; c cmd_cancel(k2) 1 waiting(k2,home) 1 ; o cancelled(k2) 1 done(timers) 1 free(k2) 1
+E 0 -1 1 cancel_one_reminder[T=k2,S=night] ; c cmd_cancel(k2) 1 waiting(k2,night) 1 ; o cancelled(k2) 1 done(timers) 1 free(k2) 1
+E 0 -1 1 cancel_one_reminder[T=k2,S=away] ; c cmd_cancel(k2) 1 waiting(k2,away) 1 ; o cancelled(k2) 1 done(timers) 1 free(k2) 1
+E 0 -1 1 cancel_one_reminder[T=k3,S=home] ; c cmd_cancel(k3) 1 waiting(k3,home) 1 ; o cancelled(k3) 1 done(timers) 1 free(k3) 1
+E 0 -1 1 cancel_one_reminder[T=k3,S=night] ; c cmd_cancel(k3) 1 waiting(k3,night) 1 ; o cancelled(k3) 1 done(timers) 1 free(k3) 1
+E 0 -1 1 cancel_one_reminder[T=k3,S=away] ; c cmd_cancel(k3) 1 waiting(k3,away) 1 ; o cancelled(k3) 1 done(timers) 1 free(k3) 1
+E 0 -1 1 cancel_one_reminder[T=k4,S=home] ; c cmd_cancel(k4) 1 waiting(k4,home) 1 ; o cancelled(k4) 1 done(timers) 1 free(k4) 1
+E 0 -1 1 cancel_one_reminder[T=k4,S=night] ; c cmd_cancel(k4) 1 waiting(k4,night) 1 ; o cancelled(k4) 1 done(timers) 1 free(k4) 1
+E 0 -1 1 cancel_one_reminder[T=k4,S=away] ; c cmd_cancel(k4) 1 waiting(k4,away) 1 ; o cancelled(k4) 1 done(timers) 1 free(k4) 1
+E 0 -1 1 cancel_one_reminder[T=k5,S=home] ; c cmd_cancel(k5) 1 waiting(k5,home) 1 ; o cancelled(k5) 1 done(timers) 1 free(k5) 1
+E 0 -1 1 cancel_one_reminder[T=k5,S=night] ; c cmd_cancel(k5) 1 waiting(k5,night) 1 ; o cancelled(k5) 1 done(timers) 1 free(k5) 1
+E 0 -1 1 cancel_one_reminder[T=k5,S=away] ; c cmd_cancel(k5) 1 waiting(k5,away) 1 ; o cancelled(k5) 1 done(timers) 1 free(k5) 1
+E 0 -1 1 cancel_one_reminder[T=k6,S=home] ; c cmd_cancel(k6) 1 waiting(k6,home) 1 ; o cancelled(k6) 1 done(timers) 1 free(k6) 1
+E 0 -1 1 cancel_one_reminder[T=k6,S=night] ; c cmd_cancel(k6) 1 waiting(k6,night) 1 ; o cancelled(k6) 1 done(timers) 1 free(k6) 1
+E 0 -1 1 cancel_one_reminder[T=k6,S=away] ; c cmd_cancel(k6) 1 waiting(k6,away) 1 ; o cancelled(k6) 1 done(timers) 1 free(k6) 1
+E 0 -1 1 cancel_one_ready[T=k1,S=home] ; c cmd_cancel(k1) 1 ready(k1,home) 1 ; o cancelled(k1) 1 done(timers) 1 free(k1) 1
+E 0 -1 1 cancel_one_ready[T=k1,S=night] ; c cmd_cancel(k1) 1 ready(k1,night) 1 ; o cancelled(k1) 1 done(timers) 1 free(k1) 1
+E 0 -1 1 cancel_one_ready[T=k1,S=away] ; c cmd_cancel(k1) 1 ready(k1,away) 1 ; o cancelled(k1) 1 done(timers) 1 free(k1) 1
+E 0 -1 1 cancel_one_ready[T=k2,S=home] ; c cmd_cancel(k2) 1 ready(k2,home) 1 ; o cancelled(k2) 1 done(timers) 1 free(k2) 1
+E 0 -1 1 cancel_one_ready[T=k2,S=night] ; c cmd_cancel(k2) 1 ready(k2,night) 1 ; o cancelled(k2) 1 done(timers) 1 free(k2) 1
+E 0 -1 1 cancel_one_ready[T=k2,S=away] ; c cmd_cancel(k2) 1 ready(k2,away) 1 ; o cancelled(k2) 1 done(timers) 1 free(k2) 1
+E 0 -1 1 cancel_one_ready[T=k3,S=home] ; c cmd_cancel(k3) 1 ready(k3,home) 1 ; o cancelled(k3) 1 done(timers) 1 free(k3) 1
+E 0 -1 1 cancel_one_ready[T=k3,S=night] ; c cmd_cancel(k3) 1 ready(k3,night) 1 ; o cancelled(k3) 1 done(timers) 1 free(k3) 1
+E 0 -1 1 cancel_one_ready[T=k3,S=away] ; c cmd_cancel(k3) 1 ready(k3,away) 1 ; o cancelled(k3) 1 done(timers) 1 free(k3) 1
+E 0 -1 1 cancel_one_ready[T=k4,S=home] ; c cmd_cancel(k4) 1 ready(k4,home) 1 ; o cancelled(k4) 1 done(timers) 1 free(k4) 1
+E 0 -1 1 cancel_one_ready[T=k4,S=night] ; c cmd_cancel(k4) 1 ready(k4,night) 1 ; o cancelled(k4) 1 done(timers) 1 free(k4) 1
+E 0 -1 1 cancel_one_ready[T=k4,S=away] ; c cmd_cancel(k4) 1 ready(k4,away) 1 ; o cancelled(k4) 1 done(timers) 1 free(k4) 1
+E 0 -1 1 cancel_one_ready[T=k5,S=home] ; c cmd_cancel(k5) 1 ready(k5,home) 1 ; o cancelled(k5) 1 done(timers) 1 free(k5) 1
+E 0 -1 1 cancel_one_ready[T=k5,S=night] ; c cmd_cancel(k5) 1 ready(k5,night) 1 ; o cancelled(k5) 1 done(timers) 1 free(k5) 1
+E 0 -1 1 cancel_one_ready[T=k5,S=away] ; c cmd_cancel(k5) 1 ready(k5,away) 1 ; o cancelled(k5) 1 done(timers) 1 free(k5) 1
+E 0 -1 1 cancel_one_ready[T=k6,S=home] ; c cmd_cancel(k6) 1 ready(k6,home) 1 ; o cancelled(k6) 1 done(timers) 1 free(k6) 1
+E 0 -1 1 cancel_one_ready[T=k6,S=night] ; c cmd_cancel(k6) 1 ready(k6,night) 1 ; o cancelled(k6) 1 done(timers) 1 free(k6) 1
+E 0 -1 1 cancel_one_ready[T=k6,S=away] ; c cmd_cancel(k6) 1 ready(k6,away) 1 ; o cancelled(k6) 1 done(timers) 1 free(k6) 1
+E 0 -1 1 cancel_only[T=k1] ; c cmd_cancel_which 1 counting(k1) 1 ; o cancelled(k1) 1 done(timers) 1 free(k1) 1 ; p one_set(k1) 1
+E 0 -1 1 cancel_only[T=k2] ; c cmd_cancel_which 1 counting(k2) 1 ; o cancelled(k2) 1 done(timers) 1 free(k2) 1 ; p one_set(k2) 1
+E 0 -1 1 cancel_only[T=k3] ; c cmd_cancel_which 1 counting(k3) 1 ; o cancelled(k3) 1 done(timers) 1 free(k3) 1 ; p one_set(k3) 1
+E 0 -1 1 cancel_only[T=k4] ; c cmd_cancel_which 1 counting(k4) 1 ; o cancelled(k4) 1 done(timers) 1 free(k4) 1 ; p one_set(k4) 1
+E 0 -1 1 cancel_only[T=k5] ; c cmd_cancel_which 1 counting(k5) 1 ; o cancelled(k5) 1 done(timers) 1 free(k5) 1 ; p one_set(k5) 1
+E 0 -1 1 cancel_only[T=k6] ; c cmd_cancel_which 1 counting(k6) 1 ; o cancelled(k6) 1 done(timers) 1 free(k6) 1 ; p one_set(k6) 1
+E 0 -1 1 cancel_only_every[T=k1] ; c cmd_cancel_which 1 repeating(k1) 1 ; o cancelled(k1) 1 done(timers) 1 free(k1) 1 ; p one_set(k1) 1
+E 0 -1 1 cancel_only_every[T=k2] ; c cmd_cancel_which 1 repeating(k2) 1 ; o cancelled(k2) 1 done(timers) 1 free(k2) 1 ; p one_set(k2) 1
+E 0 -1 1 cancel_only_every[T=k3] ; c cmd_cancel_which 1 repeating(k3) 1 ; o cancelled(k3) 1 done(timers) 1 free(k3) 1 ; p one_set(k3) 1
+E 0 -1 1 cancel_only_every[T=k4] ; c cmd_cancel_which 1 repeating(k4) 1 ; o cancelled(k4) 1 done(timers) 1 free(k4) 1 ; p one_set(k4) 1
+E 0 -1 1 cancel_only_every[T=k5] ; c cmd_cancel_which 1 repeating(k5) 1 ; o cancelled(k5) 1 done(timers) 1 free(k5) 1 ; p one_set(k5) 1
+E 0 -1 1 cancel_only_every[T=k6] ; c cmd_cancel_which 1 repeating(k6) 1 ; o cancelled(k6) 1 done(timers) 1 free(k6) 1 ; p one_set(k6) 1
+E 0 -1 1 cancel_only_reminder[T=k1,S=home] ; c cmd_cancel_which 1 waiting(k1,home) 1 ; o cancelled(k1) 1 done(timers) 1 free(k1) 1 ; p one_set(k1) 1
+E 0 -1 1 cancel_only_reminder[T=k1,S=night] ; c cmd_cancel_which 1 waiting(k1,night) 1 ; o cancelled(k1) 1 done(timers) 1 free(k1) 1 ; p one_set(k1) 1
+E 0 -1 1 cancel_only_reminder[T=k1,S=away] ; c cmd_cancel_which 1 waiting(k1,away) 1 ; o cancelled(k1) 1 done(timers) 1 free(k1) 1 ; p one_set(k1) 1
+E 0 -1 1 cancel_only_reminder[T=k2,S=home] ; c cmd_cancel_which 1 waiting(k2,home) 1 ; o cancelled(k2) 1 done(timers) 1 free(k2) 1 ; p one_set(k2) 1
+E 0 -1 1 cancel_only_reminder[T=k2,S=night] ; c cmd_cancel_which 1 waiting(k2,night) 1 ; o cancelled(k2) 1 done(timers) 1 free(k2) 1 ; p one_set(k2) 1
+E 0 -1 1 cancel_only_reminder[T=k2,S=away] ; c cmd_cancel_which 1 waiting(k2,away) 1 ; o cancelled(k2) 1 done(timers) 1 free(k2) 1 ; p one_set(k2) 1
+E 0 -1 1 cancel_only_reminder[T=k3,S=home] ; c cmd_cancel_which 1 waiting(k3,home) 1 ; o cancelled(k3) 1 done(timers) 1 free(k3) 1 ; p one_set(k3) 1
+E 0 -1 1 cancel_only_reminder[T=k3,S=night] ; c cmd_cancel_which 1 waiting(k3,night) 1 ; o cancelled(k3) 1 done(timers) 1 free(k3) 1 ; p one_set(k3) 1
+E 0 -1 1 cancel_only_reminder[T=k3,S=away] ; c cmd_cancel_which 1 waiting(k3,away) 1 ; o cancelled(k3) 1 done(timers) 1 free(k3) 1 ; p one_set(k3) 1
+E 0 -1 1 cancel_only_reminder[T=k4,S=home] ; c cmd_cancel_which 1 waiting(k4,home) 1 ; o cancelled(k4) 1 done(timers) 1 free(k4) 1 ; p one_set(k4) 1
+E 0 -1 1 cancel_only_reminder[T=k4,S=night] ; c cmd_cancel_which 1 waiting(k4,night) 1 ; o cancelled(k4) 1 done(timers) 1 free(k4) 1 ; p one_set(k4) 1
+E 0 -1 1 cancel_only_reminder[T=k4,S=away] ; c cmd_cancel_which 1 waiting(k4,away) 1 ; o cancelled(k4) 1 done(timers) 1 free(k4) 1 ; p one_set(k4) 1
+E 0 -1 1 cancel_only_reminder[T=k5,S=home] ; c cmd_cancel_which 1 waiting(k5,home) 1 ; o cancelled(k5) 1 done(timers) 1 free(k5) 1 ; p one_set(k5) 1
+E 0 -1 1 cancel_only_reminder[T=k5,S=night] ; c cmd_cancel_which 1 waiting(k5,night) 1 ; o cancelled(k5) 1 done(timers) 1 free(k5) 1 ; p one_set(k5) 1
+E 0 -1 1 cancel_only_reminder[T=k5,S=away] ; c cmd_cancel_which 1 waiting(k5,away) 1 ; o cancelled(k5) 1 done(timers) 1 free(k5) 1 ; p one_set(k5) 1
+E 0 -1 1 cancel_only_reminder[T=k6,S=home] ; c cmd_cancel_which 1 waiting(k6,home) 1 ; o cancelled(k6) 1 done(timers) 1 free(k6) 1 ; p one_set(k6) 1
+E 0 -1 1 cancel_only_reminder[T=k6,S=night] ; c cmd_cancel_which 1 waiting(k6,night) 1 ; o cancelled(k6) 1 done(timers) 1 free(k6) 1 ; p one_set(k6) 1
+E 0 -1 1 cancel_only_reminder[T=k6,S=away] ; c cmd_cancel_which 1 waiting(k6,away) 1 ; o cancelled(k6) 1 done(timers) 1 free(k6) 1 ; p one_set(k6) 1
+E 0 -1 1 cancel_only_ready[T=k1,S=home] ; c cmd_cancel_which 1 ready(k1,home) 1 ; o cancelled(k1) 1 done(timers) 1 free(k1) 1 ; p one_set(k1) 1
+E 0 -1 1 cancel_only_ready[T=k1,S=night] ; c cmd_cancel_which 1 ready(k1,night) 1 ; o cancelled(k1) 1 done(timers) 1 free(k1) 1 ; p one_set(k1) 1
+E 0 -1 1 cancel_only_ready[T=k1,S=away] ; c cmd_cancel_which 1 ready(k1,away) 1 ; o cancelled(k1) 1 done(timers) 1 free(k1) 1 ; p one_set(k1) 1
+E 0 -1 1 cancel_only_ready[T=k2,S=home] ; c cmd_cancel_which 1 ready(k2,home) 1 ; o cancelled(k2) 1 done(timers) 1 free(k2) 1 ; p one_set(k2) 1
+E 0 -1 1 cancel_only_ready[T=k2,S=night] ; c cmd_cancel_which 1 ready(k2,night) 1 ; o cancelled(k2) 1 done(timers) 1 free(k2) 1 ; p one_set(k2) 1
+E 0 -1 1 cancel_only_ready[T=k2,S=away] ; c cmd_cancel_which 1 ready(k2,away) 1 ; o cancelled(k2) 1 done(timers) 1 free(k2) 1 ; p one_set(k2) 1
+E 0 -1 1 cancel_only_ready[T=k3,S=home] ; c cmd_cancel_which 1 ready(k3,home) 1 ; o cancelled(k3) 1 done(timers) 1 free(k3) 1 ; p one_set(k3) 1
+E 0 -1 1 cancel_only_ready[T=k3,S=night] ; c cmd_cancel_which 1 ready(k3,night) 1 ; o cancelled(k3) 1 done(timers) 1 free(k3) 1 ; p one_set(k3) 1
+E 0 -1 1 cancel_only_ready[T=k3,S=away] ; c cmd_cancel_which 1 ready(k3,away) 1 ; o cancelled(k3) 1 done(timers) 1 free(k3) 1 ; p one_set(k3) 1
+E 0 -1 1 cancel_only_ready[T=k4,S=home] ; c cmd_cancel_which 1 ready(k4,home) 1 ; o cancelled(k4) 1 done(timers) 1 free(k4) 1 ; p one_set(k4) 1
+E 0 -1 1 cancel_only_ready[T=k4,S=night] ; c cmd_cancel_which 1 ready(k4,night) 1 ; o cancelled(k4) 1 done(timers) 1 free(k4) 1 ; p one_set(k4) 1
+E 0 -1 1 cancel_only_ready[T=k4,S=away] ; c cmd_cancel_which 1 ready(k4,away) 1 ; o cancelled(k4) 1 done(timers) 1 free(k4) 1 ; p one_set(k4) 1
+E 0 -1 1 cancel_only_ready[T=k5,S=home] ; c cmd_cancel_which 1 ready(k5,home) 1 ; o cancelled(k5) 1 done(timers) 1 free(k5) 1 ; p one_set(k5) 1
+E 0 -1 1 cancel_only_ready[T=k5,S=night] ; c cmd_cancel_which 1 ready(k5,night) 1 ; o cancelled(k5) 1 done(timers) 1 free(k5) 1 ; p one_set(k5) 1
+E 0 -1 1 cancel_only_ready[T=k5,S=away] ; c cmd_cancel_which 1 ready(k5,away) 1 ; o cancelled(k5) 1 done(timers) 1 free(k5) 1 ; p one_set(k5) 1
+E 0 -1 1 cancel_only_ready[T=k6,S=home] ; c cmd_cancel_which 1 ready(k6,home) 1 ; o cancelled(k6) 1 done(timers) 1 free(k6) 1 ; p one_set(k6) 1
+E 0 -1 1 cancel_only_ready[T=k6,S=night] ; c cmd_cancel_which 1 ready(k6,night) 1 ; o cancelled(k6) 1 done(timers) 1 free(k6) 1 ; p one_set(k6) 1
+E 0 -1 1 cancel_only_ready[T=k6,S=away] ; c cmd_cancel_which 1 ready(k6,away) 1 ; o cancelled(k6) 1 done(timers) 1 free(k6) 1 ; p one_set(k6) 1
+E 0 -1 1 cancel_which ; c cmd_cancel_which 1 ; o refused(timers) 1 ; p several_set 1
+E 0 -1 1 cancel_nothing ; c cmd_cancel_which 1 ; o refused(timers) 1 ; p none_set 1
+E 0 -1 1 cancel_all ; c cmd_timers_off 1 ; o clearing 1 done(timers) 1
+E 0 -1 1 cancel[T=k1] ; c counting(k1) 1 ; o cancelled(k1) 1 free(k1) 1 ; p clearing 1
+E 0 -1 1 cancel[T=k2] ; c counting(k2) 1 ; o cancelled(k2) 1 free(k2) 1 ; p clearing 1
+E 0 -1 1 cancel[T=k3] ; c counting(k3) 1 ; o cancelled(k3) 1 free(k3) 1 ; p clearing 1
+E 0 -1 1 cancel[T=k4] ; c counting(k4) 1 ; o cancelled(k4) 1 free(k4) 1 ; p clearing 1
+E 0 -1 1 cancel[T=k5] ; c counting(k5) 1 ; o cancelled(k5) 1 free(k5) 1 ; p clearing 1
+E 0 -1 1 cancel[T=k6] ; c counting(k6) 1 ; o cancelled(k6) 1 free(k6) 1 ; p clearing 1
+E 0 -1 1 cancel_every[T=k1] ; c repeating(k1) 1 ; o cancelled(k1) 1 free(k1) 1 ; p clearing 1
+E 0 -1 1 cancel_every[T=k2] ; c repeating(k2) 1 ; o cancelled(k2) 1 free(k2) 1 ; p clearing 1
+E 0 -1 1 cancel_every[T=k3] ; c repeating(k3) 1 ; o cancelled(k3) 1 free(k3) 1 ; p clearing 1
+E 0 -1 1 cancel_every[T=k4] ; c repeating(k4) 1 ; o cancelled(k4) 1 free(k4) 1 ; p clearing 1
+E 0 -1 1 cancel_every[T=k5] ; c repeating(k5) 1 ; o cancelled(k5) 1 free(k5) 1 ; p clearing 1
+E 0 -1 1 cancel_every[T=k6] ; c repeating(k6) 1 ; o cancelled(k6) 1 free(k6) 1 ; p clearing 1
+E 0 -1 1 cancel_reminder[T=k1,S=home] ; c waiting(k1,home) 1 ; o cancelled(k1) 1 free(k1) 1 ; p clearing 1
+E 0 -1 1 cancel_reminder[T=k1,S=night] ; c waiting(k1,night) 1 ; o cancelled(k1) 1 free(k1) 1 ; p clearing 1
+E 0 -1 1 cancel_reminder[T=k1,S=away] ; c waiting(k1,away) 1 ; o cancelled(k1) 1 free(k1) 1 ; p clearing 1
+E 0 -1 1 cancel_reminder[T=k2,S=home] ; c waiting(k2,home) 1 ; o cancelled(k2) 1 free(k2) 1 ; p clearing 1
+E 0 -1 1 cancel_reminder[T=k2,S=night] ; c waiting(k2,night) 1 ; o cancelled(k2) 1 free(k2) 1 ; p clearing 1
+E 0 -1 1 cancel_reminder[T=k2,S=away] ; c waiting(k2,away) 1 ; o cancelled(k2) 1 free(k2) 1 ; p clearing 1
+E 0 -1 1 cancel_reminder[T=k3,S=home] ; c waiting(k3,home) 1 ; o cancelled(k3) 1 free(k3) 1 ; p clearing 1
+E 0 -1 1 cancel_reminder[T=k3,S=night] ; c waiting(k3,night) 1 ; o cancelled(k3) 1 free(k3) 1 ; p clearing 1
+E 0 -1 1 cancel_reminder[T=k3,S=away] ; c waiting(k3,away) 1 ; o cancelled(k3) 1 free(k3) 1 ; p clearing 1
+E 0 -1 1 cancel_reminder[T=k4,S=home] ; c waiting(k4,home) 1 ; o cancelled(k4) 1 free(k4) 1 ; p clearing 1
+E 0 -1 1 cancel_reminder[T=k4,S=night] ; c waiting(k4,night) 1 ; o cancelled(k4) 1 free(k4) 1 ; p clearing 1
+E 0 -1 1 cancel_reminder[T=k4,S=away] ; c waiting(k4,away) 1 ; o cancelled(k4) 1 free(k4) 1 ; p clearing 1
+E 0 -1 1 cancel_reminder[T=k5,S=home] ; c waiting(k5,home) 1 ; o cancelled(k5) 1 free(k5) 1 ; p clearing 1
+E 0 -1 1 cancel_reminder[T=k5,S=night] ; c waiting(k5,night) 1 ; o cancelled(k5) 1 free(k5) 1 ; p clearing 1
+E 0 -1 1 cancel_reminder[T=k5,S=away] ; c waiting(k5,away) 1 ; o cancelled(k5) 1 free(k5) 1 ; p clearing 1
+E 0 -1 1 cancel_reminder[T=k6,S=home] ; c waiting(k6,home) 1 ; o cancelled(k6) 1 free(k6) 1 ; p clearing 1
+E 0 -1 1 cancel_reminder[T=k6,S=night] ; c waiting(k6,night) 1 ; o cancelled(k6) 1 free(k6) 1 ; p clearing 1
+E 0 -1 1 cancel_reminder[T=k6,S=away] ; c waiting(k6,away) 1 ; o cancelled(k6) 1 free(k6) 1 ; p clearing 1
+E 0 -1 1 cancel_ready[T=k1,S=home] ; c ready(k1,home) 1 ; o cancelled(k1) 1 free(k1) 1 ; p clearing 1
+E 0 -1 1 cancel_ready[T=k1,S=night] ; c ready(k1,night) 1 ; o cancelled(k1) 1 free(k1) 1 ; p clearing 1
+E 0 -1 1 cancel_ready[T=k1,S=away] ; c ready(k1,away) 1 ; o cancelled(k1) 1 free(k1) 1 ; p clearing 1
+E 0 -1 1 cancel_ready[T=k2,S=home] ; c ready(k2,home) 1 ; o cancelled(k2) 1 free(k2) 1 ; p clearing 1
+E 0 -1 1 cancel_ready[T=k2,S=night] ; c ready(k2,night) 1 ; o cancelled(k2) 1 free(k2) 1 ; p clearing 1
+E 0 -1 1 cancel_ready[T=k2,S=away] ; c ready(k2,away) 1 ; o cancelled(k2) 1 free(k2) 1 ; p clearing 1
+E 0 -1 1 cancel_ready[T=k3,S=home] ; c ready(k3,home) 1 ; o cancelled(k3) 1 free(k3) 1 ; p clearing 1
+E 0 -1 1 cancel_ready[T=k3,S=night] ; c ready(k3,night) 1 ; o cancelled(k3) 1 free(k3) 1 ; p clearing 1
+E 0 -1 1 cancel_ready[T=k3,S=away] ; c ready(k3,away) 1 ; o cancelled(k3) 1 free(k3) 1 ; p clearing 1
+E 0 -1 1 cancel_ready[T=k4,S=home] ; c ready(k4,home) 1 ; o cancelled(k4) 1 free(k4) 1 ; p clearing 1
+E 0 -1 1 cancel_ready[T=k4,S=night] ; c ready(k4,night) 1 ; o cancelled(k4) 1 free(k4) 1 ; p clearing 1
+E 0 -1 1 cancel_ready[T=k4,S=away] ; c ready(k4,away) 1 ; o cancelled(k4) 1 free(k4) 1 ; p clearing 1
+E 0 -1 1 cancel_ready[T=k5,S=home] ; c ready(k5,home) 1 ; o cancelled(k5) 1 free(k5) 1 ; p clearing 1
+E 0 -1 1 cancel_ready[T=k5,S=night] ; c ready(k5,night) 1 ; o cancelled(k5) 1 free(k5) 1 ; p clearing 1
+E 0 -1 1 cancel_ready[T=k5,S=away] ; c ready(k5,away) 1 ; o cancelled(k5) 1 free(k5) 1 ; p clearing 1
+E 0 -1 1 cancel_ready[T=k6,S=home] ; c ready(k6,home) 1 ; o cancelled(k6) 1 free(k6) 1 ; p clearing 1
+E 0 -1 1 cancel_ready[T=k6,S=night] ; c ready(k6,night) 1 ; o cancelled(k6) 1 free(k6) 1 ; p clearing 1
+E 0 -1 1 cancel_ready[T=k6,S=away] ; c ready(k6,away) 1 ; o cancelled(k6) 1 free(k6) 1 ; p clearing 1
+E 0 -1 1 query ; c cmd_timers_query 1 ; o said(timers) 1
+E 0 -1 1 cancel_unset[T=k1] ; c cmd_cancel(k1) 1 ; o refused(timers) 1 ; p free(k1) 1
+E 0 -1 1 cancel_unset[T=k2] ; c cmd_cancel(k2) 1 ; o refused(timers) 1 ; p free(k2) 1
+E 0 -1 1 cancel_unset[T=k3] ; c cmd_cancel(k3) 1 ; o refused(timers) 1 ; p free(k3) 1
+E 0 -1 1 cancel_unset[T=k4] ; c cmd_cancel(k4) 1 ; o refused(timers) 1 ; p free(k4) 1
+E 0 -1 1 cancel_unset[T=k5] ; c cmd_cancel(k5) 1 ; o refused(timers) 1 ; p free(k5) 1
+E 0 -1 1 cancel_unset[T=k6] ; c cmd_cancel(k6) 1 ; o refused(timers) 1 ; p free(k6) 1
+E 0 -1 1 cancel_only_gone[T=k1] ; c cmd_cancel_which 1 ; o refused(timers) 1 ; p free(k1) 1 one_set(k1) 1
+E 0 -1 1 cancel_only_gone[T=k2] ; c cmd_cancel_which 1 ; o refused(timers) 1 ; p free(k2) 1 one_set(k2) 1
+E 0 -1 1 cancel_only_gone[T=k3] ; c cmd_cancel_which 1 ; o refused(timers) 1 ; p free(k3) 1 one_set(k3) 1
+E 0 -1 1 cancel_only_gone[T=k4] ; c cmd_cancel_which 1 ; o refused(timers) 1 ; p free(k4) 1 one_set(k4) 1
+E 0 -1 1 cancel_only_gone[T=k5] ; c cmd_cancel_which 1 ; o refused(timers) 1 ; p free(k5) 1 one_set(k5) 1
+E 0 -1 1 cancel_only_gone[T=k6] ; c cmd_cancel_which 1 ; o refused(timers) 1 ; p free(k6) 1 one_set(k6) 1
+E 0 -1 1 due_gone[T=k1] ; c due(k1) 1 ; p free(k1) 1
+E 0 -1 1 due_gone[T=k2] ; c due(k2) 1 ; p free(k2) 1
+E 0 -1 1 due_gone[T=k3] ; c due(k3) 1 ; p free(k3) 1
+E 0 -1 1 due_gone[T=k4] ; c due(k4) 1 ; p free(k4) 1
+E 0 -1 1 due_gone[T=k5] ; c due(k5) 1 ; p free(k5) 1
+E 0 -1 1 due_gone[T=k6] ; c due(k6) 1 ; p free(k6) 1
+E 0 -1 1 restore[T=k1] ; c free(k1) 1 held(k1) 1 ; o counting(k1) 1 kept(k1) 1
+E 0 -1 1 restore[T=k2] ; c free(k2) 1 held(k2) 1 ; o counting(k2) 1 kept(k2) 1
+E 0 -1 1 restore[T=k3] ; c free(k3) 1 held(k3) 1 ; o counting(k3) 1 kept(k3) 1
+E 0 -1 1 restore[T=k4] ; c free(k4) 1 held(k4) 1 ; o counting(k4) 1 kept(k4) 1
+E 0 -1 1 restore[T=k5] ; c free(k5) 1 held(k5) 1 ; o counting(k5) 1 kept(k5) 1
+E 0 -1 1 restore[T=k6] ; c free(k6) 1 held(k6) 1 ; o counting(k6) 1 kept(k6) 1
+E 0 -1 1 restore_reminder[T=k1,S=home] ; c free(k1) 1 held_for(k1,home) 1 ; o kept(k1) 1 waiting(k1,home) 1
+E 0 -1 1 restore_reminder[T=k1,S=night] ; c free(k1) 1 held_for(k1,night) 1 ; o kept(k1) 1 waiting(k1,night) 1
+E 0 -1 1 restore_reminder[T=k1,S=away] ; c free(k1) 1 held_for(k1,away) 1 ; o kept(k1) 1 waiting(k1,away) 1
+E 0 -1 1 restore_reminder[T=k2,S=home] ; c free(k2) 1 held_for(k2,home) 1 ; o kept(k2) 1 waiting(k2,home) 1
+E 0 -1 1 restore_reminder[T=k2,S=night] ; c free(k2) 1 held_for(k2,night) 1 ; o kept(k2) 1 waiting(k2,night) 1
+E 0 -1 1 restore_reminder[T=k2,S=away] ; c free(k2) 1 held_for(k2,away) 1 ; o kept(k2) 1 waiting(k2,away) 1
+E 0 -1 1 restore_reminder[T=k3,S=home] ; c free(k3) 1 held_for(k3,home) 1 ; o kept(k3) 1 waiting(k3,home) 1
+E 0 -1 1 restore_reminder[T=k3,S=night] ; c free(k3) 1 held_for(k3,night) 1 ; o kept(k3) 1 waiting(k3,night) 1
+E 0 -1 1 restore_reminder[T=k3,S=away] ; c free(k3) 1 held_for(k3,away) 1 ; o kept(k3) 1 waiting(k3,away) 1
+E 0 -1 1 restore_reminder[T=k4,S=home] ; c free(k4) 1 held_for(k4,home) 1 ; o kept(k4) 1 waiting(k4,home) 1
+E 0 -1 1 restore_reminder[T=k4,S=night] ; c free(k4) 1 held_for(k4,night) 1 ; o kept(k4) 1 waiting(k4,night) 1
+E 0 -1 1 restore_reminder[T=k4,S=away] ; c free(k4) 1 held_for(k4,away) 1 ; o kept(k4) 1 waiting(k4,away) 1
+E 0 -1 1 restore_reminder[T=k5,S=home] ; c free(k5) 1 held_for(k5,home) 1 ; o kept(k5) 1 waiting(k5,home) 1
+E 0 -1 1 restore_reminder[T=k5,S=night] ; c free(k5) 1 held_for(k5,night) 1 ; o kept(k5) 1 waiting(k5,night) 1
+E 0 -1 1 restore_reminder[T=k5,S=away] ; c free(k5) 1 held_for(k5,away) 1 ; o kept(k5) 1 waiting(k5,away) 1
+E 0 -1 1 restore_reminder[T=k6,S=home] ; c free(k6) 1 held_for(k6,home) 1 ; o kept(k6) 1 waiting(k6,home) 1
+E 0 -1 1 restore_reminder[T=k6,S=night] ; c free(k6) 1 held_for(k6,night) 1 ; o kept(k6) 1 waiting(k6,night) 1
+E 0 -1 1 restore_reminder[T=k6,S=away] ; c free(k6) 1 held_for(k6,away) 1 ; o kept(k6) 1 waiting(k6,away) 1
+E 0 -1 1 restore_every[T=k1] ; c free(k1) 1 held_every(k1) 1 ; o kept(k1) 1 repeating(k1) 1
+E 0 -1 1 restore_every[T=k2] ; c free(k2) 1 held_every(k2) 1 ; o kept(k2) 1 repeating(k2) 1
+E 0 -1 1 restore_every[T=k3] ; c free(k3) 1 held_every(k3) 1 ; o kept(k3) 1 repeating(k3) 1
+E 0 -1 1 restore_every[T=k4] ; c free(k4) 1 held_every(k4) 1 ; o kept(k4) 1 repeating(k4) 1
+E 0 -1 1 restore_every[T=k5] ; c free(k5) 1 held_every(k5) 1 ; o kept(k5) 1 repeating(k5) 1
+E 0 -1 1 restore_every[T=k6] ; c free(k6) 1 held_every(k6) 1 ; o kept(k6) 1 repeating(k6) 1
+I free(k1) 1 free(k2) 1 free(k3) 1 free(k4) 1 free(k5) 1 free(k6) 1 none_set 1
+S 0

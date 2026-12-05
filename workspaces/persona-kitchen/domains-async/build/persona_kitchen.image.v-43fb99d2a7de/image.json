@@ -1,0 +1,271 @@
+{
+  "format": "metis-image/1",
+  "name": "persona_kitchen",
+  "composition_key": "16bf248e245ad19797349cf0c42ecf9f6f266d7b68624cbb1aae91f4642c0130",
+  "toolchain": {
+    "metisc": "metisc",
+    "spec": [15, 16, 17]
+  },
+  "capacity": {
+    "domain": ["timers", "music", "habits", "temperament", "escalate", "kitchen"],
+    "resource": [],
+    "key": "26d071687be0ee87bfa17886709b19591eec2fea9c0703f0575d81fc26d4d2ca"
+  },
+  "protocol": {
+    "file": "",
+    "key": "",
+    "tokens": {
+      "tick": "injected",
+      "tick_s": "injected",
+      "changed": "injected"
+    }
+  },
+  "planner": "temperament",
+  "director": {
+    "name": "director",
+    "generated": false,
+    "facts": ["specialist(timers).", "specialist(music).", "specialist(habits).", "specialist(escalate).", "specialist(kitchen).", "planner(temperament).", "handles(timers, ask_timers).", "handles(music, ask_music).", "handles(habits, ask_habits).", "handles(escalate, ask_escalate).", "handles(temperament, ask_temperament)."],
+    "kinds": ["ask_escalate", "ask_habits", "ask_music", "ask_temperament", "ask_timers"]
+  },
+  "members": [
+    {
+      "name": "director",
+      "role": "direct",
+      "bundle": "members/director",
+      "bundle_key": "ebdb94d1cfcb",
+      "wire_key": "f2bf42ea50f41790e65c9e8abc5435d8675b1c38d2b2d905b39d02bacc9352f0",
+      "source_key": "6241fff907054bc5ba9d236305fdb9f22d8185113331e0998d8091b5e504d702",
+      "program": "director.llp",
+      "generated": false,
+      "host": null,
+      "clock": {
+        "beats": "1"
+      },
+      "response_turns": 2,
+      "shared": {},
+      "status": {},
+      "display": "the director",
+      "line": "the director: the person's intents to her domains, and her ontology's questions",
+      "voice": "line"
+    },
+    {
+      "name": "timers",
+      "role": "specialist",
+      "bundle": "members/timers",
+      "bundle_key": "2ddc0b9d0871",
+      "wire_key": "896baef2dd9cf5943140754a7a203d55ab49ab1622274c97a84e3bb5e31d8549",
+      "source_key": "8e9c035bb2ea1a29fe354557d34db7f54e032671555b75c9828ac411ccb92d2d",
+      "program": "timers.llp",
+      "host": null,
+      "clock": {
+        "beats": "1",
+        "period": "1"
+      },
+      "response_turns": 2,
+      "shared": {
+        "ask_timers": "in"
+      },
+      "status": {},
+      "levels": {
+        "home_mode": {
+          "from": {
+            "belief": "mode"
+          },
+          "at": ["0.5"],
+          "names": ["no", "yes"]
+        }
+      },
+      "beliefs": {
+        "mode_b": {
+          "port": "mode",
+          "one": "M"
+        }
+      },
+      "display": "the timers",
+      "line": "timers: countdowns and alarms, ones that come back, and reminders for when the home goes away, to night or back home; cancel one by its number, or all",
+      "voice": "line"
+    },
+    {
+      "name": "music",
+      "role": "specialist",
+      "bundle": "members/music",
+      "bundle_key": "eefae036a139",
+      "wire_key": "dd8c24d0d70e1b761d5afeb034ccf9ae9745c69ba593f0edc16ea63125e58d2b",
+      "source_key": "c6df77f108bf272100ac15ecca4896f8447c5319f271af69a1488d500353dc42",
+      "program": "music.llp",
+      "host": null,
+      "clock": {
+        "beats": "1",
+        "period": "1"
+      },
+      "response_turns": 2,
+      "shared": {
+        "ask_music": "in"
+      },
+      "status": {},
+      "levels": {
+        "home_mode": {
+          "from": {
+            "belief": "mode"
+          },
+          "at": ["0.5"],
+          "names": ["no", "yes"]
+        },
+        "home_mood": {
+          "from": {
+            "belief": "mood_new"
+          },
+          "at": ["0.5"],
+          "names": ["no", "yes"]
+        }
+      },
+      "beliefs": {
+        "mode_b": {
+          "port": "mode",
+          "one": "M"
+        },
+        "mood_b": {
+          "port": "mood_new",
+          "one": "M"
+        }
+      },
+      "display": "the music",
+      "line": "music: radio on MPD, your taste learned per time of day, down while anyone talks",
+      "voice": "line"
+    },
+    {
+      "name": "habits",
+      "role": "specialist",
+      "bundle": "members/habits",
+      "bundle_key": "8d6be81fee57",
+      "wire_key": "885f6a7a6b85b5a81df11c6a5b2763cd0382d7c030c1049cf6eb8d045f1e2b75",
+      "source_key": "591ac4d4db4c368f6c56d2689fe3371a159f0de26745ff455c5c929e198a6e4e",
+      "program": "habits.llp",
+      "host": null,
+      "clock": {
+        "beats": "1",
+        "period": "1"
+      },
+      "response_turns": 2,
+      "shared": {
+        "ask_habits": "in"
+      },
+      "status": {},
+      "display": "the habits",
+      "line": "habits: again, and the usual at this time of day, in any domain",
+      "voice": "line"
+    },
+    {
+      "name": "temperament",
+      "role": "specialist",
+      "bundle": "members/temperament",
+      "bundle_key": "95a96e304e89",
+      "wire_key": "ba9ed370a22ac07667e8782d339e2cd9bb592e375a9721cfa185cebb9fdb4688",
+      "source_key": "bb50dcf03eb4b965ff22c1499838b2af2fa6b4ddc4a77506f73208707e5e9f08",
+      "program": "temperament.llp",
+      "host": null,
+      "clock": {
+        "beats": "1",
+        "period": "1"
+      },
+      "response_turns": 2,
+      "shared": {
+        "ask_temperament": "in"
+      },
+      "status": {},
+      "display": "her temperament",
+      "line": "temperament: the moments that set Nina's temperament aside, and your wishes for her mood",
+      "voice": "line"
+    },
+    {
+      "name": "escalate",
+      "role": "specialist",
+      "bundle": "members/escalate",
+      "bundle_key": "68b6c4632d98",
+      "wire_key": "6e9bf6909fe56d9d25f3ba85df3f1622e10e1bcc4c066c10d28c2a401886ea0d",
+      "source_key": "b0ac5f329b3c888adcec2e2947dd8d567ac8526e7b5b3f6e5ade2c8521edffab",
+      "program": "escalate.llp",
+      "host": null,
+      "clock": {
+        "beats": "1",
+        "period": "1"
+      },
+      "response_turns": 2,
+      "shared": {
+        "ask_escalate": "in"
+      },
+      "status": {},
+      "display": "the task runner",
+      "line": "escalate: hand an open-ended goal to Nina's task runner (several steps, checking things in order, or what was said before); the result comes later as a note. Not for a single command another card does by itself",
+      "voice": "line"
+    },
+    {
+      "name": "kitchen",
+      "role": "specialist",
+      "bundle": "members/kitchen",
+      "bundle_key": "717681346bae",
+      "wire_key": "093fe10e97912d5c98b64695d4f49999856d0ffc739fd01549edddfd7deb372f",
+      "source_key": "6b718cf7b5a51660d71207dd6723f568143791270730128295fcd924bafb5b0a",
+      "program": "kitchen.llp",
+      "host": null,
+      "clock": {
+        "beats": "1",
+        "period": "1"
+      },
+      "response_turns": 2,
+      "shared": {},
+      "status": {},
+      "display": "the kitchen",
+      "line": "kitchen: something cooked in steps",
+      "voice": "line"
+    }
+  ],
+  "ports": [
+    {
+      "pred": "ask_escalate",
+      "nature": "state",
+      "producers": ["world"],
+      "consumers": ["escalate"],
+      "holders": [],
+      "private": []
+    },
+    {
+      "pred": "ask_habits",
+      "nature": "state",
+      "producers": ["world"],
+      "consumers": ["habits"],
+      "holders": [],
+      "private": []
+    },
+    {
+      "pred": "ask_music",
+      "nature": "state",
+      "producers": ["world"],
+      "consumers": ["music"],
+      "holders": [],
+      "private": []
+    },
+    {
+      "pred": "ask_temperament",
+      "nature": "state",
+      "producers": ["world"],
+      "consumers": ["temperament"],
+      "holders": [],
+      "private": []
+    },
+    {
+      "pred": "ask_timers",
+      "nature": "state",
+      "producers": ["world"],
+      "consumers": ["timers"],
+      "holders": [],
+      "private": []
+    }
+  ],
+  "world": {
+    "out": ["ask_timers", "ask_music", "ask_habits", "ask_temperament", "ask_escalate"],
+    "in": []
+  },
+  "response": 2,
+  "priority": []
+}

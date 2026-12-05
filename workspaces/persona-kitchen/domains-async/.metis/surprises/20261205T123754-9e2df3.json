@@ -1,0 +1,27 @@
+{
+ "world": {
+  "kind": "probabilistic",
+  "key": "r2.temperature",
+  "why": "an outlier reading 28.5 refused",
+  "at": 420,
+  "k": 14
+ },
+ "member": "director",
+ "trace": "traces/hot-kitchen-steer-s1-violation-world-r2.temperature-14-14",
+ "window": [
+  14,
+  14
+ ],
+ "k": 14,
+ "words": "world (probabilistic): r2.temperature an outlier reading 28.5 refused",
+ "reading": "world (probabilistic): r2.temperature an outlier reading 28.5 refused",
+ "who": "world",
+ "source": "runtime:sitl",
+ "finding": "violation",
+ "config": ".metis/traces/hot-kitchen-steer-s1-violation-world-r2.temperature-14-14/config.yaml",
+ "key": "hot-kitchen-steer-s1:violation:world-r2.temperature-14:14",
+ "id": "20261205T123754-9e2df3",
+ "ts": "2026-12-05T12:37:54.682064+02:00",
+ "status": "open",
+ "run": "hot-kitchen-steer-s1"
+}

@@ -1,0 +1,4064 @@
+{
+ "format": "metis-sidecar/1",
+ "catalog": "timers",
+ "key": "896baef2dd9cf5943140754a7a203d55ab49ab1622274c97a84e3bb5e31d8549",
+ "extensions": [],
+ "init": {
+  "free(k1)": 1,
+  "free(k2)": 1,
+  "free(k3)": 1,
+  "free(k4)": 1,
+  "free(k5)": 1,
+  "free(k6)": 1,
+  "none_set": 1
+ },
+ "steps": 0,
+ "stages": [
+  "serve"
+ ],
+ "events": [
+  {
+   "i": 0,
+   "canon": 139,
+   "name": "set[T=k1]",
+   "rule": "set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I set a timer for {T}."
+  },
+  {
+   "i": 1,
+   "canon": 140,
+   "name": "set[T=k2]",
+   "rule": "set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I set a timer for {T}."
+  },
+  {
+   "i": 2,
+   "canon": 141,
+   "name": "set[T=k3]",
+   "rule": "set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I set a timer for {T}."
+  },
+  {
+   "i": 3,
+   "canon": 142,
+   "name": "set[T=k4]",
+   "rule": "set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I set a timer for {T}."
+  },
+  {
+   "i": 4,
+   "canon": 143,
+   "name": "set[T=k5]",
+   "rule": "set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I set a timer for {T}."
+  },
+  {
+   "i": 5,
+   "canon": 144,
+   "name": "set[T=k6]",
+   "rule": "set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I set a timer for {T}."
+  },
+  {
+   "i": 6,
+   "canon": 138,
+   "name": "set_full",
+   "rule": "set_full",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I can't set another timer: all six are in use."
+  },
+  {
+   "i": 7,
+   "canon": 111,
+   "name": "every_set[T=k1]",
+   "rule": "every_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I set {T}; it comes back."
+  },
+  {
+   "i": 8,
+   "canon": 112,
+   "name": "every_set[T=k2]",
+   "rule": "every_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I set {T}; it comes back."
+  },
+  {
+   "i": 9,
+   "canon": 113,
+   "name": "every_set[T=k3]",
+   "rule": "every_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I set {T}; it comes back."
+  },
+  {
+   "i": 10,
+   "canon": 114,
+   "name": "every_set[T=k4]",
+   "rule": "every_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I set {T}; it comes back."
+  },
+  {
+   "i": 11,
+   "canon": 115,
+   "name": "every_set[T=k5]",
+   "rule": "every_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I set {T}; it comes back."
+  },
+  {
+   "i": 12,
+   "canon": 116,
+   "name": "every_set[T=k6]",
+   "rule": "every_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I set {T}; it comes back."
+  },
+  {
+   "i": 13,
+   "canon": 110,
+   "name": "every_full",
+   "rule": "every_full",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I can't set another one: all six are in use."
+  },
+  {
+   "i": 14,
+   "canon": 125,
+   "name": "remind_set[S=home,T=k1]",
+   "rule": "remind_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'll remind you of {T} when the home goes to its {S} mode."
+  },
+  {
+   "i": 15,
+   "canon": 126,
+   "name": "remind_set[S=home,T=k2]",
+   "rule": "remind_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'll remind you of {T} when the home goes to its {S} mode."
+  },
+  {
+   "i": 16,
+   "canon": 127,
+   "name": "remind_set[S=home,T=k3]",
+   "rule": "remind_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'll remind you of {T} when the home goes to its {S} mode."
+  },
+  {
+   "i": 17,
+   "canon": 128,
+   "name": "remind_set[S=home,T=k4]",
+   "rule": "remind_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'll remind you of {T} when the home goes to its {S} mode."
+  },
+  {
+   "i": 18,
+   "canon": 129,
+   "name": "remind_set[S=home,T=k5]",
+   "rule": "remind_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'll remind you of {T} when the home goes to its {S} mode."
+  },
+  {
+   "i": 19,
+   "canon": 130,
+   "name": "remind_set[S=home,T=k6]",
+   "rule": "remind_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'll remind you of {T} when the home goes to its {S} mode."
+  },
+  {
+   "i": 20,
+   "canon": 132,
+   "name": "remind_set[S=night,T=k1]",
+   "rule": "remind_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'll remind you of {T} when the home goes to its {S} mode."
+  },
+  {
+   "i": 21,
+   "canon": 133,
+   "name": "remind_set[S=night,T=k2]",
+   "rule": "remind_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'll remind you of {T} when the home goes to its {S} mode."
+  },
+  {
+   "i": 22,
+   "canon": 134,
+   "name": "remind_set[S=night,T=k3]",
+   "rule": "remind_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'll remind you of {T} when the home goes to its {S} mode."
+  },
+  {
+   "i": 23,
+   "canon": 135,
+   "name": "remind_set[S=night,T=k4]",
+   "rule": "remind_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'll remind you of {T} when the home goes to its {S} mode."
+  },
+  {
+   "i": 24,
+   "canon": 136,
+   "name": "remind_set[S=night,T=k5]",
+   "rule": "remind_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'll remind you of {T} when the home goes to its {S} mode."
+  },
+  {
+   "i": 25,
+   "canon": 137,
+   "name": "remind_set[S=night,T=k6]",
+   "rule": "remind_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'll remind you of {T} when the home goes to its {S} mode."
+  },
+  {
+   "i": 26,
+   "canon": 118,
+   "name": "remind_set[S=away,T=k1]",
+   "rule": "remind_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'll remind you of {T} when the home goes to its {S} mode."
+  },
+  {
+   "i": 27,
+   "canon": 119,
+   "name": "remind_set[S=away,T=k2]",
+   "rule": "remind_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'll remind you of {T} when the home goes to its {S} mode."
+  },
+  {
+   "i": 28,
+   "canon": 120,
+   "name": "remind_set[S=away,T=k3]",
+   "rule": "remind_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'll remind you of {T} when the home goes to its {S} mode."
+  },
+  {
+   "i": 29,
+   "canon": 121,
+   "name": "remind_set[S=away,T=k4]",
+   "rule": "remind_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'll remind you of {T} when the home goes to its {S} mode."
+  },
+  {
+   "i": 30,
+   "canon": 122,
+   "name": "remind_set[S=away,T=k5]",
+   "rule": "remind_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'll remind you of {T} when the home goes to its {S} mode."
+  },
+  {
+   "i": 31,
+   "canon": 123,
+   "name": "remind_set[S=away,T=k6]",
+   "rule": "remind_set",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'll remind you of {T} when the home goes to its {S} mode."
+  },
+  {
+   "i": 32,
+   "canon": 124,
+   "name": "remind_full[S=home]",
+   "rule": "remind_full",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I can't keep another reminder: all six slots are in use."
+  },
+  {
+   "i": 33,
+   "canon": 131,
+   "name": "remind_full[S=night]",
+   "rule": "remind_full",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I can't keep another reminder: all six slots are in use."
+  },
+  {
+   "i": 34,
+   "canon": 117,
+   "name": "remind_full[S=away]",
+   "rule": "remind_full",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I can't keep another reminder: all six slots are in use."
+  },
+  {
+   "i": 35,
+   "canon": 148,
+   "name": "ring[T=k1]",
+   "rule": "ring",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Time's up: {T}."
+  },
+  {
+   "i": 36,
+   "canon": 150,
+   "name": "ring[T=k2]",
+   "rule": "ring",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Time's up: {T}."
+  },
+  {
+   "i": 37,
+   "canon": 152,
+   "name": "ring[T=k3]",
+   "rule": "ring",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Time's up: {T}."
+  },
+  {
+   "i": 38,
+   "canon": 154,
+   "name": "ring[T=k4]",
+   "rule": "ring",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Time's up: {T}."
+  },
+  {
+   "i": 39,
+   "canon": 156,
+   "name": "ring[T=k5]",
+   "rule": "ring",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Time's up: {T}."
+  },
+  {
+   "i": 40,
+   "canon": 158,
+   "name": "ring[T=k6]",
+   "rule": "ring",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Time's up: {T}."
+  },
+  {
+   "i": 41,
+   "canon": 160,
+   "name": "ring_every[T=k1]",
+   "rule": "ring_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Time's up: {T}. It comes back."
+  },
+  {
+   "i": 42,
+   "canon": 162,
+   "name": "ring_every[T=k2]",
+   "rule": "ring_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Time's up: {T}. It comes back."
+  },
+  {
+   "i": 43,
+   "canon": 164,
+   "name": "ring_every[T=k3]",
+   "rule": "ring_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Time's up: {T}. It comes back."
+  },
+  {
+   "i": 44,
+   "canon": 166,
+   "name": "ring_every[T=k4]",
+   "rule": "ring_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Time's up: {T}. It comes back."
+  },
+  {
+   "i": 45,
+   "canon": 168,
+   "name": "ring_every[T=k5]",
+   "rule": "ring_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Time's up: {T}. It comes back."
+  },
+  {
+   "i": 46,
+   "canon": 170,
+   "name": "ring_every[T=k6]",
+   "rule": "ring_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Time's up: {T}. It comes back."
+  },
+  {
+   "i": 47,
+   "canon": 251,
+   "name": "arm[X=home,T=k1,S=night]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 48,
+   "canon": 244,
+   "name": "arm[X=home,T=k1,S=away]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 49,
+   "canon": 260,
+   "name": "arm[X=home,T=k2,S=night]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 50,
+   "canon": 253,
+   "name": "arm[X=home,T=k2,S=away]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 51,
+   "canon": 269,
+   "name": "arm[X=home,T=k3,S=night]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 52,
+   "canon": 262,
+   "name": "arm[X=home,T=k3,S=away]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 53,
+   "canon": 278,
+   "name": "arm[X=home,T=k4,S=night]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 54,
+   "canon": 271,
+   "name": "arm[X=home,T=k4,S=away]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 55,
+   "canon": 287,
+   "name": "arm[X=home,T=k5,S=night]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 56,
+   "canon": 280,
+   "name": "arm[X=home,T=k5,S=away]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 57,
+   "canon": 296,
+   "name": "arm[X=home,T=k6,S=night]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 58,
+   "canon": 289,
+   "name": "arm[X=home,T=k6,S=away]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 59,
+   "canon": 248,
+   "name": "arm[X=night,T=k1,S=home]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 60,
+   "canon": 245,
+   "name": "arm[X=night,T=k1,S=away]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 61,
+   "canon": 257,
+   "name": "arm[X=night,T=k2,S=home]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 62,
+   "canon": 254,
+   "name": "arm[X=night,T=k2,S=away]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 63,
+   "canon": 266,
+   "name": "arm[X=night,T=k3,S=home]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 64,
+   "canon": 263,
+   "name": "arm[X=night,T=k3,S=away]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 65,
+   "canon": 275,
+   "name": "arm[X=night,T=k4,S=home]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 66,
+   "canon": 272,
+   "name": "arm[X=night,T=k4,S=away]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 67,
+   "canon": 284,
+   "name": "arm[X=night,T=k5,S=home]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 68,
+   "canon": 281,
+   "name": "arm[X=night,T=k5,S=away]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 69,
+   "canon": 293,
+   "name": "arm[X=night,T=k6,S=home]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 70,
+   "canon": 290,
+   "name": "arm[X=night,T=k6,S=away]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 71,
+   "canon": 247,
+   "name": "arm[X=away,T=k1,S=home]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 72,
+   "canon": 250,
+   "name": "arm[X=away,T=k1,S=night]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 73,
+   "canon": 256,
+   "name": "arm[X=away,T=k2,S=home]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 74,
+   "canon": 259,
+   "name": "arm[X=away,T=k2,S=night]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 75,
+   "canon": 265,
+   "name": "arm[X=away,T=k3,S=home]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 76,
+   "canon": 268,
+   "name": "arm[X=away,T=k3,S=night]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 77,
+   "canon": 274,
+   "name": "arm[X=away,T=k4,S=home]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 78,
+   "canon": 277,
+   "name": "arm[X=away,T=k4,S=night]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 79,
+   "canon": 283,
+   "name": "arm[X=away,T=k5,S=home]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 80,
+   "canon": 286,
+   "name": "arm[X=away,T=k5,S=night]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 81,
+   "canon": 292,
+   "name": "arm[X=away,T=k6,S=home]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 82,
+   "canon": 295,
+   "name": "arm[X=away,T=k6,S=night]",
+   "rule": "arm",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The home is in another mode: the reminder rings when it turns {S}."
+  },
+  {
+   "i": 83,
+   "canon": 204,
+   "name": "remind[S=home,T=k1]",
+   "rule": "remind",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Reminder: {T}."
+  },
+  {
+   "i": 84,
+   "canon": 210,
+   "name": "remind[S=home,T=k2]",
+   "rule": "remind",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Reminder: {T}."
+  },
+  {
+   "i": 85,
+   "canon": 216,
+   "name": "remind[S=home,T=k3]",
+   "rule": "remind",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Reminder: {T}."
+  },
+  {
+   "i": 86,
+   "canon": 222,
+   "name": "remind[S=home,T=k4]",
+   "rule": "remind",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Reminder: {T}."
+  },
+  {
+   "i": 87,
+   "canon": 228,
+   "name": "remind[S=home,T=k5]",
+   "rule": "remind",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Reminder: {T}."
+  },
+  {
+   "i": 88,
+   "canon": 234,
+   "name": "remind[S=home,T=k6]",
+   "rule": "remind",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Reminder: {T}."
+  },
+  {
+   "i": 89,
+   "canon": 206,
+   "name": "remind[S=night,T=k1]",
+   "rule": "remind",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Reminder: {T}."
+  },
+  {
+   "i": 90,
+   "canon": 212,
+   "name": "remind[S=night,T=k2]",
+   "rule": "remind",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Reminder: {T}."
+  },
+  {
+   "i": 91,
+   "canon": 218,
+   "name": "remind[S=night,T=k3]",
+   "rule": "remind",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Reminder: {T}."
+  },
+  {
+   "i": 92,
+   "canon": 224,
+   "name": "remind[S=night,T=k4]",
+   "rule": "remind",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Reminder: {T}."
+  },
+  {
+   "i": 93,
+   "canon": 230,
+   "name": "remind[S=night,T=k5]",
+   "rule": "remind",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Reminder: {T}."
+  },
+  {
+   "i": 94,
+   "canon": 236,
+   "name": "remind[S=night,T=k6]",
+   "rule": "remind",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Reminder: {T}."
+  },
+  {
+   "i": 95,
+   "canon": 202,
+   "name": "remind[S=away,T=k1]",
+   "rule": "remind",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Reminder: {T}."
+  },
+  {
+   "i": 96,
+   "canon": 208,
+   "name": "remind[S=away,T=k2]",
+   "rule": "remind",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Reminder: {T}."
+  },
+  {
+   "i": 97,
+   "canon": 214,
+   "name": "remind[S=away,T=k3]",
+   "rule": "remind",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Reminder: {T}."
+  },
+  {
+   "i": 98,
+   "canon": 220,
+   "name": "remind[S=away,T=k4]",
+   "rule": "remind",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Reminder: {T}."
+  },
+  {
+   "i": 99,
+   "canon": 226,
+   "name": "remind[S=away,T=k5]",
+   "rule": "remind",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Reminder: {T}."
+  },
+  {
+   "i": 100,
+   "canon": 232,
+   "name": "remind[S=away,T=k6]",
+   "rule": "remind",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Reminder: {T}."
+  },
+  {
+   "i": 101,
+   "canon": 1,
+   "name": "cancel_one[T=k1]",
+   "rule": "cancel_one",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}."
+  },
+  {
+   "i": 102,
+   "canon": 10,
+   "name": "cancel_one[T=k2]",
+   "rule": "cancel_one",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}."
+  },
+  {
+   "i": 103,
+   "canon": 19,
+   "name": "cancel_one[T=k3]",
+   "rule": "cancel_one",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}."
+  },
+  {
+   "i": 104,
+   "canon": 28,
+   "name": "cancel_one[T=k4]",
+   "rule": "cancel_one",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}."
+  },
+  {
+   "i": 105,
+   "canon": 37,
+   "name": "cancel_one[T=k5]",
+   "rule": "cancel_one",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}."
+  },
+  {
+   "i": 106,
+   "canon": 46,
+   "name": "cancel_one[T=k6]",
+   "rule": "cancel_one",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}."
+  },
+  {
+   "i": 107,
+   "canon": 5,
+   "name": "cancel_one_every[T=k1]",
+   "rule": "cancel_one_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, which came back."
+  },
+  {
+   "i": 108,
+   "canon": 14,
+   "name": "cancel_one_every[T=k2]",
+   "rule": "cancel_one_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, which came back."
+  },
+  {
+   "i": 109,
+   "canon": 23,
+   "name": "cancel_one_every[T=k3]",
+   "rule": "cancel_one_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, which came back."
+  },
+  {
+   "i": 110,
+   "canon": 32,
+   "name": "cancel_one_every[T=k4]",
+   "rule": "cancel_one_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, which came back."
+  },
+  {
+   "i": 111,
+   "canon": 41,
+   "name": "cancel_one_every[T=k5]",
+   "rule": "cancel_one_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, which came back."
+  },
+  {
+   "i": 112,
+   "canon": 50,
+   "name": "cancel_one_every[T=k6]",
+   "rule": "cancel_one_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, which came back."
+  },
+  {
+   "i": 113,
+   "canon": 7,
+   "name": "cancel_one_reminder[T=k1,S=home]",
+   "rule": "cancel_one_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 114,
+   "canon": 8,
+   "name": "cancel_one_reminder[T=k1,S=night]",
+   "rule": "cancel_one_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 115,
+   "canon": 6,
+   "name": "cancel_one_reminder[T=k1,S=away]",
+   "rule": "cancel_one_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 116,
+   "canon": 16,
+   "name": "cancel_one_reminder[T=k2,S=home]",
+   "rule": "cancel_one_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 117,
+   "canon": 17,
+   "name": "cancel_one_reminder[T=k2,S=night]",
+   "rule": "cancel_one_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 118,
+   "canon": 15,
+   "name": "cancel_one_reminder[T=k2,S=away]",
+   "rule": "cancel_one_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 119,
+   "canon": 25,
+   "name": "cancel_one_reminder[T=k3,S=home]",
+   "rule": "cancel_one_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 120,
+   "canon": 26,
+   "name": "cancel_one_reminder[T=k3,S=night]",
+   "rule": "cancel_one_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 121,
+   "canon": 24,
+   "name": "cancel_one_reminder[T=k3,S=away]",
+   "rule": "cancel_one_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 122,
+   "canon": 34,
+   "name": "cancel_one_reminder[T=k4,S=home]",
+   "rule": "cancel_one_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 123,
+   "canon": 35,
+   "name": "cancel_one_reminder[T=k4,S=night]",
+   "rule": "cancel_one_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 124,
+   "canon": 33,
+   "name": "cancel_one_reminder[T=k4,S=away]",
+   "rule": "cancel_one_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 125,
+   "canon": 43,
+   "name": "cancel_one_reminder[T=k5,S=home]",
+   "rule": "cancel_one_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 126,
+   "canon": 44,
+   "name": "cancel_one_reminder[T=k5,S=night]",
+   "rule": "cancel_one_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 127,
+   "canon": 42,
+   "name": "cancel_one_reminder[T=k5,S=away]",
+   "rule": "cancel_one_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 128,
+   "canon": 52,
+   "name": "cancel_one_reminder[T=k6,S=home]",
+   "rule": "cancel_one_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 129,
+   "canon": 53,
+   "name": "cancel_one_reminder[T=k6,S=night]",
+   "rule": "cancel_one_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 130,
+   "canon": 51,
+   "name": "cancel_one_reminder[T=k6,S=away]",
+   "rule": "cancel_one_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 131,
+   "canon": 3,
+   "name": "cancel_one_ready[T=k1,S=home]",
+   "rule": "cancel_one_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 132,
+   "canon": 4,
+   "name": "cancel_one_ready[T=k1,S=night]",
+   "rule": "cancel_one_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 133,
+   "canon": 2,
+   "name": "cancel_one_ready[T=k1,S=away]",
+   "rule": "cancel_one_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 134,
+   "canon": 12,
+   "name": "cancel_one_ready[T=k2,S=home]",
+   "rule": "cancel_one_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 135,
+   "canon": 13,
+   "name": "cancel_one_ready[T=k2,S=night]",
+   "rule": "cancel_one_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 136,
+   "canon": 11,
+   "name": "cancel_one_ready[T=k2,S=away]",
+   "rule": "cancel_one_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 137,
+   "canon": 21,
+   "name": "cancel_one_ready[T=k3,S=home]",
+   "rule": "cancel_one_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 138,
+   "canon": 22,
+   "name": "cancel_one_ready[T=k3,S=night]",
+   "rule": "cancel_one_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 139,
+   "canon": 20,
+   "name": "cancel_one_ready[T=k3,S=away]",
+   "rule": "cancel_one_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 140,
+   "canon": 30,
+   "name": "cancel_one_ready[T=k4,S=home]",
+   "rule": "cancel_one_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 141,
+   "canon": 31,
+   "name": "cancel_one_ready[T=k4,S=night]",
+   "rule": "cancel_one_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 142,
+   "canon": 29,
+   "name": "cancel_one_ready[T=k4,S=away]",
+   "rule": "cancel_one_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 143,
+   "canon": 39,
+   "name": "cancel_one_ready[T=k5,S=home]",
+   "rule": "cancel_one_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 144,
+   "canon": 40,
+   "name": "cancel_one_ready[T=k5,S=night]",
+   "rule": "cancel_one_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 145,
+   "canon": 38,
+   "name": "cancel_one_ready[T=k5,S=away]",
+   "rule": "cancel_one_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 146,
+   "canon": 48,
+   "name": "cancel_one_ready[T=k6,S=home]",
+   "rule": "cancel_one_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 147,
+   "canon": 49,
+   "name": "cancel_one_ready[T=k6,S=night]",
+   "rule": "cancel_one_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 148,
+   "canon": 47,
+   "name": "cancel_one_ready[T=k6,S=away]",
+   "rule": "cancel_one_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 149,
+   "canon": 62,
+   "name": "cancel_only[T=k1]",
+   "rule": "cancel_only",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, the only one set."
+  },
+  {
+   "i": 150,
+   "canon": 63,
+   "name": "cancel_only[T=k2]",
+   "rule": "cancel_only",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, the only one set."
+  },
+  {
+   "i": 151,
+   "canon": 64,
+   "name": "cancel_only[T=k3]",
+   "rule": "cancel_only",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, the only one set."
+  },
+  {
+   "i": 152,
+   "canon": 65,
+   "name": "cancel_only[T=k4]",
+   "rule": "cancel_only",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, the only one set."
+  },
+  {
+   "i": 153,
+   "canon": 66,
+   "name": "cancel_only[T=k5]",
+   "rule": "cancel_only",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, the only one set."
+  },
+  {
+   "i": 154,
+   "canon": 67,
+   "name": "cancel_only[T=k6]",
+   "rule": "cancel_only",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, the only one set."
+  },
+  {
+   "i": 155,
+   "canon": 86,
+   "name": "cancel_only_every[T=k1]",
+   "rule": "cancel_only_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, the only one set, which came back."
+  },
+  {
+   "i": 156,
+   "canon": 87,
+   "name": "cancel_only_every[T=k2]",
+   "rule": "cancel_only_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, the only one set, which came back."
+  },
+  {
+   "i": 157,
+   "canon": 88,
+   "name": "cancel_only_every[T=k3]",
+   "rule": "cancel_only_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, the only one set, which came back."
+  },
+  {
+   "i": 158,
+   "canon": 89,
+   "name": "cancel_only_every[T=k4]",
+   "rule": "cancel_only_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, the only one set, which came back."
+  },
+  {
+   "i": 159,
+   "canon": 90,
+   "name": "cancel_only_every[T=k5]",
+   "rule": "cancel_only_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, the only one set, which came back."
+  },
+  {
+   "i": 160,
+   "canon": 91,
+   "name": "cancel_only_every[T=k6]",
+   "rule": "cancel_only_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, the only one set, which came back."
+  },
+  {
+   "i": 161,
+   "canon": 93,
+   "name": "cancel_only_reminder[T=k1,S=home]",
+   "rule": "cancel_only_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 162,
+   "canon": 94,
+   "name": "cancel_only_reminder[T=k1,S=night]",
+   "rule": "cancel_only_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 163,
+   "canon": 92,
+   "name": "cancel_only_reminder[T=k1,S=away]",
+   "rule": "cancel_only_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 164,
+   "canon": 96,
+   "name": "cancel_only_reminder[T=k2,S=home]",
+   "rule": "cancel_only_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 165,
+   "canon": 97,
+   "name": "cancel_only_reminder[T=k2,S=night]",
+   "rule": "cancel_only_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 166,
+   "canon": 95,
+   "name": "cancel_only_reminder[T=k2,S=away]",
+   "rule": "cancel_only_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 167,
+   "canon": 99,
+   "name": "cancel_only_reminder[T=k3,S=home]",
+   "rule": "cancel_only_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 168,
+   "canon": 100,
+   "name": "cancel_only_reminder[T=k3,S=night]",
+   "rule": "cancel_only_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 169,
+   "canon": 98,
+   "name": "cancel_only_reminder[T=k3,S=away]",
+   "rule": "cancel_only_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 170,
+   "canon": 102,
+   "name": "cancel_only_reminder[T=k4,S=home]",
+   "rule": "cancel_only_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 171,
+   "canon": 103,
+   "name": "cancel_only_reminder[T=k4,S=night]",
+   "rule": "cancel_only_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 172,
+   "canon": 101,
+   "name": "cancel_only_reminder[T=k4,S=away]",
+   "rule": "cancel_only_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 173,
+   "canon": 105,
+   "name": "cancel_only_reminder[T=k5,S=home]",
+   "rule": "cancel_only_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 174,
+   "canon": 106,
+   "name": "cancel_only_reminder[T=k5,S=night]",
+   "rule": "cancel_only_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 175,
+   "canon": 104,
+   "name": "cancel_only_reminder[T=k5,S=away]",
+   "rule": "cancel_only_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 176,
+   "canon": 108,
+   "name": "cancel_only_reminder[T=k6,S=home]",
+   "rule": "cancel_only_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 177,
+   "canon": 109,
+   "name": "cancel_only_reminder[T=k6,S=night]",
+   "rule": "cancel_only_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 178,
+   "canon": 107,
+   "name": "cancel_only_reminder[T=k6,S=away]",
+   "rule": "cancel_only_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 179,
+   "canon": 69,
+   "name": "cancel_only_ready[T=k1,S=home]",
+   "rule": "cancel_only_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 180,
+   "canon": 70,
+   "name": "cancel_only_ready[T=k1,S=night]",
+   "rule": "cancel_only_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 181,
+   "canon": 68,
+   "name": "cancel_only_ready[T=k1,S=away]",
+   "rule": "cancel_only_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 182,
+   "canon": 72,
+   "name": "cancel_only_ready[T=k2,S=home]",
+   "rule": "cancel_only_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 183,
+   "canon": 73,
+   "name": "cancel_only_ready[T=k2,S=night]",
+   "rule": "cancel_only_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 184,
+   "canon": 71,
+   "name": "cancel_only_ready[T=k2,S=away]",
+   "rule": "cancel_only_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 185,
+   "canon": 75,
+   "name": "cancel_only_ready[T=k3,S=home]",
+   "rule": "cancel_only_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 186,
+   "canon": 76,
+   "name": "cancel_only_ready[T=k3,S=night]",
+   "rule": "cancel_only_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 187,
+   "canon": 74,
+   "name": "cancel_only_ready[T=k3,S=away]",
+   "rule": "cancel_only_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 188,
+   "canon": 78,
+   "name": "cancel_only_ready[T=k4,S=home]",
+   "rule": "cancel_only_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 189,
+   "canon": 79,
+   "name": "cancel_only_ready[T=k4,S=night]",
+   "rule": "cancel_only_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 190,
+   "canon": 77,
+   "name": "cancel_only_ready[T=k4,S=away]",
+   "rule": "cancel_only_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 191,
+   "canon": 81,
+   "name": "cancel_only_ready[T=k5,S=home]",
+   "rule": "cancel_only_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 192,
+   "canon": 82,
+   "name": "cancel_only_ready[T=k5,S=night]",
+   "rule": "cancel_only_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 193,
+   "canon": 80,
+   "name": "cancel_only_ready[T=k5,S=away]",
+   "rule": "cancel_only_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 194,
+   "canon": 84,
+   "name": "cancel_only_ready[T=k6,S=home]",
+   "rule": "cancel_only_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 195,
+   "canon": 85,
+   "name": "cancel_only_ready[T=k6,S=night]",
+   "rule": "cancel_only_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 196,
+   "canon": 83,
+   "name": "cancel_only_ready[T=k6,S=away]",
+   "rule": "cancel_only_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}, the only one set."
+  },
+  {
+   "i": 197,
+   "canon": 61,
+   "name": "cancel_which",
+   "rule": "cancel_which",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Which one? Tell me its number."
+  },
+  {
+   "i": 198,
+   "canon": 60,
+   "name": "cancel_nothing",
+   "rule": "cancel_nothing",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "No timer, alarm or reminder is set."
+  },
+  {
+   "i": 199,
+   "canon": 145,
+   "name": "cancel_all",
+   "rule": "cancel_all",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the timers and the reminders."
+  },
+  {
+   "i": 200,
+   "canon": 147,
+   "name": "cancel[T=k1]",
+   "rule": "cancel",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}."
+  },
+  {
+   "i": 201,
+   "canon": 149,
+   "name": "cancel[T=k2]",
+   "rule": "cancel",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}."
+  },
+  {
+   "i": 202,
+   "canon": 151,
+   "name": "cancel[T=k3]",
+   "rule": "cancel",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}."
+  },
+  {
+   "i": 203,
+   "canon": 153,
+   "name": "cancel[T=k4]",
+   "rule": "cancel",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}."
+  },
+  {
+   "i": 204,
+   "canon": 155,
+   "name": "cancel[T=k5]",
+   "rule": "cancel",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}."
+  },
+  {
+   "i": 205,
+   "canon": 157,
+   "name": "cancel[T=k6]",
+   "rule": "cancel",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}."
+  },
+  {
+   "i": 206,
+   "canon": 237,
+   "name": "cancel_every[T=k1]",
+   "rule": "cancel_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, which came back."
+  },
+  {
+   "i": 207,
+   "canon": 238,
+   "name": "cancel_every[T=k2]",
+   "rule": "cancel_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, which came back."
+  },
+  {
+   "i": 208,
+   "canon": 239,
+   "name": "cancel_every[T=k3]",
+   "rule": "cancel_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, which came back."
+  },
+  {
+   "i": 209,
+   "canon": 240,
+   "name": "cancel_every[T=k4]",
+   "rule": "cancel_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, which came back."
+  },
+  {
+   "i": 210,
+   "canon": 241,
+   "name": "cancel_every[T=k5]",
+   "rule": "cancel_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, which came back."
+  },
+  {
+   "i": 211,
+   "canon": 242,
+   "name": "cancel_every[T=k6]",
+   "rule": "cancel_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel {T}, which came back."
+  },
+  {
+   "i": 212,
+   "canon": 246,
+   "name": "cancel_reminder[T=k1,S=home]",
+   "rule": "cancel_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 213,
+   "canon": 249,
+   "name": "cancel_reminder[T=k1,S=night]",
+   "rule": "cancel_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 214,
+   "canon": 243,
+   "name": "cancel_reminder[T=k1,S=away]",
+   "rule": "cancel_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 215,
+   "canon": 255,
+   "name": "cancel_reminder[T=k2,S=home]",
+   "rule": "cancel_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 216,
+   "canon": 258,
+   "name": "cancel_reminder[T=k2,S=night]",
+   "rule": "cancel_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 217,
+   "canon": 252,
+   "name": "cancel_reminder[T=k2,S=away]",
+   "rule": "cancel_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 218,
+   "canon": 264,
+   "name": "cancel_reminder[T=k3,S=home]",
+   "rule": "cancel_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 219,
+   "canon": 267,
+   "name": "cancel_reminder[T=k3,S=night]",
+   "rule": "cancel_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 220,
+   "canon": 261,
+   "name": "cancel_reminder[T=k3,S=away]",
+   "rule": "cancel_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 221,
+   "canon": 273,
+   "name": "cancel_reminder[T=k4,S=home]",
+   "rule": "cancel_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 222,
+   "canon": 276,
+   "name": "cancel_reminder[T=k4,S=night]",
+   "rule": "cancel_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 223,
+   "canon": 270,
+   "name": "cancel_reminder[T=k4,S=away]",
+   "rule": "cancel_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 224,
+   "canon": 282,
+   "name": "cancel_reminder[T=k5,S=home]",
+   "rule": "cancel_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 225,
+   "canon": 285,
+   "name": "cancel_reminder[T=k5,S=night]",
+   "rule": "cancel_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 226,
+   "canon": 279,
+   "name": "cancel_reminder[T=k5,S=away]",
+   "rule": "cancel_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 227,
+   "canon": 291,
+   "name": "cancel_reminder[T=k6,S=home]",
+   "rule": "cancel_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 228,
+   "canon": 294,
+   "name": "cancel_reminder[T=k6,S=night]",
+   "rule": "cancel_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 229,
+   "canon": 288,
+   "name": "cancel_reminder[T=k6,S=away]",
+   "rule": "cancel_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 230,
+   "canon": 203,
+   "name": "cancel_ready[T=k1,S=home]",
+   "rule": "cancel_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 231,
+   "canon": 205,
+   "name": "cancel_ready[T=k1,S=night]",
+   "rule": "cancel_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 232,
+   "canon": 201,
+   "name": "cancel_ready[T=k1,S=away]",
+   "rule": "cancel_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 233,
+   "canon": 209,
+   "name": "cancel_ready[T=k2,S=home]",
+   "rule": "cancel_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 234,
+   "canon": 211,
+   "name": "cancel_ready[T=k2,S=night]",
+   "rule": "cancel_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 235,
+   "canon": 207,
+   "name": "cancel_ready[T=k2,S=away]",
+   "rule": "cancel_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 236,
+   "canon": 215,
+   "name": "cancel_ready[T=k3,S=home]",
+   "rule": "cancel_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 237,
+   "canon": 217,
+   "name": "cancel_ready[T=k3,S=night]",
+   "rule": "cancel_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 238,
+   "canon": 213,
+   "name": "cancel_ready[T=k3,S=away]",
+   "rule": "cancel_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 239,
+   "canon": 221,
+   "name": "cancel_ready[T=k4,S=home]",
+   "rule": "cancel_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 240,
+   "canon": 223,
+   "name": "cancel_ready[T=k4,S=night]",
+   "rule": "cancel_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 241,
+   "canon": 219,
+   "name": "cancel_ready[T=k4,S=away]",
+   "rule": "cancel_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 242,
+   "canon": 227,
+   "name": "cancel_ready[T=k5,S=home]",
+   "rule": "cancel_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 243,
+   "canon": 229,
+   "name": "cancel_ready[T=k5,S=night]",
+   "rule": "cancel_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 244,
+   "canon": 225,
+   "name": "cancel_ready[T=k5,S=away]",
+   "rule": "cancel_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 245,
+   "canon": 233,
+   "name": "cancel_ready[T=k6,S=home]",
+   "rule": "cancel_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 246,
+   "canon": 235,
+   "name": "cancel_ready[T=k6,S=night]",
+   "rule": "cancel_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 247,
+   "canon": 231,
+   "name": "cancel_ready[T=k6,S=away]",
+   "rule": "cancel_ready",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I cancel the reminder of {T}."
+  },
+  {
+   "i": 248,
+   "canon": 146,
+   "name": "query",
+   "rule": "query",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Here is what is set."
+  },
+  {
+   "i": 249,
+   "canon": 0,
+   "name": "cancel_unset[T=k1]",
+   "rule": "cancel_unset",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "No timer has that number."
+  },
+  {
+   "i": 250,
+   "canon": 9,
+   "name": "cancel_unset[T=k2]",
+   "rule": "cancel_unset",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "No timer has that number."
+  },
+  {
+   "i": 251,
+   "canon": 18,
+   "name": "cancel_unset[T=k3]",
+   "rule": "cancel_unset",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "No timer has that number."
+  },
+  {
+   "i": 252,
+   "canon": 27,
+   "name": "cancel_unset[T=k4]",
+   "rule": "cancel_unset",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "No timer has that number."
+  },
+  {
+   "i": 253,
+   "canon": 36,
+   "name": "cancel_unset[T=k5]",
+   "rule": "cancel_unset",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "No timer has that number."
+  },
+  {
+   "i": 254,
+   "canon": 45,
+   "name": "cancel_unset[T=k6]",
+   "rule": "cancel_unset",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "No timer has that number."
+  },
+  {
+   "i": 255,
+   "canon": 54,
+   "name": "cancel_only_gone[T=k1]",
+   "rule": "cancel_only_gone",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The only timer had already rung."
+  },
+  {
+   "i": 256,
+   "canon": 55,
+   "name": "cancel_only_gone[T=k2]",
+   "rule": "cancel_only_gone",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The only timer had already rung."
+  },
+  {
+   "i": 257,
+   "canon": 56,
+   "name": "cancel_only_gone[T=k3]",
+   "rule": "cancel_only_gone",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The only timer had already rung."
+  },
+  {
+   "i": 258,
+   "canon": 57,
+   "name": "cancel_only_gone[T=k4]",
+   "rule": "cancel_only_gone",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The only timer had already rung."
+  },
+  {
+   "i": 259,
+   "canon": 58,
+   "name": "cancel_only_gone[T=k5]",
+   "rule": "cancel_only_gone",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The only timer had already rung."
+  },
+  {
+   "i": 260,
+   "canon": 59,
+   "name": "cancel_only_gone[T=k6]",
+   "rule": "cancel_only_gone",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The only timer had already rung."
+  },
+  {
+   "i": 261,
+   "canon": 159,
+   "name": "due_gone[T=k1]",
+   "rule": "due_gone",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "{T} had already rung."
+  },
+  {
+   "i": 262,
+   "canon": 161,
+   "name": "due_gone[T=k2]",
+   "rule": "due_gone",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "{T} had already rung."
+  },
+  {
+   "i": 263,
+   "canon": 163,
+   "name": "due_gone[T=k3]",
+   "rule": "due_gone",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "{T} had already rung."
+  },
+  {
+   "i": 264,
+   "canon": 165,
+   "name": "due_gone[T=k4]",
+   "rule": "due_gone",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "{T} had already rung."
+  },
+  {
+   "i": 265,
+   "canon": 167,
+   "name": "due_gone[T=k5]",
+   "rule": "due_gone",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "{T} had already rung."
+  },
+  {
+   "i": 266,
+   "canon": 169,
+   "name": "due_gone[T=k6]",
+   "rule": "due_gone",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "{T} had already rung."
+  },
+  {
+   "i": 267,
+   "canon": 171,
+   "name": "restore[T=k1]",
+   "rule": "restore",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "{T} carries on after a restart."
+  },
+  {
+   "i": 268,
+   "canon": 176,
+   "name": "restore[T=k2]",
+   "rule": "restore",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "{T} carries on after a restart."
+  },
+  {
+   "i": 269,
+   "canon": 181,
+   "name": "restore[T=k3]",
+   "rule": "restore",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "{T} carries on after a restart."
+  },
+  {
+   "i": 270,
+   "canon": 186,
+   "name": "restore[T=k4]",
+   "rule": "restore",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "{T} carries on after a restart."
+  },
+  {
+   "i": 271,
+   "canon": 191,
+   "name": "restore[T=k5]",
+   "rule": "restore",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "{T} carries on after a restart."
+  },
+  {
+   "i": 272,
+   "canon": 196,
+   "name": "restore[T=k6]",
+   "rule": "restore",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "{T} carries on after a restart."
+  },
+  {
+   "i": 273,
+   "canon": 174,
+   "name": "restore_reminder[T=k1,S=home]",
+   "rule": "restore_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The reminder of {T} carries on after a restart."
+  },
+  {
+   "i": 274,
+   "canon": 175,
+   "name": "restore_reminder[T=k1,S=night]",
+   "rule": "restore_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The reminder of {T} carries on after a restart."
+  },
+  {
+   "i": 275,
+   "canon": 173,
+   "name": "restore_reminder[T=k1,S=away]",
+   "rule": "restore_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The reminder of {T} carries on after a restart."
+  },
+  {
+   "i": 276,
+   "canon": 179,
+   "name": "restore_reminder[T=k2,S=home]",
+   "rule": "restore_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The reminder of {T} carries on after a restart."
+  },
+  {
+   "i": 277,
+   "canon": 180,
+   "name": "restore_reminder[T=k2,S=night]",
+   "rule": "restore_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The reminder of {T} carries on after a restart."
+  },
+  {
+   "i": 278,
+   "canon": 178,
+   "name": "restore_reminder[T=k2,S=away]",
+   "rule": "restore_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The reminder of {T} carries on after a restart."
+  },
+  {
+   "i": 279,
+   "canon": 184,
+   "name": "restore_reminder[T=k3,S=home]",
+   "rule": "restore_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The reminder of {T} carries on after a restart."
+  },
+  {
+   "i": 280,
+   "canon": 185,
+   "name": "restore_reminder[T=k3,S=night]",
+   "rule": "restore_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The reminder of {T} carries on after a restart."
+  },
+  {
+   "i": 281,
+   "canon": 183,
+   "name": "restore_reminder[T=k3,S=away]",
+   "rule": "restore_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The reminder of {T} carries on after a restart."
+  },
+  {
+   "i": 282,
+   "canon": 189,
+   "name": "restore_reminder[T=k4,S=home]",
+   "rule": "restore_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The reminder of {T} carries on after a restart."
+  },
+  {
+   "i": 283,
+   "canon": 190,
+   "name": "restore_reminder[T=k4,S=night]",
+   "rule": "restore_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The reminder of {T} carries on after a restart."
+  },
+  {
+   "i": 284,
+   "canon": 188,
+   "name": "restore_reminder[T=k4,S=away]",
+   "rule": "restore_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The reminder of {T} carries on after a restart."
+  },
+  {
+   "i": 285,
+   "canon": 194,
+   "name": "restore_reminder[T=k5,S=home]",
+   "rule": "restore_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The reminder of {T} carries on after a restart."
+  },
+  {
+   "i": 286,
+   "canon": 195,
+   "name": "restore_reminder[T=k5,S=night]",
+   "rule": "restore_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The reminder of {T} carries on after a restart."
+  },
+  {
+   "i": 287,
+   "canon": 193,
+   "name": "restore_reminder[T=k5,S=away]",
+   "rule": "restore_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The reminder of {T} carries on after a restart."
+  },
+  {
+   "i": 288,
+   "canon": 199,
+   "name": "restore_reminder[T=k6,S=home]",
+   "rule": "restore_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The reminder of {T} carries on after a restart."
+  },
+  {
+   "i": 289,
+   "canon": 200,
+   "name": "restore_reminder[T=k6,S=night]",
+   "rule": "restore_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The reminder of {T} carries on after a restart."
+  },
+  {
+   "i": 290,
+   "canon": 198,
+   "name": "restore_reminder[T=k6,S=away]",
+   "rule": "restore_reminder",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The reminder of {T} carries on after a restart."
+  },
+  {
+   "i": 291,
+   "canon": 172,
+   "name": "restore_every[T=k1]",
+   "rule": "restore_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "{T} carries on after a restart, and comes back."
+  },
+  {
+   "i": 292,
+   "canon": 177,
+   "name": "restore_every[T=k2]",
+   "rule": "restore_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "{T} carries on after a restart, and comes back."
+  },
+  {
+   "i": 293,
+   "canon": 182,
+   "name": "restore_every[T=k3]",
+   "rule": "restore_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "{T} carries on after a restart, and comes back."
+  },
+  {
+   "i": 294,
+   "canon": 187,
+   "name": "restore_every[T=k4]",
+   "rule": "restore_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "{T} carries on after a restart, and comes back."
+  },
+  {
+   "i": 295,
+   "canon": 192,
+   "name": "restore_every[T=k5]",
+   "rule": "restore_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "{T} carries on after a restart, and comes back."
+  },
+  {
+   "i": 296,
+   "canon": 197,
+   "name": "restore_every[T=k6]",
+   "rule": "restore_every",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "{T} carries on after a restart, and comes back."
+  }
+ ],
+ "cards": [
+  {
+   "name": "timers",
+   "text": "timers: countdowns at a word, and reminders for when the home goes away, to night or back home",
+   "relation": "served",
+   "moves": [],
+   "effects": [],
+   "slots": [
+    "timer",
+    "timers_act"
+   ]
+  }
+ ],
+ "queries": [],
+ "script": [
+  {
+   "name": "timers",
+   "relation": "served",
+   "text": "timers: countdowns at a word, and reminders for when the home goes away, to night or back home",
+   "clauses": [
+    {
+     "name": "set",
+     "stage": "serve",
+     "doc": "I set a timer for {T}.",
+     "premises": [
+      {
+       "atom": "cmd_timer",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "counting(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "started(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "set_full",
+     "stage": "serve",
+     "doc": "I can't set another timer: all six are in use.",
+     "premises": [
+      {
+       "atom": "cmd_timer",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "full",
+       "n": 1,
+       "kept": true
+      }
+     ],
+     "effects": [
+      {
+       "atom": "refused(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "every_set",
+     "stage": "serve",
+     "doc": "I set {T}; it comes back.",
+     "premises": [
+      {
+       "atom": "cmd_every",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "repeating(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "started(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "every_full",
+     "stage": "serve",
+     "doc": "I can't set another one: all six are in use.",
+     "premises": [
+      {
+       "atom": "cmd_every",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "full",
+       "n": 1,
+       "kept": true
+      }
+     ],
+     "effects": [
+      {
+       "atom": "refused(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "remind_set",
+     "stage": "serve",
+     "doc": "I'll remind you of {T} when the home goes to its {S} mode.",
+     "premises": [
+      {
+       "atom": "cmd_remind(S)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "waiting(T,S)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "armed(T,S)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "remind_full",
+     "stage": "serve",
+     "doc": "I can't keep another reminder: all six slots are in use.",
+     "premises": [
+      {
+       "atom": "cmd_remind(S)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "full",
+       "n": 1,
+       "kept": true
+      }
+     ],
+     "effects": [
+      {
+       "atom": "refused(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "ring",
+     "stage": "serve",
+     "doc": "Time's up: {T}.",
+     "premises": [
+      {
+       "atom": "due(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "counting(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "rang(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "ring_every",
+     "stage": "serve",
+     "doc": "Time's up: {T}. It comes back.",
+     "premises": [
+      {
+       "atom": "due(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "repeating(T)",
+       "n": 1,
+       "kept": true
+      }
+     ],
+     "effects": [
+      {
+       "atom": "rang(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "arm",
+     "stage": "serve",
+     "doc": "The home is in another mode: the reminder rings when it turns {S}.",
+     "premises": [
+      {
+       "atom": "home_mode(yes,X)",
+       "n": 1,
+       "kept": true
+      },
+      {
+       "atom": "waiting(T,S)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "other(X,S)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "ready(T,S)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "remind",
+     "stage": "serve",
+     "doc": "Reminder: {T}.",
+     "premises": [
+      {
+       "atom": "home_mode(yes,S)",
+       "n": 1,
+       "kept": true
+      },
+      {
+       "atom": "ready(T,S)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "rang(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "cancel_one",
+     "stage": "serve",
+     "doc": "I cancel {T}.",
+     "premises": [
+      {
+       "atom": "cmd_cancel(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "counting(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "cancelled(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "cancel_one_every",
+     "stage": "serve",
+     "doc": "I cancel {T}, which came back.",
+     "premises": [
+      {
+       "atom": "cmd_cancel(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "repeating(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "cancelled(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "cancel_one_reminder",
+     "stage": "serve",
+     "doc": "I cancel the reminder of {T}.",
+     "premises": [
+      {
+       "atom": "cmd_cancel(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "waiting(T,S)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "cancelled(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "cancel_one_ready",
+     "stage": "serve",
+     "doc": "I cancel the reminder of {T}.",
+     "premises": [
+      {
+       "atom": "cmd_cancel(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "ready(T,S)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "cancelled(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "cancel_only",
+     "stage": "serve",
+     "doc": "I cancel {T}, the only one set.",
+     "premises": [
+      {
+       "atom": "cmd_cancel_which",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "one_set(T)",
+       "n": 1,
+       "kept": true
+      },
+      {
+       "atom": "counting(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "cancelled(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "cancel_only_every",
+     "stage": "serve",
+     "doc": "I cancel {T}, the only one set, which came back.",
+     "premises": [
+      {
+       "atom": "cmd_cancel_which",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "one_set(T)",
+       "n": 1,
+       "kept": true
+      },
+      {
+       "atom": "repeating(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "cancelled(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "cancel_only_reminder",
+     "stage": "serve",
+     "doc": "I cancel the reminder of {T}, the only one set.",
+     "premises": [
+      {
+       "atom": "cmd_cancel_which",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "one_set(T)",
+       "n": 1,
+       "kept": true
+      },
+      {
+       "atom": "waiting(T,S)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "cancelled(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "cancel_only_ready",
+     "stage": "serve",
+     "doc": "I cancel the reminder of {T}, the only one set.",
+     "premises": [
+      {
+       "atom": "cmd_cancel_which",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "one_set(T)",
+       "n": 1,
+       "kept": true
+      },
+      {
+       "atom": "ready(T,S)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "cancelled(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "cancel_which",
+     "stage": "serve",
+     "doc": "Which one? Tell me its number.",
+     "premises": [
+      {
+       "atom": "cmd_cancel_which",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "several_set",
+       "n": 1,
+       "kept": true
+      }
+     ],
+     "effects": [
+      {
+       "atom": "refused(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "cancel_nothing",
+     "stage": "serve",
+     "doc": "No timer, alarm or reminder is set.",
+     "premises": [
+      {
+       "atom": "cmd_cancel_which",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "none_set",
+       "n": 1,
+       "kept": true
+      }
+     ],
+     "effects": [
+      {
+       "atom": "refused(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "cancel_all",
+     "stage": "serve",
+     "doc": "I cancel the timers and the reminders.",
+     "premises": [
+      {
+       "atom": "cmd_timers_off",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "clearing",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "cancel",
+     "stage": "serve",
+     "doc": "I cancel {T}.",
+     "premises": [
+      {
+       "atom": "clearing",
+       "n": 1,
+       "kept": true
+      },
+      {
+       "atom": "counting(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "cancelled(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "cancel_every",
+     "stage": "serve",
+     "doc": "I cancel {T}, which came back.",
+     "premises": [
+      {
+       "atom": "clearing",
+       "n": 1,
+       "kept": true
+      },
+      {
+       "atom": "repeating(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "cancelled(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "cancel_reminder",
+     "stage": "serve",
+     "doc": "I cancel the reminder of {T}.",
+     "premises": [
+      {
+       "atom": "clearing",
+       "n": 1,
+       "kept": true
+      },
+      {
+       "atom": "waiting(T,S)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "cancelled(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "cancel_ready",
+     "stage": "serve",
+     "doc": "I cancel the reminder of {T}.",
+     "premises": [
+      {
+       "atom": "clearing",
+       "n": 1,
+       "kept": true
+      },
+      {
+       "atom": "ready(T,S)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "cancelled(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "query",
+     "stage": "serve",
+     "doc": "Here is what is set.",
+     "premises": [
+      {
+       "atom": "cmd_timers_query",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "said(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "cancel_unset",
+     "stage": "serve",
+     "doc": "No timer has that number.",
+     "premises": [
+      {
+       "atom": "cmd_cancel(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": true
+      }
+     ],
+     "effects": [
+      {
+       "atom": "refused(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "cancel_only_gone",
+     "stage": "serve",
+     "doc": "The only timer had already rung.",
+     "premises": [
+      {
+       "atom": "cmd_cancel_which",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "one_set(T)",
+       "n": 1,
+       "kept": true
+      },
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": true
+      }
+     ],
+     "effects": [
+      {
+       "atom": "refused(timers)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "due_gone",
+     "stage": "serve",
+     "doc": "{T} had already rung.",
+     "premises": [
+      {
+       "atom": "due(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": true
+      }
+     ],
+     "effects": [],
+     "target": null
+    },
+    {
+     "name": "restore",
+     "stage": "serve",
+     "doc": "{T} carries on after a restart.",
+     "premises": [
+      {
+       "atom": "held(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "counting(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "kept(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "restore_reminder",
+     "stage": "serve",
+     "doc": "The reminder of {T} carries on after a restart.",
+     "premises": [
+      {
+       "atom": "held_for(T,S)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "waiting(T,S)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "kept(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "restore_every",
+     "stage": "serve",
+     "doc": "{T} carries on after a restart, and comes back.",
+     "premises": [
+      {
+       "atom": "held_every(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "free(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "repeating(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "kept(T)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    }
+   ],
+   "atoms": [
+    {
+     "name": "light_in",
+     "doc": ""
+    },
+    {
+     "name": "unit_in",
+     "doc": ""
+    },
+    {
+     "name": "tv_in",
+     "doc": ""
+    },
+    {
+     "name": "has_unit",
+     "doc": ""
+    },
+    {
+     "name": "no_unit",
+     "doc": ""
+    },
+    {
+     "name": "home_mode",
+     "doc": ""
+    },
+    {
+     "name": "home_mood",
+     "doc": ""
+    },
+    {
+     "name": "mode_b",
+     "doc": ""
+    },
+    {
+     "name": "mood_b",
+     "doc": ""
+    },
+    {
+     "name": "swept",
+     "doc": ""
+    },
+    {
+     "name": "moodseen",
+     "doc": ""
+    },
+    {
+     "name": "occupied",
+     "doc": ""
+    },
+    {
+     "name": "empty",
+     "doc": ""
+    },
+    {
+     "name": "vacant",
+     "doc": ""
+    },
+    {
+     "name": "unsensed",
+     "doc": ""
+    },
+    {
+     "name": "someone_home",
+     "doc": ""
+    },
+    {
+     "name": "nobody_home",
+     "doc": ""
+    },
+    {
+     "name": "home_unsensed",
+     "doc": ""
+    },
+    {
+     "name": "day",
+     "doc": ""
+    },
+    {
+     "name": "night",
+     "doc": ""
+    },
+    {
+     "name": "running",
+     "doc": ""
+    },
+    {
+     "name": "stopped",
+     "doc": ""
+    },
+    {
+     "name": "heater_on",
+     "doc": ""
+    },
+    {
+     "name": "heater_off",
+     "doc": ""
+    },
+    {
+     "name": "unit_ok",
+     "doc": ""
+    },
+    {
+     "name": "unit_missing",
+     "doc": ""
+    },
+    {
+     "name": "on_b",
+     "doc": ""
+    },
+    {
+     "name": "power",
+     "doc": ""
+    },
+    {
+     "name": "entered",
+     "doc": ""
+    },
+    {
+     "name": "left_home",
+     "doc": ""
+    },
+    {
+     "name": "came_home",
+     "doc": ""
+    },
+    {
+     "name": "dawn",
+     "doc": ""
+    },
+    {
+     "name": "ask_lights",
+     "doc": ""
+    },
+    {
+     "name": "ask_air",
+     "doc": ""
+    },
+    {
+     "name": "ask_media",
+     "doc": ""
+    },
+    {
+     "name": "ask_comfort",
+     "doc": ""
+    },
+    {
+     "name": "ask_scenes",
+     "doc": ""
+    },
+    {
+     "name": "ask_timers",
+     "doc": ""
+    },
+    {
+     "name": "ask_agenda",
+     "doc": ""
+    },
+    {
+     "name": "ask_music",
+     "doc": ""
+    },
+    {
+     "name": "ask_habits",
+     "doc": ""
+    },
+    {
+     "name": "ask_glow",
+     "doc": ""
+    },
+    {
+     "name": "ask_temperament",
+     "doc": ""
+    },
+    {
+     "name": "ask_escalate",
+     "doc": ""
+    },
+    {
+     "name": "free",
+     "doc": ""
+    },
+    {
+     "name": "counting",
+     "doc": ""
+    },
+    {
+     "name": "repeating",
+     "doc": ""
+    },
+    {
+     "name": "waiting",
+     "doc": ""
+    },
+    {
+     "name": "ready",
+     "doc": ""
+    },
+    {
+     "name": "due",
+     "doc": ""
+    },
+    {
+     "name": "full",
+     "doc": ""
+    },
+    {
+     "name": "held",
+     "doc": ""
+    },
+    {
+     "name": "held_for",
+     "doc": ""
+    },
+    {
+     "name": "held_every",
+     "doc": ""
+    },
+    {
+     "name": "cmd_timer",
+     "doc": ""
+    },
+    {
+     "name": "cmd_every",
+     "doc": ""
+    },
+    {
+     "name": "cmd_remind",
+     "doc": ""
+    },
+    {
+     "name": "cmd_timers_off",
+     "doc": ""
+    },
+    {
+     "name": "cmd_cancel",
+     "doc": ""
+    },
+    {
+     "name": "cmd_cancel_which",
+     "doc": ""
+    },
+    {
+     "name": "one_set",
+     "doc": ""
+    },
+    {
+     "name": "several_set",
+     "doc": ""
+    },
+    {
+     "name": "none_set",
+     "doc": ""
+    },
+    {
+     "name": "cmd_timers_query",
+     "doc": ""
+    },
+    {
+     "name": "clearing",
+     "doc": ""
+    },
+    {
+     "name": "done",
+     "doc": ""
+    },
+    {
+     "name": "refused",
+     "doc": ""
+    },
+    {
+     "name": "said",
+     "doc": ""
+    },
+    {
+     "name": "started",
+     "doc": ""
+    },
+    {
+     "name": "armed",
+     "doc": ""
+    },
+    {
+     "name": "rang",
+     "doc": ""
+    },
+    {
+     "name": "cancelled",
+     "doc": ""
+    },
+    {
+     "name": "kept",
+     "doc": ""
+    }
+   ],
+   "missing": {
+    "clause_doc": [],
+    "atom_doc": [
+     "light_in",
+     "unit_in",
+     "tv_in",
+     "has_unit",
+     "no_unit",
+     "home_mode",
+     "home_mood",
+     "mode_b",
+     "mood_b",
+     "swept",
+     "moodseen",
+     "occupied",
+     "empty",
+     "vacant",
+     "unsensed",
+     "someone_home",
+     "nobody_home",
+     "home_unsensed",
+     "day",
+     "night",
+     "running",
+     "stopped",
+     "heater_on",
+     "heater_off",
+     "unit_ok",
+     "unit_missing",
+     "on_b",
+     "power",
+     "entered",
+     "left_home",
+     "came_home",
+     "dawn",
+     "ask_lights",
+     "ask_air",
+     "ask_media",
+     "ask_comfort",
+     "ask_scenes",
+     "ask_timers",
+     "ask_agenda",
+     "ask_music",
+     "ask_habits",
+     "ask_glow",
+     "ask_temperament",
+     "ask_escalate",
+     "free",
+     "counting",
+     "repeating",
+     "waiting",
+     "ready",
+     "due",
+     "full",
+     "held",
+     "held_for",
+     "held_every",
+     "cmd_timer",
+     "cmd_every",
+     "cmd_remind",
+     "cmd_timers_off",
+     "cmd_cancel",
+     "cmd_cancel_which",
+     "one_set",
+     "several_set",
+     "none_set",
+     "cmd_timers_query",
+     "clearing",
+     "done",
+     "refused",
+     "said",
+     "started",
+     "armed",
+     "rang",
+     "cancelled",
+     "kept"
+    ]
+   }
+  }
+ ],
+ "ir": null
+}

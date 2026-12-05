@@ -1,0 +1,19 @@
+domains:
+  consult: false
+  records: null
+  seed: 1
+  tick: true
+scenario: dialogue-steering-observation
+v3:
+  catalog: []
+  image: /tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async
+  loaded:
+  - timers
+  - music
+  - habits
+  - temperament
+  - escalate
+  - kitchen
+  - director
+  prompt:
+  - ../go/grammar/v3-orchestrator.txt

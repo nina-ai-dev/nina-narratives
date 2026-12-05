@@ -1,0 +1,18 @@
+# metis ground-wire artifact — catalog habits v1; GENERATED, do not edit.
+N 1 0
+E 0 -1 1 repeat ; c cmd_repeat 1 ; o done(habits) 1 seeking 1
+E 0 -1 1 usual ; c cmd_usual 1 ; o done(habits) 1 seeking 1
+E 0 -1 1 replay_it[D=lights] ; c found(lights) 1 seeking 1 ; o replay(lights) 1
+E 0 -1 1 replay_it[D=air] ; c found(air) 1 seeking 1 ; o replay(air) 1
+E 0 -1 1 replay_it[D=media] ; c found(media) 1 seeking 1 ; o replay(media) 1
+E 0 -1 1 replay_it[D=comfort] ; c found(comfort) 1 seeking 1 ; o replay(comfort) 1
+E 0 -1 1 replay_it[D=scenes] ; c found(scenes) 1 seeking 1 ; o replay(scenes) 1
+E 0 -1 1 replay_it[D=timers] ; c found(timers) 1 seeking 1 ; o replay(timers) 1
+E 0 -1 1 replay_it[D=music] ; c found(music) 1 seeking 1 ; o replay(music) 1
+E 0 -1 1 replay_it[D=glow] ; c found(glow) 1 seeking 1 ; o replay(glow) 1
+E 0 -1 1 replay_once[D=agenda] ; c found(agenda) 1 seeking 1
+E 0 -1 1 replay_once[D=habits] ; c found(habits) 1 seeking 1
+E 0 -1 1 replay_once[D=temperament] ; c found(temperament) 1 seeking 1
+E 0 -1 1 replay_none ; c nothing 1 seeking 1
+I 
+S 0

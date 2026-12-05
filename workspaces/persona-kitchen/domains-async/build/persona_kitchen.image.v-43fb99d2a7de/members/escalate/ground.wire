@@ -1,0 +1,7 @@
+# metis ground-wire artifact — catalog escalate v1; GENERATED, do not edit.
+N 1 0
+E 0 -1 1 start ; c cmd_escalate(escalate) 1 ; o done(escalate) 1 ; p load(free) 1
+E 0 -1 1 busy ; c cmd_escalate(escalate) 1 ; o refused(escalate) 1 ; p load(busy) 1
+E 0 -1 1 full ; c cmd_escalate(escalate) 1 ; o refused(escalate) 1 ; p load(full) 1
+I load(free) 1
+S 0

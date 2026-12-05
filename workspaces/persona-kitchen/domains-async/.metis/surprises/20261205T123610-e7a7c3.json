@@ -1,0 +1,27 @@
+{
+ "world": {
+  "kind": "probabilistic",
+  "key": "r2.temperature",
+  "why": "an outlier reading 28.0 refused",
+  "at": 450,
+  "k": 15
+ },
+ "member": "director",
+ "trace": "traces/hot-kitchen-async-withdraw-s1-violation-world-r2.temperature-15-15",
+ "window": [
+  15,
+  15
+ ],
+ "k": 15,
+ "words": "world (probabilistic): r2.temperature an outlier reading 28.0 refused",
+ "reading": "world (probabilistic): r2.temperature an outlier reading 28.0 refused",
+ "who": "world",
+ "source": "runtime:sitl",
+ "finding": "violation",
+ "config": ".metis/traces/hot-kitchen-async-withdraw-s1-violation-world-r2.temperature-15-15/config.yaml",
+ "key": "hot-kitchen-async-withdraw-s1:violation:world-r2.temperature-15:15",
+ "id": "20261205T123610-e7a7c3",
+ "ts": "2026-12-05T12:36:10.923322+02:00",
+ "status": "open",
+ "run": "hot-kitchen-async-withdraw-s1"
+}

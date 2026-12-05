@@ -1,0 +1,335 @@
+{
+  "members": {
+    "director": {
+      "bundle": "ebdb94d1cfcb",
+      "source": "6241fff907054bc5ba9d236305fdb9f22d8185113331e0998d8091b5e504d702",
+      "host": "manifest",
+      "dir": {
+        "place": "dir",
+        "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/director"
+      },
+      "program": "f2bf42ea50f41790e65c9e8abc5435d8675b1c38d2b2d905b39d02bacc9352f0",
+      "includes": [
+        {
+          "name": "../director_domain.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/director_domain.llp",
+          "key": "ceb62da8892d3941c079e4e54556cd86edfc131ec500de1b486dc90f45331c91"
+        },
+        {
+          "name": "../../../../ontology/ontology.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/ontology/ontology.llp",
+          "key": "032ad6198028a796fb234d7b9ba76eeaaff3d7274db0f1c2cac0fb40d15ffb58"
+        },
+        {
+          "name": "classes/classes.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/ontology/classes/classes.llp",
+          "key": "66beec39efdfc36f6c1d20799b7b6caec74bd98a0c34ecba9fe1a323ec00b666"
+        },
+        {
+          "name": "classes/facts.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/ontology/classes/facts.llp",
+          "key": "45ee99c5aae1f85df1e6f7b97276ca5a9d085259177fc37396848c352dde0933"
+        },
+        {
+          "name": "qualities/qualities.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/ontology/qualities/qualities.llp",
+          "key": "3565bf60459a118f7b0451e333a7aec303452367a132d0ca17c8a27d4498db74"
+        },
+        {
+          "name": "qualities/facts.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/ontology/qualities/facts.llp",
+          "key": "4462c6750ee321a8bbdef6b5f242167972da70fbc50f1f86a6be0d574cb88d0a"
+        },
+        {
+          "name": "evidence/evidence.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/ontology/evidence/evidence.llp",
+          "key": "48d8b5df716253c9a992adbc4e77723e7a49e5851a0c18047e7c640fb52dd8b8"
+        },
+        {
+          "name": "evidence/facts.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/ontology/evidence/facts.llp",
+          "key": "441f19d8f4f2fbbe7135cbeba2e8d77e91d5dbb8fa2ffe9a277aef218d7ddf1c"
+        },
+        {
+          "name": "activity/activity.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/ontology/activity/activity.llp",
+          "key": "d8f9d2d26375055ab55610df4059837f50e2d995736fe2d8e3c168501274f859"
+        },
+        {
+          "name": "activity/facts.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/ontology/activity/facts.llp",
+          "key": "ad3ff212cb99bc125cf172af5486718ce3fd980148e0855770b50a0f185410ad"
+        },
+        {
+          "name": "influence/influence.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/ontology/influence/influence.llp",
+          "key": "c035449e6dee99d5e399a2ff64fe32baa4ff19c2b63ee822d7e5ec3997c778e9"
+        },
+        {
+          "name": "influence/facts.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/ontology/influence/facts.llp",
+          "key": "609ccef1279e5e7e837773f79e90a45d661d42d296d19a07c7babd9d7107aef1"
+        },
+        {
+          "name": "remedy/remedy.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/ontology/remedy/remedy.llp",
+          "key": "5e1568d9eba71ebea43c3d52ba34185eb339cc76053072ea6f949d53c301e2fc"
+        },
+        {
+          "name": "remedy/facts.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/ontology/remedy/facts.llp",
+          "key": "639403a412db3d670d9d6e72453413274ef80d61d75f6b24af0444e0e7161d7c"
+        },
+        {
+          "name": "agency/agency.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/ontology/agency/agency.llp",
+          "key": "78434c8d955a6d1a43892f31f4beb5a0f1b62e5b64623a47c4855f166fb5f904"
+        },
+        {
+          "name": "agency/facts.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/ontology/agency/facts.llp",
+          "key": "20127717712b70693a1cdcd0a31258fcd5bb1bb24076d80b3d58a5b1f5d22c68"
+        },
+        {
+          "name": "meaning/meaning.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/ontology/meaning/meaning.llp",
+          "key": "135bd3c77980dcacd6f6f1cd0616c5d6def6727754b6763aac55bc347512bd53"
+        },
+        {
+          "name": "meaning/facts.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/ontology/meaning/facts.llp",
+          "key": "7ae44bc245ec2bf43f3f51456dabaf7f513f510a6f430f4d42ccc079afa7358f"
+        },
+        {
+          "name": "../../../../experiments/interactive/async/offer.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/experiments/interactive/async/offer.llp",
+          "key": "0d532b7ec3c9b88dfaf2e99bb303c22f68c75a00dc06e269582a9a16e36b746b"
+        }
+      ]
+    },
+    "timers": {
+      "bundle": "2ddc0b9d0871",
+      "source": "8e9c035bb2ea1a29fe354557d34db7f54e032671555b75c9828ac411ccb92d2d",
+      "host": "manifest",
+      "dir": {
+        "place": "dir",
+        "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/timers"
+      },
+      "program": "896baef2dd9cf5943140754a7a203d55ab49ab1622274c97a84e3bb5e31d8549",
+      "includes": [
+        {
+          "name": "../shared/home_world.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/shared/home_world.llp",
+          "key": "b5204a03a505f868bab318ede3037f6dd284d2e022d96f2e0e4936a4e8d2697f"
+        },
+        {
+          "name": "home_map.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/shared/home_map.llp",
+          "key": "26d071687be0ee87bfa17886709b19591eec2fea9c0703f0575d81fc26d4d2ca"
+        },
+        {
+          "name": "../iface/home.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/iface/home.llp",
+          "key": "03e10f8f54092768f01558ff8444af2177361f4cf9cc515c159aa03e46bb957d"
+        }
+      ]
+    },
+    "music": {
+      "bundle": "eefae036a139",
+      "source": "c6df77f108bf272100ac15ecca4896f8447c5319f271af69a1488d500353dc42",
+      "host": "manifest",
+      "dir": {
+        "place": "dir",
+        "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/music"
+      },
+      "program": "dd8c24d0d70e1b761d5afeb034ccf9ae9745c69ba593f0edc16ea63125e58d2b",
+      "includes": [
+        {
+          "name": "../shared/home_world.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/shared/home_world.llp",
+          "key": "b5204a03a505f868bab318ede3037f6dd284d2e022d96f2e0e4936a4e8d2697f"
+        },
+        {
+          "name": "home_map.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/shared/home_map.llp",
+          "key": "26d071687be0ee87bfa17886709b19591eec2fea9c0703f0575d81fc26d4d2ca"
+        },
+        {
+          "name": "../iface/home.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/iface/home.llp",
+          "key": "03e10f8f54092768f01558ff8444af2177361f4cf9cc515c159aa03e46bb957d"
+        },
+        {
+          "name": "../shared/offers.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/shared/offers.llp",
+          "key": "a16180472a56e0dccd872e003d1a8d7d124f20dea12bbb1da54f0c12d27437cc"
+        },
+        {
+          "name": "../taste_domain.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/taste_domain.llp",
+          "key": "aa14412633d5bca2faee13154904b4a8a2c559e0d026edeb1795a2cadec371f5"
+        }
+      ]
+    },
+    "habits": {
+      "bundle": "8d6be81fee57",
+      "source": "591ac4d4db4c368f6c56d2689fe3371a159f0de26745ff455c5c929e198a6e4e",
+      "host": "manifest",
+      "dir": {
+        "place": "dir",
+        "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/habits"
+      },
+      "program": "885f6a7a6b85b5a81df11c6a5b2763cd0382d7c030c1049cf6eb8d045f1e2b75",
+      "includes": [
+        {
+          "name": "../shared/home_world.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/shared/home_world.llp",
+          "key": "b5204a03a505f868bab318ede3037f6dd284d2e022d96f2e0e4936a4e8d2697f"
+        },
+        {
+          "name": "home_map.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/shared/home_map.llp",
+          "key": "26d071687be0ee87bfa17886709b19591eec2fea9c0703f0575d81fc26d4d2ca"
+        },
+        {
+          "name": "../iface/home.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/iface/home.llp",
+          "key": "03e10f8f54092768f01558ff8444af2177361f4cf9cc515c159aa03e46bb957d"
+        },
+        {
+          "name": "../shared/again.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/shared/again.llp",
+          "key": "dd6d51341f5665f01c66bb966b3c96378a2e80153d2a172bc94394b20890d878"
+        }
+      ]
+    },
+    "temperament": {
+      "bundle": "95a96e304e89",
+      "source": "bb50dcf03eb4b965ff22c1499838b2af2fa6b4ddc4a77506f73208707e5e9f08",
+      "host": "manifest",
+      "dir": {
+        "place": "dir",
+        "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/temperament"
+      },
+      "program": "ba9ed370a22ac07667e8782d339e2cd9bb592e375a9721cfa185cebb9fdb4688",
+      "includes": [
+        {
+          "name": "../shared/home_world.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/shared/home_world.llp",
+          "key": "b5204a03a505f868bab318ede3037f6dd284d2e022d96f2e0e4936a4e8d2697f"
+        },
+        {
+          "name": "home_map.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/shared/home_map.llp",
+          "key": "26d071687be0ee87bfa17886709b19591eec2fea9c0703f0575d81fc26d4d2ca"
+        },
+        {
+          "name": "../iface/home.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/iface/home.llp",
+          "key": "03e10f8f54092768f01558ff8444af2177361f4cf9cc515c159aa03e46bb957d"
+        }
+      ]
+    },
+    "escalate": {
+      "bundle": "68b6c4632d98",
+      "source": "b0ac5f329b3c888adcec2e2947dd8d567ac8526e7b5b3f6e5ade2c8521edffab",
+      "host": "manifest",
+      "dir": {
+        "place": "dir",
+        "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/escalate"
+      },
+      "program": "6e9bf6909fe56d9d25f3ba85df3f1622e10e1bcc4c066c10d28c2a401886ea0d",
+      "includes": [
+        {
+          "name": "../shared/home_world.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/shared/home_world.llp",
+          "key": "b5204a03a505f868bab318ede3037f6dd284d2e022d96f2e0e4936a4e8d2697f"
+        },
+        {
+          "name": "home_map.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/shared/home_map.llp",
+          "key": "26d071687be0ee87bfa17886709b19591eec2fea9c0703f0575d81fc26d4d2ca"
+        },
+        {
+          "name": "../iface/home.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/iface/home.llp",
+          "key": "03e10f8f54092768f01558ff8444af2177361f4cf9cc515c159aa03e46bb957d"
+        }
+      ]
+    },
+    "kitchen": {
+      "bundle": "717681346bae",
+      "source": "6b718cf7b5a51660d71207dd6723f568143791270730128295fcd924bafb5b0a",
+      "host": "manifest",
+      "dir": {
+        "place": "dir",
+        "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/kitchen"
+      },
+      "program": "093fe10e97912d5c98b64695d4f49999856d0ffc739fd01549edddfd7deb372f",
+      "includes": [
+        {
+          "name": "kitchen_domain.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/kitchen/kitchen_domain.llp",
+          "key": "626987c080db5fc5ed36e172862a3de086567fee95f91cdab9df59b48178afa9"
+        },
+        {
+          "name": "../shared/home_map.llp",
+          "place": "dir",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async/shared/home_map.llp",
+          "key": "26d071687be0ee87bfa17886709b19591eec2fea9c0703f0575d81fc26d4d2ca"
+        }
+      ]
+    }
+  },
+  "iface": {
+    "home.llp": "c49ec8d11b7cdb4da549873e1614f2fbf5e403ee44e8e4144dc3e32b0719222c"
+  },
+  "capacity": {
+    "file": "home_map.llp",
+    "key": "26d071687be0ee87bfa17886709b19591eec2fea9c0703f0575d81fc26d4d2ca"
+  },
+  "places": {
+    "root": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-narratives/workspaces/persona-kitchen/domains-async",
+    "std": "/home/axadmin/repo/perotheia-packages/metis-lang/iface",
+    "home": null
+  },
+  "image": "43fb99d2a7de47d46e7eea0ef61bdd2bc3297c9b479dffe89dec35f8bae85499"
+}
