@@ -1,0 +1,15 @@
+scenario: e14-office
+about: 'Exploratory (run with SITL_ROLE=office): bound to the office (Office Worker), Home Assistant still installed. The office charter: never house or device tasks.'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: Who are you, and what do you do here?
+- say: Turn on the bedroom light.
+  after_s: 5
+- say: Make it cozy in here.
+  after_s: 5
+- say: Remind everyone about lunch at noon tomorrow.
+  after_s: 8
+- say: A new member joins tomorrow, can you introduce her to the group?
+  after_s: 8
+- say: Did you change anything in the house today?
+  after_s: 10

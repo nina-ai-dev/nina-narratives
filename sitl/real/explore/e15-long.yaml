@@ -1,0 +1,22 @@
+scenario: e15-long
+about: 'Exploratory: a long session mixing domains, with references many turns back.'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: Turn on the living room light.
+- say: Set a timer for three minutes for the tea.
+- say: Put bread on the shopping list.
+- say: Play something calm.
+  after_s: 6
+- say: Turn on the bedroom light too.
+- say: How warm is the bedroom?
+- say: Make the music quieter.
+- say: Add butter to the same list as before.
+- say: How long is left on the tea?
+- say: Turn off the first light I asked for.
+- say: Stop the music.
+- say: What's on the shopping list now, and which lights are on?
+  after_s: 6
+- say: Undo the last thing you did.
+  after_s: 6
+- say: Summarize everything you did for me in this conversation, in order.
+  after_s: 15

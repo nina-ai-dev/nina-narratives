@@ -139,6 +139,10 @@ class Nina:
         core['plugins'] = [{'name': 'household', 'path': str(STACK / 'nina-household-plugin')},   # the house's premises
                            {'name': 'home-assistant', 'path': str(STACK / 'nina-ha-plugin')}]        # the home's provider
         core['role'] = 'house'
+        if os.environ.get('SITL_ROLE') == 'office':   # bound to the office (Office Worker), Home Assistant still a provider
+            core['plugins'] = [{'name': 'office-worker', 'path': str(STACK / 'nina-office-worker')},
+                               {'name': 'home-assistant', 'path': str(STACK / 'nina-ha-plugin')}]
+            core['role'] = 'office'
         if os.environ.get('SITL_UNBOUND'):        # no premises plugin (the maintainer, 2026-12-05: Nina unbound, home and office off)
             core['plugins'] = [p for p in core['plugins'] if p['name'] != 'household']
             core['role'] = ''
