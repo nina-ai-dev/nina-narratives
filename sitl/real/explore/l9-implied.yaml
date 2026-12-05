@@ -1,0 +1,10 @@
+scenario: l9-implied
+about: 'L9 check, implied wish: a deed from a hint must be told back as her proposal, not as the person asking.'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: It feels a bit stuffy in the bedroom.
+  after_s: 8
+- say: Hmm.
+  after_s: 6
+- say: What did you just do, and why?
+  after_s: 20

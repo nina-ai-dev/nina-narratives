@@ -1,0 +1,14 @@
+scenario: l9-attribution
+about: 'L9 check: the account says who proposed what; a question is not told back as a request; a real request is.'
+world_map: ../../../workspaces/home/world/home.map.json
+turns:
+- say: Is the bedroom ventilation running?
+  after_s: 6
+- say: Is it possible to turn on the fan?
+  after_s: 6
+- say: The bedroom one.
+  after_s: 8
+- say: What did you do in the last two minutes, and why?
+  after_s: 15
+- say: Why is the bedroom ventilation running?
+  after_s: 15
