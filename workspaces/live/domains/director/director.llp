@@ -1,8 +1,7 @@
 % director — Nina's one director (the redesign's W4, notes/step3-cognition-live.md): the devices' cards and the
 % cognition's members under one planner, attention. A person's goal to a card arrives as its ask_<pkg> kind (the
 % runtime's intent route); the cognition's offers (reminder_offer, topic_offer) go to the planner; the receipt of an
-% utterance (uttered) to the commitments. The scenes no longer route through a planner: they conclude the home's mode
-% into the world, which every package reads as a level (W3).
+% utterance (uttered) to the commitments. Scene mode goes to the world, and the lighting scope goes to its card.
 catalog director 1.
 provenance text "the one director: the person's goals to the cards, the cognition's offers to attention" "2026-11-28".
 include "../director_domain.llp".
@@ -10,7 +9,7 @@ include "../capacity.llp".
 % level 1 of her ontology (ontology/): what there is, what does what to what, who may do what. Its rules run in the
 % director's act stage; its questions and readings come from the semantic world.
 include "../../../../ontology/ontology.llp".
-type kind {ask_lights ask_air ask_media ask_comfort ask_scenes ask_timers ask_agenda ask_music ask_habits ask_glow ask_temperament ask_escalate reminder_offer uttered topic_offer}.
+type kind {ask_lights ask_air ask_media ask_comfort ask_scenes ask_timers ask_agenda ask_music ask_habits ask_glow ask_temperament ask_escalate reminder_offer uttered topic_offer scene_light_scope apply_light_scope}.
 planner(attention).
 specialist(lights).
 specialist(air).
@@ -31,6 +30,8 @@ specialist(curiosity).
 specialist(self_model).
 specialist(persona).
 handles(lights, ask_lights).
+handles(lights, apply_light_scope).
+rename(scene_light_scope, apply_light_scope, apply_light_scope).
 handles(air, ask_air).
 handles(media, ask_media).
 handles(comfort, ask_comfort).
@@ -77,6 +78,8 @@ pred changed(domain) : dir.
 pred tick_s(domain) : dir.
 pred age_of(domain,age) : dir.
 stage act {
+  %% The lighting card takes the scene's scope.
+  forward_light_scope [dyn] : seen(scene_light_scope) -o forward(lights, apply_light_scope).
   %% The status of {D} changed on this boundary.
   status_reset [dyn] : changed(D) * age_of(D,A) -o age_of(D,a0).
   %% The status of {D} held for another boundary.
