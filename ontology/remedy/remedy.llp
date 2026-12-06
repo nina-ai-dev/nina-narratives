@@ -75,6 +75,9 @@ stage act {
   %% {Q} is {L}, and that is bad for the {C}.
   risk_why [dyn] : $why(Q, L) * at(C, here) * minding(C, Q, L) * guarding(E, C) * applying(E, C)
     -o idea(E, C) * because(C, Q, L) * at_risk(C, Q, L).
+  % ── a goal not reached, with nothing to explain: the function that drives the quality there ──
+  %% {Q} is wanted {M} here: a {K} drives it there.
+  reach [dyn] : below(Q, M) * within(K, function) * pushing(K, Q, M) * applying(begin, K) -o idea(begin, K) * because(K, Q, M).
   %% The {C} must not be left like this: a person must hear of it.
   warn [dyn] : at_risk(C, Q, L) * minding(C, Q, L) * within(C, J) * grave(J, Q, L) -o alert(C, Q, L).
 }

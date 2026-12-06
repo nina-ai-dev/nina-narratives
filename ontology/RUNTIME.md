@@ -18,6 +18,7 @@ Python and is the reference; where this text and that script differ, the script 
 | `noted(deed, class)` | edge | the host, when the deed HAPPENED: `Done(confirmed)`, or for a device `Confirmed` | a call's outcome says only that a command was sent; for a device the reading that confirms it is what happened (nina-lead, step 1: a unit that never starts must not be remembered as going on) |
 | `became(quality, sphere, level)` | edge | the semantic world | a level port crossing a threshold (comfort's damp, chill and heat; presence) |
 | `level_is(quality, sphere, level)` | reading | the semantic world | the same ports' current level; `outside` from the weather feed or an outdoor sensor |
+| `wanted(quality, sphere, level)` | goal | the semantic world | what somebody set for a place (a setpoint: a room warm, the light no more than fair), as a level; the world keeps the degree, who set it and when. Not fed yet (ontology-alignment step 1: the world has no goal variable) |
 | `at(class, sphere)` | reading | the semantic world | its register of what goes on (1.3) |
 | `joined(class, class, sphere)` | edge | the semantic world | an occurrence begins where another goes on |
 | `ahead(class, sphere)`, `coming(class)` | edge, reading | the semantic world | the calendar and the forecast, within a lead time |

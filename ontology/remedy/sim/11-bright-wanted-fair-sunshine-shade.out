@@ -1,0 +1,7 @@
+because(sunshine,light,high) 1
+cause(light,high,sunshine,outside) 1
+idea(begin,shading) 1
+want(ease,light,high,sunshine,outside) 1
+want(shut_out,light,high,sunshine,outside) 1
+wanted(light,here,fair) 1
+why(light,high) 1

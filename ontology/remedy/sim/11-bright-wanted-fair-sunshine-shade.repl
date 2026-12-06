@@ -1,0 +1,6 @@
+% No more than fair light is wanted here and it has become bright, with sunshine outside: shade.
+assert wanted(light,here,fair)
+assert became(light,here,high)
+assert at(sunshine,outside)
+run 40
+state

@@ -1,0 +1,5 @@
+% NOTHING: bright is wanted here and it has become bright.
+assert wanted(light,here,high)
+assert became(light,here,high)
+run 40
+state
