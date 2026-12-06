@@ -7,4 +7,5 @@ host: nina_world.host:routines   # the runtime's world host (interfaces/README.m
 intent: {spec: intent.yaml}
 clock: {beats: 1, period: 1}
 records: records/
+shared: {ask_routines: in}   # the home composition: the person's intent to the card (iface/home.llp)
 commands: [propose, arm, disarm, revise, retire, run_now, start, start_full, test_unmet, step, step_refused, step_yielded, step_unseen, wait, resume, finish, stop_running, stop_waiting, restore]

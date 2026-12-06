@@ -11,4 +11,5 @@ repeatable(music).
 repeatable(glow).
 once(agenda).
 once(habits).
+once(routines).        % a routine is kept or run by its name, never "again"
 once(temperament).     % a moment of the conversation is not repeated

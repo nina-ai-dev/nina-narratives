@@ -12,6 +12,8 @@ catalog routines 1.
 provenance text "routines: what she does by herself when its moment comes, each step asked of its card" "2026-12-06".
 layers (dyn fallback).
 stages (serve).
+include "../shared/home_world.llp".
+include "../iface/home.llp".
 namespace routine_state produce (dyn fallback).
 
 type run {r1 r2 r3 r4 r5 r6 r7 r8}.

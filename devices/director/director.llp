@@ -9,8 +9,8 @@ include "../director_domain.llp".
 % in the director's act stage; its questions and readings come from the semantic world.
 include "../../ontology/ontology.llp".
 
-type domain {lights air media comfort scenes timers agenda music habits glow temperament escalate}.
-type kind {ask_lights ask_air ask_media ask_comfort ask_scenes ask_timers ask_agenda ask_music ask_habits ask_glow ask_temperament ask_escalate scene_light_scope apply_light_scope}.
+type domain {lights air media comfort scenes timers agenda music habits glow temperament escalate routines}.
+type kind {ask_lights ask_air ask_media ask_comfort ask_scenes ask_timers ask_agenda ask_music ask_habits ask_glow ask_temperament ask_escalate ask_routines scene_light_scope apply_light_scope}.
 
 specialist(lights).
 specialist(air).
@@ -23,6 +23,7 @@ specialist(habits).
 specialist(glow).
 specialist(temperament).
 specialist(escalate).
+specialist(routines).
 planner(scenes).
 % the person's intents, one kind per card (iface/home.llp): the director wakes and forwards them; its
 % attention is then the card the person last spoke to.
@@ -40,6 +41,7 @@ handles(habits, ask_habits).
 handles(glow, ask_glow).
 handles(temperament, ask_temperament).
 handles(escalate, ask_escalate).
+handles(routines, ask_routines).
 
 stage act {
   %% The lighting card takes the scene's scope.
@@ -60,3 +62,4 @@ stage act {
 #init inactive(glow) 1
 #init inactive(temperament) 1
 #init inactive(escalate) 1
+#init inactive(routines) 1
