@@ -44,6 +44,8 @@ stage act {
   own_lasting [dyn] : idea(D, K) * allowed(nina, D) * lastingly(D, K) -o propose(D, K) * review_lasting(nina, D, K).
   %% I weigh {D} for a {K}: the owner asked or there is a check (B01-C06).
   weigh_lasting [dyn] : review_lasting(R, D, K) * reviewable(R, D, K) -o weigh(D, K).
+  %% I weigh {D} for a {K}: the person said yes to it when the routine was kept.
+  weigh_standing [dyn] : review_lasting(standing, D, K) * lastingly(D, K) * $consented(D, K) -o weigh(D, K).
   %% I can weigh {D} for a {K} after receiving approval (V02-C12-S5).
   weigh_consented [dyn] : review_lasting(R, D, K) * allowed(R, D) * lastingly(D, K) * $office_consent * $consented(D, K) -o weigh(D, K).
   %% The people concerned have approved the request to {D} a {K} (V02-C12-S5).

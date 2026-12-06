@@ -1,0 +1,31 @@
+# The routines in Nina's ontology's terms (ontology/PORTING.md). A routine is an automation_definition (a plan).
+# Reading one back is no deed (PROPOSE, CHANGE: nothing is kept until the yes). Keeping one arms it; turning it off
+# disarms it; running it now arms it for one run: all mild, taken back at a word. Forgetting one is lasting. Each of
+# a routine's steps is still asked of its own card when its moment comes, as role standing: a mild deed goes, a
+# lasting one only on the consent the person gave when the routine was kept (agency.llp, weigh_standing).
+plugin: routines
+domain: routines
+ontology: nina_ontology 2
+
+concepts:
+  routine: {match: exact, class: automation_definition, labels: {en: {pref: routine, alt: [automation]}, ro: {pref: rutină}}}
+
+offers:
+  KEEP:   {deed: arm, class: automation_definition}
+  OFF:    {deed: disarm, class: automation_definition}
+  FORGET: {deed: retire, class: automation_definition}
+  RUN:    {deed: begin, class: automation_definition}   # one run, now: mild; each step is still asked of its card
+
+own:
+  PROPOSE: {effects: state}   # read back only: nothing is kept
+  CHANGE:  {effects: state}   # read back only: the yes (KEEP) revises it
+  LIST:    {effects: state}
+  SHOW:    {effects: state}
+
+reports:
+  started: {frame: [run]}
+  skipped: {frame: [run]}
+  finished: {frame: [run]}
+  halted: {frame: [run]}
+  kept: {frame: [run]}
+noted: {}

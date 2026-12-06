@@ -107,6 +107,7 @@ role:
   guest: {iri: "https://schema.org/Role", match: broad}
   nina: {nina_only: "Nina's policy role when she acts on an idea or a retained request."}
   service: {iri: "https://schema.org/Role", match: broad}
+  standing: {nina_only: "A step of a routine the person asked her to keep: it asks when its moment comes, on that yes."}
 match:
   exact: {iri: "http://www.w3.org/2004/02/skos/core#exactMatch", match: exact}
   broad: {iri: "http://www.w3.org/2004/02/skos/core#broadMatch", match: exact}

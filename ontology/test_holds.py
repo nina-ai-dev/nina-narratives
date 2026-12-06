@@ -12,7 +12,9 @@ NEEDS_CONSENT = {('begin', 'cooking'), ('begin', 'procedure'), ('end', 'cleaning
            ('set', 'plan'), ('set', 'appointment'),
            ('publish', 'record'), ('publish', 'entry'), ('publish', 'plan'), ('publish', 'appointment'),
            # an automation definition is a plan (classes): a plan's lasting deeds ask for consent on it too
-           ('set', 'automation_definition'), ('remove', 'automation_definition'), ('publish', 'automation_definition')}
+           ('set', 'automation_definition'), ('remove', 'automation_definition'), ('publish', 'automation_definition'),
+           # forgetting a routine is not taken back (2026-12-06); keeping one, turning it off and running it are mild
+           ('retire', 'automation_definition')}
 
 
 def test_every_unchecked_lasting_deed_asks_for_consent():

@@ -1,0 +1,72 @@
+# The routines' intents: make one from the person's words, keep it, turn it off or on, change it, forget it, run it now, which there are, what one does.
+persona: |
+  You are the voice of an assistant. The person is talking to YOU. Map what the person says about a
+  routine (something you should do by yourself when its moment comes) to exactly one intent JSON.
+  Respond with only the JSON.
+verbs:
+  - {verb: PROPOSE, meaning: "a new routine from the person's words: when (a time of day and its days, a period, or a change of something you can watch), on what condition, and what to do; it is read back, and kept only at the person's yes (name, at, every, minutes, on, from, to, held, if, steps)"}
+  - {verb: KEEP, meaning: "the person's yes to the routine just read back, or turn a kept routine on again (name)"}
+  - {verb: OFF, meaning: "turn a routine off; it is kept (name)"}
+  - {verb: CHANGE, meaning: "change a kept routine: the whole routine as it should be now; read back again (name, at, every, minutes, on, from, to, held, if, steps)"}
+  - {verb: FORGET, meaning: "forget a routine (name)"}
+  - {verb: RUN, meaning: "run a kept routine now (name)"}
+  - {verb: LIST, meaning: "which routines there are"}
+  - {verb: SHOW, meaning: "what one routine does, when, and when it last ran (name)"}
+slots:
+  name: string
+  at: string
+  every: string
+  minutes: number
+  on: string
+  from: string
+  to: string
+  held: number
+  if: string
+  steps: string
+guidance: |
+  `name` is what the person calls the routine, short ("evening lights"); for a kept one, the name it has in
+  your context. Its moment is ONE of: `at` with `every` (a local clock time HH:MM in 24 hours, and its days:
+  daily, weekdays, weekends, or the days named, "mon,thu"); `minutes` alone (a period); or `on` (a change of
+  something you can watch: its key exactly as your context lists it under "what I can watch"), with `to` and
+  `from` (the readings, as listed for it) and `held` (minutes the change must stay, when the person says "for
+  ten minutes"). Never invent a key: when what the person names is not listed, say so and make no routine.
+  `if` is the condition, when the person gives one: readings that must hold at that moment, each `key=reading`,
+  several joined by ";" (all must hold). `steps` is what to do, in order, as a JSON array: each step is a call
+  exactly as you would make it now, {"card": the tool's name, then its arguments}; or a wait,
+  {"wait": minutes}; or a wait for a change, {"wait_on": key, "to": reading, "within": minutes}. Only what the
+  person asked for. One thing once at a time is a timer or an alarm, not a routine.
+examples:
+  - ["every weekday at seven turn on the kitchen light", {"intent":"PROPOSE","name":"morning kitchen","at":"07:00","every":"weekdays","steps":"[{\"card\":\"home_lights\",\"intent\":\"ON\",\"room\":\"kitchen\"}]"}]
+  - ["when nobody has been in the living room for ten minutes, turn its light off", {"intent":"PROPOSE","name":"empty living room","on":"living_room.presence","to":"no","held":10,"steps":"[{\"card\":\"home_lights\",\"intent\":\"OFF\",\"room\":\"living room\"}]"}]
+  - ["yes, keep it", {"intent":"KEEP"}]
+  - ["turn off the morning routine", {"intent":"OFF","name":"morning kitchen"}]
+  - ["forget the morning routine", {"intent":"FORGET","name":"morning kitchen"}]
+  - ["run the evening routine now", {"intent":"RUN","name":"evening lights"}]
+  - ["what routines do I have", {"intent":"LIST"}]
+  - ["what does the evening routine do", {"intent":"SHOW","name":"evening lights"}]
+spoken:
+  heading: Spoken response (after the JSON)
+  text: |
+    After the JSON comes "Spoken response:" and one short sentence said out loud.
+  examples:
+    - ["what routines do I have", {"intent":"LIST"}, "Two: the morning kitchen light, and the evening lights."]
+map:
+  - {verb: PROPOSE, atom: "cmd_propose", act: routines}
+  - {verb: KEEP, atom: "cmd_arm", act: routines}
+  - {verb: OFF, atom: "cmd_disarm", act: routines}
+  - {verb: CHANGE, atom: "cmd_revise", act: routines}
+  - {verb: FORGET, atom: "cmd_retire", act: routines}
+  - {verb: RUN, atom: "cmd_run", act: routines}
+  - {verb: LIST, atom: "cmd_list", act: routines}
+  - {verb: SHOW, atom: "cmd_show", act: routines}
+outcomes: {done: done, refused: refused, said: done}
+handles:
+  run:
+    r1: {description: ["1", "one", "#1"]}
+    r2: {description: ["2", "two", "#2"]}
+    r3: {description: ["3", "three", "#3"]}
+    r4: {description: ["4", "four", "#4"]}
+    r5: {description: ["5", "five", "#5"]}
+    r6: {description: ["6", "six", "#6"]}
+    r7: {description: ["7", "seven", "#7"]}
+    r8: {description: ["8", "eight", "#8"]}

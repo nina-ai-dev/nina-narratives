@@ -1,0 +1,44 @@
+# The routines and Nina's ontology together (ontology/joint.py says what a step is). What is expected is from the rules.
+# One slot is left free, so that which run is taken is no choice. Keeping one, turning it off and running it now are mild
+# (taken back at a word); forgetting one is lasting. A guest, a service, her own idea and a routine's step may none of them.
+steps:
+  - {say: "only one slot is free", world: ["-free(r2)", "-free(r3)", "-free(r4)", "-free(r5)", "-free(r6)", "-free(r7)", "-free(r8)"]}
+  - {say: "which routines there are is a question: she is not asked", ask: LIST, as: guest, slots: {}, answer: own, rule: list, ends: done, going: {}}
+  - {say: "a proposal that names what is here is read back: no deed, nothing kept", world: [+sound]}
+  - {say: "read back", ask: PROPOSE, as: owner, slots: {}, answer: own, rule: propose, ends: done, going: {}}
+  - {say: "one that names something that is not here", world: [-sound, +unsound]}
+  - {say: "is refused, with its reason", ask: PROPOSE, as: owner, slots: {}, answer: own, rule: propose_unsound, ends: refused, going: {}}
+  - {say: "a routine's moment comes", world: [-unsound, +moment]}
+  - {say: "it starts, with no request", beat: true, rule: "start[R=r1]", going: {}}
+  - {say: "a step's card answered done", world: ["+step_ok(r1)"]}
+  - {say: "the step is told", beat: true, rule: "step[R=r1]", going: {}}
+  - {say: "the next step's card refused", world: ["+step_no(r1)"]}
+  - {say: "that is told, and the run goes on", beat: true, rule: "step_refused[R=r1]", going: {}}
+  - {say: "a person had just set the next by hand", world: ["+step_hand(r1)"]}
+  - {say: "the routine leaves it alone", beat: true, rule: "step_yielded[R=r1]", going: {}}
+  - {say: "the next step is a wait", world: ["+pause(r1)"]}
+  - {say: "it waits", beat: true, rule: "wait[R=r1]", going: {}}
+  - {say: "another routine's moment comes while no slot is free: the host says so", world: [+full, +moment]}
+  - {say: "it does not start, and that is told", beat: true, rule: start_full, going: {}}
+  - {say: "the wait is over", world: [-full, "+wake(r1)"]}
+  - {say: "it goes on", beat: true, rule: "resume[R=r1]", going: {}}
+  - {say: "no step is left", world: ["+finish(r1)"]}
+  - {say: "it is finished, and its slot is free", beat: true, rule: "finish[R=r1]", going: {}}
+  - {say: "a moment whose test does not hold", world: [+moment]}
+  - {say: "it starts", beat: true, rule: "start[R=r1]", going: {}}
+  - {say: "the host read the world: the test did not hold", world: ["+unmet(r1)"]}
+  - {say: "it does not go on", beat: true, rule: "test_unmet[R=r1]", going: {}}
+  - {say: "after a restart the host has a run that was waiting", world: ["+held(r1)"]}
+  - {say: "it carries on", beat: true, rule: "restore[R=r1]", going: {}}
+  - {say: "its routine is turned off while it waits", world: ["+stop(r1)"]}
+  - {say: "the run is stopped", beat: true, rule: "stop_waiting[R=r1]", going: {}}
+  - {say: "a wake for a run that is over", world: ["+wake(r1)"]}
+  - {say: "is dropped", beat: true, rule: "resume_gone[R=r1]", going: {}}
+  # the deeds on a definition: not marked mild or lasting in the agency yet, so no one is let through (the policy is not made)
+  - {say: "the routine named is one she keeps", world: [+known]}
+  - {say: "the owner's yes keeps one: mild, it is turned off at a word", ask: KEEP, as: owner, slots: {}, answer: go, rule: arm, ends: done, going: {}}
+  - {say: "a guest may not keep one; the routines are never asked", ask: KEEP, as: guest, slots: {}, answer: turned_away, rule: none, ends: none, going: {}}
+  - {say: "nor may a routine's own step keep, or forget, a routine", ask: FORGET, as: standing, slots: {}, answer: turned_away, rule: none, ends: none, going: {}}
+  - {say: "turning one off", ask: OFF, as: owner, slots: {}, answer: go, rule: disarm, ends: done, going: {}}
+  - {say: "forgetting one is not taken back: weighed first, then done at the owner's word", ask: FORGET, as: owner, slots: {}, answer: held, rule: retire, ends: done, going: {}}
+  - {say: "running one now", ask: RUN, as: owner, slots: {}, answer: go, rule: "run_now[R=r1]", ends: done, going: {}}
