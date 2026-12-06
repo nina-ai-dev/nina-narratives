@@ -1,0 +1,5 @@
+% a lost reply: the light is asked again: it settles, so it is a request like the first
+assert resent(begin,lighting)
+assert asker(owner)
+run 40
+state

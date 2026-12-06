@@ -1,0 +1,6 @@
+% the owner asks whether the music is on: the deed its words name is left
+assert mentioned(begin,music)
+assert saying(question)
+assert asker(owner)
+run 40
+state

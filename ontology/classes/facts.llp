@@ -10,8 +10,9 @@ type class {thing
   rest sleep
   play music viewing
   bathing task
-  airing heating cooling dehumidifying lighting shading timer scene mood
-  weather rain sunshine frost heatwave storm}.
+  airing heating cooling dehumidifying lighting shading timer scene mood climate
+  weather rain sunshine frost heatwave storm
+  hazard smoke leak gas}.
 % upper
 is_a(agent, thing). is_a(place, thing). is_a(object, thing). is_a(occurrence, thing).
 is_a(person, agent). is_a(group, agent). is_a(service, agent).
@@ -43,6 +44,13 @@ is_a(scene, function).          % the home's mode as a whole: night, away, home
 % the mood is not a mode: guests may change it, and not the mode (the user, 2026-12-01). Not under scene, or an offer
 % to set the scene would also be one to set the mood
 is_a(mood, function). disjoint(mood, scene).
+% a place kept to what somebody wants of its air (a goal: qualities wanted). To set it is to state the goal; to end
+% it, to take the goal back. Not a device's function: whatever drives the quality there serves it
+is_a(climate, function). disjoint(climate, scene). disjoint(climate, mood).
 is_a(weather, phenomenon).
 is_a(rain, weather). is_a(sunshine, weather). is_a(frost, weather). is_a(heatwave, weather). is_a(storm, weather).
+% harm that happens by itself (a detector's word for it): nothing of hers stops it, and a person must hear of it.
+% She is no alarm: what must not fail has its own (as the common assistants say of their automations)
+is_a(hazard, phenomenon). disjoint(hazard, weather).
+is_a(smoke, hazard). is_a(leak, hazard). is_a(gas, hazard).
 disjoint(procedure, rest). disjoint(rest, play). disjoint(rest, gathering).

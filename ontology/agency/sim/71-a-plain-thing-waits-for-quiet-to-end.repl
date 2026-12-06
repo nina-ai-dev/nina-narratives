@@ -1,0 +1,5 @@
+% a timer's result while quiet was asked: kept for later
+assert telling(plain,timer)
+assert quiet
+run 40
+state

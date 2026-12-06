@@ -1,0 +1,4 @@
+% NOTHING: it begins to rain outside: no harm, nothing to tell
+assert arose(rain,outside)
+run 40
+state

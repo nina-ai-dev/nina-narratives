@@ -1,0 +1,4 @@
+% a leak in the next room, no quiet: said now
+assert arose(leak,beside)
+run 40
+state

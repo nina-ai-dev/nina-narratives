@@ -1,0 +1,6 @@
+% would you turn the music up, if I asked: left
+assert mentioned(raise,music)
+assert saying(supposition)
+assert asker(owner)
+run 40
+state

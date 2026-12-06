@@ -1,0 +1,5 @@
+% a guest: the airing on boost for an hour: to set is not a guest's, for a while or not
+assert lent(set,airing)
+assert asker(guest)
+run 40
+state

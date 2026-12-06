@@ -1,0 +1,5 @@
+% the airing on boost for an hour: set, and what it was before is owed
+assert lent(set,airing)
+assert asker(owner)
+run 40
+state

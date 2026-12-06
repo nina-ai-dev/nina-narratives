@@ -49,6 +49,11 @@ class:
   timer: {iri: "http://www.w3.org/2006/time#ProperInterval", match: related}
   scene: {nina_only: "A named operating mode for this household across its device packages."}
   mood: {iri: "http://www.w3.org/2004/02/skos/core#ConceptScheme", match: related}
+  climate: {iri: "https://brickschema.org/schema/Brick#Setpoint", match: related}
+  hazard: {iri: "https://brickschema.org/schema/Brick#Alarm", match: related}
+  smoke: {iri: "https://brickschema.org/schema/Brick#Smoke_Detection_Alarm", match: related}
+  leak: {iri: "https://brickschema.org/schema/Brick#Leak_Alarm", match: related}
+  gas: {iri: "https://brickschema.org/schema/Brick#CO_Sensor", match: related}
   weather: {iri: "http://www.wikidata.org/entity/Q11663", match: close}
   rain: {iri: "http://www.wikidata.org/entity/Q7925", match: exact}
   sunshine: {iri: "http://www.wikidata.org/entity/Q193788", match: close}
@@ -84,6 +89,7 @@ deed:
   open: {iri: "https://saref.etsi.org/core/Command", match: related}
   shut: {iri: "https://saref.etsi.org/core/Command", match: related}
   publish: {iri: "https://schema.org/ShareAction", match: close}
+  tell: {iri: "https://schema.org/InformAction", match: close}
   invite: {iri: "https://schema.org/InviteAction", match: exact}
   install: {iri: "https://schema.org/InstallAction", match: related}
   revise: {iri: "https://schema.org/UpdateAction", match: close}
@@ -108,6 +114,17 @@ role:
   nina: {nina_only: "Nina's policy role when she acts on an idea or a retained request."}
   service: {iri: "https://schema.org/Role", match: broad}
   standing: {nina_only: "A step of a routine the person asked her to keep: it asks when its moment comes, on that yes."}
+force:
+  request: {nina_only: "The person's turn asks for the deed (a directive)."}
+  question: {nina_only: "The person's turn asks about it; it is answered in words."}
+  supposition: {nina_only: "The person's turn asks what would happen, not for it to happen."}
+  condition: {nina_only: "The person's turn makes the deed depend on something not known yet."}
+  withdrawal: {nina_only: "The person's turn takes the deed back."}
+  report: {nina_only: "The person's turn tells what somebody else said or wrote."}
+  farewell: {nina_only: "The person's turn only ends the conversation."}
+urgency:
+  urgent: {nina_only: "What she has to tell cannot wait: said at once, whoever asked for quiet."}
+  plain: {nina_only: "What she has to tell can wait while quiet is asked."}
 match:
   exact: {iri: "http://www.w3.org/2004/02/skos/core#exactMatch", match: exact}
   broad: {iri: "http://www.w3.org/2004/02/skos/core#broadMatch", match: exact}
@@ -119,3 +136,10 @@ relation:
   coming: {iri: "http://www.w3.org/2006/time#hasBeginning", match: related}
   over_for: {iri: "http://www.w3.org/2006/time#hasEnd", match: related}
   noted: {iri: "http://www.w3.org/ns/prov#wasGeneratedBy", match: related}
+  wanted: {iri: "https://brickschema.org/schema/Brick#Setpoint", match: close}
+  settles: {iri: "https://www.w3.org/2019/wot/td#isIdempotent", match: close}
+  consented: {iri: "https://w3id.org/dpv#ConsentGiven", match: close}
+  lapsed: {iri: "https://w3id.org/dpv#ConsentExpired", match: close}
+  revoked: {iri: "https://w3id.org/dpv#ConsentWithdrawn", match: close}
+  piles: {iri: "https://www.w3.org/2019/wot/td#isIdempotent", match: related}
+  undoes: {iri: "https://schema.org/UndoAction", match: related}

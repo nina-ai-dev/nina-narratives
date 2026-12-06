@@ -1,0 +1,6 @@
+% Warm is wanted here and it has become cold, with frost outside: the goal makes it a question; heat or shut, as when cold is amiss by itself (04).
+assert wanted(temperature,here,high)
+assert became(temperature,here,low)
+assert at(frost,outside)
+run 40
+state

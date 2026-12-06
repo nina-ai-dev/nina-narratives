@@ -1,0 +1,5 @@
+% Warm is wanted here and it is only fair: nothing to explain; the function that drives it there.
+assert wanted(temperature,here,high)
+assert became(temperature,here,fair)
+run 40
+state

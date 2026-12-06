@@ -1,0 +1,5 @@
+% a guest: tell Ana dinner is ready
+assert asked(tell,person)
+assert asker(guest)
+run 40
+state

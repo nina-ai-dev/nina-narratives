@@ -1,0 +1,5 @@
+% invite Ana for an hour: an invitation is not taken back
+assert lent(invite,person)
+assert asker(owner)
+run 40
+state

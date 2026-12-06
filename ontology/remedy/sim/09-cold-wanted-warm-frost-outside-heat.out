@@ -1,0 +1,13 @@
+because(frost,temperature,low) 1
+cause(temperature,low,frost,outside) 1
+idea(begin,heating) 1
+want(ease,temperature,low,frost,outside) 1
+wanted(temperature,here,high) 1
+why(temperature,low) 1
+---
+because(frost,temperature,low) 1
+cause(temperature,low,frost,outside) 1
+idea(shut,opening) 1
+want(ease,temperature,low,frost,outside) 1
+wanted(temperature,here,high) 1
+why(temperature,low) 1

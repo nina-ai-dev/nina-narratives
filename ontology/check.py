@@ -60,7 +60,7 @@ def check_alignment(root):
     import yaml
 
     terms = type_terms(root)
-    terms["relation"] = ("ahead", "coming", "over_for", "noted")
+    terms["relation"] = ("ahead", "coming", "over_for", "noted", "wanted", "settles", "piles", "undoes", "consented", "lapsed", "revoked")
     path = Path(root) / "meaning" / "align.yaml"
     try:
         table = yaml.safe_load(path.read_text())
@@ -151,7 +151,7 @@ BAD = [  # (the flaw, the domain whose knowledge gets the row, the row)
     ("flaw_cycle", "classes", "is_a(thing, cooking)."), ("flaw_class", "classes", "is_a(service, device)."),
     ("flaw_level", "qualities", "opposite(fair, fair)."), ("flaw_carry", "qualities", "carries(noise, here, here)."),
     ("flaw_rank", "evidence", "outranks(assumed, sensed)."), ("flaw_peer", "evidence", "peer(sensed, forecast)."),
-    ("flaw_mark", "activity", "lasting(pause, cooking)."), ("flaw_undo", "activity", "undoes(set, set)."),
+    ("flaw_mark", "activity", "lasting(pause, cooking)."), ("flaw_undo", "activity", "undoes(set, set)."), ("flaw_again", "activity", "piles(begin)."), ("flaw_back", "activity", "final(begin)."),
     ("flaw_order", "activity", "precedes(cleaning, cooking)."),
     ("flaw_supply", "activity", "uses_up(cooking, music)."), ("flaw_user", "activity", "uses_up(food, cleaner)."),
     ("flaw_push", "influence", "pushes(cooking, temperature, low)."), ("flaw_self", "influence", "pushes(gathering, noise, high)."),
@@ -159,7 +159,7 @@ BAD = [  # (the flaw, the domain whose knowledge gets the row, the row)
     ("flaw_draw", "remedy", "draws(cooking, outside)."),
     ("flaw_left", "qualities", "amiss(humidity, high)."), ("flaw_minded", "influence", "minds(sleep, humidity, high)."),
     ("flaw_grave", "influence", "grave(cooking, temperature, high)."),
-    ("flaw_may", "agency", "barred(owner, begin)."), ("flaw_match", "meaning", "hints(exact)."),
+    ("flaw_may", "agency", "barred(owner, begin)."), ("flaw_force", "agency", "waits(question)."), ("flaw_dire", "influence", "dire(cooking)."), ("flaw_match", "meaning", "hints(exact)."),
 ]
 
 

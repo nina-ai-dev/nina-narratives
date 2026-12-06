@@ -1,0 +1,6 @@
+% if it freezes, turn the music on: it waits for what it depends on
+assert mentioned(begin,music)
+assert saying(condition)
+assert asker(owner)
+run 40
+state

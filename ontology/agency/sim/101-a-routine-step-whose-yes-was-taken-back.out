@@ -1,0 +1,5 @@
+asker(standing) 1
+doubt(remove,entry) 1
+held(remove,entry) 1
+no_longer(remove,entry) 1
+revoked(remove,entry) 1

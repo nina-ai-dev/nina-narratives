@@ -1,0 +1,5 @@
+% Warm is wanted here and it has become hot: a goal does not silence what is amiss by itself (levels are coarse).
+assert wanted(temperature,here,high)
+assert became(temperature,here,high)
+run 40
+state

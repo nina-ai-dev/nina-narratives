@@ -57,6 +57,8 @@ def check(dom, b, folder, got, classes, preds, qualities, spheres, speaks):
             why.append('%s: %s %s does not apply, or is not marked' % ((v,) + dk))
         if o['class'] not in usable:
             why.append('%s: no concept of it is %s (exactly, or wholly under it)' % (v, o['class']))
+        if o.get('hers') == 'false':  # never her own proposal's verb: nothing has to tell it from another (ontolink)
+            continue
         if key in seen:
             why.append('%s and %s are one deed, and no where tells them apart' % (seen[key], v))
         seen[key] = v

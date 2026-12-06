@@ -12,6 +12,11 @@ bwd applies(deed, class).         % the deed makes sense on the class
 bwd applying(deed, class).
 bwd drives(deed).                 % a deed that sets its class going, and so brings what the class does
 bwd undoes(deed, deed).           % stated once
+bwd undoing(deed, deed).          % either way round: what takes the first back
+bwd settles(deed).                % done again, nothing more happens (wot: idempotent): it may be asked twice
+bwd piles(deed).                  % done again, it does more: never twice on a guess
+bwd restores(deed).               % no deed takes it back: it is put back to what the world had before it
+bwd final(deed).                  % nothing takes it back
 bwd mild(deed, class).            % marked: easily taken back
 bwd lasting(deed, class).         % marked: not taken back; such a deed waits for a second look
 bwd milding(deed, class).
@@ -24,6 +29,8 @@ bwd uses_up(class, class).        % an occurrence of the first class consumes a 
 bwd using(class, class).
 bwd flaw_mark(deed, class).       % marked both ways
 bwd flaw_undo(deed).              % a deed that undoes itself
+bwd flaw_again(deed).             % it settles and piles
+bwd flaw_back(deed).              % taken back in two ways, or taken back and final
 bwd flaw_order(class).            % a class that comes before itself
 bwd flaw_supply(class, class).    % what is used up is of a class that is never a supply
 bwd flaw_user(class, class).      % what uses it up is of a class that is never an occurrence
@@ -36,6 +43,12 @@ ahead_of(X, Z) :- precedes(X, Y), ahead_of(Y, Z).
 using(K, S) :- within(K, J), uses_up(J, S).
 flaw_mark(D, K) :- milding(D, K), lastingly(D, K).
 flaw_undo(D) :- undoes(D, D).
+undoing(D, E) :- undoes(D, E).
+undoing(D, E) :- undoes(E, D).
+flaw_again(D) :- settles(D), piles(D).
+flaw_back(D) :- undoing(D, E), restores(D).
+flaw_back(D) :- undoing(D, E), final(D).
+flaw_back(D) :- restores(D), final(D).
 flaw_order(K) :- ahead_of(K, K).
 flaw_supply(K, S) :- uses_up(K, S), never(S, supply).
 flaw_user(K, S) :- uses_up(K, S), never(K, occurrence).

@@ -1,0 +1,6 @@
+% a kept routine's lasting step (remove an entry), and the yes it was kept on has run out
+assert asked(remove,entry)
+assert asker(standing)
+assert lapsed(remove,entry)
+run 40
+state
