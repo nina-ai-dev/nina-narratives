@@ -34,3 +34,9 @@ steps:
   - {say: "the run is stopped", beat: true, rule: "stop_waiting[R=r1]", going: {}}
   - {say: "a wake for a run that is over", world: ["+wake(r1)"]}
   - {say: "is dropped", beat: true, rule: "resume_gone[R=r1]", going: {}}
+  # the deeds on a definition: not marked mild or lasting in the agency yet, so no one is let through (the policy is not made)
+  - {say: "the routine named is one she keeps", world: [+known]}
+  - {say: "keeping one is closed, also to the owner", ask: KEEP, as: owner, slots: {}, answer: none, rule: none, ends: none, going: {}}
+  - {say: "turning one off", ask: OFF, as: owner, slots: {}, answer: none, rule: none, ends: none, going: {}}
+  - {say: "forgetting one", ask: FORGET, as: owner, slots: {}, answer: none, rule: none, ends: none, going: {}}
+  - {say: "running one now", ask: RUN, as: owner, slots: {}, answer: none, rule: none, ends: none, going: {}}

@@ -15,7 +15,7 @@ offers:
   KEEP:   {deed: arm, class: automation_definition}
   OFF:    {deed: disarm, class: automation_definition}
   FORGET: {deed: retire, class: automation_definition}
-  RUN:    {deed: begin, class: automation_definition}
+  RUN:    {deed: arm, class: automation_definition}   # who may turn one on may run it now; each step is still asked of its card
 
 own:
   PROPOSE: {effects: state}   # read back only: nothing is kept
