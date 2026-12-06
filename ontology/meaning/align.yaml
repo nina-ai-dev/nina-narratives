@@ -138,5 +138,8 @@ relation:
   noted: {iri: "http://www.w3.org/ns/prov#wasGeneratedBy", match: related}
   wanted: {iri: "https://brickschema.org/schema/Brick#Setpoint", match: close}
   settles: {iri: "https://www.w3.org/2019/wot/td#isIdempotent", match: close}
+  consented: {iri: "https://w3id.org/dpv#ConsentGiven", match: close}
+  lapsed: {iri: "https://w3id.org/dpv#ConsentExpired", match: close}
+  withdrawn: {iri: "https://w3id.org/dpv#ConsentWithdrawn", match: close}
   piles: {iri: "https://www.w3.org/2019/wot/td#isIdempotent", match: related}
   undoes: {iri: "https://schema.org/UndoAction", match: related}

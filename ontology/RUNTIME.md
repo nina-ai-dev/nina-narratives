@@ -15,6 +15,8 @@ Python and is the reference; where this text and that script differ, the script 
 |---|---|---|---|
 | `asked(deed, class)`, `asker(role)` | request, reading | the host, at the intent route (portlink `Ask`, metishome's gate) | the routed call's domain and verb, through `ontology/skills.yaml` or the plugin's `bridge.yaml` |
 | `consented(deed, class)` | reading | the world contract, scoped to the act before it reaches the director | the contributors’ approval of the reviewed account and its audience (V02-C12-S5) |
+| `lapsed(deed, class)` | reading | not fed yet: the world would say it in place of `consented` when a yes given for a time has run out | a kept routine's lasting step whose yes had a term |
+| `withdrawn(deed, class)` | reading | not fed yet: the world would say it in place of `consented` when the person took the yes back | a contributor withdraws approval of the account |
 | `noted(deed, class)` | edge | the host, when the deed HAPPENED: `Done(confirmed)`, or for a device `Confirmed` | a call's outcome says only that a command was sent; for a device the reading that confirms it is what happened (nina-lead, step 1: a unit that never starts must not be remembered as going on) |
 | `became(quality, sphere, level)` | edge | the semantic world | a level port crossing a threshold (comfort's damp, chill and heat; presence) |
 | `level_is(quality, sphere, level)` | reading | the semantic world | the same ports' current level; `outside` from the weather feed or an outdoor sensor |

@@ -46,6 +46,13 @@ pred held(deed, class) : agency.          % not yet: weigh(..) was asked; a doub
 pred review_lasting(role, deed, class) : agency. % a lasting deed still needs an objection check
 pred office_consent : agency.            % the office requires consent to every lasting deed
 pred consented(deed, class) : agency.    % a reading: the world supplies approval for this deed
+% The life of a yes. The world keeps it (who gave it, for which deed, until when) and supplies consented(..) only
+% while it stands; when it has ended the world says how, instead: never both (ODRL: a permission's constraint;
+% DPV: consent given, expired, withdrawn). A person's own request now is a yes of its own and is not touched.
+pred lapsed(deed, class) : agency.       % a reading: there was a yes to this, and its time has run out
+pred withdrawn(deed, class) : agency.    % a reading: there was a yes to this, and the person took it back
+pred run_out(deed, class) : agency.      % not done: the yes has run out; ask again
+pred no_longer(deed, class) : agency.    % not done: the yes was taken back; do not ask again unprompted
 pred approved_request(deed, class) : agency.
 pred approved_idea(deed, class) : agency.
 pred turned_away(deed, class) : agency.
@@ -96,6 +103,14 @@ stage act {
   weigh_lasting [dyn] : review_lasting(R, D, K) * reviewable(R, D, K) -o weigh(D, K).
   %% I weigh {D} for a {K}: the person said yes to it when the routine was kept.
   weigh_standing [dyn] : review_lasting(standing, D, K) * lastingly(D, K) * $consented(D, K) -o weigh(D, K).
+  %% The yes to {D} a {K} has run out: I ask again before I do it.
+  yes_ran_out [dyn] : review_lasting(standing, D, K) * lastingly(D, K) * $lapsed(D, K) -o doubt(D, K) * run_out(D, K).
+  %% The yes to {D} a {K} was taken back: I leave it.
+  yes_taken_back [dyn] : review_lasting(standing, D, K) * lastingly(D, K) * $withdrawn(D, K) -o doubt(D, K) * no_longer(D, K).
+  %% The approval to {D} a {K} has run out: I ask the people concerned again.
+  approval_ran_out [dyn] : $held(D, K) * $office_consent * lapsed(D, K) * lastingly(D, K) -o run_out(D, K).
+  %% The approval to {D} a {K} was taken back: I leave it.
+  approval_taken_back [dyn] : $held(D, K) * $office_consent * withdrawn(D, K) * lastingly(D, K) -o no_longer(D, K).
   %% I can weigh {D} for a {K} after receiving approval (V02-C12-S5).
   weigh_consented [dyn] : review_lasting(R, D, K) * allowed(R, D) * lastingly(D, K) * $office_consent * $consented(D, K) -o weigh(D, K).
   %% The people concerned have approved the request to {D} a {K} (V02-C12-S5).

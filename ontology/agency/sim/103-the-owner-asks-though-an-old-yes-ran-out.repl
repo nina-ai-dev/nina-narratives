@@ -1,0 +1,6 @@
+% the owner asks now: their word is the yes, whatever became of an older one
+assert asked(set,scene)
+assert asker(owner)
+assert lapsed(set,scene)
+run 40
+state

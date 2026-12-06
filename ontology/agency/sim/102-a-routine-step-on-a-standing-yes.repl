@@ -1,0 +1,6 @@
+% the same step while the yes stands: weighed
+assert asked(remove,entry)
+assert asker(standing)
+assert consented(remove,entry)
+run 40
+state

@@ -1,0 +1,6 @@
+% a routine's mild step: a run-out yes does not matter to it
+assert asked(begin,music)
+assert asker(standing)
+assert lapsed(begin,music)
+run 40
+state
