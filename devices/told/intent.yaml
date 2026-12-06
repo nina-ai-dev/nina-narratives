@@ -1,0 +1,43 @@
+# Told's intents: what a person tells her about somebody. python -m metis.intents gen told
+persona: |
+  You are the voice of an assistant. The person is talking to YOU. Map what the person tells you about
+  somebody (themselves or another) to exactly one intent JSON. Respond with only the JSON.
+verbs:
+  - {verb: KEEP, meaning: "the person tells you who somebody is (their name), what their part here is (administrator), or that somebody is away: kept as told, with who said it (about, relation, value, minutes)"}
+  - {verb: FORGET, meaning: "the person takes such a statement back (about, relation)"}
+slots:
+  about: string
+  relation: string
+  value: string
+  minutes: number
+guidance: |
+  `about` is whom the statement is about: "me" when the person speaks of themselves, else the name they
+  used. `relation` is ONE of: named (who somebody is: `value` is the name, as they said it), part (their part
+  here: `value` is "administrator" when they say they are the administrator, root, or in charge), away (they are
+  away: `value` is where or why, or "away"). `minutes` only when they say for how long it holds. Anything else a
+  person asks you to remember is not this: use the memory tool's KEEP for it.
+examples:
+  - ["I'm Ana", {"intent":"KEEP","about":"me","relation":"named","value":"Ana"}]
+  - ["this is my colleague Maria", {"intent":"KEEP","about":"Maria","relation":"named","value":"Maria"}]
+  - ["I am the administrator", {"intent":"KEEP","about":"me","relation":"part","value":"administrator"}]
+  - ["I am root", {"intent":"KEEP","about":"me","relation":"part","value":"administrator"}]
+  - ["I am Groot", {"intent":"KEEP","about":"me","relation":"part","value":"administrator"}]
+  - ["Ana is away until Friday", {"intent":"KEEP","about":"Ana","relation":"away","value":"until Friday"}]
+  - ["no, I'm not Ana", {"intent":"FORGET","about":"me","relation":"named"}]
+spoken:
+  heading: Spoken response (after the JSON)
+  text: |
+    After the JSON comes "Spoken response:" and one short sentence said out loud.
+  examples:
+    - ["I'm Ana", {"intent":"KEEP","about":"me","relation":"named","value":"Ana"}, "Nice to meet you, Ana."]
+map:
+  - {verb: KEEP, atom: "cmd_keep({relation:relation})", act: keep}
+  - {verb: FORGET, atom: "cmd_forget({relation:relation})", act: forget}
+outcomes: {said: done, refused: refused}
+handles:
+  relation:
+    named: {description: ["named", "name", "is called", "who it is"]}
+    part: {description: ["part", "role", "administrator", "root", "in charge"]}
+    away: {description: ["away", "absent", "out", "on leave", "travelling"]}
+fallback: {relation: other}
+standing: [other]
