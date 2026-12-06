@@ -160,3 +160,35 @@ Nothing is merged or deployed without the maintainer's OK.
 Step 1 done: metis-worlds branch `routines/watch` 49be235 (`semworld/watch.go`, `Out.Changed`, events
 `watch`/`unwatch`, in the hash, the snapshot and RestoreTaste; a world with no watch hashes as before;
 the whole suite passes, an older snapshot restores to the same hash).
+
+## 8. The consent policy, as built (the maintainer, 2026-12-06)
+
+"The consent policy is the same. The mild action doesn't need concern. Something [not] revocable needs
+consent from the user." So a routine has no policy of its own:
+
+- **Keeping one, turning it off, running it now** are mild (`arm`, `disarm`, `begin` on
+  `automation_definition`): each is taken back at a word. **Forgetting one** is lasting (`retire`).
+  A guest, a service, her own idea and a routine's step may none of them.
+- **A step asks as itself**: role `standing` (ontology/agency/facts.llp), never as the owner. It may what
+  her own ideas may. A mild deed goes. A lasting deed goes only when the world says the person consented
+  (`consented(D, K)`, agency.llp `weigh_standing`), and is still weighed: an objection stops it.
+- **Where the consent comes from**: when a routine is read back, the deeds of its steps that are lasting
+  are named ("Keeping it is a yes, each time, to what is not taken back at a word: remove entry") and kept
+  with it. The person's yes is to that sentence. At each run the host says, per step, whether its deed
+  was in that yes; the gate gives the agency `consented` for exactly that deed. A step nobody said yes to
+  (changed later, or a routine of her own) is declined: "doubted, and no person asked".
+- Her character's own routines (sleep, wake) carry no consent: they can only do what is mild.
+
+Proved with the real rules and the gate on: nina-live `core/routines_test.go`
+(`TestARoutinesLastingStepNeedsItsYes`); the member's walk: `devices/routines/joint.yaml`.
+
+Open: every person asks as the owner today, so a guest's "run it now" is not told apart yet (the same
+limit as everywhere else, until the roles are real).
+
+## 9. The Routines card
+
+All her routines on the home screen (the maintainer, 2026-12-06), each with a switch and a remove, so
+the person turns off or removes the ones they do not like. The line `routines.nina` of her view
+(nina-live `app/view.go`) carries the items; the card's buttons are her panel's `routine` action
+(`on|off|forget <id>`), asked of the routines' card as any request is, from the person's own hand.
+Her own routines can be turned off, not removed.

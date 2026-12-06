@@ -35,7 +35,13 @@ precedes(cooking, meal). precedes(meal, cleaning).
 expects(night, rest).
 
 % The HA configuration server edits a standing plan. Arming its triggers is distinct from a run.
-% Applicability is descriptive. These deeds have no mild/lasting classification pending agency review.
+% Keeping a routine (arm) and turning it off (disarm) are mild: either is taken back at a word, and a routine's
+% lasting steps need the person's consent of their own (the maintainer, 2026-12-06). Forgetting one (retire) is
+% lasting: what it was is gone. install and revise stay unmarked: nothing asks them (a routine is read back, then
+% kept).
 applies(install, automation_definition). applies(revise, automation_definition).
 applies(arm, automation_definition). applies(disarm, automation_definition).
 applies(retire, automation_definition).
+mild(arm, automation_definition). mild(disarm, automation_definition). lasting(retire, automation_definition).
+% Running a routine now is one run of it: mild, because each of its steps is still asked of its own card.
+applies(begin, automation_definition). mild(begin, automation_definition).
