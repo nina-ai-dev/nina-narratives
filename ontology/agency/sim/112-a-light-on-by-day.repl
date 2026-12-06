@@ -1,0 +1,5 @@
+% NOTHING: by day a light that is on is as expected
+assert part(day)
+assert check(lighting)
+run 40
+state

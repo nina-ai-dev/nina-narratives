@@ -1,0 +1,4 @@
+% music asked for at a like moment again and again: a routine is hers to suggest, not to keep
+assert repeated(begin,music)
+run 40
+state

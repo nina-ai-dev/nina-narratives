@@ -159,7 +159,7 @@ BAD = [  # (the flaw, the domain whose knowledge gets the row, the row)
     ("flaw_draw", "remedy", "draws(cooking, outside)."),
     ("flaw_left", "qualities", "amiss(humidity, high)."), ("flaw_minded", "influence", "minds(sleep, humidity, high)."),
     ("flaw_grave", "influence", "grave(cooking, temperature, high)."),
-    ("flaw_may", "agency", "barred(owner, begin)."), ("flaw_force", "agency", "waits(question)."), ("flaw_dire", "influence", "dire(cooking)."), ("flaw_match", "meaning", "hints(exact)."),
+    ("flaw_may", "agency", "barred(owner, begin)."), ("flaw_force", "agency", "waits(question)."), ("flaw_dire", "influence", "dire(cooking)."), ("flaw_without", "activity", "without(rest, sleep)."), ("flaw_match", "meaning", "hints(exact)."),
 ]
 
 

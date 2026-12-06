@@ -1,0 +1,5 @@
+% NOTHING: a rest goes without light and play, not without heating
+assert going(sleep)
+assert check(heating)
+run 40
+state

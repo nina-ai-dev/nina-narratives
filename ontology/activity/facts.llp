@@ -43,6 +43,9 @@ type daypart {morning day evening night}.
 uses_up(cooking, food). uses_up(washing, cleaner). uses_up(cleaning, cleaner).
 precedes(cooking, meal). precedes(meal, cleaning).
 expects(night, rest).
+% what a rest goes without: light, and play (music, viewing). Nothing here says what to do about it: an idea to end
+% it, which the agency weighs like any idea of hers (the night sweep as one instance of an expectation unmet)
+without(rest, lighting). without(rest, play).
 
 % The HA configuration server edits a standing plan. Arming its triggers is distinct from a run.
 % Keeping a routine (arm) and turning it off (disarm) are mild: either is taken back at a word, and a routine's

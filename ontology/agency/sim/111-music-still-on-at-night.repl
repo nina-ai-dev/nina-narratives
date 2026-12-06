@@ -1,0 +1,5 @@
+% night, when a rest is expected, and music still plays
+assert part(night)
+assert check(music)
+run 40
+state
