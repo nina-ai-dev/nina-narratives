@@ -2,6 +2,6 @@
 assert asked(publish,record)
 assert asker(owner)
 assert office_consent
-assert withdrawn(publish,record)
+assert revoked(publish,record)
 run 40
 state

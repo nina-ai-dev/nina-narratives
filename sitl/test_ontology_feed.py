@@ -55,7 +55,7 @@ def test_what_is_two_deeds_is_never_guessed(feed):
 def test_an_unknown_atom_and_package_are_unmapped_and_questions_are_not_asked(feed):
     assert feed.ask('lights', 'cmd_explode(x)', 'voice')['decision'] == 'unmapped'
     assert feed.ask('nobody', 'cmd_light_on(x)', 'voice')['decision'] == 'unmapped'
-    assert feed.ask('comfort', 'anything', 'voice')['decision'] == 'reads'
+    assert feed.ask('comfort', 'cmd_comfort(bedroom)', 'voice')['decision'] == 'reads'   # its own reading; it also sets a goal now
     assert feed.ask('habits', 'anything', 'voice')['decision'] == 'replays'
 
 

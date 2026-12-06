@@ -60,7 +60,7 @@ def check_alignment(root):
     import yaml
 
     terms = type_terms(root)
-    terms["relation"] = ("ahead", "coming", "over_for", "noted", "wanted", "settles", "piles", "undoes", "consented", "lapsed", "withdrawn")
+    terms["relation"] = ("ahead", "coming", "over_for", "noted", "wanted", "settles", "piles", "undoes", "consented", "lapsed", "revoked")
     path = Path(root) / "meaning" / "align.yaml"
     try:
         table = yaml.safe_load(path.read_text())

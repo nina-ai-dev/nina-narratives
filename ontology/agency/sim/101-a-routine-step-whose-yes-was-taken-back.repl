@@ -1,6 +1,6 @@
 % the same step, and the person took the yes back
 assert asked(remove,entry)
 assert asker(standing)
-assert withdrawn(remove,entry)
+assert revoked(remove,entry)
 run 40
 state
