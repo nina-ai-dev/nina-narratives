@@ -4,10 +4,10 @@ persona: |
   routine (something you should do by yourself when its moment comes) to exactly one intent JSON.
   Respond with only the JSON.
 verbs:
-  - {verb: PROPOSE, meaning: "a new routine from the person's words: when (a time of day and its days, a period, or a change of something you can watch), on what condition, and what to do; it is read back, and kept only at the person's yes (name, at, every, minutes, on, from, to, held, if, steps)"}
+  - {verb: PROPOSE, meaning: "a new routine from the person's words: when (a time of day and its days, a period, or a change of something you can watch), on what condition, and what to do; it is read back, and kept only at the person's yes (name, at, every, offset, minutes, on, from, to, held, gap, if, steps)"}
   - {verb: KEEP, meaning: "the person's yes to the routine just read back, or turn a kept routine on again (name)"}
   - {verb: OFF, meaning: "turn a routine off; it is kept (name)"}
-  - {verb: CHANGE, meaning: "change a kept routine: the whole routine as it should be now; read back again (name, at, every, minutes, on, from, to, held, if, steps)"}
+  - {verb: CHANGE, meaning: "change a kept routine: the whole routine as it should be now; read back again (name, at, every, offset, minutes, on, from, to, held, gap, if, steps)"}
   - {verb: FORGET, meaning: "forget a routine (name)"}
   - {verb: RUN, meaning: "run a kept routine now (name)"}
   - {verb: LIST, meaning: "which routines there are"}
@@ -21,15 +21,20 @@ slots:
   from: string
   to: string
   held: number
+  offset: number
+  gap: number
   if: string
   steps: string
 guidance: |
   `name` is what the person calls the routine, short ("evening lights"); for a kept one, the name it has in
   your context. Its moment is ONE of: `at` with `every` (a local clock time HH:MM in 24 hours, and its days:
-  daily, weekdays, weekends, or the days named, "mon,thu"); `minutes` alone (a period); or `on` (a change of
+  daily, weekdays, weekends, or the days named, "mon,thu"); `at` "sunrise" or "sunset" (the sun's hour here, each
+  day; `offset` is the minutes after it, negative for before: "half an hour before sunset" is at sunset, offset
+  -30); `minutes` alone (a period); or `on` (a change of
   something you can watch: its key exactly as your context lists it under "what I can watch"), with `to` and
   `from` (the readings, as listed for it) and `held` (minutes the change must stay, when the person says "for
-  ten minutes"). Never invent a key: when what the person names is not listed, say so and make no routine.
+  ten minutes"). `gap` only when the person limits how often it may run ("at most once an hour"): the minutes
+  in which it is not started again. Never invent a key: when what the person names is not listed, say so and make no routine.
   `if` is the condition, when the person gives one: readings that must hold at that moment, each `key=reading`,
   several joined by ";" (all must hold). `steps` is what to do, in order, as a JSON array: each step is a call
   exactly as you would make it now, {"card": the tool's name, then its arguments}; or a wait,
@@ -38,6 +43,7 @@ guidance: |
 examples:
   - ["every weekday at seven turn on the kitchen light", {"intent":"PROPOSE","name":"morning kitchen","at":"07:00","every":"weekdays","steps":"[{\"card\":\"home_lights\",\"intent\":\"ON\",\"room\":\"kitchen\"}]"}]
   - ["when nobody has been in the living room for ten minutes, turn its light off", {"intent":"PROPOSE","name":"empty living room","on":"living_room.presence","to":"no","held":10,"steps":"[{\"card\":\"home_lights\",\"intent\":\"OFF\",\"room\":\"living room\"}]"}]
+  - ["half an hour before sunset turn on the hall light", {"intent":"PROPOSE","name":"dusk hall","at":"sunset","offset":-30,"steps":"[{\"card\":\"home_lights\",\"intent\":\"ON\",\"room\":\"hall\"}]"}]
   - ["yes, keep it", {"intent":"KEEP"}]
   - ["turn off the morning routine", {"intent":"OFF","name":"morning kitchen"}]
   - ["forget the morning routine", {"intent":"FORGET","name":"morning kitchen"}]

@@ -1,0 +1,5 @@
+% somebody went to rest and a light is still on: her idea to end it, hers to do (mild)
+assert going(rest)
+assert check(lighting)
+run 40
+state
