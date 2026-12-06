@@ -15,6 +15,8 @@ bwd minding(class, quality, level).
 bwd objection(deed, class, class, quality, level).
 bwd can_object(deed, class).
 bwd grave(class, quality, level).         % ... and so bad that a person must hear of it (stated for what it minds)
+bwd dire(class).                          % an occurrence that must be told to a person at once, wherever it is
+bwd flaw_dire(class).                     % dire, and nothing that happens by itself (only a phenomenon is)
 bwd flaw_grave(class, quality, level).    % grave, and yet it pushes it there itself (LLP cannot test "not minded")
 bwd flaw_push(class, quality).            % it pushes one quality both ways
 bwd flaw_minded(class, quality).          % it minds a quality that is left to a domain: a clash would be her advice
@@ -28,6 +30,7 @@ flaw_push(K, Q) :- pushing(K, Q, L), pushing(K, Q, M), opposite(L, M).
 flaw_minded(K, Q) :- left_to_domain(Q), minding(K, Q, L).
 flaw_self(K, Q, L) :- pushing(K, Q, L), minding(K, Q, L).
 flaw_grave(K, Q, L) :- grave(K, Q, L), pushing(K, Q, L).
+flaw_dire(K) :- dire(K), never(K, phenomenon).
 
 namespace influence produce (dyn).
 type way {oppose draw ease shut_out}.
@@ -42,6 +45,8 @@ pred foreseen(class, class, quality, level) : influence.   % a warning: the D to
 pred because(class, quality, level) : influence.           % the reason kept with an idea or a doubt
 pred because_from(sphere, quality, level) : influence.
 pred at_risk(class, quality, level) : influence.           % inside a beat: the occurrence here that the level is bad for
+pred arose(class, sphere) : influence.                % an edge: such an occurrence has just begun there (a detector's word)
+pred harm(class, sphere) : influence.                 % harm there: a person must hear of it now (agency: told as urgent)
 pred alert(class, quality, level) : influence.             % a person must hear of it, whatever else is done
 
 stage act {
@@ -72,6 +77,10 @@ stage act {
   foresee [dyn] : ahead(D, here) * $at(C, here) * minding(C, Q, L) * pushing(D, Q, L) -o foreseen(C, D, Q, L).
   %% A {D} is coming {S}, and it will be bad for the {C} here.
   foresee_far [dyn] : ahead(D, S) * carries(Q, S, here) * $at(C, here) * minding(C, Q, L) * pushing(D, Q, L) -o foreseen(C, D, Q, L).
+
+  % ── harm ──
+  %% There is {K} {S}: a person must hear of it now.
+  harmed [dyn] : arose(K, S) * within(K, J) * dire(J) -o harm(K, S) * at(K, S).
 
   % ── a deed that waits for a second look ──
   %% {D} a {K} would be bad for the {R} going on here.

@@ -3,7 +3,7 @@
 % Sources merged: schema.org Role, PROV-O (acting on behalf of somebody), FOAF (person, group; "knows" grants nothing).
 % needs: classes activity influence
 catalog onto_agency 2.
-types (role deed class force).
+types (role deed class force urgency).
 bwd free(role).                   % may do any deed
 bwd may(role, deed).
 bwd barred(role, deed).
@@ -36,6 +36,11 @@ pred owed_as_was(deed, class) : agency.   % ... or: put back to what the world h
 pred taken_back(deed, class) : agency.    % an edge: a person asks to undo the deed ("undo that")
 pred as_was(deed, class) : agency.        % with the request that undoes it: to what the world had before
 pred for_good(deed, class) : agency.      % not done: nothing takes it back
+pred telling(urgency, class) : agency.    % an edge: she has something to tell about a K (her own: an idea, a result)
+pred quiet : agency.                      % a reading: somebody asked not to be disturbed (the world's: a person's word)
+pred say_now(class) : agency.             % tell it at once
+pred say_later(class) : agency.           % keep it until quiet is over
+pred past_quiet(class) : agency.          % told at once although quiet was asked: say why
 pred go(deed, class) : agency.            % carry it out
 pred held(deed, class) : agency.          % not yet: weigh(..) was asked; a doubt(..) keeps it held
 pred review_lasting(role, deed, class) : agency. % a lasting deed still needs an objection check
@@ -74,6 +79,13 @@ stage act {
   take_back_state [dyn] : taken_back(D, K) * applying(D, K) * restores(D) -o asked(D, K) * as_was(D, K).
   %% That I {D} a {K} cannot be taken back.
   take_back_never [dyn] : taken_back(D, K) * applying(D, K) * final(D) -o for_good(D, K).
+  % ── what she has to tell: urgency against quiet ──
+  %% The {K} {S} is for a person to hear of now.
+  tell_harm [dyn] : harm(K, S) -o telling(urgent, K).
+  %% This cannot wait: I say it now, though quiet was asked.
+  tell_through [dyn] : telling(urgent, K) * $quiet -o say_now(K) * past_quiet(K).
+  %% Quiet was asked: I keep what I have to say about the {K} for later.
+  tell_later [dyn] : telling(plain, K) * $quiet -o say_later(K).
   %% {D} is not for a {R} to ask.
   bar [dyn] : asked(D, K) * applying(D, K) * $asker(R) * barred(R, D) -o turned_away(D, K).
   %% I {D} a {K}.
@@ -99,6 +111,8 @@ stage act {
 % These links run after objections. The default covers requests without owner consent or an applicable check.
 % The office asks about a request or proposal still waiting. A matching approval moves it out of that
 % state before quiescence. It still weighs, so an ordinary objection can stop it.
+%% I say what I have to say about the {K}.
+qui tell_now [dyn] : act * telling(U, K) -o act * say_now(K).
 %% I need fresh consent to {D} a {K}: I have no check for this lasting change (B01-C06).
 qui consent_default [dyn] : act * review_lasting(R, D, K) * allowed(R, D) * lastingly(D, K) -o act * doubt(D, K).
 %% I need consent to {D} a {K} here: a suggestion is not a vote (notes/volume-02-setting.md).

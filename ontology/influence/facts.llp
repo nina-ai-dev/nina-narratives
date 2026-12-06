@@ -17,3 +17,5 @@ minds(rest, noise, high). minds(rest, light, high). minds(meeting, noise, high).
 minds(cooking, presence, low).
 % pausing a recipe does not turn off a hob: a person must hear of it too (the user, 2026-12-01)
 grave(cooking, presence, low).
+% harm: told at once, whatever else is done and whoever asked for quiet
+dire(hazard).

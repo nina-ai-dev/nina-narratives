@@ -1,0 +1,5 @@
+% smoke here while quiet was asked: said now, and why it passes the quiet
+assert arose(smoke,here)
+assert quiet
+run 40
+state

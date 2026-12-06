@@ -1,5 +1,8 @@
 catalog onto_agency_facts 2.
 type role {owner member guest nina service standing}.
+% How much something she has to tell presses: what is urgent is said at once, whoever asked for quiet; what is
+% plain waits while quiet is asked (the common assistants' do-not-disturb, which only urgent things pass).
+type urgency {urgent plain}.
 % What a person's turn is, as its one interpreter names it (speech acts: Searle's directive is the request; the rest
 % name a deed without asking for it). A deed is asked only by a request. A question, a supposition ("would you…"),
 % a withdrawal ("…no, leave it"), a report of somebody else's words and a farewell leave it; a condition ("if it
@@ -10,22 +13,22 @@ leaves(question). leaves(supposition). leaves(withdrawal). leaves(report). leave
 waits(condition).
 free(owner). free(member).
 may(guest, begin). may(guest, end). may(guest, pause). may(guest, resume). may(guest, raise). may(guest, lower).
-may(guest, tune).                % the mood; the home's mode is set, and stays barred (the user, 2026-12-01)
+may(guest, tell). may(guest, tune).                % the mood; the home's mode is set, and stays barred (the user, 2026-12-01)
 barred(guest, publish). barred(guest, invite). barred(guest, add). barred(guest, remove). barred(guest, set). barred(guest, open). barred(guest, shut).
 % Agency for her own ideas. Lasting deeds follow the consent rule in agency.llp (2026-12-02).
 may(nina, begin). may(nina, end). may(nina, pause). may(nina, resume). may(nina, raise). may(nina, lower).
-may(nina, add). may(nina, set). may(nina, tune). may(nina, open). may(nina, shut). may(nina, remove). may(nina, publish). may(nina, invite).
+may(nina, add). may(nina, set). may(nina, tune). may(nina, open). may(nina, shut). may(nina, remove). may(nina, publish). may(nina, invite). may(nina, tell).
 may(service, add).
 barred(service, begin). barred(service, end). barred(service, pause). barred(service, resume). barred(service, raise).
 barred(service, lower). barred(service, remove). barred(service, set). barred(service, tune). barred(service, open). barred(service, shut).
-barred(service, publish). barred(service, invite).
+barred(service, publish). barred(service, invite). barred(service, tell).
 % A routine's step, asked when its moment comes (the maintainer, 2026-12-06: the consent policy is the same as
 % for anyone: a mild deed needs no concern, a lasting one needs the person's consent). It may what her own ideas
 % may; a lasting deed goes only on the consent the person gave when the routine was kept (agency.llp,
 % weigh_standing). It never keeps, changes or forgets a routine.
 may(standing, begin). may(standing, end). may(standing, pause). may(standing, resume). may(standing, raise). may(standing, lower).
 may(standing, add). may(standing, set). may(standing, tune). may(standing, open). may(standing, shut). may(standing, remove).
-may(standing, publish). may(standing, invite).
+may(standing, publish). may(standing, invite). may(standing, tell).
 barred(standing, install). barred(standing, revise). barred(standing, arm). barred(standing, disarm). barred(standing, retire).
 % Configuration has no delegated or autonomous authority pending the plugin policy review.
 barred(guest, install). barred(guest, revise). barred(guest, arm). barred(guest, disarm). barred(guest, retire).

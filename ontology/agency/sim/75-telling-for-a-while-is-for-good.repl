@@ -1,0 +1,5 @@
+% tell Ana for ten minutes: what is said is said
+assert lent(tell,person)
+assert asker(owner)
+run 40
+state

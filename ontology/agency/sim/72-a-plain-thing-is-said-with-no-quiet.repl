@@ -1,0 +1,4 @@
+% a timer's result, nobody asked for quiet: said
+assert telling(plain,timer)
+run 40
+state
