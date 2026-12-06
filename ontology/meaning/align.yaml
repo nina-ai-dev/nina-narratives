@@ -49,6 +49,7 @@ class:
   timer: {iri: "http://www.w3.org/2006/time#ProperInterval", match: related}
   scene: {nina_only: "A named operating mode for this household across its device packages."}
   mood: {iri: "http://www.w3.org/2004/02/skos/core#ConceptScheme", match: related}
+  climate: {iri: "https://brickschema.org/schema/Brick#Setpoint", match: related}
   weather: {iri: "http://www.wikidata.org/entity/Q11663", match: close}
   rain: {iri: "http://www.wikidata.org/entity/Q7925", match: exact}
   sunshine: {iri: "http://www.wikidata.org/entity/Q193788", match: close}

@@ -10,7 +10,7 @@ type class {thing
   rest sleep
   play music viewing
   bathing task
-  airing heating cooling dehumidifying lighting shading timer scene mood
+  airing heating cooling dehumidifying lighting shading timer scene mood climate
   weather rain sunshine frost heatwave storm}.
 % upper
 is_a(agent, thing). is_a(place, thing). is_a(object, thing). is_a(occurrence, thing).
@@ -43,6 +43,9 @@ is_a(scene, function).          % the home's mode as a whole: night, away, home
 % the mood is not a mode: guests may change it, and not the mode (the user, 2026-12-01). Not under scene, or an offer
 % to set the scene would also be one to set the mood
 is_a(mood, function). disjoint(mood, scene).
+% a place kept to what somebody wants of its air (a goal: qualities wanted). To set it is to state the goal; to end
+% it, to take the goal back. Not a device's function: whatever drives the quality there serves it
+is_a(climate, function). disjoint(climate, scene). disjoint(climate, mood).
 is_a(weather, phenomenon).
 is_a(rain, weather). is_a(sunshine, weather). is_a(frost, weather). is_a(heatwave, weather). is_a(storm, weather).
 disjoint(procedure, rest). disjoint(rest, play). disjoint(rest, gathering).
