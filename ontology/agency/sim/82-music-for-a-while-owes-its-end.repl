@@ -1,0 +1,5 @@
+% play music for ten minutes: begun, and its end is owed
+assert lent(begin,music)
+assert asker(owner)
+run 40
+state

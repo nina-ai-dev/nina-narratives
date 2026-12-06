@@ -128,3 +128,7 @@ relation:
   coming: {iri: "http://www.w3.org/2006/time#hasBeginning", match: related}
   over_for: {iri: "http://www.w3.org/2006/time#hasEnd", match: related}
   noted: {iri: "http://www.w3.org/ns/prov#wasGeneratedBy", match: related}
+  wanted: {iri: "https://brickschema.org/schema/Brick#Setpoint", match: close}
+  settles: {iri: "https://www.w3.org/2019/wot/td#isIdempotent", match: close}
+  piles: {iri: "https://www.w3.org/2019/wot/td#isIdempotent", match: related}
+  undoes: {iri: "https://schema.org/UndoAction", match: related}

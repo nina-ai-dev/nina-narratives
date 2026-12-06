@@ -1,0 +1,5 @@
+% undo that (the light she turned on): end it
+assert taken_back(begin,lighting)
+assert asker(owner)
+run 40
+state

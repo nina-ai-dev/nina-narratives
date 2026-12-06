@@ -18,6 +18,14 @@ applies(open, opening). applies(shut, opening).
 applies(open, door). applies(shut, door). applies(open, lock). applies(shut, lock).
 drives(begin). drives(resume). drives(raise). drives(open).
 undoes(begin, end). undoes(pause, resume). undoes(raise, lower). undoes(add, remove). undoes(open, shut).
+% what has no deed against it: put back to what it was (the world keeps the state before), or not at all
+restores(set). restores(tune). restores(revise).
+undoes(arm, disarm). undoes(install, retire).
+final(publish). final(invite).
+% asked again with no outcome seen (a lost reply, a routine's step retried): what may simply be asked again
+settles(begin). settles(end). settles(pause). settles(resume). settles(set). settles(tune). settles(open). settles(shut).
+settles(remove). settles(install). settles(revise). settles(arm). settles(disarm). settles(retire).
+piles(raise). piles(lower). piles(add). piles(publish). piles(invite).
 % each deed is marked on its own; an unmarked deed is not carried out
 mild(begin, function). mild(end, function). mild(set, function). mild(raise, function). mild(lower, function).
 mild(begin, play). mild(end, play). mild(pause, play). mild(resume, play). mild(raise, play). mild(lower, play).

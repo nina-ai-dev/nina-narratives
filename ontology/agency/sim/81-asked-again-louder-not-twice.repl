@@ -1,0 +1,5 @@
+% a lost reply: louder is asked again: it may have happened, and twice would be more
+assert resent(raise,music)
+assert asker(owner)
+run 40
+state

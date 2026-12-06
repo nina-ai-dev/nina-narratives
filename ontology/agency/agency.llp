@@ -28,6 +28,14 @@ pred mentioned(deed, class) : agency.     % an edge: the person's words name the
 pred saying(force) : agency.              % a reading: what the person's turn was (its interpreter's word for it)
 pred left(deed, class) : agency.          % not done: nobody asked for it
 pred deferred(deed, class) : agency.      % not done yet: it waits for what it depends on
+pred resent(deed, class) : agency.        % an edge: asked again, no outcome of the first having been seen
+pred not_twice(deed, class) : agency.     % not done: it may have happened already, and twice would be more
+pred lent(deed, class) : agency.          % an edge: a request for a while ("for ten minutes")
+pred owed(deed, class) : agency.          % with a deed for a while: the deed that takes it back when the time is up
+pred owed_as_was(deed, class) : agency.   % ... or: put back to what the world had before it
+pred taken_back(deed, class) : agency.    % an edge: a person asks to undo the deed ("undo that")
+pred as_was(deed, class) : agency.        % with the request that undoes it: to what the world had before
+pred for_good(deed, class) : agency.      % not done: nothing takes it back
 pred go(deed, class) : agency.            % carry it out
 pred held(deed, class) : agency.          % not yet: weigh(..) was asked; a doubt(..) keeps it held
 pred review_lasting(role, deed, class) : agency. % a lasting deed still needs an objection check
@@ -48,6 +56,24 @@ stage act {
   leave [dyn] : mentioned(D, K) * applying(D, K) * $saying(F) * leaves(F) -o left(D, K).
   %% To {D} a {K} waits: what was said makes it depend on something I do not know yet.
   defer [dyn] : mentioned(D, K) * applying(D, K) * $saying(F) * waits(F) -o deferred(D, K).
+  % ── asked again; for a while; taken back. Each becomes a request like any other, so who may and what is lasting
+  % are weighed by the rules above; what is added is only what the deed is like (activity: settles, piles, undoes) ──
+  %% {D} a {K} again: asked twice, it is done once.
+  again [dyn] : resent(D, K) * applying(D, K) * settles(D) -o asked(D, K).
+  %% I do not know whether I {D} a {K} already, and twice would be more: I look before I do it again.
+  once [dyn] : resent(D, K) * applying(D, K) * piles(D) -o not_twice(D, K).
+  %% {D} a {K} for a while: when the time is up, {E} it.
+  lend [dyn] : lent(D, K) * applying(D, K) * undoing(D, E) * applying(E, K) -o asked(D, K) * owed(E, K).
+  %% {D} a {K} for a while: when the time is up, back to what it was.
+  lend_state [dyn] : lent(D, K) * applying(D, K) * restores(D) -o asked(D, K) * owed_as_was(D, K).
+  %% To {D} a {K} cannot be for a while: nothing takes it back.
+  lend_never [dyn] : lent(D, K) * applying(D, K) * final(D) -o for_good(D, K).
+  %% To take back that I {D} a {K}: {E} it.
+  take_back [dyn] : taken_back(D, K) * applying(D, K) * undoing(D, E) * applying(E, K) -o asked(E, K).
+  %% To take back that I {D} a {K}: back to what it was.
+  take_back_state [dyn] : taken_back(D, K) * applying(D, K) * restores(D) -o asked(D, K) * as_was(D, K).
+  %% That I {D} a {K} cannot be taken back.
+  take_back_never [dyn] : taken_back(D, K) * applying(D, K) * final(D) -o for_good(D, K).
   %% {D} is not for a {R} to ask.
   bar [dyn] : asked(D, K) * applying(D, K) * $asker(R) * barred(R, D) -o turned_away(D, K).
   %% I {D} a {K}.

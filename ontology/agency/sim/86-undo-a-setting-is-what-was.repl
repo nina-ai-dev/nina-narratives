@@ -1,0 +1,5 @@
+% undo that (the mood she tuned): back to what it was
+assert taken_back(tune,mood)
+assert asker(owner)
+run 40
+state
