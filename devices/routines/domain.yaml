@@ -1,0 +1,10 @@
+# Routines: what Nina does by herself when its moment comes: a time, or a change the world saw. The host is nina-live's (routines/).
+display: the routines
+line: "routines: what she does by herself when its moment comes (a time of day, a change in the home): make one from the person's words, turn one on or off, change it, forget it, run it now, say which there are and what one does"
+voice: line
+program: routines.llp
+host: nina_world.host:routines   # the runtime's world host (interfaces/README.md): SITL sitl/nina_world, nina-live its own
+intent: {spec: intent.yaml}
+clock: {beats: 1, period: 1}
+records: records/
+commands: [propose, arm, disarm, revise, retire, run_now, start, start_full, test_unmet, step, step_refused, step_yielded, step_unseen, wait, resume, finish, stop_running, stop_waiting, restore]

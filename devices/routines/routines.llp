@@ -1,0 +1,154 @@
+% Routines: what Nina does by herself when its moment comes (nina-narratives, 2026-12-06; the design:
+% docs/ROUTINES.md). A routine is a moment (a time of the world's schedule, or a change one of the world's watches
+% saw), a test (what the world believes then) and steps (stored calls to the cards, each decided by the rules of
+% its own card as if it were asked now). The definitions are not here: they are as many as the person wants, kept
+% by the host in the log, and no rule is made of one. The rules keep what a run goes through: a slot is taken when
+% a routine's moment comes (free → running), it may wait (for a time, for a change) and go on, and it ends
+% (finished, stopped, or not gone on with because its test did not hold). So the slots bound the runs under way,
+% never the routines. The host (nina-live routines/) keeps what the program cannot: which routine a run is of, its
+% label, the test's readings, the steps and where the run is; it asserts each token below for one beat.
+% One stage: a cycle of stage links would spin.
+catalog routines 1.
+provenance text "routines: what she does by herself when its moment comes, each step asked of its card" "2026-12-06".
+layers (dyn fallback).
+stages (serve).
+namespace routine_state produce (dyn fallback).
+
+type run {r1 r2 r3 r4 r5 r6 r7 r8}.
+type routines_act {routines}.
+
+pred free(run) : routine_state.
+pred under_way(run) : routine_state.
+pred waiting(run) : routine_state.            % for a time, or for a change: the world's schedule or one of its watches wakes it
+
+pred moment : routine_state.                  % the host: a routine's moment came (which routine: the payload)
+pred full : routine_state.                    % the host: no slot is free
+pred unmet(run) : routine_state.              % the host: the routine's test did not hold (which reading: the payload)
+pred step_ok(run) : routine_state.            % the host: a step's card answered done
+pred step_no(run) : routine_state.            % the host: a step's card refused (its own rules, or the agency)
+pred step_hand(run) : routine_state.          % the host: a person had just set that by hand: the step left it alone
+pred step_lost(run) : routine_state.          % the host: the card answered done and the world did not see it happen
+pred pause(run) : routine_state.              % the host: the run's next step is a wait
+pred wake(run) : routine_state.               % the host: the wait is over
+pred finish(run) : routine_state.             % the host: no step is left
+pred stop(run) : routine_state.               % the host: its routine was turned off or forgotten
+pred held(run) : routine_state.               % the host, after a restart: a run that was waiting
+
+pred cmd_propose : routine_state.             % a routine in the person's words, read back before it is kept (the payload)
+pred cmd_arm : routine_state.                 % keep it and turn it on: the person's yes to what was read back
+pred cmd_disarm : routine_state.              % turn it off; it is kept
+pred cmd_revise : routine_state.              % change it: read back again
+pred cmd_retire : routine_state.              % forget it
+pred cmd_run : routine_state.                 % run it now
+pred cmd_list : routine_state.                % which routines there are
+pred cmd_show : routine_state.                % what one does, and when it last ran
+pred sound : routine_state.                   % the host: the proposal names cards, verbs and variables that are here
+pred unsound : routine_state.                 % the host: it names something that is not
+pred known : routine_state.                   % the host: the routine named is one she keeps
+pred unknown : routine_state.                 % the host: it is not
+
+pred done(routines_act) : routine_state.
+pred refused(routines_act) : routine_state.
+pred said(routines_act) : routine_state.
+pred started(run) : routine_state.
+pred missed : routine_state.
+pred skipped(run) : routine_state.
+pred did(run) : routine_state.
+pred declined(run) : routine_state.
+pred yielded(run) : routine_state.
+pred unseen(run) : routine_state.
+pred waited(run) : routine_state.
+pred resumed(run) : routine_state.
+pred finished(run) : routine_state.
+pred halted(run) : routine_state.
+pred kept(run) : routine_state.
+
+stage serve {
+  %% Here is the routine as I understood it. Say yes and I keep it.
+  propose [dyn] : cmd_propose * $sound -o done(routines).
+  %% I can't make a routine of that: it names something that is not here.
+  propose_unsound [dyn] : cmd_propose * $unsound -o refused(routines).
+  %% I keep the routine, and it is on.
+  arm [dyn] : cmd_arm * $known -o done(routines).
+  %% I have no such routine to turn on.
+  arm_unknown [dyn] : cmd_arm * $unknown -o refused(routines).
+  %% The routine is off. I keep it.
+  disarm [dyn] : cmd_disarm * $known -o done(routines).
+  %% I have no such routine to turn off.
+  disarm_unknown [dyn] : cmd_disarm * $unknown -o refused(routines).
+  %% Here is the routine as it would be now. Say yes and I change it.
+  revise [dyn] : cmd_revise * $known * $sound -o done(routines).
+  %% I can't change it to that: it names something that is not here.
+  revise_unsound [dyn] : cmd_revise * $known * $unsound -o refused(routines).
+  %% I have no such routine to change.
+  revise_unknown [dyn] : cmd_revise * $unknown -o refused(routines).
+  %% I forget the routine.
+  retire [dyn] : cmd_retire * $known -o done(routines).
+  %% I have no such routine to forget.
+  retire_unknown [dyn] : cmd_retire * $unknown -o refused(routines).
+  %% Here are the routines.
+  list [dyn] : cmd_list -o said(routines).
+  %% Here is what the routine does.
+  show [dyn] : cmd_show * $known -o said(routines).
+  %% I have no such routine.
+  show_unknown [dyn] : cmd_show * $unknown -o refused(routines).
+
+  %% I run the routine now: {R}.
+  run_now [dyn] : cmd_run * $known * free(R) -o under_way(R) * started(R) * done(routines).
+  %% I can't run it now: too many routines are under way.
+  run_full [dyn] : cmd_run * $known * $full -o refused(routines).
+  %% I have no such routine to run.
+  run_unknown [dyn] : cmd_run * $unknown -o refused(routines).
+
+  %% Its moment came: routine {R} starts.
+  start [dyn] : moment * free(R) -o under_way(R) * started(R).
+  %% A routine's moment came and too many are under way: it did not start.
+  start_full [dyn] : moment * $full -o missed.
+  %% Routine {R} did not go on: what it asks of the world did not hold.
+  test_unmet [dyn] : unmet(R) * under_way(R) -o free(R) * skipped(R).
+  %% Routine {R} did a step.
+  step [dyn] : step_ok(R) * $under_way(R) -o did(R).
+  %% A step of routine {R} was refused. It goes on with the next.
+  step_refused [dyn] : step_no(R) * $under_way(R) -o declined(R).
+  %% Routine {R} left a step alone: a person had just set that by hand.
+  step_yielded [dyn] : step_hand(R) * $under_way(R) -o yielded(R).
+  %% A step of routine {R} was done, and the world did not see it happen.
+  step_unseen [dyn] : step_lost(R) * $under_way(R) -o unseen(R).
+  %% Routine {R} waits.
+  wait [dyn] : pause(R) * under_way(R) -o waiting(R) * waited(R).
+  %% Routine {R} goes on.
+  resume [dyn] : wake(R) * waiting(R) -o under_way(R) * resumed(R).
+  %% Routine {R} is finished.
+  finish [dyn] : finish(R) * under_way(R) -o free(R) * finished(R).
+  %% Routine {R} is stopped.
+  stop_running [dyn] : stop(R) * under_way(R) -o free(R) * halted(R).
+  %% Routine {R} is stopped while it waited.
+  stop_waiting [dyn] : stop(R) * waiting(R) -o free(R) * halted(R).
+
+  %% Routine {R} carries on after a restart.
+  restore [dyn] : held(R) * free(R) -o waiting(R) * kept(R).
+
+  %% Routine {R} was over already.
+  resume_gone [fallback] : wake(R) * $free(R) -o ().
+  %% Routine {R} was over already.
+  stop_waiting_gone [fallback] : stop(R) * $free(R) -o ().
+  %% Routine {R} was over already.
+  step_gone [fallback] : step_ok(R) * $free(R) -o ().
+  %% Routine {R} was over already.
+  step_no_gone [fallback] : step_no(R) * $free(R) -o ().
+  %% Routine {R} was over already.
+  step_hand_gone [fallback] : step_hand(R) * $free(R) -o ().
+  %% Routine {R} was over already.
+  step_lost_gone [fallback] : step_lost(R) * $free(R) -o ().
+  %% Routine {R} was over already.
+  finish_gone [fallback] : finish(R) * $free(R) -o ().
+}
+
+#init free(r1) 1
+#init free(r2) 1
+#init free(r3) 1
+#init free(r4) 1
+#init free(r5) 1
+#init free(r6) 1
+#init free(r7) 1
+#init free(r8) 1
