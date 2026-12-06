@@ -1,3 +1,5 @@
+# Metadata only. A row may carry "also": the same term in further vocabularies (WoT TD, Brick, ODRL, DPV, SOSA),
+# each name checked against its published file on 2026-12-06 (Brick 1.5.0, TD 0.9.0, ODRL 2.2, DPV 2.3).
 # Metadata only. The SKOS match is directed from the Nina term to the external IRI.
 # broad means the external concept is broader. related links distinct but associated concepts.
 class:
@@ -8,7 +10,7 @@ class:
   service: {iri: "https://schema.org/Service", match: related}
   place: {iri: "https://schema.org/Place", match: close}
   object: {iri: "https://schema.org/Thing", match: broad}
-  device: {iri: "https://saref.etsi.org/core/Device", match: close}
+  device: {iri: "https://saref.etsi.org/core/Device", match: close, also: [{iri: "https://brickschema.org/schema/Brick#Equipment", match: close}]}
   opening: {nina_only: "An opening the home can act on without the access semantics of a door or lock."}
   window: {iri: "http://www.wikidata.org/entity/Q35473", match: close}
   door: {iri: "http://www.wikidata.org/entity/Q36794", match: close}
@@ -24,7 +26,7 @@ class:
   entry: {iri: "https://schema.org/ListItem", match: close}
   occurrence: {iri: "https://schema.org/Event", match: close}
   activity: {iri: "http://www.w3.org/ns/prov#Activity", match: close}
-  function: {iri: "https://saref.etsi.org/core/Function", match: close}
+  function: {iri: "https://saref.etsi.org/core/Function", match: close, also: [{iri: "https://www.w3.org/2019/wot/td#ActionAffordance", match: related}]}
   phenomenon: {iri: "http://www.w3.org/ns/sosa/phenomenonTime", match: related}
   procedure: {iri: "http://www.w3.org/ns/sosa/Procedure", match: related}
   cooking: {iri: "https://schema.org/CookAction", match: close}
@@ -41,10 +43,10 @@ class:
   bathing: {iri: "https://schema.org/Action", match: broad}
   task: {iri: "https://schema.org/potentialAction", match: related}
   airing: {iri: "https://saref.etsi.org/core/Function", match: broad}
-  heating: {iri: "https://saref.etsi.org/core/Function", match: broad}
-  cooling: {iri: "https://saref.etsi.org/core/Function", match: broad}
+  heating: {iri: "https://saref.etsi.org/core/Function", match: broad, also: [{iri: "https://brickschema.org/schema/Brick#HVAC_Equipment", match: related}]}
+  cooling: {iri: "https://saref.etsi.org/core/Function", match: broad, also: [{iri: "https://brickschema.org/schema/Brick#HVAC_Equipment", match: related}]}
   dehumidifying: {iri: "https://saref.etsi.org/core/Function", match: broad}
-  lighting: {iri: "https://saref.etsi.org/core/Function", match: broad}
+  lighting: {iri: "https://saref.etsi.org/core/Function", match: broad, also: [{iri: "https://brickschema.org/schema/Brick#Lighting_Equipment", match: related}]}
   shading: {iri: "https://saref.etsi.org/core/Function", match: broad}
   timer: {iri: "http://www.w3.org/2006/time#ProperInterval", match: related}
   scene: {nina_only: "A named operating mode for this household across its device packages."}
@@ -76,8 +78,8 @@ sphere:
   beside: {nina_only: "The neighboring indoor place relative to the place in focus."}
   outside: {nina_only: "The exterior from the current home's point of view."}
 deed:
-  begin: {iri: "https://schema.org/startTime", match: related}
-  end: {iri: "https://schema.org/endTime", match: related}
+  begin: {iri: "https://schema.org/startTime", match: related, also: [{iri: "http://www.w3.org/ns/sosa/Actuation", match: broad}]}
+  end: {iri: "https://schema.org/endTime", match: related, also: [{iri: "http://www.w3.org/ns/sosa/Actuation", match: broad}]}
   pause: {iri: "https://schema.org/SuspendAction", match: close}
   resume: {iri: "https://schema.org/ResumeAction", match: close}
   raise: {iri: "https://schema.org/ControlAction", match: broad}
@@ -108,11 +110,11 @@ origin:
   inferred: {iri: "http://www.w3.org/ns/prov#wasDerivedFrom", match: related}
   assumed: {nina_only: "The provisional source ranked below the other evidence sources in this catalog."}
 role:
-  owner: {iri: "https://schema.org/Role", match: broad}
-  member: {iri: "https://schema.org/Role", match: broad}
-  guest: {iri: "https://schema.org/Role", match: broad}
+  owner: {iri: "https://schema.org/Role", match: broad, also: [{iri: "http://www.w3.org/ns/odrl/2/Party", match: broad}]}
+  member: {iri: "https://schema.org/Role", match: broad, also: [{iri: "http://www.w3.org/ns/odrl/2/Party", match: broad}]}
+  guest: {iri: "https://schema.org/Role", match: broad, also: [{iri: "http://www.w3.org/ns/odrl/2/Party", match: broad}]}
   nina: {nina_only: "Nina's policy role when she acts on an idea or a retained request."}
-  service: {iri: "https://schema.org/Role", match: broad}
+  service: {iri: "https://schema.org/Role", match: broad, also: [{iri: "http://www.w3.org/ns/odrl/2/Party", match: broad}]}
   standing: {nina_only: "A step of a routine the person asked her to keep: it asks when its moment comes, on that yes."}
 force:
   request: {nina_only: "The person's turn asks for the deed (a directive)."}
@@ -135,10 +137,13 @@ relation:
   ahead: {iri: "http://www.w3.org/2006/time#before", match: related}
   coming: {iri: "http://www.w3.org/2006/time#hasBeginning", match: related}
   over_for: {iri: "http://www.w3.org/2006/time#hasEnd", match: related}
-  noted: {iri: "http://www.w3.org/ns/prov#wasGeneratedBy", match: related}
+  noted: {iri: "http://www.w3.org/ns/prov#wasGeneratedBy", match: related, also: [{iri: "http://www.w3.org/ns/sosa/Actuation", match: related}]}
   wanted: {iri: "https://brickschema.org/schema/Brick#Setpoint", match: close}
   settles: {iri: "https://www.w3.org/2019/wot/td#isIdempotent", match: close}
-  consented: {iri: "https://w3id.org/dpv#ConsentGiven", match: close}
+  may: {iri: "http://www.w3.org/ns/odrl/2/Permission", match: close}
+  barred: {iri: "http://www.w3.org/ns/odrl/2/Prohibition", match: close}
+  owed: {iri: "http://www.w3.org/ns/odrl/2/Duty", match: related}
+  consented: {iri: "https://w3id.org/dpv#ConsentGiven", match: close, also: [{iri: "http://www.w3.org/ns/odrl/2/Permission", match: related}]}
   lapsed: {iri: "https://w3id.org/dpv#ConsentExpired", match: close}
   revoked: {iri: "https://w3id.org/dpv#ConsentWithdrawn", match: close}
   piles: {iri: "https://www.w3.org/2019/wot/td#isIdempotent", match: related}

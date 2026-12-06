@@ -60,7 +60,7 @@ def check_alignment(root):
     import yaml
 
     terms = type_terms(root)
-    terms["relation"] = ("ahead", "coming", "over_for", "noted", "wanted", "settles", "piles", "undoes", "consented", "lapsed", "revoked")
+    terms["relation"] = ("ahead", "coming", "over_for", "noted", "wanted", "settles", "piles", "undoes", "consented", "lapsed", "revoked", "may", "barred", "owed")
     path = Path(root) / "meaning" / "align.yaml"
     try:
         table = yaml.safe_load(path.read_text())
@@ -70,6 +70,11 @@ def check_alignment(root):
     if not isinstance(table, dict):
         print(f"  {path.name}: expected a mapping by ontology type")
         return False
+
+    def good(row):
+        return (isinstance(row["iri"], str) and not any(char.isspace() for char in row["iri"])
+                and urlsplit(row["iri"]).scheme in {"http", "https"} and urlsplit(row["iri"]).netloc
+                and row["match"] in terms["match"])
 
     failures = [f"unknown alignment group {name}" for name in sorted(set(table) - set(terms))]
     mapped = local = 0
@@ -83,11 +88,9 @@ def check_alignment(root):
             row = rows.get(term)
             if isinstance(row, dict) and set(row) == {"nina_only"} and isinstance(row["nina_only"], str) and row["nina_only"].strip():
                 local += 1
-            elif (isinstance(row, dict) and set(row) == {"iri", "match"}
-                    and isinstance(row["iri"], str) and not any(char.isspace() for char in row["iri"])
-                    and urlsplit(row["iri"]).scheme in {"http", "https"} and urlsplit(row["iri"]).netloc
-                    and row["match"] in terms["match"]):
-                mapped += 1
+            elif isinstance(row, dict) and set(row) - {"also"} == {"iri", "match"} and good(row) and all(
+                    isinstance(more, dict) and set(more) == {"iri", "match"} and good(more) for more in row.get("also", [])):
+                mapped += 1 + len(row.get("also", []))   # also: the same term in further vocabularies (WoT, Brick, ODRL, DPV)
             else:
                 failures.append(f"{name}.{term}: needs an absolute IRI and SKOS match, or a nina_only reason")
     print(f"  alignment: {mapped} external mappings, {local} local terms, {len(failures)} findings")
