@@ -8,8 +8,9 @@ catalog told 1.
 provenance text "told: what a person tells her about somebody (a name, a part here, an absence), kept by the world" "2026-12-07".
 layers (dyn).
 stages (serve).
+include "../shared/home_world.llp".
+include "../iface/home.llp".
 
-namespace home produce (dyn).
 type relation {named part away other}.
 type told_act {keep forget}.
 pred cmd_keep(relation) : home.      % a person states R about somebody

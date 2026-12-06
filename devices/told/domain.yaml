@@ -7,3 +7,4 @@ host: nina_world.host:told   # the runtime's world host (interfaces/README.md): 
 intent: {spec: intent.yaml}
 clock: {beats: 1, period: 1}
 records: records/
+shared: {ask_told: in}   # the home composition: the person's intent to the card (iface/home.llp)
