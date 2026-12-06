@@ -3,23 +3,31 @@
 % Sources merged: schema.org Role, PROV-O (acting on behalf of somebody), FOAF (person, group; "knows" grants nothing).
 % needs: classes activity influence
 catalog onto_agency 2.
-types (role deed class).
+types (role deed class force).
 bwd free(role).                   % may do any deed
 bwd may(role, deed).
 bwd barred(role, deed).
 bwd allowed(role, deed).
 bwd reviewable(role, deed, class).
 bwd flaw_may(role, deed).         % allowed and barred
+bwd leaves(force).                  % said so, a deed its words name is not asked for: it is answered in words
+bwd waits(force).                 % said so, the deed depends on something not yet known
+bwd flaw_force(force).            % idle and waiting at once
 
 allowed(R, D) :- may(R, D).
 allowed(R, D) :- free(R), applies(D, K).
 flaw_may(R, D) :- allowed(R, D), barred(R, D).
+flaw_force(F) :- leaves(F), waits(F).
 reviewable(owner, D, K) :- lastingly(D, K).
 reviewable(R, D, K) :- allowed(R, D), lastingly(D, K), can_object(D, K).
 
 namespace agency produce (dyn).
 pred asker(role) : agency.               % a reading: the role of whoever asks
 pred asked(deed, class) : agency.         % an edge: a request
+pred mentioned(deed, class) : agency.     % an edge: the person's words name the deed, and were not a request for it
+pred saying(force) : agency.              % a reading: what the person's turn was (its interpreter's word for it)
+pred left(deed, class) : agency.          % not done: nobody asked for it
+pred deferred(deed, class) : agency.      % not done yet: it waits for what it depends on
 pred go(deed, class) : agency.            % carry it out
 pred held(deed, class) : agency.          % not yet: weigh(..) was asked; a doubt(..) keeps it held
 pred review_lasting(role, deed, class) : agency. % a lasting deed still needs an objection check
@@ -36,6 +44,10 @@ stage act {
   admit [dyn] : asked(D, K) * applying(D, K) * $asker(R) * allowed(R, D) * milding(D, K) -o go(D, K).
   %% May I {D} a {K}? A lasting change needs a second look (B01-C06).
   admit_lasting [dyn] : asked(D, K) * applying(D, K) * $asker(R) * allowed(R, D) * lastingly(D, K) -o held(D, K) * review_lasting(R, D, K).
+  %% Nobody asked me to {D} a {K}: what was said was a {F}. I answer it and change nothing.
+  leave [dyn] : mentioned(D, K) * applying(D, K) * $saying(F) * leaves(F) -o left(D, K).
+  %% To {D} a {K} waits: what was said makes it depend on something I do not know yet.
+  defer [dyn] : mentioned(D, K) * applying(D, K) * $saying(F) * waits(F) -o deferred(D, K).
   %% {D} is not for a {R} to ask.
   bar [dyn] : asked(D, K) * applying(D, K) * $asker(R) * barred(R, D) -o turned_away(D, K).
   %% I {D} a {K}.

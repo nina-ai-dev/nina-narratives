@@ -1,0 +1,6 @@
+% turn the music on. no, leave it: left
+assert mentioned(begin,music)
+assert saying(withdrawal)
+assert asker(owner)
+run 40
+state

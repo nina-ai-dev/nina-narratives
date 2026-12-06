@@ -1,0 +1,6 @@
+% a request, said as one, is asked as ever
+assert asked(begin,music)
+assert saying(request)
+assert asker(owner)
+run 40
+state

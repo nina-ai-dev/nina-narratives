@@ -108,6 +108,14 @@ role:
   nina: {nina_only: "Nina's policy role when she acts on an idea or a retained request."}
   service: {iri: "https://schema.org/Role", match: broad}
   standing: {nina_only: "A step of a routine the person asked her to keep: it asks when its moment comes, on that yes."}
+force:
+  request: {nina_only: "The person's turn asks for the deed (a directive)."}
+  question: {nina_only: "The person's turn asks about it; it is answered in words."}
+  supposition: {nina_only: "The person's turn asks what would happen, not for it to happen."}
+  condition: {nina_only: "The person's turn makes the deed depend on something not known yet."}
+  withdrawal: {nina_only: "The person's turn takes the deed back."}
+  report: {nina_only: "The person's turn tells what somebody else said or wrote."}
+  farewell: {nina_only: "The person's turn only ends the conversation."}
 match:
   exact: {iri: "http://www.w3.org/2004/02/skos/core#exactMatch", match: exact}
   broad: {iri: "http://www.w3.org/2004/02/skos/core#broadMatch", match: exact}
