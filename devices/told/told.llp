@@ -15,7 +15,8 @@ include "../iface/home.llp".
 type relation {named part away device other}.
 type told_act {keep forget}.
 pred cmd_keep(relation) : home.      % a person states R about somebody
-pred cmd_forget(relation) : home.    % a person takes the statement of R about somebody back
+pred cmd_forget(relation) : home.
+pred cmd_unlink(relation) : home.    % a person ends their own statement (that she knows them by a device)    % a person takes the statement of R about somebody back
 pred said(told_act) : home.
 pred refused(told_act) : home.
 
@@ -36,8 +37,10 @@ stage serve {
   forget_named [dyn] : cmd_forget(named) -o said(forget).
   %% Forgotten: their part here.
   forget_part [dyn] : cmd_forget(part) -o said(forget).
-  %% Done: I no longer know you by your phone.
+  %% Forgotten: I no longer know them by a device.
   forget_device [dyn] : cmd_forget(device) -o said(forget).
+  %% Done: I no longer know you by your phone.
+  unlink_device [dyn] : cmd_unlink(device) -o said(forget).
   %% Forgotten: that they are away.
   forget_away [dyn] : cmd_forget(away) -o said(forget).
 }

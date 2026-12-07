@@ -37,7 +37,7 @@ spoken:
 map:
   - {verb: KEEP, atom: "cmd_keep({relation:relation})", act: keep}
   - {verb: FORGET, atom: "cmd_forget({relation:relation})", act: forget}
-  - {verb: UNLINK, atom: "cmd_forget(device)", act: forget}
+  - {verb: UNLINK, atom: "cmd_unlink(device)", act: forget}
 outcomes: {said: done, refused: refused}
 handles:
   relation:

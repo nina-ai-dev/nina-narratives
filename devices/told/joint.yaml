@@ -8,5 +8,5 @@ steps:
   - {say: "a guest may not take a statement back: told is never asked", ask: FORGET, as: guest, slots: {relation: named}, answer: turned_away, rule: none, ends: none, going: {}}
   - {say: "the owner takes it back: a record removed is weighed first, then done at the owner's word", ask: FORGET, as: owner, slots: {relation: named}, answer: held, rule: "forget_named", ends: done, going: {}}
   - {say: "a guest asks her to know them by their phone: noted", ask: KEEP, as: guest, slots: {relation: device}, answer: go, rule: "keep_device", ends: done, going: {}}
-  - {say: "and withdraws it: their own consent, never another's to allow", ask: UNLINK, as: guest, slots: {}, answer: go, rule: "forget_device", ends: done, going: {}}
+  - {say: "and withdraws it: their own consent, never another's to allow", ask: UNLINK, as: guest, slots: {}, answer: go, rule: "unlink_device", ends: done, going: {}}
   - {say: "a service may not note anything", ask: KEEP, as: service, slots: {relation: named}, answer: turned_away, rule: none, ends: none, going: {}}
