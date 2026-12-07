@@ -1,0 +1,10 @@
+# Told and Nina's ontology together (nina-narratives ontology/joint.py says what a step is). Noting what a person
+# says is mild and open to a guest (anybody may say who they are); taking a statement back is not a guest's.
+steps:
+  - {say: "a guest says who she is: noted", ask: KEEP, as: guest, slots: {relation: named}, answer: go, rule: "keep_named", ends: done, going: {}}
+  - {say: "a member says they are the administrator: noted", ask: KEEP, as: member, slots: {relation: part}, answer: go, rule: "keep_part", ends: done, going: {}}
+  - {say: "somebody is away", ask: KEEP, as: owner, slots: {relation: away}, answer: go, rule: "keep_away", ends: done, going: {}}
+  - {say: "what is none of the relations is not kept as a statement", ask: KEEP, as: owner, slots: {relation: other}, answer: go, rule: "keep_other", ends: refused, going: {}}
+  - {say: "a guest may not take a statement back: told is never asked", ask: FORGET, as: guest, slots: {relation: named}, answer: turned_away, rule: none, ends: none, going: {}}
+  - {say: "the owner takes it back: a record removed is weighed first, then done at the owner's word", ask: FORGET, as: owner, slots: {relation: named}, answer: held, rule: "forget_named", ends: done, going: {}}
+  - {say: "a service may not note anything", ask: KEEP, as: service, slots: {relation: named}, answer: turned_away, rule: none, ends: none, going: {}}

@@ -22,6 +22,7 @@ class:
   record: {iri: "http://www.w3.org/ns/prov#Entity", match: broad}
   plan: {iri: "http://www.w3.org/ns/prov#Plan", match: close}
   appointment: {iri: "https://schema.org/Event", match: related}
+  statement: {iri: "http://www.w3.org/ns/prov#Entity", match: broad}
   automation_definition: {iri: "http://www.w3.org/ns/prov#Plan", match: broad}
   entry: {iri: "https://schema.org/ListItem", match: close}
   occurrence: {iri: "https://schema.org/Event", match: close}
@@ -93,6 +94,7 @@ deed:
   publish: {iri: "https://schema.org/ShareAction", match: close}
   tell: {iri: "https://schema.org/InformAction", match: close}
   invite: {iri: "https://schema.org/InviteAction", match: exact}
+  note: {nina_only: "Taking note of what a person states about somebody; the world keeps it with who said it."}
   install: {iri: "https://schema.org/InstallAction", match: related}
   revise: {iri: "https://schema.org/UpdateAction", match: close}
   arm: {iri: "https://schema.org/ActivateAction", match: close}

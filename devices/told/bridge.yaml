@@ -1,0 +1,13 @@
+# What she is told, in Nina's ontology's terms (nina-narratives ontology/PORTING.md). Taking note of a statement and
+# removing one are deeds on a statement; the relation, whom it is about and the value are the call's own, kept by
+# the world with who said it. She never notes her own word.
+plugin: told
+domain: told
+ontology: nina_ontology 2
+
+concepts:
+  told: {match: broad, class: statement, labels: {en: {pref: statement, alt: [what I was told, introduction]}}}
+
+offers:
+  KEEP:   {deed: note, class: statement, hers: false}
+  FORGET: {deed: remove, class: statement, hers: false}
