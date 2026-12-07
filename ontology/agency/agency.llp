@@ -46,6 +46,7 @@ pred held(deed, class) : agency.          % not yet: weigh(..) was asked; a doub
 pred review_lasting(role, deed, class) : agency. % a lasting deed still needs an objection check
 pred office_consent : agency.            % the office requires consent to every lasting deed
 pred consented(deed, class) : agency.    % a reading: the world supplies approval for this deed
+pred owner_near : agency.                 % a reading: the owner's paired phone is near her (docs/design/near-phone.md)
 % The life of a yes. The world keeps it (who gave it, for which deed, until when) and supplies consented(..) only
 % while it stands; when it has ended the world says how, instead: never both (ODRL: a permission's constraint;
 % DPV: consent given, expired, withdrawn). A person's own request now is a yes of its own and is not touched.
@@ -115,6 +116,8 @@ stage act {
   approval_taken_back [dyn] : $held(D, K) * $office_consent * revoked(D, K) * lastingly(D, K) -o no_longer(D, K).
   %% I can weigh {D} for a {K} after receiving approval (V02-C12-S5).
   weigh_consented [dyn] : review_lasting(R, D, K) * allowed(R, D) * lastingly(D, K) * $office_consent * $consented(D, K) -o weigh(D, K).
+  %% The owner is here (their phone is near): their presence approves the request to {D} a {K} (the maintainer, 2026-12-07).
+  owner_near_approves [dyn] : $held(D, K) * $office_consent * $owner_near * lastingly(D, K) -o consented(D, K).
   %% The people concerned have approved the request to {D} a {K} (V02-C12-S5).
   recognize_request_approval [dyn] : held(D, K) * $office_consent * $consented(D, K) * lastingly(D, K) -o approved_request(D, K).
   %% The people concerned have approved my proposal to {D} a {K} (V02-C12-S5).

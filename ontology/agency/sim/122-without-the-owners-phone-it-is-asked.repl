@@ -1,0 +1,6 @@
+% the same request (publish the record) with the owner's phone not near: asked back, as before
+assert asked(publish,record)
+assert asker(member)
+assert office_consent
+run 40
+state
