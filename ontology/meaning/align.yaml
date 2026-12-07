@@ -58,6 +58,7 @@ class:
   hazard: {iri: "https://brickschema.org/schema/Brick#Alarm", match: related}
   smoke: {iri: "https://brickschema.org/schema/Brick#Smoke_Detection_Alarm", match: related}
   leak: {iri: "https://brickschema.org/schema/Brick#Leak_Alarm", match: related}
+  overheating: {iri: "https://brickschema.org/schema/Brick#High_Temperature_Alarm", match: related}
   gas: {iri: "https://brickschema.org/schema/Brick#CO_Sensor", match: related}
   weather: {iri: "http://www.wikidata.org/entity/Q11663", match: close}
   rain: {iri: "http://www.wikidata.org/entity/Q7925", match: exact}

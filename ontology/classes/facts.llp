@@ -12,7 +12,7 @@ type class {thing
   bathing task
   airing heating cooling dehumidifying lighting shading timer scene mood climate
   weather rain sunshine frost heatwave storm
-  hazard smoke leak gas
+  hazard smoke leak gas overheating
   arrival lingering}.
 % upper
 is_a(agent, thing). is_a(place, thing). is_a(object, thing). is_a(occurrence, thing).
@@ -61,4 +61,7 @@ is_a(arrival, activity).
 % somebody who came in is still there a while later and nobody has spoken: the occasion for small talk
 is_a(lingering, activity).
 is_a(smoke, hazard). is_a(leak, hazard). is_a(gas, hazard).
+% the machine she runs on past its limit (a Pi in a closed office): a hazard, told at once to whoever is near, quiet
+% or not, so that a person opens the window or the cupboard before it is shut down (the maintainer, 2026-12-07)
+is_a(overheating, hazard).
 disjoint(procedure, rest). disjoint(rest, play). disjoint(rest, gathering).
