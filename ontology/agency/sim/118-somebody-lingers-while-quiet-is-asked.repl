@@ -1,0 +1,5 @@
+% the same while quiet was asked: no remark
+assert arose(lingering,here)
+assert quiet
+run 40
+state

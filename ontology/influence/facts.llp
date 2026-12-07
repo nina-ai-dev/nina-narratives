@@ -19,3 +19,5 @@ minds(cooking, presence, low).
 grave(cooking, presence, low).
 % harm: told at once, whatever else is done and whoever asked for quiet
 dire(hazard).
+% a greeting: a plain word, so it waits while quiet is asked (and is then not worth saying)
+greeted(arrival). greeted(lingering).   % small talk: one remark, as plain as a greeting

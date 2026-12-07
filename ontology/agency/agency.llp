@@ -89,6 +89,8 @@ stage act {
   % ── what she has to tell: urgency against quiet ──
   %% The {K} {S} is for a person to hear of now.
   tell_harm [dyn] : harm(K, S) -o telling(urgent, K).
+  %% A word for the {K} {S}, if nobody asked for quiet.
+  tell_came [dyn] : came(K, S) -o telling(plain, K).
   %% This cannot wait: I say it now, though quiet was asked.
   tell_through [dyn] : telling(urgent, K) * $quiet -o say_now(K) * past_quiet(K).
   %% Quiet was asked: I keep what I have to say about the {K} for later.

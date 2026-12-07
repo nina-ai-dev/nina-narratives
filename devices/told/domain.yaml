@@ -1,6 +1,6 @@
 # Told: what a person tells her about somebody (a name, a part here, an absence), kept by the world. The host is nina-live's (core/told.go).
 display: what she was told
-line: "told: what a person tells you about somebody: KEEP who somebody is (their name: \"I'm Ana\"), their part here (\"I am the administrator\"), or that they are away; FORGET takes it back. Not for other things to remember (the memory tool)"
+line: "told: what a person tells you about somebody: KEEP who somebody is (their name: \"I'm Ana\"), their part here (\"I am the administrator\"), or that they are away; KEEP device: the person may be known by their phone (\"you can recognise me by my phone\"), UNLINK ends that; FORGET takes a statement back. Not for other things to remember (the memory tool)"
 voice: third
 program: told.llp
 host: nina_world.host:told   # the runtime's world host (interfaces/README.md): SITL sitl/nina_world, nina-live its own

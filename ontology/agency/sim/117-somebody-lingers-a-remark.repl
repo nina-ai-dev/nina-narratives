@@ -1,0 +1,4 @@
+% somebody who came in is still there, nobody spoke, no quiet: a remark now
+assert arose(lingering,here)
+run 40
+state

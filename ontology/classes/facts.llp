@@ -12,7 +12,8 @@ type class {thing
   bathing task
   airing heating cooling dehumidifying lighting shading timer scene mood climate
   weather rain sunshine frost heatwave storm
-  hazard smoke leak gas}.
+  hazard smoke leak gas
+  arrival lingering}.
 % upper
 is_a(agent, thing). is_a(place, thing). is_a(object, thing). is_a(occurrence, thing).
 is_a(person, agent). is_a(group, agent). is_a(service, agent).
@@ -54,5 +55,10 @@ is_a(rain, weather). is_a(sunshine, weather). is_a(frost, weather). is_a(heatwav
 % harm that happens by itself (a detector's word for it): nothing of hers stops it, and a person must hear of it.
 % She is no alarm: what must not fail has its own (as the common assistants say of their automations)
 is_a(hazard, phenomenon). disjoint(hazard, weather).
+% somebody comes in after nobody was there (a presence sensor's word for it, or a device's): what somebody does, and
+% the occasion for a word of hers. She does not know who: that is said, not sensed
+is_a(arrival, activity).
+% somebody who came in is still there a while later and nobody has spoken: the occasion for small talk
+is_a(lingering, activity).
 is_a(smoke, hazard). is_a(leak, hazard). is_a(gas, hazard).
 disjoint(procedure, rest). disjoint(rest, play). disjoint(rest, gathering).
