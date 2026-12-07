@@ -1,0 +1,8 @@
+% the office: a member asks to publish the record while the owner's paired phone is near (the maintainer, 2026-12-07:
+% the owner in the room is the approval of a lasting deed)
+assert asked(publish,record)
+assert asker(member)
+assert office_consent
+assert owner_near
+run 40
+state
