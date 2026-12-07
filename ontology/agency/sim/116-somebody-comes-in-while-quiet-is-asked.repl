@@ -1,0 +1,5 @@
+% somebody comes in while quiet was asked: no word now
+assert arose(arrival,here)
+assert quiet
+run 40
+state

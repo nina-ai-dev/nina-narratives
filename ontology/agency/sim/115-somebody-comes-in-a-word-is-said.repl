@@ -1,0 +1,4 @@
+% somebody comes in, no quiet: a word now
+assert arose(arrival,here)
+run 40
+state

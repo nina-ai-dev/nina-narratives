@@ -16,6 +16,7 @@ bwd objection(deed, class, class, quality, level).
 bwd can_object(deed, class).
 bwd grave(class, quality, level).         % ... and so bad that a person must hear of it (stated for what it minds)
 bwd dire(class).                          % an occurrence that must be told to a person at once, wherever it is
+bwd greeted(class).                       % an occurrence she has a word for when it begins (a person coming in)
 bwd flaw_dire(class).                     % dire, and nothing that happens by itself (only a phenomenon is)
 bwd flaw_grave(class, quality, level).    % grave, and yet it pushes it there itself (LLP cannot test "not minded")
 bwd flaw_push(class, quality).            % it pushes one quality both ways
@@ -47,6 +48,7 @@ pred because_from(sphere, quality, level) : influence.
 pred at_risk(class, quality, level) : influence.           % inside a beat: the occurrence here that the level is bad for
 pred arose(class, sphere) : influence.                % an edge: such an occurrence has just begun there (a detector's word)
 pred harm(class, sphere) : influence.                 % harm there: a person must hear of it now (agency: told as urgent)
+pred came(class, sphere) : influence.                 % such an occasion there: she has a plain word for it (agency: told as plain)
 pred alert(class, quality, level) : influence.             % a person must hear of it, whatever else is done
 
 stage act {
@@ -81,6 +83,9 @@ stage act {
   % ── harm ──
   %% There is {K} {S}: a person must hear of it now.
   harmed [dyn] : arose(K, S) * within(K, J) * dire(J) -o harm(K, S) * at(K, S).
+  % ── an occasion for a word ──
+  %% Somebody's {K} {S}: a word is in order.
+  came_in [dyn] : arose(K, S) * within(K, J) * greeted(J) -o came(K, S).
 
   % ── a deed that waits for a second look ──
   %% {D} a {K} would be bad for the {R} going on here.
