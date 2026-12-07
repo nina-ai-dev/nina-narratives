@@ -1,7 +1,8 @@
 % Told: what a person tells her about somebody, kept as the world's (metis-worlds World.Tell): who somebody is, what
 % their part here is, that they are away. Not a note in free words (her memory tool keeps those, for recall) and
 % not a goal for a room (comfort's AIM): a statement of one of a few relations, about one person, by a person, in a
-% turn, which a later word replaces and which can be taken back. The rules say which relations there are; whether
+% turn, which a later word replaces and which can be taken back. A person may also ask her to know them by a device
+% they carry (device): the host links the one that came in with them, and UNLINK ends it, for anybody of their own. The rules say which relations there are; whether
 % the turn asked for it, and who may, is the agency's (a deed: note, remove; class: statement). The value and whom
 % it is about are the call's own: the host writes them to the world after a rule here has said yes.
 catalog told 1.
@@ -11,7 +12,7 @@ stages (serve).
 include "../shared/home_world.llp".
 include "../iface/home.llp".
 
-type relation {named part away other}.
+type relation {named part away device other}.
 type told_act {keep forget}.
 pred cmd_keep(relation) : home.      % a person states R about somebody
 pred cmd_forget(relation) : home.    % a person takes the statement of R about somebody back
@@ -19,6 +20,8 @@ pred said(told_act) : home.
 pred refused(told_act) : home.
 
 stage serve {
+  %% Noted: I will know you by your phone; say so whenever you want me to stop.
+  keep_device [dyn] : cmd_keep(device) -o said(keep).
   %% I can keep who somebody is, their part here, or that they are away. This is none of those: I keep it in mind for now only.
   keep_other [dyn] : cmd_keep(other) -o refused(keep).
   %% Noted: who it is.
@@ -33,6 +36,8 @@ stage serve {
   forget_named [dyn] : cmd_forget(named) -o said(forget).
   %% Forgotten: their part here.
   forget_part [dyn] : cmd_forget(part) -o said(forget).
+  %% Done: I no longer know you by your phone.
+  forget_device [dyn] : cmd_forget(device) -o said(forget).
   %% Forgotten: that they are away.
   forget_away [dyn] : cmd_forget(away) -o said(forget).
 }

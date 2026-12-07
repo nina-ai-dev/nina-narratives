@@ -13,6 +13,9 @@ applies(invite, person). mild(invite, person).
 % to take note of what a person states about somebody: easily taken back. Forgetting it is removing a record:
 % lasting, like any record removed. Noting is not adding to a list: anybody may say who they are
 applies(note, statement). mild(note, statement).
+% to end a statement of one's own: that she knows a person by a device they carry. Withdrawing one's own consent is
+% never another's to allow, and nothing is lost (it can be given again): mild, for anybody
+applies(end, statement). mild(end, statement).
 % to tell a person something (a message, an announcement, a word passed on): said is said
 applies(tell, person). applies(tell, group). mild(tell, person). mild(tell, group).
 % tune: give the mood another character. A deed of its own, because who may set is not who may tune. Not begin: each

@@ -11,3 +11,4 @@ concepts:
 offers:
   KEEP:   {deed: note, class: statement, hers: false}
   FORGET: {deed: remove, class: statement, hers: false}
+  UNLINK: {deed: end, class: statement, hers: false}   # one's own consent withdrawn: mild, for anybody
