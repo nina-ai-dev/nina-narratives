@@ -11,7 +11,12 @@ steps:
   - {say: "a video starts with its sound", world: [+video_started]}
   - {say: "the radio gives way by itself, and she is told nothing", beat: true, rule: "yield[O=rock]", going: {}}
   - {say: "the owner stops it", ask: STOP, as: owner, slots: {}, answer: go, rule: "off[O=rock]", ends: done, going: {}}
-  - {say: "the host knows what played here last, and what is the favourite", world: ["+last_here(jazz)", "+favourite(pop)"]}
+  - {say: "a fresh place (the office harness, 2026-12-08): nothing played here at this hour yet, no taste; the place's pick is jazz", world: ["+first_here(jazz)", "+untasted"]}
+  - {say: "the usual: there is no last time to claim, so jazz begins, and she says so", ask: AGAIN, as: owner, slots: {}, answer: go, rule: "again_first[O=jazz]", ends: done, going: {}}
+  - {say: "stopped", ask: STOP, as: owner, slots: {}, answer: go, rule: "off[O=jazz]", ends: done, going: {}}
+  - {say: "something, with no taste yet and nothing played here: the place's pick, to begin with", ask: SOMETHING, as: owner, slots: {}, answer: go, rule: "something_first[O=jazz]", ends: done, going: {}}
+  - {say: "stopped again", ask: STOP, as: owner, slots: {}, answer: go, rule: "off[O=jazz]", ends: done, going: {}}
+  - {say: "the host knows what played here last (so no first_here), and what is the favourite", world: ["-first_here(jazz)", "-untasted", "+last_here(jazz)", "+favourite(pop)"]}
   - {say: "the usual again", ask: AGAIN, as: owner, slots: {}, answer: go, rule: "again[O=jazz]", ends: done, going: {}}
   - {say: "and stopped", ask: STOP, as: guest, slots: {}, answer: go, rule: "off[O=jazz]", ends: done, going: {}}
   - {say: "something: the taste chooses, and not the ontology", ask: SOMETHING, as: owner, slots: {}, answer: go, rule: "something[O=pop]", ends: done, going: {}}
