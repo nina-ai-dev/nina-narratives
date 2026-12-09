@@ -1,0 +1,6 @@
+% a journey a disruption is reported against, both deeds among the options: another reserved, then the spoiled one released
+assert threatened(journey,disruption)
+assert option(reserve,journey)
+assert option(release,journey)
+run 20
+state

@@ -1,0 +1,5 @@
+% CONTROL: threatened, but only release among the options: the place is not given up with no other held (silent)
+assert threatened(journey,disruption)
+assert option(release,journey)
+run 20
+state

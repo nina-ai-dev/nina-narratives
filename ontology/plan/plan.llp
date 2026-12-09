@@ -5,10 +5,13 @@
 %   did(D, K)     the deed is a step of the plan
 %   have(S)       a supply that is there
 %   made(K)       an occurrence of the class has been carried through
+%   other(C)      another place of the same kind is held beside the one in trouble
+%   safe(C)       what threatened it no longer touches it
 % Ending or lowering one cause makes nothing fair while another cause still holds it: LLP cannot say "no other
 % cause", so the plan verb checks that (plan.yaml: causes) before it takes such a step.
 % Derived from the ontology's own tables: against (remedy: a function pushing the quality the other way),
-% draws, carries and easing (remedy, qualities), pushing (influence), using and precedes (activity), applies (activity).
+% draws, carries and easing (remedy, qualities), pushing (influence), using and precedes (activity), applies (activity),
+% threatened (influence: a thing reported that spoils what is coming or going on).
 % needs: classes qualities activity influence remedy
 catalog onto_plan 1.
 namespace plan produce (dyn).
@@ -16,6 +19,8 @@ pred option(deed, class) : plan.
 pred did(deed, class) : plan.
 pred have(class) : plan.
 pred made(class) : plan.
+pred other(class) : plan.
+pred safe(class) : plan.
 
 stage act {
   %% Begin a {K}: it works against {Q} being {L} here, whatever still pushes it.
@@ -37,6 +42,12 @@ stage act {
   buy [dyn] : option(add, entry) * short(S) * within(S, supply) -o have(S) * did(add, entry).
   %% Begin a {K}: it uses up the {S}.
   make [dyn] : option(begin, K) * applying(begin, K) * using(K, S) * have(S) -o made(K) * did(begin, K).
+  % What is threatened and can be reserved and released (a journey, a leg of one) is put right by taking another
+  % place first and only then giving up the one in trouble: the other way round the person may be left with none.
+  %% Reserve another {C}: one the {D} does not touch, held beside the one in trouble.
+  rebook [dyn] : option(reserve, C) * applying(reserve, C) * $threatened(C, D) * spoiling(D, C) -o other(C) * did(reserve, C).
+  %% Release the {C} the {D} spoils: the other one stands.
+  give_up [dyn] : option(release, C) * applying(release, C) * threatened(C, D) * spoiling(D, C) * other(C) -o safe(C) * did(release, C).
   %% Begin a {N}: it follows the {K}.
   then [dyn] : option(begin, N) * applying(begin, N) * precedes(K, N) * made(K) -o made(N) * did(begin, N).
 }

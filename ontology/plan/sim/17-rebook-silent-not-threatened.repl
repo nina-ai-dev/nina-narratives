@@ -1,0 +1,5 @@
+% CONTROL: nothing reported against the journey: nothing reserved, nothing released (silent)
+assert option(reserve,journey)
+assert option(release,journey)
+run 20
+state
