@@ -1,0 +1,5 @@
+% CONTROL: revise does not apply to a feed (activity: revise on a document or a routine)
+assert kept(feed)
+assert option(revise,feed)
+run 20
+state

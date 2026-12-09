@@ -1,0 +1,5 @@
+% a person to invite, no appointment kept: the appointment is added first
+assert option(add,appointment)
+assert option(invite,person)
+run 20
+state

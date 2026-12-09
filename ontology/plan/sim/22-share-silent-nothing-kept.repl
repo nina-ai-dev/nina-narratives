@@ -1,0 +1,4 @@
+% CONTROL: publish alone, nothing kept: nothing is shared
+assert option(publish,document)
+run 20
+state

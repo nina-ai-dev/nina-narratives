@@ -1,0 +1,5 @@
+% a document kept: revised, it stays kept
+assert kept(document)
+assert option(revise,document)
+run 20
+state

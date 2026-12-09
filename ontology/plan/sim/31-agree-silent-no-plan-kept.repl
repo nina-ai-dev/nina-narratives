@@ -1,0 +1,4 @@
+% CONTROL: no plan kept: setting replaces nothing
+assert option(set,plan)
+run 20
+state

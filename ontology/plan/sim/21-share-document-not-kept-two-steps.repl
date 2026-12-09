@@ -1,0 +1,5 @@
+% a document not there yet, to be shared: added first, then published
+assert option(add,document)
+assert option(publish,document)
+run 20
+state

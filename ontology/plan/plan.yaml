@@ -49,9 +49,14 @@ facts:
   done:    "made({class})"                         # a cooking has been carried through
   threatened: "threatened({class},{by})"           # a journey a disruption is reported against
   safe:    "safe({class})"                         # what threatened it no longer touches it
-goals: [quality, done, have, safe]                       # what may be asked for
+  kept:    "kept({record})"                        # a record is there: a note, a feed followed, an appointment, a plan
+  gone:    "gone({record})"                        # it is no longer kept
+  shared:  "shared({record})"                      # others have it too
+  revised: "revised({record})"                     # it says something else than it did
+  invited: "invited({guest})"                      # somebody is asked to the appointment kept
+goals: [quality, done, have, safe, kept, gone, shared, revised, invited]   # what may be asked for
 defaults: {where: here}
-stated: [quality, going, coming, short, threatened]  # what an asker may say is so now; a thing done or a supply
+stated: [quality, going, coming, short, threatened, kept]  # what an asker may say is so now; a thing done or a supply
                                                    # there is an outcome: only the home's own world holds it
 say:                                               # each kind as a phrase, for whoever cannot write fields
   quality: "{quality} {level} {where}"             # noise high here; humidity high outside
@@ -62,7 +67,12 @@ say:                                               # each kind as a phrase, for 
   done:    "{class} done"
   threatened: "{class} threatened {by}"            # journey threatened disruption
   safe:    "{class} safe"
-prefer: [quality, threatened, going, short, have, coming, done]   # a phrase with none of a kind's own words: the first it fits
+  kept:    "{record} kept"                         # document kept; appointment kept
+  gone:    "{record} gone"
+  shared:  "{record} shared"
+  revised: "{record} revised"
+  invited: "{guest} invited"
+prefer: [quality, threatened, going, short, have, coming, done, kept]   # a phrase with none of a kind's own words: the first it fits
 words:                                             # other words for a value, as people and models say them
                                                    # (a word may say two slots at once: loud is noise, and high)
   washing: [laundry, washing machine]
@@ -87,6 +97,16 @@ words:                                             # other words for a value, as
   journey: [trip, train, flight, connection, travel]
   disruption: [delay, delayed, cancellation, cancelled, strike, disrupted]
   safe: [saved, secured, still works]
+  kept: [added, written, saved, followed, booked, exists, there is]
+  gone: [removed, deleted, unfollowed, cancelled, taken off]
+  shared: [published, sent out, shared with]
+  revised: [changed, corrected, updated, rewritten, edited]
+  invited: [asked along, asked to come]
+  document: [note, page, notes, doc]
+  feed: [blog, news feed, rss]
+  appointment: [event, meeting, calendar entry]
+  plan: [week plan, meal plan]
+  person: [somebody, someone, friend, guest]
 right:                                             # a goal not in these words: what is said wrong now, put right
   - {from: coming, to: done}                       # what is planned, done (the end before a step toward it)
   - {from: quality, to: quality, set: {level: fair, where: here}}

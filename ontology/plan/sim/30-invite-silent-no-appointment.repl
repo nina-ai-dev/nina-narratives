@@ -1,0 +1,4 @@
+% CONTROL: invite alone, no appointment kept: nobody is invited
+assert option(invite,person)
+run 20
+state

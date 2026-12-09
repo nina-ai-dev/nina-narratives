@@ -1,0 +1,5 @@
+% a plan kept, setting among the options: it is replaced (revised), and stays kept
+assert kept(plan)
+assert option(set,plan)
+run 20
+state

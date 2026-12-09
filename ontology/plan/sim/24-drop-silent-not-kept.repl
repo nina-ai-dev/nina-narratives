@@ -1,0 +1,4 @@
+% CONTROL: nothing kept: removing takes nothing off
+assert option(remove,entry)
+run 20
+state

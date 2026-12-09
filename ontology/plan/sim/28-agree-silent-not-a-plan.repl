@@ -1,0 +1,5 @@
+% CONTROL: setting a function (the airing's speed) agrees no plan, though one is kept
+assert kept(plan)
+assert option(set,airing)
+run 20
+state

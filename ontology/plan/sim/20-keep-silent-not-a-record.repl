@@ -1,0 +1,4 @@
+% CONTROL: a supply is no record: adding one keeps nothing (within record)
+assert option(add,cleaner)
+run 20
+state

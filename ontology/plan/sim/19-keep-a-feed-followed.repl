@@ -1,0 +1,4 @@
+% a feed among the options: added, it is kept (a record)
+assert option(add,feed)
+run 20
+state

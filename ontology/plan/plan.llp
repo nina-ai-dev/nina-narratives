@@ -7,20 +7,35 @@
 %   made(K)       an occurrence of the class has been carried through
 %   other(C)      another place of the same kind is held beside the one in trouble
 %   safe(C)       what threatened it no longer touches it
+%   kept(R)       a record of the class is there (a list's entry, a note, a feed followed, an appointment, a plan)
+%   gone(R)       it is no longer kept
+%   shared(R)     others have it too
+%   revised(R)    it says something else than it did
+%   invited(P)    one of the class has been asked to the appointment kept
 % Ending or lowering one cause makes nothing fair while another cause still holds it: LLP cannot say "no other
 % cause", so the plan verb checks that (plan.yaml: causes) before it takes such a step.
 % Derived from the ontology's own tables: against (remedy: a function pushing the quality the other way),
 % draws, carries and easing (remedy, qualities), pushing (influence), using and precedes (activity), applies (activity),
-% threatened (influence: a thing reported that spoils what is coming or going on).
+% threatened (influence: a thing reported that spoils what is coming or going on); for records, applies and within
+% (activity, classes: add, remove, publish on a record; revise on a document; set on a plan; invite on a person).
 % needs: classes qualities activity influence remedy
 catalog onto_plan 1.
 namespace plan produce (dyn).
+% what is added to get a supply (the buy rule's deed): told as a fact, because a rule compares two variables, never
+% a variable with a name
+bwd buys(class).
+buys(entry).
 pred option(deed, class) : plan.
 pred did(deed, class) : plan.
 pred have(class) : plan.
 pred made(class) : plan.
 pred other(class) : plan.
 pred safe(class) : plan.
+pred kept(class) : plan.
+pred gone(class) : plan.
+pred shared(class) : plan.
+pred revised(class) : plan.
+pred invited(class) : plan.
 
 stage act {
   %% Begin a {K}: it works against {Q} being {L} here, whatever still pushes it.
@@ -48,6 +63,27 @@ stage act {
   rebook [dyn] : option(reserve, C) * applying(reserve, C) * $threatened(C, D) * spoiling(D, C) -o other(C) * did(reserve, C).
   %% Release the {C} the {D} spoils: the other one stands.
   give_up [dyn] : option(release, C) * applying(release, C) * threatened(C, D) * spoiling(D, C) * other(C) -o safe(C) * did(release, C).
+  % The records of the desk and of provisioning (fields/desk.yaml, fields/provisioning.yaml: a note or a page, a
+  % feed followed, an entry of a list, an appointment, a week's plan). A record is kept once added; what is done to
+  % one (removed, shared, changed) needs it kept, so a thing not yet there is added first. Whether she may is the
+  % gate's answer at each step, not this sandbox's: revising is nobody's but a person's, sharing waits for a yes.
+  %% A new {R} is added: it is kept from then on.
+  % not an entry: an entry is added for what is short (buy, above), and one deed has one effect here; putting a
+  % thing on a list is a single request, which needs no plan
+  keep [dyn] : option(add, R) * applying(add, R) * within(R, record) * buys(E) * R <> E -o kept(R) * did(add, R).
+  %% Remove the {R}: it is no longer kept.
+  drop [dyn] : option(remove, R) * applying(remove, R) * kept(R) -o gone(R) * did(remove, R).
+  %% Publish the {R}: those it is shared with have it too, and it stays kept.
+  share [dyn] : option(publish, R) * applying(publish, R) * $kept(R) -o shared(R) * did(publish, R).
+  %% Revise the {R}: it says something else from then on.
+  rewrite [dyn] : option(revise, R) * applying(revise, R) * $kept(R) -o revised(R) * did(revise, R).
+  %% Set the {P}: what was agreed before is replaced by it.
+  % a plan kept only: setting replaces what was agreed (activity: set plan, lasting), so with none kept there is
+  % nothing to replace, and a new one is added instead (keep)
+  agree [dyn] : option(set, P) * applying(set, P) * within(P, plan) * $kept(P) -o revised(P) * did(set, P).
+  % An invitation is to an appointment (desk.yaml: an event's "with: person"; V02-C03-S2): none kept, none to ask to.
+  %% Invite a {P}: they are asked to the appointment that is kept.
+  ask_along [dyn] : option(invite, P) * applying(invite, P) * $kept(appointment) -o invited(P) * did(invite, P).
   %% Begin a {N}: it follows the {K}.
   then [dyn] : option(begin, N) * applying(begin, N) * precedes(K, N) * made(K) -o made(N) * did(begin, N).
 }

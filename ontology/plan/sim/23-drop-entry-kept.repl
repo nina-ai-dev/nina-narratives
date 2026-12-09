@@ -1,0 +1,5 @@
+% an entry kept, removing among the options: it is gone
+assert kept(entry)
+assert option(remove,entry)
+run 20
+state
