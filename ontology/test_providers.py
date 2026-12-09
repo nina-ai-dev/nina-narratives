@@ -73,3 +73,34 @@ if __name__ == "__main__":
     test_tied_and_each_way_of_being_untied()
     test_a_thing_held_is_tied()
     print("ok")
+
+
+def test_a_carriers_reads_are_its_members_levels():
+    """A carrier's reads: names a level of the member's own manifest (devices/<member>/domain.yaml levels), and a
+    level of the ontology's (high, low, fair): a level renamed in a member is caught here, not found silent at home.
+    CONTROL: a name the member has not is a flaw."""
+    import yaml
+    root = os.path.dirname(os.path.abspath(__file__))
+    table = yaml.safe_load(open(os.path.join(root, "provides.yaml")))
+
+    def flaws(c):
+        r = c.get("reads") or {}
+        man = yaml.safe_load(open(os.path.join(root, "..", "devices", r["member"], "domain.yaml")))
+        out = []
+        for level in r:
+            if level == "member":
+                continue
+            if level not in ("high", "low", "fair"):
+                out.append("%s is no level" % level)
+                continue
+            for pred, name in r[level].items():
+                if name not in ((man.get("levels") or {}).get(pred) or {}).get("names", []):
+                    out.append("%s has no %s(%s)" % (r["member"], pred, name))
+        return out
+
+    read = [c for c in table["carriers"] if c.get("reads")]
+    assert len(read) == 4
+    for c in read:
+        assert flaws(c) == [], (c["quality"], c["sphere"])
+    bad = {"reads": {"member": "comfort", "high": {"heat": "hot"}, "medium": {}}}
+    assert flaws(bad) == ["comfort has no heat(hot)", "medium is no level"]

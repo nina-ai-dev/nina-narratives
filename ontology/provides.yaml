@@ -43,8 +43,17 @@ skills:
 # How a reading gets to her world, whoever provides it: a device of this kind in the home's map (a module's
 # nina_home_discover), read by the semantic world, turned into levels there, and observed by the named domain's
 # ports. A plugin's reading of a quality must be one of these; a quality with no row has no way in yet.
+# reads: how the member's levels read as the quality's level for her director and her planner (alignment step 5;
+# nina-live core/levels.go): the member's level pred and its name that means high or low; fair when every one of
+# fair's holds. "Maybe" names are no level: not known. Here is the home: any room (she does not know her own).
+# Humidity has no low (nothing reads dry air as amiss); outside has no high (nothing reads a hot day); presence
+# has no fair: somebody is here (high) or nobody is (low).
 carriers:
-  - {quality: temperature, sphere: here, map: "thermometer.temperature", observed_by: "comfort (cold, warm)"}
-  - {quality: humidity, sphere: here, map: "thermometer.humidity", observed_by: "comfort (humid)"}
-  - {quality: temperature, sphere: outside, map: "unit.outside", observed_by: "air (out_cold)"}
-  - {quality: presence, sphere: here, map: "presence", observed_by: "lights (present)"}
+  - {quality: temperature, sphere: here, map: "thermometer.temperature", observed_by: "comfort (cold, warm)",
+     reads: {member: comfort, high: {heat: warm}, low: {chill: cold}, fair: {heat: not_warm, chill: not_cold}}}
+  - {quality: humidity, sphere: here, map: "thermometer.humidity", observed_by: "comfort (humid)",
+     reads: {member: comfort, high: {damp: humid}, fair: {damp: dry}}}
+  - {quality: temperature, sphere: outside, map: "unit.outside", observed_by: "air (out_cold)",
+     reads: {member: air, low: {outside: cold_out}, fair: {outside: mild_out}}}
+  - {quality: presence, sphere: here, map: "presence", observed_by: "lights (present)",
+     reads: {member: lights, high: {presence: someone}, low: {presence: nobody}}}
