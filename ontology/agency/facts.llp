@@ -8,8 +8,11 @@ type urgency {urgent plain}.
 % a withdrawal ("…no, leave it"), a report of somebody else's words and a farewell leave it; a condition ("if it
 % freezes, …") makes it wait for what it depends on (the maintainer, 2026-12-06: the interpretation is the model's,
 % what becomes of it is the rules').
-type force {request question supposition condition withdrawal report farewell}.
-leaves(question). leaves(supposition). leaves(withdrawal). leaves(report). leaves(farewell).
+% A statement ("it is mild outside", "I've just started cooking pasta") tells how something is and asks for nothing:
+% with no word for it, its interpreter called such a turn a request, and a deed was done that nobody asked for (the
+% live gate, 2026-12-10: jazz begun on a remark about the weather, a timer set on a remark about the pasta).
+type force {request question supposition condition withdrawal report farewell statement}.
+leaves(question). leaves(supposition). leaves(withdrawal). leaves(report). leaves(farewell). leaves(statement).
 waits(condition).
 free(owner). free(member).
 may(guest, begin). may(guest, end). may(guest, pause). may(guest, resume). may(guest, raise). may(guest, lower).

@@ -1,0 +1,6 @@
+% I've just started cooking pasta: a statement. Its interpreter thought of a timer; nobody asked for one: left
+assert mentioned(begin,timer)
+assert saying(statement)
+assert asker(owner)
+run 40
+state

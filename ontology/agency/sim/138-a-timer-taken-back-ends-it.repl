@@ -1,0 +1,5 @@
+% set a timer ... no timer needed: said after the deed, the withdrawal takes it back (the link's edge): end it
+assert taken_back(begin,timer)
+assert asker(owner)
+run 40
+state
