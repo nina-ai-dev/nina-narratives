@@ -16,6 +16,14 @@ written here; 2 and 4 are coding tasks.
 | Paying | not a deed | absent from the table, so never carried out |
 | Beginning, ending a journey | unmarked | the person's own |
 
+Its entities and how they relate are in `ontology/fields/travel.yaml`, derived from the docs and sources of five
+OpenClaw skills (bahn, bvg-route, a-nach-b, aviationstack-flight-tracker; amadeus-flights from its registry page
+only, its source being gone from the registry). They were read as text and never run: the registry marks four of the
+five as suspicious on one scan or another. From them: `stop` (a place), `leg` (a journey in small), `departure` (a
+carrier's run, a phenomenon), `disruption` (a phenomenon), `ticket` (a record); the carrier is a `service`, a price
+or a timetable's answer a `statement`. All five only read: none reserves. Two things the field needs that the
+ontology cannot say yet are listed there under `open`.
+
 Traces: `ontology/agency/sim/130` to `133`. Not on main: the composed images must be re-pinned by a certification
 run first.
 

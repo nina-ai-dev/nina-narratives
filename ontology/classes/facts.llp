@@ -13,7 +13,7 @@ type class {thing
   airing heating cooling dehumidifying lighting shading timer scene mood climate
   weather rain sunshine frost heatwave storm
   hazard smoke leak gas overheating
-  arrival lingering journey}.
+  arrival lingering journey leg stop departure disruption ticket}.
 % upper
 is_a(agent, thing). is_a(place, thing). is_a(object, thing). is_a(occurrence, thing).
 is_a(person, agent). is_a(group, agent). is_a(service, agent).
@@ -63,6 +63,18 @@ is_a(lingering, activity).
 % travel (methodology/ONTOLOGY-FIRST.md, the first field written before its provider): somebody goes from one place
 % to another, by any means. A connection found in a timetable is a statement of its carrier; a ticket is a record.
 is_a(journey, activity). disjoint(journey, rest). disjoint(journey, gathering). disjoint(journey, procedure).
+% Its notions, from the travel providers read on 2026-12-09 (ontology/fields/travel.yaml: who names what). A journey is
+% made of legs, each one ride or walk between two stops; a leg is a journey in small, so what holds for a journey
+% holds for it. A stop is where one boards or leaves (a station, an airport, a bus stop), with its platform or gate.
+% A departure is a carrier's run leaving a stop at its time: it happens whether or not anybody rides. A disruption
+% is what a carrier reports against its runs (a delay, a cancellation, a closure). A ticket is the record of a place
+% reserved. The carrier is a service; a price or a timetable's answer is a statement of that service.
+is_a(leg, journey).
+is_a(stop, place).
+is_a(departure, phenomenon). is_a(disruption, phenomenon).
+disjoint(departure, weather). disjoint(departure, hazard). disjoint(disruption, weather). disjoint(disruption, hazard).
+disjoint(departure, disruption).
+is_a(ticket, record). disjoint(ticket, plan). disjoint(ticket, statement). disjoint(ticket, entry).
 is_a(smoke, hazard). is_a(leak, hazard). is_a(gas, hazard).
 % the machine she runs on past its limit (a Pi in a closed office): a hazard, told at once to whoever is near, quiet
 % or not, so that a person opens the window or the cupboard before it is shut down (the maintainer, 2026-12-07)

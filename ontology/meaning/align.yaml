@@ -56,6 +56,11 @@ class:
   arrival: {iri: "https://schema.org/ArriveAction", match: close}
   lingering: {nina_only: "Somebody who came in is still there a while later and nobody has spoken: the occasion for small talk."}
   journey: {iri: "https://schema.org/Trip", match: close}
+  leg: {nina_only: "One ride or walk of a journey between two stops (schema.org has it only as a Trip's subTrip)."}
+  stop: {nina_only: "Where one boards or leaves, whatever the means: a station, an airport, a bus stop."}
+  departure: {nina_only: "A carrier's run leaving a stop at its time, whether or not anybody rides."}
+  disruption: {nina_only: "What a carrier reports against its runs: a delay, a cancellation, a closure."}
+  ticket: {iri: "https://schema.org/Ticket", match: close}
   hazard: {iri: "https://brickschema.org/schema/Brick#Alarm", match: related}
   smoke: {iri: "https://brickschema.org/schema/Brick#Smoke_Detection_Alarm", match: related}
   leak: {iri: "https://brickschema.org/schema/Brick#Leak_Alarm", match: related}

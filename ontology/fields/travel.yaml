@@ -1,0 +1,74 @@
+# Travel: the field's entities and how they relate, before any provider (methodology/ONTOLOGY-FIRST.md,
+# TRAVEL-PROTOTYPE.md). Derived on 2026-12-09 from the docs and sources of five OpenClaw skills, read as text and
+# never run: bahn (Deutsche Bahn), bvg-route (v6.bvg.transport.rest), a-nach-b (VOR's HAFAS), aviationstack-flight-
+# tracker, and amadeus-flights (its registry page only: its source is no longer in the registry). `from` says which
+# of them has the notion and under what name. Individuals (this train, that station) are the world's, not the
+# ontology's: the ontology has the classes; this file says what an adapter must be able to map onto them.
+field: travel
+classes: [journey, leg, stop, departure, disruption, ticket]
+
+entities:
+  stop:
+    class: stop
+    key: "the provider's id (IBNR, HAFAS extId, IATA code)"
+    fields: [name, kind, coordinates]            # kind: station, airport, address, point of interest
+    from: {bvg: "locations, stops", anachb: "search.sh: name, extId, type, coordinates", bahn: "station names",
+           aviationstack: "departure.airport/iata, arrival.airport/iata", amadeus: "IATA codes"}
+  carrier:
+    class: service
+    fields: [name, code]
+    from: {aviationstack: "airline.name", amadeus: "carrier code", bahn: "Deutsche Bahn itself"}
+  departure:
+    class: departure
+    key: "the run's name and its day (ICE 123, U1 towards X, flight AA100)"
+    fields: [line, direction, means, planned, expected, actual, delay, platform, status]
+    # means: train, bus, tram, underground, flight, ferry; platform: a track, a gate, a terminal;
+    # status: planned, on its way, arrived, late, cancelled
+    links: {at: stop, by: carrier}
+    from: {anachb: "departures.sh: line, direction, departure, delay, platform", bvg: "stops/:id/departures",
+           aviationstack: "flight.iata, departure/arrival scheduled|estimated|actual, terminal, gate, flight_status, live"}
+  leg:
+    class: leg
+    fields: [means, departs, arrives, platform_from, platform_to, walk_distance]
+    links: {from: stop, to: stop, on: departure}  # on: none for a walk
+    from: {bvg: "journeys legs with stopovers, walking", anachb: "route.sh legs: line, direction, from, departure, to, arrival",
+           bahn: "intermediate stops, train numbers", amadeus: "an itinerary's segments"}
+  journey:
+    class: journey
+    key: "the provider's token to ask again (bvg refreshToken), else its legs"
+    fields: [departs, arrives, duration, changes]
+    links: {legs: leg, from: stop, to: stop}      # legs in order; from and to are the first leg's and the last's
+    from: {bvg: "journeys", anachb: "route.sh trips: departure, arrival, duration, changes", bahn: "search results",
+           amadeus: "a flight offer's itineraries"}
+  offer:
+    class: statement                              # what a carrier or a seller says a journey costs now
+    fields: [price, currency, cabin, places_left]
+    links: {for: journey, by: carrier}
+    from: {amadeus: "flight offers: price, schedule, stops, availability"}
+  disruption:
+    class: disruption
+    fields: [category, priority, head, text, since, until]
+    links: {of: [departure, stop]}
+    from: {anachb: "disruptions.sh: id, category, priority, head, text", bvg: "journeys/:ref: a journey's delays again"}
+  ticket:
+    class: ticket
+    fields: [reference, places]
+    links: {for: journey, of: person, by: carrier}
+    from: {}                                      # none of the five reserves: all only read
+
+# What an operation is, whichever provider offers it
+operations:
+  find_stops: read
+  next_departures: read
+  find_journeys: read            # leave at, or arrive by
+  refresh_journey: read          # its delays now
+  track_departure: read          # one run's status (a flight by its number)
+  find_offers: read
+  list_disruptions: read
+  reserve: {deed: reserve, class: journey}
+  release: {deed: release, class: journey}
+
+# Found while deriving it, not yet in the ontology
+open:
+  - "A disruption that spoils a journey to come: influence's foreseen(..) is about a quality at a level; nothing yet says that one occurrence ahead is bad for another. A relation of its own is a design decision."
+  - "A journey to come and its agenda entry: she hears of it through the agenda (add appointment); no rule ties an appointment to the journey that reaches it."
