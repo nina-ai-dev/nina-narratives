@@ -58,6 +58,7 @@ say:                                               # each kind as a phrase, for 
   done:    "{class} done"
 prefer: [quality, going, short, have, coming, done]   # a phrase with none of a kind's own words: the first it fits
 words:                                             # other words for a value, as people and models say them
+                                                   # (a word may say two slots at once: loud is noise, and high)
   washing: [laundry, washing machine]
   gathering: [gathered, guests, company]
   cleaner: [washing powder, detergent, powder]
@@ -65,10 +66,13 @@ words:                                             # other words for a value, as
   airing: [ventilation, ventilating]
   outside: [outdoors, out there]
   fair: [normal, comfortable, right, ok, fresh, quiet]
-  freshness: [air, air freshness]
-  noise: [sound, loudness]
-  high: [too high, loud, hot, damp, humid]
-  low: [too low, stale, cold, dry, dark]
+  freshness: [air, air freshness, stale, stuffy]
+  humidity: [damp, humid, dampness, dry]
+  temperature: [hot, warm, cold, heat]
+  light: [dark, bright]
+  noise: [sound, loudness, loud, noisy, quiet]
+  high: [too high, loud, noisy, hot, warm, damp, humid, bright]
+  low: [too low, stale, stuffy, cold, dry, dark]
   coming: [planned, soon, tonight, this evening, later]
   short: [low on, running out, not enough, out of]
   there: [in stock, enough, available]
@@ -76,5 +80,4 @@ words:                                             # other words for a value, as
 right:                                             # a goal not in these words: what is said wrong now, put right
   - {from: coming, to: done}                       # what is planned, done (the end before a step toward it)
   - {from: quality, to: quality, set: {level: fair, where: here}}
-  - {from: going, to: done}                        # what is under way or meant (a meal), done
   - {from: short, to: have}
