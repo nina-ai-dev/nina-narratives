@@ -1,0 +1,5 @@
+% a guest has a document changed: turned away
+assert asked(revise,document)
+assert asker(guest)
+run 40
+state

@@ -64,7 +64,7 @@ operations:
   find_documents: read
   read_document: read
   write_document: {deed: add, class: record}       # a new page or note
-  change_document: {deed: add, class: record}      # no deed says "revise a record" yet: see open
+  change_document: {deed: revise, class: document} # lasting: what it said is gone unless its keeper has versions
   remove_document: {deed: remove, class: record}   # lasting, like any record removed
   share_document: {deed: publish, class: record}   # lasting, final
   list_feeds: read
@@ -73,6 +73,5 @@ operations:
   unfollow_feed: {deed: remove, class: record}
 
 open:
-  - "Changing a document: revise applies to an automation's definition only; add record piles. A record revised (restores) wants its own row before a provider changes pages."
   - "A story in her news report: she says whose statement it is; nothing yet weighs two publishers' statements against each other (evidence has the notions, no feed uses them)."
   - "An appointment on a calendar she may read but not write (writable): asked to add, she is refused by the provider, not by a rule."

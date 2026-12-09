@@ -1,0 +1,4 @@
+% her own idea to change a document is only suggested to the person: she never revises by herself
+assert idea(revise,document)
+run 40
+state

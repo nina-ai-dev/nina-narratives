@@ -69,6 +69,8 @@ pred over_for(class) : activity.       % an edge: what an occurrence of K waited
                                        % still that occurrence's. A count here would outlive its occurrence.
 pred short(class) : activity.          % an edge: a supply runs low
 pred wanted_for(class, class) : activity.   % why more of it is wanted
+pred restocked(class) : activity.      % an edge: a supply that ran low is there again (bought, delivered, found)
+pred back(class) : activity.           % why an entry is no longer wanted: its supply is there again
 pred check(class) : activity.          % an edge: an occurrence of K is still going; is that as expected now? (the host
                                        % asks it of each, at an occasion: a rest begun, the part of the day turned)
 pred out_of_place(class, class) : activity.   % a K going on while a J goes on or is expected: the hunch's reason
@@ -96,4 +98,7 @@ stage act {
   habit [dyn] : repeated(D, K) * applying(D, K) * applying(install, automation_definition) -o idea(install, automation_definition) * of_habit(D, K).
   %% A {C} is coming and the {S} is short: an entry for it is wanted on a list (which list, and the item, are the frame's).
   restock [dyn] : short(S) * $coming(C) * using(C, S) * applying(add, entry) -o idea(add, entry) * wanted_for(S, C).
+  %% The {S} is there again: the entry wanted for the {C} could come off the list.
+  % only an entry SHE wanted (wanted_for): what a person put on a list is theirs, and no supply takes it off
+  unwant [dyn] : restocked(S) * wanted_for(S, C) * applying(remove, entry) -o idea(remove, entry) * back(S).
 }

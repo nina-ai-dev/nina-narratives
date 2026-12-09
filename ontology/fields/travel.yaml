@@ -73,6 +73,15 @@ operations:
 # Traces: influence/sim/40 to 43.
 
 # Found while deriving it, not yet in the ontology
+# Who tells her world of a disruption (decided 2026-12-09; the coding is the implementer's). The provider only
+# answers when asked, so her travel skill asks again and the WORLD notices the change, as for any reading:
+watch:
+  holds: "a journey the person settled on: its two stops, its leaving time, its legs' trip ids (the skill's own state; her world gets coming(journey) from its leaving time, as an appointment gives coming)"
+  asks: "the provider's read tool for that journey again on the world's schedule: 60, 30 and 10 minutes before it leaves, and at each change of leg while it goes (never more: the provider's fair-use limit)"
+  writes: "one binary variable of her world for each held journey, journey.<id>.disrupted (yes: a leg cancelled, a connection no longer reached, a delay past the next leg's leaving), with the provider's words as its source"
+  watches: "a watch (metis-worlds semworld/watch.go) on that variable, no to yes: its firing is the edge ahead(disruption, <the journey's sphere>) for the ontology; influence's spoil / spoil_now then give threatened(journey, disruption), which her context keeps (metis-runtime ontolink keep)"
+  says: "once for each firing, with whose statement it is (the carrier's), and what else leaves (a read); she reserves and releases nothing by herself"
+  ends: "when the journey is over or the person lets it go: the variable, its watch and its schedule are dropped"
+
 open:
   - "A journey to come and its agenda entry: she hears of it through the agenda (add appointment); no rule ties an appointment to the journey that reaches it."
-  - "Who tells her world of a disruption: the provider only answers when asked. A watch on a journey the person settled on (asking travel_journeys again before it leaves) would assert ahead(disruption, ..): her skill, not written."

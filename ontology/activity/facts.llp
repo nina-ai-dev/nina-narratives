@@ -64,6 +64,11 @@ without(rest, lighting). without(rest, play).
 % lasting: what it was is gone. install and revise stay unmarked: nothing asks them (a routine is read back, then
 % kept).
 applies(install, automation_definition). applies(revise, automation_definition).
+% A document changed (a page rewritten, a note corrected) is revised, not added: asked again it is the same change
+% (settles), and what it was comes back only where its keeper has the version before (restores). What it said is
+% gone otherwise: lasting, so a person's own request or their yes. Never her own idea, nor a guest's, a service's or
+% a routine's (agency: barred, as for any revise).
+applies(revise, document). lasting(revise, document).
 applies(arm, automation_definition). applies(disarm, automation_definition).
 applies(retire, automation_definition).
 mild(arm, automation_definition). mild(disarm, automation_definition). lasting(retire, automation_definition).

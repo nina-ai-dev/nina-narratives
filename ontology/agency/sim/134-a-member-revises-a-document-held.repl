@@ -1,0 +1,5 @@
+% a member has a document changed: lasting, so held, and a person is asked for their yes
+assert asked(revise,document)
+assert asker(member)
+run 40
+state

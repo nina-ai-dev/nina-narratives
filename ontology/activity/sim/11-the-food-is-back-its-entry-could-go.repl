@@ -1,0 +1,7 @@
+% the food is back: the entry she wanted for the cooking could come off the list
+assert short(food)
+assert coming(cooking)
+run 40
+assert restocked(food)
+run 40
+state

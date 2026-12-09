@@ -34,7 +34,7 @@ skills:
     port: "her tasks' tools; the list through her agenda's lists where a provider gives one"
   desk:
     classes: [calendar, appointment, document, collection, feed, statement]   # fields/desk.yaml
-    deeds: [[add, appointment], [invite, person], [add, record], [remove, record], [publish, record]]
+    deeds: [[add, appointment], [invite, person], [add, record], [revise, document], [remove, record], [publish, record]]
     port: "her tasks' tools; appointments through her agenda where a provider gives one"
   persona:
     classes: [agent]         # who she is to the people here: a look, a voice, a manner; it does nothing by itself

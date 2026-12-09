@@ -80,5 +80,5 @@ operations:
 
 open:
   - "A delivery coming while nobody is in: minds(delivery, presence, low) would say it, but nothing foretells presence; whether to warn is a design decision."
-  - "An entry and the supply it stands for: when the pantry has it (supply), the entry is moot; no rule ties them."
+  - "An entry and its supply: tied for the entries she wanted herself (activity: restocked(S) with wanted_for(S, C) gives idea(remove, entry), lasting, so she asks). Who says restocked: a delivery done, or the person; no provider reads a pantry."
   - "Ordering with consent: the same question as reserving a journey; barred for now by buying being no deed."

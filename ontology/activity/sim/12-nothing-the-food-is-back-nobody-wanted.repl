@@ -1,0 +1,4 @@
+% NOTHING: the food is back, and she had wanted no entry for it (a person's own entry stays)
+assert restocked(food)
+run 40
+state
