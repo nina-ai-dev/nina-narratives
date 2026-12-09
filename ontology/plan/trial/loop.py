@@ -10,6 +10,11 @@ Three conditions for each question, the same system prompt but for the tool's pa
 Kept runs: loop-answers-1-fields.jsonl (2026-12-09, the first tool: a goal and a situation as nested fields with a
 "kind"; gpt-oss:20b filled them wrongly in nearly every call and gave up: a NEGATIVE result, kept) and
 loop-answers-2-phrases.jsonl (the goal one of the planner's own phrases, the situation short phrases).
+loop-answers-3-loose.jsonl (the reader forgives the model's own phrasing; the whole plan past several causes) and
+loop-answers-4-brief.jsonl (the answer as a brief for a model: each step with its rule's sentence, no atoms).
+Run 4 also told the model to give "the end the person wants": it then invented goals ("quiet", "music off") and the
+goal was refused 22 times: NEGATIVE for that sentence, taken out again. loop-answers-5-right.jsonl: a goal not in
+the rules' words is taken as putting right what the situation says is wrong (plan.yaml right).
 Each conversation is kept whole (every call, every answer of the planner) in loop-answers.jsonl. Nothing is judged
 here: read them against rubric.yaml.
 """

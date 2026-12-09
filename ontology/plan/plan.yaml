@@ -73,3 +73,8 @@ words:                                             # other words for a value, as
   short: [low on, running out, not enough, out of]
   there: [in stock, enough, available]
   done: [finished, ready, happens]
+right:                                             # a goal not in these words: what is said wrong now, put right
+  - {from: coming, to: done}                       # what is planned, done (the end before a step toward it)
+  - {from: quality, to: quality, set: {level: fair, where: here}}
+  - {from: going, to: done}                        # what is under way or meant (a meal), done
+  - {from: short, to: have}
