@@ -9,3 +9,4 @@ sitl/runs/
 devices/build/
 devices/.metis/
 /workspaces/*/domains/.metis/
+ontology/plan/build/
