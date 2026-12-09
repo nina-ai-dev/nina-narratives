@@ -10,10 +10,13 @@ A plugin's adapter is ontology.yaml beside its plugin.yaml:
   entities: {device: {class: device}}                 # its own notions, each of a class
   tools:                                              # every tool of its module that is not Nina's own (nina_*)
     tuya_devices: read                                # changes nothing
-    tuya_control: {deed: set, class: lighting}        # a deed on a class: judged as her proposal
+    lamp_dim: {deed: set, class: lighting}            # a deed on a class: judged as her proposal
+    tuya_control: {class: function, by: action,       # several deeds, told apart by one argument's value
+                   deeds: {"on": begin, "off": end, brightness: set}}
     tuya_sensors: read
   readings:                                           # what it tells her world
     temperature: {quality: temperature, sphere: here}
+    speed: {of: airing}                               # a sign of an occurrence (a class), not a place's quality
     battery: own                                      # the plugin's own state: no quality of a place
   provides: {home: [lighting]}                        # her skill, and the classes it is provided for
 
@@ -94,14 +97,15 @@ def check(plugin_dir, o):
             out.append(("tool " + t, "not named in ontology.yaml"))
         elif v in ("read", "own"):
             continue
-        elif isinstance(v, dict) and "deed" in v:
-            d, c = v.get("deed"), v.get("class")
-            if d not in o["deeds"]:
-                out.append(("tool " + t, "deed %s is not in the ontology" % d))
-            elif c not in o["classes"]:
-                out.append(("tool " + t, "class %s is not in the ontology" % c))
-            elif not applies(o, d, c):
-                out.append(("tool " + t, "%s does not apply to %s" % (d, c)))
+        elif isinstance(v, dict) and ("deed" in v or (v.get("by") and v.get("deeds"))):
+            c = v.get("class")
+            for d in ([v["deed"]] if "deed" in v else list(v["deeds"].values())):
+                if d not in o["deeds"]:
+                    out.append(("tool " + t, "deed %s is not in the ontology" % d))
+                elif c not in o["classes"]:
+                    out.append(("tool " + t, "class %s is not in the ontology" % c))
+                elif not applies(o, d, c):
+                    out.append(("tool " + t, "%s does not apply to %s" % (d, c)))
         else:
             out.append(("tool " + t, "read, own, or a deed on a class: %r" % (v,)))
     for t in named:
@@ -112,6 +116,10 @@ def check(plugin_dir, o):
         out.append(("readings", "it feeds her world, and names none"))
     for r, v in readings.items():
         if v == "own":
+            continue
+        if (v or {}).get("of"):
+            if v["of"] not in o["classes"]:
+                out.append(("reading " + r, "class %s is not in the ontology" % v["of"]))
             continue
         q, s = (v or {}).get("quality"), (v or {}).get("sphere")
         if q not in o["qualities"]:

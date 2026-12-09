@@ -69,8 +69,10 @@ Each step keeps the test suites and the certified images as they are, or says wh
 5. **Readings by quality.** A provider's reading names its quality and sphere, so the world's `became` and
    `level_is` come from any provider, not from comfort alone.
 
-Steps 1 to 3 change no behaviour. Step 4 needs the maintainer's word on one thing: whether a tool without an
-adapter entry is hidden (proposed) or only reported.
+Steps 1 to 3 change no behaviour. Step 4: a tool without an adapter entry is hidden from her tasks (the maintainer,
+2026-12-09).
+
+Done: step 1 (`ontology/providers.py`, 2026-12-09); of step 3, the adapters of tuya, prana and host.
 
 ## Agent-loop plugins: a first selection
 
@@ -96,6 +98,5 @@ reserving last, behind consent.
 ## Open
 
 - The communication bridge's scope (three options in COMMUNICATION-BRIDGE.md).
-- Step 4: hide or report a tool with no adapter entry.
 - Where an agent-loop plugin's code runs: a WASM module with tools only, or instructions plus her existing web and
   MCP tools. The second needs no code for read-only fields.

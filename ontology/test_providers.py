@@ -27,6 +27,10 @@ def run(adapter):
 def test_tied_and_each_way_of_being_untied():
     assert run(GOOD) == []                                   # her own tool (nina_home_do) needs no entry
     assert run(None) == ["ontology.yaml"]                    # CONTROL: no adapter
+    by = {"class": "lighting", "by": "action", "deeds": {"on": "begin", "off": "end", "dim": "set"}}
+    assert run(dict(GOOD, tools={"lamp_list": "read", "lamp_set": by}, readings={"speed": {"of": "airing"}})) == []
+    assert run(dict(GOOD, tools={"lamp_list": "read", "lamp_set": dict(by, deeds={"on": "open"})})) == ["tool lamp_set"]
+    assert run(dict(GOOD, readings={"speed": {"of": "fan"}})) == ["reading speed"]
     cases = {
         "tool lamp_set": dict(GOOD, tools={"lamp_list": "read"}),                                     # not named
         "tool lamp_set ": dict(GOOD, tools={"lamp_list": "read", "lamp_set": {"deed": "open", "class": "lighting"}}),  # open a light
