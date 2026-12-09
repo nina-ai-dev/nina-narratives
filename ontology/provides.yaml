@@ -25,6 +25,9 @@ skills:
   search:
     classes: [statement]
     port: "her web search (nina-live websearch)"
+  persona:
+    classes: [agent]         # who she is to the people here: a look, a voice, a manner; it does nothing by itself
+    port: "her personas (nina-live app/personas.go)"
 
 # How a reading gets to her world, whoever provides it: a device of this kind in the home's map (a module's
 # nina_home_discover), read by the semantic world, turned into levels there, and observed by the named domain's
