@@ -72,10 +72,21 @@ Each step keeps the test suites and the certified images as they are, or says wh
 Steps 1 to 3 change no behaviour. Step 4: a tool without an adapter entry is hidden from her tasks (the maintainer,
 2026-12-09).
 
-Done (2026-12-09): step 1 (`ontology/providers.py`); step 3 (adapters released: tuya 0.5.5, prana 0.3.1, host 0.3.1,
-home-assistant 0.5.2, google-services 0.8.1, communication 0.4.5: its classes only); step 4 (nina-live e05f5e9:
-`app/adapter.go`, `core/deed.go`). With the home's gate off nothing is asked and a deed's call passes; hiding holds
-either way. Open: steps 2 and 5, and the marketplace's check requiring an adapter.
+Done (2026-12-09): step 1 (`ontology/providers.py`); step 2 (`ontology/provides.yaml`: her skills, each with its
+classes, deeds and port; a plugin's `provides:` is checked against it); step 3 (adapters released: tuya 0.5.5,
+prana 0.3.1, host 0.3.1, home-assistant 0.5.2, google-services 0.8.1, communication 0.4.5: its classes only; search
+0.1.0); step 4 (nina-live e05f5e9: `app/adapter.go`, `core/deed.go`; with the home's gate off nothing is asked and a
+deed's call passes, hiding holds either way); step 5 as far as the ontology goes (below).
+
+Step 5, what was found: a reading already reaches her world whoever provides it. A module's `nina_home_discover`
+puts a device of a known kind in the home's map (a thermometer with its temperature and humidity), the semantic
+world reads it and makes the levels, and a domain's ports observe them. So no new path is needed. What was missing
+is the table of those ways in (`provides.yaml` `carriers`), against which each plugin's `readings` are now checked,
+and the list of what has no way in: of the six qualities, light, noise and freshness have no carrier, and presence
+has one (the lights' port) that no plugin's adapter claims. To verify in code (claudia): that prana's outside
+temperature really reaches air's `out_cold`, and that the radar's presence is named by its provider.
+
+Open: the marketplace's check requiring an adapter (`providers.py --strict` in nina-plugins CI).
 
 ## Agent-loop plugins: a first selection
 

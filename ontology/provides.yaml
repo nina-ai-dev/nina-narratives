@@ -1,0 +1,36 @@
+# Nina's skills as a plugin may provide them, and how a provider's reading reaches her world
+# (methodology/ONTOLOGY-FIRST.md, steps 2 and 5). A skill is hers: the classes it is about, the deeds it may carry
+# out on them, and her port for it. A plugin's `provides:` (plugin.yaml, ontology.yaml) names one of these and
+# classes of it; ontology/providers.py checks both. A skill is added here before any plugin provides it.
+skills:
+  home:
+    classes: [lighting, airing, heating, cooling, dehumidifying, shading, viewing, scene, mood, climate]
+    port: "the home's interface (nina-household-plugin domains/iface; a module's nina_home_* tools)"
+  agenda:
+    classes: [appointment, entry]
+    deeds: [[add, appointment], [add, entry], [remove, entry]]
+    port: "agenda.Backend, plugin.Reader (nina-live)"
+  media:
+    classes: [viewing, record]
+    port: "plugin.Photos, plugin.Videos (nina-live)"
+  music:
+    classes: [music]
+    port: "music.Backend (nina-live)"
+  mail:
+    classes: [record]        # read and drafted; publish (sending) is the person's
+    port: "her mail tool (nina-live app/skills.go)"
+  channel:
+    classes: [person, group, statement]
+    port: "plugin.Channel, her chat layer (nina-live chat/)"
+  search:
+    classes: [statement]
+    port: "her web search (nina-live websearch)"
+
+# How a reading gets to her world, whoever provides it: a device of this kind in the home's map (a module's
+# nina_home_discover), read by the semantic world, turned into levels there, and observed by the named domain's
+# ports. A plugin's reading of a quality must be one of these; a quality with no row has no way in yet.
+carriers:
+  - {quality: temperature, sphere: here, map: "thermometer.temperature", observed_by: "comfort (cold, warm)"}
+  - {quality: humidity, sphere: here, map: "thermometer.humidity", observed_by: "comfort (humid)"}
+  - {quality: temperature, sphere: outside, map: "unit.outside", observed_by: "air (out_cold)"}
+  - {quality: presence, sphere: here, map: "presence", observed_by: "lights (present)"}

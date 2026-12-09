@@ -21,7 +21,9 @@ A plugin's adapter is ontology.yaml beside its plugin.yaml:
   provides: {home: [lighting]}                        # her skill, and the classes it is provided for
 
 Checked against ontology/: a class, a deed and a quality exist; the deed applies to the class or one above it; every
-tool of plugin.yaml's module is named. What a plugin leaves untied is listed, never guessed."""
+tool of plugin.yaml's module is named; a skill it provides is one of hers (provides.yaml) and its classes are that
+skill's; a reading of a quality has a way into her world (provides.yaml's carriers). What a plugin leaves untied is
+listed, never guessed. After the plugins: the qualities nothing given here reads."""
 import os
 import re
 import sys
@@ -54,7 +56,10 @@ def ontology(root=HERE):
         return seen
 
     classes = _type(cf, "class")
+    table = yaml.safe_load(open(os.path.join(root, "provides.yaml"))) or {}
     return {
+        "skills": table.get("skills") or {},
+        "carriers": {(c["quality"], c["sphere"]) for c in table.get("carriers") or []},
         "classes": classes,
         "above": {c: above(c) for c in classes},
         "deeds": _type(af, "deed"),
@@ -126,15 +131,31 @@ def check(plugin_dir, o):
             out.append(("reading " + r, "quality %s is not in the ontology (%s)" % (q, ", ".join(sorted(o["qualities"])))))
         elif s not in o["spheres"]:
             out.append(("reading " + r, "sphere %s (%s)" % (s, ", ".join(sorted(o["spheres"])))))
+        elif (q, s) not in o["carriers"]:
+            out.append(("reading " + r, "%s %s has no way into her world yet (provides.yaml carriers)" % (q, s)))
     prov = ad.get("provides") or {}
     for s in skills:
-        if s not in prov:
+        skill = o["skills"].get(s)
+        if skill is None:
+            out.append(("provides " + s, "not one of her skills (provides.yaml: %s)" % ", ".join(sorted(o["skills"]))))
+        elif s not in prov:
             out.append(("provides " + s, "no classes named for it"))
         else:
             for c in prov[s] or []:
                 if c not in o["classes"]:
                     out.append(("provides " + s, "class %s is not in the ontology" % c))
+                elif not ({c} | o["above"].get(c, set())) & set(skill.get("classes") or []):
+                    out.append(("provides " + s, "class %s is not that skill's (%s)" % (c, ", ".join(skill["classes"]))))
     return name, kind, out
+
+
+def read_by(plugin_dir):
+    """The (quality, sphere) pairs its adapter says it reads."""
+    path = os.path.join(plugin_dir, "ontology.yaml")
+    if not os.path.exists(path):
+        return set()
+    rs = (yaml.safe_load(open(path)) or {}).get("readings") or {}
+    return {(v["quality"], v.get("sphere")) for v in rs.values() if isinstance(v, dict) and v.get("quality")}
 
 
 def main(argv):
@@ -143,14 +164,18 @@ def main(argv):
     if not dirs:
         print(__doc__)
         return 2
-    o, untied = ontology(), 0
+    o, untied, read = ontology(), 0, set()
     for d in dirs:
         name, kind, out = check(d, o)
         print("%-4s %-18s %s" % ("tied" if not out else "OPEN", name, kind))
         for what, why in out:
             print("       %-28s %s" % (what, why))
         untied += len(out)
+        read |= read_by(d)
     print("%d plugins, %d untied" % (len(dirs), untied))
+    unread = sorted(o["qualities"] - {q for q, _ in read})
+    if unread:
+        print("qualities none of them reads: " + ", ".join(unread))
     return 1 if strict and untied else 0
 
 

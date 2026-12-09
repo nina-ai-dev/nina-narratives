@@ -39,7 +39,13 @@ def test_tied_and_each_way_of_being_untied():
         "reading battery": dict(GOOD, readings={"battery": {"quality": "battery", "sphere": "here"}}),  # no such quality
         "readings": dict(GOOD, readings={}),
         "provides home": dict(GOOD, provides={}),
+        "provides home ": dict(GOOD, provides={"home": ["appointment"]}),                              # not that skill's class
+        "reading noise": dict(GOOD, readings={"noise": {"quality": "noise", "sphere": "here"}}),      # no way in yet
     }
+    global MAN
+    keep, MAN = MAN, dict(MAN, provides={"teleport": {}})
+    assert run(dict(GOOD, provides={"teleport": ["lighting"]})) == ["provides teleport"]              # not one of her skills
+    MAN = keep
     for want, adapter in cases.items():
         assert run(adapter) == [want.strip()], (want, run(adapter))
 
