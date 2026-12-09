@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""providers.py: is each plugin tied to the ontology? (methodology/ONTOLOGY-FIRST.md, step 1)
+
+  ontology/providers.py PLUGIN_DIR...            # a report; exit 0
+  ontology/providers.py --strict PLUGIN_DIR...   # exit 1 when anything is untied or wrong
+
+A plugin's adapter is ontology.yaml beside its plugin.yaml:
+
+  ontology: nina_ontology
+  entities: {device: {class: device}}                 # its own notions, each of a class
+  tools:                                              # every tool of its module that is not Nina's own (nina_*)
+    tuya_devices: read                                # changes nothing
+    tuya_control: {deed: set, class: lighting}        # a deed on a class: judged as her proposal
+    tuya_sensors: read
+  readings:                                           # what it tells her world
+    temperature: {quality: temperature, sphere: here}
+    battery: own                                      # the plugin's own state: no quality of a place
+  provides: {home: [lighting]}                        # her skill, and the classes it is provided for
+
+Checked against ontology/: a class, a deed and a quality exist; the deed applies to the class or one above it; every
+tool of plugin.yaml's module is named. What a plugin leaves untied is listed, never guessed."""
+import os
+import re
+import sys
+
+import yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def _type(path, name):
+    m = re.search(r"type\s+%s\s*\{([^}]*)\}" % name, open(path).read())
+    return set(m.group(1).split()) if m else set()
+
+
+def ontology(root=HERE):
+    """Its classes, each class's ancestors, deeds, what a deed applies to, qualities and spheres."""
+    cf = os.path.join(root, "classes", "facts.llp")
+    af = os.path.join(root, "activity", "facts.llp")
+    qf = os.path.join(root, "qualities", "facts.llp")
+    up = {}
+    for a, b in re.findall(r"\bis_a\(\s*(\w+)\s*,\s*(\w+)\s*\)", open(cf).read()):
+        up.setdefault(a, set()).add(b)
+
+    def above(c, seen=None):
+        seen = seen if seen is not None else set()
+        for p in up.get(c, ()):
+            if p not in seen:
+                seen.add(p)
+                above(p, seen)
+        return seen
+
+    classes = _type(cf, "class")
+    return {
+        "classes": classes,
+        "above": {c: above(c) for c in classes},
+        "deeds": _type(af, "deed"),
+        "applies": set(re.findall(r"\bapplies\(\s*(\w+)\s*,\s*(\w+)\s*\)", open(af).read())),
+        "qualities": _type(qf, "quality"),
+        "spheres": _type(qf, "sphere"),
+    }
+
+
+def applies(o, deed, cls):
+    return any((deed, c) in o["applies"] for c in {cls} | o["above"].get(cls, set()))
+
+
+def check(plugin_dir, o):
+    """-> (name, kind, problems): problems are (what, why) pairs; none: tied."""
+    man = yaml.safe_load(open(os.path.join(plugin_dir, "plugin.yaml"))) or {}
+    name, kind = man.get("name", "?"), man.get("kind", "?")
+    mod = man.get("module") or {}
+    tools = [t["name"] for t in (mod.get("tools") or []) if not t["name"].startswith("nina_")]
+    reads = bool(mod.get("home") or mod.get("readings"))
+    skills = sorted((man.get("provides") or {}).keys())
+    if mod.get("channel"):
+        skills.append("channel")
+    path = os.path.join(plugin_dir, "ontology.yaml")
+    out = []
+    if not os.path.exists(path):
+        if tools or reads or skills:
+            out.append(("ontology.yaml", "none: %d tools, readings %s, provides %s"
+                        % (len(tools), "yes" if reads else "no", skills or "nothing")))
+        return name, kind, out
+    ad = yaml.safe_load(open(path)) or {}
+    for e, v in (ad.get("entities") or {}).items():
+        c = (v or {}).get("class")
+        if c and c not in o["classes"]:
+            out.append(("entity " + e, "class %s is not in the ontology" % c))
+    named = ad.get("tools") or {}
+    for t in tools:
+        v = named.get(t)
+        if v is None:
+            out.append(("tool " + t, "not named in ontology.yaml"))
+        elif v in ("read", "own"):
+            continue
+        elif isinstance(v, dict) and "deed" in v:
+            d, c = v.get("deed"), v.get("class")
+            if d not in o["deeds"]:
+                out.append(("tool " + t, "deed %s is not in the ontology" % d))
+            elif c not in o["classes"]:
+                out.append(("tool " + t, "class %s is not in the ontology" % c))
+            elif not applies(o, d, c):
+                out.append(("tool " + t, "%s does not apply to %s" % (d, c)))
+        else:
+            out.append(("tool " + t, "read, own, or a deed on a class: %r" % (v,)))
+    for t in named:
+        if t not in tools:
+            out.append(("tool " + t, "named in ontology.yaml, not a tool of plugin.yaml's module"))
+    readings = ad.get("readings") or {}
+    if reads and not readings:
+        out.append(("readings", "it feeds her world, and names none"))
+    for r, v in readings.items():
+        if v == "own":
+            continue
+        q, s = (v or {}).get("quality"), (v or {}).get("sphere")
+        if q not in o["qualities"]:
+            out.append(("reading " + r, "quality %s is not in the ontology (%s)" % (q, ", ".join(sorted(o["qualities"])))))
+        elif s not in o["spheres"]:
+            out.append(("reading " + r, "sphere %s (%s)" % (s, ", ".join(sorted(o["spheres"])))))
+    prov = ad.get("provides") or {}
+    for s in skills:
+        if s not in prov:
+            out.append(("provides " + s, "no classes named for it"))
+        else:
+            for c in prov[s] or []:
+                if c not in o["classes"]:
+                    out.append(("provides " + s, "class %s is not in the ontology" % c))
+    return name, kind, out
+
+
+def main(argv):
+    strict = "--strict" in argv
+    dirs = [a for a in argv if not a.startswith("--")]
+    if not dirs:
+        print(__doc__)
+        return 2
+    o, untied = ontology(), 0
+    for d in dirs:
+        name, kind, out = check(d, o)
+        print("%-4s %-18s %s" % ("tied" if not out else "OPEN", name, kind))
+        for what, why in out:
+            print("       %-28s %s" % (what, why))
+        untied += len(out)
+    print("%d plugins, %d untied" % (len(dirs), untied))
+    return 1 if strict and untied else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
