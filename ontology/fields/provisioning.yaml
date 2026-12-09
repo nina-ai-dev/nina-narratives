@@ -1,0 +1,84 @@
+# Provisioning: shopping and cooking. The field's entities and how they relate, before any provider (methodology/
+# ONTOLOGY-FIRST.md). Derived on 2026-12-09 from the docs and sources of five OpenClaw skills, read as text and
+# never run: anylist (lists), amazon-orders (order history), atoship (rates, labels, tracking), cookidoo (recipes,
+# week plan, shopping list), bring-recipes (recipe inspirations). All but atoship need the person's account password
+# typed into the skill: a provider of ours signs in through her sign-in facility or not at all.
+field: provisioning
+classes: [order, parcel, delivery, recipe]          # new; entry, food, supply, plan, meal, cooking, service, statement exist
+
+entities:
+  list:
+    class: record                                   # a named list (Grocery); its lines are entries
+    fields: [name]
+    from: {anylist: "lists", cookidoo: "shopping", bring: "the app's lists (not reached by its recipes API)"}
+  item:
+    class: entry
+    fields: [name, quantity, category, checked, note]
+    links: {on: list, of: [food, supply], from: recipe}   # from: the recipe that asked for it, when one did
+    from: {anylist: "items: name, category, quantity, checked", cookidoo: "shopping: name | ingredient"}
+  recipe:
+    class: recipe
+    key: "the provider's id"
+    fields: [name, author, kind, servings, minutes, steps, picture, link]
+    links: {needs: ingredient, by: service}
+    from: {cookidoo: "recipes, search, recipe: id, name | title, ingredients", bring: "name, author, type, images, links (no ingredients)"}
+  ingredient:
+    class: food
+    fields: [name, quantity, unit]
+    links: {of: recipe}
+    from: {cookidoo: "recipe.ingredients"}
+  week_plan:
+    class: plan
+    fields: [day]
+    links: {of: recipe, for: meal}                  # which recipe on which day; the meal it is for
+    from: {cookidoo: "plan"}
+  order:
+    class: order
+    key: "the seller's order number"
+    fields: [number, placed, total, currency, status]
+    links: {of: item, by: seller, to: person, sent_as: parcel}
+    from: {amazon-orders: "order_number, grand_total, items, shipments, recipient (full details)", atoship: "orders"}
+  seller:
+    class: service
+    fields: [name]
+    from: {amazon-orders: "Amazon itself"}
+  parcel:
+    class: parcel
+    key: "the carrier's tracking number"
+    fields: [tracking, status, expected, events]    # status: created, on its way, out for delivery, delivered, returned, held
+    links: {of: order, by: carrier, to: place}
+    from: {atoship: "tracking/{number}: status, event history", amazon-orders: "shipments"}
+  carrier:
+    class: service
+    fields: [name]
+    from: {atoship: "USPS, FedEx, UPS"}
+  delivery:
+    class: delivery                                 # the parcel arriving: an occurrence, coming or happened
+    fields: [expected, done]
+    links: {of: parcel, at: place}
+    from: {atoship: "tracking events", amazon-orders: "a shipment's delivery status"}
+  rate:
+    class: statement                                # what a carrier says sending costs now
+    fields: [price, currency, service, days]
+    links: {by: carrier}
+    from: {atoship: "rates"}
+
+operations:
+  list_lists: read
+  list_items: read
+  add_item: {deed: add, class: entry}
+  remove_item: {deed: remove, class: entry}        # checked off, or taken off
+  find_recipes: read
+  read_recipe: read
+  recipe_to_list: {deed: add, class: entry}        # a recipe's ingredients put on the list: one deed, many entries
+  read_week_plan: read
+  plan_meal: {deed: set, class: plan}              # lasting: it replaces what was agreed (activity: set plan)
+  list_orders: read
+  track_parcel: read
+  compare_rates: read
+  # buying anything (an order placed, a label bought, a wallet charged) is no deed of hers: never carried out
+
+open:
+  - "A delivery coming while nobody is in: minds(delivery, presence, low) would say it, but nothing foretells presence; whether to warn is a design decision."
+  - "An entry and the supply it stands for: when the pantry has it (supply), the entry is moot; no rule ties them."
+  - "Ordering with consent: the same question as reserving a journey; barred for now by buying being no deed."

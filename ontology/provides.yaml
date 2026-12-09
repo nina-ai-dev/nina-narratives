@@ -28,6 +28,14 @@ skills:
   travel:
     classes: [journey, leg, stop, departure, disruption]   # fields/travel.yaml; reads only, so no deed
     port: "her tasks' tools (an agent-loop plugin: no port of her own yet)"
+  provisioning:
+    classes: [entry, order, parcel, delivery, recipe, food, plan]   # fields/provisioning.yaml
+    deeds: [[add, entry], [remove, entry], [set, plan]]             # the list and the week's plan; buying is no deed
+    port: "her tasks' tools; the list through her agenda's lists where a provider gives one"
+  desk:
+    classes: [calendar, appointment, document, collection, feed, statement]   # fields/desk.yaml
+    deeds: [[add, appointment], [invite, person], [add, record], [remove, record], [publish, record]]
+    port: "her tasks' tools; appointments through her agenda where a provider gives one"
   persona:
     classes: [agent]         # who she is to the people here: a look, a voice, a manner; it does nothing by itself
     port: "her personas (nina-live app/personas.go)"

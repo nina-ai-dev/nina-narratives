@@ -61,6 +61,14 @@ class:
   departure: {nina_only: "A carrier's run leaving a stop at its time, whether or not anybody rides."}
   disruption: {nina_only: "What a carrier reports against its runs: a delay, a cancellation, a closure."}
   ticket: {iri: "https://schema.org/Ticket", match: close}
+  order: {iri: "https://schema.org/Order", match: exact}
+  parcel: {nina_only: "The thing on its way to a person (schema.org has only its delivery)."}
+  delivery: {iri: "https://schema.org/ParcelDelivery", match: close}
+  recipe: {iri: "https://schema.org/Recipe", match: exact}
+  calendar: {nina_only: "The record that holds a person's or a group's appointments, whoever keeps it."}
+  document: {iri: "https://schema.org/DigitalDocument", match: close}
+  collection: {iri: "https://schema.org/Collection", match: close}
+  feed: {iri: "https://schema.org/DataFeed", match: close}
   hazard: {iri: "https://brickschema.org/schema/Brick#Alarm", match: related}
   smoke: {iri: "https://brickschema.org/schema/Brick#Smoke_Detection_Alarm", match: related}
   leak: {iri: "https://brickschema.org/schema/Brick#Leak_Alarm", match: related}

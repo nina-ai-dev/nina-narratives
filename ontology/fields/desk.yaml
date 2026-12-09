@@ -1,0 +1,78 @@
+# The desk: calendars beyond one provider, notes and documents, news and feeds. The field's entities and how they
+# relate, before any provider (methodology/ONTOLOGY-FIRST.md). The maintainer, 2026-12-09: a plugin that uses the
+# Google tools extensively and fills the gap in her news report. Derived on 2026-12-09 from six OpenClaw skills read
+# as text and never run: caldav-calendar (vdirsyncer + khal), calendar-scheduling (Temporal Cortex), bookstack,
+# anki-connect, bbc-news (RSS); fastmail, better-notion and blogwatcher are no longer in the registry (their
+# categories only). Her agenda (appointment, entry) and her mail (record) exist: this field is around them.
+field: desk
+classes: [calendar, document, collection, feed]     # new; appointment, entry, person, group, service, statement, record exist
+
+entities:
+  calendar:
+    class: calendar
+    key: "the provider's id (a Google calendar id, a CalDAV collection's address)"
+    fields: [name, owner, writable, time_zone]
+    links: {of: [person, group], by: service}
+    from: {caldav: "vdirsyncer collections (iCloud, Google, Fastmail, Nextcloud)", scheduling: "list calendars"}
+  event:
+    class: appointment
+    fields: [summary, start, end, place, description, recurrence]
+    links: {on: calendar, with: person, at: place}
+    from: {caldav: "khal list | search | new | edit: summary, description, datetime range, location", scheduling: "events, RRULE expansion"}
+  free_time:
+    class: statement                                # what a calendar's keeper says is free: true when asked, no more
+    fields: [start, end]
+    links: {of: [person, group], by: service}
+    from: {scheduling: "free slots, availability, somebody else's public availability"}
+  contact:
+    class: person
+    fields: [name, address]
+    from: {scheduling: "search contacts, look up an address for scheduling"}
+  document:
+    class: document
+    key: "the provider's id"
+    fields: [title, body, author, changed, link, tags]
+    links: {in: collection, by: service}
+    from: {bookstack: "pages: get | create | update | delete, search", anki: "notes and cards", notion: "pages (category only)"}
+  collection:
+    class: collection
+    fields: [name, kind]                            # kind: folder, notebook, book, chapter, shelf, deck
+    links: {in: collection, by: service}
+    from: {bookstack: "shelves, books, chapters", anki: "decks, models"}
+  feed:
+    class: feed
+    key: "its address"
+    fields: [title, address, section, language]
+    links: {by: publisher}
+    from: {bbc: "sections and regions, one RSS feed each", blogwatcher: "followed blogs (category only)"}
+  story:
+    class: statement                                # a headline with its source: what the publisher says, not a fact of hers
+    fields: [title, summary, link, published]
+    links: {in: feed, by: publisher}
+    from: {bbc: "entries: title, link, description"}
+  publisher:
+    class: service
+    fields: [name]
+    from: {bbc: "BBC News"}
+
+operations:
+  list_calendars: read
+  list_events: read
+  find_free_time: read
+  add_event: {deed: add, class: appointment}
+  invite: {deed: invite, class: person}            # asking somebody to an appointment: mild, final
+  find_documents: read
+  read_document: read
+  write_document: {deed: add, class: record}       # a new page or note
+  change_document: {deed: add, class: record}      # no deed says "revise a record" yet: see open
+  remove_document: {deed: remove, class: record}   # lasting, like any record removed
+  share_document: {deed: publish, class: record}   # lasting, final
+  list_feeds: read
+  read_stories: read
+  follow_feed: {deed: add, class: record}
+  unfollow_feed: {deed: remove, class: record}
+
+open:
+  - "Changing a document: revise applies to an automation's definition only; add record piles. A record revised (restores) wants its own row before a provider changes pages."
+  - "A story in her news report: she says whose statement it is; nothing yet weighs two publishers' statements against each other (evidence has the notions, no feed uses them)."
+  - "An appointment on a calendar she may read but not write (writable): asked to add, she is refused by the provider, not by a rule."

@@ -13,7 +13,9 @@ type class {thing
   airing heating cooling dehumidifying lighting shading timer scene mood climate
   weather rain sunshine frost heatwave storm
   hazard smoke leak gas overheating
-  arrival lingering journey leg stop departure disruption ticket}.
+  arrival lingering journey leg stop departure disruption ticket
+  order parcel delivery recipe
+  calendar document collection feed}.
 % upper
 is_a(agent, thing). is_a(place, thing). is_a(object, thing). is_a(occurrence, thing).
 is_a(person, agent). is_a(group, agent). is_a(service, agent).
@@ -75,6 +77,33 @@ is_a(departure, phenomenon). is_a(disruption, phenomenon).
 disjoint(departure, weather). disjoint(departure, hazard). disjoint(disruption, weather). disjoint(disruption, hazard).
 disjoint(departure, disruption).
 is_a(ticket, record). disjoint(ticket, plan). disjoint(ticket, statement). disjoint(ticket, entry).
+% Provisioning: shopping and cooking (ontology/fields/provisioning.yaml, from the providers read on 2026-12-09). What
+% is still to buy is an entry of a list, as before. An order is the record of a purchase placed with a seller (its
+% number, its day, its total, what was ordered); a parcel is the thing on its way, with its carrier's number; a
+% delivery is its arriving, which happens whether or not anybody is in. A recipe is the record of how a dish is
+% made: what it needs (food) and its steps; cooking it is the procedure, a week's recipes a plan. The seller and the
+% carrier are services; a price, a rate or a tracking line is a statement of theirs.
+is_a(order, record). disjoint(order, plan). disjoint(order, statement). disjoint(order, entry). disjoint(order, ticket).
+is_a(recipe, record). disjoint(recipe, plan). disjoint(recipe, statement). disjoint(recipe, entry). disjoint(recipe, ticket).
+disjoint(recipe, order).
+is_a(parcel, object). disjoint(parcel, device). disjoint(parcel, record). disjoint(parcel, opening). disjoint(parcel, lock).
+disjoint(parcel, door). disjoint(parcel, tool).
+is_a(delivery, phenomenon). disjoint(delivery, weather). disjoint(delivery, hazard). disjoint(delivery, departure).
+disjoint(delivery, disruption).
+% The desk: calendars, documents and news (ontology/fields/desk.yaml, as above). A calendar is the record that holds
+% a person's or a group's appointments, whoever keeps it (Google, a CalDAV server). A document is a record a person
+% reads and writes (a page, a note, a card of a deck); a collection holds documents or other collections (a
+% notebook, a book, a shelf, a deck, a folder). A feed is a publisher's running record of its stories; a story or a
+% headline is a statement of that publisher, never a fact of hers.
+is_a(calendar, record). is_a(document, record). is_a(collection, record). is_a(feed, record).
+disjoint(calendar, plan). disjoint(calendar, statement). disjoint(calendar, entry). disjoint(calendar, ticket).
+disjoint(calendar, order). disjoint(calendar, recipe).
+disjoint(document, plan). disjoint(document, statement). disjoint(document, entry). disjoint(document, ticket).
+disjoint(document, order). disjoint(document, calendar).
+disjoint(collection, plan). disjoint(collection, statement). disjoint(collection, entry). disjoint(collection, ticket).
+disjoint(collection, order). disjoint(collection, recipe). disjoint(collection, calendar). disjoint(collection, document).
+disjoint(feed, plan). disjoint(feed, statement). disjoint(feed, entry). disjoint(feed, ticket). disjoint(feed, order).
+disjoint(feed, recipe). disjoint(feed, calendar). disjoint(feed, document). disjoint(feed, collection).
 is_a(smoke, hazard). is_a(leak, hazard). is_a(gas, hazard).
 % the machine she runs on past its limit (a Pi in a closed office): a hazard, told at once to whoever is near, quiet
 % or not, so that a person opens the window or the cupboard before it is shut down (the maintainer, 2026-12-07)
