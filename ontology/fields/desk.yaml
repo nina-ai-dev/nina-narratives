@@ -69,8 +69,8 @@ operations:
   share_document: {deed: publish, class: record}   # lasting, final
   list_feeds: read
   read_stories: read
-  follow_feed: {deed: add, class: record}
-  unfollow_feed: {deed: remove, class: record}
+  follow_feed: {deed: add, class: feed}            # a feed is_a record; named as itself so a plan's "add feed" is this
+  unfollow_feed: {deed: remove, class: feed}
 
 open:
   - "A story in her news report: she says whose statement it is; nothing yet weighs two publishers' statements against each other (evidence has the notions, no feed uses them)."
