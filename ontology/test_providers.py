@@ -50,6 +50,23 @@ def test_tied_and_each_way_of_being_untied():
         assert run(adapter) == [want.strip()], (want, run(adapter))
 
 
+WATCH = {"read": "lamp_list", "time": "at", "yes_when": "held.disrupted", "variable": "disrupted",
+         "edge": "ahead(disruption, outside)", "going": "leg"}
+
+
+def test_a_thing_held_is_tied():
+    """watch: (nina-live held/): its class, its read tool, its edge (an edge of the ontology on a class and a
+    sphere) and what goes are the ontology's; CONTROLS: each way of being untied is named."""
+    assert run(dict(GOOD, entities={"trip": {"class": "journey"}}, watch={"trip": WATCH})) == []
+    assert run(dict(GOOD, watch={"journey": WATCH})) == []
+    for bad in ({"read": "lamp_set"}, {"edge": "ahead(disruption)"}, {"edge": "befell(disruption, outside)"},
+                {"edge": "ahead(tempest, outside)"}, {"edge": "ahead(disruption, moon)"}, {"going": "ride"},
+                {"yes_when": ""}):
+        assert run(dict(GOOD, watch={"journey": dict(WATCH, **bad)})) == ["watch journey"], bad
+    assert run(dict(GOOD, watch={"teleport": WATCH})) == ["watch teleport"]
+
+
 if __name__ == "__main__":
     test_tied_and_each_way_of_being_untied()
+    test_a_thing_held_is_tied()
     print("ok")

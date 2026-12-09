@@ -19,11 +19,16 @@ A plugin's adapter is ontology.yaml beside its plugin.yaml:
     speed: {of: airing}                               # a sign of an occurrence (a class), not a place's quality
     battery: own                                      # the plugin's own state: no quality of a place
   provides: {home: [lighting]}                        # her skill, and the classes it is provided for
+  watch:                                              # a thing she may hold and read again (nina-live held/)
+    journey: {read: travel_journeys, time: at, yes_when: held.disrupted, variable: disrupted,
+              edge: "ahead(disruption, outside)", going: leg, ...}
 
 Checked against ontology/: a class, a deed and a quality exist; the deed applies to the class or one above it; every
 tool of plugin.yaml's module is named; a skill it provides is one of hers (provides.yaml) and its classes are that
 skill's; a reading of a quality has a way into her world (provides.yaml's carriers). What a plugin leaves untied is
-listed, never guessed. After the plugins: the qualities nothing given here reads."""
+listed, never guessed. A thing it lets her hold (watch:) is one of its entities' classes or a class, read by one of
+its read tools, with its time, its yes and its variable; its edge is one of the ontology's edges, pred(class, sphere),
+and what goes while it goes is a class. After the plugins: the qualities nothing given here reads."""
 import os
 import re
 import sys
@@ -66,7 +71,18 @@ def ontology(root=HERE):
         "applies": set(re.findall(r"\bapplies\(\s*(\w+)\s*,\s*(\w+)\s*\)", open(af).read())),
         "qualities": _type(qf, "quality"),
         "spheres": _type(qf, "sphere"),
+        "edges": _edges(root),
     }
+
+
+def _edges(root):
+    """The ontology's edges: pred P(class, sphere) of its .llp files."""
+    out = set()
+    for d, _, fs in os.walk(root):
+        for f in fs:
+            if f.endswith(".llp"):
+                out |= set(re.findall(r"^pred\s+(\w+)\(\s*class\s*,\s*sphere\s*\)", open(os.path.join(d, f)).read(), re.M))
+    return out
 
 
 def applies(o, deed, cls):
@@ -147,7 +163,35 @@ def check(plugin_dir, o):
                     out.append(("provides " + s, "class %s is not in the ontology" % c))
                 elif not ({c} | o["above"].get(c, set())) & set(skill.get("classes") or []):
                     out.append(("provides " + s, "class %s is not that skill's (%s)" % (c, ", ".join(skill["classes"]))))
+    ents = {e: (v or {}).get("class") for e, v in (ad.get("entities") or {}).items()}
+    for c, w in (ad.get("watch") or {}).items():
+        out += [("watch " + c, why) for why in _watch(o, ents.get(c) or c, w or {}, named)]
     return name, kind, out
+
+
+def _watch(o, cls, w, named):
+    """What is wrong with one watch: entry (none: it is whole and tied)."""
+    out = []
+    if cls not in o["classes"]:
+        out.append("class %s is not in the ontology" % cls)
+    if named.get(w.get("read")) != "read":
+        out.append("read %s is not one of its read tools" % w.get("read"))
+    for k in ("time", "yes_when", "variable", "edge"):
+        if not w.get(k):
+            out.append("no " + k)
+    m = re.fullmatch(r"(\w+)\((\w+),(\w+)\)", (w.get("edge") or "").replace(" ", ""))
+    if w.get("edge") and not m:
+        out.append("edge %s is not pred(class, sphere)" % w["edge"])
+    elif m:
+        if m.group(1) not in o["edges"]:
+            out.append("edge %s is not one of the ontology's (%s)" % (m.group(1), ", ".join(sorted(o["edges"]))))
+        if m.group(2) not in o["classes"]:
+            out.append("edge's class %s is not in the ontology" % m.group(2))
+        if m.group(3) not in o["spheres"]:
+            out.append("edge's sphere %s (%s)" % (m.group(3), ", ".join(sorted(o["spheres"]))))
+    if w.get("going") and w["going"] not in o["classes"]:
+        out.append("going %s is not in the ontology" % w["going"])
+    return out
 
 
 def read_by(plugin_dir):
