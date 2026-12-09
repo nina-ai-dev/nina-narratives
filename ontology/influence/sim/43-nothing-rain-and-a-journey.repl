@@ -1,0 +1,5 @@
+% rain is foretold, a journey is coming: nothing (rain spoils no journey)
+assert ahead(rain,outside)
+assert coming(journey)
+run 40
+state

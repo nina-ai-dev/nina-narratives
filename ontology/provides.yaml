@@ -25,6 +25,9 @@ skills:
   search:
     classes: [statement]
     port: "her web search (nina-live websearch)"
+  travel:
+    classes: [journey, leg, stop, departure, disruption]   # fields/travel.yaml; reads only, so no deed
+    port: "her tasks' tools (an agent-loop plugin: no port of her own yet)"
   persona:
     classes: [agent]         # who she is to the people here: a look, a voice, a manner; it does nothing by itself
     port: "her personas (nina-live app/personas.go)"

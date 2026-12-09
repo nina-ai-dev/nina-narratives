@@ -1,0 +1,5 @@
+% a disruption is reported, a leg is under way: the person is warned
+assert ahead(disruption,outside)
+assert going(leg)
+run 40
+state

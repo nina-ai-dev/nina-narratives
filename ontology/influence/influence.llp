@@ -17,6 +17,9 @@ bwd can_object(deed, class).
 bwd grave(class, quality, level).         % ... and so bad that a person must hear of it (stated for what it minds)
 bwd dire(class).                          % an occurrence that must be told to a person at once, wherever it is
 bwd greeted(class).                       % an occurrence she has a word for when it begins (a person coming in)
+bwd spoils(class, class).                 % one that is reported or foretold is bad for the other, whatever a room is like
+bwd spoiling(class, class).
+bwd flaw_spoil(class, class).             % it spoils its own kind, or what is never an occurrence
 bwd flaw_dire(class).                     % dire, and nothing that happens by itself (only a phenomenon is)
 bwd flaw_grave(class, quality, level).    % grave, and yet it pushes it there itself (LLP cannot test "not minded")
 bwd flaw_push(class, quality).            % it pushes one quality both ways
@@ -25,6 +28,10 @@ bwd flaw_self(class, quality, level).     % it makes what it cannot bear
 
 pushing(K, Q, L) :- within(K, J), pushes(J, Q, L).
 minding(K, Q, L) :- within(K, J), minds(J, Q, L).
+spoiling(D, C) :- within(D, I), within(C, J), spoils(I, J).
+flaw_spoil(D, C) :- spoils(D, C), within(D, C).
+flaw_spoil(D, C) :- spoils(D, C), within(C, D).
+flaw_spoil(D, C) :- spoils(D, C), never(C, occurrence).
 objection(D, K, R, Q, L) :- drives(D), pushing(K, Q, L), minding(R, Q, L).
 can_object(D, K) :- objection(D, K, R, Q, L).
 flaw_push(K, Q) :- pushing(K, Q, L), pushing(K, Q, M), opposite(L, M).
@@ -43,6 +50,7 @@ pred carried(quality, level, sphere) : influence.          % an explanation: it 
 pred want(way, quality, level, class, sphere) : influence. % inside a beat: one way of helping, still to be tried
 pred want_from(way, quality, level, sphere) : influence.
 pred foreseen(class, class, quality, level) : influence.   % a warning: the D to come will be bad for the C
+pred threatened(class, class) : influence.                 % a warning: the D reported will be bad for the C to come, or going on
 pred because(class, quality, level) : influence.           % the reason kept with an idea or a doubt
 pred because_from(sphere, quality, level) : influence.
 pred at_risk(class, quality, level) : influence.           % inside a beat: the occurrence here that the level is bad for
@@ -79,6 +87,10 @@ stage act {
   foresee [dyn] : ahead(D, here) * $at(C, here) * minding(C, Q, L) * pushing(D, Q, L) -o foreseen(C, D, Q, L).
   %% A {D} is coming {S}, and it will be bad for the {C} here.
   foresee_far [dyn] : ahead(D, S) * carries(Q, S, here) * $at(C, here) * minding(C, Q, L) * pushing(D, Q, L) -o foreseen(C, D, Q, L).
+  %% A {D} is reported {S}, and it will be bad for the {C} that is coming.
+  spoil [dyn] : ahead(D, S) * $coming(C) * spoiling(D, C) -o threatened(C, D).
+  %% A {D} is reported {S}, and it is bad for the {C} going on.
+  spoil_now [dyn] : ahead(D, S) * $going(C) * spoiling(D, C) -o threatened(C, D).
 
   % ── harm ──
   %% There is {K} {S}: a person must hear of it now.

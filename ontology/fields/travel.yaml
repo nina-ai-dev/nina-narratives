@@ -68,7 +68,11 @@ operations:
   reserve: {deed: reserve, class: journey}
   release: {deed: release, class: journey}
 
+# A disruption and a journey (influence): spoils(disruption, journey). A disruption reported (ahead) while a journey
+# is coming or going on gives threatened(journey, disruption): the person is warned; nothing is done about it.
+# Traces: influence/sim/40 to 43.
+
 # Found while deriving it, not yet in the ontology
 open:
-  - "A disruption that spoils a journey to come: influence's foreseen(..) is about a quality at a level; nothing yet says that one occurrence ahead is bad for another. A relation of its own is a design decision."
   - "A journey to come and its agenda entry: she hears of it through the agenda (add appointment); no rule ties an appointment to the journey that reaches it."
+  - "Who tells her world of a disruption: the provider only answers when asked. A watch on a journey the person settled on (asking travel_journeys again before it leaves) would assert ahead(disruption, ..): her skill, not written."

@@ -1,0 +1,5 @@
+% a disruption is reported, a journey is coming: the person is warned
+assert ahead(disruption,outside)
+assert coming(journey)
+run 40
+state

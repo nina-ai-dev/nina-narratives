@@ -27,34 +27,66 @@ ontology cannot say yet are listed there under `open`.
 Traces: `ontology/agency/sim/130` to `133`. Not on main: the composed images must be re-pinned by a certification
 run first.
 
-## 2. The provider (to write): `nina-travel-plugin`, an agent-loop plugin
+A disruption and a journey: `spoils(disruption, journey)` in influence (the maintainer, 2026-12-09). A disruption
+reported while a journey is coming, or a leg under way, gives `threatened(journey, disruption)`: a warning to the
+person, nothing done. Rain foretold threatens no journey; a disruption with nobody travelling is nothing. Traces
+`ontology/influence/sim/40` to `43`; a new flaw `flaw_spoil` (it spoils its own kind, or what never occurs).
 
-A WASM module on her contract with tools only: no card, no rule domain, no settings but an optional home stop. Read
-only in its first version.
+## 2. The provider (written): `nina-travel-plugin` 0.1.0
 
-- Source: Transitous (api.transitous.org, the community's MOTIS server over open timetables, many countries, no
-  key). Its geocoding answered a request from here on 2026-12-09; its usage policy must be read before release, and
-  the module names itself in its User-Agent.
-- Tools: `travel_stops(text)` → stops and stations by name; `travel_connections(from, to, at, arrive_by)` →
-  journeys with their legs (line, departure, arrival, platform, delay when known).
-- No reserving in version 1. When one is added it is a separate tool with `{deed: reserve, class: journey}`, so
-  her rules are asked first (nina-live `app/adapter.go`).
+A WASM module on her contract with tools only: no card, no rule domain, one optional setting (another MOTIS server).
+Read only.
 
-## 3. The adapter (written with the field): the plugin's `ontology.yaml`
+- Source: Transitous (api.transitous.org: the community's MOTIS 2 server over open timetables, no key). Its usage
+  policy (read 2026-12-09) asks for an open-source, non-commercial client that names itself and stays light: the
+  module's User-Agent says its name, version and repository, each answer names Transitous as its source, and it
+  asks for at most 300 journeys a day. GPL-3.0, as nina-live.
+- Tools, named after the field's operations: `travel_stops(text)`; `travel_journeys(from, to, at, arrive_by)` →
+  journeys with their legs (means, line, direction, carrier, platforms, delay, cancelled, walk, disruptions);
+  `travel_departures(stop)` → the next runs from a stop, planned and expected.
+- Tested in her own module host on invented answers, and once against the real service (Berlin to Leipzig).
+- No reserving. When one is added it is a separate tool with `{deed: reserve, class: journey}`, so her rules are
+  asked first (nina-live `app/adapter.go`).
+
+## 3. The adapter (written): the plugin's `ontology.yaml`
 
 ```yaml
 ontology: nina_ontology
 entities:
-  stop: {class: place}
-  connection: {class: statement}     # what the timetable says, with its carrier as the source
-  leg: {class: journey}
+  stop: {class: stop}
+  journey: {class: journey}
+  leg: {class: leg}
+  departure: {class: departure}
+  disruption: {class: disruption}
+  carrier: {class: service}
 tools:
   travel_stops: read
-  travel_connections: read
-provides: {travel: [journey]}
+  travel_journeys: read
+  travel_departures: read
+provides: {travel: [journey, leg, stop, departure, disruption]}
 ```
 
 `ontology/providers.py --strict` accepts it against this branch.
+
+## How it reaches her tasks' agent (pi-core), checked 2026-12-09
+
+Nothing new was needed in nina-live. The path, each step read in its code and run once with the real module:
+
+1. **Install**: `plugin_install travel@<marketplace>` (her settings page, or `/api/do`). The store takes the plugin's
+   folder at the listed commit (so `ontology.yaml` comes with it) and its `nina-travel.wasm` from the release of
+   that version (`market/market.go`).
+2. **Load**: no restart. Her supervisor loads the module in her own process and serves MCP for it
+   (`app/modules.go`, `app/supervisor.go`).
+3. **Adapter**: `listTools` passes its tools through `tied` (`app/adapter.go`): the three reads go through; a tool
+   the adapter did not name would be hidden; a deed would be asked of her rules first (`core.JudgeDeed`).
+4. **pi-core**: each task, as it starts, gets her own tools and those of the plugins ready now
+   (`Tasks.SetCatalog` in `app/app.go`), less what her premises refuse (`binds: tasks: refuse`). The pi agent
+   (`tasks/tasks.go`, sky-valley/pi) calls them as any tool. Her charter gets the plugin's `line:`
+   (`skillsCharter`), so the voice knows to delegate a travel question.
+
+Run: installed from a local marketplace into the app, the module was ready in 0.6 s, `3 tools for her tasks`, no
+restart asked, and `travel_stops` answered from Transitous through that path. Not covered by it: a spoken request
+end to end, which is a case for the test suite.
 
 ## 4. Her skill (to write)
 
@@ -65,10 +97,20 @@ I have to leave for the 14:00 meeting in town"). Two things are hers, not the pl
 - a journey the person settles on becomes an agenda entry (`add appointment`, mild, existing), so that "a journey
   is coming" reaches her rules through the agenda she already reads. No second calendar.
 
+- a disruption reaches her world only when somebody tells it: a watch on the journey the person settled on (asking
+  `travel_journeys` again before it leaves) that asserts `ahead(disruption, ..)` is the missing piece for
+  `threatened(..)` to fire outside a trace.
+
+## Open before it is listed
+
+- Transitous is for non-commercial, open-source clients: the maintainer's word that Nina's use fits is needed
+  before the plugin is published and listed. Otherwise `base` points at a MOTIS server of our own.
+- The plugin's licence is GPL-3.0 here, unlike the other plugins: Transitous asks for an open-source licence.
+
 ## Tasks for claudia
 
-1. `nina-travel-plugin`: the module, its two tools against Transitous with recorded answers as test data, the
-   `ontology.yaml` above, a release, a marketplace entry after review.
-2. The certification run that re-pins the images for `ontology/travel`, then its merge.
-3. A case in the test suite: a task asked for a connection calls `travel_connections` and is not asked of the gate;
-   with a `reserve` tool stubbed in a fake plugin, the owner's request is held and weighed, a guest's turned away.
+1. The certification run that re-pins the images for `ontology/travel`, then its merge.
+2. Cases in the test suite: a spoken travel question is delegated and answered from `travel_journeys`, with no
+   question to the gate; with a `reserve` tool stubbed in a fake plugin, the owner's request is held and weighed,
+   a guest's turned away.
+3. `travel` among her skills (nina-live `app/skills.go`), and the watch above.

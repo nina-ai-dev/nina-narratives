@@ -21,3 +21,6 @@ grave(cooking, presence, low).
 dire(hazard).
 % a greeting: a plain word, so it waits while quiet is asked (and is then not worth saying)
 greeted(arrival). greeted(lingering).   % small talk: one remark, as plain as a greeting
+% travel (fields/travel.yaml): what a carrier reports against its runs is bad for a journey, coming or under way,
+% wherever it is reported. Nothing here says what to do about it: the person hears of it.
+spoils(disruption, journey).

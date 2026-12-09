@@ -1,0 +1,4 @@
+% a disruption is reported, nobody travels: nothing
+assert ahead(disruption,outside)
+run 40
+state
