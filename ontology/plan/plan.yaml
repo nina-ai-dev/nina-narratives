@@ -51,6 +51,8 @@ facts:
   safe:    "safe({class})"                         # what threatened it no longer touches it
 goals: [quality, done, have, safe]                       # what may be asked for
 defaults: {where: here}
+stated: [quality, going, coming, short, threatened]  # what an asker may say is so now; a thing done or a supply
+                                                   # there is an outcome: only the home's own world holds it
 say:                                               # each kind as a phrase, for whoever cannot write fields
   quality: "{quality} {level} {where}"             # noise high here; humidity high outside
   going:   "{class} going {where}"                 # music going here
