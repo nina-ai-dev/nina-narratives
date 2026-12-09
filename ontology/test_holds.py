@@ -16,7 +16,15 @@ NEEDS_CONSENT = {('begin', 'cooking'), ('begin', 'procedure'), ('end', 'cleaning
            # forgetting a routine is not taken back (2026-12-06); keeping one, turning it off and running it are mild
            ('retire', 'automation_definition'),
            # what a person told her is a record: forgetting it and passing it on are lasting (2026-12-07); noting it is mild
-           ('remove', 'statement'), ('publish', 'statement')}
+           ('remove', 'statement'), ('publish', 'statement'),
+           # the fields written before their providers (2026-12-09): their records are records (removing and passing
+           # them on lasting, as an entry's); a journey reserved or released is bought or given up; a document revised
+           ('remove', 'calendar'), ('remove', 'collection'), ('remove', 'document'), ('remove', 'feed'),
+           ('remove', 'order'), ('remove', 'recipe'), ('remove', 'ticket'),
+           ('publish', 'calendar'), ('publish', 'collection'), ('publish', 'document'), ('publish', 'feed'),
+           ('publish', 'order'), ('publish', 'recipe'), ('publish', 'ticket'),
+           ('reserve', 'journey'), ('reserve', 'leg'), ('release', 'journey'), ('release', 'leg'),
+           ('revise', 'document')}
 
 
 def test_every_unchecked_lasting_deed_asks_for_consent():
