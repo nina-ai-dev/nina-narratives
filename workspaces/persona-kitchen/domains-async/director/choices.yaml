@@ -1,4 +1,4 @@
-# EXPERIMENTAL: the director's choice port (experiments/interactive/CHOICE-PORT.md).
+# The director's choice port (design history: experiments/interactive/CHOICE-PORT.md; the home's own: devices/director/choices.yaml).
 # The choices its program leaves to a person, when the runtime can ask one. This is the member's declaration, beside
 # its manifest and outside the image: a runtime binds it, and the program key is unchanged.
 port: choice

@@ -1,6 +1,13 @@
-% EXPERIMENTAL: an asynchronous remedy choice, without holding the director.
-% A card concerns a qualitative reading. Several occurrences explaining the same reading
-% can share it. A deed that helps two different readings belongs to both offer sets.
+% ontology/remedy: the remedy choice OFFERED to a person instead of drawn (the choice port, asynchronous).
+% With person_chooses (a reading the runtime gives when a person can be asked: metis-runtime pkg/metishome CHOICE.md,
+% the member's choices.yaml), the ways that would help a reading are offered and the director goes on; the answer
+% comes later as a reading, chosen(...), and becomes the remedy selected, which agency then judges as any idea of
+% hers. Without person_chooses nothing here fires: the choice is drawn by weight (remedy.llp choose_remedy), as an
+% unattended home does. An offer is withdrawn by her rules when its reading changes or its cause ends.
+% A card concerns a qualitative reading. Several occurrences explaining the same reading can share it. A deed that
+% helps two different readings belongs to both offer sets.
+% From experiments/interactive/async (2026-12-03, the kitchen's async scenarios); in the ontology since 2026-12-09.
+% needs: classes qualities evidence activity influence remedy
 catalog onto_offer 1.
 types (class quality level deed).
 

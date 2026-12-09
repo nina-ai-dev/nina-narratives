@@ -1,0 +1,10 @@
+% offered, then the humidity is fair again before anybody answers: the offer is withdrawn
+%   (a sandbox cannot mask a clause: here the choice may also be drawn, as with nobody to ask; a runtime that
+%   binds the choice port masks choose_remedy, so only the first outcome below happens there)
+assert person_chooses
+assert why(humidity,high)
+assert at(cooking,here)
+run 40
+assert became(humidity,here,fair)
+run 40
+state

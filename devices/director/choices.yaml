@@ -1,0 +1,10 @@
+# The director's choice port: the choices its program leaves to a person, when the runtime can ask one. The member's
+# declaration, beside its manifest and outside the image: a runtime binds it (nina-live home.choice_addressees), and
+# the program key is the same bound or not. Unbound (the default, and every isolated run): drawn by weight.
+# The offering rules are the ontology's (ontology/remedy/offer.llp).
+port: choice
+stages:
+  price_remedies:
+    rules: [choose_remedy]     # the choice; the stage's housekeeping (drop_option) is never asked
+    when_isolated: sample      # (mode: async below) sample: an isolated runtime draws by weight, as today | refuse: it will not link
+    mode: async                # offered, not held: the director goes on; the answer comes as a reading

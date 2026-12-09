@@ -6,8 +6,8 @@ include "../director_domain.llp".
 % level 1 of her ontology (../../ontology): what there is, what does what to what, who may do what. Its rules run
 % in the director's act stage; its questions and readings come from the semantic world.
 include "../../../../ontology/ontology.llp".
-% EXPERIMENTAL: the asynchronous choice (the remedy choice offered, not held).
-include "../../../../experiments/interactive/async/offer.llp".
+% the asynchronous choice (the remedy choice offered, not held) is the ontology's own now (remedy/offer.llp);
+% this workspace differs from ../domains by its choices.yaml (mode: async)
 
 type domain {timers music habits temperament escalate kitchen}.
 type kind {ask_timers ask_music ask_habits ask_temperament ask_escalate}.

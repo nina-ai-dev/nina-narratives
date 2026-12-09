@@ -3,7 +3,7 @@
 # cools by itself (the hob turned down); her rules withdraw the offer, and she tells the person.
 scenario: hot-kitchen-async-withdraw
 cites: [B01-C06]
-workspace: ../domains-async    # the director with the asynchronous choice (experiments/interactive/async/offer.llp)
+workspace: ../domains-async    # the director with the asynchronous choice (the ontology's remedy/offer.llp; this workspace binds it: choices.yaml mode async)
 world_map: ../../home/world/home.map.json
 gate: enforce
 runtime: interactive

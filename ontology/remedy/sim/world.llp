@@ -13,5 +13,6 @@ include "../../influence/influence.llp".
 include "../../influence/facts.llp".
 include "../../remedy/remedy.llp".
 include "../../remedy/facts.llp".
+include "../../remedy/offer.llp".
 % the ontology's weight ports, bound (ontology/weights.py): the base, or the overlay in $NINA_NOTCH
 #plugin ../../weights.py:make

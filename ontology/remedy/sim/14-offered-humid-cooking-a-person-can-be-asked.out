@@ -1,0 +1,16 @@
+because(cooking,humidity,high) 1
+cause(humidity,high,cooking,here) 1
+offer_support(begin,dehumidifying,humidity,high,cooking) 1
+offered(begin,dehumidifying,humidity,high) 1
+person_chooses 1
+want(draw,humidity,high,cooking,here) 1
+want(ease,humidity,high,cooking,here) 1
+why(humidity,high) 1
+---
+because(cooking,humidity,high) 1
+cause(humidity,high,cooking,here) 1
+idea(begin,dehumidifying) 1
+person_chooses 1
+want(draw,humidity,high,cooking,here) 1
+want(ease,humidity,high,cooking,here) 1
+why(humidity,high) 1

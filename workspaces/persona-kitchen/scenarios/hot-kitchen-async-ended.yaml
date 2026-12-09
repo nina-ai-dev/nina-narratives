@@ -2,7 +2,7 @@
 # the indoor temperature remains high. The kitchen's end receipt should withdraw the card.
 scenario: hot-kitchen-async-ended
 cites: [B01-C06]
-workspace: ../domains-async    # the director with the asynchronous choice (experiments/interactive/async/offer.llp)
+workspace: ../domains-async    # the director with the asynchronous choice (the ontology's remedy/offer.llp; this workspace binds it: choices.yaml mode async)
 world_map: ../../home/world/home.map.json
 gate: enforce
 runtime: interactive
