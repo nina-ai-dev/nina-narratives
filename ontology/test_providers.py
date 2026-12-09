@@ -30,6 +30,9 @@ def test_tied_and_each_way_of_being_untied():
     by = {"class": "lighting", "by": "action", "deeds": {"on": "begin", "off": "end", "dim": "set"}}
     assert run(dict(GOOD, tools={"lamp_list": "read", "lamp_set": by}, readings={"speed": {"of": "airing"}})) == []
     assert run(dict(GOOD, tools={"lamp_list": "read", "lamp_set": dict(by, deeds={"on": "open"})})) == ["tool lamp_set"]
+    own = dict(by, deeds={"on": "begin", "timer": {"deed": "begin", "class": "timer"}})    # a value on its own class
+    assert run(dict(GOOD, tools={"lamp_list": "read", "lamp_set": own})) == []
+    assert run(dict(GOOD, tools={"lamp_list": "read", "lamp_set": dict(by, deeds={"t": {"deed": "pause", "class": "timer"}})})) == ["tool lamp_set"]
     assert run(dict(GOOD, readings={"speed": {"of": "fan"}})) == ["reading speed"]
     cases = {
         "tool lamp_set": dict(GOOD, tools={"lamp_list": "read"}),                                     # not named

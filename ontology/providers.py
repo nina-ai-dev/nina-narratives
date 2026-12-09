@@ -13,6 +13,8 @@ A plugin's adapter is ontology.yaml beside its plugin.yaml:
     lamp_dim: {deed: set, class: lighting}            # a deed on a class: judged as her proposal
     tuya_control: {class: function, by: action,       # several deeds, told apart by one argument's value
                    deeds: {"on": begin, "off": end, brightness: set}}
+    android: {class: play, by: intent,                # a value's deed on a class of its own
+              deeds: {book_pause: pause, clock_timer: {deed: begin, class: timer}}}
     tuya_sensors: read
   readings:                                           # what it tells her world
     temperature: {quality: temperature, sphere: here}
@@ -120,8 +122,10 @@ def check(plugin_dir, o):
         elif v in ("read", "own"):
             continue
         elif isinstance(v, dict) and ("deed" in v or (v.get("by") and v.get("deeds"))):
-            c = v.get("class")
-            for d in ([v["deed"]] if "deed" in v else list(v["deeds"].values())):
+            pairs = [(v["deed"], v.get("class"))] if "deed" in v else [
+                (d.get("deed"), d.get("class") or v.get("class")) if isinstance(d, dict) else (d, v.get("class"))
+                for d in v["deeds"].values()]                # a value's deed on the tool's class, or on its own
+            for d, c in pairs:
                 if d not in o["deeds"]:
                     out.append(("tool " + t, "deed %s is not in the ontology" % d))
                 elif c not in o["classes"]:
