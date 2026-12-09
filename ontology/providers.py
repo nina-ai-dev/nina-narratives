@@ -79,6 +79,7 @@ def check(plugin_dir, o):
     name, kind = man.get("name", "?"), man.get("kind", "?")
     mod = man.get("module") or {}
     tools = [t["name"] for t in (mod.get("tools") or []) if not t["name"].startswith("nina_")]
+    tools += [t for t in (man.get("tools") or []) if isinstance(t, str)]  # a builtin's own tools (the app's), by name
     reads = bool(mod.get("home") or mod.get("readings"))
     skills = sorted((man.get("provides") or {}).keys())
     if mod.get("channel"):
