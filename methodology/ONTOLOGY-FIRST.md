@@ -86,6 +86,15 @@ and the list of what has no way in: of the six qualities, light, noise and fresh
 has one (the lights' port) that no plugin's adapter claims. To verify in code (claudia): that prana's outside
 temperature really reaches air's `out_cold`, and that the radar's presence is named by its provider.
 
+Step 5, the other half (2026-12-10). What reached her world reached its members' ports (comfort, air, the lights),
+never her director: a question went to it with "quiet" and "owner near" only, so `level_is` and `became` never came
+from a home's sensors, and her planner knew only what the asker said. Now each carrier says how its member's levels
+read as the quality's (`provides.yaml`, `reads:`), and nina-live (`core/levels.go`) gives them with each question,
+tells a known level's change as `became`, and plans from them. What her rules conclude from an edge is journaled
+(stream ontology, kind level): saying or doing it is a later decision. Still with no way in: light, noise and
+freshness. Not yet a reading: a supply short or restocked from a pantry (Grocy): `short` and `restocked` are
+edges of a class, not levels of a quality, and need their own row kind.
+
 Open: the marketplace's check requiring an adapter (`providers.py --strict` in nina-plugins CI).
 
 ## Agent-loop plugins: a first selection
