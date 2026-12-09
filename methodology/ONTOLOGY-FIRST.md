@@ -72,7 +72,10 @@ Each step keeps the test suites and the certified images as they are, or says wh
 Steps 1 to 3 change no behaviour. Step 4: a tool without an adapter entry is hidden from her tasks (the maintainer,
 2026-12-09).
 
-Done: step 1 (`ontology/providers.py`, 2026-12-09); of step 3, the adapters of tuya, prana and host.
+Done (2026-12-09): step 1 (`ontology/providers.py`); step 3 (adapters released: tuya 0.5.5, prana 0.3.1, host 0.3.1,
+home-assistant 0.5.2, google-services 0.8.1, communication 0.4.5: its classes only); step 4 (nina-live e05f5e9:
+`app/adapter.go`, `core/deed.go`). With the home's gate off nothing is asked and a deed's call passes; hiding holds
+either way. Open: steps 2 and 5, and the marketplace's check requiring an adapter.
 
 ## Agent-loop plugins: a first selection
 
