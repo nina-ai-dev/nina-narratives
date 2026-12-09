@@ -1,0 +1,101 @@
+# Ontology first: fields, providers, skills
+
+**Design (the maintainer, 2026-12-09; written by nina-controller from the repositories' main branches that day).**
+Subject: ontology-alignment (s-91d90503). It continues [SKILLS-AND-PROVIDERS.md](SKILLS-AND-PROVIDERS.md) and
+[ontology/PORTING.md](../ontology/PORTING.md); where they disagree with this page, this page is newer.
+
+## Why
+
+Nina was built in this order: Home Assistant first, then her own plugins in its place, then the ontology beside
+them. The narratives gave the top-down view and the scenarios that held the system steady, but they are literature.
+The ontology is the mechanical form of the same view, and it came last, so today it is tied to her rule domains and
+not to her plugins. Two things follow: a plugin can bring a capability the ontology has no word for, and a tool of a
+plugin can change the world without the ontology being asked.
+
+## The order, for anything new
+
+1. **The field's ontology.** Its classes, deeds (each mild or lasting), qualities and what may never be done, in
+   `ontology/`, through the gate, with traces. No provider is named.
+2. **A provider.** A plugin that can give what the field needs. Two kinds:
+   - an **interface plugin**: a WASM module on her contract, with a settings card and often a place on her screens
+     (Home Assistant, Tuya, Prana, WhatsApp, Google, this machine);
+   - an **agent-loop plugin**: tools and instructions for her tasks' agent (pi-core), no card. Most of OpenClaw's
+     skills are of this kind and can be ported.
+3. **The adapter.** The provider's own notions tied to the field: each entity to a class, each tool to a deed on a
+   class or to a reading, each reading to a quality. It lives with the provider (`ontology.yaml`).
+4. **Nina's skill.** Her rules, tools and card for the field, written against the ontology only. A second provider
+   for the same field needs an adapter, not a new skill.
+
+## Where the existing plugins stand
+
+Three ways lead from a plugin to the world. Only the first is tied to the ontology.
+
+| Way | Tied to the ontology | How |
+|---|---|---|
+| A rule's command (`nina_home_do`, a domain's verb) | yes | the domain's `bridge.yaml`: offers, reports, observes |
+| A reading into her world (a line, a home event) | in part | comfort's `observes` names quality, sphere and level; a provider's own readings name none |
+| A tool her tasks call (`tuya_control`, `ha_*`, `prana_units`, Google's) | no | the dialogue gate records the call as her proposal and lets it pass (`dialoguegate.TaskCall`); nothing says which deed on which class it is |
+
+| Plugin | Kind | Rule's way | Its own tools | Readings | Adapter today |
+|---|---|---|---|---|---|
+| home-assistant | interface | lights, air, media, comfort, scenes, glow: bridged | `ha_*`: none | comfort: bridged | `ontology/bridge.yaml`: automations only |
+| google-services | interface | agenda: bridged | mail, media: none | - | `ontology.yaml`: entities (about half with a class), operations as read or write, no deed |
+| tuya | interface | `nina_home_do`: through the home's domains | `tuya_devices` read, `tuya_control` **writes, no deed** | temperature, humidity, battery: no quality | none |
+| prana | interface | `nina_home_do`: air | `prana_units` read | fans, outside temperature: no quality | none |
+| host | interface | none (refused) | `host_temperature` read | machine temperature: overheating is a class, the reading names none | none |
+| communication | interface (channel) | none | none | messages in: no class | none; `tell`, `publish`, `invite` exist as deeds, the bridge is undecided ([COMMUNICATION-BRIDGE.md](../ontology/COMMUNICATION-BRIDGE.md)) |
+| nina-android | interface | music backend | opening things (a page, a map, a dialer) | - | none |
+| household, office-worker, personas | knowledge | their domains: bridged | - | - | their bridges |
+
+The skills' names in `provides:` (home, agenda, media, mail, channel) are a second vocabulary beside the classes.
+Nothing ties `agenda` to `appointment` and `entry`, or `mail` to `record` and `publish`.
+
+## The refactoring
+
+Each step keeps the test suites and the certified images as they are, or says why one changed.
+
+1. **One adapter format** (`ontology.yaml` beside `plugin.yaml`, Google's as the start): `entities` (class),
+   `tools` (each `read`, or a `deed` on a `class`, or `own: state`), `readings` (quality, sphere), `provides` (the
+   skill). `ontology/providers.py` reads every marketplace plugin's adapter against the ontology and lists what is
+   untied. It reports first, and fails once the list is empty.
+2. **Skills in the ontology.** `ontology/skills.yaml` comes back as the skills' table: each skill, the classes and
+   deeds it is about, its port. `provides:` names are checked against it. (PORTING.md emptied the old file of the
+   domains' verbs; this is a different content under the old name.)
+3. **Adapters for the six interface plugins**, in the order tuya, prana, host (small), then home-assistant's own
+   tools, Google's mail and media, and communication once its bridge is decided.
+4. **A task's tool is judged as its deed.** The gate looks the tool up in its plugin's adapter: a read passes; a
+   deed is asked of the director like her own proposal (mild, lasting, consent); a tool with no adapter entry is not
+   offered to her tasks. This is the step that changes behaviour, and it lets her do less, never more.
+5. **Readings by quality.** A provider's reading names its quality and sphere, so the world's `became` and
+   `level_is` come from any provider, not from comfort alone.
+
+Steps 1 to 3 change no behaviour. Step 4 needs the maintainer's word on one thing: whether a tool without an
+adapter entry is hidden (proposed) or only reported.
+
+## Agent-loop plugins: a first selection
+
+Chosen by field, each a field Nina's narratives already reach for. The OpenClaw names are from the community list
+(awesome-openclaw-skills, read 2026-12-09; none reviewed or run yet, and the list itself warns about unsafe skills).
+Every one is a port to review, not an install.
+
+| Field | The ontology needs first | Reads | Deeds (consent) | OpenClaw skills to port from |
+|---|---|---|---|---|
+| Travel and transport | journey, leg, stop, departure; `coming`/`ahead` for a trip as for an appointment | connections, prices, delays, flight status | reserve (lasting); paying is never hers | amadeus-flights, aviationstack-flight-tracker, bahn, anachb, bvg-route |
+| Stays | stay, as a journey's part | prices, availability | reserve (lasting) | amadeus-hotels |
+| Shopping | the shopping list is already `entry` of `supply`; order, parcel | lists, order history, a parcel's way | add entry (mild); order (lasting); paying never | anylist, amazon-orders, atoship (tracking only) |
+| Cooking | kitchen exists (`plugins/kitchen`) | recipes, a meal plan | add entry to the shopping list | cookidoo, bring-recipes |
+| Calendars beyond Google | none: `appointment`, `entry` | events, tasks | add, remove (as agenda) | caldav-calendar, calendar-scheduling, fastmail |
+| Notes and documents | none for reading: `record`, `statement`; keep and find again | notes, pages | add record (mild), remove (lasting) | better-notion, bookstack, anki-connect |
+| News and feeds | statement with its source (evidence: who is believed) | feeds, headlines | none | blogwatcher, bbc-news |
+| Weather for a place away | weather classes exist | aviation and trip weather | none | aviation-weather |
+
+Travel is the first to build, as the maintainer's example: the transport ontology, then one provider (a rail or
+flight search, read only), its adapter, then her skill ("when do I leave", "find me a train on Friday"), and
+reserving last, behind consent.
+
+## Open
+
+- The communication bridge's scope (three options in COMMUNICATION-BRIDGE.md).
+- Step 4: hide or report a tool with no adapter entry.
+- Where an agent-loop plugin's code runs: a WASM module with tools only, or instructions plus her existing web and
+  MCP tools. The second needs no code for read-only fields.
