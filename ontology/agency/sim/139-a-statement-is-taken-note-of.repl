@@ -1,0 +1,6 @@
+% I'm vegetarian: a statement, and taking note of it is what it gives: noted (control: 137, any other deed is left)
+assert mentioned(note,statement)
+assert saying(statement)
+assert asker(owner)
+run 40
+state

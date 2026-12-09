@@ -12,6 +12,8 @@ bwd reviewable(role, deed, class).
 bwd flaw_may(role, deed).         % allowed and barred
 bwd leaves(force).                  % said so, a deed its words name is not asked for: it is answered in words
 bwd waits(force).                 % said so, the deed depends on something not yet known
+bwd tells(force).                 % said so, the person tells how something is: that is given to take note of, no more
+bwd noting(deed).                 % the deed that takes note of what is told
 bwd flaw_force(force).            % idle and waiting at once
 
 allowed(R, D) :- may(R, D).
@@ -67,6 +69,10 @@ stage act {
   admit_lasting [dyn] : asked(D, K) * applying(D, K) * $asker(R) * allowed(R, D) * lastingly(D, K) -o held(D, K) * review_lasting(R, D, K).
   %% Nobody asked me to {D} a {K}: what was said was a {F}. I answer it and change nothing.
   leave [dyn] : mentioned(D, K) * applying(D, K) * $saying(F) * leaves(F) -o left(D, K).
+  %% You told me so: I take note of it.
+  heed [dyn] : mentioned(D, K) * applying(D, K) * $saying(F) * tells(F) * noting(D) -o asked(D, K).
+  %% Nobody asked me to {D} a {K}: you told me how something is. I answer it and change nothing.
+  hear [dyn] : mentioned(D, K) * applying(D, K) * $saying(F) * tells(F) * noting(N) * D <> N -o left(D, K).
   %% To {D} a {K} waits: what was said makes it depend on something I do not know yet.
   defer [dyn] : mentioned(D, K) * applying(D, K) * $saying(F) * waits(F) -o deferred(D, K).
   % ── asked again; for a while; taken back. Each becomes a request like any other, so who may and what is lasting

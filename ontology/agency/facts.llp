@@ -12,7 +12,10 @@ type urgency {urgent plain}.
 % with no word for it, its interpreter called such a turn a request, and a deed was done that nobody asked for (the
 % live gate, 2026-12-10: jazz begun on a remark about the weather, a timer set on a remark about the pasta).
 type force {request question supposition condition withdrawal report farewell statement}.
-leaves(question). leaves(supposition). leaves(withdrawal). leaves(report). leaves(farewell). leaves(statement).
+leaves(question). leaves(supposition). leaves(withdrawal). leaves(report). leaves(farewell).
+% What a statement does give is itself, to take note of ("I'm vegetarian"): noting it is what was asked. Any other
+% deed its words bring to mind is left.
+tells(statement). noting(note).
 waits(condition).
 free(owner). free(member).
 may(guest, begin). may(guest, end). may(guest, pause). may(guest, resume). may(guest, raise). may(guest, lower).
