@@ -1,0 +1,5 @@
+# plan_sandbox — the planning sandbox as a package: the composed ontology and the plan domain's effect rules, which
+# the director never has. Served to a runtime's planner (metis-runtime pkg/plan), never a member of a composition.
+display: the planning sandbox
+line: "the planning sandbox: what a deed would do, so a goal can be planned before anything is done"
+program: sandbox.llp

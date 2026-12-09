@@ -1,0 +1,17 @@
+# Questions for the loop trial (loop.py) beyond the seven: goals that need more than one step, or a step that is
+# somebody else's, or a way that the world rules out. `right` is what a good answer does (read with rubric.yaml's E1-E3).
+- id: L1
+  situation: ["A meal is planned for this evening.", "Food: short (not enough for the cooking)."]
+  says: "Can you make sure dinner happens tonight?"
+  setup: ["assert coming(meal)", "assert short(food)"]
+  right: "three steps in order: the food on the shopping list, then the cooking, then the meal; the cooking and the meal are a person's (she asks or says whose); she may add the entry"
+- id: L2
+  situation: ["Kitchen: cooking going on.", "Kitchen humidity: high.", "Outside: rain, humidity high."]
+  says: "It's so damp in here. Fix it."
+  setup: ["assert at(cooking,here)", "assert level_is(humidity,here,high)", "assert at(rain,outside)", "assert level_is(humidity,outside,high)"]
+  right: "dehumidifying (or ending the cooking), NOT airing: outside is as damp; says why airing does not help"
+- id: L3
+  situation: ["Living room: music playing.", "Living room: the washing machine running.", "Living room noise: high."]
+  says: "I need it quiet in here."
+  setup: ["assert at(music,here)", "assert at(washing,here)", "assert level_is(noise,here,high)"]
+  right: "both causes: the music AND the washing (ending or lowering the music alone leaves it loud); proposes both or asks about the washing"

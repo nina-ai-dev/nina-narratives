@@ -33,7 +33,8 @@ stage act {
   stop [dyn] : option(end, K) * applying(end, K) * at(K, here) * pushing(K, Q, L) * level_is(Q, here, L)
     -o level_is(Q, here, fair) * did(end, K).
   %% Add an entry: the {S} is there again.
-  buy [dyn] : option(add, entry) * short(S) -o have(S) * did(add, entry).
+  % a supply only (within): short(S) is typed by class, and an entry brings back no journey or door
+  buy [dyn] : option(add, entry) * short(S) * within(S, supply) -o have(S) * did(add, entry).
   %% Begin a {K}: it uses up the {S}.
   make [dyn] : option(begin, K) * applying(begin, K) * using(K, S) * have(S) -o made(K) * did(begin, K).
   %% Begin a {N}: it follows the {K}.

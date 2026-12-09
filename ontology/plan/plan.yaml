@@ -37,3 +37,39 @@ causes:                          # a step that takes a cause away is rejected wh
   other:                         # what it finds: another occurrence pushing it here or carried in; or it is so
     - "cause({Q},{L},{C},{S})"   # where it comes from
     - "carried({Q},{L},{S})"
+
+# The translation level (metis-runtime pkg/plan words.go): how a fact in plain fields is written as an atom of this
+# sandbox, so a person's or a model's question needs none of its syntax. A slot's values are read from the rules.
+facts:
+  quality: "level_is({quality},{where},{level})"   # the air is stale here: quality freshness, level low
+  going:   "at({class},{where})"                   # a cooking goes on here
+  coming:  "coming({class})"                       # a meal is planned, soon
+  short:   "short({supply})"                       # the food runs low
+  have:    "have({supply})"                        # the food is there
+  done:    "made({class})"                         # a cooking has been carried through
+goals: [quality, done, have]                       # what may be asked for
+defaults: {where: here}
+say:                                               # each kind as a phrase, for whoever cannot write fields
+  quality: "{quality} {level} {where}"             # noise high here; humidity high outside
+  going:   "{class} going {where}"                 # music going here
+  coming:  "{class} coming"
+  short:   "{supply} short"
+  have:    "{supply} there"
+  done:    "{class} done"
+prefer: [quality, going, short, have, coming, done]   # a phrase with none of a kind's own words: the first it fits
+words:                                             # other words for a value, as people and models say them
+  washing: [laundry, washing machine]
+  gathering: [gathered, guests, company]
+  cleaner: [washing powder, detergent, powder]
+  food: [ingredients, groceries]
+  airing: [ventilation, ventilating]
+  outside: [outdoors, out there]
+  fair: [normal, comfortable, right, ok, fresh, quiet]
+  freshness: [air, air freshness]
+  noise: [sound, loudness]
+  high: [too high, loud, hot, damp, humid]
+  low: [too low, stale, cold, dry, dark]
+  coming: [planned, soon, tonight, this evening, later]
+  short: [low on, running out, not enough, out of]
+  there: [in stock, enough, available]
+  done: [finished, ready, happens]
