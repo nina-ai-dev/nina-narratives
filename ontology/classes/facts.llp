@@ -13,7 +13,7 @@ type class {thing
   airing heating cooling dehumidifying lighting shading timer scene mood climate
   weather rain sunshine frost heatwave storm
   hazard smoke leak gas overheating
-  arrival lingering}.
+  arrival lingering journey}.
 % upper
 is_a(agent, thing). is_a(place, thing). is_a(object, thing). is_a(occurrence, thing).
 is_a(person, agent). is_a(group, agent). is_a(service, agent).
@@ -60,6 +60,9 @@ is_a(hazard, phenomenon). disjoint(hazard, weather).
 is_a(arrival, activity).
 % somebody who came in is still there a while later and nobody has spoken: the occasion for small talk
 is_a(lingering, activity).
+% travel (methodology/ONTOLOGY-FIRST.md, the first field written before its provider): somebody goes from one place
+% to another, by any means. A connection found in a timetable is a statement of its carrier; a ticket is a record.
+is_a(journey, activity). disjoint(journey, rest). disjoint(journey, gathering). disjoint(journey, procedure).
 is_a(smoke, hazard). is_a(leak, hazard). is_a(gas, hazard).
 % the machine she runs on past its limit (a Pi in a closed office): a hazard, told at once to whoever is near, quiet
 % or not, so that a person opens the window or the cupboard before it is shut down (the maintainer, 2026-12-07)

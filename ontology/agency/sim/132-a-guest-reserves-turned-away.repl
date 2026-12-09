@@ -1,0 +1,5 @@
+% a guest reserves a place: turned away
+assert asked(reserve,journey)
+assert asker(guest)
+run 40
+state

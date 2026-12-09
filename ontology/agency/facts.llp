@@ -34,4 +34,8 @@ barred(standing, note). barred(standing, install). barred(standing, revise). bar
 barred(guest, install). barred(guest, revise). barred(guest, arm). barred(guest, disarm). barred(guest, retire).
 barred(service, install). barred(service, revise). barred(service, arm). barred(service, disarm). barred(service, retire).
 barred(nina, note).   % her own word is no statement (the world refuses it too)
+% travel: a place on a journey is reserved or given back only at a person's own request, never as her idea, a
+% routine's step, a guest's or a service's
+barred(nina, reserve). barred(nina, release). barred(standing, reserve). barred(standing, release).
+barred(guest, reserve). barred(guest, release). barred(service, reserve). barred(service, release).
 barred(nina, install). barred(nina, revise). barred(nina, arm). barred(nina, disarm). barred(nina, retire).

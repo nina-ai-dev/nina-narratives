@@ -1,0 +1,5 @@
+% the owner begins a journey: no deed of hers, no answer
+assert asked(begin,journey)
+assert asker(owner)
+run 40
+state

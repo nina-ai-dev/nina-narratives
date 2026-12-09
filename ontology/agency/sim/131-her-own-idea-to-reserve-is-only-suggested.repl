@@ -1,0 +1,4 @@
+% her own idea to reserve a place is only suggested to the person: she never reserves by herself
+assert idea(reserve,journey)
+run 40
+state

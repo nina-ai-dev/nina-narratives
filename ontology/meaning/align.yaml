@@ -55,6 +55,7 @@ class:
   climate: {iri: "https://brickschema.org/schema/Brick#Setpoint", match: related}
   arrival: {iri: "https://schema.org/ArriveAction", match: close}
   lingering: {nina_only: "Somebody who came in is still there a while later and nobody has spoken: the occasion for small talk."}
+  journey: {iri: "https://schema.org/Trip", match: close}
   hazard: {iri: "https://brickschema.org/schema/Brick#Alarm", match: related}
   smoke: {iri: "https://brickschema.org/schema/Brick#Smoke_Detection_Alarm", match: related}
   leak: {iri: "https://brickschema.org/schema/Brick#Leak_Alarm", match: related}
@@ -97,6 +98,8 @@ deed:
   publish: {iri: "https://schema.org/ShareAction", match: close}
   tell: {iri: "https://schema.org/InformAction", match: close}
   invite: {iri: "https://schema.org/InviteAction", match: exact}
+  reserve: {iri: "https://schema.org/ReserveAction", match: exact}
+  release: {iri: "https://schema.org/CancelAction", match: close}
   note: {nina_only: "Taking note of what a person states about somebody; the world keeps it with who said it."}
   install: {iri: "https://schema.org/InstallAction", match: related}
   revise: {iri: "https://schema.org/UpdateAction", match: close}

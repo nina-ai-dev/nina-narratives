@@ -1,0 +1,5 @@
+% the owner reserves a place on a journey: held and weighed, never simply done
+assert asked(reserve,journey)
+assert asker(owner)
+run 40
+state
