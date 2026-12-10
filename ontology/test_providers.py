@@ -80,6 +80,17 @@ WATCH = {"read": "lamp_list", "time": "at", "yes_when": "held.disrupted", "varia
          "edge": "ahead(disruption, outside)", "going": "leg"}
 
 
+def test_a_read_may_name_its_class():
+    """{read: CLASS}: a read tool that says what it reads (what her tasks can read, told her voice); bare read stays."""
+    assert run(dict(GOOD, tools={"lamp_list": {"read": "lighting"}, "lamp_set": GOOD["tools"]["lamp_set"]})) == []
+    assert run(GOOD) == []                                                                       # CONTROL: bare read
+    for bad in ({"read": "lamp"}, {"read": "lighting", "deed": "set"}, {"read": None}):
+        assert run(dict(GOOD, tools={"lamp_list": bad, "lamp_set": GOOD["tools"]["lamp_set"]})) == ["tool lamp_list"], bad
+    held = {"journey": dict(WATCH)}
+    w = run(dict(GOOD, tools={"lamp_list": {"read": "lighting"}, "lamp_set": GOOD["tools"]["lamp_set"]}, watch=held))
+    assert not [x for x in w if x.startswith("watch")], w                                        # a class read is a read
+
+
 def test_a_thing_held_is_tied():
     """watch: (nina-live held/): its class, its read tool, its edge (an edge of the ontology on a class and a
     sphere) and what goes are the ontology's; CONTROLS: each way of being untied is named."""

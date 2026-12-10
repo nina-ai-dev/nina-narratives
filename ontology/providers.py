@@ -16,6 +16,7 @@ A plugin's adapter is ontology.yaml beside its plugin.yaml:
     android: {class: play, by: intent,                # a value's deed on a class of its own
               deeds: {book_pause: pause, clock_timer: {deed: begin, class: timer}}}
     tuya_sensors: read
+    docs_read: {read: document}                       # changes nothing, and reads a class: her tasks can read it
     kitchen_readings: host                            # her host calls it, never a task: its package's readings or told
   readings:                                           # what it tells her world
     temperature: {quality: temperature, sphere: here}
@@ -99,6 +100,11 @@ def _edges(root):
     return out
 
 
+def is_read(v):
+    """A read tool's entry: read, or {read: CLASS} (it reads that class: what her tasks can read is told her voice)."""
+    return v == "read" or (isinstance(v, dict) and set(v) == {"read"})
+
+
 def applies(o, deed, cls):
     return any((deed, c) in o["applies"] for c in {cls} | o["above"].get(cls, set()))
 
@@ -141,8 +147,11 @@ def check(plugin_dir, o):
         v = named.get(t)
         if v is None:
             out.append(("tool " + t, "not named in ontology.yaml"))
-        elif v in ("read", "own"):
+        elif v == "own" or v == "read":
             continue
+        elif is_read(v):
+            if v["read"] not in o["classes"]:
+                out.append(("tool " + t, "read: class %s is not in the ontology" % (v["read"],)))
         elif v == "host":
             if t not in host_tools(plugin_dir, mod):
                 out.append(("tool " + t, "host: not a tool its package's bridge names (readings: or told:)"))
@@ -158,7 +167,7 @@ def check(plugin_dir, o):
                 elif not applies(o, d, c):
                     out.append(("tool " + t, "%s does not apply to %s" % (d, c)))
         else:
-            out.append(("tool " + t, "read, own, host, or a deed on a class: %r" % (v,)))
+            out.append(("tool " + t, "read, {read: CLASS}, own, host, or a deed on a class: %r" % (v,)))
     for t in named:
         if t not in tools:
             out.append(("tool " + t, "named in ontology.yaml, not a tool of plugin.yaml's module"))
@@ -222,7 +231,7 @@ def _coming(o, cls, s, named):
         out.append("class %s is not in the ontology" % cls)
     elif not ({cls} | o["above"].get(cls, set())) & o["planned"]:
         out.append("%s is no plans: row's class nor below one (provides.yaml: %s)" % (cls, ", ".join(sorted(o["planned"]))))
-    if named.get(s.get("read")) != "read":
+    if not is_read(named.get(s.get("read"))):
         out.append("read %s is not one of its read tools" % s.get("read"))
     for k in ("list", "day"):
         if not isinstance(s.get(k), str) or not FIELD.match(s[k]):
@@ -258,7 +267,7 @@ def _stock(o, cls, s, named):
         out.append("class %s is not in the ontology" % cls)
     elif not ({cls} | o["above"].get(cls, set())) & o["supplies"]:
         out.append("%s is no stocks: row's supply nor below one (provides.yaml: %s)" % (cls, ", ".join(sorted(o["supplies"]))))
-    if named.get(s.get("read")) != "read":
+    if not is_read(named.get(s.get("read"))):
         out.append("read %s is not one of its read tools" % s.get("read"))
     if not isinstance(s.get("short"), str) or not FIELD.match(s["short"]):
         out.append("short %r is not a field of its answer" % (s.get("short"),))
@@ -273,7 +282,7 @@ def _watch(o, cls, w, named):
     out = []
     if cls not in o["classes"]:
         out.append("class %s is not in the ontology" % cls)
-    if named.get(w.get("read")) != "read":
+    if not is_read(named.get(w.get("read"))):
         out.append("read %s is not one of its read tools" % w.get("read"))
     for k in ("time", "yes_when", "variable", "edge"):
         if not w.get(k):
