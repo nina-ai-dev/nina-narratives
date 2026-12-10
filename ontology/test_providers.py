@@ -92,10 +92,37 @@ def test_a_thing_held_is_tied():
     assert run(dict(GOOD, watch={"teleport": WATCH})) == ["watch teleport"]
 
 
-if __name__ == "__main__":
-    test_tied_and_each_way_of_being_untied()
-    test_a_thing_held_is_tied()
-    print("ok")
+
+def test_a_stock_is_a_supplys():
+    """stock: a supply's stock, its read tool's answer's list of what runs low (provides.yaml stocks:)."""
+    o = providers.ontology()
+    assert "food" in o["supplies"]
+    stock = {"food": {"read": "lamp_list", "short": "short"}}
+
+    def runo(adapter, o=o):
+        with tempfile.TemporaryDirectory() as d:
+            yaml.safe_dump(MAN, open(os.path.join(d, "plugin.yaml"), "w"))
+            yaml.safe_dump(adapter, open(os.path.join(d, "ontology.yaml"), "w"))
+            return [(w, why) for w, why in providers.check(d, o)[2]]
+
+    assert runo(dict(GOOD, stock=stock)) == []
+    below = dict(o, classes=o["classes"] | {"snack"}, above=dict(o["above"], snack={"food", "supply"}))
+    assert runo(dict(GOOD, stock={"snack": stock["food"]}), below) == []            # a class below a row's supply
+    cases = {   # CONTROLS: each way of being wrong, named
+        "not in the ontology": {"crumbs": stock["food"]},
+        "no stocks: row's supply": {"cleaner": stock["food"]},                       # a supply, read by nobody's row
+        "no stocks: row's supply ": {"lighting": stock["food"]},                     # not a supply at all
+        "not one of its read tools": {"food": {"read": "lamp_set", "short": "short"}},  # a deed
+        "not one of its read tools ": {"food": {"read": "lamp_gone", "short": "short"}},
+        "not a field": {"food": {"read": "lamp_list"}},
+        "not a field ": {"food": {"read": "lamp_list", "short": "products below.min"}},
+        "not read nor short": {"food": dict(stock["food"], low="short")},
+        "{read: TOOL": {"food": "lamp_list"},
+    }
+    for want, st in cases.items():
+        got = runo(dict(GOOD, stock=st))
+        assert len(got) == 1 and want.strip() in got[0][1] and got[0][0].startswith("stock"), (want, got)
+    assert [w for w, _ in runo(dict(GOOD, stock=["food"]))] == ["stock"]
 
 
 def test_a_carriers_reads_are_its_members_levels():
@@ -127,3 +154,10 @@ def test_a_carriers_reads_are_its_members_levels():
         assert flaws(c) == [], (c["quality"], c["sphere"])
     bad = {"reads": {"member": "comfort", "high": {"heat": "hot"}, "medium": {}}}
     assert flaws(bad) == ["comfort has no heat(hot)", "medium is no level"]
+
+
+if __name__ == "__main__":
+    for name, f in list(globals().items()):
+        if name.startswith("test_"):
+            f()
+    print("ok")

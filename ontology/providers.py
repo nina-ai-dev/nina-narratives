@@ -25,13 +25,17 @@ A plugin's adapter is ontology.yaml beside its plugin.yaml:
   watch:                                              # a thing she may hold and read again (nina-live held/)
     journey: {read: travel_journeys, time: at, yes_when: held.disrupted, variable: disrupted,
               edge: "ahead(disruption, outside)", going: leg, ...}
+  stock:                                              # a supply's stock its read tool tells (nina-live core/stock.go)
+    food: {read: kitchen_stock, short: short}         # the answer's list of what runs low
 
 Checked against ontology/: a class, a deed and a quality exist; the deed applies to the class or one above it; every
 tool of plugin.yaml's module is named (host: only a tool its package's bridge names, readings: or told:); a skill it provides is one of hers (provides.yaml) and its classes are that
 skill's; a reading of a quality has a way into her world (provides.yaml's carriers). What a plugin leaves untied is
 listed, never guessed. A thing it lets her hold (watch:) is one of its entities' classes or a class, read by one of
 its read tools, with its time, its yes and its variable; its edge is one of the ontology's edges, pred(class, sphere),
-and what goes while it goes is a class. After the plugins: the qualities nothing given here reads."""
+and what goes while it goes is a class. A supply whose stock it reads (stock:) is a stocks: row's supply or a class
+below one (provides.yaml), read by one of its read tools, the answer's list of what runs low named (short: a field).
+After the plugins: the qualities nothing given here reads."""
 import os
 import re
 import sys
@@ -68,6 +72,7 @@ def ontology(root=HERE):
     return {
         "skills": table.get("skills") or {},
         "carriers": {(c["quality"], c["sphere"]) for c in table.get("carriers") or []},
+        "supplies": {s["supply"] for s in table.get("stocks") or []},
         "classes": classes,
         "above": {c: above(c) for c in classes},
         "deeds": _type(af, "deed"),
@@ -184,7 +189,35 @@ def check(plugin_dir, o):
     ents = {e: (v or {}).get("class") for e, v in (ad.get("entities") or {}).items()}
     for c, w in (ad.get("watch") or {}).items():
         out += [("watch " + c, why) for why in _watch(o, ents.get(c) or c, w or {}, named)]
+    stock = ad.get("stock") or {}
+    if not isinstance(stock, dict):
+        out.append(("stock", "{CLASS: {read: TOOL, short: FIELD}}: %r" % (stock,)))
+        stock = {}
+    for c, s in stock.items():
+        out += [("stock " + str(c), why) for why in _stock(o, c, s, named)]
     return name, kind, out
+
+
+FIELD = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+
+
+def _stock(o, cls, s, named):
+    """What is wrong with one stock: entry (none: its supply has a row, its tool is a read, its list is named)."""
+    if not isinstance(s, dict):
+        return ["{read: TOOL, short: FIELD}: %r" % (s,)]
+    out = []
+    if cls not in o["classes"]:
+        out.append("class %s is not in the ontology" % cls)
+    elif not ({cls} | o["above"].get(cls, set())) & o["supplies"]:
+        out.append("%s is no stocks: row's supply nor below one (provides.yaml: %s)" % (cls, ", ".join(sorted(o["supplies"]))))
+    if named.get(s.get("read")) != "read":
+        out.append("read %s is not one of its read tools" % s.get("read"))
+    if not isinstance(s.get("short"), str) or not FIELD.match(s["short"]):
+        out.append("short %r is not a field of its answer" % (s.get("short"),))
+    extra = sorted(set(s) - {"read", "short"})
+    if extra:
+        out.append("not read nor short: %s" % ", ".join(map(str, extra)))
+    return out
 
 
 def _watch(o, cls, w, named):
