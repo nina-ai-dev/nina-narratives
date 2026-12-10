@@ -101,6 +101,29 @@ class Feed:
         self.open, self.was = [], {}                  # (beat, request) until it ends
         self.receipts = {}                            # command sequence -> (key, request)
 
+    def arose(self, what, quiet=False, also=()):
+        """An occasion here (a script's 'arose': somebody came in, somebody lingers), told to the director as
+        arose(WHAT,here) on this beat, with quiet as a reading while it is asked (the world's quiet port in nina-live)
+        and ALSO (other atoms of that beat). → what is logged: whether her rules say it now (say_now(WHAT)) or keep it
+        (say_later(WHAT))."""
+        rec = {'what': what, 'quiet': bool(quiet)}
+        atoms = ['arose(%s,here)' % what] + (['quiet'] if quiet else []) + list(also)
+        try:
+            fired, after = self.director.beat(atoms)
+        except DirectorFailed as e:
+            return self._said('arose', rec, said=False, kept=False, why=str(e))
+        return self._said('arose', rec, said=after.get('say_now(%s)' % what, 0) > 0,
+                          kept=after.get('say_later(%s)' % what, 0) > 0, fired=fired)
+
+    def noted(self, atoms):
+        """Atoms the director is told on this beat (a script's 'noted': a gathering begun, ended): its memory keeps
+        what is going on."""
+        try:
+            fired, _ = self.director.beat(list(atoms))
+        except DirectorFailed as e:
+            return self._said('noted_atoms', {'atoms': list(atoms)}, why=str(e))
+        return self._said('noted_atoms', {'atoms': list(atoms)}, fired=fired)
+
     def ask(self, member, atom, origin, readings=(), request_id=None):
         """A request, as it comes in. → what is logged: the deed and class, and the director's decision. Step 1 does
         nothing with it."""

@@ -185,6 +185,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
         if llm:
             model = L.IntentModel(llm, L.cards_prompt(live))
     utterances, heard = [], []
+    arisings, quiet_on = [], False                     # the script's occasions (kind arose) and its quiet (kind quiet)
     proj = Projector(m, families)
     beat_s, horizon = float(sc.get('beat_s', 5)), float(sc['horizon_s'])
     script = discovery(m, 0.0) + [dict(e) for e in sc.get('script') or []]
@@ -464,6 +465,20 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                         continue
                     if ev.get('kind') == 'speak':
                         hear_event(ev)
+                        continue
+                    if ev.get('kind') == 'quiet':               # somebody asked for quiet, or let her speak again:
+                        quiet_on = bool(ev.get('asked', True))  # {kind: quiet, asked: true|false} (YAML reads 'on' as a bool)
+                        continue
+                    if ev.get('kind') in ('arose', 'noted'):     # an occasion here, or what is going on: her ontology's
+                        if onto is None:
+                            raise ValueError('%s: the scenario needs ontology: true' % ev['kind'])
+                        if ev['kind'] == 'noted':               # e.g. {deed: begin, what: meeting}: noted(begin,meeting)
+                            onto.noted(['noted(%s,%s)' % (ev['deed'], ev['what'])])
+                            continue
+                        rec = onto.arose(ev['what'], quiet_on)
+                        arisings.append({'k': k, 'at': ev.get('at'), 'what': ev['what'], 'quiet': quiet_on,
+                                         'said': rec.get('said'), 'kept': rec.get('kept'), 'fired': rec.get('fired'),
+                                         'why': rec.get('why')})
                         continue
                     if ev.get('kind') == 'say':                 # a person's request through the member's card
                         person_cmds.append(ev)
@@ -848,6 +863,8 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                'records': [i for i in ids if i], 'world_hash': final}
     if gate:
         summary['gate'] = gate.decisions
+    if arisings:
+        summary['arisings'] = arisings
     if utterances:
         summary['utterances'] = utterances
         summary['llm'] = model.info() if model is not None else ('recorded' if answers is not None else 'oracle')
