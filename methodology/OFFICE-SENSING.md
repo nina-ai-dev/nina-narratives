@@ -27,8 +27,8 @@ occupancy say when the office is at work better than a calendar's opening hours 
 | source | identity | distance | what it gives the model | kept |
 |---|---|---|---|---|
 | radar (LD2410C, nina-radard) | none | to her, one target | somebody here; near / not near; still or moving | events, as today |
-| Nina Pocket, opted in | the person, by their own app | its own RSSI of her advertisement | "I am here" while on the office network; nearness | seen events of that person |
-| office network, opted in | a person's linked address on this network | none | here / not here | seen events of that person |
+| Nina Pocket (the person's side) | the person, by their own app broadcasting a presence message | its own RSSI of her advertisement | "I am here"; nearness | seen events of that person |
+| office network | none | none | a COUNT of addresses answering | the count only |
 | Bluetooth scan | none | RSSI band | a COUNT of devices per band (near, room, beyond) | the three counts only |
 | environment (temperature, humidity; the office has no CO2 sensor) | none | none | weak, slow evidence of occupancy | readings, as today |
 
@@ -37,8 +37,10 @@ Rules for the sources:
 - An address is hashed at once (core/seen.go, the device salt); a device nobody linked is never written.
 - The Bluetooth scan keeps no address and no key at all between scans: only the three counts. Nothing tries to follow
   a rotating address.
-- A person is known only by what they themselves linked (Pocket, or "you may know me by my phone" on the office
-  network), and taking it back forgets it with what it saw (home/devices.go Link).
+- A link is the person's own side and nothing else (the maintainer, 2026-12-10): their phone broadcasts a presence
+  message (Nina Pocket). She links nobody from her side: no address of the office network or of Bluetooth is ever
+  attached to a person. Stopping the broadcast, or taking the link back, forgets it with what it saw
+  (home/devices.go Link).
 
 ## 3. The model
 
@@ -76,8 +78,8 @@ calibrated than that on the hand counts (section 3.6), ship the plain rule and k
 
 One belief per linked person, as the world already keeps binaries (log-odds, clamped, fading: semworld `odds`):
 
-- Pocket says "I am here" (on the office network, every minute): strong evidence (*prior* +3).
-- their linked address answers on the office network: medium (*prior* +2).
+- their Pocket's presence message is heard (every minute): strong evidence (*prior* +3). Nothing else speaks for
+  a person.
 - nothing heard: fades to one half with a half-life (*prior* 5 min), so a phone asleep for a minute is not a departure.
 - levels at 0.3 / 0.7 as every presence port: away, maybe, here. `came(P)` and `left(P)` are edges of that level, so
   the hysteresis is the levels' own; no separate state machine.
@@ -186,7 +188,8 @@ scanner, Pocket and the radar are three providers of one quality, merged in the 
 1. Anonymous occupancy works with nobody opted in. Declining changes nothing for a person.
 2. Nothing follows a person who did not opt in: no address or key kept between scans.
 3. A person who opted in can see what is kept of them and take the link back; it is forgotten with what it saw.
-4. A person's seen events expire (*proposed* 30 days); what stays longer is aggregate.
+4. A person's seen events are kept for as long as she knows the person (the maintainer, 2026-12-10): no fixed
+   expiry. They go when the person takes the link back or she no longer knows them (their entry is forgotten).
 5. No ranking, no attendance report, no measure of a person's hours for anybody else.
 6. A visible notice in the office says that Nina senses presence, and how to opt in or ask.
 7. Whether opting in is a free choice between an employer and employees is a legal question of the place it is
@@ -197,15 +200,14 @@ scanner, Pocket and the radar are three providers of one quality, merged in the 
 1. **Occupancy from the radar, Bluetooth and office-network counts** (anonymous): nina-scand beside nina-radard
    (Bluetooth counts per band and the count of addresses on the office network, posted to her panel), the filter in the world as a `count` belief, `present` from it, `company`, `sure`. The plain
    rule as control. Office scenarios in certification read the levels through `arose`.
-2. **Pocket opt-in**: the app's "I am here" on the office network with its RSSI of her; `here(P)`, `near(P)`.
-3. **Office network** for people without the app: a linked address, seen by ARP or mDNS from the Pi.
-4. **Calibration** with hand counts; the comparison report.
-5. **Habit** (3.5: usual, the phases, at_work), as soon as two weeks of occupancy exist; then **the hidden groups**
+2. **Pocket's presence message** (the person's side): the app broadcasts "I am here" with its RSSI of her;
+   `here(P)`, `near(P)`. There is no linking from her side and no per-person use of the office network.
+3. **Calibration** with hand counts; the comparison report.
+4. **Habit** (3.5: usual, the phases, at_work), as soon as two weeks of occupancy exist; then **the hidden groups**
    (3.4) when people have opted in.
 
 Not to build: re-identifying rotating addresses; metres from RSSI; a graph of "who works with whom".
 
 ## 7. Open, for the maintainer
 
-- the retention of a person's seen events (30 days proposed);
 - whether she may name a person from sensing alone (this design: no).
