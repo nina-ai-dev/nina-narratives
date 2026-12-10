@@ -53,6 +53,29 @@ def test_tied_and_each_way_of_being_untied():
         assert run(adapter) == [want.strip()], (want, run(adapter))
 
 
+def test_a_host_tool_is_its_packages():
+    """host: a tool her host calls (its package's readings and told), never a task's: only one its bridge names."""
+    global MAN
+    keep = MAN
+    try:
+        MAN = dict(MAN, module=dict(MAN["module"], package={"name": "lamp", "dir": "rules", "image": "image"},
+                                     tools=MAN["module"]["tools"] + [{"name": "lamp_readings"}, {"name": "lamp_told"}]))
+        bridge = {"readings": {"tool": "lamp_readings"}, "told": {"tool": "lamp_told"}}
+        tools = dict(GOOD["tools"], lamp_readings="host", lamp_told="host")
+        with tempfile.TemporaryDirectory() as d:
+            yaml.safe_dump(MAN, open(os.path.join(d, "plugin.yaml"), "w"))
+            yaml.safe_dump(dict(GOOD, tools=tools), open(os.path.join(d, "ontology.yaml"), "w"))
+            os.makedirs(os.path.join(d, "rules"))
+            yaml.safe_dump(bridge, open(os.path.join(d, "rules", "bridge.yaml"), "w"))
+            assert [w for w, _ in providers.check(d, providers.ontology())[2]] == []
+            yaml.safe_dump({"readings": {"tool": "lamp_readings"}}, open(os.path.join(d, "rules", "bridge.yaml"), "w"))
+            assert [w for w, _ in providers.check(d, providers.ontology())[2]] == ["tool lamp_told"]  # CONTROL: not its bridge's
+            os.remove(os.path.join(d, "rules", "bridge.yaml"))
+            assert [w for w, _ in providers.check(d, providers.ontology())[2]] == ["tool lamp_readings", "tool lamp_told"]  # CONTROL: no package
+    finally:
+        MAN = keep
+
+
 WATCH = {"read": "lamp_list", "time": "at", "yes_when": "held.disrupted", "variable": "disrupted",
          "edge": "ahead(disruption, outside)", "going": "leg"}
 

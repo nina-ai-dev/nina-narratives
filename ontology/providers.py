@@ -16,6 +16,7 @@ A plugin's adapter is ontology.yaml beside its plugin.yaml:
     android: {class: play, by: intent,                # a value's deed on a class of its own
               deeds: {book_pause: pause, clock_timer: {deed: begin, class: timer}}}
     tuya_sensors: read
+    kitchen_readings: host                            # her host calls it, never a task: its package's readings or told
   readings:                                           # what it tells her world
     temperature: {quality: temperature, sphere: here}
     speed: {of: airing}                               # a sign of an occurrence (a class), not a place's quality
@@ -26,7 +27,7 @@ A plugin's adapter is ontology.yaml beside its plugin.yaml:
               edge: "ahead(disruption, outside)", going: leg, ...}
 
 Checked against ontology/: a class, a deed and a quality exist; the deed applies to the class or one above it; every
-tool of plugin.yaml's module is named; a skill it provides is one of hers (provides.yaml) and its classes are that
+tool of plugin.yaml's module is named (host: only a tool its package's bridge names, readings: or told:); a skill it provides is one of hers (provides.yaml) and its classes are that
 skill's; a reading of a quality has a way into her world (provides.yaml's carriers). What a plugin leaves untied is
 listed, never guessed. A thing it lets her hold (watch:) is one of its entities' classes or a class, read by one of
 its read tools, with its time, its yes and its variable; its edge is one of the ontology's edges, pred(class, sphere),
@@ -91,6 +92,16 @@ def applies(o, deed, cls):
     return any((deed, c) in o["applies"] for c in {cls} | o["above"].get(cls, set()))
 
 
+def host_tools(plugin_dir, mod):
+    """The tools its package's bridge names for her host (module.package's dir: bridge.yaml's readings: and told:)."""
+    pkg = mod.get("package") or {}
+    path = os.path.join(plugin_dir, str(pkg.get("dir") or ""), "bridge.yaml")
+    if not pkg.get("dir") or not os.path.exists(path):
+        return set()
+    b = yaml.safe_load(open(path)) or {}
+    return {(b.get(k) or {}).get("tool") for k in ("readings", "told")} - {None}
+
+
 def check(plugin_dir, o):
     """-> (name, kind, problems): problems are (what, why) pairs; none: tied."""
     man = yaml.safe_load(open(os.path.join(plugin_dir, "plugin.yaml"))) or {}
@@ -121,6 +132,9 @@ def check(plugin_dir, o):
             out.append(("tool " + t, "not named in ontology.yaml"))
         elif v in ("read", "own"):
             continue
+        elif v == "host":
+            if t not in host_tools(plugin_dir, mod):
+                out.append(("tool " + t, "host: not a tool its package's bridge names (readings: or told:)"))
         elif isinstance(v, dict) and ("deed" in v or (v.get("by") and v.get("deeds"))):
             pairs = [(v["deed"], v.get("class"))] if "deed" in v else [
                 (d.get("deed"), d.get("class") or v.get("class")) if isinstance(d, dict) else (d, v.get("class"))
@@ -133,7 +147,7 @@ def check(plugin_dir, o):
                 elif not applies(o, d, c):
                     out.append(("tool " + t, "%s does not apply to %s" % (d, c)))
         else:
-            out.append(("tool " + t, "read, own, or a deed on a class: %r" % (v,)))
+            out.append(("tool " + t, "read, own, host, or a deed on a class: %r" % (v,)))
     for t in named:
         if t not in tools:
             out.append(("tool " + t, "named in ontology.yaml, not a tool of plugin.yaml's module"))
