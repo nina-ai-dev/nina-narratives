@@ -24,7 +24,7 @@ own:
 
 # what it reports, and what that is to her: edges for her ontology, and at most one idea.
 reports:
-  wait_begun: {idea: [begin, timer], waits: true, frame: [minutes]}   # which cooking waits on which timer is the host's
+  wait_begun: {idea: [begin, timer], waits: true, frame: [minutes, step]}   # which cooking waits on which timer is the host's
   lacking:    {edges: ["short(food)"], readings: ["coming(cooking)"], frame: [item]}
   completed:  {noted: [end, cooking]}
   failed:     {}                # the stop that caused it is noted as itself
@@ -43,4 +43,4 @@ readings:
   verbs:
     COOK: [[laid_out, supplies], [lacking_some]]
     NEXT: [["step_is(work)"], ["step_is(wait)"], ["step_is(last)"]]
-  values: [minutes, item]
+  values: [minutes, item, step]   # step: the step now, in a few of the recipe's words (what a wait's timer is called)
