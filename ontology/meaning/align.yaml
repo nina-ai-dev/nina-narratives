@@ -54,6 +54,8 @@ class:
   mood: {iri: "http://www.w3.org/2004/02/skos/core#ConceptScheme", match: related}
   climate: {iri: "https://brickschema.org/schema/Brick#Setpoint", match: related}
   arrival: {iri: "https://schema.org/ArriveAction", match: close}
+  coming_back: {nina_only: "Somebody who was here earlier today comes in again (after lunch): an arrival that asks for a lighter word than the morning's."}
+  work: {iri: "https://schema.org/WorkAction", match: broad}
   lingering: {nina_only: "Somebody who came in is still there a while later and nobody has spoken: the occasion for small talk."}
   journey: {iri: "https://schema.org/Trip", match: close}
   leg: {nina_only: "One ride or walk of a journey between two stops (schema.org has it only as a Trip's subTrip)."}

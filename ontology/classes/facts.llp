@@ -13,7 +13,7 @@ type class {thing
   airing heating cooling dehumidifying lighting shading timer scene mood climate
   weather rain sunshine frost heatwave storm
   hazard smoke leak gas overheating
-  arrival lingering journey leg stop departure disruption ticket
+  arrival lingering coming_back work journey leg stop departure disruption ticket
   order parcel delivery recipe
   calendar document collection feed}.
 % upper
@@ -62,6 +62,10 @@ is_a(hazard, phenomenon). disjoint(hazard, weather).
 is_a(arrival, activity).
 % somebody who came in is still there a while later and nobody has spoken: the occasion for small talk
 is_a(lingering, activity).
+% somebody who was here earlier today is here again (after lunch): an arrival, with a lighter word
+is_a(coming_back, arrival).
+% people at their work here (an office in its working hours, much of it meetings she does not hear of)
+is_a(work, activity).
 % travel (methodology/ONTOLOGY-FIRST.md, the first field written before its provider): somebody goes from one place
 % to another, by any means. A connection found in a timetable is a statement of its carrier; a ticket is a record.
 is_a(journey, activity). disjoint(journey, rest). disjoint(journey, gathering). disjoint(journey, procedure).

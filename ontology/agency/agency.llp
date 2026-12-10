@@ -42,6 +42,7 @@ pred telling(urgency, class) : agency.    % an edge: she has something to tell a
 pred quiet : agency.                      % a reading: somebody asked not to be disturbed (the world's: a person's word)
 pred say_now(class) : agency.             % tell it at once
 pred say_later(class) : agency.           % keep it until quiet is over
+pred nobody_near : agency.                      % a reading: nobody is near her (the world's: her radar, a paired phone); none: not known
 pred past_quiet(class) : agency.          % told at once although quiet was asked: say why
 pred go(deed, class) : agency.            % carry it out
 pred held(deed, class) : agency.          % not yet: weigh(..) was asked; a doubt(..) keeps it held
@@ -102,6 +103,8 @@ stage act {
   tell_through [dyn] : telling(urgent, K) * $quiet -o say_now(K) * past_quiet(K).
   %% Quiet was asked: I keep what I have to say about the {K} for later.
   tell_later [dyn] : telling(plain, K) * $quiet -o say_later(K).
+  %% A {C} is going on here and nobody is near me: I keep what I have to say about the {K} for later.
+  tell_hushed [dyn] : telling(plain, K) * $going(C) * minding(C, noise, high) * $nobody_near -o say_later(K).
   %% {D} is not for a {R} to ask.
   bar [dyn] : asked(D, K) * applying(D, K) * $asker(R) * barred(R, D) -o turned_away(D, K).
   %% I {D} a {K}.

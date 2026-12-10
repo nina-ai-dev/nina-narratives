@@ -1,0 +1,7 @@
+% CONTROL: a harm is told at once, meeting or not, near or not
+assert noted(begin,meeting)
+run 40
+assert harm(smoke,here)
+assert nobody_near
+run 40
+state

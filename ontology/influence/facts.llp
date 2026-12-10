@@ -13,7 +13,7 @@ pushes(dehumidifying, humidity, low). pushes(lighting, light, high). pushes(shad
 pushes(rain, humidity, high). pushes(sunshine, light, high). pushes(sunshine, temperature, high).
 pushes(heatwave, temperature, high). pushes(frost, temperature, low). pushes(storm, noise, high).
 % what cannot bear what
-minds(rest, noise, high). minds(rest, light, high). minds(meeting, noise, high). minds(viewing, light, high).
+minds(rest, noise, high). minds(rest, light, high). minds(meeting, noise, high). minds(work, noise, high). minds(viewing, light, high).
 minds(cooking, presence, low).
 % pausing a recipe does not turn off a hob: a person must hear of it too (the user, 2026-12-01)
 grave(cooking, presence, low).

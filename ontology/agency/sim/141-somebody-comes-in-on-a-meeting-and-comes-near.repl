@@ -1,0 +1,6 @@
+% CONTROL: a meeting is going on, somebody comes in and is near her (no 'nobody_near'): a word, quietly
+assert noted(begin,meeting)
+run 40
+assert arose(arrival,here)
+run 40
+state

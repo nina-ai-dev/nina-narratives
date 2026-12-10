@@ -1,0 +1,5 @@
+% somebody who was here this morning comes back, nothing going on: a (lighter) word, as an arrival
+assert arose(coming_back,here)
+assert nobody_near
+run 40
+state

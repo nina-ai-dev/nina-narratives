@@ -1,0 +1,7 @@
+% people are at work here and somebody comes in, not near her: kept for later
+assert noted(begin,work)
+run 40
+assert arose(arrival,here)
+assert nobody_near
+run 40
+state
