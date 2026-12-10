@@ -3,7 +3,6 @@ catalog again 1.
 provenance text "what may be asked for again, and what may not" "2026-12-01".
 repeatable(lights).
 repeatable(air).
-repeatable(media).
 repeatable(scenes).
 repeatable(comfort).
 repeatable(timers).

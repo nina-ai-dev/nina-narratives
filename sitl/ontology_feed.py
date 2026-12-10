@@ -32,7 +32,7 @@ ORIGINS = ('voice', 'task', 'message', 'nina', 'unknown')
 OPEN_ROLE = 'owner'
 # Their Metis outcomes report that a command was sent. Air and lights have world contracts today. The others
 # still need a playback or device-state receipt before a successful rule can count as a physical change.
-NEEDS_RECEIPT = frozenset({'air', 'lights', 'glow', 'media', 'music'})
+NEEDS_RECEIPT = frozenset({'air', 'lights', 'glow', 'music'})
 
 
 class DirectorFailed(Exception):

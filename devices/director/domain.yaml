@@ -1,6 +1,6 @@
 # director — the home's director: a scene's wishes routed to the packages that carry them out
 display: the director
-line: "the director: a scene's wishes to the lights, the air and the media"
+line: "the director: a scene's wishes to the lights and the air"
 voice: line
 program: director.llp
 host: nina_world.host:director   # the runtime's: so the ontology can be asked between ticks (sitl/gate.py)
