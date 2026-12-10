@@ -57,3 +57,17 @@ carriers:
      reads: {member: air, low: {outside: cold_out}, fair: {outside: mild_out}}}
   - {quality: presence, sphere: here, map: "presence", observed_by: "lights (present)",
      reads: {member: lights, high: {presence: someone}, low: {presence: nobody}}}
+
+# A supply's stock: no member of her home reads a pantry; a provider's read tool does (the kitchen's Grocy). A plugin
+# names the tool and the list of its answer that holds what runs low (its ontology.yaml, stock: one entry a supply
+# class: {read: TOOL, short: FIELD}; ontology/providers.py checks the class and that the tool is one of its reads).
+# Her host asks it when she starts, at each change of the day's part, and after an act of hers on an entry or a
+# cooking (nina-live core/stock.go), and from the answer:
+#   - gives her director and her planner the reading: short(S) while the list has anything, else have(S);
+#   - tells the edge when it changes: short(S) when a supply that was there runs low, restocked(S) when one that was
+#     short is there again. The first look tells nothing (nothing is known to have changed), as with a level.
+# The names of what is missing are the provider's words, kept for what she says, never an atom.
+# A stock nobody reads is not known: neither short nor there. Two providers of one supply: short if either says so.
+stocks:
+  - {supply: food, edges: {low: short, back: restocked}, plan: {low: short, there: have},
+     observed_by: "activity (short, restocked: restock, unwant), plan (buy, make)"}

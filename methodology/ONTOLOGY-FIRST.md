@@ -92,8 +92,14 @@ from a home's sensors, and her planner knew only what the asker said. Now each c
 read as the quality's (`provides.yaml`, `reads:`), and nina-live (`core/levels.go`) gives them with each question,
 tells a known level's change as `became`, and plans from them. What her rules conclude from an edge is journaled
 (stream ontology, kind level): saying or doing it is a later decision. Still with no way in: light, noise and
-freshness. Not yet a reading: a supply short or restocked from a pantry (Grocy): `short` and `restocked` are
-edges of a class, not levels of a quality, and need their own row kind.
+freshness.
+
+Step 5, a pantry (2026-12-10). A supply short or restocked is an edge of a class, not a level of a quality, and no
+member of her home reads it: a provider's read tool does. So it has its own row kind (`provides.yaml`, `stocks:`):
+a plugin names the tool and the list of its answer that holds what runs low (`ontology.yaml`, `stock:`), her host
+asks it at a few moments (never in a loop), gives `short(S)` or `have(S)` as the reading and tells `short(S)` and
+`restocked(S)` when it changes. The kitchen is the first: Grocy's products under their minimum, as food. Known
+limit: Grocy does not say which of its products are food, so a household supply kept there is read as food too.
 
 Open: the marketplace's check requiring an adapter (`providers.py --strict` in nina-plugins CI).
 
