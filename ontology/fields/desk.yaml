@@ -65,7 +65,8 @@ operations:
   read_document: read
   write_document: {deed: add, class: record}       # a new page or note
   change_document: {deed: revise, class: document} # lasting: what it said is gone unless its keeper has versions
-  remove_document: {deed: remove, class: record}   # lasting, like any record removed
+  remove_document: {deed: remove, class: record}   # lasting, like any record removed; a provider may not offer it
+  archive_document: {deed: set, class: document}   # mild: put away in an archive folder, nothing lost, moved back out
   share_document: {deed: publish, class: record}   # lasting, final
   list_feeds: read
   read_stories: read

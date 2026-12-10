@@ -1,0 +1,5 @@
+% CONTROL: a guest has a document put away: not for a guest to ask
+assert asked(set,document)
+assert asker(guest)
+run 40
+state

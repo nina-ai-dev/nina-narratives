@@ -1,0 +1,5 @@
+% a member has a document put away (archived): mild, nothing is lost, so it is done
+assert asked(set,document)
+assert asker(member)
+run 40
+state

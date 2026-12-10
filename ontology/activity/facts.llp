@@ -69,6 +69,9 @@ applies(install, automation_definition). applies(revise, automation_definition).
 % gone otherwise: lasting, so a person's own request or their yes. Never her own idea, nor a guest's, a service's or
 % a routine's (agency: barred, as for any revise).
 applies(revise, document). lasting(revise, document).
+% A document put away (moved to an archive folder) is set somewhere else: nothing of it is lost and it is put back
+% by moving it out again, so it is mild. She has no deed that deletes a document: that is the person's, at its keeper.
+applies(set, document). mild(set, document).
 applies(arm, automation_definition). applies(disarm, automation_definition).
 applies(retire, automation_definition).
 mild(arm, automation_definition). mild(disarm, automation_definition). lasting(retire, automation_definition).
