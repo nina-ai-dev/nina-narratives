@@ -10,13 +10,17 @@ about every 15 minutes, 6 fixed (speakers, peripherals). So a person cannot be k
 The earlier idea (a person = a weighted set of device sightings) is dropped for Bluetooth. The office network gives a
 stable per-network address (presence, no distance). The radar gives physical presence, anonymous.
 
-So this is an **occupancy and co-presence** model, not device identification. Three questions, kept apart:
+So this is a model of **occupancy and habit**, not device identification (the maintainer, 2026-12-10: "we just need
+habit and occupancy"). What it is for:
 
 1. occupancy: how many people are here, and how sure;
-2. presence of a person who opted in: is P here, is P near her;
-3. co-presence over time (later): which opted-in people are here together more than their schedules explain.
+2. habit: when the office usually fills, empties, goes to lunch and comes back, and which unnamed group of regulars is
+   in today (people do not come daily; some come in the same periods);
+3. presence of a person who opted in: is P here, is P near her.
 
-Being here together is an opportunity to meet. It is never stated, kept or used as "they work together".
+Nothing here reviews anybody: no report, ranking or measure of a person exists or is derivable by anyone. The groups
+are hidden and unnamed: they steer how she behaves, they are never said, shown or attached to names. Habit and
+occupancy say when the office is at work better than a calendar's opening hours do, and they come first (section 4.1).
 
 ## 2. Sources and what each may say
 
@@ -26,7 +30,7 @@ Being here together is an opportunity to meet. It is never stated, kept or used 
 | Nina Pocket, opted in | the person, by their own app | its own RSSI of her advertisement | "I am here" while on the office network; nearness | seen events of that person |
 | office network, opted in | a person's linked address on this network | none | here / not here | seen events of that person |
 | Bluetooth scan | none | RSSI band | a COUNT of devices per band (near, room, beyond) | the three counts only |
-| environment (CO2 if added; temperature, humidity) | none | none | slow evidence of occupancy | readings, as today |
+| environment (temperature, humidity; the office has no CO2 sensor) | none | none | weak, slow evidence of occupancy | readings, as today |
 
 Rules for the sources:
 
@@ -53,7 +57,13 @@ State `N` in {0..Nmax} (*prior* Nmax 12). Every 10 s:
     share of people who opted in (*prior* 0.3, learned).
   - Bluetooth room-band count `B ~ Poisson(a + b*N)`: `a` the room's furniture, `b` devices per person (*priors* from
     the first scans: a from the count when the radar has been off for 30 minutes).
-  - CO2, when there is a sensor: its rise over 10 minutes against N. Not in the first version.
+  - office network count `L` (addresses answering on the office network, counted, not kept): `L ~ Poisson(c + d*N)`.
+  - **the network and Bluetooth together**: the two counts are correlated through N, each with its own furniture
+    (`a`, `c`) and its own devices per person (`b`, `d`). Their correlation over time is what separates people from
+    furniture: what rises and falls together in both is people; what stays in one only is a printer or a neighbour.
+    `a, b, c, d` are fitted jointly on the pairs `(B, L)` with the radar's empty periods as the zero.
+  - temperature and humidity: their drift over 30 minutes, weakly (a room with people warms and dampens). The
+    office has no CO2 sensor; none is assumed.
 - **Out**: the posterior. From it: `P(N=0)`, `P(N=1)`, `P(N>=2)`, the mean, and how sure (1 - normalised entropy).
 
 Identified plus anonymous never "adds up" to a count: one person may carry three devices or none. Only the
@@ -78,18 +88,29 @@ Only from Pocket: the phone's RSSI of her advertisement, as a reading with the w
 noise 36 dB², drift 4 dB²/s). Never turned into metres. Levels are relative to that phone's own history (its upper
 quartile = near), because phones differ. One point of measurement gives nearness to her, never between two people.
 
-### 3.4 Co-presence (later; opted-in people only; aggregates)
+### 3.4 The hidden groups: which regulars are in
 
-Per pair, over at least 4 weeks: shared time `T_ij`; `J = T_ij / (T_i + T_j - T_ij)`; and observed against expected,
-`A = T_ij / E[T_ij]`, where the expectation comes from a permutation baseline (each person's presence spans kept,
-shuffled among the same weekdays, 1000 times). Only `A` with its interval says "more than their schedules explain";
-everybody arriving at nine is not a tie. Groups: recurring sets, same test. Kept as aggregates; the per-person seen
-events behind them expire (section 5).
+Office presence is not daily: some people come in the same periods. The model keeps that as a hidden graph over
+the people who opted in: per pair, shared time `T_ij`, `J = T_ij / (T_i + T_j - T_ij)`, and observed against
+expected, `A = T_ij / E[T_ij]`, the expectation from a permutation baseline (each person's presence spans kept,
+shuffled among the same weekdays), so that everybody arriving at nine is not a tie. Recurring sets with high `A` are
+groups: numbered, never named, never shown. What comes out is one fact for her rules: which group's day it looks
+like (`regulars` port, section 4), and through it what the day usually brings (how full, when lunch, how long).
+With nobody opted in there are no groups, and the day-type falls back to the anonymous habit of 3.5.
 
-### 3.5 What is usual
+### 3.5 Habit: the shape of the day
 
-Per weekday and half hour: the smoothed mean and spread of the occupancy posterior's mean (anonymous). Gives
-`usual`, `quieter than usual`, `busier than usual`, the arrival and departure rates for 3.1, and later a forecast.
+Per weekday (and, when groups exist, per group's day) and half hour, from the occupancy posterior (anonymous):
+
+- the smoothed mean and spread: `usual`, `quieter`, `busier`;
+- the arrival and departure rates (they feed 3.1's transition);
+- **the day's phases**, found from the rates' peaks: `opening` (the morning's arrivals), `working`, `lunch_out`
+  (the midday wave of departures), `lunch_back` (the wave of returns), `closing`, `closed` (habitually empty).
+  A phase is where the day is in its habit now, from the clock and from what is happening (a wave of departures at
+  12:20 is lunch even if the habit says 12:45).
+
+The phases are what makes a greeting sensible: an arrival in `opening` is the day's first greeting; an arrival in
+`lunch_back` by someone who was here before lunch is a return, not a new arrival (section 4.2).
 
 ### 3.6 Calibration and evidence
 
@@ -112,6 +133,9 @@ never see a probability or a device. `contracts/presence.yaml` version 2:
 | `near` | person | 3.3 | far, near | `came_near(P)` |
 | `near_her` (exists, radar) | none | radar distance | not_near, near | wakes her, as today |
 | `usual` | room | 3.5 | quieter, usual, busier | none |
+| `phase` | room | 3.5 | opening, working, lunch_out, lunch_back, closing, closed (one of) | `began(phase)` |
+| `at_work` | room | 4.1 | idle, maybe_at_work, at_work (0.3, 0.7) | `work_began`, `work_ended` |
+| `regulars` | room | 3.4 | none, group_1 … (one of; opaque) | none |
 
 What each may be used for:
 
@@ -124,6 +148,34 @@ What each may be used for:
 - None of these gives a role, a permission or an approval. (The owner's paired phone near her, `owner_near`, stays
   what it is: a decision of its own.)
 - `unsure`: rules that need `someone` wait; nothing is said on a guess.
+
+### 4.1 At work: the low-noise hours
+
+Several people present in a working phase means work is going on, and much of it is remote meetings she cannot
+hear about from any calendar (the maintainer, 2026-12-10). `at_work` is believed from `company` (several), the
+phase (`working`), and how still the room is (the radar: still targets). While `at_work`:
+
+- no music and no videos started by her, and none offered; what a person asks for by name at her is still theirs
+  to ask (her rules judge it as any deed), played low;
+- a greeting or a remark only to somebody really near her (`near_her`, or `near(P)`): nothing is said across the room;
+- what would be said aloud is kept for later or shown on her screen instead.
+
+This replaces opening hours as the main source of quiet. The calendar's hours (the Google plugin's card) stay as an
+explicit override when somebody sets them; unset, habit decides: `closed` is quiet, and `at_work` is low noise.
+
+### 4.2 Greetings that fit the day
+
+- `opening`: an arrival after the office was empty is greeted (as today).
+- an arrival while others are `at_work`: greeted only if they come near her.
+- `lunch_out`: people leaving are not spoken to; a remark may be kept for their return.
+- `lunch_back`: a return is not a morning greeting. She says nothing, or one light word to somebody near, and what
+  she kept for them comes up then. The world tells a return from an arrival by `phase` and by occupancy having been
+  above zero earlier in the day (for a person who opted in: by `here(P)` earlier today).
+- `closing`: the day's outstanding promises to the recipients who are here.
+
+In the ontology: `return` beside `arrival` and `lingering` (greeted, but lighter); `work` as an activity going on
+that minds noise, like `meeting` (so one rule holds what is greeted while a gathering or work goes on, unless the
+person is near; this also answers the certification finding that she greets into a meeting).
 
 Ontology side (nina-narratives, before the contract): the qualities `presence` and `company` with sphere `here`,
 the occasions `emptied`, `gathered`; the providers' readings name their quality (ONTOLOGY-FIRST step 5), so a
@@ -142,19 +194,18 @@ scanner, Pocket and the radar are three providers of one quality, merged in the 
 
 ## 6. Building it, in order
 
-1. **Occupancy from the radar and Bluetooth counts** (anonymous): nina-scand beside nina-radard (counts per band,
-   posted to her panel), the filter in the world as a `count` belief, `present` from it, `company`, `sure`. The plain
+1. **Occupancy from the radar, Bluetooth and office-network counts** (anonymous): nina-scand beside nina-radard
+   (Bluetooth counts per band and the count of addresses on the office network, posted to her panel), the filter in the world as a `count` belief, `present` from it, `company`, `sure`. The plain
    rule as control. Office scenarios in certification read the levels through `arose`.
 2. **Pocket opt-in**: the app's "I am here" on the office network with its RSSI of her; `here(P)`, `near(P)`.
 3. **Office network** for people without the app: a linked address, seen by ARP or mDNS from the Pi.
 4. **Calibration** with hand counts; the comparison report.
-5. **What is usual** (3.5), then **co-presence** (3.4), each only after the one before has data.
+5. **Habit** (3.5: usual, the phases, at_work), as soon as two weeks of occupancy exist; then **the hidden groups**
+   (3.4) when people have opted in.
 
 Not to build: re-identifying rotating addresses; metres from RSSI; a graph of "who works with whom".
 
 ## 7. Open, for the maintainer
 
 - the retention of a person's seen events (30 days proposed);
-- whether co-presence (3.4) is wanted at all, given what it says about people;
-- a CO2 sensor in the office;
 - whether she may name a person from sensing alone (this design: no).

@@ -1,0 +1,408 @@
+{
+ "format": "metis-sidecar/1",
+ "catalog": "escalate",
+ "key": "6e9bf6909fe56d9d25f3ba85df3f1622e10e1bcc4c066c10d28c2a401886ea0d",
+ "extensions": [],
+ "init": {
+  "load(free)": 1
+ },
+ "steps": 0,
+ "stages": [
+  "serve"
+ ],
+ "events": [
+  {
+   "i": 0,
+   "canon": 0,
+   "name": "start",
+   "rule": "start",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'm on it; the result will come as a note."
+  },
+  {
+   "i": 1,
+   "canon": 1,
+   "name": "busy",
+   "rule": "busy",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I'm already on two things: ask me again when one is done."
+  },
+  {
+   "i": 2,
+   "canon": 2,
+   "name": "full",
+   "rule": "full",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I've taken on enough this hour: not another one now."
+  }
+ ],
+ "cards": [
+  {
+   "name": "escalate",
+   "text": "escalate: a goal the voice cannot do with one card, handed to the task runner when the rules allow",
+   "relation": "served",
+   "moves": [],
+   "effects": [],
+   "slots": [
+    "load",
+    "escalate_act"
+   ]
+  }
+ ],
+ "queries": [],
+ "script": [
+  {
+   "name": "escalate",
+   "relation": "served",
+   "text": "escalate: a goal the voice cannot do with one card, handed to the task runner when the rules allow",
+   "clauses": [
+    {
+     "name": "start",
+     "stage": "serve",
+     "doc": "I'm on it; the result will come as a note.",
+     "premises": [
+      {
+       "atom": "cmd_escalate(escalate)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "load(free)",
+       "n": 1,
+       "kept": true
+      }
+     ],
+     "effects": [
+      {
+       "atom": "done(escalate)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "busy",
+     "stage": "serve",
+     "doc": "I'm already on two things: ask me again when one is done.",
+     "premises": [
+      {
+       "atom": "cmd_escalate(escalate)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "load(busy)",
+       "n": 1,
+       "kept": true
+      }
+     ],
+     "effects": [
+      {
+       "atom": "refused(escalate)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "full",
+     "stage": "serve",
+     "doc": "I've taken on enough this hour: not another one now.",
+     "premises": [
+      {
+       "atom": "cmd_escalate(escalate)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "load(full)",
+       "n": 1,
+       "kept": true
+      }
+     ],
+     "effects": [
+      {
+       "atom": "refused(escalate)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    }
+   ],
+   "atoms": [
+    {
+     "name": "light_in",
+     "doc": ""
+    },
+    {
+     "name": "unit_in",
+     "doc": ""
+    },
+    {
+     "name": "tv_in",
+     "doc": ""
+    },
+    {
+     "name": "has_unit",
+     "doc": ""
+    },
+    {
+     "name": "no_unit",
+     "doc": ""
+    },
+    {
+     "name": "home_mode",
+     "doc": ""
+    },
+    {
+     "name": "home_mood",
+     "doc": ""
+    },
+    {
+     "name": "mode_b",
+     "doc": ""
+    },
+    {
+     "name": "mood_b",
+     "doc": ""
+    },
+    {
+     "name": "swept",
+     "doc": ""
+    },
+    {
+     "name": "moodseen",
+     "doc": ""
+    },
+    {
+     "name": "occupied",
+     "doc": ""
+    },
+    {
+     "name": "empty",
+     "doc": ""
+    },
+    {
+     "name": "vacant",
+     "doc": ""
+    },
+    {
+     "name": "unsensed",
+     "doc": ""
+    },
+    {
+     "name": "someone_home",
+     "doc": ""
+    },
+    {
+     "name": "nobody_home",
+     "doc": ""
+    },
+    {
+     "name": "home_unsensed",
+     "doc": ""
+    },
+    {
+     "name": "day",
+     "doc": ""
+    },
+    {
+     "name": "night",
+     "doc": ""
+    },
+    {
+     "name": "running",
+     "doc": ""
+    },
+    {
+     "name": "stopped",
+     "doc": ""
+    },
+    {
+     "name": "heater_on",
+     "doc": ""
+    },
+    {
+     "name": "heater_off",
+     "doc": ""
+    },
+    {
+     "name": "unit_ok",
+     "doc": ""
+    },
+    {
+     "name": "unit_missing",
+     "doc": ""
+    },
+    {
+     "name": "on_b",
+     "doc": ""
+    },
+    {
+     "name": "power",
+     "doc": ""
+    },
+    {
+     "name": "entered",
+     "doc": ""
+    },
+    {
+     "name": "left_home",
+     "doc": ""
+    },
+    {
+     "name": "came_home",
+     "doc": ""
+    },
+    {
+     "name": "dawn",
+     "doc": ""
+    },
+    {
+     "name": "ask_lights",
+     "doc": ""
+    },
+    {
+     "name": "ask_air",
+     "doc": ""
+    },
+    {
+     "name": "ask_media",
+     "doc": ""
+    },
+    {
+     "name": "ask_comfort",
+     "doc": ""
+    },
+    {
+     "name": "ask_scenes",
+     "doc": ""
+    },
+    {
+     "name": "ask_timers",
+     "doc": ""
+    },
+    {
+     "name": "ask_agenda",
+     "doc": ""
+    },
+    {
+     "name": "ask_music",
+     "doc": ""
+    },
+    {
+     "name": "ask_habits",
+     "doc": ""
+    },
+    {
+     "name": "ask_glow",
+     "doc": ""
+    },
+    {
+     "name": "ask_temperament",
+     "doc": ""
+    },
+    {
+     "name": "ask_escalate",
+     "doc": ""
+    },
+    {
+     "name": "ask_routines",
+     "doc": ""
+    },
+    {
+     "name": "ask_told",
+     "doc": ""
+    },
+    {
+     "name": "scene_light_scope",
+     "doc": ""
+    },
+    {
+     "name": "apply_light_scope",
+     "doc": ""
+    },
+    {
+     "name": "cmd_escalate",
+     "doc": ""
+    },
+    {
+     "name": "load",
+     "doc": ""
+    },
+    {
+     "name": "done",
+     "doc": ""
+    },
+    {
+     "name": "refused",
+     "doc": ""
+    }
+   ],
+   "missing": {
+    "clause_doc": [],
+    "atom_doc": [
+     "light_in",
+     "unit_in",
+     "tv_in",
+     "has_unit",
+     "no_unit",
+     "home_mode",
+     "home_mood",
+     "mode_b",
+     "mood_b",
+     "swept",
+     "moodseen",
+     "occupied",
+     "empty",
+     "vacant",
+     "unsensed",
+     "someone_home",
+     "nobody_home",
+     "home_unsensed",
+     "day",
+     "night",
+     "running",
+     "stopped",
+     "heater_on",
+     "heater_off",
+     "unit_ok",
+     "unit_missing",
+     "on_b",
+     "power",
+     "entered",
+     "left_home",
+     "came_home",
+     "dawn",
+     "ask_lights",
+     "ask_air",
+     "ask_media",
+     "ask_comfort",
+     "ask_scenes",
+     "ask_timers",
+     "ask_agenda",
+     "ask_music",
+     "ask_habits",
+     "ask_glow",
+     "ask_temperament",
+     "ask_escalate",
+     "ask_routines",
+     "ask_told",
+     "scene_light_scope",
+     "apply_light_scope",
+     "cmd_escalate",
+     "load",
+     "done",
+     "refused"
+    ]
+   }
+  }
+ ],
+ "ir": null
+}

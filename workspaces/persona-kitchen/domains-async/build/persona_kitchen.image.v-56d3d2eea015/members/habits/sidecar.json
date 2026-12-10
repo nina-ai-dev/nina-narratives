@@ -1,0 +1,590 @@
+{
+ "format": "metis-sidecar/1",
+ "catalog": "habits",
+ "key": "cfc44ea1a7955eb4a1d9b48717f804edeb0c30a495f3fab1c6e6c2fcb8467f16",
+ "extensions": [],
+ "init": {},
+ "steps": 0,
+ "stages": [
+  "serve"
+ ],
+ "events": [
+  {
+   "i": 0,
+   "canon": 0,
+   "name": "repeat",
+   "rule": "repeat",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Let me see what you did last."
+  },
+  {
+   "i": 1,
+   "canon": 1,
+   "name": "usual",
+   "rule": "usual",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Let me see what you usually do at this hour."
+  },
+  {
+   "i": 2,
+   "canon": 7,
+   "name": "replay_it[D=lights]",
+   "rule": "replay_it",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As before: {D}."
+  },
+  {
+   "i": 3,
+   "canon": 3,
+   "name": "replay_it[D=air]",
+   "rule": "replay_it",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As before: {D}."
+  },
+  {
+   "i": 4,
+   "canon": 8,
+   "name": "replay_it[D=media]",
+   "rule": "replay_it",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As before: {D}."
+  },
+  {
+   "i": 5,
+   "canon": 4,
+   "name": "replay_it[D=comfort]",
+   "rule": "replay_it",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As before: {D}."
+  },
+  {
+   "i": 6,
+   "canon": 11,
+   "name": "replay_it[D=scenes]",
+   "rule": "replay_it",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As before: {D}."
+  },
+  {
+   "i": 7,
+   "canon": 13,
+   "name": "replay_it[D=timers]",
+   "rule": "replay_it",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As before: {D}."
+  },
+  {
+   "i": 8,
+   "canon": 9,
+   "name": "replay_it[D=music]",
+   "rule": "replay_it",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As before: {D}."
+  },
+  {
+   "i": 9,
+   "canon": 5,
+   "name": "replay_it[D=glow]",
+   "rule": "replay_it",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As before: {D}."
+  },
+  {
+   "i": 10,
+   "canon": 2,
+   "name": "replay_once[D=agenda]",
+   "rule": "replay_once",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I won't repeat that: it would put it on {D} twice."
+  },
+  {
+   "i": 11,
+   "canon": 6,
+   "name": "replay_once[D=habits]",
+   "rule": "replay_once",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I won't repeat that: it would put it on {D} twice."
+  },
+  {
+   "i": 12,
+   "canon": 12,
+   "name": "replay_once[D=temperament]",
+   "rule": "replay_once",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I won't repeat that: it would put it on {D} twice."
+  },
+  {
+   "i": 13,
+   "canon": 10,
+   "name": "replay_once[D=routines]",
+   "rule": "replay_once",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I won't repeat that: it would put it on {D} twice."
+  },
+  {
+   "i": 14,
+   "canon": 14,
+   "name": "replay_once[D=told]",
+   "rule": "replay_once",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I won't repeat that: it would put it on {D} twice."
+  },
+  {
+   "i": 15,
+   "canon": 15,
+   "name": "replay_none",
+   "rule": "replay_none",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I don't know what you mean yet: you haven't asked me for it before."
+  }
+ ],
+ "cards": [
+  {
+   "name": "habits",
+   "text": "habits: again and the usual, in any domain, from the history of the person's requests",
+   "relation": "served",
+   "moves": [],
+   "effects": [],
+   "slots": [
+    "habits_act"
+   ]
+  }
+ ],
+ "queries": [],
+ "script": [
+  {
+   "name": "habits",
+   "relation": "served",
+   "text": "habits: again and the usual, in any domain, from the history of the person's requests",
+   "clauses": [
+    {
+     "name": "repeat",
+     "stage": "serve",
+     "doc": "Let me see what you did last.",
+     "premises": [
+      {
+       "atom": "cmd_repeat",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "seeking",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(habits)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "usual",
+     "stage": "serve",
+     "doc": "Let me see what you usually do at this hour.",
+     "premises": [
+      {
+       "atom": "cmd_usual",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "seeking",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(habits)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "replay_it",
+     "stage": "serve",
+     "doc": "As before: {D}.",
+     "premises": [
+      {
+       "atom": "found(D)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "seeking",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "repeatable(D)",
+       "n": 1,
+       "kept": true
+      }
+     ],
+     "effects": [
+      {
+       "atom": "replay(D)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "replay_once",
+     "stage": "serve",
+     "doc": "I won't repeat that: it would put it on {D} twice.",
+     "premises": [
+      {
+       "atom": "found(D)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "seeking",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "once(D)",
+       "n": 1,
+       "kept": true
+      }
+     ],
+     "effects": [],
+     "target": null
+    },
+    {
+     "name": "replay_none",
+     "stage": "serve",
+     "doc": "I don't know what you mean yet: you haven't asked me for it before.",
+     "premises": [
+      {
+       "atom": "nothing",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "seeking",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [],
+     "target": null
+    }
+   ],
+   "atoms": [
+    {
+     "name": "light_in",
+     "doc": ""
+    },
+    {
+     "name": "unit_in",
+     "doc": ""
+    },
+    {
+     "name": "tv_in",
+     "doc": ""
+    },
+    {
+     "name": "has_unit",
+     "doc": ""
+    },
+    {
+     "name": "no_unit",
+     "doc": ""
+    },
+    {
+     "name": "home_mode",
+     "doc": ""
+    },
+    {
+     "name": "home_mood",
+     "doc": ""
+    },
+    {
+     "name": "mode_b",
+     "doc": ""
+    },
+    {
+     "name": "mood_b",
+     "doc": ""
+    },
+    {
+     "name": "swept",
+     "doc": ""
+    },
+    {
+     "name": "moodseen",
+     "doc": ""
+    },
+    {
+     "name": "occupied",
+     "doc": ""
+    },
+    {
+     "name": "empty",
+     "doc": ""
+    },
+    {
+     "name": "vacant",
+     "doc": ""
+    },
+    {
+     "name": "unsensed",
+     "doc": ""
+    },
+    {
+     "name": "someone_home",
+     "doc": ""
+    },
+    {
+     "name": "nobody_home",
+     "doc": ""
+    },
+    {
+     "name": "home_unsensed",
+     "doc": ""
+    },
+    {
+     "name": "day",
+     "doc": ""
+    },
+    {
+     "name": "night",
+     "doc": ""
+    },
+    {
+     "name": "running",
+     "doc": ""
+    },
+    {
+     "name": "stopped",
+     "doc": ""
+    },
+    {
+     "name": "heater_on",
+     "doc": ""
+    },
+    {
+     "name": "heater_off",
+     "doc": ""
+    },
+    {
+     "name": "unit_ok",
+     "doc": ""
+    },
+    {
+     "name": "unit_missing",
+     "doc": ""
+    },
+    {
+     "name": "on_b",
+     "doc": ""
+    },
+    {
+     "name": "power",
+     "doc": ""
+    },
+    {
+     "name": "entered",
+     "doc": ""
+    },
+    {
+     "name": "left_home",
+     "doc": ""
+    },
+    {
+     "name": "came_home",
+     "doc": ""
+    },
+    {
+     "name": "dawn",
+     "doc": ""
+    },
+    {
+     "name": "ask_lights",
+     "doc": ""
+    },
+    {
+     "name": "ask_air",
+     "doc": ""
+    },
+    {
+     "name": "ask_media",
+     "doc": ""
+    },
+    {
+     "name": "ask_comfort",
+     "doc": ""
+    },
+    {
+     "name": "ask_scenes",
+     "doc": ""
+    },
+    {
+     "name": "ask_timers",
+     "doc": ""
+    },
+    {
+     "name": "ask_agenda",
+     "doc": ""
+    },
+    {
+     "name": "ask_music",
+     "doc": ""
+    },
+    {
+     "name": "ask_habits",
+     "doc": ""
+    },
+    {
+     "name": "ask_glow",
+     "doc": ""
+    },
+    {
+     "name": "ask_temperament",
+     "doc": ""
+    },
+    {
+     "name": "ask_escalate",
+     "doc": ""
+    },
+    {
+     "name": "ask_routines",
+     "doc": ""
+    },
+    {
+     "name": "ask_told",
+     "doc": ""
+    },
+    {
+     "name": "scene_light_scope",
+     "doc": ""
+    },
+    {
+     "name": "apply_light_scope",
+     "doc": ""
+    },
+    {
+     "name": "cmd_repeat",
+     "doc": ""
+    },
+    {
+     "name": "cmd_usual",
+     "doc": ""
+    },
+    {
+     "name": "seeking",
+     "doc": ""
+    },
+    {
+     "name": "found",
+     "doc": ""
+    },
+    {
+     "name": "nothing",
+     "doc": ""
+    },
+    {
+     "name": "replay",
+     "doc": ""
+    },
+    {
+     "name": "done",
+     "doc": ""
+    },
+    {
+     "name": "refused",
+     "doc": ""
+    }
+   ],
+   "missing": {
+    "clause_doc": [],
+    "atom_doc": [
+     "light_in",
+     "unit_in",
+     "tv_in",
+     "has_unit",
+     "no_unit",
+     "home_mode",
+     "home_mood",
+     "mode_b",
+     "mood_b",
+     "swept",
+     "moodseen",
+     "occupied",
+     "empty",
+     "vacant",
+     "unsensed",
+     "someone_home",
+     "nobody_home",
+     "home_unsensed",
+     "day",
+     "night",
+     "running",
+     "stopped",
+     "heater_on",
+     "heater_off",
+     "unit_ok",
+     "unit_missing",
+     "on_b",
+     "power",
+     "entered",
+     "left_home",
+     "came_home",
+     "dawn",
+     "ask_lights",
+     "ask_air",
+     "ask_media",
+     "ask_comfort",
+     "ask_scenes",
+     "ask_timers",
+     "ask_agenda",
+     "ask_music",
+     "ask_habits",
+     "ask_glow",
+     "ask_temperament",
+     "ask_escalate",
+     "ask_routines",
+     "ask_told",
+     "scene_light_scope",
+     "apply_light_scope",
+     "cmd_repeat",
+     "cmd_usual",
+     "seeking",
+     "found",
+     "nothing",
+     "replay",
+     "done",
+     "refused"
+    ]
+   }
+  }
+ ],
+ "ir": null
+}

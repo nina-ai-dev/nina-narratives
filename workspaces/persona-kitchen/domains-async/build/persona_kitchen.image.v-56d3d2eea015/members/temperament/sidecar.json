@@ -1,0 +1,3224 @@
+{
+ "format": "metis-sidecar/1",
+ "catalog": "temperament",
+ "key": "ba9ed370a22ac07667e8782d339e2cd9bb592e375a9721cfa185cebb9fdb4688",
+ "extensions": [],
+ "init": {
+  "free": 1
+ },
+ "steps": 0,
+ "stages": [
+  "serve"
+ ],
+ "events": [
+  {
+   "i": 0,
+   "canon": 51,
+   "name": "steady[K=emergency,T=calm]",
+   "rule": "steady",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}: my mood can wait."
+  },
+  {
+   "i": 1,
+   "canon": 85,
+   "name": "steady[K=warning,T=calm]",
+   "rule": "steady",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}: my mood can wait."
+  },
+  {
+   "i": 2,
+   "canon": 34,
+   "name": "steady[K=distress,T=cozy]",
+   "rule": "steady",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}: my mood can wait."
+  },
+  {
+   "i": 3,
+   "canon": 68,
+   "name": "steady[K=technical,T=focus]",
+   "rule": "steady",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}: my mood can wait."
+  },
+  {
+   "i": 4,
+   "canon": 17,
+   "name": "steady[K=debate,T=focus]",
+   "rule": "steady",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}: my mood can wait."
+  },
+  {
+   "i": 5,
+   "canon": 52,
+   "name": "steady_again[K=emergency,T=calm,A=calm]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 6,
+   "canon": 59,
+   "name": "steady_again[K=emergency,T=calm,A=wake]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 7,
+   "canon": 55,
+   "name": "steady_again[K=emergency,T=calm,A=focus]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 8,
+   "canon": 56,
+   "name": "steady_again[K=emergency,T=calm,A=lively]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 9,
+   "canon": 53,
+   "name": "steady_again[K=emergency,T=calm,A=cozy]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 10,
+   "canon": 57,
+   "name": "steady_again[K=emergency,T=calm,A=playful]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 11,
+   "canon": 54,
+   "name": "steady_again[K=emergency,T=calm,A=evening]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 12,
+   "canon": 58,
+   "name": "steady_again[K=emergency,T=calm,A=sleep]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 13,
+   "canon": 86,
+   "name": "steady_again[K=warning,T=calm,A=calm]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 14,
+   "canon": 93,
+   "name": "steady_again[K=warning,T=calm,A=wake]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 15,
+   "canon": 89,
+   "name": "steady_again[K=warning,T=calm,A=focus]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 16,
+   "canon": 90,
+   "name": "steady_again[K=warning,T=calm,A=lively]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 17,
+   "canon": 87,
+   "name": "steady_again[K=warning,T=calm,A=cozy]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 18,
+   "canon": 91,
+   "name": "steady_again[K=warning,T=calm,A=playful]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 19,
+   "canon": 88,
+   "name": "steady_again[K=warning,T=calm,A=evening]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 20,
+   "canon": 92,
+   "name": "steady_again[K=warning,T=calm,A=sleep]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 21,
+   "canon": 35,
+   "name": "steady_again[K=distress,T=cozy,A=calm]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 22,
+   "canon": 42,
+   "name": "steady_again[K=distress,T=cozy,A=wake]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 23,
+   "canon": 38,
+   "name": "steady_again[K=distress,T=cozy,A=focus]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 24,
+   "canon": 39,
+   "name": "steady_again[K=distress,T=cozy,A=lively]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 25,
+   "canon": 36,
+   "name": "steady_again[K=distress,T=cozy,A=cozy]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 26,
+   "canon": 40,
+   "name": "steady_again[K=distress,T=cozy,A=playful]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 27,
+   "canon": 37,
+   "name": "steady_again[K=distress,T=cozy,A=evening]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 28,
+   "canon": 41,
+   "name": "steady_again[K=distress,T=cozy,A=sleep]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 29,
+   "canon": 69,
+   "name": "steady_again[K=technical,T=focus,A=calm]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 30,
+   "canon": 76,
+   "name": "steady_again[K=technical,T=focus,A=wake]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 31,
+   "canon": 72,
+   "name": "steady_again[K=technical,T=focus,A=focus]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 32,
+   "canon": 73,
+   "name": "steady_again[K=technical,T=focus,A=lively]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 33,
+   "canon": 70,
+   "name": "steady_again[K=technical,T=focus,A=cozy]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 34,
+   "canon": 74,
+   "name": "steady_again[K=technical,T=focus,A=playful]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 35,
+   "canon": 71,
+   "name": "steady_again[K=technical,T=focus,A=evening]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 36,
+   "canon": 75,
+   "name": "steady_again[K=technical,T=focus,A=sleep]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 37,
+   "canon": 18,
+   "name": "steady_again[K=debate,T=focus,A=calm]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 38,
+   "canon": 25,
+   "name": "steady_again[K=debate,T=focus,A=wake]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 39,
+   "canon": 21,
+   "name": "steady_again[K=debate,T=focus,A=focus]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 40,
+   "canon": 22,
+   "name": "steady_again[K=debate,T=focus,A=lively]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 41,
+   "canon": 19,
+   "name": "steady_again[K=debate,T=focus,A=cozy]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 42,
+   "canon": 23,
+   "name": "steady_again[K=debate,T=focus,A=playful]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 43,
+   "canon": 20,
+   "name": "steady_again[K=debate,T=focus,A=evening]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 44,
+   "canon": 24,
+   "name": "steady_again[K=debate,T=focus,A=sleep]",
+   "rule": "steady_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Still a moment for {T}."
+  },
+  {
+   "i": 45,
+   "canon": 60,
+   "name": "steady_wished[K=emergency,T=calm,A=calm]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 46,
+   "canon": 67,
+   "name": "steady_wished[K=emergency,T=calm,A=wake]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 47,
+   "canon": 63,
+   "name": "steady_wished[K=emergency,T=calm,A=focus]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 48,
+   "canon": 64,
+   "name": "steady_wished[K=emergency,T=calm,A=lively]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 49,
+   "canon": 61,
+   "name": "steady_wished[K=emergency,T=calm,A=cozy]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 50,
+   "canon": 65,
+   "name": "steady_wished[K=emergency,T=calm,A=playful]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 51,
+   "canon": 62,
+   "name": "steady_wished[K=emergency,T=calm,A=evening]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 52,
+   "canon": 66,
+   "name": "steady_wished[K=emergency,T=calm,A=sleep]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 53,
+   "canon": 94,
+   "name": "steady_wished[K=warning,T=calm,A=calm]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 54,
+   "canon": 101,
+   "name": "steady_wished[K=warning,T=calm,A=wake]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 55,
+   "canon": 97,
+   "name": "steady_wished[K=warning,T=calm,A=focus]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 56,
+   "canon": 98,
+   "name": "steady_wished[K=warning,T=calm,A=lively]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 57,
+   "canon": 95,
+   "name": "steady_wished[K=warning,T=calm,A=cozy]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 58,
+   "canon": 99,
+   "name": "steady_wished[K=warning,T=calm,A=playful]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 59,
+   "canon": 96,
+   "name": "steady_wished[K=warning,T=calm,A=evening]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 60,
+   "canon": 100,
+   "name": "steady_wished[K=warning,T=calm,A=sleep]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 61,
+   "canon": 43,
+   "name": "steady_wished[K=distress,T=cozy,A=calm]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 62,
+   "canon": 50,
+   "name": "steady_wished[K=distress,T=cozy,A=wake]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 63,
+   "canon": 46,
+   "name": "steady_wished[K=distress,T=cozy,A=focus]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 64,
+   "canon": 47,
+   "name": "steady_wished[K=distress,T=cozy,A=lively]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 65,
+   "canon": 44,
+   "name": "steady_wished[K=distress,T=cozy,A=cozy]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 66,
+   "canon": 48,
+   "name": "steady_wished[K=distress,T=cozy,A=playful]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 67,
+   "canon": 45,
+   "name": "steady_wished[K=distress,T=cozy,A=evening]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 68,
+   "canon": 49,
+   "name": "steady_wished[K=distress,T=cozy,A=sleep]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 69,
+   "canon": 77,
+   "name": "steady_wished[K=technical,T=focus,A=calm]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 70,
+   "canon": 84,
+   "name": "steady_wished[K=technical,T=focus,A=wake]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 71,
+   "canon": 80,
+   "name": "steady_wished[K=technical,T=focus,A=focus]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 72,
+   "canon": 81,
+   "name": "steady_wished[K=technical,T=focus,A=lively]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 73,
+   "canon": 78,
+   "name": "steady_wished[K=technical,T=focus,A=cozy]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 74,
+   "canon": 82,
+   "name": "steady_wished[K=technical,T=focus,A=playful]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 75,
+   "canon": 79,
+   "name": "steady_wished[K=technical,T=focus,A=evening]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 76,
+   "canon": 83,
+   "name": "steady_wished[K=technical,T=focus,A=sleep]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 77,
+   "canon": 26,
+   "name": "steady_wished[K=debate,T=focus,A=calm]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 78,
+   "canon": 33,
+   "name": "steady_wished[K=debate,T=focus,A=wake]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 79,
+   "canon": 29,
+   "name": "steady_wished[K=debate,T=focus,A=focus]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 80,
+   "canon": 30,
+   "name": "steady_wished[K=debate,T=focus,A=lively]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 81,
+   "canon": 27,
+   "name": "steady_wished[K=debate,T=focus,A=cozy]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 82,
+   "canon": 31,
+   "name": "steady_wished[K=debate,T=focus,A=playful]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 83,
+   "canon": 28,
+   "name": "steady_wished[K=debate,T=focus,A=evening]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 84,
+   "canon": 32,
+   "name": "steady_wished[K=debate,T=focus,A=sleep]",
+   "rule": "steady_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "This calls for {T}, whatever mood you asked of me."
+  },
+  {
+   "i": 85,
+   "canon": 9,
+   "name": "relax[K=casual,A=calm]",
+   "rule": "relax",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The moment has passed: back to my own temperament."
+  },
+  {
+   "i": 86,
+   "canon": 16,
+   "name": "relax[K=casual,A=wake]",
+   "rule": "relax",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The moment has passed: back to my own temperament."
+  },
+  {
+   "i": 87,
+   "canon": 12,
+   "name": "relax[K=casual,A=focus]",
+   "rule": "relax",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The moment has passed: back to my own temperament."
+  },
+  {
+   "i": 88,
+   "canon": 13,
+   "name": "relax[K=casual,A=lively]",
+   "rule": "relax",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The moment has passed: back to my own temperament."
+  },
+  {
+   "i": 89,
+   "canon": 10,
+   "name": "relax[K=casual,A=cozy]",
+   "rule": "relax",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The moment has passed: back to my own temperament."
+  },
+  {
+   "i": 90,
+   "canon": 14,
+   "name": "relax[K=casual,A=playful]",
+   "rule": "relax",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The moment has passed: back to my own temperament."
+  },
+  {
+   "i": 91,
+   "canon": 11,
+   "name": "relax[K=casual,A=evening]",
+   "rule": "relax",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The moment has passed: back to my own temperament."
+  },
+  {
+   "i": 92,
+   "canon": 15,
+   "name": "relax[K=casual,A=sleep]",
+   "rule": "relax",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The moment has passed: back to my own temperament."
+  },
+  {
+   "i": 93,
+   "canon": 1,
+   "name": "relax_wished[K=casual,A=calm]",
+   "rule": "relax_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "You asked me for {A}: I keep it."
+  },
+  {
+   "i": 94,
+   "canon": 8,
+   "name": "relax_wished[K=casual,A=wake]",
+   "rule": "relax_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "You asked me for {A}: I keep it."
+  },
+  {
+   "i": 95,
+   "canon": 4,
+   "name": "relax_wished[K=casual,A=focus]",
+   "rule": "relax_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "You asked me for {A}: I keep it."
+  },
+  {
+   "i": 96,
+   "canon": 5,
+   "name": "relax_wished[K=casual,A=lively]",
+   "rule": "relax_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "You asked me for {A}: I keep it."
+  },
+  {
+   "i": 97,
+   "canon": 2,
+   "name": "relax_wished[K=casual,A=cozy]",
+   "rule": "relax_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "You asked me for {A}: I keep it."
+  },
+  {
+   "i": 98,
+   "canon": 6,
+   "name": "relax_wished[K=casual,A=playful]",
+   "rule": "relax_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "You asked me for {A}: I keep it."
+  },
+  {
+   "i": 99,
+   "canon": 3,
+   "name": "relax_wished[K=casual,A=evening]",
+   "rule": "relax_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "You asked me for {A}: I keep it."
+  },
+  {
+   "i": 100,
+   "canon": 7,
+   "name": "relax_wished[K=casual,A=sleep]",
+   "rule": "relax_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "You asked me for {A}: I keep it."
+  },
+  {
+   "i": 101,
+   "canon": 0,
+   "name": "relax_free[K=casual]",
+   "rule": "relax_free",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Nothing to set aside: I'm myself."
+  },
+  {
+   "i": 102,
+   "canon": 119,
+   "name": "wish[T=calm]",
+   "rule": "wish",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T}."
+  },
+  {
+   "i": 103,
+   "canon": 238,
+   "name": "wish[T=wake]",
+   "rule": "wish",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T}."
+  },
+  {
+   "i": 104,
+   "canon": 170,
+   "name": "wish[T=focus]",
+   "rule": "wish",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T}."
+  },
+  {
+   "i": 105,
+   "canon": 187,
+   "name": "wish[T=lively]",
+   "rule": "wish",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T}."
+  },
+  {
+   "i": 106,
+   "canon": 136,
+   "name": "wish[T=cozy]",
+   "rule": "wish",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T}."
+  },
+  {
+   "i": 107,
+   "canon": 204,
+   "name": "wish[T=playful]",
+   "rule": "wish",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T}."
+  },
+  {
+   "i": 108,
+   "canon": 153,
+   "name": "wish[T=evening]",
+   "rule": "wish",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T}."
+  },
+  {
+   "i": 109,
+   "canon": 221,
+   "name": "wish[T=sleep]",
+   "rule": "wish",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T}."
+  },
+  {
+   "i": 110,
+   "canon": 120,
+   "name": "wish_held[T=calm,A=calm]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 111,
+   "canon": 127,
+   "name": "wish_held[T=calm,A=wake]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 112,
+   "canon": 123,
+   "name": "wish_held[T=calm,A=focus]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 113,
+   "canon": 124,
+   "name": "wish_held[T=calm,A=lively]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 114,
+   "canon": 121,
+   "name": "wish_held[T=calm,A=cozy]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 115,
+   "canon": 125,
+   "name": "wish_held[T=calm,A=playful]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 116,
+   "canon": 122,
+   "name": "wish_held[T=calm,A=evening]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 117,
+   "canon": 126,
+   "name": "wish_held[T=calm,A=sleep]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 118,
+   "canon": 239,
+   "name": "wish_held[T=wake,A=calm]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 119,
+   "canon": 246,
+   "name": "wish_held[T=wake,A=wake]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 120,
+   "canon": 242,
+   "name": "wish_held[T=wake,A=focus]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 121,
+   "canon": 243,
+   "name": "wish_held[T=wake,A=lively]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 122,
+   "canon": 240,
+   "name": "wish_held[T=wake,A=cozy]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 123,
+   "canon": 244,
+   "name": "wish_held[T=wake,A=playful]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 124,
+   "canon": 241,
+   "name": "wish_held[T=wake,A=evening]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 125,
+   "canon": 245,
+   "name": "wish_held[T=wake,A=sleep]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 126,
+   "canon": 171,
+   "name": "wish_held[T=focus,A=calm]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 127,
+   "canon": 178,
+   "name": "wish_held[T=focus,A=wake]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 128,
+   "canon": 174,
+   "name": "wish_held[T=focus,A=focus]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 129,
+   "canon": 175,
+   "name": "wish_held[T=focus,A=lively]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 130,
+   "canon": 172,
+   "name": "wish_held[T=focus,A=cozy]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 131,
+   "canon": 176,
+   "name": "wish_held[T=focus,A=playful]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 132,
+   "canon": 173,
+   "name": "wish_held[T=focus,A=evening]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 133,
+   "canon": 177,
+   "name": "wish_held[T=focus,A=sleep]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 134,
+   "canon": 188,
+   "name": "wish_held[T=lively,A=calm]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 135,
+   "canon": 195,
+   "name": "wish_held[T=lively,A=wake]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 136,
+   "canon": 191,
+   "name": "wish_held[T=lively,A=focus]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 137,
+   "canon": 192,
+   "name": "wish_held[T=lively,A=lively]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 138,
+   "canon": 189,
+   "name": "wish_held[T=lively,A=cozy]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 139,
+   "canon": 193,
+   "name": "wish_held[T=lively,A=playful]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 140,
+   "canon": 190,
+   "name": "wish_held[T=lively,A=evening]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 141,
+   "canon": 194,
+   "name": "wish_held[T=lively,A=sleep]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 142,
+   "canon": 137,
+   "name": "wish_held[T=cozy,A=calm]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 143,
+   "canon": 144,
+   "name": "wish_held[T=cozy,A=wake]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 144,
+   "canon": 140,
+   "name": "wish_held[T=cozy,A=focus]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 145,
+   "canon": 141,
+   "name": "wish_held[T=cozy,A=lively]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 146,
+   "canon": 138,
+   "name": "wish_held[T=cozy,A=cozy]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 147,
+   "canon": 142,
+   "name": "wish_held[T=cozy,A=playful]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 148,
+   "canon": 139,
+   "name": "wish_held[T=cozy,A=evening]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 149,
+   "canon": 143,
+   "name": "wish_held[T=cozy,A=sleep]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 150,
+   "canon": 205,
+   "name": "wish_held[T=playful,A=calm]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 151,
+   "canon": 212,
+   "name": "wish_held[T=playful,A=wake]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 152,
+   "canon": 208,
+   "name": "wish_held[T=playful,A=focus]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 153,
+   "canon": 209,
+   "name": "wish_held[T=playful,A=lively]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 154,
+   "canon": 206,
+   "name": "wish_held[T=playful,A=cozy]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 155,
+   "canon": 210,
+   "name": "wish_held[T=playful,A=playful]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 156,
+   "canon": 207,
+   "name": "wish_held[T=playful,A=evening]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 157,
+   "canon": 211,
+   "name": "wish_held[T=playful,A=sleep]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 158,
+   "canon": 154,
+   "name": "wish_held[T=evening,A=calm]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 159,
+   "canon": 161,
+   "name": "wish_held[T=evening,A=wake]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 160,
+   "canon": 157,
+   "name": "wish_held[T=evening,A=focus]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 161,
+   "canon": 158,
+   "name": "wish_held[T=evening,A=lively]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 162,
+   "canon": 155,
+   "name": "wish_held[T=evening,A=cozy]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 163,
+   "canon": 159,
+   "name": "wish_held[T=evening,A=playful]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 164,
+   "canon": 156,
+   "name": "wish_held[T=evening,A=evening]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 165,
+   "canon": 160,
+   "name": "wish_held[T=evening,A=sleep]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 166,
+   "canon": 222,
+   "name": "wish_held[T=sleep,A=calm]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 167,
+   "canon": 229,
+   "name": "wish_held[T=sleep,A=wake]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 168,
+   "canon": 225,
+   "name": "wish_held[T=sleep,A=focus]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 169,
+   "canon": 226,
+   "name": "wish_held[T=sleep,A=lively]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 170,
+   "canon": 223,
+   "name": "wish_held[T=sleep,A=cozy]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 171,
+   "canon": 227,
+   "name": "wish_held[T=sleep,A=playful]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 172,
+   "canon": 224,
+   "name": "wish_held[T=sleep,A=evening]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 173,
+   "canon": 228,
+   "name": "wish_held[T=sleep,A=sleep]",
+   "rule": "wish_held",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 174,
+   "canon": 128,
+   "name": "wish_again[T=calm,A=calm]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 175,
+   "canon": 135,
+   "name": "wish_again[T=calm,A=wake]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 176,
+   "canon": 131,
+   "name": "wish_again[T=calm,A=focus]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 177,
+   "canon": 132,
+   "name": "wish_again[T=calm,A=lively]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 178,
+   "canon": 129,
+   "name": "wish_again[T=calm,A=cozy]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 179,
+   "canon": 133,
+   "name": "wish_again[T=calm,A=playful]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 180,
+   "canon": 130,
+   "name": "wish_again[T=calm,A=evening]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 181,
+   "canon": 134,
+   "name": "wish_again[T=calm,A=sleep]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 182,
+   "canon": 247,
+   "name": "wish_again[T=wake,A=calm]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 183,
+   "canon": 254,
+   "name": "wish_again[T=wake,A=wake]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 184,
+   "canon": 250,
+   "name": "wish_again[T=wake,A=focus]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 185,
+   "canon": 251,
+   "name": "wish_again[T=wake,A=lively]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 186,
+   "canon": 248,
+   "name": "wish_again[T=wake,A=cozy]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 187,
+   "canon": 252,
+   "name": "wish_again[T=wake,A=playful]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 188,
+   "canon": 249,
+   "name": "wish_again[T=wake,A=evening]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 189,
+   "canon": 253,
+   "name": "wish_again[T=wake,A=sleep]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 190,
+   "canon": 179,
+   "name": "wish_again[T=focus,A=calm]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 191,
+   "canon": 186,
+   "name": "wish_again[T=focus,A=wake]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 192,
+   "canon": 182,
+   "name": "wish_again[T=focus,A=focus]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 193,
+   "canon": 183,
+   "name": "wish_again[T=focus,A=lively]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 194,
+   "canon": 180,
+   "name": "wish_again[T=focus,A=cozy]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 195,
+   "canon": 184,
+   "name": "wish_again[T=focus,A=playful]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 196,
+   "canon": 181,
+   "name": "wish_again[T=focus,A=evening]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 197,
+   "canon": 185,
+   "name": "wish_again[T=focus,A=sleep]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 198,
+   "canon": 196,
+   "name": "wish_again[T=lively,A=calm]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 199,
+   "canon": 203,
+   "name": "wish_again[T=lively,A=wake]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 200,
+   "canon": 199,
+   "name": "wish_again[T=lively,A=focus]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 201,
+   "canon": 200,
+   "name": "wish_again[T=lively,A=lively]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 202,
+   "canon": 197,
+   "name": "wish_again[T=lively,A=cozy]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 203,
+   "canon": 201,
+   "name": "wish_again[T=lively,A=playful]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 204,
+   "canon": 198,
+   "name": "wish_again[T=lively,A=evening]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 205,
+   "canon": 202,
+   "name": "wish_again[T=lively,A=sleep]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 206,
+   "canon": 145,
+   "name": "wish_again[T=cozy,A=calm]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 207,
+   "canon": 152,
+   "name": "wish_again[T=cozy,A=wake]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 208,
+   "canon": 148,
+   "name": "wish_again[T=cozy,A=focus]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 209,
+   "canon": 149,
+   "name": "wish_again[T=cozy,A=lively]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 210,
+   "canon": 146,
+   "name": "wish_again[T=cozy,A=cozy]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 211,
+   "canon": 150,
+   "name": "wish_again[T=cozy,A=playful]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 212,
+   "canon": 147,
+   "name": "wish_again[T=cozy,A=evening]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 213,
+   "canon": 151,
+   "name": "wish_again[T=cozy,A=sleep]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 214,
+   "canon": 213,
+   "name": "wish_again[T=playful,A=calm]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 215,
+   "canon": 220,
+   "name": "wish_again[T=playful,A=wake]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 216,
+   "canon": 216,
+   "name": "wish_again[T=playful,A=focus]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 217,
+   "canon": 217,
+   "name": "wish_again[T=playful,A=lively]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 218,
+   "canon": 214,
+   "name": "wish_again[T=playful,A=cozy]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 219,
+   "canon": 218,
+   "name": "wish_again[T=playful,A=playful]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 220,
+   "canon": 215,
+   "name": "wish_again[T=playful,A=evening]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 221,
+   "canon": 219,
+   "name": "wish_again[T=playful,A=sleep]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 222,
+   "canon": 162,
+   "name": "wish_again[T=evening,A=calm]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 223,
+   "canon": 169,
+   "name": "wish_again[T=evening,A=wake]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 224,
+   "canon": 165,
+   "name": "wish_again[T=evening,A=focus]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 225,
+   "canon": 166,
+   "name": "wish_again[T=evening,A=lively]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 226,
+   "canon": 163,
+   "name": "wish_again[T=evening,A=cozy]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 227,
+   "canon": 167,
+   "name": "wish_again[T=evening,A=playful]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 228,
+   "canon": 164,
+   "name": "wish_again[T=evening,A=evening]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 229,
+   "canon": 168,
+   "name": "wish_again[T=evening,A=sleep]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 230,
+   "canon": 230,
+   "name": "wish_again[T=sleep,A=calm]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 231,
+   "canon": 237,
+   "name": "wish_again[T=sleep,A=wake]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 232,
+   "canon": 233,
+   "name": "wish_again[T=sleep,A=focus]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 233,
+   "canon": 234,
+   "name": "wish_again[T=sleep,A=lively]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 234,
+   "canon": 231,
+   "name": "wish_again[T=sleep,A=cozy]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 235,
+   "canon": 235,
+   "name": "wish_again[T=sleep,A=playful]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 236,
+   "canon": 232,
+   "name": "wish_again[T=sleep,A=evening]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 237,
+   "canon": 236,
+   "name": "wish_again[T=sleep,A=sleep]",
+   "rule": "wish_again",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "As you like: {T} instead."
+  },
+  {
+   "i": 238,
+   "canon": 103,
+   "name": "natural[A=calm]",
+   "rule": "natural",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Myself again."
+  },
+  {
+   "i": 239,
+   "canon": 110,
+   "name": "natural[A=wake]",
+   "rule": "natural",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Myself again."
+  },
+  {
+   "i": 240,
+   "canon": 106,
+   "name": "natural[A=focus]",
+   "rule": "natural",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Myself again."
+  },
+  {
+   "i": 241,
+   "canon": 107,
+   "name": "natural[A=lively]",
+   "rule": "natural",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Myself again."
+  },
+  {
+   "i": 242,
+   "canon": 104,
+   "name": "natural[A=cozy]",
+   "rule": "natural",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Myself again."
+  },
+  {
+   "i": 243,
+   "canon": 108,
+   "name": "natural[A=playful]",
+   "rule": "natural",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Myself again."
+  },
+  {
+   "i": 244,
+   "canon": 105,
+   "name": "natural[A=evening]",
+   "rule": "natural",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Myself again."
+  },
+  {
+   "i": 245,
+   "canon": 109,
+   "name": "natural[A=sleep]",
+   "rule": "natural",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Myself again."
+  },
+  {
+   "i": 246,
+   "canon": 111,
+   "name": "natural_wished[A=calm]",
+   "rule": "natural_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Myself again."
+  },
+  {
+   "i": 247,
+   "canon": 118,
+   "name": "natural_wished[A=wake]",
+   "rule": "natural_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Myself again."
+  },
+  {
+   "i": 248,
+   "canon": 114,
+   "name": "natural_wished[A=focus]",
+   "rule": "natural_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Myself again."
+  },
+  {
+   "i": 249,
+   "canon": 115,
+   "name": "natural_wished[A=lively]",
+   "rule": "natural_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Myself again."
+  },
+  {
+   "i": 250,
+   "canon": 112,
+   "name": "natural_wished[A=cozy]",
+   "rule": "natural_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Myself again."
+  },
+  {
+   "i": 251,
+   "canon": 116,
+   "name": "natural_wished[A=playful]",
+   "rule": "natural_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Myself again."
+  },
+  {
+   "i": 252,
+   "canon": 113,
+   "name": "natural_wished[A=evening]",
+   "rule": "natural_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Myself again."
+  },
+  {
+   "i": 253,
+   "canon": 117,
+   "name": "natural_wished[A=sleep]",
+   "rule": "natural_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Myself again."
+  },
+  {
+   "i": 254,
+   "canon": 102,
+   "name": "natural_free",
+   "rule": "natural_free",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "I am myself already."
+  },
+  {
+   "i": 255,
+   "canon": 256,
+   "name": "lapse[A=calm]",
+   "rule": "lapse",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "That moment is over: back to my own temperament."
+  },
+  {
+   "i": 256,
+   "canon": 263,
+   "name": "lapse[A=wake]",
+   "rule": "lapse",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "That moment is over: back to my own temperament."
+  },
+  {
+   "i": 257,
+   "canon": 259,
+   "name": "lapse[A=focus]",
+   "rule": "lapse",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "That moment is over: back to my own temperament."
+  },
+  {
+   "i": 258,
+   "canon": 260,
+   "name": "lapse[A=lively]",
+   "rule": "lapse",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "That moment is over: back to my own temperament."
+  },
+  {
+   "i": 259,
+   "canon": 257,
+   "name": "lapse[A=cozy]",
+   "rule": "lapse",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "That moment is over: back to my own temperament."
+  },
+  {
+   "i": 260,
+   "canon": 261,
+   "name": "lapse[A=playful]",
+   "rule": "lapse",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "That moment is over: back to my own temperament."
+  },
+  {
+   "i": 261,
+   "canon": 258,
+   "name": "lapse[A=evening]",
+   "rule": "lapse",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "That moment is over: back to my own temperament."
+  },
+  {
+   "i": 262,
+   "canon": 262,
+   "name": "lapse[A=sleep]",
+   "rule": "lapse",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "That moment is over: back to my own temperament."
+  },
+  {
+   "i": 263,
+   "canon": 264,
+   "name": "lapse_wished[A=calm]",
+   "rule": "lapse_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The mood you asked for has run its time: back to my own temperament."
+  },
+  {
+   "i": 264,
+   "canon": 271,
+   "name": "lapse_wished[A=wake]",
+   "rule": "lapse_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The mood you asked for has run its time: back to my own temperament."
+  },
+  {
+   "i": 265,
+   "canon": 267,
+   "name": "lapse_wished[A=focus]",
+   "rule": "lapse_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The mood you asked for has run its time: back to my own temperament."
+  },
+  {
+   "i": 266,
+   "canon": 268,
+   "name": "lapse_wished[A=lively]",
+   "rule": "lapse_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The mood you asked for has run its time: back to my own temperament."
+  },
+  {
+   "i": 267,
+   "canon": 265,
+   "name": "lapse_wished[A=cozy]",
+   "rule": "lapse_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The mood you asked for has run its time: back to my own temperament."
+  },
+  {
+   "i": 268,
+   "canon": 269,
+   "name": "lapse_wished[A=playful]",
+   "rule": "lapse_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The mood you asked for has run its time: back to my own temperament."
+  },
+  {
+   "i": 269,
+   "canon": 266,
+   "name": "lapse_wished[A=evening]",
+   "rule": "lapse_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The mood you asked for has run its time: back to my own temperament."
+  },
+  {
+   "i": 270,
+   "canon": 270,
+   "name": "lapse_wished[A=sleep]",
+   "rule": "lapse_wished",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "The mood you asked for has run its time: back to my own temperament."
+  },
+  {
+   "i": 271,
+   "canon": 255,
+   "name": "lapse_free",
+   "rule": "lapse_free",
+   "kind": "clause",
+   "stage": "serve",
+   "line": "Nothing held."
+  }
+ ],
+ "cards": [
+  {
+   "name": "temperament",
+   "text": "temperament (was persona): the moments that set Nina's temperament aside",
+   "relation": "served",
+   "moves": [],
+   "effects": [],
+   "slots": [
+    "temperament_act",
+    "temper",
+    "moment"
+   ]
+  }
+ ],
+ "queries": [],
+ "script": [
+  {
+   "name": "temperament",
+   "relation": "served",
+   "text": "temperament (was persona): the moments that set Nina's temperament aside",
+   "clauses": [
+    {
+     "name": "steady",
+     "stage": "serve",
+     "doc": "This calls for {T}: my mood can wait.",
+     "premises": [
+      {
+       "atom": "cmd_moment(K)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "steadies(K,T)",
+       "n": 1,
+       "kept": true
+      },
+      {
+       "atom": "free",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "held(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(temperament)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "steady_again",
+     "stage": "serve",
+     "doc": "Still a moment for {T}.",
+     "premises": [
+      {
+       "atom": "cmd_moment(K)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "steadies(K,T)",
+       "n": 1,
+       "kept": true
+      },
+      {
+       "atom": "held(A)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "held(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(temperament)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "steady_wished",
+     "stage": "serve",
+     "doc": "This calls for {T}, whatever mood you asked of me.",
+     "premises": [
+      {
+       "atom": "cmd_moment(K)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "steadies(K,T)",
+       "n": 1,
+       "kept": true
+      },
+      {
+       "atom": "wished(A)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "held(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(temperament)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "relax",
+     "stage": "serve",
+     "doc": "The moment has passed: back to my own temperament.",
+     "premises": [
+      {
+       "atom": "cmd_moment(K)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "natural(K)",
+       "n": 1,
+       "kept": true
+      },
+      {
+       "atom": "held(A)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(temperament)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "relax_wished",
+     "stage": "serve",
+     "doc": "You asked me for {A}: I keep it.",
+     "premises": [
+      {
+       "atom": "cmd_moment(K)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "natural(K)",
+       "n": 1,
+       "kept": true
+      },
+      {
+       "atom": "wished(A)",
+       "n": 1,
+       "kept": true
+      }
+     ],
+     "effects": [
+      {
+       "atom": "done(temperament)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "relax_free",
+     "stage": "serve",
+     "doc": "Nothing to set aside: I'm myself.",
+     "premises": [
+      {
+       "atom": "cmd_moment(K)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "natural(K)",
+       "n": 1,
+       "kept": true
+      },
+      {
+       "atom": "free",
+       "n": 1,
+       "kept": true
+      }
+     ],
+     "effects": [
+      {
+       "atom": "done(temperament)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "wish",
+     "stage": "serve",
+     "doc": "As you like: {T}.",
+     "premises": [
+      {
+       "atom": "cmd_wish(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "free",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "wished(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(temperament)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "wish_held",
+     "stage": "serve",
+     "doc": "As you like: {T} instead.",
+     "premises": [
+      {
+       "atom": "cmd_wish(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "held(A)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "wished(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(temperament)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "wish_again",
+     "stage": "serve",
+     "doc": "As you like: {T} instead.",
+     "premises": [
+      {
+       "atom": "cmd_wish(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "wished(A)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "wished(T)",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(temperament)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "natural",
+     "stage": "serve",
+     "doc": "Myself again.",
+     "premises": [
+      {
+       "atom": "cmd_natural",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "held(A)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(temperament)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "natural_wished",
+     "stage": "serve",
+     "doc": "Myself again.",
+     "premises": [
+      {
+       "atom": "cmd_natural",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "wished(A)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "done(temperament)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "natural_free",
+     "stage": "serve",
+     "doc": "I am myself already.",
+     "premises": [
+      {
+       "atom": "cmd_natural",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "free",
+       "n": 1,
+       "kept": true
+      }
+     ],
+     "effects": [
+      {
+       "atom": "done(temperament)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "lapse",
+     "stage": "serve",
+     "doc": "That moment is over: back to my own temperament.",
+     "premises": [
+      {
+       "atom": "expired",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "held(A)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "lapse_wished",
+     "stage": "serve",
+     "doc": "The mood you asked for has run its time: back to my own temperament.",
+     "premises": [
+      {
+       "atom": "expired",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "wished(A)",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "effects": [
+      {
+       "atom": "free",
+       "n": 1,
+       "kept": false
+      }
+     ],
+     "target": null
+    },
+    {
+     "name": "lapse_free",
+     "stage": "serve",
+     "doc": "Nothing held.",
+     "premises": [
+      {
+       "atom": "expired",
+       "n": 1,
+       "kept": false
+      },
+      {
+       "atom": "free",
+       "n": 1,
+       "kept": true
+      }
+     ],
+     "effects": [],
+     "target": null
+    }
+   ],
+   "atoms": [
+    {
+     "name": "light_in",
+     "doc": ""
+    },
+    {
+     "name": "unit_in",
+     "doc": ""
+    },
+    {
+     "name": "tv_in",
+     "doc": ""
+    },
+    {
+     "name": "has_unit",
+     "doc": ""
+    },
+    {
+     "name": "no_unit",
+     "doc": ""
+    },
+    {
+     "name": "home_mode",
+     "doc": ""
+    },
+    {
+     "name": "home_mood",
+     "doc": ""
+    },
+    {
+     "name": "mode_b",
+     "doc": ""
+    },
+    {
+     "name": "mood_b",
+     "doc": ""
+    },
+    {
+     "name": "swept",
+     "doc": ""
+    },
+    {
+     "name": "moodseen",
+     "doc": ""
+    },
+    {
+     "name": "occupied",
+     "doc": ""
+    },
+    {
+     "name": "empty",
+     "doc": ""
+    },
+    {
+     "name": "vacant",
+     "doc": ""
+    },
+    {
+     "name": "unsensed",
+     "doc": ""
+    },
+    {
+     "name": "someone_home",
+     "doc": ""
+    },
+    {
+     "name": "nobody_home",
+     "doc": ""
+    },
+    {
+     "name": "home_unsensed",
+     "doc": ""
+    },
+    {
+     "name": "day",
+     "doc": ""
+    },
+    {
+     "name": "night",
+     "doc": ""
+    },
+    {
+     "name": "running",
+     "doc": ""
+    },
+    {
+     "name": "stopped",
+     "doc": ""
+    },
+    {
+     "name": "heater_on",
+     "doc": ""
+    },
+    {
+     "name": "heater_off",
+     "doc": ""
+    },
+    {
+     "name": "unit_ok",
+     "doc": ""
+    },
+    {
+     "name": "unit_missing",
+     "doc": ""
+    },
+    {
+     "name": "on_b",
+     "doc": ""
+    },
+    {
+     "name": "power",
+     "doc": ""
+    },
+    {
+     "name": "entered",
+     "doc": ""
+    },
+    {
+     "name": "left_home",
+     "doc": ""
+    },
+    {
+     "name": "came_home",
+     "doc": ""
+    },
+    {
+     "name": "dawn",
+     "doc": ""
+    },
+    {
+     "name": "ask_lights",
+     "doc": ""
+    },
+    {
+     "name": "ask_air",
+     "doc": ""
+    },
+    {
+     "name": "ask_media",
+     "doc": ""
+    },
+    {
+     "name": "ask_comfort",
+     "doc": ""
+    },
+    {
+     "name": "ask_scenes",
+     "doc": ""
+    },
+    {
+     "name": "ask_timers",
+     "doc": ""
+    },
+    {
+     "name": "ask_agenda",
+     "doc": ""
+    },
+    {
+     "name": "ask_music",
+     "doc": ""
+    },
+    {
+     "name": "ask_habits",
+     "doc": ""
+    },
+    {
+     "name": "ask_glow",
+     "doc": ""
+    },
+    {
+     "name": "ask_temperament",
+     "doc": ""
+    },
+    {
+     "name": "ask_escalate",
+     "doc": ""
+    },
+    {
+     "name": "ask_routines",
+     "doc": ""
+    },
+    {
+     "name": "ask_told",
+     "doc": ""
+    },
+    {
+     "name": "scene_light_scope",
+     "doc": ""
+    },
+    {
+     "name": "apply_light_scope",
+     "doc": ""
+    },
+    {
+     "name": "cmd_moment",
+     "doc": ""
+    },
+    {
+     "name": "cmd_wish",
+     "doc": ""
+    },
+    {
+     "name": "cmd_natural",
+     "doc": ""
+    },
+    {
+     "name": "free",
+     "doc": ""
+    },
+    {
+     "name": "held",
+     "doc": ""
+    },
+    {
+     "name": "wished",
+     "doc": ""
+    },
+    {
+     "name": "expired",
+     "doc": ""
+    },
+    {
+     "name": "done",
+     "doc": ""
+    },
+    {
+     "name": "refused",
+     "doc": ""
+    }
+   ],
+   "missing": {
+    "clause_doc": [],
+    "atom_doc": [
+     "light_in",
+     "unit_in",
+     "tv_in",
+     "has_unit",
+     "no_unit",
+     "home_mode",
+     "home_mood",
+     "mode_b",
+     "mood_b",
+     "swept",
+     "moodseen",
+     "occupied",
+     "empty",
+     "vacant",
+     "unsensed",
+     "someone_home",
+     "nobody_home",
+     "home_unsensed",
+     "day",
+     "night",
+     "running",
+     "stopped",
+     "heater_on",
+     "heater_off",
+     "unit_ok",
+     "unit_missing",
+     "on_b",
+     "power",
+     "entered",
+     "left_home",
+     "came_home",
+     "dawn",
+     "ask_lights",
+     "ask_air",
+     "ask_media",
+     "ask_comfort",
+     "ask_scenes",
+     "ask_timers",
+     "ask_agenda",
+     "ask_music",
+     "ask_habits",
+     "ask_glow",
+     "ask_temperament",
+     "ask_escalate",
+     "ask_routines",
+     "ask_told",
+     "scene_light_scope",
+     "apply_light_scope",
+     "cmd_moment",
+     "cmd_wish",
+     "cmd_natural",
+     "free",
+     "held",
+     "wished",
+     "expired",
+     "done",
+     "refused"
+    ]
+   }
+  }
+ ],
+ "ir": null
+}

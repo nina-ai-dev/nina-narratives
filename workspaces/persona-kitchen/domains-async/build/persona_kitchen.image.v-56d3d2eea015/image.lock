@@ -1,0 +1,335 @@
+{
+  "members": {
+    "director": {
+      "bundle": "43f10606c35f",
+      "source": "c878d24253e4b1f90175ea55ad1892182bc26c56139c853cb04cf9f126bbcce6",
+      "host": "manifest",
+      "dir": {
+        "place": "dir",
+        "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/director"
+      },
+      "program": "393b4a14a008adf3677a0c98a8480f260be3094b8fc5043fed0b17e475ce425e",
+      "includes": [
+        {
+          "name": "../director_domain.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/director_domain.llp",
+          "key": "ceb62da8892d3941c079e4e54556cd86edfc131ec500de1b486dc90f45331c91"
+        },
+        {
+          "name": "../../../../ontology/ontology.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/ontology/ontology.llp",
+          "key": "5f332fcf3b064b76122a2225cb135fd7c70aeceb46bf67e663818200bc9b39af"
+        },
+        {
+          "name": "classes/classes.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/ontology/classes/classes.llp",
+          "key": "66beec39efdfc36f6c1d20799b7b6caec74bd98a0c34ecba9fe1a323ec00b666"
+        },
+        {
+          "name": "classes/facts.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/ontology/classes/facts.llp",
+          "key": "0149b461ab5d674ccb60d4f93c2f52f5c47bd31f2c58f9749923e9a05a9a5677"
+        },
+        {
+          "name": "qualities/qualities.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/ontology/qualities/qualities.llp",
+          "key": "356d2a32714aeed22defdb1d26e6cc75abc03cca3f16ec0adb6ca3ad37123442"
+        },
+        {
+          "name": "qualities/facts.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/ontology/qualities/facts.llp",
+          "key": "4462c6750ee321a8bbdef6b5f242167972da70fbc50f1f86a6be0d574cb88d0a"
+        },
+        {
+          "name": "evidence/evidence.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/ontology/evidence/evidence.llp",
+          "key": "48d8b5df716253c9a992adbc4e77723e7a49e5851a0c18047e7c640fb52dd8b8"
+        },
+        {
+          "name": "evidence/facts.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/ontology/evidence/facts.llp",
+          "key": "441f19d8f4f2fbbe7135cbeba2e8d77e91d5dbb8fa2ffe9a277aef218d7ddf1c"
+        },
+        {
+          "name": "activity/activity.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/ontology/activity/activity.llp",
+          "key": "66f6112d28a926132b27035a0eef71b46f6efedd457d4f26c91e33293db23424"
+        },
+        {
+          "name": "activity/facts.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/ontology/activity/facts.llp",
+          "key": "428c8dc21441ac8baa484692584ef2d1b5bdc1eb1b5e8a9da63bcad05054a5ad"
+        },
+        {
+          "name": "influence/influence.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/ontology/influence/influence.llp",
+          "key": "4597adb0a1058be6d2135322bda308366568f967bda251addfec55424074d09c"
+        },
+        {
+          "name": "influence/facts.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/ontology/influence/facts.llp",
+          "key": "7bb535140a9cf213902726a110637122eaf58ed6c86ce9dade69dc3d06ff764c"
+        },
+        {
+          "name": "remedy/remedy.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/ontology/remedy/remedy.llp",
+          "key": "58f9234478080e315a1a24e24dbeccc12f0ea01fba450666735b56171f2537d9"
+        },
+        {
+          "name": "remedy/facts.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/ontology/remedy/facts.llp",
+          "key": "639403a412db3d670d9d6e72453413274ef80d61d75f6b24af0444e0e7161d7c"
+        },
+        {
+          "name": "remedy/offer.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/ontology/remedy/offer.llp",
+          "key": "0d532b7ec3c9b88dfaf2e99bb303c22f68c75a00dc06e269582a9a16e36b746b"
+        },
+        {
+          "name": "agency/agency.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/ontology/agency/agency.llp",
+          "key": "3590bd1e70d8f01641c77dd371837544e81e6159fc99678bd0890cc920e02e37"
+        },
+        {
+          "name": "agency/facts.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/ontology/agency/facts.llp",
+          "key": "ab82d53dbbdabcbb6fd3a6a8d68a425815a07a9ce5f3b76b42cc58c1c0439884"
+        },
+        {
+          "name": "meaning/meaning.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/ontology/meaning/meaning.llp",
+          "key": "135bd3c77980dcacd6f6f1cd0616c5d6def6727754b6763aac55bc347512bd53"
+        },
+        {
+          "name": "meaning/facts.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/ontology/meaning/facts.llp",
+          "key": "7ae44bc245ec2bf43f3f51456dabaf7f513f510a6f430f4d42ccc079afa7358f"
+        }
+      ]
+    },
+    "timers": {
+      "bundle": "c0409b092eab",
+      "source": "6cb9a0f545fb07ce927a9c2bada452d6d3a2fea6da2ce684dfe9639655323148",
+      "host": "manifest",
+      "dir": {
+        "place": "dir",
+        "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/timers"
+      },
+      "program": "896baef2dd9cf5943140754a7a203d55ab49ab1622274c97a84e3bb5e31d8549",
+      "includes": [
+        {
+          "name": "../shared/home_world.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/shared/home_world.llp",
+          "key": "b5204a03a505f868bab318ede3037f6dd284d2e022d96f2e0e4936a4e8d2697f"
+        },
+        {
+          "name": "home_map.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/shared/home_map.llp",
+          "key": "26d071687be0ee87bfa17886709b19591eec2fea9c0703f0575d81fc26d4d2ca"
+        },
+        {
+          "name": "../iface/home.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/iface/home.llp",
+          "key": "38230d07af54b03afa22289f5d2cc55951a2fbc63aa0ab61a29f119c3da43312"
+        }
+      ]
+    },
+    "music": {
+      "bundle": "7dcba68710b3",
+      "source": "38f468e07aa5a498e16fc73fc86dc117232c2328fe45c858d328c01a609d9aab",
+      "host": "manifest",
+      "dir": {
+        "place": "dir",
+        "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/music"
+      },
+      "program": "a8afe8b32f10c34e04388455246578692416a9686dcb399f870f96acd6d0f294",
+      "includes": [
+        {
+          "name": "../shared/home_world.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/shared/home_world.llp",
+          "key": "b5204a03a505f868bab318ede3037f6dd284d2e022d96f2e0e4936a4e8d2697f"
+        },
+        {
+          "name": "home_map.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/shared/home_map.llp",
+          "key": "26d071687be0ee87bfa17886709b19591eec2fea9c0703f0575d81fc26d4d2ca"
+        },
+        {
+          "name": "../iface/home.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/iface/home.llp",
+          "key": "38230d07af54b03afa22289f5d2cc55951a2fbc63aa0ab61a29f119c3da43312"
+        },
+        {
+          "name": "../shared/offers.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/shared/offers.llp",
+          "key": "a16180472a56e0dccd872e003d1a8d7d124f20dea12bbb1da54f0c12d27437cc"
+        },
+        {
+          "name": "../taste_domain.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/taste_domain.llp",
+          "key": "eca1eea8a9de6f46f1a54fbba3f0d40f2abe82cc3022daf559f99ff66dcb6fc6"
+        }
+      ]
+    },
+    "habits": {
+      "bundle": "00bff430cc5a",
+      "source": "5059bf972467a07726bab2f63465e79411bd71b37787887f0e14bc47850d82ff",
+      "host": "manifest",
+      "dir": {
+        "place": "dir",
+        "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/habits"
+      },
+      "program": "cfc44ea1a7955eb4a1d9b48717f804edeb0c30a495f3fab1c6e6c2fcb8467f16",
+      "includes": [
+        {
+          "name": "../shared/home_world.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/shared/home_world.llp",
+          "key": "b5204a03a505f868bab318ede3037f6dd284d2e022d96f2e0e4936a4e8d2697f"
+        },
+        {
+          "name": "home_map.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/shared/home_map.llp",
+          "key": "26d071687be0ee87bfa17886709b19591eec2fea9c0703f0575d81fc26d4d2ca"
+        },
+        {
+          "name": "../iface/home.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/iface/home.llp",
+          "key": "38230d07af54b03afa22289f5d2cc55951a2fbc63aa0ab61a29f119c3da43312"
+        },
+        {
+          "name": "../shared/again.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/shared/again.llp",
+          "key": "dd6d51341f5665f01c66bb966b3c96378a2e80153d2a172bc94394b20890d878"
+        }
+      ]
+    },
+    "temperament": {
+      "bundle": "c2287b046031",
+      "source": "47901333b118320185f5c9d588ce18752fbf72edce64effb6eba2b1d93d00ba1",
+      "host": "manifest",
+      "dir": {
+        "place": "dir",
+        "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/temperament"
+      },
+      "program": "ba9ed370a22ac07667e8782d339e2cd9bb592e375a9721cfa185cebb9fdb4688",
+      "includes": [
+        {
+          "name": "../shared/home_world.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/shared/home_world.llp",
+          "key": "b5204a03a505f868bab318ede3037f6dd284d2e022d96f2e0e4936a4e8d2697f"
+        },
+        {
+          "name": "home_map.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/shared/home_map.llp",
+          "key": "26d071687be0ee87bfa17886709b19591eec2fea9c0703f0575d81fc26d4d2ca"
+        },
+        {
+          "name": "../iface/home.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/iface/home.llp",
+          "key": "38230d07af54b03afa22289f5d2cc55951a2fbc63aa0ab61a29f119c3da43312"
+        }
+      ]
+    },
+    "escalate": {
+      "bundle": "dda3d7c7cf35",
+      "source": "c4d331c5b34f3a5567ff7196b763ef34cf4bdb36d8ce95025424613d1e589d40",
+      "host": "manifest",
+      "dir": {
+        "place": "dir",
+        "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/escalate"
+      },
+      "program": "6e9bf6909fe56d9d25f3ba85df3f1622e10e1bcc4c066c10d28c2a401886ea0d",
+      "includes": [
+        {
+          "name": "../shared/home_world.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/shared/home_world.llp",
+          "key": "b5204a03a505f868bab318ede3037f6dd284d2e022d96f2e0e4936a4e8d2697f"
+        },
+        {
+          "name": "home_map.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/shared/home_map.llp",
+          "key": "26d071687be0ee87bfa17886709b19591eec2fea9c0703f0575d81fc26d4d2ca"
+        },
+        {
+          "name": "../iface/home.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/iface/home.llp",
+          "key": "38230d07af54b03afa22289f5d2cc55951a2fbc63aa0ab61a29f119c3da43312"
+        }
+      ]
+    },
+    "kitchen": {
+      "bundle": "717681346bae",
+      "source": "6b718cf7b5a51660d71207dd6723f568143791270730128295fcd924bafb5b0a",
+      "host": "manifest",
+      "dir": {
+        "place": "dir",
+        "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/kitchen"
+      },
+      "program": "093fe10e97912d5c98b64695d4f49999856d0ffc739fd01549edddfd7deb372f",
+      "includes": [
+        {
+          "name": "kitchen_domain.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/kitchen/kitchen_domain.llp",
+          "key": "626987c080db5fc5ed36e172862a3de086567fee95f91cdab9df59b48178afa9"
+        },
+        {
+          "name": "../shared/home_map.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async/shared/home_map.llp",
+          "key": "26d071687be0ee87bfa17886709b19591eec2fea9c0703f0575d81fc26d4d2ca"
+        }
+      ]
+    }
+  },
+  "iface": {
+    "home.llp": "00173e803419fdd169fffb69713711fdcb2fbbb18d33c2bdd64f474f7779474d"
+  },
+  "capacity": {
+    "file": "home_map.llp",
+    "key": "26d071687be0ee87bfa17886709b19591eec2fea9c0703f0575d81fc26d4d2ca"
+  },
+  "places": {
+    "root": "/home/axadmin/repo/r4t/nn-levels/workspaces/persona-kitchen/domains-async",
+    "std": "/home/axadmin/repo/perotheia-packages/metis-lang/iface",
+    "home": null
+  },
+  "image": "56d3d2eea015eaa4b2871883c76ce0baf84155015d469e633b77f67c3f7f7a6b"
+}
