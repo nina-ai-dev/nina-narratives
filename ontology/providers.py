@@ -28,7 +28,7 @@ A plugin's adapter is ontology.yaml beside its plugin.yaml:
   stock:                                              # a supply's stock its read tool tells (nina-live core/stock.go)
     food: {read: kitchen_stock, short: short}         # the answer's list of what runs low
   coming:                                             # what is planned, so coming today (nina-live core/stock.go)
-    cooking: {read: kitchen_week, list: meals, day: date, args: {from: $today, days: 1}}   # args: optional
+    cooking: {read: kitchen_week, list: meals, day: date, title: title, args: {from: $today, days: 1}}  # title, args: optional
 
 Checked against ontology/: a class, a deed and a quality exist; the deed applies to the class or one above it; every
 tool of plugin.yaml's module is named (host: only a tool its package's bridge names, readings: or told:); a skill it provides is one of hers (provides.yaml) and its classes are that
@@ -38,8 +38,8 @@ its read tools, with its time, its yes and its variable; its edge is one of the 
 and what goes while it goes is a class. A supply whose stock it reads (stock:) is a stocks: row's supply or a class
 below one (provides.yaml), read by one of its read tools, the answer's list of what runs low named (short: a field).
 A class it says is coming (coming:) is a plans: row's class or below one, read by one of its read tools, the
-answer's list of what is planned and each one's day named (list:, day: fields); its args, if any, are plain values
-or her host's own ($today: her local day, as 2026-12-10).
+answer's list of what is planned and each one's day named (list:, day: fields), and each one's name if it says
+(title:, a field, for her words only); its args, if any, are plain values or her host's own ($today: her local day).
 After the plugins: the qualities nothing given here reads."""
 import os
 import re
@@ -227,6 +227,8 @@ def _coming(o, cls, s, named):
     for k in ("list", "day"):
         if not isinstance(s.get(k), str) or not FIELD.match(s[k]):
             out.append("%s %r is not a field of its answer" % (k, s.get(k)))
+    if "title" in s and (not isinstance(s["title"], str) or not FIELD.match(s["title"])):
+        out.append("title %r is not a field of its answer's entries" % (s["title"],))
     args = s.get("args", {})
     if not isinstance(args, dict):
         out.append("args %r is not a map" % (args,))
@@ -238,9 +240,9 @@ def _coming(o, cls, s, named):
                 out.append("args %s: %r is not a plain value" % (k, v))
             elif isinstance(v, str) and v.startswith("$") and v not in HOST_ARGS:
                 out.append("args %s: %s is none of her host's (%s)" % (k, v, ", ".join(sorted(HOST_ARGS))))
-    extra = sorted(set(s) - {"read", "list", "day", "args"})
+    extra = sorted(set(s) - {"read", "list", "day", "title", "args"})
     if extra:
-        out.append("not read, list, day nor args: %s" % ", ".join(map(str, extra)))
+        out.append("not read, list, day, title nor args: %s" % ", ".join(map(str, extra)))
     return out
 
 

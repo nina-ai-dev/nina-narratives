@@ -161,7 +161,7 @@ def test_a_coming_is_a_plans():
     """coming: what is planned, so coming today: a plans: row's class, its read tool, its list and day fields."""
     o = providers.ontology()
     assert "cooking" in o["planned"]
-    ok = {"read": "lamp_list", "list": "meals", "day": "date", "args": {"from": "$today", "days": 1}}
+    ok = {"read": "lamp_list", "list": "meals", "day": "date", "title": "title", "args": {"from": "$today", "days": 1}}
 
     def runo(adapter, o=o):
         with tempfile.TemporaryDirectory() as d:
@@ -170,8 +170,8 @@ def test_a_coming_is_a_plans():
             return [(w, why) for w, why in providers.check(d, o)[2]]
 
     assert runo(dict(GOOD, coming={"cooking": ok})) == []
-    no_args = {k: v for k, v in ok.items() if k != "args"}
-    assert runo(dict(GOOD, coming={"cooking": no_args})) == []                         # args are optional
+    no_args = {k: v for k, v in ok.items() if k not in ("args", "title")}
+    assert runo(dict(GOOD, coming={"cooking": no_args})) == []                         # title, args are optional
     below = dict(o, classes=o["classes"] | {"baking"}, above=dict(o["above"], baking={"cooking"}))
     assert runo(dict(GOOD, coming={"baking": ok}), below) == []                         # a class below a row's
     cases = {   # CONTROLS: each way of being wrong, named
@@ -183,7 +183,9 @@ def test_a_coming_is_a_plans():
         "none of her host's": {"cooking": dict(ok, args={"from": "$tomorrow"})},
         "is not a plain value": {"cooking": dict(ok, args={"from": ["2026-12-10"]})},
         "args 'today' is not a map": {"cooking": dict(ok, args="today")},
-        "not read, list, day nor args": {"cooking": dict(ok, when="today")},
+        "not read, list, day, title nor args": {"cooking": dict(ok, when="today")},
+        "title 'recipe.name' is not a field": {"cooking": dict(ok, title="recipe.name")},
+        "title 3 is not a field": {"cooking": dict(ok, title=3)},
         "{read: TOOL": {"cooking": "lamp_list"},
     }
     for want, c in cases.items():
