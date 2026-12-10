@@ -27,6 +27,8 @@ A plugin's adapter is ontology.yaml beside its plugin.yaml:
               edge: "ahead(disruption, outside)", going: leg, ...}
   stock:                                              # a supply's stock its read tool tells (nina-live core/stock.go)
     food: {read: kitchen_stock, short: short}         # the answer's list of what runs low
+  coming:                                             # what is planned, so coming today (nina-live core/stock.go)
+    cooking: {read: kitchen_week, list: meals, day: date, args: {from: $today, days: 1}}   # args: optional
 
 Checked against ontology/: a class, a deed and a quality exist; the deed applies to the class or one above it; every
 tool of plugin.yaml's module is named (host: only a tool its package's bridge names, readings: or told:); a skill it provides is one of hers (provides.yaml) and its classes are that
@@ -35,6 +37,9 @@ listed, never guessed. A thing it lets her hold (watch:) is one of its entities'
 its read tools, with its time, its yes and its variable; its edge is one of the ontology's edges, pred(class, sphere),
 and what goes while it goes is a class. A supply whose stock it reads (stock:) is a stocks: row's supply or a class
 below one (provides.yaml), read by one of its read tools, the answer's list of what runs low named (short: a field).
+A class it says is coming (coming:) is a plans: row's class or below one, read by one of its read tools, the
+answer's list of what is planned and each one's day named (list:, day: fields); its args, if any, are plain values
+or her host's own ($today: her local day, as 2026-12-10).
 After the plugins: the qualities nothing given here reads."""
 import os
 import re
@@ -73,6 +78,7 @@ def ontology(root=HERE):
         "skills": table.get("skills") or {},
         "carriers": {(c["quality"], c["sphere"]) for c in table.get("carriers") or []},
         "supplies": {s["supply"] for s in table.get("stocks") or []},
+        "planned": {p["class"] for p in table.get("plans") or []},
         "classes": classes,
         "above": {c: above(c) for c in classes},
         "deeds": _type(af, "deed"),
@@ -195,7 +201,47 @@ def check(plugin_dir, o):
         stock = {}
     for c, s in stock.items():
         out += [("stock " + str(c), why) for why in _stock(o, c, s, named)]
+    coming = ad.get("coming") or {}
+    if not isinstance(coming, dict):
+        out.append(("coming", "{CLASS: {read: TOOL, list: FIELD, day: FIELD}}: %r" % (coming,)))
+        coming = {}
+    for c, s in coming.items():
+        out += [("coming " + str(c), why) for why in _coming(o, c, s, named)]
     return name, kind, out
+
+
+HOST_ARGS = {"$today"}  # what her host fills in a coming: entry's args (her local day)
+
+
+def _coming(o, cls, s, named):
+    """What is wrong with one coming: entry (none: its class has a plans: row, its tool is a read, its fields named)."""
+    if not isinstance(s, dict):
+        return ["{read: TOOL, list: FIELD, day: FIELD}: %r" % (s,)]
+    out = []
+    if cls not in o["classes"]:
+        out.append("class %s is not in the ontology" % cls)
+    elif not ({cls} | o["above"].get(cls, set())) & o["planned"]:
+        out.append("%s is no plans: row's class nor below one (provides.yaml: %s)" % (cls, ", ".join(sorted(o["planned"]))))
+    if named.get(s.get("read")) != "read":
+        out.append("read %s is not one of its read tools" % s.get("read"))
+    for k in ("list", "day"):
+        if not isinstance(s.get(k), str) or not FIELD.match(s[k]):
+            out.append("%s %r is not a field of its answer" % (k, s.get(k)))
+    args = s.get("args", {})
+    if not isinstance(args, dict):
+        out.append("args %r is not a map" % (args,))
+    else:
+        for k, v in args.items():
+            if not isinstance(k, str) or not FIELD.match(k):
+                out.append("args: %r is not an argument's name" % (k,))
+            elif isinstance(v, (dict, list)) or v is None:
+                out.append("args %s: %r is not a plain value" % (k, v))
+            elif isinstance(v, str) and v.startswith("$") and v not in HOST_ARGS:
+                out.append("args %s: %s is none of her host's (%s)" % (k, v, ", ".join(sorted(HOST_ARGS))))
+    extra = sorted(set(s) - {"read", "list", "day", "args"})
+    if extra:
+        out.append("not read, list, day nor args: %s" % ", ".join(map(str, extra)))
+    return out
 
 
 FIELD = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
