@@ -17,8 +17,8 @@ offers:
   RUN:    {deed: begin, class: automation_definition}   # one run, now: mild; each step is still asked of its card
 
 own:
-  PROPOSE: {effects: state}   # read back only: nothing is kept
-  CHANGE:  {effects: state}   # read back only: the yes (KEEP) revises it
+  PROPOSE: {effects: state, toward: KEEP}   # a draft: read back only, nothing is kept until the yes
+  CHANGE:  {effects: state, toward: KEEP}   # a draft: read back only, nothing is kept until the yes (KEEP revises it)
   LIST:    {effects: state}
   SHOW:    {effects: state}
 
