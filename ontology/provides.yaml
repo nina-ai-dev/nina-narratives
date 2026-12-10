@@ -63,9 +63,13 @@ carriers:
 # class: {read: TOOL, short: FIELD}; ontology/providers.py checks the class and that the tool is one of its reads).
 # Her host asks it when she starts, at each change of the day's part, and after an act of hers on an entry or a
 # cooking (nina-live core/stock.go), and from the answer:
-#   - gives her director and her planner the reading: short(S) while the list has anything, else have(S);
+#   - gives her planner the reading (plan:): short(S) while the list has anything, else have(S). Her director gets
+#     no reading of it: there short(S) is an edge only, which a rule uses up, and one held as a reading would be
+#     left over at every question as something nothing explains (measured, 2026-12-10);
 #   - tells the edge when it changes: short(S) when a supply that was there runs low, restocked(S) when one that was
 #     short is there again. The first look tells nothing (nothing is known to have changed), as with a level.
+# What the edge leads to needs a cooking that is coming (activity: restock); nothing says that at a stock's change
+# yet (a week's plan read as coming(cooking) is a later step), so today the edge is journaled and no more.
 # The names of what is missing are the provider's words, kept for what she says, never an atom.
 # A stock nobody reads is not known: neither short nor there. Two providers of one supply: short if either says so.
 stocks:
