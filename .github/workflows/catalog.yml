@@ -74,6 +74,8 @@ jobs:
           for p in metispy metis-catalog metis-loop/sdk metis-worlds/libs/semantic-world metis-agent/py; do
             venv/bin/pip install -q --no-deps -e "perotheia-packages/$p"
           done
+      - name: quick checks, before the long certification (her adapters' checker, ontology/providers.py)
+        run: cd nina-narratives && ../venv/bin/python -m pytest -q ontology/test_providers.py
       - name: certify (sitl/certify.sh)
         env:
           METISC: ${{ github.workspace }}/perotheia-packages/metis-lang/src/metisc
