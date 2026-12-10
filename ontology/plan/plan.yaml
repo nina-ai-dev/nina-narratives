@@ -58,6 +58,9 @@ goals: [quality, done, have, safe, kept, gone, shared, revised, invited]   # wha
 defaults: {where: here}
 stated: [quality, going, coming, short, threatened, kept]  # what an asker may say is so now; a thing done or a supply
                                                    # there is an outcome: only the home's own world holds it
+read: {quality: level}                             # what the home reads where it can: a circumstance said against a
+                                                   # reading is left out; said with no reading it is on the asker's
+                                                   # word and the answer says so; what the asker wants changed is theirs
 say:                                               # each kind as a phrase, for whoever cannot write fields
   quality: "{quality} {level} {where}"             # noise high here; humidity high outside
   going:   "{class} going {where}"                 # music going here
