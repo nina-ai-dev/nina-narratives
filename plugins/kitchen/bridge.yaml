@@ -43,4 +43,4 @@ readings:
   verbs:
     COOK: [[laid_out, supplies], [lacking_some]]
     NEXT: [["step_is(work)"], ["step_is(wait)"], ["step_is(last)"]]
-  values: [minutes, item, step]   # step: the step now, in a few of the recipe's words (what a wait's timer is called)
+  values: [minutes, item]
