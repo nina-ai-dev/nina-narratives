@@ -105,7 +105,9 @@ Step 5, a week's plan (2026-12-10). A supply short matters for what is coming, a
 but a held thing's own edge. So what is planned has its row kind too (`provides.yaml`, `plans:`): a plugin names the
 read tool of its plan (`ontology.yaml`, `coming:`), and what is planned for today is `coming(C)`, a reading for her
 director and her planner. A stock still short is told again when something becomes coming. The kitchen is the first:
-Mealie's meal plan, as a cooking. What her rules conclude from it is journaled; her saying it is not decided.
+Mealie's meal plan, as a cooking. What her rules conclude from it she says: her director's proposal of an entry
+becomes a note to her voice at her ordinary level, and she offers to put what is short on the list; she adds
+nothing before a yes.
 
 Open: the marketplace's check requiring an adapter (`providers.py --strict` in nina-plugins CI).
 

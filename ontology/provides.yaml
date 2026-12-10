@@ -86,7 +86,12 @@ stocks:
 #   - nothing is told when it changes: coming is a reading, not an edge. But a stock still short is told again
 #     (stocks:, above) when something becomes coming.
 # Nothing planned today, or a read that fails: not coming (a plan nobody reads foretells nothing).
-# What her rules conclude (idea(add, entry) for a supply short and a cooking coming) is journaled; saying it to a
-# person is a later decision, as with a level's change.
+# What her rules conclude from it she says (the maintainer, 2026-12-10): when her director proposes an entry for a
+# supply short and a cooking coming (activity: restock; propose(add, entry)), her host gives her voice a note at her
+# ordinary level (info: her quiet, do-not-disturb and the premises' hours keep it back as any other), with what runs
+# low in the provider's words and what is planned: she tells the person in a sentence and offers to put it on the
+# list. She adds nothing before a yes: the yes is a request like any other, asked of her rules (add entry). Once
+# for a supply becoming short for what is coming, never again at each look; nobody there: it waits for somebody.
+# A plan's entry may name each thing planned (title: a field of the list's entries), for her words only.
 plans:
   - {class: cooking, reading: coming, plan: coming, observed_by: "activity (coming: restock), plan (coming)"}
