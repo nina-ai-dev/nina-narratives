@@ -101,6 +101,12 @@ asks it at a few moments (never in a loop), gives `short(S)` or `have(S)` as the
 `restocked(S)` when it changes. The kitchen is the first: Grocy's products under their minimum, as food. Known
 limit: Grocy does not say which of its products are food, so a household supply kept there is read as food too.
 
+Step 5, a week's plan (2026-12-10). A supply short matters for what is coming, and nothing said a cooking was coming
+but a held thing's own edge. So what is planned has its row kind too (`provides.yaml`, `plans:`): a plugin names the
+read tool of its plan (`ontology.yaml`, `coming:`), and what is planned for today is `coming(C)`, a reading for her
+director and her planner. A stock still short is told again when something becomes coming. The kitchen is the first:
+Mealie's meal plan, as a cooking. What her rules conclude from it is journaled; her saying it is not decided.
+
 Open: the marketplace's check requiring an adapter (`providers.py --strict` in nina-plugins CI).
 
 ## Agent-loop plugins: a first selection

@@ -68,10 +68,25 @@ carriers:
 #     left over at every question as something nothing explains (measured, 2026-12-10);
 #   - tells the edge when it changes: short(S) when a supply that was there runs low, restocked(S) when one that was
 #     short is there again. The first look tells nothing (nothing is known to have changed), as with a level.
-# What the edge leads to needs a cooking that is coming (activity: restock); nothing says that at a stock's change
-# yet (a week's plan read as coming(cooking) is a later step), so today the edge is journaled and no more.
+# What the edge leads to needs something coming that uses the supply (activity: restock, with coming(C)): that is
+# the plans' reading below. A supply runs low FOR what is coming, so the edge short(S) is told again when something
+# becomes coming while the supply is still short (a meal planned for today, the pantry short since yesterday).
 # The names of what is missing are the provider's words, kept for what she says, never an atom.
 # A stock nobody reads is not known: neither short nor there. Two providers of one supply: short if either says so.
 stocks:
   - {supply: food, edges: {low: short, back: restocked}, plan: {low: short, there: have},
      observed_by: "activity (short, restocked: restock, unwant), plan (buy, make)"}
+
+# What is planned and so coming: a week's plan is a provider's (the kitchen's Mealie). A plugin names its read tool,
+# the list of its answer that holds what is planned and the field of each that is its day (its ontology.yaml,
+# coming: one entry a class: {read: TOOL, list: FIELD, day: FIELD}; ontology/providers.py checks the class and that
+# the tool is one of its reads). Her host asks it at the stock's moments (her start, each change of the day's part,
+# after an act of hers on a plan, an entry or a cooking), and what is planned for today (her local day) is coming:
+#   - her director has the reading coming(C) with each question and each edge told, and her planner too (plan:);
+#   - nothing is told when it changes: coming is a reading, not an edge. But a stock still short is told again
+#     (stocks:, above) when something becomes coming.
+# Nothing planned today, or a read that fails: not coming (a plan nobody reads foretells nothing).
+# What her rules conclude (idea(add, entry) for a supply short and a cooking coming) is journaled; saying it to a
+# person is a later decision, as with a level's change.
+plans:
+  - {class: cooking, reading: coming, plan: coming, observed_by: "activity (coming: restock), plan (coming)"}
