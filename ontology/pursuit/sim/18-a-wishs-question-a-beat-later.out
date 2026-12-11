@@ -1,0 +1,6 @@
+budget_now(question,temperature,low,three) 1
+budget_now(wish,temperature,fair,five) 1
+patience_now(question,temperature,low,two) 1
+pursuing(question,temperature,low) 1
+pursuing(wish,temperature,fair) 1
+serves(temperature,low,temperature,fair) 1

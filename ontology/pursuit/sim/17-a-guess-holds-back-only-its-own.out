@@ -1,0 +1,3 @@
+because(heating,temperature,low) 1
+guess(noise,high) 1
+suggest(begin,heating) 1

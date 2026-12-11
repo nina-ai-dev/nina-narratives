@@ -1,0 +1,6 @@
+% a lasting idea for another quality, while a guess stands for the noise: asked as ever (not held back)
+assert guess(noise,high)
+assert suggest(begin,heating)
+assert because(heating,temperature,low)
+run 40
+state

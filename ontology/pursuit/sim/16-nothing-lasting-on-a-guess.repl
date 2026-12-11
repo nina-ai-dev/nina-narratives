@@ -1,0 +1,6 @@
+% an idea that would last, for the quality whose cause is her model's judgement only: held back, not asked
+assert guess(noise,high)
+assert suggest(shut,window)
+assert because(window,noise,high)
+run 40
+state

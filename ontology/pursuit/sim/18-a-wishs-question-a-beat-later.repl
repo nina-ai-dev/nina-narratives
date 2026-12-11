@@ -1,0 +1,6 @@
+% a wish taken up in an earlier beat (the world keeps its budget): its question is raised now, paid from the wish
+assert pursuing(wish,temperature,fair)
+assert budget(wish,temperature,fair,eight)
+assert raise(temperature,low,temperature,fair)
+run 40
+state

@@ -10,9 +10,9 @@
 % linear token, and only one rule can take it.
 % A round is one step of her agent loop (her task's model looked, tried or asked), or one thing a person said that
 % bears on it: the only places new input comes from. Her rules alone reach their end at once and learn nothing.
-% needs: classes qualities activity influence
+% needs: classes qualities activity influence agency
 catalog onto_pursuit 1.
-types (quality level sphere class aim left gain halt bent).
+types (quality level sphere class deed aim left gain halt bent).
 bwd after(left, left).          % one less
 bwd grants(aim, left).          % the budget such a pursuit starts with
 bwd bears(aim, left).           % the patience it starts with, and gets back with every round that brought something
@@ -40,6 +40,8 @@ pred felt(quality, level) : pursuit.                     % it is so for that per
 pred beyond(quality, level) : pursuit.                   % it reads so already: that way is beyond where she brings it
 pred supposed(class, quality, level) : pursuit.          % a reading: her model's judgement that it drives the quality there; no rule of hers, kept in the world with its source and its end
 pred judged(quality, level, class) : pursuit.            % the grade of an explanation: her model's judgement, no rule's
+pred guess(quality, level) : pursuit.                    % a cause of it rests on her model's judgement only, this beat
+pred guessed(deed, class) : pursuit.                     % an idea that would last, held back: it rests on a judgement only
 pred serves(quality, level, quality, level) : pursuit.   % the question (the first two) is pursued for the wish (the last two)
 
 stage act {
@@ -57,6 +59,11 @@ stage act {
   %% To get there I first have to know why the {P} is {M}: I look into that.
   raise_question [dyn] : raise(P, M, Q, L) * $pursuing(wish, Q, L) * budget_now(wish, Q, L, B) * after(B, C) * after(C, D) * after(D, E) * bears(question, R)
       -o pursuing(question, P, M) * budget_now(question, P, M, three) * patience_now(question, P, M, R) * budget_now(wish, Q, L, E) * serves(P, M, Q, L).
+  % ... and in any later beat, from the budget the world keeps: a wish her rules took up from a relative word
+  % (relative_read) has its question raised a beat after (claudia's pass, 2026-12-11: R5b, no question at all)
+  %% To get there I first have to know why the {P} is {M}: I look into that.
+  raise_question_later [dyn] : raise(P, M, Q, L) * $pursuing(wish, Q, L) * budget(wish, Q, L, B) * after(B, C) * after(C, D) * after(D, E) * bears(question, R)
+      -o pursuing(question, P, M) * budget_now(question, P, M, three) * patience_now(question, P, M, R) * budget_now(wish, Q, L, E) * serves(P, M, Q, L).
   % ── open words: a relative word is a direction; the level it means follows from what is read ──
   % (the world then says the level again as it is for them, and the wish for fair is taken up in the beat after: her
   % rules never rewrite a reading)
@@ -71,13 +78,15 @@ stage act {
   % ── open words: what her model supposes of an occurrence explains as a rule's knowledge does, and is graded ──
   %% {Q} is {L} here: a {C} is going on here, by my own judgement.
   supposed_local [dyn] : $why(Q, L) * at(C, here) * $supposed(C, Q, L)
-    -o cause(Q, L, C, here) * judged(Q, L, C) * want(oppose, Q, L, C, here) * want(draw, Q, L, C, here) * want(ease, Q, L, C, here).
+    -o cause(Q, L, C, here) * judged(Q, L, C) * guess(Q, L) * want(oppose, Q, L, C, here) * want(draw, Q, L, C, here) * want(ease, Q, L, C, here).
   %% {Q} is {L} here: a {C} is going on {S}, by my own judgement.
   supposed_far [dyn] : $why(Q, L) * at(C, S) * $supposed(C, Q, L) * carries(Q, S, here)
-    -o cause(Q, L, C, S) * judged(Q, L, C) * want(oppose, Q, L, C, S) * want(shut_out, Q, L, C, S) * want(ease, Q, L, C, S).
-  % (the bound on her model's credit, a judgement explains and may move a mild deed, never a lasting one, is her
-  % host's for now: it asks no person for a suggest of a beat that concluded judged. A rule here that spends agency's
-  % suggest does not wire: metisc overflows, 2026-12-11. Open: agency's own_doubted should read the grade.)
+    -o cause(Q, L, C, S) * judged(Q, L, C) * guess(Q, L) * want(oppose, Q, L, C, S) * want(shut_out, Q, L, C, S) * want(ease, Q, L, C, S).
+  % ── the bound on her model's credit: a judgement explains and may move a mild deed, never a lasting one ──
+  % (only an idea whose reason is the quality guessed: its because; bound by guess(Q, L), not by judged(Q, L, C): a
+  % class free of the rest grounded the rule over every class twice, 2.8 million events, metis-lang #3)
+  %% That would last, and it rests on my own judgement only: I do not ask for it; I say what I think.
+  not_on_a_guess [dyn] : suggest(D, K) * $because(K, Q, L) * $guess(Q, L) -o guessed(D, K).
   % ── a person was asked: the round is neither progress nor wasted ──
   %% I have asked, and wait for the answer.
   asked_a_person [dyn] : round(A, Q, L) * gained(A, Q, L, asked) -o awaits(A, Q, L).
