@@ -28,3 +28,30 @@ NINA_BENCH_RUNNER="$PWD/established/local/nina-runner" python3 -m unittest -v \
 ```
 
 The same command ending in just `test_agentic_reasoning` selects the full suite. Provider inference can incur cost. This suite is opt-in. It checks Nina’s task interface with the fixture’s tools and observations. Deployment-specific device bindings, semantic-world projection and Metis runtime execution require their own integration coverage.
+
+## Configuration 6: her ring (`nina/ring`)
+
+`runner.go` is configuration 1: a bare task runner with the fixture's one tool. `nina/ring` speaks the same JSON
+lines, but the task runs inside her ring. Her core opens on a catalog (the semantic world and her composed Metis
+rules). The task runner gets her own tools beside the household's: consider (what is said of the world, lifted to
+her rules), plan and explain. Her rules' verdict steers each turn (a pursuit's budget, its progress, a person asked).
+
+```sh
+(cd "$NINA_LIVE" && ./build.sh && go build -o "$BENCH_DIR/established/local/nina-ring" "$BENCH_DIR/nina/ring/main.go")
+NINA_BENCH_RUNNER="$PWD/established/local/nina-ring" NINA_BENCH_CATALOG="$NINA_LIVE/catalog" \
+  NINA_BENCH_ONTOLOGY="$NINA_NARRATIVES/ontology" METISC="$METIS_LANG/src/metisc" \
+  python3 -m unittest -v test_agentic_reasoning.NinaReasoning.test_air_a
+```
+
+The build needs the Metis runtime's headers, as nina-live's `build.sh` sets them (CGO_CFLAGS, CGO_LDFLAGS).
+
+Status (2026-12-11): it compiles against nina-live f785c65. It opens her core on the live catalog with the consider
+tool in place, checked up to the model call. No graded run yet: that needs a provider key and is opt-in, as above.
+
+Not yet in it, and marked as such:
+- The household's writes still go through its own `set` command, not through her home provider and the agency gate.
+  The fixture's devices have no roles in her map.
+- Her rules' own device acts (Device.Do) are written to stderr and never performed. A rule that acts on a device the
+  fixture lacks shows there, not as a pass.
+- `possible_outcomes` is still shown to the model. The suite's author advises hiding it in this configuration.
+
