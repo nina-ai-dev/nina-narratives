@@ -125,8 +125,8 @@ Open, and why it matters:
   advises a deed is a row of `provides.yaml` (`advice:`); when it fires her director is told `idea(D,K)`, her
   agency judges it, and she offers it once in the domain's own sentence with its verb. Every other advising rule
   of a domain still needs its row.
-- **Nothing checks that an end was reached.** After a yes and a deed, the end stands until it lapses; her rules
-  are asked again only when a sensor's level changes.
+- **An end is checked only by a sensor.** When the level a person wanted is read here, the end is closed and her
+  context says so. A quality nobody reads (light, noise, freshness) is never seen to be reached: its end lapses.
 
 ## Not built yet (the next steps, in order)
 
@@ -137,8 +137,9 @@ Open, and why it matters:
    rules ask for the reading `at(C, here)`; no rule makes it from `going(C)`, and no host gave it. The host gives
    it now for what her director holds as begun (`loopGoingRead`), and a newly begun occurrence beside another is
    told as `joined`. But every domain's bridge has `noted: {}`: no domain notes what it begins (the music's says
-   why: a done verb is no proof that music plays), so her director holds nothing as going. Until a domain's own
-   state tells it, only what a person says is going on reaches these rules.
+   why: a done verb is no proof that music plays), so her director holds nothing as going. A member's own state
+   tells it instead where it has a level for it (`provides.yaml`, `occurrences:`): today the air (a unit that
+   runs is airing going on). The music and the lights need such a level first.
 3. **Domains up.** What a domain's own rules conclude (a station failed, the air's advice) reaches the ontology
    only where a bridge has `reports:`/`noted:`. Every domain conclusion that is about the world should be an edge.
 4. **Deterministic lifts.** The forecast, the calendar and presence are read by code; their statements should be

@@ -106,3 +106,11 @@ plans:
 # member's verb that carries it out (nina-live core/loop.go, loopAdvice).
 advice:
   - {member: air, rule: cold_advice, deed: set, class: airing, verb: WINTER_ON}
+
+# What goes on, read from a member's levels as a quality's level is (carriers): a level atom of the member's that
+# holds means the occurrence goes on in that sphere. Her host gives it as the reading at(C,S) with every question,
+# beside what her director holds as begun and what a person said is going on, and tells joined when it begins beside
+# another (nina-live core/loop.go, loopGoingRead). Only a member with a level for its own state can say it: today
+# the air (a unit that runs); the music and the lights have none yet.
+occurrences:
+  - {class: airing, sphere: here, reads: {member: air, holds: {power: "on"}}}
