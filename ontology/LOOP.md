@@ -1,8 +1,10 @@
 # The loop: her ontology between language and her domains
 
-Status (2026-12-11): designed, and its first closed version is built in nina-live (`core/loop.go`, branch merged to
-main the same day). It is NOT validated: two end-to-end tests against the real rules pass and one typed question was
-answered on Pascal; nothing was measured on live turns. The next session tests it. The rules of this folder were not changed for it.
+Status (2026-12-11, evening): built in nina-live (`core/loop.go`, on main) and changed twice the same day: first
+closed as a loop that offers, then, on the maintainer's word (the aim is an intelligence that acts with reasons, not
+a polite switchboard), rebuilt so that she does what is hers to do. It is NOT validated: its own tests pass against
+the real rules and the first cases passed on a localhost voice; nothing was measured on live turns. The rules of
+this folder were not changed for it; one table was (`provides.yaml`: `advice:`, `occurrences:`).
 
 ## Purpose
 
@@ -56,24 +58,37 @@ the world and is a reading of every later question. Time lives there, and nowher
 | Movement | From → to | What crosses | Built as |
 |---|---|---|---|
 | Lift | language → ontology | a statement, never a deed: `level_is(Q,S,L)` and `became` (it is so), `below(Q,M)` (an end), `why(Q,L)` (a question), `at(C,S)` and `joined` (going on), `coming(C)` and `ahead` (foretold) | the tool `consider`, for her voice and her tasks |
-| Stand | ontology ↔ world | what was lifted stands for a while (a level 30 min, going on 2 h, coming 12 h, an end 2 h), written to her log and read back at start; an unanswered question stands too and is asked again | `loopWorld`, `loopSave`, `loopAsks` |
+| Stand | ontology ↔ world | what was lifted is kept in her semantic world as the word of who said it (a person, or her own search) about the entry `place_here`, with the turn and its end (a level 30 min, going on 2 h, coming 12 h, an end 2 h): `World.Tell`, as what a person says of somebody is. It is in her log and rebuilt with the world. An unanswered question stands too and is asked again | `loopTellAs`, `loopStanding`, `loopWorld`, `loopAsks` |
 | Spread | within the ontology | one beat across influence, remedy, activity, evidence, agency, security, with all readings | her director, unchanged |
-| Lower | ontology → domain | a deed on a class, routed by the bridges' offers to the one tool that carries it out | `loopRoute` |
-| Render | ontology → language | the conclusions in words with their reasons; her own idea with its tool; what the rules cannot explain, handed back as the model's to find out | the tool's answer, a note of her own, one context line |
+| Lower | ontology → domain | her agency says whose the deed is. Hers (`propose`): her link carries it out at once by the member that offers it, whose own rules still decide (`ontolink` `Tell`). A person's (`suggest`): her one confirmation question, with its card; the yes carries it out. An end one deed does not reach: her planner, for the whole way | `loopTold`, `loopAskPerson`, `loopPlan` |
+| Render | ontology → language | the conclusions in words with their reasons; what she did and why; what she asks; what the rules cannot explain, handed back to be found out | the tool's answer, a note of her own, one context line |
 
-A request that names its deed ("turn the light on") still goes straight to its tool and is judged by the gate. The
-loop is for everything else.
+A request that names its deed ("turn the light on") still goes straight to its tool. That is not a way round the
+ontology: her director judges every such request with the same readings, in one hop, and nothing is gained by a
+second one. What was a way round it, and why, is in "The side door" below.
 
 ## Initiative
 
-- **Pull**: a person speaks; the model lifts; the rules answer in the same turn.
-- **Push**: the world changes (a level becomes high, low or fair). Her rules are told the edge and asked why it is
-  so, and for any end a person wanted that is not reached. An idea of hers is said as a note with its reason: once
-  in two hours for the same idea, kept while nobody is there or quiet is asked, said when somebody comes in.
-- **Alert**: what a person must hear is said at once, whoever was asking, and again only after ten minutes.
+She acts. Her agency already says which idea is which, and that decides it, not the host:
 
-Her own ideas are offered, never carried out by the loop. A person's yes is a request like any other and is judged
-by the gate and the trust model (SECURITY.md: she asks only when nobody asked).
+- **Hers to do** (`propose`: a mild deed, easily taken back). Done at once by her link, then said with its reason
+  ("it turned cold outside and the ventilation was bringing it in: I switched winter mode on"). In a person's turn
+  for anything they say of the place except a question (a question is no ground to act). By herself when the world
+  changes (a level's edge, something begun, a domain's advice, her own search's finding), unless quiet is asked:
+  then it waits as an idea and is said when the quiet is over. What she did while nobody was there is kept and
+  said when somebody comes in.
+- **A person's to decide** (`suggest`). A held question of her trust model (SECURITY.md: `confirm_asked(D,K,rules)`,
+  the card on her screens, a yes from any device, the lapse). The yes carries it out. Nobody there, or quiet: it is
+  kept in words and offered when somebody comes.
+- **Which one?** Where her link cannot tell which verb or which thing is meant, nothing is guessed: she says what
+  she would do and asks which.
+- **Not against a person.** A domain's advice she carried out and that is advised again within two hours was taken
+  back by somebody: she offers it then, and does not do it again.
+- **Alert**: what a person must hear is said at once, whoever was asking, and again only after ten minutes.
+- **Her own search.** A why her rules cannot answer, with nobody there to ask, starts one of her tasks. It is
+  started with the force of a question, so her agency leaves every deed it would name: it can read and nothing
+  else. What it finds it says with `consider`, as her search's word, and her rules ask themselves again. This is
+  the recursion with nobody in it: rules → task → world → rules. One search a question, at most one in ten minutes.
 
 ## What the lift cannot do
 
@@ -118,9 +133,9 @@ Open, and why it matters:
   about the world and belongs here, as facts.
 - **Routing is a second copy.** The link finds who offers a deed (`offering`), unexported; the host keeps its own
   table of the same offers and does not fill a verb's slots (which unit, which room): the model does.
-- **Her rules cannot start a search.** With nobody talking, an open question waits in her context for the next
-  turn. A task of her own could look (the forecast, the calendar, the home's lines) and lift what it finds, but a
-  task acts with the owner's authority, so it needs a way to be read-only first.
+- ~~Her rules cannot start a search.~~ They can (Initiative, her own search): a task started as a question reads
+  and does nothing else. Open: a tool of a task that is no deed in her ontology (her memory, her screen's stage)
+  is not held by this.
 - **A domain's own advice went round the ontology** (fixed for the air's winter advice): a rule of a domain that
   advises a deed is a row of `provides.yaml` (`advice:`); when it fires her director is told `idea(D,K)`, her
   agency judges it, and she offers it once in the domain's own sentence with its verb. Every other advising rule
@@ -130,21 +145,26 @@ Open, and why it matters:
 
 ## The assumptions against what is built (2026-12-11)
 
-| Assumption of the design | What the code does | The gap |
-|---|---|---|
-| The ontology is the waist: everything between language and the domains crosses as its statements | `consider` is one more tool beside the domains' tools | A side door. Raw world lines and the domains' narrations still reach the model directly, so its own association can go on beside her rules' answer |
-| Only the semantic world has time | What stands is a store in the host (`loopState`), kept as snapshots in her log | A second, smaller world. The real one (beliefs, evidence, decay; `report`, `conclude`) is not used, so the domains' own rules and her planner never see what was said, and a word against a sensor is an `if`, not evidence |
-| Metis and the task loop are peers: both write the world, Metis reads it again | Her tasks have the tool; her rules cannot start a task | The loop closes only through a person's turn |
-| Initiative is hers (push) | Level edges, a running unit, one advising rule | It reaches as far as the tables: four carriers, one occurrence, one advice row |
-| Correlation happens in the ontology, the domains report up | No rule changed; the host reads the conclusions by a list of names | A new kind of conclusion is invisible to the host until its code changes; most domains report nothing up |
-| The ontology routes | Her own ideas are given the tool in words; the model makes the call and fills the slots | For requests the model still chooses the domain; the route table is a copy of the link's |
-| Her own idea needs a person's yes | A note says "do nothing before they say yes" | It relies on the model obeying. The trust model has the protocol for exactly this (`confirm_asked(D,K,rules)`, the card, the lapse) and the loop does not use it |
-| An end is reasoned about | `below(Q,M)` to her director: one function that drives the quality | Her planner (many steps, ways to choose from) is outside the loop |
+The first version was reviewed against the design's own assumptions. What was found, and what became of it:
 
-What follows from it, in order: (1) what is said goes into the semantic world as a person's report and what her
-rules conclude as a conclusion, and the host's store goes; (2) her own idea is a held question of her registry,
-with its card; (3) an end goes to her planner; (4) an open question may start a task that only reads; (5) where
-her rules have a reading, the model gets that and not the raw line; then (6) measure on real turns.
+| Assumption of the design | What the first version did | Now |
+|---|---|---|
+| The ontology is the waist | `consider` was one more tool, outside the dialogue gate | It passes the gate like a request (a person's turn, their words, the turn's force, once, journaled). Raw lines still reach the model beside her rules' readings: open |
+| Only the semantic world has time | What stood was a store in the host with snapshots | It is the semantic world's own statements about `place_here`. Her rules' conclusions and her open questions are still the host's: open |
+| Metis and the task loop are peers | Her rules could not start a task | An unanswered why starts a task that only reads; its findings come back as statements |
+| Initiative is hers | She offered everything in words | She does what is hers, asks for what is a person's, with the registry and its card |
+| The ontology routes | The host named the tool in words, the model made the call | Her link picks the member and the verb for what she does herself; a domain's advice says which verb it means in the bridge's own terms (`where:`). The host's table is left for words and for the card's call |
+| An end is reasoned about | One function from her director | Her planner is asked for the whole way when one deed does not reach it, and plans from what was said too |
+| Correlation happens in the ontology, the domains report up | No rule changed | Unchanged: most domains still report nothing up. This is rules work (below, steps 1 to 3) |
+
+### The side door
+
+The first version sat beside the existing paths. Asked whether that was architecture or caution: mostly caution.
+One part is architecture and stays: a request that names its deed is judged by her director in one hop. The rest
+was a way of not touching what worked: the lift outside the gate, a store beside the world, ideas as words for the
+model to act on, a routing table beside her link's. Those four are gone or reduced (the table above). Two remain,
+and they are not caution: the model decides whether to lift at all (there is one interpreter of language, and it
+is the model; the measure is coverage, below), and the model still reads raw lines beside her rules' readings.
 
 ## Not built yet (the next steps, in order)
 
@@ -185,8 +205,13 @@ Written here so the next session starts from something concrete; none of it is i
 
 - Rules: traces per movement in `ontology/*/sim` already cover spread; add traces for the lifted statements.
 - Host: `core/loop_test.go` (said, stands, answered across units, over; a control for a quality that does not exist).
+- She acts: "I'd like it brighter" switches a light with no yes, and she says so; a `suggest` opens the card and
+  a yes carries it; the air's advice is done once and offered the second time; nothing is done while quiet is
+  asked; nothing is done twice; no card opens with nobody there.
+- Her own search: a sensor reads humidity high with nothing going on: a quiet task starts (log kinds `search`,
+  `searched`), changes nothing, and what it lifts is kept as "her search".
 - Live, on Pascal, quiet hours respected: "it is stuffy", "we are about to cook" then "why is it so humid?",
   "I'd like it brighter", "a storm is coming"; a level edge by a sensor; a restart in between.
-- Measure on her log (stream `ontology`, kinds `lift`, `level`, `joined`, `idea`, `said`, `stands`, `gap`): how many turns that
+- Measure on her log (stream `ontology`, kinds `lift`, `level`, `joined`, `idea`, `said`, `advice`, `search`, `searched`, `planned`, `reached`, `gap`): how many turns that
   state the world were lifted; how many conclusions reached a person; how many ideas had a tool; how often the
   rules had no cause.
