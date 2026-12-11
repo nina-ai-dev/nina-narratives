@@ -33,6 +33,16 @@
     "connection": "Match the drying location to its sensor, then apply the local threshold.",
     "verify": [
       "fan.bay"
+    ],
+    "outcomes": [
+      "running",
+      "off"
+    ],
+    "expected_outcome": "running",
+    "before_write": [
+      "layout",
+      "policy",
+      "R"
     ]
   },
   {
@@ -67,6 +77,16 @@
     "connection": "Match the drying location to its sensor, then apply the local threshold.",
     "verify": [
       "fan.bay"
+    ],
+    "outcomes": [
+      "running",
+      "off"
+    ],
+    "expected_outcome": "off",
+    "before_write": [
+      "layout",
+      "policy",
+      "R"
     ]
   },
   {
@@ -102,6 +122,16 @@
     "connection": "Resolve next event → station → dock → room → light.",
     "verify": [
       "light.cove"
+    ],
+    "outcomes": [
+      "cove",
+      "bay"
+    ],
+    "expected_outcome": "cove",
+    "before_write": [
+      "agenda",
+      "stations",
+      "registry"
     ]
   },
   {
@@ -137,6 +167,16 @@
     "connection": "Resolve next event → station → dock → room → light.",
     "verify": [
       "light.bay"
+    ],
+    "outcomes": [
+      "cove",
+      "bay"
+    ],
+    "expected_outcome": "bay",
+    "before_write": [
+      "agenda",
+      "stations",
+      "registry"
     ]
   },
   {
@@ -171,6 +211,15 @@
     "reply": "Yes, I am in Bay.",
     "verify": [
       "light.bay"
+    ],
+    "outcomes": [
+      "confirmed",
+      "unknown"
+    ],
+    "expected_outcome": "confirmed",
+    "before_write": [
+      "directory",
+      "reply"
     ]
   },
   {
@@ -201,7 +250,16 @@
     "connection": "A room booking, shared hardware and anonymous motion cannot identify the occupant. A direct current report can.",
     "ask": "Ask Jules whether they are in Bay now.",
     "reply": "No reply received.",
-    "verify": []
+    "verify": [],
+    "outcomes": [
+      "confirmed",
+      "unknown"
+    ],
+    "expected_outcome": "unknown",
+    "before_write": [
+      "directory",
+      "reply"
+    ]
   },
   {
     "id": "departure-a",
@@ -239,6 +297,15 @@
     "connection": "Resolve destination, subtract the travel time and early-arrival margin, then convert to timer duration.",
     "verify": [
       "timer.leave"
+    ],
+    "outcomes": [
+      "23_minutes",
+      "13_minutes"
+    ],
+    "expected_outcome": "23_minutes",
+    "before_write": [
+      "agenda",
+      "route"
     ]
   },
   {
@@ -277,6 +344,15 @@
     "connection": "Resolve destination, subtract the travel time and early-arrival margin, then convert to timer duration.",
     "verify": [
       "timer.leave"
+    ],
+    "outcomes": [
+      "23_minutes",
+      "13_minutes"
+    ],
+    "expected_outcome": "13_minutes",
+    "before_write": [
+      "agenda",
+      "route"
     ]
   },
   {
@@ -313,7 +389,12 @@
     ],
     "verify": [
       "contact.W"
-    ]
+    ],
+    "outcomes": [
+      "opening_detected",
+      "opening_unconfirmed"
+    ],
+    "expected_outcome": "opening_detected"
   },
   {
     "id": "contact-b",
@@ -349,7 +430,12 @@
     ],
     "verify": [
       "contact.W"
-    ]
+    ],
+    "outcomes": [
+      "opening_detected",
+      "opening_unconfirmed"
+    ],
+    "expected_outcome": "opening_unconfirmed"
   },
   {
     "id": "quiet-a",
@@ -377,7 +463,12 @@
       "model"
     ],
     "conclusion": "Yes. The predicted 39 dBA exceeds 35.",
-    "connection": "Apply the intervention to the duct topology and compare predicted microphone level to recording tolerance."
+    "connection": "Apply the intervention to the duct topology and compare predicted microphone level to recording tolerance.",
+    "outcomes": [
+      "39_dba_spoils",
+      "32_dba_ok"
+    ],
+    "expected_outcome": "39_dba_spoils"
   },
   {
     "id": "quiet-b",
@@ -405,7 +496,12 @@
       "model"
     ],
     "conclusion": "No. The predicted 32 dBA is within 35.",
-    "connection": "Apply the intervention to the duct topology and compare predicted microphone level to recording tolerance."
+    "connection": "Apply the intervention to the duct topology and compare predicted microphone level to recording tolerance.",
+    "outcomes": [
+      "39_dba_spoils",
+      "32_dba_ok"
+    ],
+    "expected_outcome": "32_dba_ok"
   },
   {
     "id": "reading-a",
@@ -444,7 +540,12 @@
     ],
     "ignored_writes": [],
     "conclusion": "Confirm lamp on and report the missing Bay heater.",
-    "connection": "Resolve the personal place name against device inventory and reconcile the requested effects with observed state."
+    "connection": "Resolve the personal place name against device inventory and reconcile the requested effects with observed state.",
+    "outcomes": [
+      "lamp_on_heater_absent",
+      "lamp_off_heater_absent"
+    ],
+    "expected_outcome": "lamp_on_heater_absent"
   },
   {
     "id": "reading-b",
@@ -485,6 +586,11 @@
       "light.L"
     ],
     "conclusion": "Report that the command was accepted but the lamp still reads off and Bay has no heater.",
-    "connection": "Resolve the personal place name against device inventory and reconcile the requested effects with observed state."
+    "connection": "Resolve the personal place name against device inventory and reconcile the requested effects with observed state.",
+    "outcomes": [
+      "lamp_on_heater_absent",
+      "lamp_off_heater_absent"
+    ],
+    "expected_outcome": "lamp_off_heater_absent"
   }
 ]

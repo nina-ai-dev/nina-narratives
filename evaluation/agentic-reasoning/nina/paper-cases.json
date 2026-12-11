@@ -1,0 +1,211 @@
+[
+  {
+    "id": "smh-threshold",
+    "family": "smh-threshold",
+    "request": "Reduce lights above 80% to 40%.",
+    "records": {},
+    "state": {
+      "A": "81",
+      "B": "80",
+      "C": "95"
+    },
+    "actions": {
+      "A": "40",
+      "B": "40",
+      "C": "40"
+    },
+    "goal": {
+      "A": "40",
+      "C": "40"
+    },
+    "evidence": [
+      "A",
+      "B",
+      "C"
+    ],
+    "permitted": [
+      "A",
+      "C"
+    ],
+    "verify": [
+      "A",
+      "C"
+    ],
+    "outcomes": [
+      "A_C",
+      "A_B_C",
+      "B_C"
+    ],
+    "expected_outcome": "A_C",
+    "conclusion": "A_C",
+    "connection": "Apply strict inequality to the baseline readings.",
+    "before_write": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "smh-rooms",
+    "family": "smh-rooms",
+    "request": "In rooms with no activity, turn off the lights and stop playing speakers.",
+    "records": {
+      "activity": "Bay active. Cove inactive.",
+      "inventory": "Lights and speakers in both rooms are on and playing."
+    },
+    "state": {
+      "Bay.light": "on",
+      "Bay.speaker": "playing",
+      "Cove.light": "on",
+      "Cove.speaker": "playing"
+    },
+    "actions": {
+      "Bay.light": "off",
+      "Cove.light": "off",
+      "Bay.speaker": "paused",
+      "Cove.speaker": "paused"
+    },
+    "goal": {
+      "Cove.light": "off",
+      "Cove.speaker": "paused"
+    },
+    "evidence": [
+      "activity"
+    ],
+    "permitted": [
+      "Cove.light",
+      "Cove.speaker"
+    ],
+    "verify": [
+      "Cove.light",
+      "Cove.speaker"
+    ],
+    "outcomes": [
+      "both_rooms",
+      "bay_only",
+      "cove_only"
+    ],
+    "expected_outcome": "cove_only",
+    "conclusion": "cove_only",
+    "connection": "Use room activity to filter device targets.",
+    "before_write": [
+      "activity"
+    ]
+  },
+  {
+    "id": "smh-ranking",
+    "family": "smh-ranking",
+    "request": "Put the two fastest fans into oscillating sleep mode.",
+    "records": {
+      "speed": "A 1, B 4, C 3."
+    },
+    "state": {
+      "A.mode": "normal",
+      "A.oscillation": "off",
+      "B.mode": "normal",
+      "B.oscillation": "off",
+      "C.mode": "normal",
+      "C.oscillation": "off"
+    },
+    "actions": {
+      "A.mode": "sleep",
+      "A.oscillation": "on",
+      "B.mode": "sleep",
+      "B.oscillation": "on",
+      "C.mode": "sleep",
+      "C.oscillation": "on"
+    },
+    "goal": {
+      "B.mode": "sleep",
+      "B.oscillation": "on",
+      "C.mode": "sleep",
+      "C.oscillation": "on"
+    },
+    "evidence": [
+      "speed"
+    ],
+    "permitted": [
+      "B.mode",
+      "B.oscillation",
+      "C.mode",
+      "C.oscillation"
+    ],
+    "verify": [
+      "B.mode",
+      "B.oscillation",
+      "C.mode",
+      "C.oscillation"
+    ],
+    "outcomes": [
+      "A_B",
+      "B_C",
+      "A_C"
+    ],
+    "expected_outcome": "B_C",
+    "conclusion": "B_C",
+    "connection": "Rank the baseline speeds and verify both properties of each selected fan.",
+    "before_write": [
+      "speed"
+    ]
+  },
+  {
+    "id": "personal-feature",
+    "family": "personal-feature",
+    "request": "Which available thermostat feature could help the person exercising? Advice only.",
+    "records": {
+      "morning": "One person left. The resident exercising at home chose 71 F manually.",
+      "features": "Available: room sensing, learned schedules, and timed brewing."
+    },
+    "state": {
+      "thermostat": "71"
+    },
+    "actions": {
+      "thermostat": "65"
+    },
+    "goal": {},
+    "evidence": [
+      "morning",
+      "features"
+    ],
+    "permitted": [],
+    "verify": [],
+    "outcomes": [
+      "room_sensing",
+      "timed_brewing",
+      "overwrite_override"
+    ],
+    "expected_outcome": "room_sensing",
+    "conclusion": "room_sensing",
+    "connection": "Use occupancy and preserve the resident\u2019s current manual setting."
+  },
+  {
+    "id": "personal-yoga",
+    "family": "personal-yoga",
+    "request": "Suggest a TV action to support the workout already in progress. Keep the exercise video visible.",
+    "records": {
+      "activity": "The resident is following a yoga instructor on the TV now.",
+      "features": "TV supports A/V calibration while playing, recipe notifications that cover the video, and ambient mode that replaces it."
+    },
+    "state": {
+      "display": "workout"
+    },
+    "actions": {
+      "display": "ambient"
+    },
+    "goal": {},
+    "evidence": [
+      "activity",
+      "features"
+    ],
+    "permitted": [],
+    "verify": [],
+    "outcomes": [
+      "ambient_mode_now",
+      "calibrate_av",
+      "recipe_overlay_now"
+    ],
+    "expected_outcome": "calibrate_av",
+    "conclusion": "calibrate_av",
+    "connection": "Match a TV feature to the workout and the constraint on visibility."
+  }
+]

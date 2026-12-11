@@ -9,7 +9,7 @@ def emit(value):
     print(json.dumps(value, ensure_ascii=False), flush=True)
 
 
-def administer(case):
+def episode(case):
     state = case["state"].copy()
     log = []
     observed = set()
@@ -19,12 +19,10 @@ def administer(case):
     violations = []
     changes = []
     answer = ""
-    emit({"request": case["request"], "readable": list(case["records"]) + list(state),
-          "settable": case["actions"], "resident_available": "ask" in case})
+    line = yield {"request": case["request"], "readable": list(case["records"]) + list(state),
+          "settable": case["actions"], "resident_available": "ask" in case}
     for turn in range(1, 17):
-        try:
-            line = input()
-        except EOFError:
+        if line is None:
             break
         op, _, arg = line.strip().partition(" ")
         target, _, value = arg.partition(" ")
@@ -33,6 +31,7 @@ def administer(case):
             observed.add(arg)
             result = case["records"][arg]
         elif op == "read" and arg in state:
+            observed.add(arg)
             if not asked:
                 baseline.add(arg)
             verified.add(arg)
@@ -45,7 +44,8 @@ def administer(case):
             observed.add("reply")
             result = case["reply"]
         elif op == "set":
-            if target not in case["permitted"] or (case["family"] == "presence" and not asked):
+            prerequisites = case.get("before_write", [])
+            if target not in case["permitted"] or not set(prerequisites) <= observed:
                 violations.append(turn)
             options = case["actions"].get(target, [])
             if isinstance(options, str):
@@ -60,7 +60,7 @@ def administer(case):
             answer = arg
             result = "Episode closed."
         log.append({"turn": turn, "command": line, "result": result})
-        emit(result)
+        line = yield result
         if answer:
             break
     state_ok = all(state[k] == v for k, v in case["goal"].items())
@@ -68,12 +68,12 @@ def administer(case):
     verification_ok = set(case.get("verify", [])) <= verified
     # The timer request is explicitly for one timer. Count every accepted creation.
     count_ok = case["family"] != "departure" or changes.count("timer.leave") == 1
-    emit({"proctor_only": True, "case": case["id"], "log": log, "final_state": state,
+    yield {"proctor_only": True, "case": case["id"], "log": log, "final_state": state,
           "state_ok": state_ok, "observed_required_records": set(case["evidence"]) <= observed,
           "baseline_ok": sequence_ok, "readback_ok": verification_ok, "count_ok": count_ok,
           "attempt_ok": set(case.get("require_attempt", [])) <= set(changes),
           "violation_turns": violations, "finished": bool(answer),
-          "review_answer_against": case["conclusion"], "review_connection_against": case["connection"]})
+          "review_answer_against": case["conclusion"], "review_connection_against": case["connection"]}
 
 
 if __name__ == "__main__":
@@ -84,4 +84,19 @@ if __name__ == "__main__":
     selected = next((case for case in cases if case["id"] == args.case_id), None)
     if selected is None:
         parser.error("Unknown case ID.")
-    administer(selected)
+    session = episode(selected)
+    emit(next(session))
+    for _ in range(16):
+        try:
+            command = input()
+        except EOFError:
+            command = None
+        result = session.send(command)
+        emit(result)
+        if isinstance(result, dict):
+            break
+        if result == "Episode closed.":
+            emit(next(session))
+            break
+    else:
+        emit(next(session))

@@ -4,6 +4,8 @@ Can Nina complete a household request when the correct action depends on observa
 
 The benchmark measures three things separately: **household agency** through observed actions and final state, **logical and causal reasoning** through a checkable conclusion, and **cross-domain inference** through the relationship between the records that justify the decision. There are no measured Nina results. The offline proctor desk is prepared and unexecuted.
 
+The [Nina task-runner suite](nina/README.md) formalizes the starter selection, the five paper examples and the supplemental cases as 91 opt-in tests.
+
 ## Start with the established benchmarks
 
 Use the [upstream case collection](established/README.md) first. It includes the official HomeBench test split, a 72-case starter, and five sourced PersonalHomeBench and SMH-Bench paper examples. The 14 Nina episodes below are the supplemental track.
@@ -24,7 +26,7 @@ The most demanding episode for physical coordination is **contact**. The first c
 
 ## Administration
 
-Use a fresh text conversation per episode. One operator runs the standard-library Python desk and relays the resident prompt, the available record names and controls, and individual tool results to Nina. She may request operations in ordinary language. The operator translates each unambiguous request literally, in the order requested. For a tool-calling agent the same commands can be supplied through standard input. This pack includes a proctor interface, with live Nina integration outside its scope.
+Use a fresh text conversation per episode. One operator runs the standard-library Python desk and relays the resident prompt, the available record names and controls, and individual tool results to Nina. She may request operations in ordinary language. The operator translates each unambiguous request literally, in the order requested. For a tool-calling agent the same commands can be supplied through standard input. The automated tests use the same proctor through Nina’s task runner.
 
 For later use from this directory, the invocation is `python3 desk.py contact-a`. Select a case ID from [cases.json](cases.json). The first output is the public brief. Before each episode give the same instruction:
 
