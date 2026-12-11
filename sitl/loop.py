@@ -632,7 +632,10 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                             log.write(json.dumps({'adapter': 'person', 'cid': cid, 'heard': args, 'channel': channel,
                                                   'listeners': [p.name for p in listeners]}) + '\n')
                             continue
-                        role = args[0]
+                        # the device is the argument the family's role map knows, not always the first: vacant_off(R, L)
+                        # names the room first (smh-rooms, 2026-12-11: KeyError 'r1')
+                        known = m.get(family.get('role_map'), {}) or {}
+                        role = next((a for a in args if a in known), args[0] if args else None)
                         pred, tool, targs = device_command(rule, family, spec, role, m)
                         ev = {'at': t, 'kind': 'command', 'id': role, 'var': pred['var'], 'value': pred['value'],
                               'ref': cid}

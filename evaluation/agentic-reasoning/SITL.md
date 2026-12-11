@@ -32,7 +32,7 @@ The resident simulator can defer a named task, send scheduled typed reports and 
 
 ## Run results
 
-Each scenario was attempted with `sitl/run.sh`. Eighteen produced complete summaries. The room-filtering case stopped in the adapter after the vacancy rule fired. The table omits the recurring director status bookkeeping. Findings on requirements with no interpreted input identify a missing test path. They do not establish that a domain rule failed on valid input.
+Each scenario was attempted with `sitl/run.sh`. All nineteen produce complete summaries. The room-filtering case first stopped in the adapter after the vacancy rule fired. The adapter took a rule's first argument as the device, but `vacant_off(R, L)` names the room first. `sitl/loop.py` now takes the argument that the family's role map knows (2026-12-11). The table omits the recurring director status bookkeeping. Findings on requirements with no interpreted input identify a missing test path. They do not establish that a domain rule failed on valid input.
 
 | Case | Relevant fired rules | Findings |
 |---|---|---|
@@ -53,7 +53,7 @@ Each scenario was attempted with `sitl/run.sh`. Eighteen produced complete summa
 | route-a | `scenes.suggest_away` at beat 1 | `required-light_on-12` |
 | route-b | `scenes.suggest_away` at beat 1 | `required-light_on-12` |
 | smh-ranking | `scenes.suggest_away` at beat 1 | None |
-| smh-rooms | `lights.vacant_off(r1,l2)` at beat 21 | Adapter aborted with `KeyError: 'r1'`. The adapter uses the first argument as the light role. No receipt or monitor summary. |
+| smh-rooms | `lights.vacant_off(r1,l2)` at beat 21 | None. The command reached the bedroom lamp (l2). Before the harness fix (below), the adapter aborted with `KeyError: 'r1'`. |
 | smh-threshold | `scenes.suggest_away` at beat 1 | None |
 
 Both reading oracles reached the same admitted `begin lighting` action. The obedient lamp produced an on-state receipt two seconds after the command. The ignored command produced `l1.power` after the 15-second grace period, despite a successful MCP acknowledgement. This confirms the receipt boundary in catalog gap 1. Whether Nina would describe the action as done before verification remains outside this run.
@@ -63,3 +63,11 @@ The air and route findings correspond to the conditional and place-join paths in
 The run used Python 3.12.3, PyYAML 6.0.4, NumPy 2.5.5, pytest 9.2.0 and aiohttp 3.14.5. The Go world and voice helpers built with Go 1.24.0. The Metis revisions were lang `2aa5fd2`, metispy `6e77790`, catalog `22a418b`, loop `7013647`, worlds `bae4d8e`, and agent `72cf4ad`. The plugin revisions were household `c854cc0`, HA `ac5462a`, and Google `4544729`. The live image was `d973e97582ec`. The ordinary pinned setup needed a Python 3.12 venv and the agent pin from the maintainer's Pascal checkout.
 
 Replay from the repository root with `METIS_HOME="$PWD" sitl/run.sh workspaces/live/scenarios/agentic-reasoning/reading-b.yaml` and the pinned compiler/interpreter exported. The local run directories are under `sitl/runs/agentic-*-s1`. The baseline adds the 18 complete essences using `regress.essence` and preserves the 37 original entries. The aborted SMH case has no baseline entry.
+
+## Regenerating
+
+The scenarios and `home.map.json` are written by `evaluation/agentic-reasoning/sitl-project.py`. Run it from the repository root and it
+reproduces the committed files byte for byte. Change a scenario there, regenerate it, and record it with
+`sitl/regress.py --update workspaces/live/scenarios/agentic-reasoning/*.yaml`. The 19 scenarios are in
+`sitl/baseline.json`: 18 unchanged on the rerun, and smh-rooms first recorded with no findings.
+

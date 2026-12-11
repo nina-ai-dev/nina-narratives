@@ -878,6 +878,33 @@
   "findings": [],
   "world_hash": "b2bf4cdef70a19fa90a69dbc"
  },
+ "workspaces/live/scenarios/agentic-reasoning/smh-rooms.yaml": {
+  "acts": [
+   [
+    21,
+    "lights",
+    "vacant_off",
+    [
+     "r1",
+     "l2"
+    ]
+   ]
+  ],
+  "commands": [
+   [
+    21,
+    "lights",
+    "vacant_off",
+    [
+     "r1",
+     "l2"
+    ]
+   ]
+  ],
+  "expect": [],
+  "findings": [],
+  "world_hash": "5a0a96e36df2d0d4c819691d"
+ },
  "workspaces/live/scenarios/agentic-reasoning/smh-threshold.yaml": {
   "acts": [],
   "commands": [],
