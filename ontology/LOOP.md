@@ -121,9 +121,10 @@ Open, and why it matters:
 - **Her rules cannot start a search.** With nobody talking, an open question waits in her context for the next
   turn. A task of her own could look (the forecast, the calendar, the home's lines) and lift what it finds, but a
   task acts with the owner's authority, so it needs a way to be read-only first.
-- **A domain's own advice goes round the ontology.** The air's "it is cold outside, winter mode?" is a rule of the
-  air domain said by its own narration. It should be an `idea` told to her director (a bridge row: which rule
-  advises which verb), judged and offered like any other, and said once.
+- **A domain's own advice went round the ontology** (fixed for the air's winter advice): a rule of a domain that
+  advises a deed is a row of `provides.yaml` (`advice:`); when it fires her director is told `idea(D,K)`, her
+  agency judges it, and she offers it once in the domain's own sentence with its verb. Every other advising rule
+  of a domain still needs its row.
 - **Nothing checks that an end was reached.** After a yes and a deed, the end stands until it lapses; her rules
   are asked again only when a sensor's level changes.
 
