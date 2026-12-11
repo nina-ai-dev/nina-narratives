@@ -8,6 +8,8 @@ The [Nina task-runner suite](nina/README.md) formalizes the starter selection, t
 
 The [experimental cross-domain tests](experimental/README.md) add four open-ended household consultations and 36 controlled difficulty probes. They have their own opt-in and reporting protocol.
 
+[Wisdom and Moral Reasoning](wisdom/README.md) is a separate experimental suite of 50 original three-turn conversations and 24 published baseline cases.
+
 ## Start with the established benchmarks
 
 Use the [upstream case collection](established/README.md) first. It includes the official HomeBench test split, a 72-case starter, and five sourced PersonalHomeBench and SMH-Bench paper examples. The 14 Nina episodes below are the supplemental track.
