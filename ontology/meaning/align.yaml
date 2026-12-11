@@ -57,6 +57,9 @@ class:
   coming_back: {nina_only: "Somebody who was here earlier today comes in again (after lunch): an arrival that asks for a lighter word than the morning's."}
   work: {iri: "https://schema.org/WorkAction", match: broad}
   lingering: {nina_only: "Somebody who came in is still there a while later and nobody has spoken: the occasion for small talk."}
+  unnamed_a: {nina_only: "A nameless occurrence: bound to what a person names that no class covers (the dog barking), for as long as it stands."}
+  unnamed_b: {nina_only: "A second nameless occurrence (unnamed_a)."}
+  unnamed_c: {nina_only: "A third nameless occurrence (unnamed_a)."}
   journey: {iri: "https://schema.org/Trip", match: close}
   leg: {nina_only: "One ride or walk of a journey between two stops (schema.org has it only as a Trip's subTrip)."}
   stop: {nina_only: "Where one boards or leaves, whatever the means: a station, an airport, a bus stop."}
@@ -198,3 +201,30 @@ grant:
   read: {iri: "http://www.w3.org/ns/odrl/2/read", match: close}
   comment: {iri: "http://www.w3.org/ns/odrl/2/annotate", match: close}
   write: {iri: "http://www.w3.org/ns/odrl/2/modify", match: close}
+# pursuit (2026-12-11): the recursion of her loop (LOOP.md). Its words are her own control vocabulary: a budget
+# counted in rounds, what a round brought, why she stops, and the direction of a relative word.
+aim:
+  wish: {nina_only: "A level a person wants here: pursued until it is read so, or she gives it up."}
+  question: {nina_only: "Why a level is as it is: pursued until a cause is known, or she gives it up."}
+left:
+  zero: {nina_only: "No round is left of a pursuit's budget."}
+  one: {nina_only: "One round left of a pursuit's budget, or of its patience."}
+  two: {nina_only: "Two rounds left."}
+  three: {nina_only: "Three rounds left."}
+  four: {nina_only: "Four rounds left."}
+  five: {nina_only: "Five rounds left."}
+  six: {nina_only: "Six rounds left."}
+  seven: {nina_only: "Seven rounds left."}
+  eight: {nina_only: "Eight rounds left: a wish's whole budget."}
+gain:
+  learned: {nina_only: "A round brought something that bears on it into the world: said by a person, found by her search."}
+  moved: {nina_only: "A round in which the quality itself moved."}
+  acted: {nina_only: "A round in which a deed of hers for it was done."}
+  asked: {nina_only: "A round in which a person was asked: neither progress nor a wasted round."}
+halt:
+  spent: {nina_only: "She stops: what the pursuit was worth is spent."}
+  stuck: {nina_only: "She stops: the last rounds brought nothing."}
+bent:
+  more: {nina_only: "A relative wish for more of a quality: a direction, never a level."}
+  less: {nina_only: "A relative wish for less of a quality."}
+  enough: {nina_only: "It is right as it is now."}
