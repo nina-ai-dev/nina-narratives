@@ -82,8 +82,9 @@ those readings are not in its vocabulary, which is read from this folder (the qu
 `qualities/facts.llp`, the occurrences of `classes/facts.llp`). So a model that lifts wrongly can make her more
 careful or make her offer something useless; it cannot open a deed.
 
-A person's word about a level stands before a sensor's for the same quality and place while it stands. That is a
-choice: the person is in the room. A contradiction between the two is the model's to report (`surprised`).
+What is said can add a trouble and never take a read one away: a person's word about a level stands in the place
+of a sensor's fair or unknown reading, and is refused against a read high or low (the answer says the home reads
+otherwise; the contradiction is the model's to say).
 
 ## What the unexplained does
 
@@ -96,13 +97,19 @@ question drives the model's search, and the search's result is a statement again
 1. **The rules' gaps the loop will show.** With the loop closed, a missing correlation is one fact or one rule
    here, not a prompt. Known: a function that draws from a sphere whose level turned bad (the ventilation and the
    cold outside: today a rule inside the air domain); an occurrence said to go on is not `going` to activity.
-2. **Domains up.** What a domain's own rules conclude (a station failed, the air's advice) reaches the ontology
+2. **Nobody says what goes on (found 2026-12-11, the root of "no cross-domain conclusion").** The influence
+   rules ask for the reading `at(C, here)`; no rule makes it from `going(C)`, and no host gave it. The host gives
+   it now for what her director holds as begun (`loopGoingRead`), and a newly begun occurrence beside another is
+   told as `joined`. But every domain's bridge has `noted: {}`: no domain notes what it begins (the music's says
+   why: a done verb is no proof that music plays), so her director holds nothing as going. Until a domain's own
+   state tells it, only what a person says is going on reaches these rules.
+3. **Domains up.** What a domain's own rules conclude (a station failed, the air's advice) reaches the ontology
    only where a bridge has `reports:`/`noted:`. Every domain conclusion that is about the world should be an edge.
-3. **Deterministic lifts.** The forecast, the calendar and presence are read by code; their statements should be
+4. **Deterministic lifts.** The forecast, the calendar and presence are read by code; their statements should be
    lifted by a table in `provides.yaml` (as levels are), not by the model remembering to.
-4. **Requests by deed.** A request could name the deed and the class and be routed by the same offers, so the
+5. **Requests by deed.** A request could name the deed and the class and be routed by the same offers, so the
    model never chooses a domain. Today only her own ideas are routed.
-5. **The director's memory.** What stands is kept by the host. A cause or a risk that lasts should be a fact of
+6. **The director's memory.** What stands is kept by the host. A cause or a risk that lasts should be a fact of
    the rules, with its own end, so that they can reason about how long.
 
 ## Candidates for step 1 (NOT validated: not compiled, no trace, no generated case)
