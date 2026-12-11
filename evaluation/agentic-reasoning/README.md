@@ -4,6 +4,10 @@ Can Nina complete a household request when the correct action depends on observa
 
 The benchmark measures three things separately: **household agency** through observed actions and final state, **logical and causal reasoning** through a checkable conclusion, and **cross-domain inference** through the relationship between the records that justify the decision. There are no measured Nina results. The offline proctor desk is prepared and unexecuted.
 
+## Start with the established benchmarks
+
+Use the [upstream case collection](established/README.md) first. It includes the official HomeBench test split, a 72-case starter, and five sourced PersonalHomeBench and SMH-Bench paper examples. The 14 Nina episodes below are the supplemental track.
+
 ## What Nina is asked to do
 
 | Pair | Resident’s goal | Decisive difference | Evidence of success |
