@@ -1,0 +1,4 @@
+gained(wish,humidity,fair,acted) 1
+given_up(wish,humidity,fair,spent) 1
+level_is(humidity,here,high) 1
+patience(wish,humidity,fair,two) 1

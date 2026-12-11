@@ -1,0 +1,5 @@
+% a wish said while it is not so: taken up, with its budget and its patience
+assert level_is(humidity,here,high)
+assert pursue(wish,humidity,fair)
+run 40
+state

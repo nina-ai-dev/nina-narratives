@@ -1,0 +1,9 @@
+% progress: a round that brought something costs one of the budget and gives the patience back whole
+assert pursuing(question,humidity,high)
+assert budget(question,humidity,high,three)
+assert patience(question,humidity,high,one)
+assert level_is(humidity,here,high)
+assert gained(question,humidity,high,learned)
+assert round(question,humidity,high)
+run 40
+state

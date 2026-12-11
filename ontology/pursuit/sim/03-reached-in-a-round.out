@@ -1,0 +1,5 @@
+brought(wish,humidity,fair) 1
+budget(wish,humidity,fair,three) 1
+level_is(humidity,here,fair) 1
+patience(wish,humidity,fair,one) 1
+satisfied(wish,humidity,fair) 1

@@ -1,0 +1,62 @@
+% ontology/pursuit: the recursion of her loop (LOOP.md), with its base case, its budget and its progress rule.
+% A person's wish or a question is taken up and pursued round after round: her model chooses how (what to read, what
+% to try, what to ask), her rules say after each round whether it goes on. The base case is the first input
+% satisfied, and it is read, not judged: the level wanted is the level here; a cause is known. Short of it there are
+% two stops: the budget is spent (every round costs one), or patience is (every round that brought nothing costs
+% one, and a round that brought something gives it back).
+% Her director keeps nothing from beat to beat, so a pursuit's state is the semantic world's: each round the host
+% gives what stands as readings (pursuing, budget, patience) and what the round brought (gained), and keeps what her
+% rules conclude (budget_now, patience_now; satisfied or given_up end it). One round, one verdict: the round is a
+% linear token, and only one rule can take it.
+% NOT composed into ontology.llp yet, and her host does not use it yet: written and traced on its own (sim/).
+% needs: classes qualities activity influence
+catalog onto_pursuit 1.
+types (quality level sphere class aim left gain reason).
+bwd after(left, left).          % one less
+bwd grants(aim, left).          % the budget such a pursuit starts with
+bwd bears(aim, left).           % the patience it starts with, and gets back with every round that brought something
+
+namespace pursuit produce (dyn).
+pred pursue(aim, quality, level) : pursuit.          % an edge: the first input (a wish said, a question asked)
+pred pursuing(aim, quality, level) : pursuit.        % a reading: it is open (and a conclusion, when it is taken up)
+pred budget(aim, quality, level, left) : pursuit.    % a reading: the rounds it has left before this one
+pred patience(aim, quality, level, left) : pursuit.  % a reading: the rounds it may still go without anything new
+pred round(aim, quality, level) : pursuit.           % an edge: one round of her loop for it is over
+pred gained(aim, quality, level, gain) : pursuit.    % an edge: what that round brought (none: nothing)
+pred brought(aim, quality, level) : pursuit.         % the round, seen to have brought something
+pred satisfied(aim, quality, level) : pursuit.       % the base case: it is so
+pred go_on(aim, quality, level) : pursuit.           % another round
+pred budget_now(aim, quality, level, left) : pursuit.    % what is left after this round (the host keeps it)
+pred patience_now(aim, quality, level, left) : pursuit.  % ... and of its patience
+pred given_up(aim, quality, level, reason) : pursuit.    % she stops, and says what she knows
+
+stage act {
+  %% I take it up.
+  take_up [dyn] : pursue(A, Q, L) * grants(A, B) * bears(A, P)
+      -o pursuing(A, Q, L) * budget_now(A, Q, L, B) * patience_now(A, Q, L, P).
+  % ── the base case: the first input is satisfied ──
+  %% It is as you wanted: the {Q} is {L} here.
+  reached [dyn] : pursuing(wish, Q, L) * $level_is(Q, here, L) -o satisfied(wish, Q, L).
+  %% I know now why the {Q} is {L} here.
+  explained [dyn] : pursuing(question, Q, L) * $cause(Q, L, C, S) -o satisfied(question, Q, L).
+  %% I know now why the {Q} is {L} here: it comes in from {S}.
+  explained_far [dyn] : pursuing(question, Q, L) * $carried(Q, L, S) -o satisfied(question, Q, L).
+  % ── a round that brought something is seen as such while there is budget for another ──
+  %% That round brought something for the {Q}.
+  saw [dyn] : round(A, Q, L) * gained(A, Q, L, G) * $budget(A, Q, L, B) * after(B, C) -o brought(A, Q, L).
+}
+
+% What follows is said only when the base case was not: the pursuit is still open at the end of the beat.
+% ── the progress rule ──
+%% That brought something: I go on.
+qui progress [dyn] : act * $pursuing(A, Q, L) * brought(A, Q, L) * budget(A, Q, L, B) * after(B, C) * bears(A, P)
+    -o act * go_on(A, Q, L) * budget_now(A, Q, L, C) * patience_now(A, Q, L, P).
+%% That brought nothing new: I try another way.
+qui no_progress [dyn] : act * $pursuing(A, Q, L) * round(A, Q, L) * budget(A, Q, L, B) * after(B, C) * patience(A, Q, L, P) * after(P, R)
+    -o act * go_on(A, Q, L) * budget_now(A, Q, L, C) * patience_now(A, Q, L, R).
+% ── the two stops short of the base case ──
+%% I am not getting further with the {Q}: I stop here, and say what I know.
+qui stuck [dyn] : act * pursuing(A, Q, L) * round(A, Q, L) * budget(A, Q, L, B) * after(B, C) * patience(A, Q, L, zero)
+    -o act * given_up(A, Q, L, stuck).
+%% I have spent what this was worth on the {Q}: I stop here, and say what I know.
+qui spent [dyn] : act * pursuing(A, Q, L) * round(A, Q, L) * budget(A, Q, L, zero) -o act * given_up(A, Q, L, spent).

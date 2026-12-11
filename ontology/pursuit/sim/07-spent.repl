@@ -1,0 +1,9 @@
+% the budget is spent: she stops, even after a round that brought something
+assert pursuing(wish,humidity,fair)
+assert budget(wish,humidity,fair,zero)
+assert patience(wish,humidity,fair,two)
+assert level_is(humidity,here,high)
+assert gained(wish,humidity,fair,acted)
+assert round(wish,humidity,fair)
+run 40
+state

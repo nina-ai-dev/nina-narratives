@@ -1,0 +1,5 @@
+budget_now(question,humidity,high,two) 1
+go_on(question,humidity,high) 1
+level_is(humidity,here,high) 1
+patience_now(question,humidity,high,zero) 1
+pursuing(question,humidity,high) 1

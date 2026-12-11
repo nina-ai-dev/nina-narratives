@@ -1,0 +1,5 @@
+% the base case at once: what is wanted is read here already
+assert level_is(light,here,high)
+assert pursue(wish,light,high)
+run 40
+state

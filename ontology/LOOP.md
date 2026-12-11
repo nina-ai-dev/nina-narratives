@@ -166,6 +166,102 @@ model to act on, a routing table beside her link's. Those four are gone or reduc
 and they are not caution: the model decides whether to lift at all (there is one interpreter of language, and it
 is the model; the measure is coverage, below), and the model still reads raw lines beside her rules' readings.
 
+## The recursion: a pursuit (`ontology/pursuit`)
+
+Status: the rules are written and traced on their own (metispy 0.2.0 at 9380255, `ontology/pysim.py
+ontology/pursuit/sim`: 8 traces, 3 seeds each, one result each). They are NOT composed into `ontology.llp`, and her
+host does not use them yet: today her loop still stops on the host's timers.
+
+Her model is a specialist with a second reasoner beside it, and its judgement gets credit: it chooses **how** (what
+to read, whom to ask, what to try, which way of a plan). Her rules keep **whether**: is the first input satisfied,
+does it go on, is it over. A wish or a question is the first input of a recursion, and the base case is that input
+satisfied. It is read, not judged: the level wanted is the level here; a cause is known.
+
+```
+first input (a wish, a question)
+      │ take_up: its budget and its patience (facts: grants, bears)
+      ▼
+   ┌─ a round ───────────────────────────────────────────────┐
+   │ her model chooses how: read · ask · try · plan           │
+   │ what it brought: learned · moved · acted · (nothing)     │
+   └──────────────────────────────────────────────────────────┘
+      │ her rules: one verdict a round (the round is a linear token)
+      ├─ satisfied   the first input is so                    → stop, and tell
+      ├─ go on       it brought something: budget −1, patience whole again
+      ├─ go on       it brought nothing:   budget −1, patience −1
+      ├─ stuck       patience spent                           → stop, say what is known, ask
+      └─ spent       budget spent                             → stop, say what is known
+```
+
+| Rule | When | Concludes | Trace |
+|---|---|---|---|
+| `take_up` | `pursue(A,Q,L)` | `pursuing`, `budget_now`, `patience_now` | 01 |
+| `reached` | a wish, and `level_is(Q,here,L)` | `satisfied` | 02, 03 |
+| `explained`, `explained_far` | a question, and influence concluded `cause` or `carried` in the same beat | `satisfied` | 08 |
+| `saw`, then `progress` | a round with `gained(..)`, budget left | `go_on`, budget one less, patience as `bears` gives it | 04 |
+| `no_progress` | a round with nothing gained | `go_on`, budget and patience one less | 05 |
+| `stuck` | a round with nothing gained, patience zero | `given_up(.., stuck)` | 06 |
+| `spent` | a round, budget zero | `given_up(.., spent)` | 07 |
+
+- **The budget** is a count of rounds given when a pursuit is taken up (a wish six, a question four) and handed on
+  from round to round one less. Nothing gives it back. It is a fact of the ontology, not a constant of the host.
+- **The progress rule**: a round brought something when something that bears on it was learned (said by a person,
+  found by her search), the quality itself moved, or a deed for it was done and seen done. Such a round gives the
+  patience back whole. A round that brought nothing costs one of the patience (two), so she tries another way once
+  and then stops with what she knows, well before the budget is gone.
+- **The base case wins.** It is tried first (the stage's rules); progress and the stops are said only when the
+  pursuit is still open at the end of the beat (`qui`). So a round that reached the end says nothing else.
+- **State is the semantic world's.** Her director keeps nothing between beats, so each round her host gives what
+  stands as readings (`pursuing`, `budget`, `patience`) and keeps what her rules conclude.
+
+What her host has to do to use it (not built): tell `pursue` when a wish or a question is lifted; keep the three
+readings in the semantic world beside what was said; after each round (a lift that bears on it, an edge of its
+quality, a deed done for it, a search finished) tell `round` with what it brought; on `go_on` let the round after
+it start (in a person's turn: the model's next step; with nobody there: her own search, which then needs no timer
+of its own); on `satisfied` or `given_up` close it and say so. Then the host's own stops go (one search a question,
+ten minutes between searches, the half hour a question stands).
+
+Next rules, not written: a question raised inside a wish as a pursuit of its own, paid from the wish's budget (so
+the whole tree is bounded by the first input's grant) and counted as `learned` for it when it ends; a request with
+several steps (a plan's way) as a third aim; a cost that is not one for every round (a deed that disturbs costs
+more than a look).
+
+## Open words, closed ports
+
+Language is open; a logic's types and predicates are closed. Today's port is narrow: six qualities at three levels
+in three spheres, and a list of occurrences. "A bit brighter" is squeezed into "light high", and "the dog is
+barking" has no word at all. What can be done, from the cheapest:
+
+1. **Words ride along.** Her rules reason on the class; the person's own word is kept beside the statement in the
+   semantic world and used when she speaks. "The sourdough is proofing" is `cooking` to her rules and "the
+   sourdough" in her answer. She reasons coarsely and speaks precisely. No rule changes.
+2. **Relative ports.** Most of what is said at home is comparative: brighter, a bit warmer, too loud, enough.
+   Edges `more(Q)`, `less(Q)`, `enough(Q)` beside the absolute levels, with the number kept in the semantic world
+   and the person's aim moved by a step. Three predicates remove the worst squeeze.
+3. **A few more families.** Qualities are one family of readings. State (open, shut, on, off, locked, full,
+   empty), whereabouts (who or what is where), time (when, until, every) and amount cover most of the rest. Each
+   is small and closed; what fills it is open (1).
+4. **Nameless members.** A closed type cannot take a new name, but it can hold members without one: `thing_1` to
+   `thing_n` under `occurrence`. An unknown thing ("the dog barking") is bound by her host to a free one for as
+   long as it stands, as `person_here` stands for whoever is speaking. Her rules reason about the member; its
+   words stay with the statement.
+5. **Supposed facts: the model's judgement, bounded.** Of a nameless member her rules know nothing (no `pushes`,
+   `minds`, `eases`). Her model does: barking makes noise. It may say so as a supposition, kept in the semantic
+   world with its source and its end: `supposed_pushes(thing_1, noise, high)`. Her rules take a supposed fact as a
+   fact for explaining and for a mild deed of hers, and never for a lasting deed or a held one. The model widens
+   what she can reason about; the linear rules still say what may be done.
+6. **Grades.** Every statement and conclusion carries what it rests on: read, told (by whom, when), inferred (by
+   which rule), judged (her model's supposition), unknown. Her answer says which, so she is sure where she may be.
+7. **Growth, with a person's approval.** Each binding of a nameless member, each supposed fact and each gap is a
+   record with its sentence. A supposition that comes back and is never contradicted is a candidate row and class
+   for the metis-loop gates (compiled, traced, generated cases), then for a person to approve. The vocabulary
+   grows where this home actually talks.
+
+Order: 2 and 1 first (cheap, and they take away most of the daily squeeze); then 4 and 5 together, which are the
+answer to the impedance itself; 6 with them; 7 after. Limits to know: the nameless members are a fixed pool; a
+wrong supposition gives a wrong explanation (bounded by its grade and its end); the types stay closed, so this is
+not open-world reasoning, it is a wider port into a closed one.
+
 ## Not built yet (the next steps, in order)
 
 1. **The rules' gaps the loop will show.** With the loop closed, a missing correlation is one fact or one rule

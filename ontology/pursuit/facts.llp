@@ -1,0 +1,18 @@
+catalog onto_pursuit_facts 1.
+% What she pursues until it is so: a wish (a quality wanted at a level here), a question (why a quality is at a level
+% here). Each is the first input of a recursion: her loop goes round (ask her rules, act or find out, look again)
+% until that input is satisfied, or she stops for one of two reasons and says what she knows.
+type aim {wish question}.
+% What is left of a pursuit's budget, or of its patience, counted down a round at a time.
+type left {zero one two three four five six}.
+% What a round brought: something was learned that bears on it (said by a person, found by her own search), the
+% quality itself moved, or a deed for it was done and seen done.
+type gain {learned moved acted}.
+% Why she stops short of the base case: the budget is spent, or round after round brought nothing (stuck).
+type reason {spent stuck}.
+
+after(six, five). after(five, four). after(four, three). after(three, two). after(two, one). after(one, zero).
+% The budget a pursuit is given when it is taken up, in rounds. A wish is worth more than a question.
+grants(wish, six). grants(question, four).
+% Its patience: the rounds in a row that may bring nothing. A round that brings something gives it back whole.
+bears(wish, two). bears(question, two).

@@ -1,0 +1,15 @@
+% The pursuit domain alone, with only what it needs. Load it with `metis ontology/pursuit/sim/world.llp`, or run the
+% trace scripts beside it (ontology/pysim.py pursuit/sim).
+catalog onto_pursuit_sim 1.
+layers (dyn).
+stages (act).
+include "../../classes/classes.llp".
+include "../../classes/facts.llp".
+include "../../qualities/qualities.llp".
+include "../../qualities/facts.llp".
+include "../../activity/activity.llp".
+include "../../activity/facts.llp".
+include "../../influence/influence.llp".
+include "../../influence/facts.llp".
+include "../pursuit.llp".
+include "../facts.llp".

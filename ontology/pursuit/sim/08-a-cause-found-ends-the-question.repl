@@ -1,0 +1,9 @@
+% a question's base case, across units: her influence rules find the cause in the same beat, and that satisfies it
+assert pursuing(question,humidity,high)
+assert budget(question,humidity,high,three)
+assert patience(question,humidity,high,two)
+assert why(humidity,high)
+assert at(cooking,here)
+assert round(question,humidity,high)
+run 40
+state

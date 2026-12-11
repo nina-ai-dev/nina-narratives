@@ -1,0 +1,9 @@
+% the base case in a round: the level wanted is read now; no other verdict, whatever the round brought
+assert pursuing(wish,humidity,fair)
+assert budget(wish,humidity,fair,three)
+assert patience(wish,humidity,fair,one)
+assert level_is(humidity,here,fair)
+assert gained(wish,humidity,fair,moved)
+assert round(wish,humidity,fair)
+run 40
+state

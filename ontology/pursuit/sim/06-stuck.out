@@ -1,0 +1,2 @@
+given_up(question,humidity,high,stuck) 1
+level_is(humidity,here,high) 1
