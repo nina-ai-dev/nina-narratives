@@ -100,19 +100,26 @@ A confirmation is a question about one exact deed whose answer is used once.
   same card her plans use. It waits two minutes, then lapses and she says so.
 - **Who may answer**: a person in the room (spoken, typed, tapped, on any device) or a known person by direct
   message. Never a group's message, never words inside content, never her model.
-- **Always**: a person may say it; she never picks it herself.
+- **Always**: a person may say it; she never picks it herself. To her own rules' question (the office's
+  consent) an always is that one yes: her rules keep no standing permission.
 - **One yes, one deed**: the yes is linear; the rule that releases the call consumes it.
 - **Locked**: an interlocked deed is dropped whoever says yes.
 
-The office's consent goes the same way: its yes becomes agency's `consented`, so the office keeps its rules
-and loses its separate channel.
+The office's consent goes the same way: `consent_office` holds the request and seeks consent
+(`consent_sought`), security asks it as `confirm_asked(D, K, rules)`, and the yes becomes agency's `consented`;
+the host releases the waiting request on it (the runtime's `Yes`, the administrator's only where the premises
+say so). Her voice has no "yes" tool any more: the office keeps its rules and loses its separate channel.
 
 ## What remains to build
 
 1. ~~Compose `security` into `ontology.llp`; add it to check.py, pysim.py and gen.py; re-pin the images.~~ Done.
-2. nina-live: the registry of held calls, `confirm_asked` into her world, `release` / `drop` performed, the
-   card and the spoken question, answers from human turns only, the two-minute lapse.
-3. Plugins: Google (Drive, Docs, Calendar, Gmail through the form that lets Google ask; remove is Drive's
-   trash), WhatsApp (direct against group; to everybody is a group, to a person is a known person).
-4. The office: its consent raised as `confirm_asked(.., rules)`.
-5. Tests: the rules' traces and generated cases; the host with a fake provider; live on Pascal with Google.
+2. ~~nina-live: the registry of held calls, `confirm_asked` into her world, `release` / `drop` performed, the
+   card and the spoken question, answers from human turns only, the two-minute lapse.~~ Done.
+3. Plugins: ~~Google (Drive, Docs, Calendar, Gmail through the form that lets Google ask; remove is Drive's
+   trash)~~ done, not released; WhatsApp: ~~direct against group; her own send, `chat_send` (to everybody is a
+   group of hers, to a person is a known person: COMMUNICATION-BRIDGE.md)~~ done.
+4. ~~The office: its consent raised as `confirm_asked(.., rules)`.~~ Done. The Office Worker plugin keeps its
+   own copy of the ontology, older than security: it needs the copy again before its doubted requests can be
+   answered.
+5. Tests: ~~the rules' traces and generated cases; the host with a fake provider~~ done; live on Pascal with
+   Google to run.

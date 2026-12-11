@@ -1,4 +1,5 @@
 asker(owner) 1
+consent_sought(publish,record) 1
 doubt(publish,record) 1
 held(publish,record) 1
 no_longer(publish,record) 1

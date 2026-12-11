@@ -1,0 +1,6 @@
+% her rules asked for the office's consent and the person says always: one consent, no always kept
+assert confirm_asked(publish,record,rules)
+run 40
+assert confirm_always(publish,record,room)
+run 40
+state

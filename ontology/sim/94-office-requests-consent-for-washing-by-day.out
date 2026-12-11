@@ -1,3 +1,4 @@
+ask_person(begin,washing,rules) 1
 asker(owner) 1
 doubt(begin,washing) 1
 held(begin,washing) 1

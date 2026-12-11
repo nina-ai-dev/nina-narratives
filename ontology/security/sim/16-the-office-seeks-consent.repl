@@ -1,0 +1,6 @@
+% the office needs consent for a lasting deed: she asks the people concerned (her host releases the held request on their yes)
+assert office_consent
+assert asked(publish,record)
+assert asker(owner)
+run 40
+state

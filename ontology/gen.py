@@ -231,7 +231,8 @@ def security():
             yes = ({"consented(%s,%s)" if w == "rules" else "release(%s,%s)"} if heard else set())
             want = {x % (d, k) for x in yes} if heard else {asked, "not_theirs(%s,%s,%s)" % (d, k, c)}
             yield "a yes from %s to %s, %s %s" % (c, w, d, k), "security", [asked, "confirm_given(%s,%s,%s)" % (d, k, c)], names, want
-            want = {"release_always(%s,%s)" % (d, k)} if heard else {asked, "not_theirs(%s,%s,%s)" % (d, k, c)}
+            always = "consented(%s,%s)" if w == "rules" else "release_always(%s,%s)"   # her rules keep no "always"
+            want = {always % (d, k)} if heard else {asked, "not_theirs(%s,%s,%s)" % (d, k, c)}
             yield "an always from %s to %s, %s %s" % (c, w, d, k), "security", [asked, "confirm_always(%s,%s,%s)" % (d, k, c)], names, want
             want = {"drop(%s,%s)" % (d, k)} if heard else {asked, "not_theirs(%s,%s,%s)" % (d, k, c)}
             yield "a no from %s to %s, %s %s" % (c, w, d, k), "security", [asked, "confirm_refused(%s,%s,%s)" % (d, k, c)], names, want

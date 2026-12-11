@@ -49,6 +49,7 @@ pred held(deed, class) : agency.          % not yet: weigh(..) was asked; a doub
 pred review_lasting(role, deed, class) : agency. % a lasting deed still needs an objection check
 pred office_consent : agency.            % the office requires consent to every lasting deed
 pred consented(deed, class) : agency.    % a reading: the world supplies approval for this deed
+pred consent_sought(deed, class) : agency. % the office asks the people concerned (security: confirm_asked(D, K, rules))
 pred owner_near : agency.                 % a reading: the owner's paired phone is near her (docs/design/near-phone.md)
 % The life of a yes. The world keeps it (who gave it, for which deed, until when) and supplies consented(..) only
 % while it stands; when it has ended the world says how, instead: never both (ODRL: a permission's constraint;
@@ -144,10 +145,10 @@ stage act {
 qui tell_now [dyn] : act * telling(U, K) -o act * say_now(K).
 %% I need fresh consent to {D} a {K}: I have no check for this lasting change (B01-C06).
 qui consent_default [dyn] : act * review_lasting(R, D, K) * allowed(R, D) * lastingly(D, K) -o act * doubt(D, K).
-%% I need consent to {D} a {K} here: a suggestion is not a vote (notes/volume-02-setting.md).
-qui consent_office [dyn] : act * weigh(D, K) * $held(D, K) * lastingly(D, K) * $office_consent -o act * doubt(D, K).
-%% I need consent to {D} a {K} on my own initiative in the office.
-qui consent_office_idea [dyn] : act * weigh(D, K) * $propose(D, K) * lastingly(D, K) * $office_consent -o act * doubt(D, K).
+%% I need consent to {D} a {K} here: a suggestion is not a vote (notes/volume-02-setting.md). I ask for it.
+qui consent_office [dyn] : act * weigh(D, K) * $held(D, K) * lastingly(D, K) * $office_consent -o act * doubt(D, K) * consent_sought(D, K).
+%% I need consent to {D} a {K} on my own initiative in the office. I ask for it.
+qui consent_office_idea [dyn] : act * weigh(D, K) * $propose(D, K) * lastingly(D, K) * $office_consent -o act * doubt(D, K) * consent_sought(D, K).
 %% I have approval to {D} a {K}, and there is no objection (V02-C12-S5).
 qui release_approved_request [dyn] : act * approved_request(D, K) * consented(D, K) * weigh(D, K) * lastingly(D, K) -o act * go(D, K).
 %% I have approval for my plan to {D} a {K}, and there is no objection (V02-C12-S5).

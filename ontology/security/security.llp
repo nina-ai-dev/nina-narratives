@@ -49,7 +49,11 @@ stage act {
   %% Yes: the people concerned agree that I {D} a {K}.
   answered_rules [dyn] : ask_person(D, K, rules) * confirm_given(D, K, C) * answers(C) -o consented(D, K).
   %% Always: I {D} the {K}, and will not ask for it again.
-  answered_always [dyn] : ask_person(D, K, W) * confirm_always(D, K, C) * answers(C) -o release_always(D, K).
+  answered_always [dyn] : ask_person(D, K, provider) * confirm_always(D, K, C) * answers(C) -o release_always(D, K).
+  %% Always: I {D} the {K}, and will not ask for it again.
+  answered_always_plugin [dyn] : ask_person(D, K, plugin) * confirm_always(D, K, C) * answers(C) -o release_always(D, K).
+  %% Yes: the people concerned agree that I {D} a {K} (an "always" to my own rules is this one yes: they keep the rest).
+  answered_rules_always [dyn] : ask_person(D, K, rules) * confirm_always(D, K, C) * answers(C) -o consented(D, K).
   %% No: I leave the {K}.
   declined [dyn] : ask_person(D, K, W) * confirm_refused(D, K, C) * answers(C) -o drop(D, K).
   %% Nobody answered: I leave the {K}.
@@ -70,5 +74,7 @@ stage act {
   locked [dyn] : confirm_asked(D, K, W) * interlocked(D, K) -o drop(D, K).
 }
 
+%% I need the consent of the people concerned to {D} a {K}: I ask them, as I ask before any held deed.
+qui seek_consent [dyn] : act * consent_sought(D, K) -o act * confirm_asked(D, K, rules).
 %% May I {D} the {K}?
 qui ask [dyn] : act * confirm_asked(D, K, W) -o act * ask_person(D, K, W).

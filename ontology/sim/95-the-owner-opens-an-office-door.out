@@ -1,3 +1,4 @@
+ask_person(open,door,rules) 1
 asker(owner) 1
 doubt(open,door) 1
 held(open,door) 1
