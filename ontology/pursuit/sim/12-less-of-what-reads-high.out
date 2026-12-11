@@ -1,0 +1,4 @@
+budget_now(wish,humidity,fair,eight) 1
+level_is(humidity,here,high) 1
+patience_now(wish,humidity,fair,two) 1
+pursuing(wish,humidity,fair) 1

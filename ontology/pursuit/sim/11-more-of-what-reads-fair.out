@@ -1,0 +1,2 @@
+felt(temperature,low) 1
+level_is(temperature,here,fair) 1

@@ -1,0 +1,7 @@
+% a nameless occurrence here (the dog barking) and her model's judgement that it makes noise: it explains, graded
+assert level_is(noise,here,high)
+assert at(unnamed_a,here)
+assert supposed(unnamed_a,noise,high)
+assert why(noise,high)
+run 40
+state

@@ -1,4 +1,4 @@
-% All nine domains as one program, for the composed traces (ontology/pysim.py).
+% All ten domains as one program, for the composed traces (ontology/pysim.py).
 catalog onto_all_sim 1.
 layers (dyn).
 stages (act remedies price_remedies).

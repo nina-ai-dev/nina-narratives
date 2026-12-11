@@ -1,0 +1,5 @@
+budget(wish,temperature,fair,five) 1
+felt(temperature,fair) 1
+level_is(temperature,here,low) 1
+patience(wish,temperature,fair,two) 1
+satisfied(wish,temperature,fair) 1

@@ -1,4 +1,4 @@
-budget_now(wish,light,high,six) 1
+budget_now(wish,light,high,eight) 1
 level_is(light,here,high) 1
 patience_now(wish,light,high,two) 1
 satisfied(wish,light,high) 1

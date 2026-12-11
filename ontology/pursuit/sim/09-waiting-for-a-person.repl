@@ -1,0 +1,9 @@
+% a person was asked (her card is open): the round costs nothing and counts for nothing, even with no budget left
+assert pursuing(wish,humidity,fair)
+assert budget(wish,humidity,fair,zero)
+assert patience(wish,humidity,fair,zero)
+assert level_is(humidity,here,high)
+assert gained(wish,humidity,fair,asked)
+assert round(wish,humidity,fair)
+run 40
+state

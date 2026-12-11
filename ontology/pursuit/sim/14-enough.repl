@@ -1,0 +1,8 @@
+% 'that is enough' while a wish is pursued: it is satisfied, and it is right for them as it is
+assert pursuing(wish,temperature,fair)
+assert budget(wish,temperature,fair,five)
+assert patience(wish,temperature,fair,two)
+assert level_is(temperature,here,low)
+assert toward(temperature,enough)
+run 40
+state

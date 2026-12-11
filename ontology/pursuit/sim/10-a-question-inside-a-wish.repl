@@ -1,0 +1,6 @@
+% a wish said while nothing explains how it is: the why is a pursuit of its own, paid from the wish's budget (eight: five and three)
+assert level_is(humidity,here,high)
+assert pursue(wish,humidity,fair)
+assert raise(humidity,high,humidity,fair)
+run 40
+state

@@ -11,3 +11,4 @@ include "remedy/offer.llp".          % the remedy choice offered to a person (in
 include "agency/agency.llp".         include "agency/facts.llp".
 include "meaning/meaning.llp".       include "meaning/facts.llp".
 include "security/security.llp".     include "security/facts.llp".   % her trust model: privacy, the one confirmation protocol (SECURITY.md)
+include "pursuit/pursuit.llp".       include "pursuit/facts.llp".    % the recursion of her loop: base case, budget, progress (LOOP.md)

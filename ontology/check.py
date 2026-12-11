@@ -18,7 +18,7 @@ import glob, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = HERE
-ORDER = "classes qualities evidence activity influence remedy agency meaning security".split()
+ORDER = "classes qualities evidence activity influence remedy agency meaning security pursuit".split()
 HEAD = "catalog sim 1.\nlayers (dyn).\nstages (act).\n"
 
 

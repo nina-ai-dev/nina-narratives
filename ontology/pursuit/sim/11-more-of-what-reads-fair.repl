@@ -1,0 +1,5 @@
+% 'a bit warmer' where it reads fair: to the person it is low; the wish is for what is right for them
+assert level_is(temperature,here,fair)
+assert toward(temperature,more)
+run 40
+state

@@ -1,0 +1,8 @@
+cause(noise,high,unnamed_a,here) 1
+judged(noise,high,unnamed_a) 1
+level_is(noise,here,high) 1
+supposed(unnamed_a,noise,high) 1
+want(draw,noise,high,unnamed_a,here) 1
+want(ease,noise,high,unnamed_a,here) 1
+want(oppose,noise,high,unnamed_a,here) 1
+why(noise,high) 1

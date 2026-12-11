@@ -1,0 +1,5 @@
+% 'louder' where the noise reads high already
+assert level_is(noise,here,high)
+assert toward(noise,more)
+run 40
+state

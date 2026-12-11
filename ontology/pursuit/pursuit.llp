@@ -8,13 +8,17 @@
 % gives what stands as readings (pursuing, budget, patience) and what the round brought (gained), and keeps what her
 % rules conclude (budget_now, patience_now; satisfied or given_up end it). One round, one verdict: the round is a
 % linear token, and only one rule can take it.
-% NOT composed into ontology.llp yet, and her host does not use it yet: written and traced on its own (sim/).
+% A round is one step of her agent loop (her task's model looked, tried or asked), or one thing a person said that
+% bears on it: the only places new input comes from. Her rules alone reach their end at once and learn nothing.
 % needs: classes qualities activity influence
 catalog onto_pursuit 1.
-types (quality level sphere class aim left gain reason).
+types (quality level sphere class aim left gain halt bent).
 bwd after(left, left).          % one less
 bwd grants(aim, left).          % the budget such a pursuit starts with
 bwd bears(aim, left).           % the patience it starts with, and gets back with every round that brought something
+bwd counts(gain).               % a gain that is progress
+bwd lacks(bent, level).         % what wanting it that way says of how it is for them now
+bwd past(bent, level).          % the level at which that way is beyond where she brings it
 
 namespace pursuit produce (dyn).
 pred pursue(aim, quality, level) : pursuit.          % an edge: the first input (a wish said, a question asked)
@@ -23,12 +27,20 @@ pred budget(aim, quality, level, left) : pursuit.    % a reading: the rounds it 
 pred patience(aim, quality, level, left) : pursuit.  % a reading: the rounds it may still go without anything new
 pred round(aim, quality, level) : pursuit.           % an edge: one round of her loop for it is over
 pred gained(aim, quality, level, gain) : pursuit.    % an edge: what that round brought (none: nothing)
+pred raise(quality, level, quality, level) : pursuit. % an edge: why the first quality is at that level must be known for the wish (the last two)
 pred brought(aim, quality, level) : pursuit.         % the round, seen to have brought something
 pred satisfied(aim, quality, level) : pursuit.       % the base case: it is so
 pred go_on(aim, quality, level) : pursuit.           % another round
 pred budget_now(aim, quality, level, left) : pursuit.    % what is left after this round (the host keeps it)
 pred patience_now(aim, quality, level, left) : pursuit.  % ... and of its patience
-pred given_up(aim, quality, level, reason) : pursuit.    % she stops, and says what she knows
+pred given_up(aim, quality, level, halt) : pursuit.    % she stops, and says what she knows
+pred awaits(aim, quality, level) : pursuit.               % a person was asked: nothing is counted until they answer
+pred toward(quality, bent) : pursuit.                    % an edge: a person wants it more or less, or says it is enough
+pred felt(quality, level) : pursuit.                     % it is so for that person, whatever is read: the world says again what is fair
+pred beyond(quality, level) : pursuit.                   % it reads so already: that way is beyond where she brings it
+pred supposed(class, quality, level) : pursuit.          % a reading: her model's judgement that it drives the quality there; no rule of hers, kept in the world with its source and its end
+pred judged(quality, level, class) : pursuit.            % the grade of an explanation: her model's judgement, no rule's
+pred serves(quality, level, quality, level) : pursuit.   % the question (the first two) is pursued for the wish (the last two)
 
 stage act {
   %% I take it up.
@@ -41,9 +53,37 @@ stage act {
   explained [dyn] : pursuing(question, Q, L) * $cause(Q, L, C, S) -o satisfied(question, Q, L).
   %% I know now why the {Q} is {L} here: it comes in from {S}.
   explained_far [dyn] : pursuing(question, Q, L) * $carried(Q, L, S) -o satisfied(question, Q, L).
+  % ── a question inside a wish is a pursuit of its own, paid from the wish's budget: nothing is added ──
+  %% To get there I first have to know why the {P} is {M}: I look into that.
+  raise_question [dyn] : raise(P, M, Q, L) * $pursuing(wish, Q, L) * budget_now(wish, Q, L, B) * after(B, C) * after(C, D) * after(D, E) * bears(question, R)
+      -o pursuing(question, P, M) * budget_now(question, P, M, three) * patience_now(question, P, M, R) * budget_now(wish, Q, L, E) * serves(P, M, Q, L).
+  % ── open words: a relative word is a direction; the level it means follows from what is read ──
+  % (the world then says the level again as it is for them, and the wish for fair is taken up in the beat after: her
+  % rules never rewrite a reading)
+  %% To you the {Q} is {M} here now: I bring it to where it is right for you.
+  relative [dyn] : toward(Q, B) * lacks(B, M) * $level_is(Q, here, fair) -o felt(Q, M).
+  %% The {Q} is {M} here: I bring it to where it is right.
+  relative_read [dyn] : toward(Q, B) * lacks(B, M) * $level_is(Q, here, M) -o pursue(wish, Q, fair).
+  %% The {Q} reads {L} here already: that way is beyond where I bring it.
+  relative_beyond [dyn] : toward(Q, B) * past(B, L) * $level_is(Q, here, L) -o beyond(Q, L).
+  %% That is enough: the {Q} is right for you as it is now.
+  enough [dyn] : toward(Q, enough) * pursuing(wish, Q, L) -o satisfied(wish, Q, L) * felt(Q, fair).
+  % ── open words: what her model supposes of an occurrence explains as a rule's knowledge does, and is graded ──
+  %% {Q} is {L} here: a {C} is going on here, by my own judgement.
+  supposed_local [dyn] : $why(Q, L) * at(C, here) * $supposed(C, Q, L)
+    -o cause(Q, L, C, here) * judged(Q, L, C) * want(oppose, Q, L, C, here) * want(draw, Q, L, C, here) * want(ease, Q, L, C, here).
+  %% {Q} is {L} here: a {C} is going on {S}, by my own judgement.
+  supposed_far [dyn] : $why(Q, L) * at(C, S) * $supposed(C, Q, L) * carries(Q, S, here)
+    -o cause(Q, L, C, S) * judged(Q, L, C) * want(oppose, Q, L, C, S) * want(shut_out, Q, L, C, S) * want(ease, Q, L, C, S).
+  % (the bound on her model's credit, a judgement explains and may move a mild deed, never a lasting one, is her
+  % host's for now: it asks no person for a suggest of a beat that concluded judged. A rule here that spends agency's
+  % suggest does not wire: metisc overflows, 2026-12-11. Open: agency's own_doubted should read the grade.)
+  % ── a person was asked: the round is neither progress nor wasted ──
+  %% I have asked, and wait for the answer.
+  asked_a_person [dyn] : round(A, Q, L) * gained(A, Q, L, asked) -o awaits(A, Q, L).
   % ── a round that brought something is seen as such while there is budget for another ──
   %% That round brought something for the {Q}.
-  saw [dyn] : round(A, Q, L) * gained(A, Q, L, G) * $budget(A, Q, L, B) * after(B, C) -o brought(A, Q, L).
+  saw [dyn] : round(A, Q, L) * gained(A, Q, L, G) * counts(G) * $budget(A, Q, L, B) * after(B, C) -o brought(A, Q, L).
 }
 
 % What follows is said only when the base case was not: the pursuit is still open at the end of the beat.

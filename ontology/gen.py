@@ -5,7 +5,7 @@ The oracle reads only the knowledge (*/facts.llp) and says in Python what the RE
 rules run with several seeds. Every deterministic case expects the same conclusion for each seed. The remedy
 oracle checks each weighted selection against that cause’s independently derived candidates.
 
-    METISC=... ontology/gen.py [agency own evidence causes clash foresee weigh remedy activity security]
+    METISC=... ontology/gen.py [agency own evidence causes clash foresee weigh remedy activity security pursuit]
 """
 import itertools, os, re, subprocess, sys, tempfile
 from collections import Counter
@@ -16,7 +16,7 @@ from weights import sample
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 METISC = os.environ.get("METISC") or os.path.join(HERE, "../../perotheia-packages/metis-lang/src/metisc")
-DOMAINS = "classes qualities evidence activity influence remedy agency meaning security".split()
+DOMAINS = "classes qualities evidence activity influence remedy agency meaning security pursuit".split()
 SEEDS = 4
 TMP = tempfile.mkdtemp(prefix="onto-gen-")
 
@@ -246,7 +246,41 @@ def security():
             else {"sharing(%s,%s)" % (a, g)}
         yield "sharing %s with %s" % (g, a), "security", ["sharing(%s,%s)" % (a, g)], names, want
 
-FAMILIES = [agency, own, evidence, causes, clash, foresee, weigh, remedy, activity, security]
+def pursuit():
+    """The recursion: each aim taken up; every budget and patience left with every gain and with none; the base case
+    whatever else the round brought. The oracle reads pursuit/facts.llp (after, grants, bears, counts)."""
+    after, grants, bears = (dict(F.get(n, ())) for n in ("after", "grants", "bears"))
+    counts = {g for (g,) in F.get("counts", ())}
+    names = "pursuing satisfied go_on given_up awaits budget_now patience_now"
+    q, hi = "humidity", "high"
+    for a in TYPES["aim"]:
+        p = "(%s,%s,%s" % (a, q, "fair" if a == "wish" else hi)
+        open_, read = "pursuing%s)" % p, "level_is(%s,here,%s)" % (q, hi)
+        yield "a %s taken up" % a, "pursuit", ["pursue%s)" % p, read], names, \
+            {open_, "budget_now%s,%s)" % (p, grants[a]), "patience_now%s,%s)" % (p, bears[a])}
+        for b, pt in itertools.product(TYPES["left"], ("zero", "one", "two")):
+            base = [open_, "budget%s,%s)" % (p, b), "patience%s,%s)" % (p, pt), "round%s)" % p]
+            for g in [None] + TYPES["gain"]:
+                atoms = base + [read] + (["gained%s,%s)" % (p, g)] if g else [])
+                if g and g not in counts:
+                    want = {open_, "awaits%s)" % p}
+                elif b == "zero":
+                    want = {"given_up%s,spent)" % p}
+                elif g:
+                    want = {open_, "go_on%s)" % p, "budget_now%s,%s)" % (p, after[b]), "patience_now%s,%s)" % (p, bears[a])}
+                elif pt == "zero":
+                    want = {"given_up%s,stuck)" % p}
+                else:
+                    want = {open_, "go_on%s)" % p, "budget_now%s,%s)" % (p, after[b]), "patience_now%s,%s)" % (p, after[pt])}
+                yield "a %s's round: budget %s, patience %s, gained %s" % (a, b, pt, g or "nothing"), "pursuit", atoms, names, want
+            if a == "wish":  # the base case: read as wanted, whatever is left and whatever the round brought
+                yield "a wish reached: budget %s, patience %s" % (b, pt), "pursuit", \
+                    base + ["level_is(%s,here,fair)" % q, "gained%s,moved)" % p], names, {"satisfied%s)" % p}
+            else:  # ... and for a question: her influence rules find the cause in the same beat
+                yield "a question explained: budget %s, patience %s" % (b, pt), "pursuit", \
+                    base + [read, "why(%s,%s)" % (q, hi), "at(cooking,here)"], names, {"satisfied%s)" % p}
+
+FAMILIES = [agency, own, evidence, causes, clash, foresee, weigh, remedy, activity, security, pursuit]
 
 def one(case, weighted=False):
     label, world, atoms, names, want = case

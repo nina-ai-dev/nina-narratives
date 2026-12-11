@@ -1,0 +1,5 @@
+awaits(wish,humidity,fair) 1
+budget(wish,humidity,fair,zero) 1
+level_is(humidity,here,high) 1
+patience(wish,humidity,fair,zero) 1
+pursuing(wish,humidity,fair) 1

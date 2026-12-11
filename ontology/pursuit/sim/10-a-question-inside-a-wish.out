@@ -1,0 +1,8 @@
+budget_now(question,humidity,high,three) 1
+budget_now(wish,humidity,fair,five) 1
+level_is(humidity,here,high) 1
+patience_now(question,humidity,high,two) 1
+patience_now(wish,humidity,fair,two) 1
+pursuing(question,humidity,high) 1
+pursuing(wish,humidity,fair) 1
+serves(humidity,high,humidity,fair) 1

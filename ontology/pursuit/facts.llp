@@ -4,15 +4,25 @@ catalog onto_pursuit_facts 1.
 % until that input is satisfied, or she stops for one of two reasons and says what she knows.
 type aim {wish question}.
 % What is left of a pursuit's budget, or of its patience, counted down a round at a time.
-type left {zero one two three four five six}.
+type left {zero one two three four five six seven eight}.
 % What a round brought: something was learned that bears on it (said by a person, found by her own search), the
-% quality itself moved, or a deed for it was done and seen done.
-type gain {learned moved acted}.
+% quality itself moved, a deed for it was done and seen done; or a person was asked, and their answer is awaited.
+type gain {learned moved acted asked}.
 % Why she stops short of the base case: the budget is spent, or round after round brought nothing (stuck).
-type reason {spent stuck}.
+type halt {spent stuck}.
 
-after(six, five). after(five, four). after(four, three). after(three, two). after(two, one). after(one, zero).
-% The budget a pursuit is given when it is taken up, in rounds. A wish is worth more than a question.
-grants(wish, six). grants(question, four).
+after(eight, seven). after(seven, six). after(six, five). after(five, four). after(four, three). after(three, two). after(two, one). after(one, zero).
+% The budget a pursuit is given when it is taken up, in rounds: a round is one step of her agent loop (one look, one
+% try), or one thing a person said that bears on it. A wish is worth more than a question.
+grants(wish, eight). grants(question, six).
+% What counts as progress. Asking a person does not: it is neither progress nor a round that brought nothing.
+counts(learned). counts(moved). counts(acted).
 % Its patience: the rounds in a row that may bring nothing. A round that brings something gives it back whole.
 bears(wish, two). bears(question, two).
+
+% ── open words, closed ports (LOOP.md) ──
+% A relative word is a direction, never a level: more, less, enough. Her rules see no number: the world keeps it, and
+% says again what is fair for this person (it requantizes); her rules get the category that follows.
+type bent {more less enough}.
+lacks(more, low). lacks(less, high).     % wanting more says it is low for them now; less, that it is high
+past(more, high). past(less, low).       % ... unless it reads the other way already: beyond where she brings it

@@ -1,0 +1,5 @@
+% 'less humid' where it reads high: the wish is for fair
+assert level_is(humidity,here,high)
+assert toward(humidity,less)
+run 40
+state

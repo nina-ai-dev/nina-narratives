@@ -5,6 +5,7 @@ type class {thing
   place
   object device opening window door lock supply food cleaner tool record plan appointment entry automation_definition statement
   occurrence activity function phenomenon
+  unnamed_a unnamed_b unnamed_c
   procedure cooking washing cleaning
   gathering meeting meal
   rest sleep
@@ -29,6 +30,10 @@ is_a(statement, record).
 is_a(activity, occurrence).      % somebody does it
 is_a(function, occurrence).      % something works (saref: a device's function)
 is_a(phenomenon, occurrence).    % it happens by itself
+% Nameless members: a closed type cannot take a new name, but it holds a few free ones. What a person names that no
+% class of hers covers (the dog barking) is bound to one for as long as it stands; her rules know nothing of it but
+% that it is an occurrence, and what her model supposes of it (ontology/pursuit: supposed). LOOP.md, open words.
+is_a(unnamed_a, occurrence). is_a(unnamed_b, occurrence). is_a(unnamed_c, occurrence).
 disjoint(agent, place). disjoint(agent, object). disjoint(agent, occurrence).
 disjoint(place, object). disjoint(place, occurrence). disjoint(object, occurrence).
 disjoint(activity, function). disjoint(activity, phenomenon). disjoint(function, phenomenon).
