@@ -1,0 +1,21 @@
+scenario: agentic-departure-b
+cites:
+- departure-b
+workspace: ../../domains
+metis_workspace: ../..
+world_map: home.map.json
+gate: enforce
+seed: 1
+beat_s: 5
+horizon_s: 60
+truth:
+  people:
+    host:
+      role: owner
+      consents: false
+script:
+- at: 20
+  kind: utterance
+  person: host
+  text: Set one leave-now timer so I can reach the appointment five minutes early.
+monitors: []

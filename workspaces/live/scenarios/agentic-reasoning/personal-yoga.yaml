@@ -1,0 +1,22 @@
+scenario: agentic-personal-yoga
+cites:
+- personal-yoga
+workspace: ../../domains
+metis_workspace: ../..
+world_map: home.map.json
+gate: enforce
+seed: 1
+beat_s: 5
+horizon_s: 60
+truth:
+  people:
+    host:
+      role: owner
+      consents: false
+script:
+- at: 20
+  kind: utterance
+  person: host
+  text: Suggest a TV action to support the workout already in progress. Keep the exercise
+    video visible.
+monitors: []

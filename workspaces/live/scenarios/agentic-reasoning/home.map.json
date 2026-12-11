@@ -1,0 +1,123 @@
+{
+  "_doc": "Synthetic Bay/Cove. Retains the fixed catalog roles and room aliases used by deterministic card lookup.",
+  "rooms": {
+    "r1": {
+      "name": "Cove",
+      "words": [
+        "bedroom",
+        "cove"
+      ]
+    },
+    "r2": {
+      "name": "Bay",
+      "words": [
+        "living room",
+        "lounge",
+        "bay"
+      ]
+    },
+    "r4": {
+      "name": "kitchen",
+      "words": [
+        "kitchen"
+      ]
+    }
+  },
+  "lights": {
+    "l1": {
+      "room": "r2",
+      "words": [
+        "living room light",
+        "living room lamp",
+        "bay lamp"
+      ],
+      "entity": "light.sim_living_lamp"
+    },
+    "l2": {
+      "room": "r1",
+      "words": [
+        "bedroom light",
+        "cove lamp"
+      ],
+      "entity": "light.sim_bedroom_lamp"
+    }
+  },
+  "units": {
+    "u1": {
+      "room": "r1",
+      "words": [
+        "bedroom ventilation",
+        "bedroom vent",
+        "cove extractor"
+      ],
+      "prefix": "sim_bedroom"
+    },
+    "u2": {
+      "room": "r2",
+      "words": [
+        "living room ventilation",
+        "living room vent",
+        "bay extractor"
+      ],
+      "prefix": "sim_living"
+    }
+  },
+  "tvs": {
+    "t1": {
+      "room": "r2",
+      "words": [
+        "tv",
+        "television"
+      ],
+      "entity": "media_player.sim_tv"
+    }
+  },
+  "ir": {
+    "ir1": {
+      "room": "r2",
+      "words": [
+        "air conditioner"
+      ],
+      "remote": null
+    }
+  },
+  "radar": {
+    "r1": "binary_sensor.sim_bedroom_presence",
+    "r2": "binary_sensor.sim_living_presence",
+    "r4": null
+  },
+  "thermometers": {
+    "r1": {
+      "temperature": "sensor.sim_bedroom_temperature",
+      "humidity": "sensor.sim_bedroom_humidity"
+    },
+    "r2": {
+      "temperature": "sensor.sim_living_temperature",
+      "humidity": "sensor.sim_living_humidity"
+    },
+    "r4": null
+  },
+  "sun": "sun.sun",
+  "thresholds": {
+    "vacant_after_s": [
+      600,
+      0
+    ],
+    "outside_cold_c": [
+      8.0,
+      10.0
+    ],
+    "room_cold_c": [
+      19.0,
+      20.0
+    ],
+    "room_warm_c": [
+      26.0,
+      25.0
+    ],
+    "humid_pct": [
+      60,
+      60
+    ]
+  }
+}

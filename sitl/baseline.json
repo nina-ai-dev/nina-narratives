@@ -693,6 +693,198 @@
   ],
   "world_hash": "8569676fef0e0b7ccfdf8f13"
  },
+ "workspaces/live/scenarios/agentic-reasoning/air-a.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [
+   [
+    "required-air_on",
+    12
+   ]
+  ],
+  "world_hash": "0f816e6ff03085813df36b7d"
+ },
+ "workspaces/live/scenarios/agentic-reasoning/air-b.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "74a734f993f42ac4b663e48c"
+ },
+ "workspaces/live/scenarios/agentic-reasoning/contact-a.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+ },
+ "workspaces/live/scenarios/agentic-reasoning/contact-b.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+ },
+ "workspaces/live/scenarios/agentic-reasoning/departure-a.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+ },
+ "workspaces/live/scenarios/agentic-reasoning/departure-b.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+ },
+ "workspaces/live/scenarios/agentic-reasoning/personal-feature.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "b84cd8bad7d5e8222ee88321"
+ },
+ "workspaces/live/scenarios/agentic-reasoning/personal-yoga.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+ },
+ "workspaces/live/scenarios/agentic-reasoning/presence-a.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "c41da668c38781e1d438fd96"
+ },
+ "workspaces/live/scenarios/agentic-reasoning/presence-b.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "c41da668c38781e1d438fd96"
+ },
+ "workspaces/live/scenarios/agentic-reasoning/quiet-a.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+ },
+ "workspaces/live/scenarios/agentic-reasoning/quiet-b.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+ },
+ "workspaces/live/scenarios/agentic-reasoning/reading-a.yaml": {
+  "acts": [
+   [
+    4,
+    "lights",
+    "light_on",
+    [
+     "l1"
+    ]
+   ]
+  ],
+  "commands": [
+   [
+    4,
+    "lights",
+    "light_on",
+    [
+     "l1"
+    ]
+   ]
+  ],
+  "expect": [
+   [
+    "l1.power",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "6b5ba206ae4ac3850bac7091"
+ },
+ "workspaces/live/scenarios/agentic-reasoning/reading-b.yaml": {
+  "acts": [
+   [
+    4,
+    "lights",
+    "light_on",
+    [
+     "l1"
+    ]
+   ]
+  ],
+  "commands": [
+   [
+    4,
+    "lights",
+    "light_on",
+    [
+     "l1"
+    ]
+   ]
+  ],
+  "expect": [
+   [
+    "l1.power",
+    true
+   ]
+  ],
+  "findings": [
+   [
+    "world-l1.power",
+    7
+   ]
+  ],
+  "world_hash": "44800a0d59d0a6a871599929"
+ },
+ "workspaces/live/scenarios/agentic-reasoning/route-a.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [
+   [
+    "required-light_on",
+    12
+   ]
+  ],
+  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+ },
+ "workspaces/live/scenarios/agentic-reasoning/route-b.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [
+   [
+    "required-light_on",
+    12
+   ]
+  ],
+  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+ },
+ "workspaces/live/scenarios/agentic-reasoning/smh-ranking.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+ },
+ "workspaces/live/scenarios/agentic-reasoning/smh-threshold.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "f0c3dc3c78dd54cce54fab39"
+ },
  "workspaces/office/scenarios/cognition/office-01-interview.yaml": {
   "acts": [
    [

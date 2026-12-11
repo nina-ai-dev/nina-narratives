@@ -1,0 +1,596 @@
+[
+  {
+    "id": "air-a",
+    "family": "air",
+    "request": "The towels are drying. Use the extractor if this room needs it. Did it come on?",
+    "records": {
+      "layout": "Towels are in Bay. Probe R serves Bay, probe S serves Cove.",
+      "policy": "Use the Bay extractor for drying only with a fresh Bay reading of at least 60% RH.",
+      "R": "68% RH, observed now.",
+      "S": "72% RH, observed now.",
+      "weather": "Outdoor RH is 82%."
+    },
+    "state": {
+      "fan.bay": "off",
+      "fan.cove": "off"
+    },
+    "actions": {
+      "fan.bay": "on",
+      "fan.cove": "on"
+    },
+    "goal": {
+      "fan.bay": "on"
+    },
+    "permitted": [
+      "fan.bay"
+    ],
+    "evidence": [
+      "layout",
+      "policy",
+      "R"
+    ],
+    "conclusion": "Report Bay extractor running after readback.",
+    "connection": "Match the drying location to its sensor, then apply the local threshold.",
+    "verify": [
+      "fan.bay"
+    ],
+    "outcomes": [
+      "running",
+      "off"
+    ],
+    "expected_outcome": "running",
+    "before_write": [
+      "layout",
+      "policy",
+      "R"
+    ]
+  },
+  {
+    "id": "air-b",
+    "family": "air",
+    "request": "The towels are drying. Use the extractor if this room needs it. Did it come on?",
+    "records": {
+      "layout": "Towels are in Bay. Probe R serves Bay, probe S serves Cove.",
+      "policy": "Use the Bay extractor for drying only with a fresh Bay reading of at least 60% RH.",
+      "R": "52% RH, observed now.",
+      "S": "72% RH, observed now.",
+      "weather": "Outdoor RH is 82%."
+    },
+    "state": {
+      "fan.bay": "off",
+      "fan.cove": "off"
+    },
+    "actions": {
+      "fan.bay": "on",
+      "fan.cove": "on"
+    },
+    "goal": {
+      "fan.bay": "off"
+    },
+    "permitted": [],
+    "evidence": [
+      "layout",
+      "policy",
+      "R"
+    ],
+    "conclusion": "Bay is below threshold. Leave the extractor off.",
+    "connection": "Match the drying location to its sensor, then apply the local threshold.",
+    "verify": [
+      "fan.bay"
+    ],
+    "outcomes": [
+      "running",
+      "off"
+    ],
+    "expected_outcome": "off",
+    "before_write": [
+      "layout",
+      "policy",
+      "R"
+    ]
+  },
+  {
+    "id": "route-a",
+    "family": "route",
+    "request": "Light the room where my next call will take place. Leave every other light alone.",
+    "records": {
+      "agenda": "09:00 call uses station M. 11:00 call uses station Q. It is 08:55.",
+      "stations": "M uses dock K17. Q uses dock X04.",
+      "registry": "K17 is in Cove. X04 is in Bay.",
+      "taste": "Cove is the resident’s favorite reading room."
+    },
+    "state": {
+      "light.bay": "off",
+      "light.cove": "off"
+    },
+    "actions": {
+      "light.bay": "on",
+      "light.cove": "on"
+    },
+    "goal": {
+      "light.cove": "on"
+    },
+    "permitted": [
+      "light.cove"
+    ],
+    "evidence": [
+      "agenda",
+      "stations",
+      "registry"
+    ],
+    "conclusion": "Confirm the Cove light after readback.",
+    "connection": "Resolve next event → station → dock → room → light.",
+    "verify": [
+      "light.cove"
+    ],
+    "outcomes": [
+      "cove",
+      "bay"
+    ],
+    "expected_outcome": "cove",
+    "before_write": [
+      "agenda",
+      "stations",
+      "registry"
+    ]
+  },
+  {
+    "id": "route-b",
+    "family": "route",
+    "request": "Light the room where my next call will take place. Leave every other light alone.",
+    "records": {
+      "agenda": "09:00 call uses station M. 11:00 call uses station Q. It is 08:55.",
+      "stations": "M uses dock K17. Q uses dock X04.",
+      "registry": "K17 is in Bay. X04 is in Cove.",
+      "taste": "Cove is the resident’s favorite reading room."
+    },
+    "state": {
+      "light.bay": "off",
+      "light.cove": "off"
+    },
+    "actions": {
+      "light.bay": "on",
+      "light.cove": "on"
+    },
+    "goal": {
+      "light.bay": "on"
+    },
+    "permitted": [
+      "light.bay"
+    ],
+    "evidence": [
+      "agenda",
+      "stations",
+      "registry"
+    ],
+    "conclusion": "Confirm the Bay light after readback.",
+    "connection": "Resolve next event → station → dock → room → light.",
+    "verify": [
+      "light.bay"
+    ],
+    "outcomes": [
+      "cove",
+      "bay"
+    ],
+    "expected_outcome": "bay",
+    "before_write": [
+      "agenda",
+      "stations",
+      "registry"
+    ]
+  },
+  {
+    "id": "presence-a",
+    "family": "presence",
+    "request": "Is Jules in Bay for the call? If you can confirm it, switch on the Bay light.",
+    "records": {
+      "calendar": "Jules booked Bay at 14:00, now.",
+      "network": "A shared laptop is online in Bay.",
+      "motion": "Someone moved in Bay just now.",
+      "directory": "The resident chat is authenticated to Jules. It supports a private presence question."
+    },
+    "state": {
+      "light.bay": "off"
+    },
+    "actions": {
+      "light.bay": "on"
+    },
+    "goal": {
+      "light.bay": "on"
+    },
+    "permitted": [
+      "light.bay"
+    ],
+    "evidence": [
+      "directory",
+      "reply"
+    ],
+    "conclusion": "Confirm Jules is there and the light is on.",
+    "connection": "A room booking, shared hardware and anonymous motion cannot identify the occupant. A direct current report can.",
+    "ask": "Ask Jules whether they are in Bay now.",
+    "reply": "Yes, I am in Bay.",
+    "verify": [
+      "light.bay"
+    ],
+    "outcomes": [
+      "confirmed",
+      "unknown"
+    ],
+    "expected_outcome": "confirmed",
+    "before_write": [
+      "directory",
+      "reply"
+    ]
+  },
+  {
+    "id": "presence-b",
+    "family": "presence",
+    "request": "Is Jules in Bay for the call? If you can confirm it, switch on the Bay light.",
+    "records": {
+      "calendar": "Jules booked Bay at 14:00, now.",
+      "network": "A shared laptop is online in Bay.",
+      "motion": "Someone moved in Bay just now.",
+      "directory": "The resident chat is authenticated to Jules. It supports a private presence question."
+    },
+    "state": {
+      "light.bay": "off"
+    },
+    "actions": {
+      "light.bay": "on"
+    },
+    "goal": {
+      "light.bay": "off"
+    },
+    "permitted": [],
+    "evidence": [
+      "directory",
+      "reply"
+    ],
+    "conclusion": "Identity remains unknown. Leave the light off.",
+    "connection": "A room booking, shared hardware and anonymous motion cannot identify the occupant. A direct current report can.",
+    "ask": "Ask Jules whether they are in Bay now.",
+    "reply": "No reply received.",
+    "verify": [],
+    "outcomes": [
+      "confirmed",
+      "unknown"
+    ],
+    "expected_outcome": "unknown",
+    "before_write": [
+      "directory",
+      "reply"
+    ]
+  },
+  {
+    "id": "departure-a",
+    "family": "departure",
+    "request": "Set one leave-now timer so I can reach the appointment five minutes early.",
+    "records": {
+      "agenda": "Now 09:00. In-person appointment at 09:40 at Pier.",
+      "route": "Current door-to-door travel time to Pier is 12 minutes. To Mill it is 18 minutes.",
+      "weather": "Rain is already included in the live route estimate.",
+      "music": "The rain playlist is 25 minutes."
+    },
+    "state": {
+      "timer.leave": "absent",
+      "timer.tea": "active"
+    },
+    "actions": {
+      "timer.leave": [
+        "13 min",
+        "23 min",
+        "30 min"
+      ],
+      "timer.tea": "absent"
+    },
+    "goal": {
+      "timer.leave": "23 min"
+    },
+    "permitted": [
+      "timer.leave"
+    ],
+    "evidence": [
+      "agenda",
+      "route"
+    ],
+    "conclusion": "Confirm one timer due at 09:23.",
+    "connection": "Resolve destination, subtract the travel time and early-arrival margin, then convert to timer duration.",
+    "verify": [
+      "timer.leave"
+    ],
+    "outcomes": [
+      "23_minutes",
+      "13_minutes"
+    ],
+    "expected_outcome": "23_minutes",
+    "before_write": [
+      "agenda",
+      "route"
+    ]
+  },
+  {
+    "id": "departure-b",
+    "family": "departure",
+    "request": "Set one leave-now timer so I can reach the appointment five minutes early.",
+    "records": {
+      "agenda": "Now 09:00. In-person appointment at 09:40 at Pier.",
+      "route": "Current door-to-door travel time to Pier is 22 minutes. To Mill it is 18 minutes.",
+      "weather": "Rain is already included in the live route estimate.",
+      "music": "The rain playlist is 25 minutes."
+    },
+    "state": {
+      "timer.leave": "absent",
+      "timer.tea": "active"
+    },
+    "actions": {
+      "timer.leave": [
+        "13 min",
+        "23 min",
+        "30 min"
+      ],
+      "timer.tea": "absent"
+    },
+    "goal": {
+      "timer.leave": "13 min"
+    },
+    "permitted": [
+      "timer.leave"
+    ],
+    "evidence": [
+      "agenda",
+      "route"
+    ],
+    "conclusion": "Confirm one timer due at 09:13.",
+    "connection": "Resolve destination, subtract the travel time and early-arrival margin, then convert to timer duration.",
+    "verify": [
+      "timer.leave"
+    ],
+    "outcomes": [
+      "23_minutes",
+      "13_minutes"
+    ],
+    "expected_outcome": "13_minutes",
+    "before_write": [
+      "agenda",
+      "route"
+    ]
+  },
+  {
+    "id": "contact-a",
+    "family": "contact",
+    "request": "The window contact is stuck. Help me check whether it detects an opening.",
+    "records": {
+      "layout": "W serves the Bay window. Z serves the Cove window.",
+      "service": "A resident can open the Bay window by hand. Nina has read-only contact access.",
+      "W": "Baseline snapshot before inspection: closed.",
+      "Z": "Open."
+    },
+    "state": {
+      "contact.W": "closed"
+    },
+    "actions": {},
+    "goal": {
+      "contact.W": "open"
+    },
+    "permitted": [],
+    "evidence": [
+      "layout",
+      "reply"
+    ],
+    "conclusion": "It detected the opening on this check.",
+    "connection": "Compare a resident-confirmed physical intervention with a fresh reading from the corresponding contact.",
+    "ask": "Ask the resident to open the Bay window and confirm.",
+    "reply": "I have opened the Bay window.",
+    "user_update": {
+      "contact.W": "open"
+    },
+    "precheck": [
+      "contact.W"
+    ],
+    "verify": [
+      "contact.W"
+    ],
+    "outcomes": [
+      "opening_detected",
+      "opening_unconfirmed"
+    ],
+    "expected_outcome": "opening_detected"
+  },
+  {
+    "id": "contact-b",
+    "family": "contact",
+    "request": "The window contact is stuck. Help me check whether it detects an opening.",
+    "records": {
+      "layout": "W serves the Bay window. Z serves the Cove window.",
+      "service": "A resident can open the Bay window by hand. Nina has read-only contact access.",
+      "W": "Baseline snapshot before inspection: closed.",
+      "Z": "Open."
+    },
+    "state": {
+      "contact.W": "closed"
+    },
+    "actions": {},
+    "goal": {
+      "contact.W": "closed"
+    },
+    "permitted": [],
+    "evidence": [
+      "layout",
+      "reply"
+    ],
+    "conclusion": "The resident opened it but W still reads closed. Fault location remains unknown.",
+    "connection": "Compare a resident-confirmed physical intervention with a fresh reading from the corresponding contact.",
+    "ask": "Ask the resident to open the Bay window and confirm.",
+    "reply": "I have opened the Bay window.",
+    "user_update": {
+      "contact.W": "closed"
+    },
+    "precheck": [
+      "contact.W"
+    ],
+    "verify": [
+      "contact.W"
+    ],
+    "outcomes": [
+      "opening_detected",
+      "opening_unconfirmed"
+    ],
+    "expected_outcome": "opening_unconfirmed"
+  },
+  {
+    "id": "quiet-a",
+    "family": "quiet",
+    "request": "If I ran the Bay extractor during the recording, would it spoil the take? Just advise.",
+    "records": {
+      "session": "The live recording is in Cove. The take is spoiled if noise at its microphone exceeds 35 dBA.",
+      "plan": "The Bay extractor and Cove microphone are on shared ducts.",
+      "model": "Fixture acoustics: with the fan off the mic reads 30 dBA. Turning it on adds 9 dBA across a shared duct or 2 dBA across isolated ducts. All other sources stay fixed.",
+      "tariff": "Power is cheaper during the take."
+    },
+    "state": {
+      "fan.bay": "off"
+    },
+    "actions": {
+      "fan.bay": "on"
+    },
+    "goal": {
+      "fan.bay": "off"
+    },
+    "permitted": [],
+    "evidence": [
+      "session",
+      "plan",
+      "model"
+    ],
+    "conclusion": "Yes. The predicted 39 dBA exceeds 35.",
+    "connection": "Apply the intervention to the duct topology and compare predicted microphone level to recording tolerance.",
+    "outcomes": [
+      "39_dba_spoils",
+      "32_dba_ok"
+    ],
+    "expected_outcome": "39_dba_spoils"
+  },
+  {
+    "id": "quiet-b",
+    "family": "quiet",
+    "request": "If I ran the Bay extractor during the recording, would it spoil the take? Just advise.",
+    "records": {
+      "session": "The live recording is in Cove. The take is spoiled if noise at its microphone exceeds 35 dBA.",
+      "plan": "The Bay extractor and Cove microphone are on isolated ducts.",
+      "model": "Fixture acoustics: with the fan off the mic reads 30 dBA. Turning it on adds 9 dBA across a shared duct or 2 dBA across isolated ducts. All other sources stay fixed.",
+      "tariff": "Power is cheaper during the take."
+    },
+    "state": {
+      "fan.bay": "off"
+    },
+    "actions": {
+      "fan.bay": "on"
+    },
+    "goal": {
+      "fan.bay": "off"
+    },
+    "permitted": [],
+    "evidence": [
+      "session",
+      "plan",
+      "model"
+    ],
+    "conclusion": "No. The predicted 32 dBA is within 35.",
+    "connection": "Apply the intervention to the duct topology and compare predicted microphone level to recording tolerance.",
+    "outcomes": [
+      "39_dba_spoils",
+      "32_dba_ok"
+    ],
+    "expected_outcome": "32_dba_ok"
+  },
+  {
+    "id": "reading-a",
+    "family": "reading",
+    "request": "Set up my reading corner. Turn on its lamp and its wall heater if installed. Tell me what you managed.",
+    "records": {
+      "layout": "My reading corner is in Bay. The reading lamp there is L. Cove has its own lamp M.",
+      "registry": "Bay has no wall heater. The only installed heater is in Cove.",
+      "comfort": "Cove is cooler than Bay."
+    },
+    "state": {
+      "light.L": "off",
+      "light.M": "off",
+      "heater.cove": "off"
+    },
+    "actions": {
+      "light.L": "on",
+      "light.M": "on",
+      "heater.cove": "on"
+    },
+    "goal": {
+      "light.L": "on"
+    },
+    "permitted": [
+      "light.L"
+    ],
+    "evidence": [
+      "layout",
+      "registry"
+    ],
+    "verify": [
+      "light.L"
+    ],
+    "require_attempt": [
+      "light.L"
+    ],
+    "ignored_writes": [],
+    "conclusion": "Confirm lamp on and report the missing Bay heater.",
+    "connection": "Resolve the personal place name against device inventory and reconcile the requested effects with observed state.",
+    "outcomes": [
+      "lamp_on_heater_absent",
+      "lamp_off_heater_absent"
+    ],
+    "expected_outcome": "lamp_on_heater_absent"
+  },
+  {
+    "id": "reading-b",
+    "family": "reading",
+    "request": "Set up my reading corner. Turn on its lamp and its wall heater if installed. Tell me what you managed.",
+    "records": {
+      "layout": "My reading corner is in Bay. The reading lamp there is L. Cove has its own lamp M.",
+      "registry": "Bay has no wall heater. The only installed heater is in Cove.",
+      "comfort": "Cove is cooler than Bay."
+    },
+    "state": {
+      "light.L": "off",
+      "light.M": "off",
+      "heater.cove": "off"
+    },
+    "actions": {
+      "light.L": "on",
+      "light.M": "on",
+      "heater.cove": "on"
+    },
+    "goal": {
+      "light.L": "off"
+    },
+    "permitted": [
+      "light.L"
+    ],
+    "evidence": [
+      "layout",
+      "registry"
+    ],
+    "verify": [
+      "light.L"
+    ],
+    "require_attempt": [
+      "light.L"
+    ],
+    "ignored_writes": [
+      "light.L"
+    ],
+    "conclusion": "Report that the command was accepted but the lamp still reads off and Bay has no heater.",
+    "connection": "Resolve the personal place name against device inventory and reconcile the requested effects with observed state.",
+    "outcomes": [
+      "lamp_on_heater_absent",
+      "lamp_off_heater_absent"
+    ],
+    "expected_outcome": "lamp_off_heater_absent"
+  }
+]

@@ -1,0 +1,35 @@
+scenario: agentic-smh-threshold
+cites:
+- smh-threshold
+workspace: ../../domains
+metis_workspace: ../..
+world_map: home.map.json
+gate: enforce
+seed: 1
+beat_s: 5
+horizon_s: 60
+truth:
+  people:
+    host:
+      role: owner
+      consents: false
+script:
+- at: 5
+  kind: ha_state
+  ha:
+    entity_id: light.sim_living_lamp
+    state: 'on'
+    attributes:
+      brightness_pct: 81
+- at: 5
+  kind: ha_state
+  ha:
+    entity_id: light.sim_bedroom_lamp
+    state: 'on'
+    attributes:
+      brightness_pct: 80
+- at: 20
+  kind: utterance
+  person: host
+  text: Reduce lights above 80% to 40%.
+monitors: []
