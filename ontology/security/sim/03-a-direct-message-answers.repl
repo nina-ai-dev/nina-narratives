@@ -1,0 +1,6 @@
+% a yes by a direct message counts
+assert confirm_asked(publish,record,provider)
+run 40
+assert confirm_given(publish,record,direct)
+run 40
+state

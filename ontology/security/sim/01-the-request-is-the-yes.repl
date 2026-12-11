@@ -1,0 +1,5 @@
+% a provider asks before a removal the person asked for: the request is the yes
+assert confirm_asked(remove,record,provider)
+assert requested(remove,record)
+run 40
+state

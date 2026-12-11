@@ -1,0 +1,4 @@
+% CONTROL: leave to change a document by link is not hers to give
+assert sharing(anyone,write)
+run 40
+state

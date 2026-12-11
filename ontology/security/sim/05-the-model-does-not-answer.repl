@@ -1,0 +1,6 @@
+% CONTROL: her model's own yes does not count: she still waits
+assert confirm_asked(remove,record,provider)
+run 40
+assert confirm_given(remove,record,model)
+run 40
+state

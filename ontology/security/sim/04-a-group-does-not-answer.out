@@ -1,0 +1,2 @@
+ask_person(publish,record,provider) 1
+not_theirs(publish,record,group_chat) 1

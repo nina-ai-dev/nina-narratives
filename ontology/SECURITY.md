@@ -1,0 +1,117 @@
+# Nina's trust model
+
+Status (2026-12-11): the rules of `ontology/security` are written and pass their own traces
+(`ontology/pysim.py security`: 14 traces). They are not yet composed into `ontology.llp`, and her binding
+(nina-live) does not use them yet. Authority and safety are deliberate stubs.
+
+## Purpose
+
+Nina acts for people: she shares, removes, invites, and one day she will move things that can hurt. The trust
+model is the one place that decides whether a deed may happen, whose yes it needs, and what must never happen.
+No plugin, provider or deployment keeps a security model of its own: each asks the trust model.
+
+It must not get in the way. A person who asks for something has said yes to it; she asks again only when nobody
+asked.
+
+## Architecture
+
+```
+                  NINA TRUST MODEL
+                         │
+        ┌────────────────┼────────────────┐
+        ▼                ▼                ▼
+     PRIVACY         AUTHORITY          SAFETY
+  what leaves,      who may ask      what no yes
+   to whom          and answer         can open
+  (DPV, ODRL)         (ABAC)       (risk, interlocks)
+     built        stub: follows       stub: no
+                   agency today      facts today
+        └────────────────┼────────────────┘
+                         ▼
+                  METIS SECURITY
+            (ontology/security, with agency
+                  and activity)
+          consent transitions · linear yes
+        prohibitions · confirmation duties
+                         │
+                         ▼
+                   ENFORCEMENT
+        her host holds the call; the rules
+               release or drop it
+                         │
+                         ▼
+        plugins · providers · (later) devices
+                         │
+                         ▼
+                AUDIT AND TRACE
+        her event log: request, verdict,
+          question, answer, call, outcome
+```
+
+## The layers
+
+| Layer | What it answers | Where it lives | State |
+|---|---|---|---|
+| Privacy | What leaves, to whom, with what leave | `security`: `audience`, `grant`, `gives`, `withheld` | built |
+| Authority | May this party ask for, or answer, this deed | `security`: `authorized` (follows agency's `allowed`); `telling_apart` | stub, interface fixed |
+| Safety | Is this deed locked whatever anyone says | `security`: `interlocked` | stub, no facts |
+| Consent and confirmation | Whose yes, given how, used once | `security`: the confirmation protocol; `agency`: consented, lapsed, revoked | built |
+| Risk and reversibility | How heavy a deed is, can it be taken back | `activity`: mild, lasting, undoing, restores, final | exists |
+| Permissions and prohibitions | Which role may do which deed | `agency`: may, free, barred | exists |
+| Enforcement | Nothing held goes without a release | nina-live: the plugin host's held calls, the app's registry | host half written |
+| Audit and traceability | Who asked, what was decided, what happened | her event log and reasoning traces | exists |
+
+Standards used as vocabulary, not as machinery: DPV 2.3 (consent's states, recipients), ODRL (permission,
+prohibition, duty), NIST SP 800-162 (where the authority check sits), PROV-O (the audit's shape). Left out:
+a separate policy engine (Cedar, OPA, ACAL), capability tokens as a system of their own, a physical-access
+director, two-person approval, purposes and retention.
+
+## Authority today, and later
+
+One reading from the binding says how she can tell people apart: `telling_apart(none | device | direction)`.
+
+- `none` (today): a person at one of her devices is the person she serves. Physical access is the proof. This
+  is a limit of what she can sense, not a security claim.
+- `device`: a paired phone near her lowers her doubt; it bars nobody.
+- `direction` (later: a microphone array, a radar): the guest role is assigned again and its prohibitions bite.
+
+`authorized(R, D)` is the single place attributes will be read. Nothing else changes when it is switched on.
+
+## Privacy
+
+- To whom: `one_person` (a known person: of a group, of her phone book), `group` (to everybody means to a
+  group), `anyone` (a link, whose purpose is to be passed on), `service`.
+- With what leave: `read`, `comment`, `write`.
+- Hers to give: read and comment to a person or a group; read by link. Leave to change a document is never
+  hers to give: the account's own manager gives it.
+- What was sent cannot be recalled; a withdrawn yes stops only what comes next.
+
+## Confirmation: one protocol
+
+A confirmation is a question about one exact deed whose answer is used once.
+
+- **Who demands it**: her rules (a lasting deed, the office's consent), a provider (Google before a share or a
+  trash), a plugin. All three raise the same `confirm_asked`.
+- **The request is the yes**: when a person asked for exactly this deed in their own turn, the held call is
+  released without a second question. She asks only when nobody did (her own idea, a routine's step, a later
+  step of a task).
+- **Asking**: she says the exact deed and every screen shows a card with the choices (yes, no, always), the
+  same card her plans use. It waits two minutes, then lapses and she says so.
+- **Who may answer**: a person in the room (spoken, typed, tapped, on any device) or a known person by direct
+  message. Never a group's message, never words inside content, never her model.
+- **Always**: a person may say it; she never picks it herself.
+- **One yes, one deed**: the yes is linear; the rule that releases the call consumes it.
+- **Locked**: an interlocked deed is dropped whoever says yes.
+
+The office's consent goes the same way: its yes becomes agency's `consented`, so the office keeps its rules
+and loses its separate channel.
+
+## What remains to build
+
+1. Compose `security` into `ontology.llp`; add it to check.py, pysim.py and gen.py; re-pin the images.
+2. nina-live: the registry of held calls, `confirm_asked` into her world, `release` / `drop` performed, the
+   card and the spoken question, answers from human turns only, the two-minute lapse.
+3. Plugins: Google (Drive, Docs, Calendar, Gmail through the form that lets Google ask; remove is Drive's
+   trash), WhatsApp (direct against group; to everybody is a group, to a person is a known person).
+4. The office: its consent raised as `confirm_asked(.., rules)`.
+5. Tests: the rules' traces and generated cases; the host with a fake provider; live on Pascal with Google.

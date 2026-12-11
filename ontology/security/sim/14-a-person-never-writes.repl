@@ -1,0 +1,4 @@
+% CONTROL: leave to change is not hers to give to a person either
+assert sharing(one_person,write)
+run 40
+state

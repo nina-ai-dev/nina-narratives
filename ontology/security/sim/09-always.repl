@@ -1,0 +1,6 @@
+% the person says always: released with the provider's always
+assert confirm_asked(publish,record,provider)
+run 40
+assert confirm_always(publish,record,room)
+run 40
+state

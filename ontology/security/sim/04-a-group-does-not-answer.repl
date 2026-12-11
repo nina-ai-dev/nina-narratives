@@ -1,0 +1,6 @@
+% CONTROL: a yes in a group chat does not count: she still waits
+assert confirm_asked(publish,record,provider)
+run 40
+assert confirm_given(publish,record,group_chat)
+run 40
+state

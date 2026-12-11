@@ -1,0 +1,2 @@
+ask_person(publish,record,plugin) 1
+not_theirs(publish,record,content) 1

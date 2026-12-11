@@ -1,0 +1,4 @@
+% a link for anyone: to read
+assert sharing(anyone,read)
+run 40
+state

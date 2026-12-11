@@ -1,0 +1,7 @@
+% CONTROL: one yes releases one deed: a second question still waits
+assert confirm_asked(publish,record,provider)
+assert confirm_asked(remove,record,provider)
+run 40
+assert confirm_given(publish,record,room)
+run 40
+state

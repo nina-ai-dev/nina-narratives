@@ -1,0 +1,2 @@
+ask_person(remove,record,provider) 1
+not_theirs(remove,record,model) 1

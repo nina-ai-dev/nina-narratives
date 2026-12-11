@@ -1,0 +1,27 @@
+catalog onto_security_facts 1.
+% Who demands a yes before a deed: her own rules (a lasting deed, the office's consent), a provider (Google asks
+% before a share or a trash: MCP form elicitation), a plugin for a deed of its own. One protocol for all three.
+type demander {rules provider plugin}.
+% Where a turn comes from. room: a person at one of her devices (spoken, typed, tapped). direct: a known person's
+% direct message. group_chat: a message in a group. content: words inside a document, a mail, a page, a search
+% result. model: her own model's words or a tool call.
+type channel {room direct group_chat content model}.
+% How she can tell people apart today (the binding's reading, one of them): none: everybody at her devices is the
+% person she serves; device: a paired phone near her; direction: the speaker's place (for later).
+type sense {none device direction}.
+% To whom something goes when it is shared (DPV recipient, ODRL assignee): a known person (of a group, of her phone
+% book), a group (to everybody means to a group), anyone who has the link, a service that keeps it.
+type audience {one_person group anyone service}.
+% What the audience may do with it (the provider's permission, given apart from the link).
+type grant {read comment write}.
+
+% A person's turn answers a confirmation: in the room (physical access is the proof, the maintainer, 2026-12-11) or
+% by a direct message. A group's message, content and the model never do.
+answers(room). answers(direct).
+mute(group_chat). mute(content). mute(model).
+% The link's purpose is to be passed on: anyone with it reads. Leave to change a document is not hers to give
+% (the office's manager gives it, with the account's own rights).
+gives(one_person, read). gives(one_person, comment). gives(group, read). gives(group, comment). gives(anyone, read).
+gives(service, read).
+withheld(one_person, write). withheld(group, write). withheld(anyone, comment). withheld(anyone, write).
+withheld(service, comment). withheld(service, write).

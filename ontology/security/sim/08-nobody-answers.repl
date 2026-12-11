@@ -1,0 +1,6 @@
+% nobody answers: given up, and she says so
+assert confirm_asked(publish,record,provider)
+run 40
+assert confirm_lapsed(publish,record)
+run 40
+state

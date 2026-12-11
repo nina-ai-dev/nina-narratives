@@ -1,0 +1,6 @@
+% the office's consent goes the same way: a yes becomes consented
+assert confirm_asked(set,plan,rules)
+run 40
+assert confirm_given(set,plan,room)
+run 40
+state

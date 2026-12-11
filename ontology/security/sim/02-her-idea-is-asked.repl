@@ -1,0 +1,6 @@
+% a provider asks before a share nobody asked for in their own turn: she asks, a yes in the room releases it
+assert confirm_asked(publish,record,provider)
+run 40
+assert confirm_given(publish,record,room)
+run 40
+state

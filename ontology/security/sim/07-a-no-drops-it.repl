@@ -1,0 +1,6 @@
+% a no in the room gives the call up
+assert confirm_asked(publish,record,provider)
+run 40
+assert confirm_refused(publish,record,room)
+run 40
+state

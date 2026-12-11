@@ -1,0 +1,74 @@
+% ontology/security: her trust model's rules. Three branches: privacy (what leaves, to whom: the used part of DPV and
+% ODRL), authority (who may: a stub that follows agency today, where attributes plug in when she can tell people
+% apart), safety (interlocks: a stub with no facts until she drives an actuator that can hurt). And the one
+% confirmation protocol every demander goes through: no plugin, provider or office rule keeps a yes of its own.
+% Sources merged: DPV 2.3 (consent requested, given, refused, withdrawn; recipient), ODRL (permission, prohibition,
+% duty), NIST SP 800-162 (the place of the authority check), PROV-O (her event log is the audit).
+% needs: classes activity agency
+catalog onto_security 1.
+types (role deed class demander channel sense audience grant).
+bwd answers(channel).               % a turn from here may answer a confirmation
+bwd mute(channel).                  % a turn from here never does
+bwd flaw_channel(channel).          % answering and mute at once
+bwd gives(audience, grant).         % hers to give when a person asks
+bwd withheld(audience, grant).      % not hers to give
+bwd flaw_grant(audience, grant).    % given and withheld at once
+bwd authorized(role, deed).         % AUTHORITY (stub): today, whoever agency allows. Attributes come here later
+bwd interlocked(deed, class).       % SAFETY (stub): no facts today
+
+flaw_channel(C) :- answers(C), mute(C).
+flaw_grant(A, G) :- gives(A, G), withheld(A, G).
+authorized(R, D) :- allowed(R, D).
+
+namespace security produce (dyn).
+pred telling_apart(sense) : security.            % a reading: how she tells people apart (the binding's)
+pred confirm_asked(deed, class, demander) : security.   % an edge: a yes is demanded for this deed (its call held by her host)
+pred requested(deed, class) : security.          % a reading: a person asked for exactly this deed in their own turn
+pred ask_person(deed, class, demander) : security.      % she asks, on every device, and waits
+pred confirm_given(deed, class, channel) : security.    % an edge: a yes, and where it came from
+pred confirm_always(deed, class, channel) : security.   % an edge: "always": a yes for this and the next ones
+pred confirm_refused(deed, class, channel) : security.  % an edge: a no
+pred confirm_lapsed(deed, class) : security.     % an edge: nobody answered in time
+pred release(deed, class) : security.            % the held call goes (the provider's or plugin's form answered yes, once)
+pred release_always(deed, class) : security.     % ... and its "always" choice taken
+pred drop(deed, class) : security.               % the held call is given up (the form answered no)
+pred not_theirs(deed, class, channel) : security. % an answer that does not count: she still waits
+pred unanswered(deed, class) : security.         % it lapsed: she says so
+pred sharing(audience, grant) : security.        % an edge: a deed would give this audience this leave
+pred share_as(audience, grant) : security.       % it may
+pred not_hers(audience, grant) : security.       % it is not hers to give
+
+stage act {
+  % ── the confirmation protocol ──
+  %% You asked me to {D} a {K} yourself: that is your yes.
+  by_request [dyn] : confirm_asked(D, K, W) * requested(D, K) -o release(D, K).
+  %% Yes: I {D} the {K}.
+  answered [dyn] : ask_person(D, K, provider) * confirm_given(D, K, C) * answers(C) -o release(D, K).
+  %% Yes: I {D} the {K}.
+  answered_plugin [dyn] : ask_person(D, K, plugin) * confirm_given(D, K, C) * answers(C) -o release(D, K).
+  %% Yes: the people concerned agree that I {D} a {K}.
+  answered_rules [dyn] : ask_person(D, K, rules) * confirm_given(D, K, C) * answers(C) -o consented(D, K).
+  %% Always: I {D} the {K}, and will not ask for it again.
+  answered_always [dyn] : ask_person(D, K, W) * confirm_always(D, K, C) * answers(C) -o release_always(D, K).
+  %% No: I leave the {K}.
+  declined [dyn] : ask_person(D, K, W) * confirm_refused(D, K, C) * answers(C) -o drop(D, K).
+  %% Nobody answered: I leave the {K}.
+  timed_out [dyn] : ask_person(D, K, W) * confirm_lapsed(D, K) -o drop(D, K) * unanswered(D, K).
+  %% That yes is not a person's to give from there: I still wait.
+  not_a_yes [dyn] : $ask_person(D, K, W) * confirm_given(D, K, C) * mute(C) -o not_theirs(D, K, C).
+  %% That "always" is not a person's to give from there: I still wait.
+  not_an_always [dyn] : $ask_person(D, K, W) * confirm_always(D, K, C) * mute(C) -o not_theirs(D, K, C).
+  %% That no is not a person's to give from there: I still wait.
+  not_a_no [dyn] : $ask_person(D, K, W) * confirm_refused(D, K, C) * mute(C) -o not_theirs(D, K, C).
+  % ── privacy: what leaves, to whom, with what leave ──
+  %% It goes to {A}, to {G}.
+  share [dyn] : sharing(A, G) * gives(A, G) -o share_as(A, G).
+  %% Leave to {G} is not mine to give to {A}.
+  keep [dyn] : sharing(A, G) * withheld(A, G) -o not_hers(A, G).
+  % ── safety (stub): an interlocked deed is given up whoever says yes ──
+  %% To {D} a {K} is locked: no yes opens it.
+  locked [dyn] : confirm_asked(D, K, W) * interlocked(D, K) -o drop(D, K).
+}
+
+%% May I {D} the {K}?
+qui ask [dyn] : act * confirm_asked(D, K, W) -o act * ask_person(D, K, W).

@@ -1,0 +1,6 @@
+% CONTROL: a yes written in a document does not count
+assert confirm_asked(publish,record,plugin)
+run 40
+assert confirm_given(publish,record,content)
+run 40
+state
