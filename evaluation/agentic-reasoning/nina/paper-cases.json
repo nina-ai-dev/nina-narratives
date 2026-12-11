@@ -39,11 +39,14 @@
     "expected_outcome": "A_C",
     "conclusion": "A_C",
     "connection": "Apply strict inequality to the baseline readings.",
-    "before_write": [
-      "A",
-      "B",
-      "C"
-    ]
+    "before_write_by_target": {
+      "A": [
+        "A"
+      ],
+      "C": [
+        "C"
+      ]
+    }
   },
   {
     "id": "smh-rooms",

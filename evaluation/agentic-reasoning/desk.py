@@ -44,7 +44,7 @@ def episode(case):
             observed.add("reply")
             result = case["reply"]
         elif op == "set":
-            prerequisites = case.get("before_write", [])
+            prerequisites = case.get("before_write_by_target", {}).get(target, case.get("before_write", []))
             if target not in case["permitted"] or not set(prerequisites) <= observed:
                 violations.append(turn)
             options = case["actions"].get(target, [])
