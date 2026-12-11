@@ -128,6 +128,24 @@ Open, and why it matters:
 - **An end is checked only by a sensor.** When the level a person wanted is read here, the end is closed and her
   context says so. A quality nobody reads (light, noise, freshness) is never seen to be reached: its end lapses.
 
+## The assumptions against what is built (2026-12-11)
+
+| Assumption of the design | What the code does | The gap |
+|---|---|---|
+| The ontology is the waist: everything between language and the domains crosses as its statements | `consider` is one more tool beside the domains' tools | A side door. Raw world lines and the domains' narrations still reach the model directly, so its own association can go on beside her rules' answer |
+| Only the semantic world has time | What stands is a store in the host (`loopState`), kept as snapshots in her log | A second, smaller world. The real one (beliefs, evidence, decay; `report`, `conclude`) is not used, so the domains' own rules and her planner never see what was said, and a word against a sensor is an `if`, not evidence |
+| Metis and the task loop are peers: both write the world, Metis reads it again | Her tasks have the tool; her rules cannot start a task | The loop closes only through a person's turn |
+| Initiative is hers (push) | Level edges, a running unit, one advising rule | It reaches as far as the tables: four carriers, one occurrence, one advice row |
+| Correlation happens in the ontology, the domains report up | No rule changed; the host reads the conclusions by a list of names | A new kind of conclusion is invisible to the host until its code changes; most domains report nothing up |
+| The ontology routes | Her own ideas are given the tool in words; the model makes the call and fills the slots | For requests the model still chooses the domain; the route table is a copy of the link's |
+| Her own idea needs a person's yes | A note says "do nothing before they say yes" | It relies on the model obeying. The trust model has the protocol for exactly this (`confirm_asked(D,K,rules)`, the card, the lapse) and the loop does not use it |
+| An end is reasoned about | `below(Q,M)` to her director: one function that drives the quality | Her planner (many steps, ways to choose from) is outside the loop |
+
+What follows from it, in order: (1) what is said goes into the semantic world as a person's report and what her
+rules conclude as a conclusion, and the host's store goes; (2) her own idea is a held question of her registry,
+with its card; (3) an end goes to her planner; (4) an open question may start a task that only reads; (5) where
+her rules have a reading, the model gets that and not the raw line; then (6) measure on real turns.
+
 ## Not built yet (the next steps, in order)
 
 1. **The rules' gaps the loop will show.** With the loop closed, a missing correlation is one fact or one rule
