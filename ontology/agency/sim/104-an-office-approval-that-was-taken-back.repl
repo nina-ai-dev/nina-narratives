@@ -1,7 +1,0 @@
-% the office: publish the record, and a contributor took the approval back
-assert asked(publish,record)
-assert asker(owner)
-assert office_consent
-assert revoked(publish,record)
-run 40
-state

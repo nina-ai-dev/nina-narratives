@@ -1,5 +1,5 @@
-ask_person(publish,record,rules) 1
 asker(owner) 1
+consented(publish,record) 1
 doubt(publish,record) 1
 held(publish,record) 1
 office_consent 1

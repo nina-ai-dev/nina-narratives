@@ -42,6 +42,8 @@ stage act {
   % ── the confirmation protocol ──
   %% You asked me to {D} a {K} yourself: that is your yes.
   by_request [dyn] : confirm_asked(D, K, W) * requested(D, K) -o release(D, K).
+  %% The owner is here (their phone is near): in the office, that is the yes to {D} a {K} (the maintainer, 2026-12-07).
+  by_owner_near [dyn] : confirm_asked(D, K, rules) * $owner_near * $office_consent -o consented(D, K).
   %% Yes: I {D} the {K}.
   answered [dyn] : ask_person(D, K, provider) * confirm_given(D, K, C) * answers(C) -o release(D, K).
   %% Yes: I {D} the {K}.
@@ -74,7 +76,5 @@ stage act {
   locked [dyn] : confirm_asked(D, K, W) * interlocked(D, K) -o drop(D, K).
 }
 
-%% I need the consent of the people concerned to {D} a {K}: I ask them, as I ask before any held deed.
-qui seek_consent [dyn] : act * consent_sought(D, K) -o act * confirm_asked(D, K, rules).
 %% May I {D} the {K}?
 qui ask [dyn] : act * confirm_asked(D, K, W) -o act * ask_person(D, K, W).

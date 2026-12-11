@@ -1,7 +1,0 @@
-% V02-C12-S5. The world supplies approval for the reviewed account.
-assert office_consent
-assert asked(publish,record)
-assert asker(nina)
-assert consented(publish,record)
-run 40
-state

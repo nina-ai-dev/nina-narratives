@@ -1,6 +1,0 @@
-% A matching approval clears her own proposal when there is no objection.
-assert office_consent
-assert idea(publish,record)
-assert consented(publish,record)
-run 40
-state

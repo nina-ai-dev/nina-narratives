@@ -1,0 +1,11 @@
+% the office: a member asks to publish the record while the owner's paired phone is near (the maintainer, 2026-12-07:
+% the owner in the room is the approval of a lasting deed). The office holds it as every lasting deed; her host asks
+% it through security's one protocol, and the owner's presence is its answer: consented, and her host releases it.
+assert asked(publish,record)
+assert asker(member)
+assert office_consent
+assert owner_near
+run 40
+assert confirm_asked(publish,record,rules)
+run 40
+state
