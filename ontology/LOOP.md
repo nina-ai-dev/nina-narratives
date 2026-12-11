@@ -1,8 +1,8 @@
 # The loop: her ontology between language and her domains
 
 Status (2026-12-11): designed, and its first closed version is built in nina-live (`core/loop.go`, branch merged to
-main the same day). It is NOT validated: one end-to-end test against the real rules passes; nothing was measured on
-live turns. The next session tests it. The rules of this folder were not changed for it.
+main the same day). It is NOT validated: two end-to-end tests against the real rules pass and one typed question was
+answered on Pascal; nothing was measured on live turns. The next session tests it. The rules of this folder were not changed for it.
 
 ## Purpose
 
@@ -56,7 +56,7 @@ the world and is a reading of every later question. Time lives there, and nowher
 | Movement | From → to | What crosses | Built as |
 |---|---|---|---|
 | Lift | language → ontology | a statement, never a deed: `level_is(Q,S,L)` and `became` (it is so), `below(Q,M)` (an end), `why(Q,L)` (a question), `at(C,S)` and `joined` (going on), `coming(C)` and `ahead` (foretold) | the tool `consider`, for her voice and her tasks |
-| Stand | ontology ↔ world | what was lifted stands for a while (a level 30 min, going on 2 h, coming 12 h, an end 2 h), written to her log and read back at start | `loopWorld`, `loopSave` |
+| Stand | ontology ↔ world | what was lifted stands for a while (a level 30 min, going on 2 h, coming 12 h, an end 2 h), written to her log and read back at start; an unanswered question stands too and is asked again | `loopWorld`, `loopSave`, `loopAsks` |
 | Spread | within the ontology | one beat across influence, remedy, activity, evidence, agency, security, with all readings | her director, unchanged |
 | Lower | ontology → domain | a deed on a class, routed by the bridges' offers to the one tool that carries it out | `loopRoute` |
 | Render | ontology → language | the conclusions in words with their reasons; her own idea with its tool; what the rules cannot explain, handed back as the model's to find out | the tool's answer, a note of her own, one context line |
@@ -89,8 +89,43 @@ otherwise; the contradiction is the model's to say).
 ## What the unexplained does
 
 When her rules know no cause, the answer says so and names what would help: what is going on, what is coming. The
-model asks the person or looks, and lifts what it finds. This is the second half of the recursion: the rules'
-question drives the model's search, and the search's result is a statement again.
+question then stands (as long as its level does) and her rules ask it again, by themselves, with every statement
+that is said or read after it. So "it is humid" (no cause known), then "we are cooking", is answered at the
+second statement: the humidity is high because of the cooking. This is what closes the recursion: the rules'
+question drives the model's search, the search's result is a statement, and the statement re-opens the question.
+
+What the vocabulary cannot say (`what: other`, in the person's words) is recorded in her log (stream `ontology`,
+kind `gap`) and answered plainly. Those records are the list of what the ontology must learn next.
+
+## Self-review (2026-12-11, from the source, before any live data)
+
+Fixed the same day:
+
+- An unanswered `why` was dropped; it stands now and is asked again with what is new (above).
+- A word about a level could hide a sensor's later high or low for half an hour; a read high or low now stands
+  against a word said before it or after it.
+- What the model could not express was lost; it is recorded as a gap.
+- The reading `at(C, here)` had no source at all (step 2 below).
+
+Open, and why it matters:
+
+- **The lift is a tool the model chooses to call.** Nothing makes it call `consider` before a device's tool. The
+  measure is coverage: of the turns that state the world or a wish, how many were lifted. If it is low, the gate
+  should refuse a domain's tool for a turn that names no device and no deed, and say "consider first".
+- **Words are written twice.** The answer's sentences are templates in the host; every rule already has its own
+  sentence (`%%`). A question's answer returns atoms and not the rules that fired, so the host cannot use them.
+- **Time is in the host.** How long a statement stands (30 min, 2 h, 12 h) is a constant in Go. It is knowledge
+  about the world and belongs here, as facts.
+- **Routing is a second copy.** The link finds who offers a deed (`offering`), unexported; the host keeps its own
+  table of the same offers and does not fill a verb's slots (which unit, which room): the model does.
+- **Her rules cannot start a search.** With nobody talking, an open question waits in her context for the next
+  turn. A task of her own could look (the forecast, the calendar, the home's lines) and lift what it finds, but a
+  task acts with the owner's authority, so it needs a way to be read-only first.
+- **A domain's own advice goes round the ontology.** The air's "it is cold outside, winter mode?" is a rule of the
+  air domain said by its own narration. It should be an `idea` told to her director (a bridge row: which rule
+  advises which verb), judged and offered like any other, and said once.
+- **Nothing checks that an end was reached.** After a yes and a deed, the end stands until it lapses; her rules
+  are asked again only when a sensor's level changes.
 
 ## Not built yet (the next steps, in order)
 
@@ -132,6 +167,6 @@ Written here so the next session starts from something concrete; none of it is i
 - Host: `core/loop_test.go` (said, stands, answered across units, over; a control for a quality that does not exist).
 - Live, on Pascal, quiet hours respected: "it is stuffy", "we are about to cook" then "why is it so humid?",
   "I'd like it brighter", "a storm is coming"; a level edge by a sensor; a restart in between.
-- Measure on her log (stream `ontology`, kinds `lift`, `level`, `idea`, `said`, `stands`): how many turns that
+- Measure on her log (stream `ontology`, kinds `lift`, `level`, `joined`, `idea`, `said`, `stands`, `gap`): how many turns that
   state the world were lifted; how many conclusions reached a person; how many ideas had a tool; how often the
   rules had no cause.
