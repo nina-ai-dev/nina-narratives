@@ -47,6 +47,12 @@ NINA_HARNESS=nina-live/scripts/harness/office.sh DIR=~/nina-harness/homebench PA
 - `key_unapplied`: calls the key makes on what the household does not have;
 - `verdict`: `exact`, `wrong`, or `beyond`;
 - `seq`: the range of her events, in the `nina.db` copied beside it.
+- `loop`: her task's loop, one entry a request (nina-live `tasks.trace`, on in the harness unless `TRACE=0`): its
+  time, stop reason, calls, tokens in, out and reasoning, the characters of her thinking and of her words, and the
+  request's size (messages, tool results, characters, and how much of it the runner put before the transcript). The
+  whole `turn` event, with her thinking and what was put before, is in `nina.db` (stream `task`, kind `turn`);
+- `metis`: what her rules and her world did within the case: events by `stream:kind` (gate claims, ontology
+  crossings, the director's questions, ticks, the rules' results), and the rules' results by status.
 
 ## What the harness is not
 

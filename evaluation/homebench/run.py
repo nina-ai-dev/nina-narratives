@@ -146,10 +146,36 @@ def last_seq():
         return c.execute('select coalesce(max(seq),0) from events').fetchone()[0]
 
 
+def turn_of(d):
+    """A task "turn" event (nina-live tasks.trace) in brief: the request's size and what came back. The whole event,
+    her thinking and what was put before the transcript included, stays in nina.db."""
+    u, sent = d.get('usage') or {}, d.get('sent') or {}
+    return {'turn': d.get('turn'), 'ms': d.get('ms'), 'stop': d.get('stop'), 'calls': [c.get('name') for c in d.get('calls') or []],
+            'tokens_in': u.get('in'), 'tokens_out': u.get('out'), 'reasoning_tokens': u.get('reasoning'),
+            'thinking_chars': len(d.get('thinking') or ''), 'text_chars': len(d.get('text') or ''),
+            'sent_messages': sent.get('messages'), 'sent_chars': sent.get('chars'), 'tool_results': sent.get('tool_results'),
+            'pre_chars': sum(len(p) for p in sent.get('pre') or []), 'steered': d.get('steered')}
+
+
+def metis_side(first, last):
+    """What her rules and her world did within a case: events by stream:kind (her task's and her dialog's aside), and
+    the rules' results by status."""
+    out, status = {}, {}
+    with db() as c:
+        for stream, kind, n in c.execute('select stream, kind, count(*) from events where seq between ? and ? and stream '
+                                         "not in ('task', 'dialog') group by 1, 2", (first, last)):
+            out['%s:%s' % (stream, kind)] = n
+        for (data,) in c.execute("select data from events where seq between ? and ? and stream = 'reasoning' and "
+                                 "kind = 'result'", (first, last)):
+            st = json.loads(data or '{}').get('status') or '?'
+            status[st] = status.get(st, 0) + 1
+    return {'events': out, 'results': status}
+
+
 def await_task(since, timeout):
-    """Her typed task's id, then its end: (task id, end event, tools, turns)."""
+    """Her typed task's id, then its end: (task id, end event, tools, turns traced, last seq)."""
     end = time.time() + timeout
-    tid, tools = None, []
+    tid, tools, turns = None, [], []
     while time.time() < end:
         with db() as c:
             for seq, stream, kind, key, data in c.execute(
@@ -161,10 +187,12 @@ def await_task(since, timeout):
                 elif stream == 'task' and tid and key == tid and kind == 'tool':
                     tools.append({'name': d.get('name'), 'args': d.get('args'), 'error': d.get('error'),
                                   'result': (d.get('result') or '')[:600]})
+                elif stream == 'task' and tid and key == tid and kind == 'turn':
+                    turns.append(turn_of(d))
                 elif stream == 'task' and tid and key == tid and kind in END:
-                    return tid, dict(d, kind=kind), tools, since
+                    return tid, dict(d, kind=kind), tools, turns, since
         time.sleep(0.5)
-    return tid, {'kind': 'timeout'}, tools, since
+    return tid, {'kind': 'timeout'}, tools, turns, since
 
 
 def main():
@@ -205,9 +233,9 @@ def main():
         t1 = time.time()
         try:
             post(PANEL + '/api/do', {'action': 'task', 'arg': case['input']})
-            tid, end, tools, last = await_task(since, a.case_timeout)
+            tid, end, tools, turns, last = await_task(since, a.case_timeout)
         except (urllib.error.URLError, OSError) as e:
-            tid, end, tools, last = None, {'kind': 'error', 'error': str(e)}, [], since
+            tid, end, tools, turns, last = None, {'kind': 'error', 'error': str(e)}, [], [], since
         t2 = time.time()
         time.sleep(2)                             # what she sent, reported back
         final = ha('state', response=True)['home_status']
@@ -221,6 +249,7 @@ def main():
                'turns': end.get('turns'), 'calls': end.get('calls'), 'tools': tools,
                'asked': asked, 'did': did, 'missing': missing, 'extra': extra, 'key_unapplied': odd,
                'error_inputs': errors, 'verdict': verdict, 'seq': [since + 1, last],
+               'loop': turns, 'metis': metis_side(since + 1, last),
                'secs': {'setup': round(t1 - t0, 1), 'task': round(t2 - t1, 1)}}
         out.write(json.dumps(row, ensure_ascii=False) + '\n')
         out.flush()
