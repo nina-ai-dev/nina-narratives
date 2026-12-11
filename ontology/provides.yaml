@@ -104,10 +104,11 @@ plans:
 # member's bridge offers), and she says what she did and why; advised again within two hours she does not do it again
 # (somebody took it back): she offers it. A person's to decide (suggest): her one confirmation question, with its
 # card. When her director cannot be asked, the domain says it itself, as before. One row a rule: the member, its rule,
-# the deed on the class it advises, which verb is meant (where) and that verb's name for her words (verb)
+# the deed on the class it advises, which verb is meant (where), the verb's slots from the rule's bindings (slots:
+# device: U, the unit cold_advice fired for) and that verb's name for her words (verb)
 # (nina-live core/loop.go, loopAdvice).
 advice:
-  - {member: air, rule: cold_advice, deed: set, class: airing, where: {winter: "on"}, verb: WINTER_ON}
+  - {member: air, rule: cold_advice, deed: set, class: airing, where: {winter: "on"}, slots: {device: U}, verb: WINTER_ON}
 
 # What goes on, read from a member's levels as a quality's level is (carriers): a level atom of the member's that
 # holds means the occurrence goes on in that sphere. Her host gives it as the reading at(C,S) with every question,
