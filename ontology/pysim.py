@@ -17,7 +17,7 @@ METIS: the metis shell (default: metis-agent's, in the sibling perotheia-package
 import glob, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ORDER = "classes qualities evidence activity influence remedy agency meaning".split()
+ORDER = "classes qualities evidence activity influence remedy agency meaning security".split()
 SEEDS = (1, 2, 3)
 
 

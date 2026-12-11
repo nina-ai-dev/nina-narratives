@@ -6,17 +6,17 @@
 % duty), NIST SP 800-162 (the place of the authority check), PROV-O (her event log is the audit).
 % needs: classes activity agency
 catalog onto_security 1.
-types (role deed class demander channel sense audience grant).
-bwd answers(channel).               % a turn from here may answer a confirmation
-bwd mute(channel).                  % a turn from here never does
-bwd flaw_channel(channel).          % answering and mute at once
+types (role deed class demander via sense audience grant).
+bwd answers(via).               % a turn from here may answer a confirmation
+bwd mute(via).                  % a turn from here never does
+bwd flaw_via(via).          % answering and mute at once
 bwd gives(audience, grant).         % hers to give when a person asks
 bwd withheld(audience, grant).      % not hers to give
 bwd flaw_grant(audience, grant).    % given and withheld at once
 bwd authorized(role, deed).         % AUTHORITY (stub): today, whoever agency allows. Attributes come here later
 bwd interlocked(deed, class).       % SAFETY (stub): no facts today
 
-flaw_channel(C) :- answers(C), mute(C).
+flaw_via(C) :- answers(C), mute(C).
 flaw_grant(A, G) :- gives(A, G), withheld(A, G).
 authorized(R, D) :- allowed(R, D).
 
@@ -25,14 +25,14 @@ pred telling_apart(sense) : security.            % a reading: how she tells peop
 pred confirm_asked(deed, class, demander) : security.   % an edge: a yes is demanded for this deed (its call held by her host)
 pred requested(deed, class) : security.          % a reading: a person asked for exactly this deed in their own turn
 pred ask_person(deed, class, demander) : security.      % she asks, on every device, and waits
-pred confirm_given(deed, class, channel) : security.    % an edge: a yes, and where it came from
-pred confirm_always(deed, class, channel) : security.   % an edge: "always": a yes for this and the next ones
-pred confirm_refused(deed, class, channel) : security.  % an edge: a no
+pred confirm_given(deed, class, via) : security.    % an edge: a yes, and where it came from
+pred confirm_always(deed, class, via) : security.   % an edge: "always": a yes for this and the next ones
+pred confirm_refused(deed, class, via) : security.  % an edge: a no
 pred confirm_lapsed(deed, class) : security.     % an edge: nobody answered in time
 pred release(deed, class) : security.            % the held call goes (the provider's or plugin's form answered yes, once)
 pred release_always(deed, class) : security.     % ... and its "always" choice taken
 pred drop(deed, class) : security.               % the held call is given up (the form answered no)
-pred not_theirs(deed, class, channel) : security. % an answer that does not count: she still waits
+pred not_theirs(deed, class, via) : security. % an answer that does not count: she still waits
 pred unanswered(deed, class) : security.         % it lapsed: she says so
 pred sharing(audience, grant) : security.        % an edge: a deed would give this audience this leave
 pred share_as(audience, grant) : security.       % it may
@@ -62,9 +62,9 @@ stage act {
   not_a_no [dyn] : $ask_person(D, K, W) * confirm_refused(D, K, C) * mute(C) -o not_theirs(D, K, C).
   % ── privacy: what leaves, to whom, with what leave ──
   %% It goes to {A}, to {G}.
-  share [dyn] : sharing(A, G) * gives(A, G) -o share_as(A, G).
+  share_given [dyn] : sharing(A, G) * gives(A, G) -o share_as(A, G).
   %% Leave to {G} is not mine to give to {A}.
-  keep [dyn] : sharing(A, G) * withheld(A, G) -o not_hers(A, G).
+  share_withheld [dyn] : sharing(A, G) * withheld(A, G) -o not_hers(A, G).
   % ── safety (stub): an interlocked deed is given up whoever says yes ──
   %% To {D} a {K} is locked: no yes opens it.
   locked [dyn] : confirm_asked(D, K, W) * interlocked(D, K) -o drop(D, K).

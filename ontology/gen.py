@@ -5,7 +5,7 @@ The oracle reads only the knowledge (*/facts.llp) and says in Python what the RE
 rules run with several seeds. Every deterministic case expects the same conclusion for each seed. The remedy
 oracle checks each weighted selection against that cause’s independently derived candidates.
 
-    METISC=... ontology/gen.py [agency own evidence causes clash foresee weigh remedy activity]
+    METISC=... ontology/gen.py [agency own evidence causes clash foresee weigh remedy activity security]
 """
 import itertools, os, re, subprocess, sys, tempfile
 from collections import Counter
@@ -16,7 +16,7 @@ from weights import sample
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 METISC = os.environ.get("METISC") or os.path.join(HERE, "../../perotheia-packages/metis-lang/src/metisc")
-DOMAINS = "classes qualities evidence activity influence remedy agency meaning".split()
+DOMAINS = "classes qualities evidence activity influence remedy agency meaning security".split()
 SEEDS = 4
 TMP = tempfile.mkdtemp(prefix="onto-gen-")
 
@@ -212,7 +212,40 @@ def activity():
         for c, d in itertools.combinations(users(s), 2):
             yield "%s is short, a %s and a %s are coming" % (s, c, d), "activity", ["short(%s)" % s, "coming(%s)" % c, "coming(%s)" % d], "idea wanted_for", (lambda got: len(got) >= 2)
 
-FAMILIES = [agency, own, evidence, causes, clash, foresee, weigh, remedy, activity]
+def security():
+    """Her trust model: every demander asked with and without the person's own request; every channel's yes, always and
+    no; the lapse; one yes for two questions; every audience and leave shared. The oracle reads security/facts.llp."""
+    answers = {c for (c,) in f("answers")}
+    gives, withheld = f("gives"), f("withheld")
+    names = "release release_always drop ask_person not_theirs unanswered consented share_as not_hers sharing"
+    pairs = [(d, k) for d, k in (("remove", "record"), ("publish", "document"), ("set", "document"), ("invite", "person"))
+             if d in D and k in K]
+    for (d, k), w in itertools.product(pairs, TYPES["demander"]):
+        yield "%s asks before %s %s, a person asked for it" % (w, d, k), "security", \
+            ["confirm_asked(%s,%s,%s)" % (d, k, w), "requested(%s,%s)" % (d, k)], names, {"release(%s,%s)" % (d, k)}
+        yield "%s asks before %s %s, nobody asked" % (w, d, k), "security", \
+            ["confirm_asked(%s,%s,%s)" % (d, k, w)], names, {"ask_person(%s,%s,%s)" % (d, k, w)}
+        asked = "ask_person(%s,%s,%s)" % (d, k, w)
+        for c in TYPES["via"]:
+            heard = c in answers
+            yes = ({"consented(%s,%s)" if w == "rules" else "release(%s,%s)"} if heard else set())
+            want = {x % (d, k) for x in yes} if heard else {asked, "not_theirs(%s,%s,%s)" % (d, k, c)}
+            yield "a yes from %s to %s, %s %s" % (c, w, d, k), "security", [asked, "confirm_given(%s,%s,%s)" % (d, k, c)], names, want
+            want = {"release_always(%s,%s)" % (d, k)} if heard else {asked, "not_theirs(%s,%s,%s)" % (d, k, c)}
+            yield "an always from %s to %s, %s %s" % (c, w, d, k), "security", [asked, "confirm_always(%s,%s,%s)" % (d, k, c)], names, want
+            want = {"drop(%s,%s)" % (d, k)} if heard else {asked, "not_theirs(%s,%s,%s)" % (d, k, c)}
+            yield "a no from %s to %s, %s %s" % (c, w, d, k), "security", [asked, "confirm_refused(%s,%s,%s)" % (d, k, c)], names, want
+        yield "nobody answers %s, %s %s" % (w, d, k), "security", [asked, "confirm_lapsed(%s,%s)" % (d, k)], names, \
+            {"drop(%s,%s)" % (d, k), "unanswered(%s,%s)" % (d, k)}
+        if w != "rules":  # one yes, one deed: two questions, one answer, one release; the other still waits
+            yield "one yes for two questions to %s, %s %s" % (w, d, k), "security", [asked, asked, "confirm_given(%s,%s,room)" % (d, k)], \
+                names, {"release(%s,%s)" % (d, k), asked}
+    for a, g in itertools.product(TYPES["audience"], TYPES["grant"]):
+        want = {"share_as(%s,%s)" % (a, g)} if (a, g) in gives else {"not_hers(%s,%s)" % (a, g)} if (a, g) in withheld \
+            else {"sharing(%s,%s)" % (a, g)}
+        yield "sharing %s with %s" % (g, a), "security", ["sharing(%s,%s)" % (a, g)], names, want
+
+FAMILIES = [agency, own, evidence, causes, clash, foresee, weigh, remedy, activity, security]
 
 def one(case, weighted=False):
     label, world, atoms, names, want = case

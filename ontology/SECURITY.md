@@ -1,8 +1,9 @@
 # Nina's trust model
 
-Status (2026-12-11): the rules of `ontology/security` are written and pass their own traces
-(`ontology/pysim.py security`: 14 traces). They are not yet composed into `ontology.llp`, and her binding
-(nina-live) does not use them yet. Authority and safety are deliberate stubs.
+Status (2026-12-11): the rules of `ontology/security` are written, composed into `ontology.llp` and checked with
+the rest (`ontology/check.py`; `ontology/pysim.py security`: 14 traces; `ontology/gen.py security`: 236 generated
+cases). Her binding (nina-live) does not use them yet. Authority and safety are deliberate stubs. Where a turn comes
+from is the type `via` (the office has its own `channel`: its rooms and threads).
 
 ## Purpose
 
@@ -108,7 +109,7 @@ and loses its separate channel.
 
 ## What remains to build
 
-1. Compose `security` into `ontology.llp`; add it to check.py, pysim.py and gen.py; re-pin the images.
+1. ~~Compose `security` into `ontology.llp`; add it to check.py, pysim.py and gen.py; re-pin the images.~~ Done.
 2. nina-live: the registry of held calls, `confirm_asked` into her world, `release` / `drop` performed, the
    card and the spoken question, answers from human turns only, the two-minute lapse.
 3. Plugins: Google (Drive, Docs, Calendar, Gmail through the form that lets Google ask; remove is Drive's

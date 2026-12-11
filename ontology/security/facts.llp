@@ -2,10 +2,10 @@ catalog onto_security_facts 1.
 % Who demands a yes before a deed: her own rules (a lasting deed, the office's consent), a provider (Google asks
 % before a share or a trash: MCP form elicitation), a plugin for a deed of its own. One protocol for all three.
 type demander {rules provider plugin}.
-% Where a turn comes from. room: a person at one of her devices (spoken, typed, tapped). direct: a known person's
-% direct message. group_chat: a message in a group. content: words inside a document, a mail, a page, a search
-% result. model: her own model's words or a tool call.
-type channel {room direct group_chat content model}.
+% Where a turn comes from (via: the office has its own "channel", its rooms and threads). room: a person at one of
+% her devices (spoken, typed, tapped). direct: a known person's direct message. group_chat: a message in a group.
+% content: words inside a document, a mail, a page, a search result. model: her own model's words or a tool call.
+type via {room direct group_chat content model}.
 % How she can tell people apart today (the binding's reading, one of them): none: everybody at her devices is the
 % person she serves; device: a paired phone near her; direction: the speaker's place (for later).
 type sense {none device direction}.

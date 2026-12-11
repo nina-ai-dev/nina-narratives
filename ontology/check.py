@@ -18,7 +18,7 @@ import glob, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = HERE
-ORDER = "classes qualities evidence activity influence remedy agency meaning".split()
+ORDER = "classes qualities evidence activity influence remedy agency meaning security".split()
 HEAD = "catalog sim 1.\nlayers (dyn).\nstages (act).\n"
 
 
@@ -164,6 +164,7 @@ BAD = [  # (the flaw, the domain whose knowledge gets the row, the row)
     ("flaw_left", "qualities", "amiss(humidity, high)."), ("flaw_minded", "influence", "minds(sleep, humidity, high)."),
     ("flaw_grave", "influence", "grave(cooking, temperature, high)."),
     ("flaw_may", "agency", "barred(owner, begin)."), ("flaw_force", "agency", "waits(question)."), ("flaw_dire", "influence", "dire(cooking)."), ("flaw_without", "activity", "without(rest, sleep)."), ("flaw_match", "meaning", "hints(exact)."),
+    ("flaw_via", "security", "mute(room)."), ("flaw_grant", "security", "withheld(one_person, read)."),
 ]
 
 

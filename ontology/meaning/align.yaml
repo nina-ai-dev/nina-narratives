@@ -172,3 +172,29 @@ relation:
   revoked: {iri: "https://w3id.org/dpv#ConsentWithdrawn", match: close}
   piles: {iri: "https://www.w3.org/2019/wot/td#isIdempotent", match: related}
   undoes: {iri: "https://schema.org/UndoAction", match: related}
+# security (2026-12-11): DPV 2.3's Recipient for whom a deed gives something; ODRL 2.2's common actions read,
+# annotate and modify for the leave given. Where a demand for a yes comes from, the channel of a turn and how she tells
+# people apart are her own.
+demander:
+  rules: {nina_only: "Her own rules ask for a person's yes before a deed (a lasting deed, the office's consent)."}
+  provider: {nina_only: "A provider asks for the person's confirmation before a deed (an MCP server's form elicitation)."}
+  plugin: {nina_only: "One of her plugins asks for the person's yes before a deed of its own."}
+via:
+  room: {nina_only: "A person at one of her devices: spoken, typed or tapped (physical access is the proof today)."}
+  direct: {nina_only: "A known person's direct message to her."}
+  group_chat: {nina_only: "A message in a group she is in: it never answers a confirmation."}
+  content: {nina_only: "Words inside a document, a mail, a page or a search result: never a person's answer."}
+  model: {nina_only: "Her own model's words or a tool call: never a person's answer."}
+sense:
+  none: {nina_only: "She cannot tell people apart: a person at her devices is the person she serves."}
+  device: {nina_only: "A paired phone near her lowers her doubt about who speaks."}
+  direction: {nina_only: "The speaker's place (a microphone array, a radar) tells people apart."}
+audience:
+  one_person: {iri: "https://w3id.org/dpv#Recipient", match: broad}
+  group: {iri: "https://w3id.org/dpv#Recipient", match: broad}
+  anyone: {nina_only: "Whoever holds the link: a recipient set that is passed on by design."}
+  service: {iri: "https://w3id.org/dpv#Recipient", match: broad}
+grant:
+  read: {iri: "http://www.w3.org/ns/odrl/2/read", match: close}
+  comment: {iri: "http://www.w3.org/ns/odrl/2/annotate", match: close}
+  write: {iri: "http://www.w3.org/ns/odrl/2/modify", match: close}
