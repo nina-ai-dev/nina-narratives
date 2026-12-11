@@ -105,6 +105,20 @@ question drives the model's search, and the search's result is a statement again
 5. **The director's memory.** What stands is kept by the host. A cause or a risk that lasts should be a fact of
    the rules, with its own end, so that they can reason about how long.
 
+## Candidates for step 1 (NOT validated: not compiled, no trace, no generated case)
+
+Written here so the next session starts from something concrete; none of it is in the rules.
+
+- `remedy/facts.llp`: the ventilation's winter mode as a shield, `shields(set, airing, temperature, outside)`.
+  With the existing `through` and `by_shutting` rules this alone would answer "it is cold here" with "it is cold
+  outside too and comes in; set the airing", routed to the air domain's own verb. Open: `set` is one deed for
+  several of the air's verbs, so the bridge must say which verb is the default for her own proposals.
+- `influence`: a function going on that draws from a sphere whose level just turned bad, before it is felt here:
+  `became(Q, S, L)` with `going(K)`, `draws(K, S)`, `carries(Q, S, here)` and something here that minds `Q` at `L`
+  concludes `foreseen`. This is the air domain's `cold_advice` said once for every function and quality.
+- `activity`: an occurrence a person says is going on (`at(C, here)` standing) should count as `going(C)` for the
+  rules that ask what is going on, with its end when it is said to be over.
+
 ## How to test it (next session)
 
 - Rules: traces per movement in `ontology/*/sim` already cover spread; add traces for the lifted statements.
