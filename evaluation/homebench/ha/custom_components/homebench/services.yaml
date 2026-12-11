@@ -1,0 +1,5 @@
+load:
+  fields:
+    home_id: {required: true, selector: {number: {min: 0, max: 100000, mode: box}}}
+state: {}
+clear: {}

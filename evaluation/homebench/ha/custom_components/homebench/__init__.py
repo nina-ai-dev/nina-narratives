@@ -1,0 +1,123 @@
+"""HomeBench households in Home Assistant (nina-narratives evaluation/homebench): a household's rooms as areas and
+its devices as native entities of every kind the benchmark names, exposed to Assist (so to HA's MCP server), for a
+Nina's run of the benchmark against a real Home Assistant. No real device is touched: these entities are records.
+
+    homebench:            # configuration.yaml; households in <config>/homebench/homes.jsonl (HomeBench's home_status)
+
+Services: homebench.load {home_id} (a new household: its areas and entities made anew; the same one: its states
+reset), homebench.state (the household as HomeBench writes it: {room: {device: {state, attributes}}}),
+homebench.clear (none left)."""
+from __future__ import annotations
+
+import asyncio
+import json
+import logging
+from pathlib import Path
+
+import voluptuous as vol
+
+from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
+from homeassistant.helpers import area_registry as ar, discovery, entity_registry as er
+from homeassistant.components.homeassistant.exposed_entities import async_expose_entity
+
+from .model import Device, spoken
+
+DOMAIN = 'homebench'
+PLATFORMS = ['light', 'climate', 'water_heater', 'fan', 'humidifier', 'cover', 'media_player', 'switch', 'number',
+             'sensor', 'button']
+_LOG = logging.getLogger(__name__)
+
+
+async def async_setup(hass: HomeAssistant, config: dict) -> bool:
+    data = hass.data[DOMAIN] = {'platforms': {}, 'devices': [], 'entities': [], 'home': None}
+    for p in PLATFORMS:
+        hass.async_create_task(discovery.async_load_platform(hass, p, DOMAIN, {}, config))
+    store = Path(hass.config.path(DOMAIN))
+
+    def read(home_id):
+        with open(store / 'homes.jsonl') as f:
+            for line in f:
+                if line.strip():
+                    h = json.loads(line)
+                    if int(h['home_id']) == home_id:
+                        return h['home_status']
+        raise vol.Invalid('no household %s in %s' % (home_id, store / 'homes.jsonl'))
+
+    def ours_file():
+        return store / 'areas.json'
+
+    async def clear():
+        for e in data['entities']:
+            await e.async_remove(force_remove=True)
+        data['entities'], data['devices'], data['home'] = [], [], None
+        ents = er.async_get(hass)
+        for entry in [x for x in ents.entities.values() if x.platform == DOMAIN]:
+            ents.async_remove(entry.entity_id)
+        areas = ar.async_get(hass)
+        ours = await hass.async_add_executor_job(lambda: json.loads(ours_file().read_text()) if ours_file().exists() else [])
+        for aid in ours:
+            if areas.async_get_area(aid):
+                areas.async_delete(aid)
+        await hass.async_add_executor_job(ours_file().write_text, '[]')
+
+    async def load(call: ServiceCall):
+        home_id = int(call.data['home_id'])
+        if data['home'] == home_id:
+            for d in data['devices']:
+                d.reset()
+                d.changed()
+            return
+        for _ in range(100):
+            if len(data['platforms']) == len(PLATFORMS):
+                break
+            await asyncio.sleep(0.1)
+        status = await hass.async_add_executor_job(read, home_id)
+        await clear()
+        from . import kinds
+        areas, ents, made, ours = ar.async_get(hass), er.async_get(hass), [], []
+        for room, devs in status.items():
+            name = spoken(room)
+            area = areas.async_get_area_by_name(name)
+            if area is None:
+                area = areas.async_create(name)
+                ours.append(area.id)
+            for kind, raw in devs.items():
+                if not isinstance(raw, dict) or 'state' not in raw:
+                    continue
+                d = Device(room, kind, raw)
+                es = kinds.entities(d)
+                if not es:
+                    continue
+                data['devices'].append(d)
+                made += [(area.id, p, e) for p, e in es]
+        await hass.async_add_executor_job(ours_file().write_text, json.dumps(ours))
+        for p in PLATFORMS:
+            batch = [e for _, q, e in made if q == p]
+            if batch:
+                await data['platforms'][p].async_add_entities(batch)
+        for area_id, _, e in made:
+            if e.entity_id:
+                ents.async_update_entity(e.entity_id, area_id=area_id)
+                async_expose_entity(hass, 'conversation', e.entity_id, True)
+        data['entities'] = [e for _, _, e in made]
+        data['home'] = home_id
+        _LOG.info('homebench: household %s, %d devices, %d entities', home_id, len(data['devices']), len(made))
+
+    async def state(call: ServiceCall):
+        out = {}
+        for d in data['devices']:
+            out.setdefault(d.room, {})[d.kind] = d.bench()
+        return {'home_id': data['home'], 'home_status': out}
+
+    async def clear_call(call: ServiceCall):
+        await clear()
+
+    hass.services.async_register(DOMAIN, 'load', load, schema=vol.Schema({vol.Required('home_id'): vol.Coerce(int)}))
+    hass.services.async_register(DOMAIN, 'state', state, supports_response=SupportsResponse.ONLY)
+    hass.services.async_register(DOMAIN, 'clear', clear_call)
+    return True
+
+
+def keep_platform(hass: HomeAssistant, name: str):
+    from homeassistant.helpers import entity_platform
+    hass.data[DOMAIN]['platforms'][name] = entity_platform.async_get_current_platform()
