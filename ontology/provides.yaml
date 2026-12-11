@@ -99,13 +99,15 @@ plans:
   - {class: cooking, reading: coming, plan: coming, observed_by: "activity (coming: restock), plan (coming)"}
 
 # A domain's own advice is an idea of hers (LOOP.md). A member's rule that advises a deed fires as it always did; her
-# host then tells her director idea(D,K) instead of letting the domain say it, and her agency says what becomes of it:
-# hers to offer (propose), a person's to decide (suggest), or nothing. She offers it once, in the domain's own
-# sentence, with the verb that does it; a yes is a request like any other. When her director cannot be asked, the
-# domain says it itself, as before. One row a rule: the member, its rule, the deed on the class it advises, and the
-# member's verb that carries it out (nina-live core/loop.go, loopAdvice).
+# host then tells her director idea(D,K) instead of letting the domain say it, and her agency says what becomes of it.
+# Hers to do (propose): her link carries it out at once by the member's verb that `where` means (the terms of the
+# member's bridge offers), and she says what she did and why; advised again within two hours she does not do it again
+# (somebody took it back): she offers it. A person's to decide (suggest): her one confirmation question, with its
+# card. When her director cannot be asked, the domain says it itself, as before. One row a rule: the member, its rule,
+# the deed on the class it advises, which verb is meant (where) and that verb's name for her words (verb)
+# (nina-live core/loop.go, loopAdvice).
 advice:
-  - {member: air, rule: cold_advice, deed: set, class: airing, verb: WINTER_ON}
+  - {member: air, rule: cold_advice, deed: set, class: airing, where: {winter: "on"}, verb: WINTER_ON}
 
 # What goes on, read from a member's levels as a quality's level is (carriers): a level atom of the member's that
 # holds means the occurrence goes on in that sphere. Her host gives it as the reading at(C,S) with every question,
