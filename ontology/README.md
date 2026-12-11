@@ -48,6 +48,13 @@ a replay is too. Permissions are open (a security ontology will have them): the 
 Only one of the 37 baseline scenarios runs a director that includes the ontology (b01-c02-ventilation), so "the 37 are
 the same" says that nothing else broke, not that the ontology works.
 
+## Between language and the domains (LOOP.md)
+
+What a person says that is not a deed (how things are, what they want, what goes on, what is coming) is lifted to
+statements of this ontology, stands in her semantic world, and is answered across the units with its reasons;
+her own ideas are routed to the tool that carries them out and offered. `LOOP.md` has the design, what is built
+(nina-live `core/loop.go`) and what is not.
+
 ## Rules of the house
 
 - A notion is defined in one domain. A domain that needs it lists the owner under `% needs:` and never repeats it.

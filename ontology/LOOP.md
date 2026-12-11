@@ -1,0 +1,116 @@
+# The loop: her ontology between language and her domains
+
+Status (2026-12-11): designed, and its first closed version is built in nina-live (`core/loop.go`, branch merged to
+main the same day). It is NOT validated: one end-to-end test against the real rules passes; nothing was measured on
+live turns. The next session tests it. The rules of this folder were not changed for it.
+
+## Purpose
+
+Nina has two reasoners. The language model understands what a person says; her rules (Metis) know what is so,
+what stands against what, and what may be done. Before this design they met at one narrow point: the model chose a
+domain's tool, and her ontology answered one question about one deed (may it go). Everything a person says that is
+not a deed (how things are, what they want, what is going on, what is coming) stayed with the model, and everything
+her rules could conclude by themselves stopped at a log entry.
+
+The loop makes her ontology the waist of an hourglass. Language comes in above, the domains act below, and
+everything that crosses from one to the other crosses as statements of the ontology. Cross-domain reasoning then
+happens in one place, with reasons, and it is remembered.
+
+## The recursion
+
+```
+        a person's turn                the world changes
+              │                              │
+              ▼                              ▼
+   LLM (voice, or a task's loop)        sensors, plugins
+              │ lift                         │ feed
+              ▼                              ▼
+        ┌───────────────────────────────────────────┐
+        │              SEMANTIC WORLD               │
+        │  readings · what was said and stands ·    │◄──────────┐
+        │  ends wanted · what goes on · what comes  │           │
+        └───────────────────────────────────────────┘           │
+              │ every question carries all of it                │
+              ▼                                                 │
+        ┌───────────────────────────────────────────┐           │
+        │            ONTOLOGY (director)            │           │
+        │  spread: cause · carried in · clash ·     │           │
+        │  foreseen · at risk · the deed that helps │           │
+        └───────────────────────────────────────────┘           │
+              │ lower: deed on a class → the one tool           │
+              ▼                                                 │
+           domains and plugins ── outcome, report ──────────────┤
+              │ render                                          │
+              ▼                                                 │
+   LLM: the answer with its reasons, her own idea               │
+              │                                                 │
+              └── what it finds out is lifted again ────────────┘
+```
+
+Only the semantic world has time. Her director answers one beat and forgets (all but what is going on); the model
+forgets between turns. What makes the loop a recursion is that every conclusion and every statement goes back into
+the world and is a reading of every later question. Time lives there, and nowhere else.
+
+## The five movements
+
+| Movement | From → to | What crosses | Built as |
+|---|---|---|---|
+| Lift | language → ontology | a statement, never a deed: `level_is(Q,S,L)` and `became` (it is so), `below(Q,M)` (an end), `why(Q,L)` (a question), `at(C,S)` and `joined` (going on), `coming(C)` and `ahead` (foretold) | the tool `consider`, for her voice and her tasks |
+| Stand | ontology ↔ world | what was lifted stands for a while (a level 30 min, going on 2 h, coming 12 h, an end 2 h), written to her log and read back at start | `loopWorld`, `loopSave` |
+| Spread | within the ontology | one beat across influence, remedy, activity, evidence, agency, security, with all readings | her director, unchanged |
+| Lower | ontology → domain | a deed on a class, routed by the bridges' offers to the one tool that carries it out | `loopRoute` |
+| Render | ontology → language | the conclusions in words with their reasons; her own idea with its tool; what the rules cannot explain, handed back as the model's to find out | the tool's answer, a note of her own, one context line |
+
+A request that names its deed ("turn the light on") still goes straight to its tool and is judged by the gate. The
+loop is for everything else.
+
+## Initiative
+
+- **Pull**: a person speaks; the model lifts; the rules answer in the same turn.
+- **Push**: the world changes (a level becomes high, low or fair). Her rules are told the edge and asked why it is
+  so, and for any end a person wanted that is not reached. An idea of hers is said as a note with its reason: once
+  in two hours for the same idea, kept while nobody is there or quiet is asked, said when somebody comes in.
+- **Alert**: what a person must hear is said at once, whoever was asking, and again only after ten minutes.
+
+Her own ideas are offered, never carried out by the loop. A person's yes is a request like any other and is judged
+by the gate and the trust model (SECURITY.md: she asks only when nobody asked).
+
+## What the lift cannot do
+
+It adds what is so. It cannot say who asks, who consented, that somebody is near, or that anything is allowed:
+those readings are not in its vocabulary, which is read from this folder (the qualities, levels and spheres of
+`qualities/facts.llp`, the occurrences of `classes/facts.llp`). So a model that lifts wrongly can make her more
+careful or make her offer something useless; it cannot open a deed.
+
+A person's word about a level stands before a sensor's for the same quality and place while it stands. That is a
+choice: the person is in the room. A contradiction between the two is the model's to report (`surprised`).
+
+## What the unexplained does
+
+When her rules know no cause, the answer says so and names what would help: what is going on, what is coming. The
+model asks the person or looks, and lifts what it finds. This is the second half of the recursion: the rules'
+question drives the model's search, and the search's result is a statement again.
+
+## Not built yet (the next steps, in order)
+
+1. **The rules' gaps the loop will show.** With the loop closed, a missing correlation is one fact or one rule
+   here, not a prompt. Known: a function that draws from a sphere whose level turned bad (the ventilation and the
+   cold outside: today a rule inside the air domain); an occurrence said to go on is not `going` to activity.
+2. **Domains up.** What a domain's own rules conclude (a station failed, the air's advice) reaches the ontology
+   only where a bridge has `reports:`/`noted:`. Every domain conclusion that is about the world should be an edge.
+3. **Deterministic lifts.** The forecast, the calendar and presence are read by code; their statements should be
+   lifted by a table in `provides.yaml` (as levels are), not by the model remembering to.
+4. **Requests by deed.** A request could name the deed and the class and be routed by the same offers, so the
+   model never chooses a domain. Today only her own ideas are routed.
+5. **The director's memory.** What stands is kept by the host. A cause or a risk that lasts should be a fact of
+   the rules, with its own end, so that they can reason about how long.
+
+## How to test it (next session)
+
+- Rules: traces per movement in `ontology/*/sim` already cover spread; add traces for the lifted statements.
+- Host: `core/loop_test.go` (said, stands, answered across units, over; a control for a quality that does not exist).
+- Live, on Pascal, quiet hours respected: "it is stuffy", "we are about to cook" then "why is it so humid?",
+  "I'd like it brighter", "a storm is coming"; a level edge by a sensor; a restart in between.
+- Measure on her log (stream `ontology`, kinds `lift`, `level`, `idea`, `said`, `stands`): how many turns that
+  state the world were lifted; how many conclusions reached a person; how many ideas had a tool; how often the
+  rules had no cause.
