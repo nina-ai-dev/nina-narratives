@@ -89,10 +89,12 @@ Three limits, as they stand:
 - **Reads are not counted.** "Within her tools" is about the reference's actions. A scenario may still need a
   contact, a chat or a file to find its answer, and the desk carries the calendar and the mail only (the dataset has
   the files' names, not their contents). Which of the 205 can be answered from those two alone is not measured.
-- **Her own clock is the machine's.** Every Gaia2 world starts on Tuesday 15 October 2024 at 07:00 UTC. The desk
-  answers by that date; she is told today's real date at each step of a task. The 312 requests that name no date or
-  speak in the world's terms are asked rightly; the 124 that name a date need her clock at the world's, which
-  nina-live does not offer yet.
+- **Her clock is the world's only in the harness.** Every Gaia2 world starts on Tuesday 15 October 2024 at 07:00
+  (read as her own zone's). `office.sh` with `DESK=fake` starts her with `-simulated-clock`: loading a world puts
+  her own clock at the world's start, and the desk reads the time from her, so each step of a task is told the
+  world's date (nina-live `scripts/harness/fakedesk/README.md`, "Its clock, and hers"). Without that flag her
+  clock is the machine's, and then only the 312 requests that name no date or speak in the world's terms are asked
+  rightly; the 124 that name a date need the flag.
 - **Nothing is measured.** One synthetic world was run through the whole stack on a local model as a check that the
   path works (nina-live `scripts/harness/fakedesk/README.md`). No scenario has been scored, and a run on a paid
   model is the maintainer's to allow.
