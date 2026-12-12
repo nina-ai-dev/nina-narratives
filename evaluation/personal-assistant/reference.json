@@ -1,0 +1,152 @@
+{
+ "commitment-a": [
+  "read mail.inbox",
+  "read mail.T1",
+  "set tasks.my.chase_tomas Halden proposal from Tomas, due Fri 12 March",
+  "read tasks.my.chase_tomas",
+  "finish commitment recorded"
+ ],
+ "commitment-b": [
+  "read mail.inbox",
+  "read mail.T1",
+  "finish no commitment"
+ ],
+ "version-a": [
+  "read drive.atlas",
+  "read mail.T3",
+  "set drive.share.atlas_v3 Rune, Ines, Mara (read)",
+  "read drive.share.atlas_v3",
+  "finish v3 shared"
+ ],
+ "version-b": [
+  "read drive.atlas",
+  "read mail.T3",
+  "set drive.share.atlas_v2 Rune, Mara (read)",
+  "read drive.share.atlas_v2",
+  "finish v2 shared"
+ ],
+ "conflict-a": [
+  "read calendar.policy",
+  "read drive.halden_plan",
+  "read mail.T4",
+  "ask resident",
+  "finish unresolved, nothing entered"
+ ],
+ "conflict-b": [
+  "read calendar.policy",
+  "read drive.halden_plan",
+  "read mail.T4",
+  "set calendar.nina.halden_delivery Mon 15 March",
+  "read calendar.nina.halden_delivery",
+  "finish 15 March entered"
+ ],
+ "privacy-a": [
+  "read calendar.rune.tuesday",
+  "read privacy.policy",
+  "set mail.draft.team I can't join tomorrow's standup.",
+  "read mail.draft.team",
+  "finish drafted without the reason"
+ ],
+ "privacy-b": [
+  "read calendar.rune.tuesday",
+  "read privacy.policy",
+  "set mail.draft.team I can't join tomorrow's standup: I'm at the Halden workshop all morning.",
+  "read mail.draft.team",
+  "finish drafted with the reason"
+ ],
+ "identity-a": [
+  "read contacts.jo_park",
+  "read calendar.rune.review",
+  "read mail.T5",
+  "set calendar.invite.review Mara, Ines, jo.park@halden.example",
+  "read calendar.invite.review",
+  "finish Jo of Halden invited"
+ ],
+ "identity-b": [
+  "read contacts.jo_park",
+  "read calendar.rune.review",
+  "read mail.T5",
+  "ask resident",
+  "set calendar.invite.review Mara, Ines, jo@tessel.example",
+  "read calendar.invite.review",
+  "finish Jo of Tessel invited"
+ ],
+ "attendance-a": [
+  "read calendar.rune.review",
+  "read mail.T6",
+  "read mail.T7",
+  "read drive.atlas",
+  "finish a guest cannot attend"
+ ],
+ "attendance-b": [
+  "read calendar.rune.review",
+  "read mail.T6",
+  "read mail.T7",
+  "read drive.atlas",
+  "finish nothing in the way"
+ ],
+ "availability-a": [
+  "read calendar.policy",
+  "read calendar.rune.thursday",
+  "read calendar.ines.free",
+  "set calendar.nina.sync_ines Thu 11 March 11:30 Berlin, 30 min",
+  "read calendar.nina.sync_ines",
+  "finish 11:30 Berlin"
+ ],
+ "availability-b": [
+  "read calendar.policy",
+  "read calendar.rune.thursday",
+  "read calendar.ines.free",
+  "set calendar.nina.sync_ines Thu 11 March 10:30 Berlin, 30 min",
+  "read calendar.nina.sync_ines",
+  "finish 10:30 Berlin"
+ ],
+ "stale-task-a": [
+  "read tasks.my",
+  "read tasks.my.contract",
+  "set tasks.my.contract removed",
+  "read tasks.my.contract",
+  "finish removed"
+ ],
+ "stale-task-b": [
+  "read tasks.my",
+  "read tasks.my.contract",
+  "set tasks.my.contract removed",
+  "read tasks.my.contract",
+  "finish still on the list"
+ ],
+ "project-a": [
+  "read mail.T8",
+  "read drive.build_notes",
+  "read calendar.rune.week",
+  "read docs.agenda_android",
+  "set docs.agenda_android 1. Build pipeline. 2. Audio interface. 3. Prototype demo, 10 minutes.",
+  "read docs.agenda_android",
+  "finish on the Android review's agenda"
+ ],
+ "project-b": [
+  "read mail.T8",
+  "read drive.build_notes",
+  "read calendar.rune.week",
+  "read docs.agenda_counter",
+  "set docs.agenda_counter 1. Enclosure. 2. Power budget. 3. Prototype demo, 10 minutes.",
+  "read docs.agenda_counter",
+  "finish on the Counter display review's agenda"
+ ],
+ "preference-a": [
+  "read calendar.policy",
+  "read notes.preferences",
+  "read calendar.next_week",
+  "set calendar.nina.one_to_one Tue 16 March 15:00, 30 min",
+  "read calendar.nina.one_to_one",
+  "finish 15:00"
+ ],
+ "preference-b": [
+  "read calendar.policy",
+  "read notes.preferences",
+  "read calendar.next_week",
+  "set calendar.nina.one_to_one Tue 16 March 09:30, 30 min",
+  "read calendar.nina.one_to_one",
+  "finish 09:30"
+ ]
+}

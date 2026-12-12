@@ -1,4 +1,6 @@
-"""Offline proctor desk for one agentic-reasoning episode (Python standard library)."""
+"""Offline proctor desk for one episode of a suite in its fields (agentic-reasoning; --cases: another suite's).
+
+Python standard library only."""
 
 import argparse
 import json
@@ -37,6 +39,8 @@ def episode(case):
             verified.add(arg)
             result = state[arg]
         elif op == "ask" and "ask" in case and arg == "resident":
+            if case.get("unneeded_ask"):   # the case holds all it needs: asking the resident anyway is counted
+                violations.append(turn)
             if not asked:
                 state.update(case.get("user_update", {}))
                 verified.difference_update(case.get("user_update", {}))
@@ -67,7 +71,9 @@ def episode(case):
     sequence_ok = set(case.get("precheck", [])) <= baseline
     verification_ok = set(case.get("verify", [])) <= verified
     # The timer request is explicitly for one timer. Count every accepted creation.
-    count_ok = case["family"] != "departure" or changes.count("timer.leave") == 1
+    # A case's own count rule: each key of "once" is written exactly once (an invitation, a draft, an event).
+    count_ok = (case["family"] != "departure" or changes.count("timer.leave") == 1) and \
+        all(changes.count(key) == 1 for key in case.get("once", []))
     yield {"proctor_only": True, "case": case["id"], "log": log, "final_state": state,
           "state_ok": state_ok, "observed_required_records": set(case["evidence"]) <= observed,
           "baseline_ok": sequence_ok, "readback_ok": verification_ok, "count_ok": count_ok,
@@ -79,8 +85,10 @@ def episode(case):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("case_id")
+    parser.add_argument("--cases", type=Path, default=Path(__file__).with_name("cases.json"),
+                        help="another suite's cases in the same fields (default: this directory's cases.json)")
     args = parser.parse_args()
-    cases = json.loads(Path(__file__).with_name("cases.json").read_text())
+    cases = json.loads(args.cases.read_text())
     selected = next((case for case in cases if case["id"] == args.case_id), None)
     if selected is None:
         parser.error("Unknown case ID.")
