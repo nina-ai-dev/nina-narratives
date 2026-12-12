@@ -5,10 +5,37 @@
 # release tag, on Pascal, not here.
 name: catalog
 
+# Only when its domain logic changes (the user, 2026-12-12: "if there were no changes in domain logic, certify makes
+# no sense"): not for prose, stories, methodology, notes or a benchmark's own files. What certify.sh reads (devices/,
+# workspaces/, cognition/, ontology/, sitl/, experiments/interactive, evaluation/homebench/ha) still runs it.
 on:
   push:
     branches: [main, 'ci-*']   # ci-*: the workflow's own work, tried before main
+    paths:
+      - '**'
+      - '!**/*.md'              # prose: no test reads one
+      - '!narratives/**'        # the canonical stories
+      - '!counterfactuals/**'
+      - '!methodology/**'
+      - '!docs/**'
+      - '!notes/**'
+      - '!evaluation/**'        # benchmarks' cases and reports (their SITL scenarios live in workspaces/)
+      - 'evaluation/homebench/ha/**'   # but sitl/homeloop's rig loads this integration
+      - '!LICENSE'
+      - '!NOTICE'
   pull_request:
+    paths:
+      - '**'
+      - '!**/*.md'              # prose: no test reads one
+      - '!narratives/**'        # the canonical stories
+      - '!counterfactuals/**'
+      - '!methodology/**'
+      - '!docs/**'
+      - '!notes/**'
+      - '!evaluation/**'        # benchmarks' cases and reports (their SITL scenarios live in workspaces/)
+      - 'evaluation/homebench/ha/**'   # but sitl/homeloop's rig loads this integration
+      - '!LICENSE'
+      - '!NOTICE'
   workflow_dispatch:
 
 permissions:
