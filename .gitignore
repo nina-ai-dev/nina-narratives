@@ -4,6 +4,8 @@ __pycache__/
 *.pyc
 /workspaces/*/.metis/
 /workspaces/*/domains/build/
+/workspaces/*/domains-*/build/
+/workspaces/*/domains-*/.metis/
 sitl/semworld-step/semworld-step
 sitl/runs/
 devices/build/
