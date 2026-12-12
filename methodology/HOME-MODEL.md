@@ -4,8 +4,8 @@
 world's part (metis-worlds `libs/semantic-world/go`, 1e1720d: the discovered home, the subject, the deed, the mark,
 the occurrence; its `DESIGN.md` §11), the closed loop (`sitl/homeloop/`, §9) and the big SITL's workspace
 (`workspaces/named`, §9), and her running host (metis-runtime `metishome/subject.go`; nina-live branch
-`subject/running-host`, off until a package of hers is a subject package: §10 step 5). Design only: the plugins'
-discovery message, and her deployed packages, which still use the slot pools of §2. The steps are §10; the numbers' commands are §11.
+`subject/running-host`, off until a package of hers is a subject package: §10 step 5), and the providers' discovery
+message (branches, §10 step 6). Not started: her deployed packages, which still use the slot pools of §2 (step 7). The steps are §10; the numbers' commands are §11.
 
 The maintainer (2026-12-12):
 
