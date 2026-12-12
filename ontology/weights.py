@@ -63,16 +63,30 @@ def _program(path):
     return doc.catalog.ground({}), doc.ports
 
 
+@lru_cache(maxsize=None)
+def _events(path):
+    from metis.kernel.refsample import canonical_events
+    return canonical_events(_program(path)[0])
+
+
 def sample(path, state, *, seed=1, steps=200):
     """Run a standalone ontology beat with the same priced choices as the SITL."""
-    from metis.kernel.refsample import DONE, canonical_events, run_trace
+    from metis.kernel import refsample
     from metis.lang.compiler import PortPricer
 
-    base, ports = _program(Path(path).resolve())
+    path = Path(path).resolve()
+    base, ports = _program(path)
     program = replace(base, init=dict(state))
-    policy = PortPricer(ports, {'w_remedy': remedy(table())}).policy(program, canonical=True)
-    trace, (stage, after) = run_trace(program, steps, seed, policy=policy)
-    if stage != DONE:
+    # The canonical event order depends only on the world's stages and links, never on its init, yet the pricer, the
+    # run and this function each sort every ground event again (0.5 s a call on the whole ontology, 83% of a case):
+    # with security and pursuit composed in, gen.py outran CI's 150 minutes (2026-12-11). Computed once a world.
+    events, own = _events(path), refsample.canonical_events
+    refsample.canonical_events = lambda p: (events if p.stages is base.stages and p.links is base.links else own(p))
+    try:
+        policy = PortPricer(ports, {'w_remedy': remedy(table())}).policy(program, canonical=True)
+        trace, (stage, after) = refsample.run_trace(program, steps, seed, policy=policy)
+    finally:
+        refsample.canonical_events = own
+    if stage != refsample.DONE:
         raise RuntimeError(f'{path}: not quiet after {steps} steps')
-    events = canonical_events(program)
     return [events[i][2].name for i in trace], Counter(dict(after))
