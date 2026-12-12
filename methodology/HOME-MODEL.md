@@ -462,13 +462,44 @@ reference house arrives in a scenario's first event.
    the providers' device lists are told to the world as their `discovered` events (a bridge until step 6), and her
    log hands each settle's occurrences in. Tested in metis-runtime on a discovered home (the host as the world's
    writer, and under an embedding's log). **Built; off:** no composition of hers has a subject package (step 7).
-6. **The providers** (nina-ha-plugin, the Tuya and ventilation plugins): `nina_home_discover` tells the home as the
-   `discovered` event takes it, with no names and no pool; the slot binding in nina-ha-plugin `discover/` is
-   retired. **Design only.**
+6. **The providers** (branches `world/discovered` of nina-ha-plugin, nina-tuya-plugin and nina-prana-plugin;
+   nina-live `subject/rediscover`; with claudia to merge). `nina_home_discover` tells the home as the `discovered`
+   event takes it (`home`, and what her model has no kind for), beside the slot model's map until step 7.
+   - Home Assistant: `discover/home.go`, a port of `sitl/homeloop/discover.py` held equal to it on the two
+     reference houses.
+   - Tuya: rooms by the person's names, with their thermometers.
+   - Prana: each unit a fan in the person's room, its preset a mode, heater and winter its settings.
+
+   `nina_home_do` takes an order of the world's (act on entity; set: what, value), carried by the entity's own
+   service and checked against its own bounds. The home is discovered again (the maintainer, 2026-12-12): at the
+   person's word (her tool `home_find`, which says what is new, gone and renamed), when Home Assistant is back after
+   a loss (the plugin asks, `home_rediscover`), and when a provider's process starts anew. Rooms across providers
+   stay the person's to keep apart. **Built; off** until step 7 serves a subject package.
 7. **Her packages onto the subject** (lights, air, comfort, scenes, the fans of a scene's wish), one by one through
    this repository's loop (`sitl/regress.py`, the real-Nina SITL); each policy that relates two things becomes a
    frame belief or an occurrence (§5). The slot pools and the wildcards are retired. HomeBench's targeted subsets
-   (`mine.py --vs`), then the deployment. **Not started.**
+   (`mine.py --vs`), then the deployment.
+
+   **Found (2026-12-12):** the runtime needs nothing more. A subject package works as a member of her composition:
+   the director forwards the person's call and the host takes it before the member's tick (metis-runtime
+   `subject_composed_test.go`).
+
+   **The first slice is lights with the scenes' light sweep,** because a scene sweeps the lights today
+   (`scene_light_scope` → `apply_light_scope`, over the light and room pools):
+   - The member `home` replaces `lights`: the six rules of a wish, `vacant_off`, the occurrences.
+   - A scene's light part becomes a deed on a selection. "Night except the bedroom" is the scenes card's call with
+     the selection {home, kind light, except bedroom}; `scene_set` keeps the mode, and its deed turns off the lights
+     of that subject. No pool and no exception wildcards (`rx`, `lx`).
+
+   **For the maintainer before it is built:**
+   - **(a) Entering a room.** Her deployed rule offers a light on entering a dark room at night (`welcome_dark`). The
+     loop's `welcome` turns back on, unasked, the lights she turned off when the room was left. Keep the offer, take
+     the turning back on, or both?
+   - **(b) Who owns the device packages.** nina-ha-plugin ships its own lights, air, comfort and scenes
+     (`domains/`). With one image for every home, these become the one `home` member of her catalog
+     (nina-narratives `devices/`), and the plugin keeps only its discovery and its carrier.
+
+   **Not started.**
 8. **The audit's cures** (§8), one by one, each measured.
 
 `ha_device` (nina-ha-plugin `ha/device-tool`) is retired by step 7: a tool that reaches Home Assistant by its own
