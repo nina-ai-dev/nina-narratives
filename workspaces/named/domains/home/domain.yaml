@@ -1,9 +1,13 @@
-# The home's devices by name: the reference house's instance (home.llp, GENERATED) of the lifted domain.
+# The home's devices, whatever home it is (methodology/HOME-MODEL.md): the closed loop's package in a composition.
 display: the home's devices
-line: "the home's devices by name: on and off, a level, a mode, open and shut, play and pause, a setting"
+line: "the home's devices: on and off, a level, a mode, open and shut, play and pause, a setting"
 voice: line
 program: home.llp
 host: nina_world.host:home
 clock: {beats: 1, period: 1}
-commands: [turn_on, turn_off, set, open, shut, stop, play, play_idle, pause, tune, vacant_off]
+# the frame: the semantic world's beliefs about the beat's subject, over closed vocabularies (any: more than
+# none; settled: all of them; a level's threshold lies inside 0..1)
+beliefs: {scope_b: {port: subject_scope, one: S}, can_b: {port: subject_can}, reach_b: {port: subject_reach}, fits_b: {port: subject_fits}, so_b: {port: subject_so}, is_b: {port: subject_is}, marked_b: {port: subject_marked}}
+levels: {scope: {from: {belief: subject_scope}, at: [0.5], names: ["no", "yes"]}, able: {from: {belief: subject_can}, at: [0.000000001], names: [none, any]}, reach: {from: {belief: subject_reach}, at: [0.000000001], names: [none, any]}, fits: {from: {belief: subject_fits}, at: [0.000000001], names: [none, any]}, settled: {from: {belief: subject_so}, at: [0.999999999], names: ["no", "yes"]}, is: {from: {belief: subject_is}, at: [0.000000001], names: [none, any]}, marked: {from: {belief: subject_marked}, at: [0.000000001], names: [none, any]}}
+commands: [go, vacant_off, welcome]
 shared: {ask_home: in}

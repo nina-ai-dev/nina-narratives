@@ -59,7 +59,10 @@ def check_schema(contracts):
         if (c.get('receipts') or {}).get('via') not in RECEIPTS:
             bad.append(f'{name}: receipts.via not in {sorted(RECEIPTS)}')
         for cmd, spec in (c.get('commands') or {}).items():
-            for k in ('rules', 'args', 'predicts', 'grace_s', 'adapter'):
+            # a deed on a subject (methodology/HOME-MODEL.md) names no device: which devices take it, what each is
+            # predicted to do and its grace are the world's
+            deed = 'deed' in (spec.get('adapter') or {})
+            for k in ('rules', 'adapter') if deed else ('rules', 'args', 'predicts', 'grace_s', 'adapter'):
                 if k not in spec:
                     bad.append(f'{name}: command {cmd} lacks {k}')
         if name != c['_path'].stem:

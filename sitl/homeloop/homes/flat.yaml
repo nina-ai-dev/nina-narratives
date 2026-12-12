@@ -3,4 +3,4 @@ areas: [Living room, Bedroom]
 devices:
   - {name: Living room light, area: Living room, entities: [{domain: light, brightness: true}]}
   - {name: Bedroom light, area: Bedroom, entities: [{domain: light}]}
-  - {name: Bedroom fan, area: Bedroom, entities: [{domain: fan, percentage: true}]}
+  - {name: Bedroom fan, area: Bedroom, entities: [{domain: fan, percentage: true, speeds: 3}]}   # three speeds: 33, 66, 100

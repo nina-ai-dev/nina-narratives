@@ -5,7 +5,7 @@ and the service that carries each command. Home Assistant's feature bits are its
 """
 
 KINDS = ('light', 'climate', 'fan', 'humidifier', 'dehumidifier', 'shade', 'door', 'water_heater', 'player', 'switch')
-CAPABILITIES = ('power', 'level', 'mode', 'motion', 'halt', 'playback')
+CAPABILITIES = ('power', 'level', 'mode', 'motion', 'halt', 'playback')      # a setting has: value
 # the kind's common word, for a device named exactly as its room
 WORD = {'light': 'light', 'climate': 'climate', 'fan': 'fan', 'humidifier': 'humidifier', 'dehumidifier': 'dehumidifier',
         'shade': 'shade', 'door': 'door', 'water_heater': 'water_heater', 'player': 'player', 'switch': 'switch'}
@@ -30,14 +30,40 @@ def _opts(attrs, key):
     return [str(o) for o in (attrs.get(key) or [])]
 
 
+FEW = 64        # a level of more values than this takes any value within its bounds, as far as the world goes
+
+
+def grid(lo, hi, step):
+    """The values of a level that moves in steps from `lo` to `hi`, when they are few; else None."""
+    try:
+        lo, hi, step = float(lo), float(hi), float(step)
+    except (TypeError, ValueError):
+        return None
+    if step <= 0 or (hi - lo) / step > FEW:
+        return None
+    return [round(lo + i * step, 6) for i in range(int((hi - lo) / step + 1e-9) + 1)]
+
+
+def speeds(step):
+    """A fan's percentages, as Home Assistant says them (whole numbers: 33, 66, 100 for three speeds), when its
+    speeds are few; else None."""
+    try:
+        n = round(100 / float(step))
+    except (TypeError, ValueError, ZeroDivisionError):
+        return None
+    return [0] + [(i * 100) // n for i in range(1, n + 1)] if 0 < n <= FEW else None
+
+
 def features(domain, attrs):
     """(capabilities, levels, modes) of an entity. A level: {service, field, min, max}; a mode: {service, field,
     options} (options None: Home Assistant checks the value itself)."""
     f = int(attrs.get('supported_features') or 0)
     caps, levels, modes = [], {}, {}
 
-    def level(name, service, field, lo, hi):
+    def level(name, service, field, lo, hi, takes=None):
         levels[name] = {'service': service, 'field': field, 'min': lo, 'max': hi}
+        if takes:
+            levels[name]['takes'] = takes       # the few values it takes: the world orders the nearest
 
     def mode(name, service, field, options):
         if options is None or options:
@@ -58,7 +84,8 @@ def features(domain, attrs):
         if f & (128 | 256):
             caps.append('power')
         if f & 1:
-            level('temperature', 'climate.set_temperature', 'temperature', attrs.get('min_temp'), attrs.get('max_temp'))
+            level('temperature', 'climate.set_temperature', 'temperature', attrs.get('min_temp'), attrs.get('max_temp'),
+                  grid(attrs.get('min_temp'), attrs.get('max_temp'), attrs.get('target_temp_step')))
         if f & 4:
             level('humidity', 'climate.set_humidity', 'humidity', attrs.get('min_humidity'), attrs.get('max_humidity'))
         mode('hvac_mode', 'climate.set_hvac_mode', 'hvac_mode', _opts(attrs, 'hvac_modes'))
@@ -71,7 +98,7 @@ def features(domain, attrs):
     elif domain == 'fan':
         caps.append('power')
         if f & 1:
-            level('percentage', 'fan.set_percentage', 'percentage', 0, 100)
+            level('percentage', 'fan.set_percentage', 'percentage', 0, 100, speeds(attrs.get('percentage_step')))
         if f & 8:
             mode('preset_mode', 'fan.set_preset_mode', 'preset_mode', _opts(attrs, 'preset_modes'))
         if f & 2:
@@ -140,16 +167,60 @@ def readings(domain, state, caps):
 
 FAMILIES = (('ok', 'missing'), ('is_on', 'is_off'), ('open', 'shut'), ('playing', 'paused', 'idle'))
 
-# the rule that is a command → the service that carries it (the entity's own domain's)
-SERVICE = {'turn_on': 'turn_on', 'turn_off': 'turn_off', 'vacant_off': 'turn_off',
+
+def read(domain, caps):
+    """How the entity's state is read, as its provider tells the world (metis-worlds home.DDevice.Read): variable →
+    Home Assistant's state → the value ('*': any other state)."""
+    out = {}
+    if 'power' in caps:
+        out['power'] = {**{s: 'off' for s in OFF.get(domain, ('off',))}, '*': 'on'}
+    if 'motion' in caps:
+        out['motion'] = {'open': 'open', 'opening': 'open', '*': 'shut'}
+    if 'playback' in caps:
+        out['playback'] = {'playing': 'playing', 'paused': 'paused', '*': 'idle'}
+    return out
+
+
+# a level or a mode → the attribute of the state it is read from ('': the state itself). brightness_pct is the
+# provider's own (Home Assistant keeps 0..255 and takes a percentage: the provider says the percentage)
+FROM = {'brightness': 'brightness_pct', 'position': 'current_position', 'hvac_mode': '', 'operation_mode': ''}
+
+
+def told(state):
+    """A state as the provider hands it to the world: the attributes it reads in its own units, a truth value as
+    the option Home Assistant's service takes."""
+    a = dict(state.get('attributes') or {})
+    if a.get('brightness') is not None:
+        a['brightness_pct'] = round(100 * a['brightness'] / 255)
+    for k, v in list(a.items()):
+        if isinstance(v, bool):
+            a[k] = str(v)
+    return {'entity_id': state['entity_id'], 'state': str(state.get('state')), 'attributes': a}
+
+
+def believed(thing, caps):
+    """The world's belief about a device (home.State().Found[handle]) as the same readings `readings` gives of Home
+    Assistant's state."""
+    v = thing.get('Vars') or {}
+    out = ['ok' if thing.get('OK') else 'missing']
+    if 'power' in caps:
+        out.append('is_on' if thing.get('OK') and v.get('power') == 'on' else 'is_off')
+    if 'motion' in caps:
+        out.append('open' if thing.get('OK') and v.get('motion') == 'open' else 'shut')
+    if 'playback' in caps:
+        out.append(v.get('playback') if thing.get('OK') and v.get('playback') in ('playing', 'paused') else 'idle')
+    return out
+
+# the act (the world's order) → the service that carries it (the entity's own domain's)
+SERVICE = {'turn_on': 'turn_on', 'turn_off': 'turn_off',
            'open': 'open_cover', 'shut': 'close_cover', 'stop': {'cover': 'stop_cover', 'media_player': 'media_stop'},
-           'play': 'media_play', 'play_idle': 'media_play', 'pause': 'media_pause'}
+           'play': 'media_play', 'pause': 'media_pause'}
 
 
-def service(rule, entity):
-    """The action that carries a fired command on an entity ('cover.stop_cover')."""
+def service(act, entity):
+    """The action that carries an order's act on an entity ('cover.stop_cover')."""
     dom = entity.split('.', 1)[0]
-    s = SERVICE[rule]
+    s = SERVICE[act]
     return '%s.%s' % (dom, s[dom] if isinstance(s, dict) else s)
 
 

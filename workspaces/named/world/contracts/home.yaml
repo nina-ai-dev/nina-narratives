@@ -1,23 +1,28 @@
-# home: the home's devices by name (methodology/HOME-MODEL.md), through Home Assistant's MCP server's
-# homeassistant__call_action. EXPERIMENT. The role is the device's name; the map's `devices` gives its entity and
-# its entity's domain. Today the semantic world tracks the lights among them (their power, by name) and the rooms'
-# presence: the commands here are the power ones.
+# home: the home's devices, whatever home it is (methodology/HOME-MODEL.md), through Home Assistant's MCP server's
+# homeassistant__call_action. EXPERIMENT. No command here names a device: a rule that fires is a deed on the beat's
+# subject, and the semantic world says which devices take it (its orders), predicts each and reads it back.
 family: home
-version: 1
+version: 2
 owner: world
 ports: {}
 edges: []
 commands:
-  device_on:  {rules: [turn_on], args: [device], predicts: {var: power, value: "on"}, grace_s: 15,
-               adapter: {mcp: {server: ha, tool: homeassistant__call_action, args: {action: "{domain}.turn_on", target: {entity_id: "{entity}"}, data: {}}}}}
-  device_off: {rules: [turn_off, vacant_off], args: [device], predicts: {var: power, value: "off"}, grace_s: 15,
-               adapter: {mcp: {server: ha, tool: homeassistant__call_action, args: {action: "{domain}.turn_off", target: {entity_id: "{entity}"}, data: {}}}}}
+  # go(A): the wish's own act, on the whole subject
+  deed:        {rules: [go],
+                adapter: {deed: {}, mcp: {server: ha, tool: homeassistant__call_action, actions: {turn_on: turn_on, turn_off: turn_off}}}}
+  # a room left vacant: its lights off, each one marked as hers (a mark is an act: her own deed on the thing);
+  # someone back: those on again, the mark gone
+  vacant_off:  {rules: [vacant_off],
+                adapter: {deed: {act: turn_off, kind: light, mark: turn_off}, mcp: {server: ha, tool: homeassistant__call_action, actions: {turn_off: turn_off}}}}
+  welcome:     {rules: [welcome],
+                adapter: {deed: {act: turn_on, only: turn_off, unmark: turn_off}, mcp: {server: ha, tool: homeassistant__call_action, actions: {turn_on: turn_on}}}}
 receipts: {via: ha_state}
 consumers: [home]
 families:
   home:
-    reads: [ok, missing, is_on, is_off, nobody]
-    outcomes: [done, refused, auto_off, unreached]
+    reads: []
+    outcomes: [done, refused, auto, unreached]
     events: []
-    owned: [is_on, is_off]
-role_map: devices
+    owned: []
+    arrivals: [cmd, occurred, failed]         # what a matter brings: while one waits, its subject stays
+    occurrences: [vacated, entered]           # what the world sees happen, brought to this member with its subject

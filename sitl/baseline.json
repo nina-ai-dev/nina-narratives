@@ -918,10 +918,14 @@
    [
     4,
     "home",
-    "turn_on",
+    "go",
+    [
+     "turn_on"
+    ],
     [
      "upper_bedroom_lamp"
-    ]
+    ],
+    []
    ]
   ],
   "expect": [
@@ -936,7 +940,7 @@
     7
    ]
   ],
-  "world_hash": "cf5f2dceab2769a6624b0d5d"
+  "world_hash": "afa07a97f32b4be62ddbb8cd"
  },
  "workspaces/named/scenarios/light-on-by-name.yaml": {
   "acts": [],
@@ -944,30 +948,52 @@
    [
     4,
     "home",
-    "turn_on",
+    "go",
+    [
+     "turn_on"
+    ],
     [
      "ground_kitchen_ceiling_light"
-    ]
+    ],
+    []
    ],
    [
     16,
     "home",
-    "turn_off",
+    "go",
+    [
+     "turn_off"
+    ],
     [
      "ground_kitchen_ceiling_light"
-    ]
+    ],
+    []
    ]
   ],
   "expect": [],
   "findings": [],
-  "world_hash": "394fe1f4bcc459946868ac32"
+  "world_hash": "2bff1d3076fb155f0969a348"
  },
  "workspaces/named/scenarios/no-such-device.yaml": {
   "acts": [],
-  "commands": [],
+  "commands": [
+   [
+    12,
+    "home",
+    "go",
+    [
+     "turn_on"
+    ],
+    [
+     "ground_kitchen_ceiling_light",
+     "ground_kitchen_counter_light"
+    ],
+    []
+   ]
+  ],
   "expect": [],
   "findings": [],
-  "world_hash": "45c94f1bdbb1ac6fa9fbab61"
+  "world_hash": "f4359afa706ecc15438e2877"
  },
  "workspaces/named/scenarios/vacant-kitchen.yaml": {
   "acts": [],
@@ -975,49 +1001,56 @@
    [
     1,
     "home",
-    "turn_on",
+    "go",
+    [
+     "turn_on"
+    ],
     [
      "ground_kitchen_ceiling_light"
-    ]
-   ],
-   [
-    2,
-    "home",
-    "turn_on",
-    [
-     "ground_kitchen_counter_light"
-    ]
+    ],
+    []
    ],
    [
     3,
     "home",
-    "turn_on",
+    "go",
+    [
+     "turn_on"
+    ],
     [
      "ground_living_room_light"
-    ]
+    ],
+    []
    ],
    [
-    46,
+    30,
     "home",
     "vacant_off",
+    [],
     [
-     "ground_kitchen",
      "ground_kitchen_ceiling_light"
+    ],
+    [
+     [
+      "ground_kitchen_counter_light",
+      "already"
+     ]
     ]
    ],
    [
-    46,
+    51,
     "home",
-    "vacant_off",
+    "welcome",
+    [],
     [
-     "ground_kitchen",
-     "ground_kitchen_counter_light"
-    ]
+     "ground_kitchen_ceiling_light"
+    ],
+    []
    ]
   ],
   "expect": [],
   "findings": [],
-  "world_hash": "ff3935d0f6bf3eb7ebb14935"
+  "world_hash": "eb5e7f055c7d77bf9860bd15"
  },
  "workspaces/office/scenarios/cognition/office-01-interview.yaml": {
   "acts": [

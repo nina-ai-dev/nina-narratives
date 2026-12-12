@@ -46,6 +46,12 @@ class HA:
         """The owner's own name for a device, as Home Assistant's UI sets it (None: the integration's name again)."""
         self.ws({'type': 'config/device_registry/update', 'device_id': device_id, 'name_by_user': name})
 
+    def set_state(self, entity_id, state):
+        """A sensor's reading, set from outside (Home Assistant's state API): a test's presence sensor."""
+        h = {'Authorization': 'Bearer ' + self.token, 'Content-Type': 'application/json'}
+        urllib.request.urlopen(urllib.request.Request(self.url + '/api/states/' + entity_id,
+                                                      json.dumps({'state': state}).encode(), h), timeout=30).read()
+
     # ── the MCP server ──
     def rpc(self, method, params=None, notify=False):
         body = {'jsonrpc': '2.0', 'method': method, 'params': params or {}}

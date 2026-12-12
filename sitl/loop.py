@@ -11,6 +11,12 @@ One beat (sitl/README.md):
 5. every fired rule a contract binds becomes a command (a world command event first, then the adapter);
 6. the monitors compare the hidden truth with what fired, and every finding goes to the workspace feed.
 
+A home from discovery (methodology/HOME-MODEL.md; workspaces/named): a script's `discovered` event tells the world a
+provider's home; a `say` with a `subject` is a matter about it, named to the world (`focus`) before the settle, whose
+frame goes to the member with the beat's lines; a fired rule whose contract adapter is a `deed` is sent to the world
+(`act`) and each of its orders to the adapter; what the world saw happen (`Occurred`) comes back as a matter the next
+beat. One matter at a time.
+
 Everything in and out is logged, in order, to <out>/events.jsonl; summary.json holds the acts, findings and checks.
 """
 import argparse
@@ -37,7 +43,7 @@ from person_sim import Person  # noqa: E402
 from project import Projector  # noqa: E402
 from ontology_feed import Feed  # noqa: E402
 
-WORLD_KINDS = {'ha_state', 'feed_down', 'command', 'conclude', 'set', 'settle', 'strain'}
+WORLD_KINDS = {'ha_state', 'feed_down', 'command', 'conclude', 'set', 'settle', 'strain', 'discovered'}
 
 
 class World:
@@ -188,7 +194,16 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
     arisings, quiet_on = [], False                     # the script's occasions (kind arose) and its quiet (kind quiet)
     proj = Projector(m, families)
     beat_s, horizon = float(sc.get('beat_s', 5)), float(sc['horizon_s'])
-    script = discovery(m, 0.0) + [dict(e) for e in sc.get('script') or []]
+    script = discovery(m, 0.0)
+    for e in sc.get('script') or []:
+        e = dict(e)
+        if e.get('kind') == 'discovered' and e.get('from'):     # a provider's home from a file: {home, states}: what it
+            found = json.loads((base / e.pop('from')).read_text())   # found, then its first reading of every state
+            e['home'] = found['home']
+            script.append(e)
+            script += [{'at': e['at'], 'kind': 'ha_state', 'ha': st} for st in found.get('states') or []]
+            continue
+        script.append(e)
     for p in people.values():
         script += p.scheduled()
     script = sorted(script, key=lambda e: e['at'])
@@ -196,6 +211,10 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
     acts, surprises, findings, says = [], [], [], []
     command_members = {}
     replays_next = []
+    # the subject model (methodology/HOME-MODEL.md): a matter brought to a member that names no device is about a
+    # subject, named to the world before the beat's settle; the world's frame of it comes back as the member's level
+    # lines. One matter at a time: the subject is the home's attention.
+    frame, focused = {}, None                       # member -> its frame's lines not yet given; the member in focus
     feed = RuntimeFeed(workspace, 'sitl', domain=comp.get('name', 'home'))
     feed.start()
     feed.run_started(run_id, 'traces/' + run_id, dict(scenario=sc['scenario'], seed=seed))
@@ -481,6 +500,19 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                                          'why': rec.get('why')})
                         continue
                     if ev.get('kind') == 'say':                 # a person's request through the member's card
+                        if ev.get('subject') is not None:       # … about a subject: named to the world first
+                            if focused is not None:             # one matter at a time: this one waits a beat
+                                pending.append((t + beat_s, dict(ev, at=t + beat_s)))
+                                continue
+                            value = ev.get('value')
+                            rep = world.send({'at': t, 'kind': 'focus', 'member': ev['member'], 'sel': ev['subject'],
+                                              'var': ev.get('what') or '',
+                                              'value': '' if value is None else value if isinstance(value, str) else json.dumps(value)})
+                            fo = rep.get('out') or {}
+                            frame[ev['member']] = frame.get(ev['member'], []) + ((fo.get('Lines') or {}).get(ev['member']) or [])
+                            focused = ev['member']
+                            log.write(json.dumps({'subject': fo.get('Subject'), 'member': ev['member'], 'atom': ev['atom'],
+                                                  'k': k}, sort_keys=True) + '\n')
                         person_cmds.append(ev)
                         continue
                     if ev.get('kind') == 'utterance':           # a person's words: the oracle's intent, or the model's
@@ -539,9 +571,15 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                 if hers:
                     hers.world(k, reply['state'], t)
                 lines = (reply.get('out') or {}).get('Lines') or {}
+                for o in (reply.get('out') or {}).get('Occurred') or []:   # what the world saw happen, with its subject:
+                    for n in names:                                         # brought to the members that take it, next beat
+                        if o['what'] in (families.get(n, {}).get('occurrences') or ()):
+                            pending.append((t + beat_s, dict(at=t + beat_s, kind='say', member=n, subject=o['subject'],
+                                                             atom='occurred(%s)' % o['what'], origin='world', role='nina')))
+                    log.write(json.dumps({'occurred': o, 'k': k}, sort_keys=True) + '\n')
                 for n, h in hosts.items():
                     want, evs = proj.for_member(n, fams, dev_edges)
-                    h.give(t, want, lines.get(n) or [], evs + beat_edges.get(n, []))
+                    h.give(t, want, frame.pop(n, []) + (lines.get(n) or []), evs + beat_edges.get(n, []))
                 if gate:                                       # held ones wait; released ones go now; the next question is put
                     now = [q for p in person_cmds for q in gate.request(k, p)]
                     person_cmds = gate.before_tick(k) + now
@@ -632,6 +670,33 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                             log.write(json.dumps({'adapter': 'person', 'cid': cid, 'heard': args, 'channel': channel,
                                                   'listeners': [p.name for p in listeners]}) + '\n')
                             continue
+                        if 'deed' in adapter:                   # a deed on the member's subject: the world says which
+                            deed = dict(adapter['deed'] or {})  # devices take it; each order goes to its provider
+                            deed.setdefault('act', args[0] if args else '')
+                            rep = world.send({'at': t, 'kind': 'act', 'member': n, 'do': deed, 'rule': rule, 'ref': cid})
+                            do = rep.get('out') or {}
+                            surprises += [dict(s, k=k) for s in do.get('Surprises') or []]
+                            log.write(json.dumps({'deed': deed, 'cid': cid, 'orders': do.get('Orders') or [],
+                                                  'left': do.get('Left') or []}, sort_keys=True) + '\n')
+                            acts[-1]['orders'] = [o['handle'] for o in do.get('Orders') or []]   # the deed's essence:
+                            acts[-1]['left'] = [[x['handle'], x['why']] for x in do.get('Left') or []]   # who, and who not
+                            mcp = adapter['mcp']
+                            for o in do.get('Orders') or []:
+                                if o['act'] not in mcp['actions']:      # an order this contract's adapter cannot carry:
+                                    f = {'kind': 'violation', 'slug': 'uncarried-%s-%d' % (o['handle'], k), 'k': k, 'k0': k,
+                                         'k1': k, 'text': 'no adapter action for %s on %s' % (o['act'], o['handle'])}
+                                    findings.append(f)                  # said, never dropped; the world's prediction
+                                    feed.finding(f)                     # stands and will be its own surprise
+                                    continue
+                                targs = {'action': '%s.%s' % (o['entity'].split('.', 1)[0], mcp['actions'][o['act']]),
+                                         'target': {'entity_id': o['entity']}, 'data': {}}
+                                ocid = cid + ':' + o['handle']
+                                answer, receipts = ha.call(mcp['tool'], targs, t, ocid, o['handle'])
+                                log.write(json.dumps({'adapter': 'ha', 'cid': ocid, 'tool': mcp['tool'], 'args': targs,
+                                                      'answer': answer}, sort_keys=True) + '\n')
+                                pending += [(a, {'at': a, 'kind': 'ha_state', 'ha': dict(s, updated=a) if onto else s})
+                                            for a, s in receipts]
+                            continue
                         # the device is the argument the family's role map knows, not always the first: vacant_off(R, L)
                         # names the room first (smh-rooms, 2026-12-11: KeyError 'r1')
                         known = m.get(family.get('role_map'), {}) or {}
@@ -650,6 +715,13 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                                               'answer': answer}, sort_keys=True) + '\n')
                         pending += [(a, {'at': a, 'kind': 'ha_state', 'ha': dict(s, updated=a) if onto else s})
                                     for a, s in receipts]
+                if focused is not None:                         # the matter is over once none of its arrivals waits
+                    arrivals = families.get(focused, {}).get('arrivals') or ()
+                    held = dict(live.agents.agents[focused].repl.counts)
+                    if not any(c and a.split('(')[0] in arrivals for a, c in held.items()):
+                        rep = world.send({'at': t, 'kind': 'focus', 'member': focused})
+                        frame[focused] = frame.get(focused, []) + (((rep.get('out') or {}).get('Lines') or {}).get(focused) or [])
+                        focused = None
                 if onto:
                     onto.after(k, counts_of)
                 for member, port in sorted(ports.items()):    # a held menu becomes a card; its answer fires next beat

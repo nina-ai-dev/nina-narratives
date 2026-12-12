@@ -1,14 +1,17 @@
-# The home by name: a device the home does not have, a wish a device cannot take. Each is refused by a rule of hers
-# (the standing member no_device; the static lacks), and nothing is called.
+# The home from discovery: a name this home does not have, a thing that cannot take the wish, and a room. The first
+# is no subject (the frame says so, a rule refuses); the garage door cannot be turned on (a rule refuses); the
+# kitchen's lights, as one subject, go on by the same rule that serves one device.
 scenario: named-no-such-device
 workspace: ../domains
 world_map: ../world/home.map.json
 world_contracts: ../world/contracts
 seed: 1
 beat_s: 5
-horizon_s: 90
+horizon_s: 120
 truth:
   devices: {}
 script:
-  - {at: 20, kind: say, member: home, atom: "cmd_on(no_device)", words: "turn the attic light on"}
-  - {at: 40, kind: say, member: home, atom: "cmd_open(ground_kitchen_ceiling_light)", words: "open the kitchen ceiling light"}
+  - {at: 0, kind: discovered, from: ../world/house.discovered.json}
+  - {at: 20, kind: say, member: home, subject: {device: attic_lamp}, atom: "cmd(turn_on)", words: "turn the attic lamp on"}
+  - {at: 40, kind: say, member: home, subject: {device: ground_garage_door}, atom: "cmd(turn_on)", words: "turn the garage on"}
+  - {at: 60, kind: say, member: home, subject: {room: kitchen, kind: light}, atom: "cmd(turn_on)", words: "the kitchen lights on"}

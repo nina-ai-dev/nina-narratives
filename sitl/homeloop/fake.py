@@ -15,10 +15,19 @@ A household is written at the registry's level (homes/*.yaml):
           - {domain: number, name: Intensity, category: config, min: 1, max: 5, value: 3}
     entities: [{domain: switch, name: Porch socket, area: Kitchen}]      # entities with no device
 """
+import math
 import copy
+import re
+import unicodedata
 import json
 
-import naming
+
+
+def _part(text, word):
+    """An id as Home Assistant slugs a name: lower-case ASCII, every run of other characters one '_'."""
+    t = unicodedata.normalize('NFKD', (text or '').replace('ß', 'ss'))
+    t = ''.join(c for c in t if not unicodedata.combining(c)).lower()
+    return re.sub(r'[^a-z0-9]+', '_', t).strip('_') or word
 
 
 def _entity(e):
@@ -45,6 +54,8 @@ def _entity(e):
         if e.get('percentage'):
             f |= 1
             a['percentage'] = 0
+            if e.get('speeds'):             # a fan of a few speeds: Home Assistant's own percentage_step
+                a['percentage_step'] = 100 / int(e['speeds'])
         if e.get('preset_modes'):
             f |= 8
             a['preset_modes'], a['preset_mode'] = list(e['preset_modes']), None
@@ -98,15 +109,16 @@ class FakeHA:
     def __init__(self, household):
         self.calls = []             # (action, entity_id, data, reply): the MCP server's own log
         self.deaf = set()           # entities that accept a call and do not move
+        self.refuse = set()         # entities whose every call Home Assistant refuses
         self.floors, self.areas, self.devices, self.entities, self.state = [], [], [], [], {}
         self._n = 0
         h = copy.deepcopy(household or {})
         for f in h.get('floors') or []:
-            self.floors.append({'floor_id': naming.part(f, 'floor'), 'name': f, 'level': len(self.floors), 'aliases': []})
+            self.floors.append({'floor_id': _part(f, 'floor'), 'name': f, 'level': len(self.floors), 'aliases': []})
         for a in h.get('areas') or []:
             a = {'name': a} if isinstance(a, str) else a
             self.areas.append({'area_id': self._id('area'), 'name': a['name'], 'aliases': list(a.get('aliases') or []),
-                               'floor_id': naming.part(a['floor'], 'floor') if a.get('floor') else None})
+                               'floor_id': _part(a['floor'], 'floor') if a.get('floor') else None})
         for d in h.get('devices') or []:
             self.add_device(d)
         for e in h.get('entities') or []:
@@ -134,7 +146,7 @@ class FakeHA:
     def _add_entity(self, e, did, device_name, area_id):
         # Home Assistant builds the entity id from the device's name and the entity's own (has_entity_name)
         full = ' '.join(x for x in (device_name if did else None, e.get('name')) if x) or e['domain']
-        eid = base = '%s.%s' % (e['domain'], naming.part(full, e['domain']))
+        eid = base = '%s.%s' % (e['domain'], _part(full, e['domain']))
         n = 2
         while eid in self.state:
             eid, n = '%s_%d' % (base, n), n + 1
@@ -157,6 +169,10 @@ class FakeHA:
         else:
             s['state'] = s.pop('_was', 'off')
 
+    def set_state(self, entity_id, state):
+        """A sensor's reading (a presence sensor's on | off)."""
+        self.state[entity_id]['state'] = state
+
     # ── the surface ha.py shares ──
     def registries(self):
         return copy.deepcopy({'floors': self.floors, 'areas': self.areas, 'devices': self.devices,
@@ -169,7 +185,7 @@ class FakeHA:
         """The MCP tool homeassistant__call_action {action, target: {entity_id}, data} → (done, text): Home
         Assistant's own answer, {"success": true} or {"error": …} as text."""
         data = dict(data or {})
-        err = self._act(action, entity_id, data)
+        err = 'Entity %s refused action %s' % (entity_id, action) if entity_id in self.refuse else self._act(action, entity_id, data)
         reply = json.dumps({'error': err} if err else {'success': True})
         self.calls.append((action, entity_id, data, reply))
         return err is None, reply
@@ -235,7 +251,11 @@ class FakeHA:
                 bad = within(data.get('percentage'), 0, 100, 'percentage')
                 if bad:
                     return bad
-                a['percentage'], s['state'] = data['percentage'], 'on' if data['percentage'] else 'off'
+                pct = data['percentage']
+                if a.get('percentage_step'):    # as Home Assistant: the speed the percentage falls in, said as a whole number
+                    n = round(100 / a['percentage_step'])
+                    pct = (math.ceil(n * pct / 100) * 100) // n
+                a['percentage'], s['state'] = pct, 'on' if pct else 'off'
             elif svc == 'set_preset_mode':
                 bad = among(data.get('preset_mode'), a.get('preset_modes') or [], 'preset mode')
                 if bad:

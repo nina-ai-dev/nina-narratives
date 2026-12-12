@@ -1,34 +1,37 @@
-# The home loop: Home Assistant's devices in her rules, by name
+# The home loop: a home from discovery, her rules naming no device
 
-**EXPERIMENT (nina-controller, 2026-12-12): in no composition, nothing deployed.** The design is
-`methodology/HOME-MODEL.md`; this is its closed loop (§9), with no model in it:
+**EXPERIMENT (nina-controller, 2026-12-12): nothing deployed.** The design is `methodology/HOME-MODEL.md`; this is
+its closed loop (§9), with no model in it. Her rules are one image for every home (60 ground events): the home is
+the semantic world's, told to it by a provider, and the rules read one subject at a time.
 
 ```
- Home Assistant ──registries──► discover.py ──► the home by name ──► instance.py ──► metisc ──► her rules (home_devices.llp)
-   ▲  (fake.py in the process,      (naming.py, kinds.py)    home.llp + home.map.json                    │
-   │   or a running one: ha.py)                                                                           ▼
-   └── MCP homeassistant__call_action ◄── the carrier (name → entity, the command → the service) ◄── a fired command
-   │
-   └── states ──► readings by name (ok | missing, is_on | is_off, open | shut, playing | paused | idle) ──► the next beat
+ Home Assistant ──registries──► discover.py (the provider's part) ──discovered──► the semantic world (metis-worlds)
+   ▲  (fake.py in the process,                                                      │ names; the subject's frame
+   │   or a running one: ha.py)                                                     ▼
+   └── MCP homeassistant__call_action ◄── the carrier (order → service) ◄── orders ◄── act ◄── her rules (home_devices.llp)
+   │                                                                                ▲
+   └── states ──────────────────────────────────────────────────────────────────────┘ ha_state: read back, or a surprise
 ```
 
 | file | what it is |
 |---|---|
-| `home_devices.llp`, `domain.yaml` | the lifted domain (spec 12): abstract `floor room device setting`, one rule family per capability |
-| `naming.py` | a room's and a device's name from Home Assistant's own words; unique, an identifier, never a word of the rules |
-| `kinds.py` | an entity's kind, capabilities, levels and modes (with its own bounds and options), readings, services |
-| `discover.py` | the registries → the home by name, what is not modelled, the naming findings and checks, what a rediscovery changed |
-| `instance.py` | the home → `home.llp` (names as type members, topology as static facts), built with `metisc` |
+| `home_devices.llp`, `domain.yaml` | the one package: eleven rules over closed vocabularies (acts, kinds, states), the frame's beliefs and levels |
+| `kinds.py` | an entity's kind, capabilities, levels and modes (with its own bounds and options), how its state is read, its services |
+| `discover.py` | Home Assistant's registries → what a provider tells the world (`discovered`): no names, no pool; what is not modelled |
+| `world.py` | the semantic world as a subprocess (`sitl/semworld-step`: metis-worlds' Go world, one event in, one reply out) |
+| `home_loop.py` | the loop (focus, the frame, the rules, the deed, the orders carried) as a library and a shell |
 | `fake.py`, `homes/*.yaml` | a fake Home Assistant in the process, and made-up reference homes at the registry's level |
 | `ha.py`, `rig.py` | a running Home Assistant (websocket registries, its MCP server), and a throwaway one in Docker |
-| `home_loop.py` | the three tools (discover, call, report) as a library and a shell |
-| `worldmap.py`, `workspace.py` | the home as the semantic world's map by name; the generator of `workspaces/named` (the big SITL's) |
 | `cases.py`, `test_homeloop.py` | the cases, over whatever home is discovered; the tests on the fake homes |
+
+The names are the world's (metis-worlds `home/naming.go`), not this directory's: a handle must be one thing across
+every provider.
 
 ## Running
 
 ```sh
-python3 sitl/homeloop/home_loop.py --fake sitl/homeloop/homes/house.yaml       # the shell: discover, call, report, find, vacant
+(cd sitl/semworld-step && GOWORK=off go build -o semworld-step .)             # the world, once
+python3 sitl/homeloop/home_loop.py --fake sitl/homeloop/homes/house.yaml       # the shell: discover, call, sweep, vacant, enter, find, report
 python3 sitl/homeloop/cases.py --fake sitl/homeloop/homes/house.yaml --all
 python3 -m pytest -q sitl/homeloop/test_homeloop.py
 
@@ -37,79 +40,114 @@ python3 sitl/homeloop/cases.py --ha http://127.0.0.1:8124 --token DIR/token
 python3 sitl/homeloop/rig.py down DIR
 ```
 
-`metisc` is `$METISC` or the sibling `perotheia-packages/metis-lang/src/metisc`; `metis` (metispy) is the Python's.
+`metisc` is `$METISC` or the sibling `perotheia-packages/metis-lang/src/metisc`; `metis` (metispy) is the Python's;
+the world's binary is `$SEMWORLD_STEP` or `sitl/semworld-step/semworld-step`.
 
 ```
 home> call ground_living_room_light on
-done: turn_on  "I turn Living room light on."
+done: go  "I do it."
+  subject: device ground_living_room_light
   mcp light.turn_on light.living_room_light {} -> {"success": true}
-home> call ground_living_room_air_conditioner set temperature 22
-done: set  "I set Living room air conditioner."
+home> call "living room air conditioner" set temperature 22
+done: go  "I do it."
+  subject: device ground_living_room_air_conditioner
   mcp climate.set_temperature climate.living_room_air_conditioner {"temperature": 22} -> {"success": true}
 home> call ground_living_room_air_conditioner set temperature 40
-invalid: -  "temperature is between 16 and 30"
+refused (unfit): unfit  "That is not a value it takes."
+  subject: device ground_living_room_air_conditioner
 home> call ground_garage_door stop
-refused: stop_lacks  "Garage is not something I can stop midway."
+refused (cannot): cannot  "That is not something I can do there."
+  subject: device ground_garage_door
 home> call no_such_lamp on
-refused: on_absent  "I can't: there is no such device in this home."
+refused (no_such): no_such  "I can't: there is no such thing in this home."
+  subject: none 
 home> find garage door
-ground_garage_door
-home> vacant ground_living_room
-done: vacant_off  "Nobody has been in Living room for a while: I turn Living room light off."
-  mcp light.turn_off light.living_room_light {} -> {"success": true}
+device ground_garage_door
+home> sweep room kitchen on light
+done: go  "I do it."
+  subject: room ground_kitchen  [ground_kitchen_ceiling_light ground_kitchen_counter_light]
+  mcp light.turn_on light.kitchen_ceiling_light {} -> {"success": true}
+  mcp light.turn_on light.kitchen_counter_light {} -> {"success": true}
+home> sweep room kitchen on light
+refused (already): already  "It is already so."
+  subject: room ground_kitchen  [ground_kitchen_ceiling_light ground_kitchen_counter_light]
+home> enter ground_kitchen
+nothing occurred: -
+home> vacant ground_kitchen
+done: vacant_off  "Nobody has been there for a while: I turn the lights off."
+  subject: room ground_kitchen  [ground_kitchen_ceiling_light ground_kitchen_counter_light ground_kitchen_water_heater]
+  mcp light.turn_off light.kitchen_ceiling_light {} -> {"success": true}
+  mcp light.turn_off light.kitchen_counter_light {} -> {"success": true}
+home> enter ground_kitchen
+done: welcome  "Someone is back: I turn on what I had turned off."
+  subject: room ground_kitchen  [ground_kitchen_ceiling_light ground_kitchen_counter_light ground_kitchen_water_heater]
+  mcp light.turn_on light.kitchen_ceiling_light {} -> {"success": true}
+  mcp light.turn_on light.kitchen_counter_light {} -> {"success": true}
 ```
 
-## What ran (2026-12-12; metis-lang 3681891, metispy 2a957cf, Home Assistant 2026.11.3)
+One device and a room of them are the same rule (`go`); the garage door, which cannot stop midway, and the lamp the
+home does not have are refused by rules that name neither.
 
-| home | floors, rooms, devices, settings | ground events | build | cases | wrong |
-|---|---|---|---|---|---|
-| `homes/house.yaml` (fake in the process) | 2, 7, 21, 2 | 458 | 15 ms | 279 | 0 |
-| `homes/flat.yaml`, `homes/one_floor.yaml` | 0 or 1, 2, 3, 0 | 76 | 9 ms | 52 each | 0 |
-| `homes/empty.yaml` | 0, 0, 0, 0 | 15 | 6 ms | 8 | 0 |
-| the throwaway Home Assistant (`rig.py`: the fake integration, its real registries and MCP server) | 2, 5, 16, 2 | 349 | 7 ms | 215 | 0 |
+## What ran (2026-12-12; metis-worlds 3186641, Home Assistant 2026.11.3)
+
+| home | floors, rooms, devices, settings | ground events | cases | wrong |
+|---|---|---|---|---|
+| `homes/house.yaml` (fake in the process) | 2, 7, 21, 2 | 60 | 327 | 0 |
+| `homes/flat.yaml` (its fan has three speeds), `homes/one_floor.yaml` | 0 or 1, 2, 3, 0 | 60 | 66, 65 | 0 |
+| `homes/empty.yaml` | 0, 0, 0, 0 | 60 | 11 | 0 |
+| the throwaway Home Assistant (`rig.py`: the fake integration, its real registries and MCP server), run twice | 2, 5, 16, 2 | 60 | 257 | 0 |
 
 The cases, each with its control: every device's every capability (on, off, each level, each mode, open, shut,
-stop, play, pause, each setting), the same wish again (refused, nothing called), a value out of the entity's bounds
-(not asked), the same value past the carrier's check (Home Assistant refuses it and it is said, or keeps it within
-its bounds), a wish the device cannot take and a device the home does not have (refused by a rule, nothing called),
-a vacant room (its lights off by the static topology, another room's stay on), a second discovery (the same names
-and instance), a device renamed in Home Assistant (a new name, the same registry entry; the old name is no device),
-and on the fake: a device unavailable, one that takes the call and does not move, one added. The control of the
-cases themselves: a carrier that calls the wrong service fails them (`test_the_cases_can_fail`).
+stop, play, pause, each setting), the same wish again (`already`, nothing called), a level of few values asked
+between two of them (ordered at the nearer), a value out of the entity's own bounds or options (`unfit`), a wish the device cannot take (`cannot`), a thing the home does not have (`no_such`), a
+wish about a room, a floor and the whole home (one rule; an order for each device that takes it, the others left
+with why), a room left vacant and entered again (its lights off and marked; the marked ones on again; one that was
+off before left off), a second discovery (the same handles), and what the home's owner changes: a device
+unavailable (`deaf`), one that takes the call and does not move (done, and the world's own surprise), a provider
+that refuses (`not_reached`), a device renamed (a new handle, the same entry and beliefs), a device added. The
+control of the cases themselves: a carrier that calls the wrong service fails them (`test_the_cases_can_fail`).
 
 ## In the big SITL (`workspaces/named`)
 
-The reference house's instance is also a composition of its own (`workspaces/named/domains`: the member `home` and a
-director), run by `sitl/loop.py` with the real semantic world: `python3 sitl/homeloop/workspace.py` writes the
-instance, the home's map and the world's map by name; `sitl/run.sh workspaces/named/scenarios/<name>.yaml` runs one.
+The same package is a composition of its own (`workspaces/named/domains`: the member `home` and a director), run by
+`sitl/loop.py`. The reference house arrives as a scenario's first event, from
+`workspaces/named/world/house.discovered.json`:
 
-| scenario | what happens | by |
-|---|---|---|
-| `light-on-by-name` | on (called, read back after 3 s), on again (`on_already`, nothing called), off | `ground_kitchen_ceiling_light` |
-| `deaf-light` | the call is taken, no reading follows: the world's surprise `upper_bedroom_lamp.power` after 15 s | the world's prediction by name |
-| `vacant-kitchen` | the kitchen's two lights go off when it has been vacant 600 s; the living room's stays on | the static `in(device, room)`, the room's presence sensor |
-| `no-such-device` | `on_absent(no_device)`, `open_lacks(ground_kitchen_ceiling_light)`: nothing called | the standing member, the static `lacks` |
+```sh
+python3 sitl/homeloop/discover.py sitl/homeloop/homes/house.yaml > workspaces/named/world/house.discovered.json
+sitl/run.sh workspaces/named/scenarios/vacant-kitchen.yaml
+```
 
-All four are in `sitl/baseline.json`; the image is `workspaces/named/domains/image.golden` (certify.sh step 1).
-What it carries is lights and presence: the world has no state for the other kinds yet (HOME-MODEL.md §10 step 4).
+| scenario | what happens |
+|---|---|
+| `light-on-by-name` | on by its words (one order, read back after 3 s), on again (`already`, nothing called), off |
+| `deaf-light` | the call is taken, no reading follows: the world's surprise `upper_bedroom_lamp.power` after 15 s |
+| `no-such-device` | a lamp the home lacks (`no_such`), a door that cannot be turned on (`cannot`), a room's lights as one subject (`go`, two orders) |
+| `vacant-kitchen` | the kitchen's lit light goes off and is marked when the world sees the room vacated; the living room's stays on; someone comes back: the marked light on again, the counter light left off |
+
+All four are in `sitl/baseline.json`, each deed with the devices it ordered and left; the image is
+`workspaces/named/domains/image.golden` (certify.sh step 1), the same for every home.
 
 ## What the running Home Assistant showed that the fake had hidden
 
+- **A fan of two speeds asked 51 % goes to a speed of its own.** The world had predicted 51 and was surprised by a
+  device that had obeyed (5 of 253 cases wrong on this model's first run). A provider now says the values such a
+  level takes (`takes`: Home Assistant's `percentage_step`, a thermostat's `target_temp_step`, a number's `step`),
+  and the world orders, predicts and reads back the nearest. The fake's flat has a fan of three speeds.
+
 - **A cover that cannot stop midway** (`cover.stop_cover`: "does not support action"). Stop is its own capability
-  now (`halt`: Home Assistant's STOP feature), refused by a rule where the device lacks it.
-- **A value past its bounds is not always refused**: the water heater took 76 and kept 75. The carrier's own check
-  (the entity's bounds) is what refuses; Home Assistant's answer is not relied on.
-- **The fake integration's heater advertised a heat mode it did not take** (fixed in `evaluation/homebench/ha`).
-- **A device named with its room twice** ("Garage garage door"): the name drops the room as often as it is said.
-- **metispy could not ground a declared predicate with no fact** (an empty home's tables; `metisc` could): fixed in
-  metispy 2a957cf.
+  (`halt`: Home Assistant's STOP feature); a device without it is left as `cannot`.
+- **A value past its bounds is not always refused**: the water heater took 76 and kept 75. The world's own check
+  (the entity's bounds, `subject_fits`) is what refuses; Home Assistant's answer is not relied on.
+- **A device named with its room twice** ("Garage garage door"): the handle drops the room as often as it is said.
 
 ## Not covered (stated, not hidden)
 
 - The ontology's gate (a door is a lasting deed: consent) is not in this loop: it judges the deed before the rules,
   as today. The table kind → class (HOME-MODEL.md §3) is not written yet.
-- Presence is a stand-in here (`vacant ROOM` asserts the reading); in the big SITL it is the room's own presence
-  sensor through the semantic world. Other sensors are listed as not modelled.
-- Words are generated and checked for presence only; which name a person's words mean is interpretation's.
+- Which subject a person's words mean is interpretation's; here the selection is given. The world resolves a
+  selection said in words (`find`); words that fit several things are no subject.
+- A mixed subject gets one answer from the rules; what the deed left (`cannot`, `already`, …) is reported by the
+  loop, not by a rule.
 - A lock, a vacuum, a valve, a siren have no kind yet: they are listed under "not modelled", never dropped silently.
-- An unavailable or a deaf device, and a device added, run on the fake only (the fake integration has no such switch).
+- A room's temperature and humidity are not discovered yet; the only occurrences are a room vacated and entered.

@@ -31,7 +31,9 @@ def scenarios(args):
 def essence(summary, monitors, director):
     members = {m.get("member") for m in monitors} - {director}
     acts = [[a["k"], a["member"], a["rule"], a["args"]] for a in summary["acts"] if a["member"] in members]
-    return {'acts': acts, 'commands': [[c['k'], c['member'], c['rule'], c['args']] for c in summary['commands']],
+    def command(c):                 # a deed on a subject (loop.py): the devices the world ordered, and those it left
+        return [c['k'], c['member'], c['rule'], c['args']] + ([c['orders'], c['left']] if 'orders' in c else [])
+    return {'acts': acts, 'commands': [command(c) for c in summary['commands']],
             'findings': sorted([f.get('monitor') or f['slug'].rsplit('-', 1)[0], f['k1']] for f in summary['findings']),
             'expect': [[e.get('monitor') or e.get('key'), e['met']] for e in summary['expect']],
             'world_hash': summary['world_hash']}

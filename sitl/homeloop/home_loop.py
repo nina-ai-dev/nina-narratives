@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""The closed loop (methodology/HOME-MODEL.md §9): Home Assistant ↔ discovery ↔ the home's instance ↔ her rules ↔ the
-carrier ↔ Home Assistant, with no model in it. Three tools, as a library and as a small shell:
+"""The closed loop (methodology/HOME-MODEL.md §9): Home Assistant ↔ its provider's discovery ↔ the semantic world ↔
+her rules ↔ the carrier ↔ Home Assistant, with no model in it and nothing compiled for the home. Her rules are one
+fixed program (home_devices.llp: no device, no room in it); the home is the world's, as it was discovered; each wish
+is about a subject the loop names to the world, and the rules read the world's frame of it.
 
-    discover          the home by name (floors, rooms, devices, kinds, what each can do), built and grounded
-    call NAME ACT …   a command on a name: asserted to the rules; the rule that fires is carried out over MCP
-    report            each name's state as Home Assistant has it and as the rules believe it
+    discover              the provider tells the world the home it found; the world names it
+    call NAME ACT …       a wish about one device or setting: the subject, the rules, the deed, the orders over MCP
+    sweep SCOPE NAME ACT  the same wish about a room, a floor or the home (optionally only one kind)
+    vacant ROOM / enter ROOM   the room's presence sensor; what the world sees happen and what her rules do about it
+    report                each name's state as Home Assistant has it and as the world believes it
 
     python3 sitl/homeloop/home_loop.py --fake sitl/homeloop/homes/house.yaml            # the fake in the process
     python3 sitl/homeloop/home_loop.py --ha http://127.0.0.1:8124 --token FILE          # a running Home Assistant
@@ -18,33 +22,59 @@ import io
 import json
 import re
 import shlex
+import subprocess
 import sys
-import tempfile
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import yaml  # noqa: E402
 
 import discover as D  # noqa: E402
-import instance as I  # noqa: E402
 import kinds as K  # noqa: E402
+from world import World  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-COMMANDS = yaml.safe_load((HERE / 'domain.yaml').read_text())['commands']
-# act → (the command's atom, the capability it needs)
-ACTS = {'on': 'cmd_on', 'off': 'cmd_off', 'open': 'cmd_open', 'shut': 'cmd_shut', 'stop': 'cmd_stop',
-        'play': 'cmd_play', 'pause': 'cmd_pause'}
-OUTCOMES = ('done', 'refused', 'auto_off', 'unreached')
-# the command that changes a belief → the reading Home Assistant should give back
-MOVES = {'turn_on': 'is_on', 'turn_off': 'is_off', 'vacant_off': 'is_off', 'open': 'open', 'shut': 'shut',
-         'play': 'playing', 'play_idle': 'playing', 'pause': 'paused'}
+PROGRAM = HERE / 'home_devices.llp'
+MANIFEST = yaml.safe_load((HERE / 'domain.yaml').read_text())
+COMMANDS = MANIFEST['commands']
+# the rule that fires → the deed it is on the subject (go: the wish's own act, on all of it). A mark is an act: her
+# own deed on the thing (the lights she turned off herself)
+DEEDS = {'go': {}, 'vacant_off': {'act': 'turn_off', 'kind': 'light', 'mark': 'turn_off'},
+         'welcome': {'act': 'turn_on', 'only': 'turn_off', 'unmark': 'turn_off'}}
+MEMBER = 'home'
+# the shell's words → the act
+ACTS = {'on': 'turn_on', 'off': 'turn_off', 'open': 'open', 'shut': 'shut', 'stop': 'stop', 'play': 'play',
+        'pause': 'pause', 'set': 'set', 'tune': 'set'}
+ARRIVALS = ('cmd', 'occurred', 'failed')
+OUTCOMES = ('done', 'refused', 'auto', 'unreached')
 FIRED = re.compile(r'^(\w+)(?:\[(.*)\])?$')
+GRACE = 15          # s the world gives a commanded device to obey (metis-worlds home.DefaultParams.Grace)
+VACANT = 600        # s of "nobody" for a room's presence to fall (home.DefaultParams.Vacate)
+
+
+def metisc():
+    import os
+    for p in (os.environ.get('METISC'), HERE.parents[2] / 'perotheia-packages/metis-lang/src/metisc',
+              Path.home() / 'repo/perotheia-packages/metis-lang/src/metisc'):
+        if p and Path(p).is_file():
+            return str(p)
+    raise SystemExit('metisc is not found: set METISC')
+
+
+def image():
+    """The one program, grounded: {events, seconds}. The same for every home."""
+    t0 = time.time()
+    p = subprocess.run([metisc(), '--wire', str(PROGRAM)], capture_output=True, text=True)
+    if p.returncode != 0:
+        raise RuntimeError('her rules do not ground:\n' + p.stderr[-2000:])
+    return {'events': sum(1 for line in p.stdout.splitlines() if line.startswith('E')), 'seconds': round(time.time() - t0, 3)}
 
 
 def sentences():
-    """rule → its %% sentence (what she says), from the lifted source."""
+    """rule → its %% sentence (what she says)."""
     out, said = {}, None
-    for line in I.LIFTED.read_text().splitlines():
+    for line in PROGRAM.read_text().splitlines():
         line = line.strip()
         if line.startswith('%%'):
             said = line[2:].strip()
@@ -53,44 +83,91 @@ def sentences():
     return out
 
 
+def text(value):
+    """A value as the world takes it (a word, a number in its own form)."""
+    if value is None:
+        return ''
+    if isinstance(value, bool):
+        return str(value)
+    if isinstance(value, (list, dict)):
+        return json.dumps(value)
+    return str(value)
+
+
 class Loop:
     def __init__(self, ha, out=None, seed=1):
-        self.ha, self.seed = ha, seed
-        self.out = Path(out or tempfile.mkdtemp(prefix='homeloop-'))
-        self.home, self.built, self.repl, self.says = None, None, None, sentences()
+        from metis.lang.repl import Repl
+        self.ha, self.t = ha, 0.0
+        self.world = World({MEMBER: HERE / 'domain.yaml'})
+        self.repl = Repl(str(PROGRAM), seed=seed, stdout=io.StringIO())     # her rules: once, for every home
+        self.says = sentences()
+        self.home, self.things, self.names, self.state = None, {}, [], {}
+        self.fed, self.occurred, self.surprises, self.receipts, self.sent = {}, [], [], {}, {}
+        self.watched = []           # the entities the world reads: the discovered things', the rooms' presence
+
+    # ── the world ──
+    def _apply(self, ev):
+        r = self.world.apply({'at': self.t, **ev})
+        out = r['out']
+        for line in (out.get('Lines') or {}).get(MEMBER) or []:     # the frame: her level atoms, kept current
+            atom = line[1:].rsplit(' ', 1)[0].replace(' ', '')
+            have = self.repl.counts.get(atom, 0)
+            if line[0] == '+' and not have:
+                self.repl.do_assert(atom)
+            elif line[0] == '-' and have:
+                self.repl.do_retract('%s %d' % (atom, have))
+        self.occurred += out.get('Occurred') or []
+        self.surprises += out.get('Surprises') or []
+        for rc in out.get('Receipts') or []:
+            self.receipts[(rc['Seq'], rc['Key'])] = rc['End']
+        if r.get('state'):
+            self.state = r['state']
+        return r
+
+    def sync(self, dt=1.0):
+        """A beat: Home Assistant's states, as their provider hands them to the world, then the world's settle."""
+        self.t += dt
+        states = {s['entity_id']: s for s in self.ha.states()}
+        for e in self.watched:
+            s = states.get(e) or {'entity_id': e, 'state': 'unavailable', 'attributes': {}}
+            told = K.told(s)
+            key = json.dumps(told, sort_keys=True)
+            if self.fed.get(e) != key or (e, 'pending') in self.sent:
+                self.fed[e] = key
+                self.sent.pop((e, 'pending'), None)
+                self._apply({'kind': 'ha_state', 'ha': {**told, 'updated': self.t}})
+        self._apply({'kind': 'settle'})
+        return states
 
     # ── discover ──
     def discover(self):
-        """The home by name, its instance built and grounded, her rules loaded on it: {home, changes, naming (what
-        is wrong with the names: empty is right), built: {hash, events, seconds}}."""
-        from metis.lang.repl import Repl
-        home = D.discover(self.ha.registries())
-        changes = D.changes(self.home, home)
-        naming = D.naming_checks(home)
-        self.built = I.build(home, self.out)
+        """The provider's home, told to the world; the world's names. {home (by handle), found (what changed),
+        unmodelled, image}."""
+        p = D.discover(self.ha.registries())
+        self.t += 1
+        found = self._apply({'kind': 'discovered', 'home': p['home']})['out']['Found']
+        found['names'] = found.get('names') or []
+        self.things, self.names = p['things'], found['names']
+        by_uid = {(n['class'] if n['class'] in ('floor', 'room', 'setting') else 'device', n['uid']): n for n in found['names']}
+        home = {'floors': {}, 'rooms': {}, 'devices': {}, 'settings': {}}
+        for f in p['home']['floors']:
+            home['floors'][by_uid['floor', f['uid']]['handle']] = f
+        for r in p['home']['rooms']:
+            home['rooms'][by_uid['room', r['uid']]['handle']] = r
+        self.watched = [r['presence'] for r in p['home']['rooms'] if r.get('presence')]
+        for d in p['home']['devices']:
+            n = by_uid['device', d['uid']]
+            home['devices'][n['handle']] = {**d, **self.things[d['entity']], 'room': n.get('in')}
+            self.watched.append(d['entity'])
+            for s in d['settings']:
+                sn = by_uid['setting', s['uid']]
+                home['settings'][sn['handle']] = {**s, **self.things[s['entity']], 'device': n['handle']}
+                self.watched.append(s['entity'])
         self.home = home
-        self.repl = Repl(self.built['program'], seed=self.seed, stdout=io.StringIO())
         self.sync()
-        return {'home': home, 'changes': changes, 'naming': naming, 'built': self.built}
+        return {'home': home, 'found': found, 'unmodelled': p['unmodelled'], 'provider': p['home']}
 
-    # ── the readings: Home Assistant's states, as the world would publish them every beat ──
-    def _hold(self, atom, present):
-        have = self.repl.counts.get(atom, 0)
-        if present and not have:
-            self.repl.do_assert(atom)
-        elif have and not present:
-            self.repl.do_retract('%s %d' % (atom, have))
-
-    def sync(self):
-        states = {s['entity_id']: s for s in self.ha.states()}
-        for n, d in self.home['devices'].items():
-            s = states.get(d['entity'])
-            now = K.readings(d['entity'].split('.', 1)[0], s['state'] if s else None, d['can'])
-            for family in K.FAMILIES:
-                for r in family:
-                    self._hold('%s(%s)' % (r, n), r in now)
-        return states
-
+    # ── the rules ──
     def _run(self):
         fired = []
         for name in self.repl.run_steps(50)['fired']:
@@ -99,141 +176,138 @@ class Loop:
             fired.append((m.group(1), b))
         return fired
 
-    def _say(self, rule, b):
-        """The rule's sentence, each name said as Home Assistant has it ('Living room light')."""
-        def said(m):
-            n = b.get(m.group(1), m.group(0))
-            for g, key in (('devices', 'said'), ('settings', 'said'), ('rooms', 'name')):
-                if n in self.home[g]:
-                    return self.home[g][n][key]
-            return n.replace('_', ' ')
-        return re.sub(r'\{(\w+)\}', said, self.says.get(rule, rule))
+    def _carry(self, order, value):
+        """One order of the world's, as its provider carries it: (action, entity, data), or (None, entity, why)."""
+        e, t = order['entity'], self.things[order['entity']]
+        if order['act'] != 'set':
+            return K.service(order['act'], e), e, {}
+        if value is None or text(value) != order['value'] and isinstance(value, (int, float)) and not isinstance(value, bool):
+            value = order['value']      # the world's: a level of few values is ordered at its nearest
+        if t['kind'] == 'setting':
+            a = next((s for s in self.ha.states() if s['entity_id'] == e), {}).get('attributes') or {}
+            service, data, err = K.setting_call(t['domain'], a, value)
+        else:
+            _, service, data, err = K.set_call(t, order['what'], value)
+        return (service, e, data) if not err else (None, e, err)
 
-    def _settle(self, res, fired, carry):
-        """Carry out the fired commands, tell the rules what Home Assistant refused, read the states back."""
-        for rule, b in fired:
+    def matter(self, sel, arrival, what=None, value=None):
+        """One matter brought to the rules: its subject named to the world, the arrival asserted, the deeds of the
+        rules that fire carried out, the states read back. → {subject, outcome: done | refused | failed |
+        quiet | unanswered, why, fired, said, called, left, disobeyed}."""
+        self.sync()
+        subject = self._apply({'kind': 'focus', 'member': MEMBER, 'sel': sel, 'var': what or '', 'value': text(value)})['out']['Subject']
+        res = {'subject': subject, 'fired': [], 'said': [], 'called': [], 'left': [], 'disobeyed': []}
+        self.repl.do_assert(arrival)
+        fired, sent = self._run(), []
+        while fired:
+            rule, b = fired.pop(0)
             res['fired'].append(rule)
-            res['said'].append(self._say(rule, b))
-            if rule in COMMANDS:
-                for action, entity, data in carry(rule, b):
-                    ok, reply = self.ha.call(action, entity, data)
-                    res['called'].append({'action': action, 'entity': entity, 'data': data, 'reply': reply})
-                    if not ok and 'D' in b:
-                        self.repl.do_assert('failed(%s)' % b['D'])
-                        for r2, b2 in self._run():
-                            res['fired'].append(r2)
-                            res['said'].append(self._say(r2, b2))
-        # what the rules now believe against what Home Assistant says: a device that took the call and did not move
-        states = {s['entity_id']: s for s in self.ha.states()}
-        res['disobeyed'] = []
-        for rule, b in fired:
-            if rule in MOVES and res['called']:
-                d = self.home['devices'][b['D']]
-                s = states.get(d['entity'])
-                if MOVES[rule] not in K.readings(d['entity'].split('.', 1)[0], s['state'] if s else None, d['can']):
-                    res['disobeyed'].append(b['D'])
+            res['said'].append(self.says.get(rule, rule))
+            if rule not in COMMANDS:
+                continue
+            deed = {'act': b.get('A', ''), **DEEDS.get(rule, {})}
+            r = self._apply({'kind': 'act', 'member': MEMBER, 'do': deed, 'rule': rule})
+            res['left'] += r['out'].get('Left') or []
+            for o in r['out'].get('Orders') or []:
+                action, entity, data = self._carry(o, value if deed['act'] == 'set' else None)
+                ok, reply = (False, data) if action is None else self.ha.call(action, entity, data)
+                res['called'].append({'action': action, 'entity': entity, 'data': data, 'reply': reply, 'handle': o['handle']})
+                sent.append((r['seq'], o))
+                self.sent[(entity, 'pending')] = True       # its state is read again, whether it moved or not
+                if not ok:
+                    self.repl.do_assert('failed(%s)' % deed['act'])
+                    fired += self._run()
+        # read back: an order the device took confirms; one it did not is the world's surprise after its grace
+        self.sync()
+        waits = [o for seq, o in sent if not self._ended(seq, o)]
+        if waits:
+            for o in waits:
+                self.sent[(o['entity'], 'pending')] = True
+            self.sync(GRACE + 1)
+            res['disobeyed'] = [o['handle'] for seq, o in sent if self._ended(seq, o) == 'expired']
         counts = self.repl.counts
         res['outcome'] = ('failed' if any(a.startswith('unreached(') for a in counts) else
-                          'done' if any(a.startswith(('done(', 'auto_off(')) for a in counts) else
-                          'refused' if any(a.startswith('refused(') for a in counts) else 'unanswered')
-        for a in [a for a in counts if a.split('(')[0] in OUTCOMES or a.startswith('cmd_')]:
-            self.repl.do_retract('%s %d' % (a, counts[a]))      # read; an unanswered command is taken back
-        self.sync()
+                          'done' if any(a.startswith(('done(', 'auto(')) for a in counts) else
+                          'refused' if any(a.startswith('refused(') for a in counts) else
+                          'quiet' if res['fired'] else 'unanswered')     # quiet: a rule took it and had nothing to do
+        res['why'] = next((a[:-1].split(',')[1] for a in counts if a.startswith('refused(')), None)
+        for a in [a for a in counts if a.split('(')[0] in OUTCOMES + ARRIVALS]:
+            self.repl.do_retract('%s %d' % (a, counts[a]))      # read; an arrival no rule took is taken back
+        self._apply({'kind': 'focus', 'member': MEMBER})        # the matter is over: no subject
         return res
 
+    def _ended(self, seq, order):
+        """How the world's prediction for an order ended (None: it still waits; an act that predicts nothing: '')."""
+        ends = [end for (s, key), end in self.receipts.items() if s == seq and key.startswith(order['id'] + '.')]
+        if ends:
+            return ends[0]
+        return '' if order['act'] == 'stop' and self.things[order['entity']]['domain'] == 'cover' else None
+
     # ── call ──
-    def call(self, name, act, what=None, value=None, unchecked=False):
-        """A command on a name. `act`: on off open shut stop play pause; set (with `what`, a level's or a mode's
-        name as Home Assistant has it, and `value`); tune (a setting's name, with `value`). → {outcome: done |
-        refused | failed | invalid | unanswered, fired, said, called}. `unchecked` sends a value past the carrier's
-        own check, to see Home Assistant refuse it."""
-        res = {'name': name, 'act': act, 'fired': [], 'said': [], 'called': []}
-        if act == 'tune':
-            return self._tune(res, name, value, unchecked)
-        dev = self.home['devices'].get(name)
-        target = name if dev else 'no_device'
-        if act == 'set':
-            cap, service, data, err = K.set_call(dev, what, value) if dev else (None, None, None, None)
-            if dev and cap is None:
-                # not a level or a mode of this device: asked of the rules as the capability it would be
-                try:
-                    float(value)
-                    cap = 'level'
-                except (TypeError, ValueError):
-                    cap = 'mode'
-                if cap in dev['can']:
-                    return {**res, 'outcome': 'invalid', 'said': ['%s has no %s to set (it has: %s)' % (
-                        name, what, ', '.join([*dev['levels'], *dev['modes']]))]}
-            if err and unchecked:
-                x = dev['levels'].get(what) or dev['modes'][what]
-                service, data, err = x['service'], {x['field']: value}, None
-            if err:
-                return {**res, 'outcome': 'invalid', 'said': [err]}
-            atom = 'cmd_set(%s,%s)' % (target, cap or 'level')
+    def call(self, name, act, what=None, value=None):
+        """A wish about one device or setting, by its handle or the words it is called by. `act`: on off open shut
+        stop play pause; set (with `what`, a level's or a mode's name as Home Assistant has it, and `value`); tune (a
+        setting, with `value`)."""
+        if act not in ACTS:
+            return {'name': name, 'act': act, 'outcome': 'invalid', 'fired': [], 'said': ['no act %s' % act], 'called': []}
+        return {'name': name, 'act': act, **self.matter({'device': name}, 'cmd(%s)' % ACTS[act], what, value)}
 
-            def carry(rule, b):
-                return [(service, dev['entity'], data)] if rule == 'set' else []
-        elif act in ACTS:
-            atom = '%s(%s)' % (ACTS[act], target)
+    def sweep(self, scope, name, act, kind=None, what=None, value=None, exc=()):
+        """The same wish about a room, a floor or the home, optionally only its devices of one kind."""
+        sel = {'home': True} if scope == 'home' else {scope: name}
+        if kind:
+            sel['kind'] = kind
+        if exc:
+            sel['except'] = list(exc)
+        return {'name': name, 'act': act, **self.matter(sel, 'cmd(%s)' % ACTS[act], what, value)}
 
-            def carry(rule, b):
-                d = self.home['devices'][b['D']]
-                return [(K.service(rule, d['entity']), d['entity'], {})]
-        else:
-            return {**res, 'outcome': 'invalid', 'said': ['no act %s' % act]}
+    # ── what the world sees happen ──
+    def presence(self, room, someone):
+        """The room's presence sensor says so (the fake's state, or a running Home Assistant's state API); then time
+        passes until the world has seen what it means. Each occurrence is brought to the rules with its subject."""
+        e = (self.home['rooms'].get(room) or {}).get('presence')
+        if not e:
+            return [{'name': room, 'act': 'presence', 'outcome': 'invalid', 'fired': [], 'said': ['%s has no presence sensor' % room], 'called': []}]
+        self.ha.set_state(e, 'on' if someone else 'off')
         self.sync()
-        self.repl.do_assert(atom)
-        return self._settle(res, self._run(), carry)
-
-    def _tune(self, res, name, value, unchecked):
-        st = self.home['settings'].get(name)
-        target, service, data = name if st else 'no_setting', None, None
-        if st:
-            states = {s['entity_id']: s for s in self.ha.states()}
-            service, data, err = K.setting_call(st['domain'], states[st['entity']].get('attributes') or {}, value)
-            if err and unchecked:
-                service, data, err = 'number.set_value', {'value': float(value)}, None
-            if err:
-                return {**res, 'outcome': 'invalid', 'said': ['%s is %s' % (name, err)]}
-        self.sync()
-        self.repl.do_assert('cmd_tune(%s)' % target)
-        return self._settle(res, self._run(), lambda rule, b: [(service, st['entity'], data)] if rule == 'tune' else [])
-
-    def vacant(self, room, vacant=True):
-        """The room has been vacant a while (the semantic world's presence reading, stood in for here): what her
-        rules do without being asked."""
-        res = {'name': room, 'act': 'vacant', 'fired': [], 'said': [], 'called': []}
-        if room not in self.home['rooms']:
-            return {**res, 'outcome': 'invalid', 'said': ['no room %s' % room]}
-        self.sync()
-        self._hold('nobody(%s)' % room, vacant)
-
-        def carry(rule, b):
-            d = self.home['devices'][b['D']]
-            return [(K.service(rule, d['entity']), d['entity'], {})]
-        return self._settle(res, self._run(), carry)
+        for _ in range(0 if someone else (2 * VACANT) // 60):
+            if self.occurred:
+                break
+            self.sync(60)
+        out = []
+        while self.occurred:
+            o = self.occurred.pop(0)
+            out.append({'name': o['subject'].get('room'), 'act': o['what'], **self.matter(o['subject'], 'occurred(%s)' % o['what'])})
+        return out
 
     # ── report ──
     def report(self):
-        """Each device as Home Assistant has it and as the rules believe it (no reading taken first: a device that
+        """Each device as Home Assistant has it and as the world believes it (no reading taken first: a device that
         did not obey shows here, and the next reading corrects the belief)."""
         states = {s['entity_id']: s for s in self.ha.states()}
+        found = self.state.get('Found') or {}
         rows = []
         for n, d in self.home['devices'].items():
             s = states.get(d['entity']) or {'state': None, 'attributes': {}}
-            ha = K.readings(d['entity'].split('.', 1)[0], s['state'], d['can'])
-            believed = [r for family in K.FAMILIES for r in family if self.repl.counts.get('%s(%s)' % (r, n))]
+            ha = K.readings(d['domain'], s['state'], d['can'])
+            believed = K.believed(found.get(n) or {}, d['can'])
             rows.append({'name': n, 'room': d['room'], 'kind': d['kind'], 'entity': d['entity'], 'state': s['state'],
-                         'values': K.current(d, s), 'ha': ha, 'believed': believed, 'agree': sorted(ha) == sorted(believed)})
+                         'values': K.current(d, s), 'world': (found.get(n) or {}).get('Vars') or {},
+                         'ha': ha, 'believed': believed, 'agree': sorted(ha) == sorted(believed)})
         for n, st in self.home['settings'].items():
             s = states.get(st['entity']) or {'state': None}
-            rows.append({'name': n, 'setting_of': st['device'], 'entity': st['entity'], 'state': s['state']})
+            rows.append({'name': n, 'setting_of': st['device'], 'entity': st['entity'], 'state': s['state'],
+                         'world': ((found.get(n) or {}).get('Vars') or {}).get('value')})
         return rows
 
     def find(self, words):
-        """The names a person's words lead to."""
-        w = ' '.join(words.lower().split())
-        return [n for g in ('devices', 'settings', 'rooms') for n, x in self.home[g].items() if w in x['words']]
+        """The thing a person's words lead to, as the world resolves them: a device or a setting, else a room."""
+        for key in ('device', 'room', 'floor'):
+            s = self._apply({'kind': 'focus', 'member': MEMBER, 'sel': {key: words}})['out']['Subject']
+            if s['scope'] != 'none':
+                break
+        self._apply({'kind': 'focus', 'member': MEMBER})
+        return s
 
 
 class Shell(cmd.Cmd):
@@ -247,29 +321,29 @@ class Shell(cmd.Cmd):
         self.stdout.write(s + '\n')
 
     def do_discover(self, arg):
-        """discover — the home by name, from Home Assistant's registries; its instance built and grounded"""
+        """discover — the home its provider found, told to the world; the world's names"""
         r = self.loop.discover()
-        h, b = r['home'], r['built']
+        h, f = r['home'], r['found']
         self.say('floors: %s' % (' '.join(h['floors']) or '(none)'))
-        for n, room in h['rooms'].items():
-            self.say('room %s%s' % (n, ('  on ' + room['floor']) if room['floor'] else ''))
+        for n in f['names']:
+            if n['class'] == 'room':
+                self.say('room %s%s' % (n['handle'], ('  on ' + n['in']) if n.get('in') else ''))
         for n, d in h['devices'].items():
             what = ', '.join([*d['can'], *('%s %s..%s' % (k, v['min'], v['max']) for k, v in d['levels'].items()),
                               *('%s {%s}' % (k, ' '.join(v['options']) if v['options'] else 'a value') for k, v in d['modes'].items())])
-            self.say('device %s  %s in %s  [%s]  %s' % (n, d['kind'], d['room'], what, d['entity']))
+            self.say('device %s  %s in %s  [%s]  %s' % (n, d['kind'], d['room'] or 'no room', what, d['entity']))
         for n, s in h['settings'].items():
             self.say('setting %s  of %s  %s' % (n, s['device'], s['entity']))
-        if h['unmodelled']:
-            self.say('not modelled: ' + '; '.join('%s (%s)' % (u['entity'], u['why']) for u in h['unmodelled']))
-        for f in h['findings']:
-            self.say('finding: ' + f)
+        if r['unmodelled']:
+            self.say('not modelled: ' + '; '.join('%s (%s)' % (u['entity'], u['why']) for u in r['unmodelled']))
+        for x in f.get('findings') or []:
+            self.say('finding: ' + x)
         for k in ('added', 'removed'):
-            if r['changes'][k]:
-                self.say('%s: %s' % (k, ' '.join(r['changes'][k])))
-        for old, new in r['changes']['renamed']:
+            if f.get(k):
+                self.say('%s: %s' % (k, ' '.join(f[k])))
+        for old, new in f.get('renamed') or []:
             self.say('renamed: %s -> %s' % (old, new))
-        self.say('naming: %s' % ('right' if not r['naming'] else '; '.join(r['naming'])))
-        self.say('built: instance %s, %d ground events, %.3f s' % (b['hash'], b['events'], b['seconds']))
+        self.say('her rules: the same program for every home (nothing is built for this one)')
 
     def do_call(self, arg):
         """call NAME ACT [WHAT] [VALUE] — on off open shut stop play pause | set WHAT VALUE | tune VALUE"""
@@ -284,34 +358,57 @@ class Shell(cmd.Cmd):
             r = self.loop.call(a[0], a[1])
         self.result(r)
 
+    def do_sweep(self, arg):
+        """sweep room|floor|home [NAME] ACT [KIND] — the wish about every device there (of the kind)"""
+        a = shlex.split(arg)
+        if len(a) < 2 or a[0] not in ('room', 'floor', 'home'):
+            return self.say('usage: sweep room|floor|home [NAME] ACT [KIND]')
+        name = None if a[0] == 'home' else a[1]
+        rest = a[1:] if a[0] == 'home' else a[2:]
+        if not rest or rest[0] not in ACTS:
+            return self.say('usage: sweep room|floor|home [NAME] ACT [KIND]')
+        self.result(self.loop.sweep(a[0], name, rest[0], rest[1] if len(rest) > 1 else None))
+
     def result(self, r):
-        self.say('%s: %s%s' % (r['outcome'], ' '.join(r['fired']) or '-', ''.join('  "%s"' % s for s in r['said'])))
+        s = r.get('subject') or {}
+        self.say('%s%s: %s%s' % (r['outcome'], (' (%s)' % r['why']) if r.get('why') else '', ' '.join(r['fired']) or '-',
+                                 ''.join('  "%s"' % x for x in r['said'])))
+        if s:
+            self.say('  subject: %s %s%s' % (s['scope'], s.get('name') or '', ('  [%s]' % ' '.join(s.get('members') or [])) if s['scope'] not in ('device', 'setting', 'none') else ''))
         for c in r['called']:
             self.say('  mcp %s %s %s -> %s' % (c['action'], c['entity'], json.dumps(c['data'], sort_keys=True), c['reply']))
+        for x in r.get('left') or []:
+            self.say('  left %s: %s' % (x['handle'], x['why']))
         for n in r.get('disobeyed') or []:
-            self.say('  %s did not do it: Home Assistant still says otherwise (the reading corrects the belief)' % n)
+            self.say('  %s did not do it: the world waited its grace, was surprised, and believes the reading' % n)
 
     def do_vacant(self, arg):
-        """vacant ROOM — the room has been vacant a while (the presence reading)"""
-        self.result(self.loop.vacant(arg.strip()))
-        self.loop.vacant(arg.strip(), False)
+        """vacant ROOM — its presence sensor says nobody, and time passes"""
+        for r in self.loop.presence(arg.strip(), False) or [{'outcome': 'nothing occurred', 'fired': [], 'said': [], 'called': []}]:
+            self.result(r)
+
+    def do_enter(self, arg):
+        """enter ROOM — its presence sensor says someone"""
+        for r in self.loop.presence(arg.strip(), True) or [{'outcome': 'nothing occurred', 'fired': [], 'said': [], 'called': []}]:
+            self.result(r)
 
     def do_report(self, arg):
-        """report — each name as Home Assistant has it, and as the rules believe it"""
+        """report — each name as Home Assistant has it, and as the world believes it"""
         for r in self.loop.report():
             if 'setting_of' in r:
-                self.say('%s = %s' % (r['name'], r['state']))
+                self.say('%s = %s  world: %s' % (r['name'], r['state'], r['world']))
                 continue
             vals = ' '.join('%s=%s' % kv for kv in r['values'].items())
-            self.say('%s: %s%s  rules: %s%s' % (r['name'], r['state'], ('  ' + vals) if vals else '',
+            self.say('%s: %s%s  world: %s%s' % (r['name'], r['state'], ('  ' + vals) if vals else '',
                                                ' '.join(r['believed']), '' if r['agree'] else '  DISAGREE (Home Assistant: %s)' % ' '.join(r['ha'])))
 
     def do_find(self, arg):
-        """find WORDS — the names a person's words lead to"""
-        self.say(' '.join(self.loop.find(arg)) or '(none)')
+        """find WORDS — the thing a person's words lead to"""
+        s = self.loop.find(' '.join(shlex.split(arg)))
+        self.say('%s %s' % (s['scope'], s.get('name') or '') if s['scope'] != 'none' else '(none)')
 
     def do_sync(self, arg):
-        """sync — read Home Assistant's states into the rules (a beat)"""
+        """sync — read Home Assistant's states into the world (a beat)"""
         self.loop.sync()
 
     def do_quit(self, arg):
@@ -337,12 +434,11 @@ def main():
     ap.add_argument('--fake', help='a household file (homes/*.yaml): the fake Home Assistant in the process')
     ap.add_argument('--ha', help="a running Home Assistant's URL")
     ap.add_argument('--token', help="its token's file (never printed)")
-    ap.add_argument('--out', help='the build directory (default: a temporary one)')
     ap.add_argument('--script', help='lines of the shell, run and printed')
     args = ap.parse_args()
     if not args.fake and not args.ha:
         ap.error('--fake FILE or --ha URL')
-    sh = Shell(Loop(backend(args), args.out))
+    sh = Shell(Loop(backend(args)))
     if args.script:
         for line in Path(args.script).read_text().splitlines():
             if line.strip() and not line.startswith('#'):

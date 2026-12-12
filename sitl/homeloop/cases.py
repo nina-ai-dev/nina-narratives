@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """The closed loop's cases (methodology/HOME-MODEL.md §9), written over whatever home is discovered, so the same
 cases run on the fake in the process and on a running Home Assistant: every device's every capability once, each with
-its control (the same wish again, a value out of bounds, a wish the device cannot take), a device not in the home, a
-vacant room, a second discovery, and, where the backend can (the fake: a device gone deaf, unavailable, renamed,
-added; a running Home Assistant: renamed), what the home's owner changes.
+its control (the same wish again, a value out of bounds, a wish the device cannot take), a thing not in the home, a
+wish about a room, a floor and the whole home, a room left vacant and entered again, a second discovery, and, where
+the backend can (the fake: a device gone deaf, unavailable, refusing, renamed, added; a running Home Assistant:
+renamed), what the home's owner changes.
+
+Her rules are one program for all of it: nothing is built for the home.
 
     python3 sitl/homeloop/cases.py --fake sitl/homeloop/homes/house.yaml
     python3 sitl/homeloop/cases.py --ha http://127.0.0.1:8124 --token FILE
@@ -16,7 +19,32 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from home_loop import Loop, backend  # noqa: E402
+from home_loop import Loop, backend, image, text  # noqa: E402
+
+
+def equal(a, b):
+    """Two values are one number."""
+    try:
+        return a is not None and b is not None and abs(float(a) - float(b)) < 1e-6
+    except (TypeError, ValueError):
+        return False
+
+
+def naming(found):
+    """What is wrong with the world's names (empty: right): one thing each, a device under its room, a setting
+    under its device, no room said twice in a device's name."""
+    bad, names = [], found['names']
+    handles = [n['handle'] for n in names]
+    if len(set(handles)) != len(handles):
+        bad.append('a name stands for two things: %s' % sorted({h for h in handles if handles.count(h) > 1}))
+    if len({(n['source'], n['class'] in ('floor', 'room', 'setting') and n['class'] or 'device', n['uid']) for n in names}) != len(names):
+        bad.append('a thing has two names')
+    for n in names:
+        if n['class'] not in ('floor', 'room') and n.get('in') and not n['handle'].startswith(n['in'] + '_'):
+            bad.append('%s does not begin with %s, where it is' % (n['handle'], n['in']))
+        if not n['handle'] or not all(c.islower() or c.isdigit() or c == '_' for c in n['handle']):
+            bad.append('%r is no name' % n['handle'])
+    return bad
 
 
 class Cases:
@@ -27,14 +55,14 @@ class Cases:
         self.rows.append({'case': case, 'ok': bool(ok), 'got': got})
         return ok
 
-    def expect(self, case, r, outcome, rule=None, calls=None, value=None):
-        """One call's verdict: its outcome, the rule that answered, how many MCP calls it made."""
+    def expect(self, case, r, outcome, rule=None, calls=None, value=None, disobeyed=()):
+        """One matter's verdict: its outcome, the rule that answered, how many MCP calls it made."""
         ok = r['outcome'] == outcome and (rule is None or rule in r['fired']) and (calls is None or len(r['called']) == calls)
-        got = '%s %s, %d call(s)' % (r['outcome'], ' '.join(r['fired']) or '-', len(r['called']))
+        got = '%s%s %s, %d call(s)' % (r['outcome'], (' (%s)' % r['why']) if r.get('why') else '', ' '.join(r['fired']) or '-', len(r['called']))
         if r['called']:
             got += ': ' + '; '.join('%s %s -> %s' % (c['action'], json.dumps(c['data'], sort_keys=True), c['reply']) for c in r['called'])
-        if r.get('disobeyed'):
-            ok, got = False, got + '; did not obey: ' + ' '.join(r['disobeyed'])
+        if sorted(r.get('disobeyed') or []) != sorted(disobeyed):
+            ok, got = False, got + '; did not obey: ' + (' '.join(r.get('disobeyed') or []) or '-')
         if value is not None:
             want, have = value
             try:
@@ -48,15 +76,21 @@ class Cases:
     def reading(self, name):
         return next(r for r in self.loop.report() if r['name'] == name)
 
+    def agree(self, case):
+        wrong = [r['name'] for r in self.loop.report() if 'agree' in r and not r['agree']]
+        return self.row(case, not wrong, 'the world and Home Assistant differ on: %s' % ' '.join(wrong) if wrong else 'every device')
+
     # ── the cases ──
     def names(self):
         r = self.loop.discover()
-        h = r['home']
-        self.row('names: every name right (an identifier, one thing, no room twice, the floor rule, a round trip)',
-                 not r['naming'], '; '.join(r['naming']) or '%d floors, %d rooms, %d devices, %d settings' % (
+        h, bad = r['home'], naming(r['found'])
+        self.row('names: the world names every thing once, a device under its room, a setting under its device',
+                 not bad, '; '.join(bad) or '%d floors, %d rooms, %d devices, %d settings' % (
                      len(h['floors']), len(h['rooms']), len(h['devices']), len(h['settings'])))
-        self.row('built: the home grounds', r['built']['events'] > 0,
-                 'instance %s: %d ground events in %.3f s' % (r['built']['hash'], r['built']['events'], r['built']['seconds']))
+        img = image()
+        self.row('her rules: one program for every home, nothing built for this one', img['events'] > 0,
+                 '%d ground events, whatever the home' % img['events'])
+        self.agree('after the discovery the world believes what Home Assistant says')
         return r
 
     def device(self, n):
@@ -64,29 +98,37 @@ class Cases:
         if 'power' in d['can']:
             if 'is_on' in self.reading(n)['ha']:
                 L.call(n, 'off')
-            self.expect('%s on' % n, L.call(n, 'on'), 'done', 'turn_on', 1)
+            self.expect('%s on' % n, L.call(n, 'on'), 'done', 'go', 1)
             self.row('%s on: Home Assistant says on' % n, 'is_on' in self.reading(n)['ha'], self.reading(n)['state'])
-            self.expect('%s on again: refused, nothing called' % n, L.call(n, 'on'), 'refused', 'on_already', 0)
+            self.expect('%s on again: refused, nothing called' % n, L.call(n, 'on'), 'refused', 'already', 0)
         else:
-            self.expect('%s on: it has no power, refused by a rule' % n, L.call(n, 'on'), 'refused', 'on_lacks', 0)
+            self.expect('%s on: it has no power, refused by a rule' % n, L.call(n, 'on'), 'refused', 'cannot', 0)
         for what, lv in d['levels'].items():
-            mid = 0.5 if lv['max'] == 1 else int((float(lv['min']) + float(lv['max'])) // 2)
-            r = L.call(n, 'set', what, mid)
-            self.expect('%s set %s %s' % (n, what, mid), r, 'done', 'set', 1, (mid, self.reading(n)['values'][what]))
+            now = self.reading(n)['values'][what]
+            takes = [float(x) for x in lv.get('takes') or []]
+            if takes:       # a level of few values, asked between two of them: ordered at the nearer, read back there
+                i = next(i for i, x in enumerate(takes) if i and not equal(x, now))
+                mid, ask = takes[i], round(takes[i] - 0.4 * (takes[i] - takes[i - 1]), 3)
+                r = L.call(n, 'set', what, ask)
+                self.expect('%s set %s %s: it takes few values, ordered at the nearest (%s)' % (n, what, text(ask), text(mid)),
+                            r, 'done', 'go', 1, (mid, self.reading(n)['values'][what]))
+                self.row('%s set %s: the order was the nearest value' % (n, what),
+                         len(r['called']) == 1 and any(equal(v, mid) for v in r['called'][0]['data'].values()), json.dumps(r['called'][0]['data']) if r['called'] else '-')
+                mid = ask
+            else:
+                mid = 0.5 if lv['max'] == 1 else int((float(lv['min']) + float(lv['max'])) // 2)
+                if equal(now, mid):
+                    mid = mid + 1 if lv['max'] != 1 else 0.25
+                r = L.call(n, 'set', what, mid)
+                self.expect('%s set %s %s' % (n, what, mid), r, 'done', 'go', 1, (mid, self.reading(n)['values'][what]))
+            self.expect('%s set %s %s again: it is already so' % (n, what, text(mid)), L.call(n, 'set', what, mid), 'refused', 'already', 0)
             over = float(lv['max']) + 1
-            self.expect('%s set %s %s: out of its bounds, not asked' % (n, what, over), L.call(n, 'set', what, over), 'invalid', None, 0)
-            r = L.call(n, 'set', what, over, unchecked=True)
-            have = self.reading(n)['values'][what]
-            if r['outcome'] == 'failed':        # Home Assistant refuses it: said, and nothing changed
-                self.expect('%s set %s %s past the check: Home Assistant refuses, not done' % (n, what, over), r, 'failed', 'not_reached', 1, (mid, have))
-            else:                               # or takes it and keeps it within the entity's bounds
-                self.row('%s set %s %s past the check: Home Assistant keeps it within its bounds' % (n, what, over),
-                         r['outcome'] == 'done' and float(have) <= float(lv['max']), '%s; Home Assistant has %s' % (r['outcome'], have))
-                L.call(n, 'set', what, mid)
+            self.expect('%s set %s %s: out of its own bounds, refused by a rule' % (n, what, over), L.call(n, 'set', what, over), 'refused', 'unfit', 0)
         for what, md in d['modes'].items():
             if md['options'] is None:
-                r = L.call(n, 'set', what, [10, 20, 30])
-                self.expect('%s set %s' % (n, what), r, 'done', 'set', 1, ([10, 20, 30], list(self.reading(n)['values'][what] or [])))
+                rgb = [10, 20, 30] if list(self.reading(n)['values'][what] or []) != [10, 20, 30] else [30, 20, 10]
+                r = L.call(n, 'set', what, rgb)
+                self.expect('%s set %s' % (n, what), r, 'done', 'go', 1, (rgb, list(self.reading(n)['values'][what] or [])))
                 continue
             now = str(self.reading(n)['values'][what])
             # another option than now's (never the one that switches the device off: its power has its own cases)
@@ -95,93 +137,167 @@ class Cases:
             if pick is None:
                 continue
             r = L.call(n, 'set', what, pick)
-            self.expect('%s set %s %s' % (n, what, pick), r, 'done', 'set', 1, (pick, self.reading(n)['values'][what]))
-            self.expect('%s set %s to no option of it: not asked' % (n, what), L.call(n, 'set', what, 'no_such_option'), 'invalid', None, 0)
-        if 'level' not in d['can']:
-            self.expect('%s set a level: it has none, refused by a rule' % n, L.call(n, 'set', 'brightness', 5), 'refused', 'set_lacks', 0)
+            self.expect('%s set %s %s' % (n, what, pick), r, 'done', 'go', 1, (pick, self.reading(n)['values'][what]))
+            self.expect('%s set %s to no option of it: refused by a rule' % (n, what), L.call(n, 'set', what, 'no_such_option'), 'refused', 'unfit', 0)
+        self.expect('%s set what it does not have: refused by a rule' % n, L.call(n, 'set', 'no_such_level', 5), 'refused', 'cannot', 0)
         if 'motion' in d['can']:
             if 'open' in self.reading(n)['ha']:
                 L.call(n, 'shut')
-            self.expect('%s open' % n, L.call(n, 'open'), 'done', 'open', 1)
+            self.expect('%s open' % n, L.call(n, 'open'), 'done', 'go', 1)
             self.row('%s open: Home Assistant says open' % n, 'open' in self.reading(n)['ha'], self.reading(n)['state'])
-            self.expect('%s open again: refused' % n, L.call(n, 'open'), 'refused', 'open_already', 0)
-            self.expect('%s shut' % n, L.call(n, 'shut'), 'done', 'shut', 1)
-            self.expect('%s shut again: refused' % n, L.call(n, 'shut'), 'refused', 'shut_already', 0)
+            self.expect('%s open again: refused' % n, L.call(n, 'open'), 'refused', 'already', 0)
+            self.expect('%s shut' % n, L.call(n, 'shut'), 'done', 'go', 1)
+            self.expect('%s shut again: refused' % n, L.call(n, 'shut'), 'refused', 'already', 0)
         else:
-            self.expect('%s open: not something to open, refused by a rule' % n, L.call(n, 'open'), 'refused', 'open_lacks', 0)
-        if 'halt' in d['can']:
-            self.expect('%s stop' % n, L.call(n, 'stop'), 'done', 'stop', 1)
-        else:
-            self.expect('%s stop: it cannot stop midway, refused by a rule' % n, L.call(n, 'stop'), 'refused', 'stop_lacks', 0)
+            self.expect('%s open: not something to open, refused by a rule' % n, L.call(n, 'open'), 'refused', 'cannot', 0)
+        if 'halt' in d['can'] and 'playback' not in d['can']:
+            self.expect('%s stop' % n, L.call(n, 'stop'), 'done', 'go', 1)
+        elif 'halt' not in d['can']:
+            self.expect('%s stop: it cannot stop midway, refused by a rule' % n, L.call(n, 'stop'), 'refused', 'cannot', 0)
         if 'playback' in d['can']:
             if 'power' in d['can'] and 'is_on' not in self.reading(n)['ha']:
                 L.call(n, 'on')
-            self.expect('%s play' % n, L.call(n, 'play'), 'done', None, 1)
+            self.expect('%s play' % n, L.call(n, 'play'), 'done', 'go', 1)
             self.row('%s play: Home Assistant says playing' % n, 'playing' in self.reading(n)['ha'], self.reading(n)['state'])
-            self.expect('%s play again: refused' % n, L.call(n, 'play'), 'refused', 'play_already', 0)
-            self.expect('%s pause' % n, L.call(n, 'pause'), 'done', 'pause', 1)
-            self.expect('%s pause again: refused' % n, L.call(n, 'pause'), 'refused', 'pause_paused', 0)
+            self.expect('%s play again: refused' % n, L.call(n, 'play'), 'refused', 'already', 0)
+            self.expect('%s pause' % n, L.call(n, 'pause'), 'done', 'go', 1)
+            self.expect('%s pause again: refused' % n, L.call(n, 'pause'), 'refused', 'already', 0)
+            if 'halt' in d['can']:
+                self.expect('%s stop: it was paused, and is idle' % n, L.call(n, 'stop'), 'done', 'go', 1)
+                self.expect('%s stop again: it plays nothing, refused' % n, L.call(n, 'stop'), 'refused', 'already', 0)
         else:
-            self.expect('%s play: not something that plays, refused by a rule' % n, L.call(n, 'play'), 'refused', 'play_lacks', 0)
+            self.expect('%s play: not something that plays, refused by a rule' % n, L.call(n, 'play'), 'refused', 'cannot', 0)
         if 'power' in d['can']:
             if 'is_on' not in self.reading(n)['ha']:
                 L.call(n, 'on')
-            self.expect('%s off' % n, L.call(n, 'off'), 'done', 'turn_off', 1)
+            self.expect('%s off' % n, L.call(n, 'off'), 'done', 'go', 1)
             self.row('%s off: Home Assistant says off' % n, 'is_off' in self.reading(n)['ha'], self.reading(n)['state'])
-            self.expect('%s off again: refused' % n, L.call(n, 'off'), 'refused', 'off_already', 0)
+            self.expect('%s off again: refused' % n, L.call(n, 'off'), 'refused', 'already', 0)
+        said = d['said']
+        if sum(1 for x in L.home['devices'].values() if x['said'].lower() == said.lower()) == 1:
+            s = L.find(said)
+            self.row('%s by the words it is called by ("%s")' % (n, said), s.get('name') == n, '%s %s' % (s['scope'], s.get('name')))
 
     def setting(self, n):
         L, st = self.loop, self.loop.home['settings'][n]
-        a = next(s for s in L.ha.states() if s['entity_id'] == st['entity'])['attributes']
         if st['domain'] == 'number':
-            mid = int((float(a['min']) + float(a['max'])) // 2)
-            self.expect('%s tune %s' % (n, mid), L.call(n, 'tune', value=mid), 'done', 'tune', 1, (mid, int(float(self.reading(n)['state']))))
-            over = float(a['max']) + 1
-            self.expect('%s tune %s: out of its bounds, not asked' % (n, over), L.call(n, 'tune', value=over), 'invalid', None, 0)
-            r = L.call(n, 'tune', value=over, unchecked=True)
-            have = float(self.reading(n)['state'])
-            self.row('%s tune %s past the check: Home Assistant refuses it, or keeps it within its bounds' % (n, over),
-                     (r['outcome'] == 'failed' and have == mid) or (r['outcome'] == 'done' and have <= float(a['max'])),
-                     '%s %s; Home Assistant has %s' % (r['outcome'], ' '.join(r['fired']), have))
+            mid = int((float(st['min']) + float(st['max'])) // 2)
+            if float(self.reading(n)['state']) == mid:
+                mid += 1
+            self.expect('%s tune %s' % (n, mid), L.call(n, 'tune', value=mid), 'done', 'go', 1, (mid, int(float(self.reading(n)['state']))))
+            over = float(st['max']) + 1
+            self.expect('%s tune %s: out of its own bounds, refused by a rule' % (n, over), L.call(n, 'tune', value=over), 'refused', 'unfit', 0)
         elif st['domain'] == 'select':
-            pick = next(o for o in a['options'] if o != self.reading(n)['state'])
-            self.expect('%s tune %s' % (n, pick), L.call(n, 'tune', value=pick), 'done', 'tune', 1, (pick, self.reading(n)['state']))
-            self.expect('%s tune to no option of it: not asked' % n, L.call(n, 'tune', value='no_such_option'), 'invalid', None, 0)
+            pick = next(o for o in st['options'] if o != self.reading(n)['state'])
+            self.expect('%s tune %s' % (n, pick), L.call(n, 'tune', value=pick), 'done', 'go', 1, (pick, self.reading(n)['state']))
+            self.expect('%s tune to no option of it: refused by a rule' % n, L.call(n, 'tune', value='no_such_option'), 'refused', 'unfit', 0)
+        self.expect('%s on: a setting is not switched, refused by a rule' % n, L.call(n, 'on'), 'refused', 'cannot', 0)
 
     def absent(self):
         L = self.loop
-        self.expect('a device this home does not have, on: refused by a rule, nothing called', L.call('no_such_lamp', 'on'), 'refused', 'on_absent', 0)
-        self.expect('a device this home does not have, open: refused by a rule', L.call('no_such_door', 'open'), 'refused', 'open_absent', 0)
-        self.expect('a device this home does not have, set: refused by a rule', L.call('no_such_lamp', 'set', 'brightness', 5), 'refused', 'set_absent', 0)
-        self.expect('a setting nothing has: refused by a rule', L.call('no_such_setting', 'tune', value=1), 'refused', 'tune_unset', 0)
+        self.expect('a device this home does not have, on: refused by a rule, nothing called', L.call('no_such_lamp', 'on'), 'refused', 'no_such', 0)
+        self.expect('a device this home does not have, open: refused by a rule', L.call('no_such_door', 'open'), 'refused', 'no_such', 0)
+        self.expect('a device this home does not have, set: refused by a rule', L.call('no_such_lamp', 'set', 'brightness', 5), 'refused', 'no_such', 0)
+        self.expect('a setting nothing has: refused by a rule', L.call('no_such_setting', 'tune', value=1), 'refused', 'no_such', 0)
+        self.expect('a room this home does not have, off: refused by a rule', L.sweep('room', 'no_such_room', 'off'), 'refused', 'no_such', 0)
+
+    def groups(self):
+        """A wish about more than one device: the same rules, the subject a room, a floor, the home."""
+        L, h = self.loop, self.loop.home
+        power = {n: d for n, d in h['devices'].items() if 'power' in d['can']}
+        if len(power) < 2:
+            return
+        ents = sorted(d['entity'] for d in power.values())
+        for n in power:
+            if 'is_on' in self.reading(n)['ha']:
+                L.call(n, 'off')
+        r = L.sweep('home', None, 'on')
+        self.row('the whole home on: every device that has power, each once (%d)' % len(power),
+                 r['outcome'] == 'done' and 'go' in r['fired'] and sorted(c['entity'] for c in r['called']) == ents
+                 and all(x['why'] == 'cannot' for x in r['left']) and not r['disobeyed']
+                 and all('is_on' in self.reading(n)['ha'] for n in power),
+                 '%s %s, %d call(s), left: %s' % (r['outcome'], ' '.join(r['fired']), len(r['called']), ' '.join('%s (%s)' % (x['handle'], x['why']) for x in r['left']) or '-'))
+        self.expect('the whole home on again: all of it is already so', L.sweep('home', None, 'on'), 'refused', 'already', 0)
+        lights = {n: d for n, d in power.items() if d['kind'] == 'light'}
+        rooms = sorted({d['room'] for d in lights.values() if d['room']})
+        if rooms:
+            room = rooms[0]
+            mine = sorted(d['entity'] for d in lights.values() if d['room'] == room)
+            r = L.sweep('room', room, 'off', kind='light')
+            self.row('%s, its lights off: only those (%d), the room\'s other devices stay on' % (room, len(mine)),
+                     r['outcome'] == 'done' and sorted(c['entity'] for c in r['called']) == mine
+                     and all('is_on' in self.reading(n)['ha'] for n, d in power.items() if d['entity'] not in mine),
+                     '%s, called: %s' % (r['outcome'], ' '.join(sorted(c['entity'] for c in r['called']))))
+            self.expect('%s open: nothing there opens... or what does, does' % room, L.sweep('room', room, 'open', kind='light'), 'refused', 'cannot', 0)
+        if h['floors'] and len(rooms) > 1:
+            fl = next(iter(h['floors']))
+            under = sorted(d['entity'] for d in power.values() if d['room'] and d['room'].startswith(fl + '_') and d['room'] != rooms[0])
+            if under:
+                r = L.sweep('floor', fl, 'off', exc=[rooms[0]])
+                self.row('the %s floor off, except %s: its devices (%d), none of that room' % (fl, rooms[0], len(under)),
+                         r['outcome'] == 'done' and sorted({c['entity'] for c in r['called']} | {h['devices'][x['handle']]['entity'] for x in r['left'] if x['why'] == 'already'}) == under,
+                         '%s, called: %s' % (r['outcome'], ' '.join(sorted(c['entity'] for c in r['called']))))
+        r = L.sweep('home', None, 'off')
+        self.row('the whole home off: what was still on, and the rest left as already so',
+                 r['outcome'] == 'done' and all('is_off' in self.reading(n)['ha'] for n in power)
+                 and all(x['why'] in ('cannot', 'already') for x in r['left']),
+                 '%s, %d call(s), left: %d' % (r['outcome'], len(r['called']), len(r['left'])))
+        self.agree('after the sweeps the world believes what Home Assistant says')
 
     def vacant(self):
+        """What the world sees happen: a room left vacant, and entered again. Only a room that has a presence
+        sensor occurs (a running Home Assistant's fake integration has none)."""
         L, h = self.loop, self.loop.home
-        lights = {n: d['room'] for n, d in h['devices'].items() if d['kind'] == 'light' and d['room'] != 'nowhere'}
-        rooms = sorted(set(lights.values()))
-        if len(rooms) < 2:
+        lights = {n: d['room'] for n, d in h['devices'].items() if d['kind'] == 'light' and d['room'] and 'power' in d['can']}
+        sensed = [r for r in sorted(set(lights.values())) if h['rooms'][r].get('presence')]
+        others = [n for n, r in lights.items() if r not in sensed[:1]]
+        if not sensed or not others:
             return
-        room, other = rooms[0], next(n for n, r in lights.items() if r != rooms[0])
+        room, other = sensed[0], others[0]
         mine = sorted(n for n, r in lights.items() if r == room)
-        for n in mine + [other]:
+        L.presence(room, True)
+        for n in mine[:1] + [other]:
             if 'is_on' not in self.reading(n)['ha']:
                 L.call(n, 'on')
-        r = L.vacant(room)
-        off = sorted(c['entity'] for c in r['called'])
-        self.row('%s vacant: its lights off (%s), by the static topology' % (room, ' '.join(mine)),
-                 r['outcome'] == 'done' and off == sorted(h['devices'][n]['entity'] for n in mine)
-                 and all('is_off' in self.reading(n)['ha'] for n in mine),
+        for n in mine[1:]:
+            if 'is_on' in self.reading(n)['ha']:
+                L.call(n, 'off')
+        rs = L.presence(room, False)
+        r = rs[0] if rs else {'outcome': 'nothing occurred', 'fired': [], 'called': [], 'subject': {}}
+        off = sorted(c['handle'] for c in r['called'])
+        self.row('%s left vacant: the world says so with its subject, and her rules turn off the light that was on (%s)' % (room, mine[0]),
+                 len(rs) == 1 and r['act'] == 'vacated' and r['subject'].get('name') == room and r['outcome'] == 'done'
+                 and 'vacant_off' in r['fired'] and off == mine[:1] and 'is_off' in self.reading(mine[0])['ha'],
                  '%s %s, called: %s' % (r['outcome'], ' '.join(r['fired']), ' '.join(off)))
-        self.row('%s vacant: a light of another room (%s) stays on' % (room, other), 'is_on' in self.reading(other)['ha'], self.reading(other)['state'])
-        L.vacant(room, False)
-        L.call(other, 'off')
+        self.row('%s left vacant: a light of another room (%s) stays on' % (room, other), 'is_on' in self.reading(other)['ha'], self.reading(other)['state'])
+        rs = L.presence(room, True)
+        r = rs[0] if rs else {'outcome': 'nothing occurred', 'fired': [], 'called': []}
+        on = sorted(c['handle'] for c in r['called'])
+        self.row('%s entered again: what she had turned off is on again, and only that (the mark is the thing\'s, in the world)' % room,
+                 len(rs) == 1 and r['outcome'] == 'done' and 'welcome' in r['fired'] and on == mine[:1]
+                 and all('is_off' in self.reading(n)['ha'] for n in mine[1:]),
+                 '%s %s, called: %s' % (r['outcome'], ' '.join(r['fired']), ' '.join(on)))
+        rs = L.presence(room, False)
+        L.call(mine[0], 'on')                   # the person turns it on themselves while it is marked
+        rs2 = L.presence(room, True)
+        r = rs2[0] if rs2 else {'outcome': 'nothing occurred', 'fired': [], 'called': []}
+        self.row('%s entered, the light already on by the person\'s own hand: nothing called, the mark gone' % room,
+                 len(rs) == 1 and len(rs2) == 1 and 'welcome' in r['fired'] and not r['called'], '%s %s, %d call(s)' % (r['outcome'], ' '.join(r['fired']), len(r['called'])))
+        L.presence(room, False)
+        rs = L.presence(room, True)
+        r = rs[0] if rs else {'outcome': 'nothing occurred', 'fired': [], 'called': []}
+        self.row('%s vacant and entered once more: she had turned it off again, and turns it on again' % room,
+                 'welcome' in r['fired'] and sorted(c['handle'] for c in r['called']) == mine[:1], '%s %s' % (r['outcome'], ' '.join(r['fired'])))
+        for n in mine[:1] + [other]:
+            L.call(n, 'off')
 
     def again(self, first):
         r = self.loop.discover()
-        same = json.dumps(r['home'], sort_keys=True) == json.dumps(first['home'], sort_keys=True)
-        self.row('a second discovery: the same names, the same instance',
-                 same and r['built']['hash'] == first['built']['hash'] and not any(r['changes'].values()),
-                 'instance %s; changes %s' % (r['built']['hash'], json.dumps(r['changes'])))
+        f = r['found']
+        self.row('a second discovery: the same names, nothing added, removed or renamed',
+                 [n['handle'] for n in f['names']] == [n['handle'] for n in first['found']['names']]
+                 and not f.get('added') and not f.get('removed') and not f.get('renamed'),
+                 'added %s, removed %s, renamed %s' % (f.get('added') or [], f.get('removed') or [], f.get('renamed') or []))
 
     def owner(self):
         """What the home's owner changes, where the backend lets the test do it."""
@@ -193,39 +309,48 @@ class Cases:
         e = L.home['devices'][n]['entity']
         if hasattr(ha, 'unavailable'):
             ha.unavailable(e)
-            self.expect('%s unavailable, on: refused by a rule, nothing called' % n, L.call(n, 'on'), 'refused', 'on_missing', 0)
+            self.expect('%s unavailable, on: refused by a rule, nothing called' % n, L.call(n, 'on'), 'refused', 'deaf', 0)
             ha.unavailable(e, False)
         if hasattr(ha, 'deaf'):
             ha.deaf.add(e)
+            before = len(L.surprises)
             r = L.call(n, 'on')
-            self.row('%s takes the call and does not move: shown, and the reading corrects the belief' % n,
-                     r['outcome'] == 'done' and r['disobeyed'] == [n] and self.reading(n)['agree'] and 'is_off' in self.reading(n)['believed'],
-                     '%s; did not obey: %s; believed after the reading: %s' % (r['outcome'], ' '.join(r['disobeyed']), ' '.join(self.reading(n)['believed'])))
+            self.row('%s takes the call and does not move: the world waits its grace, is surprised, and believes the reading' % n,
+                     r['outcome'] == 'done' and r['disobeyed'] == [n] and len(L.surprises) == before + 1
+                     and self.reading(n)['agree'] and 'is_off' in self.reading(n)['believed'],
+                     '%s; did not obey: %s; surprise: %s; believed after: %s' % (r['outcome'], ' '.join(r['disobeyed']),
+                                                                                  '; '.join(x.get('why', '') for x in L.surprises[before:]), ' '.join(self.reading(n)['believed'])))
             ha.deaf.discard(e)
+        if hasattr(ha, 'refuse'):
+            ha.refuse.add(e)
+            r = L.call(n, 'on')
+            self.expect('%s, on: Home Assistant refuses the call: said, not done' % n, r, 'failed', 'not_reached', 1, disobeyed=[n])
+            ha.refuse.discard(e)
         if hasattr(ha, 'rename_device') and L.home['devices'][n].get('device_id'):
-            said, rid = L.home['devices'][n]['said'], L.home['devices'][n]['id']
+            uid = L.home['devices'][n]['uid']
             ha.rename_device(L.home['devices'][n]['device_id'], 'Reading nook lamp')
             r = L.discover()
-            new = next((x for x, d in L.home['devices'].items() if d['id'] == rid), None)
-            self.row('%s renamed in Home Assistant: a new name, the same registry entry' % n,
-                     (n, new) in [tuple(x) for x in r['changes']['renamed']] and not r['naming'] and new.endswith('reading_nook_lamp'),
-                     'renamed %s; naming %s' % (r['changes']['renamed'], r['naming'] or 'right'))
-            self.expect('the new name, on' , L.call(new, 'on'), 'done', 'turn_on', 1)
+            new = next((x for x, d in L.home['devices'].items() if d['uid'] == uid), None)
+            self.row('%s renamed in Home Assistant: a new name, the same thing' % n,
+                     [n, new] in [list(x) for x in r['found'].get('renamed') or []] and not naming(r['found']) and new.endswith('reading_nook_lamp')
+                     and not r['found'].get('added') and not r['found'].get('removed'),
+                     'renamed %s' % (r['found'].get('renamed') or []))
+            self.expect('the new name, on', L.call(new, 'on'), 'done', 'go', 1)
             L.call(new, 'off')
-            self.expect('the old name, on: no such device now', L.call(n, 'on'), 'refused', 'on_absent', 0)
+            self.expect('the old name, on: no such device now', L.call(n, 'on'), 'refused', 'no_such', 0)
             ha.rename_device(L.home['devices'][new]['device_id'], None)
             r = L.discover()
-            self.row('named back: the first name again', (new, n) in [tuple(x) for x in r['changes']['renamed']], str(r['changes']['renamed']))
+            self.row('named back: the first name again', [new, n] in [list(x) for x in r['found'].get('renamed') or []], str(r['found'].get('renamed') or []))
         if hasattr(ha, 'add_device') and L.home['rooms']:
             before = set(L.home['devices'])
             room = next(iter(L.home['rooms'].values()))
             ha.add_device({'name': 'Reading lamp', 'area': room['name'], 'entities': [{'domain': 'light'}]})
             r = L.discover()
-            self.row('a device added in Home Assistant: one new name, the others untouched',
-                     len(r['changes']['added']) == 1 and not r['changes']['removed'] and not r['changes']['renamed']
-                     and before <= set(L.home['devices']) and not r['naming'],
-                     'added %s; instance %s, %d ground events' % (r['changes']['added'], r['built']['hash'], r['built']['events']))
-            self.expect('the new device, on', L.call(r['changes']['added'][0], 'on'), 'done', 'turn_on', 1)
+            f = r['found']
+            self.row('a device added in Home Assistant: one new name, the others untouched, and her rules the same program',
+                     len(f.get('added') or []) == 1 and not f.get('removed') and not f.get('renamed')
+                     and before <= set(L.home['devices']) and not naming(f), 'added %s' % (f.get('added') or []))
+            self.expect('the new device, on', L.call(f['added'][0], 'on'), 'done', 'go', 1)
 
     def run(self):
         first = self.names()
@@ -234,11 +359,13 @@ class Cases:
         for n in list(self.loop.home['settings']):
             self.setting(n)
         self.absent()
+        self.groups()
         self.vacant()
         self.again(first)
         self.owner()
         unanswered = [r for r in self.rows if 'unanswered' in r['got']]
-        self.row('no wish left unanswered by the rules', not unanswered, '%d' % len(unanswered))
+        self.row('no matter left unanswered by the rules', not unanswered, '%d' % len(unanswered))
+        self.agree('at the end the world believes what Home Assistant says')
         return self.rows
 
 
@@ -247,12 +374,11 @@ def main():
     ap.add_argument('--fake')
     ap.add_argument('--ha')
     ap.add_argument('--token')
-    ap.add_argument('--out')
     ap.add_argument('--all', action='store_true', help='print every case, not only the wrong ones')
     args = ap.parse_args()
     if not args.fake and not args.ha:
         ap.error('--fake FILE or --ha URL')
-    rows = Cases(Loop(backend(args), args.out)).run()
+    rows = Cases(Loop(backend(args))).run()
     wrong = [r for r in rows if not r['ok']]
     for r in rows if args.all else wrong:
         print('%s  %s\n      %s' % ('ok   ' if r['ok'] else 'WRONG', r['case'], r['got']))
