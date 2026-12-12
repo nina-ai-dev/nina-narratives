@@ -100,5 +100,7 @@ stage act {
   restock [dyn] : short(S) * $coming(C) * using(C, S) * applying(add, entry) -o idea(add, entry) * wanted_for(S, C).
   %% The {S} is there again: the entry wanted for the {C} could come off the list.
   % only an entry SHE wanted (wanted_for): what a person put on a list is theirs, and no supply takes it off
-  unwant [dyn] : restocked(S) * wanted_for(S, C) * applying(remove, entry) -o idea(remove, entry) * back(S).
+  % using(C, S): restock is the only rule that wants an entry, and only for a supply the occurrence uses up; without
+  % it the rule grounded over every class twice (6,724 pairs where 3 can be: HOME-MODEL.md §8)
+  unwant [dyn] : restocked(S) * wanted_for(S, C) * using(C, S) * applying(remove, entry) -o idea(remove, entry) * back(S).
 }

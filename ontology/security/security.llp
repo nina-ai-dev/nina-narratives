@@ -40,32 +40,36 @@ pred not_hers(audience, grant) : security.       % it is not hers to give
 
 stage act {
   % ── the confirmation protocol ──
+  % Every rule of it carries applying(D, K), the guard agency's rules carry: a yes is only ever demanded for a deed
+  % that makes sense on its class (a plugin's deed is admitted by agency before it is held; her own rules hold a
+  % lasting deed, and lastingly is within applying). Without it each rule grounded over every deed and every class,
+  % 1,886 pairs where 194 apply (methodology/HOME-MODEL.md §8; ontology/audit.py shows it).
   %% You asked me to {D} a {K} yourself: that is your yes.
-  by_request [dyn] : confirm_asked(D, K, W) * requested(D, K) -o release(D, K).
+  by_request [dyn] : confirm_asked(D, K, W) * requested(D, K) * applying(D, K) -o release(D, K).
   %% The owner is here (their phone is near): in the office, that is the yes to {D} a {K} (the maintainer, 2026-12-07).
-  by_owner_near [dyn] : confirm_asked(D, K, rules) * $owner_near * $office_consent -o consented(D, K).
+  by_owner_near [dyn] : confirm_asked(D, K, rules) * $owner_near * $office_consent * applying(D, K) -o consented(D, K).
   %% Yes: I {D} the {K}.
-  answered [dyn] : ask_person(D, K, provider) * confirm_given(D, K, C) * answers(C) -o release(D, K).
+  answered [dyn] : ask_person(D, K, provider) * confirm_given(D, K, C) * answers(C) * applying(D, K) -o release(D, K).
   %% Yes: I {D} the {K}.
-  answered_plugin [dyn] : ask_person(D, K, plugin) * confirm_given(D, K, C) * answers(C) -o release(D, K).
+  answered_plugin [dyn] : ask_person(D, K, plugin) * confirm_given(D, K, C) * answers(C) * applying(D, K) -o release(D, K).
   %% Yes: the people concerned agree that I {D} a {K}.
-  answered_rules [dyn] : ask_person(D, K, rules) * confirm_given(D, K, C) * answers(C) -o consented(D, K).
+  answered_rules [dyn] : ask_person(D, K, rules) * confirm_given(D, K, C) * answers(C) * applying(D, K) -o consented(D, K).
   %% Always: I {D} the {K}, and will not ask for it again.
-  answered_always [dyn] : ask_person(D, K, provider) * confirm_always(D, K, C) * answers(C) -o release_always(D, K).
+  answered_always [dyn] : ask_person(D, K, provider) * confirm_always(D, K, C) * answers(C) * applying(D, K) -o release_always(D, K).
   %% Always: I {D} the {K}, and will not ask for it again.
-  answered_always_plugin [dyn] : ask_person(D, K, plugin) * confirm_always(D, K, C) * answers(C) -o release_always(D, K).
+  answered_always_plugin [dyn] : ask_person(D, K, plugin) * confirm_always(D, K, C) * answers(C) * applying(D, K) -o release_always(D, K).
   %% Yes: the people concerned agree that I {D} a {K} (an "always" to my own rules is this one yes: they keep the rest).
-  answered_rules_always [dyn] : ask_person(D, K, rules) * confirm_always(D, K, C) * answers(C) -o consented(D, K).
+  answered_rules_always [dyn] : ask_person(D, K, rules) * confirm_always(D, K, C) * answers(C) * applying(D, K) -o consented(D, K).
   %% No: I leave the {K}.
-  declined [dyn] : ask_person(D, K, W) * confirm_refused(D, K, C) * answers(C) -o drop(D, K).
+  declined [dyn] : ask_person(D, K, W) * confirm_refused(D, K, C) * answers(C) * applying(D, K) -o drop(D, K).
   %% Nobody answered: I leave the {K}.
-  timed_out [dyn] : ask_person(D, K, W) * confirm_lapsed(D, K) -o drop(D, K) * unanswered(D, K).
+  timed_out [dyn] : ask_person(D, K, W) * confirm_lapsed(D, K) * applying(D, K) -o drop(D, K) * unanswered(D, K).
   %% That yes is not a person's to give from there: I still wait.
-  not_a_yes [dyn] : $ask_person(D, K, W) * confirm_given(D, K, C) * mute(C) -o not_theirs(D, K, C).
+  not_a_yes [dyn] : $ask_person(D, K, W) * confirm_given(D, K, C) * mute(C) * applying(D, K) -o not_theirs(D, K, C).
   %% That "always" is not a person's to give from there: I still wait.
-  not_an_always [dyn] : $ask_person(D, K, W) * confirm_always(D, K, C) * mute(C) -o not_theirs(D, K, C).
+  not_an_always [dyn] : $ask_person(D, K, W) * confirm_always(D, K, C) * mute(C) * applying(D, K) -o not_theirs(D, K, C).
   %% That no is not a person's to give from there: I still wait.
-  not_a_no [dyn] : $ask_person(D, K, W) * confirm_refused(D, K, C) * mute(C) -o not_theirs(D, K, C).
+  not_a_no [dyn] : $ask_person(D, K, W) * confirm_refused(D, K, C) * mute(C) * applying(D, K) -o not_theirs(D, K, C).
   % ── privacy: what leaves, to whom, with what leave ──
   %% It goes to {A}, to {G}.
   share_given [dyn] : sharing(A, G) * gives(A, G) -o share_as(A, G).
@@ -77,4 +81,4 @@ stage act {
 }
 
 %% May I {D} the {K}?
-qui ask [dyn] : act * confirm_asked(D, K, W) -o act * ask_person(D, K, W).
+qui ask [dyn] : act * confirm_asked(D, K, W) * applying(D, K) -o act * ask_person(D, K, W).

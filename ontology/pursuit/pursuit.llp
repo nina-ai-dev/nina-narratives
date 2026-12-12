@@ -86,7 +86,9 @@ stage act {
   % (only an idea whose reason is the quality guessed: its because; bound by guess(Q, L), not by judged(Q, L, C): a
   % class free of the rest grounded the rule over every class twice, 2.8 million events, metis-lang #3)
   %% That would last, and it rests on my own judgement only: I do not ask for it; I say what I think.
-  not_on_a_guess [dyn] : suggest(D, K) * $because(K, Q, L) * $guess(Q, L) -o guessed(D, K).
+  % applying(D, K): agency suggests only a deed that applies to its class (own_doubted: a lasting one; own_barred),
+  % so the other 1,692 of the 1,886 pairs never had a suggest to take (HOME-MODEL.md §8)
+  not_on_a_guess [dyn] : suggest(D, K) * applying(D, K) * $because(K, Q, L) * $guess(Q, L) -o guessed(D, K).
   % ── a person was asked: the round is neither progress nor wasted ──
   %% I have asked, and wait for the answer.
   asked_a_person [dyn] : round(A, Q, L) * gained(A, Q, L, asked) -o awaits(A, Q, L).
