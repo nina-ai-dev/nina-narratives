@@ -40,3 +40,21 @@ tools to her classes (VERIFICATION.md), which is the layer this suite tests.
 - **The experiment matrix** of the brief (tools; tools and retrieval; tools and a graph; with Metis; with persistent
   context) is the home suite's six configurations. Configurations 1 and 6 have adapters (`nina/runner.go`,
   `nina/ring`); the others are recorded as unavailable until built.
+
+## Second round of sources (2026-12-12)
+
+The maintainer withdrew three of the first five as sources of cases (AA-CalendarBench: private; ClawsBench: tasks
+not released; PersonalAgentBench: results only) and named five that can be obtained. Each was opened at its own
+page; what is said here was read there on 2026-12-12.
+
+| Source | Read | Verified | Differs from what was claimed |
+|---|---|---|---|
+| MyPCBench (github.com/ljang0/MyPCBench, commit `937ec49`) | README, `tasks/final/README.md`, the task files | MIT; 184 tasks with rubrics; 17 web apps and an office suite; one persona; six behavioural types; a QEMU image and a harness | The world's records are in the image only (its generator is not in the release), so the tasks cannot be given to an agent that drives no desktop. The persona is a named television character. |
+| Gaia2 (huggingface.co/datasets/meta-agents-research-environments/gaia2, revision `78ea3bd`) | Dataset card, all five Parquet files | CC BY 4.0, not gated; 800 scenarios; a 160-scenario `mini`; email, calendar, contacts, messaging, files | Also shopping, cabs, flats and a city app; the card names seven capabilities, the files hold five (agent-to-agent and noise are made at run time). "Intended for benchmarking purposes only". |
+| AppWorld (github.com/StonyBrookNLP/appworld) | README | Apache 2.0; nine apps, 457 APIs, 750 tasks; an MCP server | Code and data are encrypted bundles unpacked by its own package; not installed here. |
+| ClawBench (huggingface.co/datasets/TIGER-Lab/ClawBench) | Dataset card, `test-cases.jsonl` | Apache 2.0; live websites; V1 and V2 | The V1 file has 153 tasks (152 claimed). |
+| APEX-Agents 1.1 (huggingface.co/datasets/mercor/apex-agents-v1.1) | Dataset card | CC BY 4.0; 240 tasks; 31 worlds; rubrics and gold outputs | Gated: its files need an account that accepted its terms. "Exclusively for model evaluation"; scraping forbidden. |
+
+What was taken: Gaia2's scenarios and MyPCBench's requests, extracted locally by `established/extract.py`; only the
+extractor and 60 scenario ids are in the repository. None of their text is copied into the Nina cases.
+

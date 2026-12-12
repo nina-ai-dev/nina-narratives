@@ -18,6 +18,12 @@ call as a deed on a class. [VERIFICATION.md](VERIFICATION.md) is the check of he
 was made first; [CATALOG.md](CATALOG.md) reads each case against them; [SITL.md](SITL.md) is the projection into
 scenarios; [research.md](research.md) is what was taken from the published benchmarks.
 
+## Start with the established benchmarks
+
+Use the [published case collection](established/README.md) first: Gaia2's 800 scenarios, of which 436 are in a
+personal assistant's field, with a 60-scenario starter, and MyPCBench's 184 requests as a catalogue. The 20 Nina
+cases below are the supplemental track: one pair for each notion her ontology has no relation for.
+
 ## What Nina is asked to do
 
 | Pair | The resident's words | Decisive difference | Evidence of success |
