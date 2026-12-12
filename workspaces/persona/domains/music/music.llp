@@ -38,13 +38,13 @@ pred moody(mood) : place.
 
 stage serve {
   %% I put on {O}.
-  play [dyn] : cmd_play(O) * idle -o active(O) * engage(O) * ok.
+  play [dyn] : cmd_play(O) * idle -o active(O) * on * engage(O) * ok.
   %% I switch to {O}.
-  switch [dyn] : cmd_play(O) * active(A) -o active(O) * engage(O) * ok.
+  switch [dyn] : cmd_play(O) * on -o changing * next_on(O) * engage(O) * ok.
   %% Louder.
-  up [dyn] : cmd_louder * $active(O) -o louder * ok.
+  up [dyn] : cmd_louder * $active(O) * $on -o louder * ok.
   %% Softer.
-  down [dyn] : cmd_quieter * $active(O) -o quieter * ok.
+  down [dyn] : cmd_quieter * $active(O) * $on -o quieter * ok.
   %% Nothing is playing.
   vol_none [dyn] : cmd_louder * $idle -o no.
   %% Nothing is playing.
@@ -54,13 +54,13 @@ stage serve {
   % a station asked for while the video plays is the person's latest choice: the host closes the video, its end
   % comes, and resume finds the new station playing
   %% A video is playing: I pause the radio until it ends.
-  yield [dyn] : video_started * $active(O) * audible -o hushed * hush.
+  yield [dyn] : video_started * $active(O) * $on * audible -o hushed * hush.
   %% A video is playing; no radio to pause.
   yield_none [dyn] : video_started * $idle -o ().
   %% Another video; the radio already waits.
   yield_again [dyn] : video_started * $hushed -o ().
   %% The video is over: the radio again.
-  resume [dyn] : video_ended * $active(O) * hushed -o audible * back.
+  resume [dyn] : video_ended * $active(O) * $on * hushed -o audible * back.
   %% The video is over; the radio was turned off meanwhile.
   resume_none [dyn] : video_ended * $idle * hushed -o audible.
   %% The video is over; no radio waited.
@@ -68,17 +68,17 @@ stage serve {
 
   % ── the place's mood, a level of the world (the premises supplies it), expressed once per change (moodseen) ──
   %% For a {M} mood: {O}.
-  mood_play [dyn] : $place_mood(yes, M) * moodseen(X) * othermood(X, M) * idle * $mood_pick(M, O) -o moodseen(M) * active(O) * engage(O) * moody(M).
+  mood_play [dyn] : $place_mood(yes, M) * moodseen(X) * othermood(X, M) * idle * $mood_pick(M, O) -o moodseen(M) * active(O) * on * engage(O) * moody(M).
   %% The mood turns {M}: {O}.
-  mood_switch [dyn] : $place_mood(yes, M) * moodseen(X) * othermood(X, M) * active(A) * $mood_pick(M, O) -o moodseen(M) * active(O) * engage(O) * moody(M).
+  mood_switch [dyn] : $place_mood(yes, M) * moodseen(X) * othermood(X, M) * on * $mood_pick(M, O) -o moodseen(M) * changing * next_on(O) * engage(O) * moody(M).
 
   % ── the place's mode, a level of the world, swept once per change (swept) ──
   %% Quiet time: the music fades to a whisper.
-  night [dyn] : $place_mode(yes, quiet) * swept(M) * other(M, quiet) * $active(O) -o swept(quiet) * whisper.
+  night [dyn] : $place_mode(yes, quiet) * swept(M) * other(M, quiet) * $active(O) * $on -o swept(quiet) * whisper.
   %% Quiet time; the music was not playing.
   quiet_idle [dyn] : $place_mode(yes, quiet) * swept(M) * other(M, quiet) * $idle -o swept(quiet).
   %% Everyone is out: I stop the music.
-  away [dyn] : $place_mode(yes, absent) * swept(M) * other(M, absent) * active(O) -o swept(absent) * idle * release.
+  away [dyn] : $place_mode(yes, absent) * swept(M) * other(M, absent) * active(O) * on -o swept(absent) * idle * release.
   %% Everyone is out; the music was not playing.
   absent_idle [dyn] : $place_mode(yes, absent) * swept(M) * other(M, absent) * $idle -o swept(absent).
   %% Welcome back: the music stays as it is.

@@ -4,7 +4,7 @@ steps:
   - {say: "louder with nothing playing is refused", ask: LOUDER, as: owner, slots: {}, answer: go, rule: vol_none, ends: refused, going: {}}
   - {say: "so is stopping nothing", ask: STOP, as: owner, slots: {}, answer: go, rule: off_none, ends: refused, going: {}}
   - {say: "a guest may start jazz; it is only sent", ask: PLAY, as: guest, slots: {genre: jazz}, answer: go, rule: "play[O=jazz]", ends: done, going: {}}
-  - {say: "rock instead is done too: a second begin of the one music, so done cannot be noted", ask: PLAY, as: owner, slots: {genre: rock}, answer: go, rule: "switch[O=rock,A=jazz]", ends: done, going: {}}
+  - {say: "rock instead is done too: a second begin of the one music, so done cannot be noted. The rule names what is wanted; the jazz gives way and the rock takes over in the same beat", ask: PLAY, as: owner, slots: {genre: rock}, answer: go, rule: "switch[O=rock]", fired: ["switch[O=rock]", "give_way[A=jazz]", "take_over[O=rock]"], ends: done, going: {}}
   - {say: "softer", ask: QUIETER, as: guest, slots: {}, answer: go, rule: "down[O=rock]", ends: done, going: {}}
   - {say: "louder", ask: LOUDER, as: owner, slots: {}, answer: go, rule: "up[O=rock]", ends: done, going: {}}
   - {say: "a service is barred; the music is never asked", ask: STOP, as: service, slots: {}, answer: turned_away, rule: none, ends: none, going: {}}

@@ -21,6 +21,16 @@ namespace taste produce (dyn).
 
 pred idle : taste.
 pred active(offer) : taste.
+% One offer taking another's place (HOME-MODEL.md §8, "before and after in one rule"): a rule that named both the one
+% on and the one wanted was grounded over the offers squared (the music's mood_switch: 11,664 events). So the rule
+% that decides asks only that something is on, whatever it is, and names what is wanted; what is on then gives way
+% (give_way) and the wanted one takes over (take_over), in the same beat. While that goes on `on` is not there, and
+% every rule that reads or takes what is on asks `on` too: none comes in between, so the rules fire in the orders
+% they could fire in before, with the two halves after the rule that decided.
+pred on : taste.                  % something is on: beside active(O) whenever nothing is changing; idle stands alone
+pred next_on(offer) : taste.      % what takes over, once what is on has given way
+pred changing : taste.            % what is on gives way ...
+pred between : taste.           % ... and for a moment nothing is on
 pred favourite(offer) : taste.
 pred runner_up(offer) : taste.
 pred explore(offer) : taste.
@@ -44,30 +54,38 @@ pred no : taste.
 
 stage serve {
   %% Something you like now: {O}.
-  something [dyn] : cmd_something * idle * $favourite(O) -o active(O) * engage(O) * ok.
+  something [dyn] : cmd_something * idle * $favourite(O) -o active(O) * on * engage(O) * ok.
   %% I don't know your taste for this yet: {O}, what was on last at this time.
-  something_new [dyn] : cmd_something * idle * $untasted * $last_here(O) -o active(O) * engage(O) * ok.
+  something_new [dyn] : cmd_something * idle * $untasted * $last_here(O) -o active(O) * on * engage(O) * ok.
   %% I don't know your taste for this yet: {O}, to begin with.
-  something_first [dyn] : cmd_something * idle * $untasted * $first_here(O) -o active(O) * engage(O) * ok.
+  something_first [dyn] : cmd_something * idle * $untasted * $first_here(O) -o active(O) * on * engage(O) * ok.
   %% Something else you like: {O}.
-  something_else [dyn] : cmd_something * active(A) * $runner_up(O) -o active(O) * engage(O) * ok.
+  something_else [dyn] : cmd_something * on * $runner_up(O) -o changing * next_on(O) * engage(O) * ok.
   %% Something new: {O}. Keep it if you like it, and I'll remember.
-  something_new_one [dyn] : cmd_something * active(A) * $explore(O) -o active(O) * engage(O) * ok.
+  something_new_one [dyn] : cmd_something * on * $explore(O) -o changing * next_on(O) * engage(O) * ok.
   %% {O} again, as last time at this hour.
-  again [dyn] : cmd_again * idle * $last_here(O) -o active(O) * engage(O) * ok.
+  again [dyn] : cmd_again * idle * $last_here(O) -o active(O) * on * engage(O) * ok.
   %% Nothing has played at this hour yet: {O}, to begin with.
-  again_first [dyn] : cmd_again * idle * $first_here(O) -o active(O) * engage(O) * ok.
+  again_first [dyn] : cmd_again * idle * $first_here(O) -o active(O) * on * engage(O) * ok.
   %% It is already on.
-  again_on [dyn] : cmd_again * $active(O) -o no.
+  again_on [dyn] : cmd_again * $active(O) * $on -o no.
   %% I turn it off.
-  off [dyn] : cmd_off * active(O) -o idle * release * ok.
+  off [dyn] : cmd_off * active(O) * on -o idle * release * ok.
   %% Nothing is on.
   off_none [dyn] : cmd_off * $idle -o no.
 
   %% You kept {O} on: I'll remember you like it.
-  learn [dyn] : kept(O) * $active(O) -o learned(O).
+  learn [dyn] : kept(O) * $active(O) * $on -o learned(O).
   %% You moved on from {O} quickly: I'll remember that too.
   unlearn [dyn] : skipped(O) -o forgot(O).
   %% It was turned off before it counted.
   kept_gone [dyn] : kept(O) * $idle -o ().
+
+  % ── one offer takes another's place: the two halves of every change (the deciding rule said what and why) ──
+  % Each has its line, as every rule must (metisc: doc-missing), and her runtime tells it as something noticed after
+  % the deciding rule's own line: two rows more for a change (nina-controller's wording, 2026-12-12).
+  %% {A} ends.
+  give_way [dyn] : changing * active(A) -o between.
+  %% {O} begins.
+  take_over [dyn] : between * next_on(O) -o active(O) * on.
 }

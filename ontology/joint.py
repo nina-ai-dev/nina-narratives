@@ -17,6 +17,8 @@ A step of joint.yaml is one of
   beat: true, rule: RULE                       the domain alone, with no request: the ontology is told nothing
   tell: [atom…], says: [atom…]                 an edge of the world to the ontology, and all it answers (but causes)
 and any of them may have  going: {class: n}    what the ontology remembers as going, after it (what is not named: 0).
+An ask or a beat may also say  fired: [RULE…]   every rule of the domain that fired in that beat, in order (a rule that
+                                               changes what is on is followed by the two halves of the change).
 A done act is only sent, and noted when a reading shows it; with noted: in the bridge for its verb, at once.
 """
 import os
@@ -34,7 +36,8 @@ from weights import sample  # noqa: E402
 
 KEEP = 'going'
 SAYS = ('propose', 'suggest', 'alert', 'doubt', 'go', 'held', 'turned_away')
-KEYS = {'say', 'ask', 'as', 'slots', 'with', 'answer', 'rule', 'ends', 'world', 'shown', 'beat', 'tell', 'says', 'going'}
+KEYS = {'say', 'ask', 'as', 'slots', 'with', 'answer', 'rule', 'ends', 'world', 'shown', 'beat', 'tell', 'says', 'going',
+        'fired'}
 METISC = os.environ.get('METISC') or str(HERE / '../../perotheia-packages/metis-lang/src/metisc')
 
 
@@ -123,7 +126,7 @@ class Joint:
         self.domain = Program(self.folder / bridges.words(self.folder / 'domain.yaml')['program'], shared_root)
         self.onto = Program(HERE / 'sim' / 'world.llp', weighted=True)
         self.ends = self.intent.get('outcomes') or {}
-        self.sent, self.fired = [], set()
+        self.sent, self.fired, self.beat_fired = [], set(), None
 
     def note(self, dk):
         """An act that happened: the link notes any, also a set, which no rule uses."""
@@ -154,6 +157,7 @@ class Joint:
         after it; with no outcome, the last that fired; done, refused or none)."""
         fired, st = self.domain.beat([command] if command else [])
         self.fired |= {f.split('[')[0] for f in fired}
+        self.beat_fired = fired
         how = {self.ends[name(a)] for a in st if name(a) in self.ends}
         if len(how) > 1 or command and st[command]:
             raise Failed('%s: %s, and %d of it left' % (command, sorted(how), st[command]))
@@ -189,6 +193,7 @@ class Joint:
     def step(self, s):
         """→ what is not as the step says."""
         wrong, odd = [], set(s) - KEYS
+        self.beat_fired = None
         kinds = [k for k in ('ask', 'world', 'shown', 'beat', 'tell') if k in s]
         if odd or len(kinds) != 1 or 'say' not in s:
             return ['the step itself: %s %s' % (kinds, sorted(odd))]
@@ -225,6 +230,11 @@ class Joint:
         else:
             _, new = self.tell(s['tell'])
             same('says', sorted(a for a in new if name(a) in SAYS))
+        if 'fired' in s:
+            if kinds[0] not in ('ask', 'beat'):
+                wrong.append('fired is for an ask or a beat')
+            elif s['fired'] != (self.beat_fired or []):
+                wrong.append('fired %s, not %s' % (self.beat_fired or [], s['fired']))
         going = {a[len(KEEP) + 1:-1]: n for a, n in self.onto.state.items()}
         if 'going' in s and {k: int(v) for k, v in (s['going'] or {}).items() if int(v)} != going:
             wrong.append('going %s, not %s' % (going, s['going']))

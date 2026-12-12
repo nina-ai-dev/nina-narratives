@@ -96,6 +96,24 @@ def test_the_rule_is_the_one_that_made_the_outcome_and_not_the_last_that_fired()
     assert j.act('cmd_timers_off') == ('cancel_all', 'done')
 
 
+def test_a_step_may_say_every_rule_that_fired_in_its_beat_in_order():
+    assert wrong({**ON, 'fired': ['light_on[L=l1]']}) == ''
+    assert 'fired [\'light_on[L=l1]\'], not' in wrong({**ON, 'fired': ['light_on[L=l1]', 'light_on[L=l2]']})   # one too many
+    assert 'fired [\'light_on[L=l1]\'], not' in wrong({**ON, 'fired': []})                                    # none said
+    assert 'fired is for an ask or a beat' in wrong({'say': 'x', 'world': [], 'fired': []})
+
+
+def test_one_offer_takes_anothers_place_in_one_beat_and_the_rule_names_only_what_is_wanted():
+    # the taste's rules (devices/taste_domain.llp): switch says what is wanted; what was on gives way; the wanted takes over
+    j = joint.Joint(os.path.join(DEVICES, 'music'))
+    assert j.act('cmd_play(jazz)') == ('play[O=jazz]', 'done')
+    assert j.act('cmd_play(rock)') == ('switch[O=rock]', 'done')
+    assert j.beat_fired == ['switch[O=rock]', 'give_way[A=jazz]', 'take_over[O=rock]']
+    st = j.domain.state
+    assert st['active(rock)'] == 1 and st['on'] == 1 and not st['active(jazz)']
+    assert not any(a.startswith(('changing', 'between', 'next_on(')) for a in st)       # nothing left in the middle
+
+
 def test_what_is_not_there_is_not_taken_away_and_nothing_sent_is_not_shown():
     assert 'not there' in wrong({'say': 'x', 'world': ['-light_lit(l1)']})
     assert 'nothing was sent' in wrong({'say': 'x', 'shown': 'true'})
