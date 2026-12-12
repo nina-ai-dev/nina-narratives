@@ -1,8 +1,10 @@
 # The home model: Home Assistant's entities in the hard domain, by name, with no slots
 
-**Status: DESIGN, not validated (nina-controller, 2026-12-12). Nothing here is in a composition yet.** The steps are
-§10: this document, then a closed-loop SITL (§9), then the big SITL. The measurements in §2, §7 and §8 were taken on
-the deployed images and on an experiment compiled with `metisc`; the commands are in §11.
+**Status: DESIGN (nina-controller, 2026-12-12). Nothing here is in a composition yet.** The steps are §10: this
+document, then a closed-loop SITL (§9: built and run, `sitl/homeloop/`, on fake homes and on a running Home Assistant;
+its results are in `sitl/homeloop/README.md`), then the big SITL. What the closed loop validates is the naming, the
+mapping and the loop itself for the ten kinds below; her deployed packages are not lifted yet. The measurements in
+§2, §7 and §8 were taken on the deployed images and on an experiment compiled with `metisc`; the commands are in §11.
 
 The maintainer (2026-12-12):
 
@@ -90,7 +92,12 @@ Three things are **closed** vocabularies, because Home Assistant publishes them 
 name: an air purifier is a `fan` and an aroma diffuser is a `switch` with settings, because that is what Home
 Assistant says they are.
 
-    type kind {light climate fan humidifier dehumidifier shade door water_heater player switch sensor}.
+    type kind {light climate fan humidifier dehumidifier shade door water_heater player switch}.
+
+A sensor is no device: it is a reading (of its device, or of its room), listed by discovery until readings by name
+are modelled. One Home Assistant device with several main features (a ceiling fan with its light) is as many of her
+devices, the second named by its entity's own name (`…_ceiling_fan`, `…_ceiling_fan_light`); an entity with no device
+(a helper) is a device named by its own name.
 
 **capability** is what a rule can be asked to do with a device, read from the entity's supported features:
 
@@ -99,11 +106,15 @@ Assistant says they are.
 | `power` | `turn_on`, `turn_off` | begin, end |
 | `level` | a number the domain sets: brightness, target temperature, target humidity, position, percentage, volume | set (a value: the payload) |
 | `mode` | an option among options: HVAC mode, preset, fan mode, swing, operation mode | set (an option: the payload) |
-| `motion` | `open_cover`, `close_cover`, `stop_cover` | begin, end; open, shut for a door |
-| `playback` | `media_play`, `media_pause`, `media_stop` | begin, pause, resume, end |
+| `motion` | `open_cover`, `close_cover` | begin, end; open, shut for a door |
+| `halt` | `stop_cover`, `media_stop`: it can stop midway (a feature of its own in Home Assistant: the closed loop met covers that open and close and cannot stop) | pause |
+| `playback` | `media_play`, `media_pause` | begin, pause, resume, end |
 
 A value never enters the rules. As today, the rules decide whether and the host does what with the payload; the
-host checks the value against the entity's own bounds and options, which Home Assistant gives.
+host checks the value against the entity's own bounds and options, which Home Assistant gives, before the wish is
+asked of the rules: Home Assistant's own answer is not relied on (the closed loop met a water heater that took 76
+and kept 75). Which level or mode is meant is said in Home Assistant's own attribute names (`brightness`,
+`temperature`, `hvac_mode`, `fan_mode`): discovery lists them for each device.
 
 The deed's class comes from the kind, by one static table, the bridge as data: `serves(kind, class)`, e.g.
 `serves(light, lighting)`, `serves(shade, shading)`, `serves(door, door)`, `serves(player, play)`,
@@ -120,11 +131,15 @@ A name is the device's place and what it is, in Home Assistant's own words, as o
 
 1. **Each part** is the registry's name (the user's own name for it first: `name_by_user`), lower-cased,
    transliterated to ASCII (`Bucătărie` → `bucatarie`), every run of other characters one `_`, no `_` at either end. A
-   part that would begin with a digit is prefixed with its type's word (`room_2`).
-2. **The floor part is left out** when the home has one floor or none: a flat's names are `bedroom_light`.
+   name that would begin with a digit, or that is a word of the rules (`light`, `on`), takes its type's word in front
+   (`room_2nd_bedroom`, `device_light`); with a floor in front it needs none (`upper_2nd_bedroom`).
+2. **The floor part is left out** when the home has one floor or none (a flat's names are `bedroom_light`), and for
+   an area on no floor.
 3. **The device part does not repeat the room.** Home Assistant's devices are often named with their area ("Living
-   room light" in the area Living room): a device part that begins with the room's words loses them
-   (`living_room_light`, not `living_room_living_room_light`). A device with no area is in the standing room `nowhere`.
+   room light" in the area Living room): a device part that begins with the room's words loses them, as often as
+   they are said (`living_room_light`, not `living_room_living_room_light`; "Garage garage door" is `garage_door`
+   in the garage). A device named exactly as its room takes its kind's word (`ground_garage_door`). A device with no
+   area is in the standing room `nowhere` and its name is its own words alone.
 4. **Uniqueness.** Two devices that come to the same name in one room are told apart by the words their names differ
    in; only if they have none, by `_2`, `_3` in the registry's order, and discovery reports it as a naming finding: a
    home with two devices nobody can tell apart needs a name, not a number.
@@ -147,18 +162,26 @@ leads back to its one Home Assistant device.
 
     catalog home_devices 1.
     types (floor room device setting).
-    type kind {light climate fan humidifier dehumidifier shade door water_heater player switch sensor}.
-    type capability {power level mode motion playback}.
+    type kind {light climate fan humidifier dehumidifier shade door water_heater player switch}.
+    type capability {power level mode motion halt playback}.
     bwd on(room, floor).        bwd in(device, room).       bwd of(setting, device).
-    bwd is(device, kind).       bwd can(device, capability).
+    bwd is(device, kind).       bwd can(device, capability).   bwd lacks(device, capability).
+    bwd absent(device).         bwd unset(setting).           % the standing members: named, and not in this home
 
     pred is_on(device) : home.  pred is_off(device) : home.  pred ok(device) : home.  pred missing(device) : home.
     pred cmd_on(device) : home. pred cmd_set(device, capability) : home.   …
 
-    %% It is on.
+    %% I turn {D} on.
     turn_on [dyn] : cmd_on(D) * is_off(D) * $ok(D) * can(D, power) -o is_on(D) * done(on).
-    %% Off: nobody has been there a while.
+    %% {D} is not something I can turn on.
+    on_lacks [dyn] : cmd_on(D) * lacks(D, power) -o refused(on).
+    %% I can't: there is no such device in this home.
+    on_absent [dyn] : cmd_on(D) * absent(D) -o refused(on).
+    %% Nobody has been in {R} for a while: I turn {D} off.
     vacant_off [dyn] : $nobody(R) * in(D, R) * is(D, light) * is_on(D) * $ok(D) -o is_off(D) * auto_off(D).
+
+(The file is `sitl/homeloop/home_devices.llp`: 45 rules, every wish answered by one of them. An `include` is read
+from the including file's directory, so the instance is built beside a copy of the lifted source.)
 
 **The instance** (generated by discovery, the home's own):
 
@@ -170,6 +193,7 @@ leads back to its one Home Assistant device.
     on(ground_kitchen, ground).              on(upper_bedroom, upper).
     in(upper_bedroom_light, upper_bedroom).  is(upper_bedroom_light, light).
     can(upper_bedroom_light, power).         can(upper_bedroom_light, level).
+    lacks(upper_bedroom_light, motion).      absent(no_device).
 
 What changes in the rules, and what does not:
 
@@ -215,8 +239,10 @@ instance generated for a home of rooms × devices with six kinds, compiled with 
 | 14 rooms × 6 (HomeBench's size) | 84 | 938 | 143 kB | < 10 ms | 8 MB |
 | 40 rooms × 8 | 320 | 3,600 | 557 kB | 40 ms | 9 MB |
 
-About eleven events per device, linear, because every rule's variables are tied by a static fact. It is an
-experiment of nine rules, not the home's packages; the closed loop (§9) measures the real ones.
+About eleven events per device, linear, because every rule's variables are tied by a static fact. That was the
+first experiment, of nine rules. The closed loop's domain (45 rules, six capabilities, settings, the refusals) grounds
+458 events for the 21 devices of its reference house (15 ms), 349 for the 16 of the running Home Assistant, 76 for a
+flat of three, 15 for an empty home; twenty times the devices stay under twenty times the events (a test).
 
 ## 8. Enumeration elsewhere: the audit
 
@@ -239,6 +265,13 @@ A rule with two free variables of closed types grounds their product; `metisc --
 show it before it ships.
 
 ## 9. The closed loop (the first test)
+
+**Built and run (2026-12-12): `sitl/homeloop/`, its README the report.** 279 cases on the reference house, 52 on a
+flat with and without its one floor, 8 on an empty home, and 215 on a running Home Assistant (2026.11.3, the fake
+integration, its real registries and MCP server): none wrong. The running one showed what the fake in the process had
+hidden (a cover that cannot stop midway, a value clamped and not refused, a room said twice in a device's name, the
+fake integration's heater advertising a mode it did not take), and the empty home a fault in metispy's grounder
+(fixed, metispy 2a957cf).
 
 A limited SITL that closes the loop through Home Assistant's MCP server and her domain, with no model in it:
 

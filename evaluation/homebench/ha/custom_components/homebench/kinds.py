@@ -80,6 +80,7 @@ class HBClimate(HBEntity, ClimateEntity):
         elif 'cool' not in self.modes:
             self.modes = ['cool'] + self.modes
         self._attr_hvac_modes = [HVACMode.OFF] + [HVACMode(m) for m in self.modes]
+        self.own = None         # a mode Home Assistant gives the device that HomeBench's record has no option for
         self.presets = [m for m in opts if m not in HVAC_OK]
         f = ClimateEntityFeature.TURN_ON | ClimateEntityFeature.TURN_OFF
         if d.has('temperature'):
@@ -101,7 +102,7 @@ class HBClimate(HBEntity, ClimateEntity):
     def hvac_mode(self):
         if self.d.state != 'on':
             return HVACMode.OFF
-        m = self.d.value('mode')
+        m = self.own or self.d.value('mode')
         return HVACMode(m) if m in self.modes else HVACMode(self.modes[0])
 
     @property
@@ -126,6 +127,7 @@ class HBClimate(HBEntity, ClimateEntity):
             self.d.state = 'off'
         else:
             self.d.state = 'on'
+            self.own = None if hvac_mode.value in self.d.options('mode') else hvac_mode.value
             self.d.set('mode', hvac_mode.value)
         self.done()
 

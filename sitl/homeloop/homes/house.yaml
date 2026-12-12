@@ -1,0 +1,45 @@
+# A made-up house of two floors, at Home Assistant's registry level (fake.py): every kind her model has, and the
+# names that go wrong when one is careless (a device named for its room, a room that begins with a digit, letters
+# outside ASCII, two devices nobody told apart, a device with no room, one named as a word of the rules).
+floors: [Ground, Upper]
+areas:
+  - {name: Living room, floor: Ground, aliases: [the lounge]}
+  - {name: Kitchen, floor: Ground}
+  - {name: Garage, floor: Ground}
+  - {name: Hall, floor: Ground}
+  - {name: Bedroom, floor: Upper}
+  - {name: 2nd bedroom, floor: Upper}
+  - {name: Bucătărie de vară}                 # a summer kitchen, on no floor
+devices:
+  - {name: Living room light, area: Living room, entities: [{domain: light, color: true}]}
+  - name: Living room air conditioner
+    area: Living room
+    entities: [{domain: climate, temperature: [16, 30], hvac_modes: [cool, heat, dry], fan_modes: [low, medium, high], swing_modes: ['off', vertical]}]
+  - {name: Living room heater, area: Living room, entities: [{domain: climate, temperature: [5, 30], hvac_modes: [heat, auto]}]}
+  - {name: Living room curtain, area: Living room, entities: [{domain: cover, device_class: curtain, position: true, stop: true}]}
+  - {name: Living room media player, area: Living room, entities: [{domain: media_player, volume: true, sources: [radio, tv], stop: true}]}
+  - name: Living room diffuser
+    area: Living room
+    entities:
+      - {domain: switch}
+      - {domain: number, name: Intensity, category: config, min: 1, max: 5, value: 3}
+      - {domain: select, name: Scent, category: config, options: [lavender, citrus]}
+      - {domain: sensor, name: Oil left, category: diagnostic, value: '70'}
+  - name: Ceiling fan                           # two main features on one device
+    area: Living room
+    entities: [{domain: fan, percentage: true, preset_modes: [sleep, auto], oscillate: true}, {domain: light, name: Light, brightness: true}]
+  - {name: Kitchen ceiling light, area: Kitchen, entities: [{domain: light, brightness: true}]}
+  - {name: Kitchen counter light, area: Kitchen, entities: [{domain: light}]}
+  - {name: Kitchen water heater, area: Kitchen, entities: [{domain: water_heater, temperature: [30, 75], operation_list: [eco, performance]}]}
+  - {name: Garage, area: Garage, entities: [{domain: cover, device_class: garage}]}      # named exactly as its room
+  - {name: Bedroom lamp, area: Bedroom, entities: [{domain: light, brightness: true}]}
+  - {name: Bedroom lamp, area: Bedroom, entities: [{domain: light, brightness: true}]}   # nobody told them apart
+  - {name: Bedroom humidifier, area: Bedroom, entities: [{domain: humidifier, modes: [normal, sleep]}]}
+  - {name: Bedroom dehumidifier, area: Bedroom, entities: [{domain: humidifier, device_class: dehumidifier}]}
+  - {name: Bedroom blinds, area: Bedroom, entities: [{domain: cover, device_class: blind}]}
+  - {name: Lampă, area: 2nd bedroom, entities: [{domain: light}]}
+  - {name: Cuptor light, area: Bucătărie de vară, entities: [{domain: light}]}
+  - {name: Light, entities: [{domain: light}]}                                            # no room; a word of the rules
+  - {name: Hall thermometer, area: Hall, entities: [{domain: sensor, device_class: temperature}]}
+entities:
+  - {domain: switch, name: Porch socket, area: Hall}

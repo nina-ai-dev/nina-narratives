@@ -9,6 +9,9 @@ architecture/core/registries): one config entry (made from configuration.yaml), 
 registry (identifiers, name, manufacturer, model) placed in its room's area, its entities in the state machine (where
 its state lives) inheriting the device's area.
 
+A household may name its floors ({"floors": {"Ground": ["living_room", …]}} beside home_status: HomeBench's own
+households have none): each a floor in the floor registry, its rooms' areas on it.
+
 Services: homebench.load {home_id} (a new household: its areas and entities made anew; the same one: its states
 reset), homebench.state (the household as HomeBench writes it: {room: {device: {state, attributes}}}),
 homebench.clear (none left)."""
@@ -23,7 +26,7 @@ import voluptuous as vol
 
 from homeassistant.config_entries import SOURCE_IMPORT, ConfigEntry
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
-from homeassistant.helpers import area_registry as ar, device_registry as dr, entity_registry as er
+from homeassistant.helpers import area_registry as ar, device_registry as dr, entity_registry as er, floor_registry as fr
 from homeassistant.components.homeassistant.exposed_entities import async_expose_entity
 
 from .model import Device, spoken
@@ -46,7 +49,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
                 if line.strip():
                     h = json.loads(line)
                     if int(h['home_id']) == home_id:
-                        return h['home_status']
+                        return h
         raise vol.Invalid('no household %s in %s' % (home_id, store / 'homes.jsonl'))
 
     def ours_file():
@@ -64,11 +67,17 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
             for dev in dr.async_entries_for_config_entry(devs, e.entry_id):
                 devs.async_remove_device(dev.id)
         areas = ar.async_get(hass)
-        ours = await hass.async_add_executor_job(lambda: json.loads(ours_file().read_text()) if ours_file().exists() else [])
-        for aid in ours:
+        ours = await hass.async_add_executor_job(lambda: json.loads(ours_file().read_text()) if ours_file().exists() else {})
+        if isinstance(ours, list):          # the file of before the floors
+            ours = {'areas': ours}
+        for aid in ours.get('areas') or []:
             if areas.async_get_area(aid):
                 areas.async_delete(aid)
-        await hass.async_add_executor_job(ours_file().write_text, '[]')
+        floors = fr.async_get(hass)
+        for fid in ours.get('floors') or []:
+            if floors.async_get_floor(fid):
+                floors.async_delete(fid)
+        await hass.async_add_executor_job(ours_file().write_text, '{}')
 
     async def load(call: ServiceCall):
         home_id = int(call.data['home_id'])
@@ -81,16 +90,26 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
             if len(data['platforms']) == len(PLATFORMS):
                 break
             await asyncio.sleep(0.1)
-        status = await hass.async_add_executor_job(read, home_id)
+        home = await hass.async_add_executor_job(read, home_id)
+        status = home['home_status']
         await clear()
         from . import kinds
-        areas, registry, made, ours = ar.async_get(hass), dr.async_get(hass), [], []
+        areas, registry, made, ours = ar.async_get(hass), dr.async_get(hass), [], {'areas': [], 'floors': []}
+        floors, floor_of = fr.async_get(hass), {}
+        for level, (fname, rooms) in enumerate((home.get('floors') or {}).items()):
+            floor = floors.async_get_floor_by_name(fname)
+            if floor is None:
+                floor = floors.async_create(fname, level=level)
+                ours['floors'].append(floor.floor_id)
+            floor_of.update({r: floor.floor_id for r in rooms})
         for room, devs in status.items():
             name = spoken(room)
             area = areas.async_get_area_by_name(name)
             if area is None:
                 area = areas.async_create(name)
-                ours.append(area.id)
+                ours['areas'].append(area.id)
+            if room in floor_of:
+                areas.async_update(area.id, floor_id=floor_of[room])
             for kind, raw in devs.items():
                 if not isinstance(raw, dict) or 'state' not in raw:
                     continue

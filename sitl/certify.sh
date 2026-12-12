@@ -74,7 +74,7 @@ cat "$W/regress"
 #    break its narrative expectation and no longer does (the baseline records it met), so the test's premise
 #    is stale, not the replay (2026-11-28).
 set +e
-(cd "$ROOT" && "$METIS_PY" -m pytest -q -rx sitl/test_channels.py sitl/test_monitors.py sitl/test_ontology_feed.py ontology/test_bridges.py ontology/test_joint.py ontology/test_holds.py) > "$W/tests" 2>&1
+(cd "$ROOT" && "$METIS_PY" -m pytest -q -rx sitl/test_channels.py sitl/test_monitors.py sitl/test_ontology_feed.py sitl/homeloop/test_homeloop.py ontology/test_bridges.py ontology/test_joint.py ontology/test_holds.py) > "$W/tests" 2>&1
 trc=$?
 set -e
 tail -3 "$W/tests"

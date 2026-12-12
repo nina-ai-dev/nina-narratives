@@ -1,0 +1,6 @@
+# The home's devices by name (methodology/HOME-MODEL.md): the closed loop's package. EXPERIMENT, in no composition.
+display: the home's devices
+line: "the home's devices by name: on and off, a level, a mode, open and shut, play and pause, a setting"
+program: home_devices.llp          # lifted (spec 12): grounds only through a home's instance (instance.py)
+# the rules the carrier acts on (the rule's name is the command; kinds.py SERVICE and the level's or mode's own service)
+commands: [turn_on, turn_off, set, open, shut, stop, play, play_idle, pause, tune, vacant_off]

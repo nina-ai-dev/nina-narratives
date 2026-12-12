@@ -1,0 +1,7 @@
+# The same flat with its one floor registered: still no floor in any name.
+floors: [Third floor]
+areas: [{name: Living room, floor: Third floor}, {name: Bedroom, floor: Third floor}]
+devices:
+  - {name: Living room light, area: Living room, entities: [{domain: light, brightness: true}]}
+  - {name: Bedroom light, area: Bedroom, entities: [{domain: light}]}
+  - {name: Bedroom fan, area: Bedroom, entities: [{domain: fan, percentage: true}]}
