@@ -105,10 +105,14 @@ A confirmation is a question about one exact deed whose answer is used once.
 - **One yes, one deed**: the yes is linear; the rule that releases the call consumes it.
 - **Locked**: an interlocked deed is dropped whoever says yes.
 
-The office's consent goes the same way: `consent_office` holds the request and seeks consent
-(`consent_sought`), security asks it as `confirm_asked(D, K, rules)`, and the yes becomes agency's `consented`;
-the host releases the waiting request on it (the runtime's `Yes`, the administrator's only where the premises
-say so). Her voice has no "yes" tool any more: the office keeps its rules and loses its separate channel.
+The office's consent goes the same way, and only this way (the user, 2026-12-12: the office has no security or
+consent mechanism of its own). `consent_office` doubts every lasting deed, a request or her own idea, and the deed
+is held; her host asks it as `confirm_asked(D, K, rules)`, as it asks every held call (the rules do not ask it a
+second time); the yes becomes agency's `consented`, and the host releases the waiting request on it (the runtime's
+`Yes`, the administrator's only where the premises say so). The owner's phone near her is one answer of the
+protocol in the office (`by_owner_near`, the maintainer's 2026-12-07 decision), as a person's own request is
+(`by_request`). No approval reading releases a deed in her rules and no office yes is kept: an always to her rules is
+that one yes. Her voice has no "yes" tool any more.
 
 ## What remains to build
 
@@ -118,8 +122,9 @@ say so). Her voice has no "yes" tool any more: the office keeps its rules and lo
 3. Plugins: ~~Google (Drive, Docs, Calendar, Gmail through the form that lets Google ask; remove is Drive's
    trash)~~ done, not released; WhatsApp: ~~direct against group; her own send, `chat_send` (to everybody is a
    group of hers, to a person is a known person: COMMUNICATION-BRIDGE.md)~~ done.
-4. ~~The office: its consent raised as `confirm_asked(.., rules)`.~~ Done. The Office Worker plugin keeps its
-   own copy of the ontology, older than security: it needs the copy again before its doubted requests can be
-   answered.
+4. ~~The office: its consent raised as `confirm_asked(.., rules)`.~~ Done. ~~Its approval path of its own (an
+   approval reading released in her rules, the owner's phone near as a yes outside the protocol, a kept office yes
+   that ran out or was taken back, the rules asking a second time) removed~~ (2026-12-12). The Office Worker plugin's
+   copy of the ontology is held byte-equal to this one by its certify.sh.
 5. Tests: ~~the rules' traces and generated cases; the host with a fake provider~~ done; live on Pascal with
    Google to run.

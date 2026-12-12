@@ -1,4 +1,3 @@
-ask_person(begin,washing,rules) 1
 office_consent 1
 part(day) 1
 suggest(begin,washing) 1

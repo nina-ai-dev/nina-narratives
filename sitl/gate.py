@@ -127,7 +127,10 @@ class Gate:
             role = self._role(p)
             lines = ['+asked(%s,%s) 1' % (p['deed'], p['cls']), '+asker(%s) 1' % role]
             if p.get('approval'):
-                lines.append('+' + p['approval'] + ' 1')
+                # the people's approval, as her host gives it (one protocol, the user 2026-12-12: the office has no
+                # consent of its own): the held deed asked through security, and their yes from the room
+                lines += ['+confirm_asked(%s,%s,rules) 1' % (p['deed'], p['cls']),
+                          '+confirm_given(%s,%s,room) 1' % (p['deed'], p['cls'])]
             if not self.live.take(self.director, lines, by='world'):
                 raise RuntimeError('gate: the director took no question (does it have a host?)')
             self.asked = dict(p, role=role, k=k)
@@ -141,10 +144,12 @@ class Gate:
         counts = {a: n for a, n in self.live.agents.agents[self.director].repl.counts.items() if n > 0}
         pair = '(%s,%s)' % (p['deed'], p['cls'])
         have = {a.split('(')[0] for a in counts if a.endswith(pair) or (a.startswith('because(') and p['cls'] in a)}
-        decision = ('turned_away' if 'turned_away' in have else 'doubted' if 'doubt' in have else
+        # security's yes (consented) releases the held deed, as her host does with the runtime's Yes
+        decision = ('turned_away' if 'turned_away' in have else 'go' if 'consented' in have else
+                    'doubted' if 'doubt' in have else
                     'go' if 'go' in have else 'held_nothing_against' if 'held' in have else 'no_answer')
         back = ['-%s %d' % (a, n) for a, n in sorted(counts.items())
-                if a.split('(')[0] in ANSWERS + ('asked', 'asker', 'consented', 'approved_request', 'approved_idea')]
+                if a.split('(')[0] in ANSWERS + ('asked', 'asker', 'consented', 'confirm_asked', 'confirm_given', 'ask_person')]
         if back:
             self.live.take(self.director, back, by='world')
         rec = {'kind': 'ask', 'k': k, 'member': p['member'], 'atom': p['atom'], 'deed': p['deed'], 'class': p['cls'],

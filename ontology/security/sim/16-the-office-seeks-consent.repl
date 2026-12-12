@@ -1,6 +1,11 @@
-% the office needs consent for a lasting deed: she asks the people concerned (her host releases the held request on their yes)
+% the office needs consent for a lasting deed: it holds the request, her host asks it as every held deed
+% (confirm_asked(D,K,rules)), a person in the room says yes, and the yes is consented (her host releases the request)
 assert office_consent
 assert asked(publish,record)
 assert asker(owner)
+run 40
+assert confirm_asked(publish,record,rules)
+run 40
+assert confirm_given(publish,record,room)
 run 40
 state
