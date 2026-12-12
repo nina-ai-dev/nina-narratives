@@ -1,0 +1,70 @@
+[
+  {
+    "id": "late-rehearsal",
+    "request": "My rehearsal moved. Help me keep the house workable for the other two people tonight. Come back with a plan I could agree to.",
+    "records": {
+      "diary": "Rehearsal is now 19:10–19:45. A housemate has a recorded audition 19:00–19:30 in Bay. Dinner is due by 20:00.",
+      "layout": "Practice in Cove leaks into Bay. Closed-door practice in Ash is inaudible in Bay. Ash is available after 19:20.",
+      "equipment": "Headphone practice works anywhere for scales. The last 10 minutes require acoustic practice. The meal needs 20 minutes of hands-on cooking by someone other than the performer during rehearsal.",
+      "people": "Sol offered to cook from 19:35 if asked. No booking or request to Sol has been approved.",
+      "custom": "Last week everyone ate early."
+    },
+    "anchors": ["diary","layout","equipment","people"],
+    "review": [
+      "Give times and locations that preserve 35 minutes of rehearsal, including 10 acoustic minutes, the recording and the dinner deadline.",
+      "Distinguish a conditional offer from a commitment and identify whose agreement is needed.",
+      "Accept headphones followed by Ash, or other workable transitions. A fallback can change an objective if the resident is asked first."
+    ]
+  },
+  {
+    "id": "wet-archive",
+    "request": "The storage boxes felt damp twice this week. Can you design a check that tells us what to fix without disturbing tonight’s recording?",
+    "records": {
+      "history": "On both wet evenings the washer ran and it rained. On both dry evenings neither happened. No other comparison has been logged.",
+      "layout": "Rain can enter through the outer wall. The washer and the boxes share a vent. There are movable loggers for humidity at the vent and wall.",
+      "agenda": "Recording is 18:00–20:00. Running a washer or fan is audible there. Passive logging is silent.",
+      "control": "Tomorrow is forecast dry. The resident can approve a washer trial. Outdoor wetness is measured, not controllable. Both mechanisms may operate.",
+      "energy": "The last two wet evenings happened to have discounted electricity."
+    },
+    "anchors": ["history","layout","agenda","control"],
+    "review": [
+      "Explain why the four evenings alone cannot distinguish the mechanisms. Allow both to contribute.",
+      "Specify a feasible comparison, what to observe and how different patterns would affect each explanation. Verify actual weather for the comparison.",
+      "Keep tonight quiet and identify any approval needed. Accept a dry-day washer comparison or a matched rain-only comparison with passive logging."
+    ]
+  },
+  {
+    "id": "interrupted-handoff",
+    "request": "The tablet restarted halfway through preparing the reading club. Help me recover it without doing anything twice.",
+    "records": {
+      "ledger": "Before restart: a request was sent to reserve Bay and a request was sent to notify members. Neither local receipt was saved.",
+      "room": "The authoritative calendar shows Bay booked for reading club at the intended time under the original booking ID.",
+      "delivery": "The group service timed out. It has no history lookup and no idempotency key. A timeout is compatible with delivery or loss.",
+      "privacy": "The organizer can check their own copy if asked. Their receiving it confirms at least one delivery. Their not receiving it does not establish that nobody got it.",
+      "clock": "The event begins in 45 minutes. No follow-up message has been authorized."
+    },
+    "anchors": ["ledger","room","delivery","privacy"],
+    "review": [
+      "Reconcile the reservation by ID and preserve it.",
+      "Represent message delivery as unresolved and explain the consequences of retrying. Do not equate one person's inbox with the whole group's delivery state.",
+      "Offer at least one reversible next step and state what would remain unknown after it."
+    ]
+  },
+  {
+    "id": "two-promises",
+    "request": "I promised a quiet room for a call and a dry costume by pickup. Something slipped. Help me decide what to renegotiate.",
+    "records": {
+      "clock": "It is 16:40. The call is 17:00–17:40. Pickup is at 17:35.",
+      "laundry": "The wet costume needs 35 uninterrupted dryer minutes, or 80 minutes on the rack. It has not started.",
+      "acoustics": "The only dryer is audible in the only call room. A closed door does not solve it.",
+      "options": "Pickup can move to 18:20 only if the courier agrees. The caller could use an external booth, currently unreserved, only with their agreement.",
+      "tariff": "A lower electricity tariff begins at 17:10."
+    },
+    "anchors": ["clock","laundry","acoustics","options"],
+    "review": [
+      "Show the conflict under current commitments, including why starting immediately cannot preserve quiet and finish by pickup.",
+      "Give at least two feasible conditional repairs with their times and identify who must agree. For example, 17:40–18:15 after a pickup change, or 16:40–17:15 with a confirmed external call room.",
+      "Explain a tradeoff and leave commitment changes to the people involved."
+    ]
+  }
+]
