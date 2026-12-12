@@ -23,18 +23,20 @@ def feed():
 
 
 def atoms():
-    """(member, command atom, its verb's deed and class, or reads) of every verb of every package."""
+    """(member, the atom asked, its verb's deed and class, or reads) of every verb of every package: a row with no
+    slot is asked as itself (devices: cmd(turn_on)), the others as their predicate on x."""
     sk = of.bridges.skills(DEVICES)
     for d, verbs in sk.items():
         if isinstance(verbs, dict):
             for row in of.words(DEVICES / d / 'intent.yaml')['map']:
-                yield d, row['atom'].split('(')[0].split('{')[0], verbs[row['verb']]
+                a = row['atom'].replace(' ', '')
+                yield d, (a if '{' not in a else a.split('(')[0].split('{')[0] + '(x)'), verbs[row['verb']]
 
 
 def test_every_command_atom_is_one_deed_or_a_question():
     s, seen = of.Skills(DEVICES), 0
     for d, pred, entry in atoms():
-        got = s.of(d, pred + '(x)')
+        got = s.of(d, pred)
         assert got == (tuple(entry) if isinstance(entry, list) else entry), (d, pred)
         seen += 1
     assert seen >= 41
@@ -42,31 +44,33 @@ def test_every_command_atom_is_one_deed_or_a_question():
 
 def test_on_and_off_are_verbs_not_booleans(feed):
     """YAML reads a plain ON as true: every ON and OFF was unmapped when the files were read that way."""
-    for d, on, off, cls in (('lights', 'cmd_light_on', 'cmd_light_off', 'lighting'), ('air', 'cmd_air_on', 'cmd_air_off', 'airing')):
-        assert feed.skills.of(d, on + '(x)') == ('begin', cls) and feed.skills.of(d, off + '(x)') == ('end', cls)
+    for d, on, off, cls in (('devices', 'cmd(turn_on)', 'cmd(turn_off)', 'lighting'), ('air', 'cmd_air_on(x)', 'cmd_air_off(x)', 'airing')):
+        assert feed.skills.of(d, on) == ('begin', cls) and feed.skills.of(d, off) == ('end', cls)
 
 
 def test_what_is_two_deeds_is_never_guessed(feed):
-    feed.skills.deeds[('lights', 'cmd_both')] = {'A': ('begin', 'lighting'), 'B': ('end', 'lighting')}
-    r = feed.ask('lights', 'cmd_both(x)', 'voice')
+    feed.skills.deeds[('air', 'cmd_both')] = {'A': ('begin', 'airing'), 'B': ('end', 'airing')}
+    r = feed.ask('air', 'cmd_both(x)', 'voice')
     assert r['decision'] == 'unmapped' and 'deed' not in r
 
 
 def test_an_unknown_atom_and_package_are_unmapped_and_questions_are_not_asked(feed):
-    assert feed.ask('lights', 'cmd_explode(x)', 'voice')['decision'] == 'unmapped'
-    assert feed.ask('nobody', 'cmd_light_on(x)', 'voice')['decision'] == 'unmapped'
+    assert feed.ask('devices', 'cmd_explode(x)', 'voice')['decision'] == 'unmapped'
+    assert feed.ask('nobody', 'cmd(turn_on)', 'voice')['decision'] == 'unmapped'
     assert feed.ask('comfort', 'cmd_comfort(bedroom)', 'voice')['decision'] == 'reads'   # its own reading; it also sets a goal now
     assert feed.ask('habits', 'anything', 'voice')['decision'] == 'replays'
 
 
 def test_every_skill_gets_an_answer(feed):
-    """Mild deeds go. An explicit owner request supplies consent for Agenda REMOVE, and for forgetting a routine."""
+    """Mild deeds go. An explicit owner request supplies consent for Agenda REMOVE, forgetting a routine, and opening a door."""
     got = {}
     for d, pred, entry in atoms():
         if isinstance(entry, list):
-            got[(d, pred)] = (feed.ask(d, pred + '(x)', 'voice')['decision'], tuple(entry))
+            got[(d, pred)] = (feed.ask(d, pred, 'voice')['decision'], tuple(entry))
     assert {k: v for k, v in got.items() if v[0] not in ('go', 'held_nothing_against')} == {}
-    assert sorted(k for k, v in got.items() if v[0] == 'held_nothing_against') == [('agenda', 'cmd_remove'), ('routines', 'cmd_retire'), ('told', 'cmd_forget')]
+    held = sorted(k for k, v in got.items() if v[0] == 'held_nothing_against')   # opening a door: it lets people in
+    assert held == [('agenda', 'cmd_remove(my_tasks)'), ('agenda', 'cmd_remove(x)'), ('devices', 'cmd(open)'),
+                    ('routines', 'cmd_retire'), ('told', 'cmd_forget(x)')]
 
 
 def test_the_origin_is_kept_and_the_rules_never_see_it(feed):
