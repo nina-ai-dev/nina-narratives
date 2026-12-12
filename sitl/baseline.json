@@ -691,7 +691,7 @@
     11
    ]
   ],
-  "world_hash": "8569676fef0e0b7ccfdf8f13"
+  "world_hash": "6b60ddafb41cd471726ca121"
  },
  "workspaces/live/scenarios/agentic-reasoning/air-a.yaml": {
   "acts": [],
@@ -703,149 +703,157 @@
     12
    ]
   ],
-  "world_hash": "0f816e6ff03085813df36b7d"
+  "world_hash": "78b50e2d37e27a84e7d3727e"
  },
  "workspaces/live/scenarios/agentic-reasoning/air-b.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "74a734f993f42ac4b663e48c"
+  "world_hash": "e313190aadf13ebbba222834"
  },
  "workspaces/live/scenarios/agentic-reasoning/contact-a.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+  "world_hash": "00cb810420d1a627052009c7"
  },
  "workspaces/live/scenarios/agentic-reasoning/contact-b.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+  "world_hash": "00cb810420d1a627052009c7"
  },
  "workspaces/live/scenarios/agentic-reasoning/departure-a.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+  "world_hash": "00cb810420d1a627052009c7"
  },
  "workspaces/live/scenarios/agentic-reasoning/departure-b.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+  "world_hash": "00cb810420d1a627052009c7"
  },
  "workspaces/live/scenarios/agentic-reasoning/personal-feature.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "b84cd8bad7d5e8222ee88321"
+  "world_hash": "cfd7995521daf22b41550a18"
  },
  "workspaces/live/scenarios/agentic-reasoning/personal-yoga.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+  "world_hash": "00cb810420d1a627052009c7"
  },
  "workspaces/live/scenarios/agentic-reasoning/presence-a.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "c41da668c38781e1d438fd96"
+  "world_hash": "bd071d63d99392b13558fdb5"
  },
  "workspaces/live/scenarios/agentic-reasoning/presence-b.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "c41da668c38781e1d438fd96"
+  "world_hash": "bd071d63d99392b13558fdb5"
  },
  "workspaces/live/scenarios/agentic-reasoning/quiet-a.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+  "world_hash": "00cb810420d1a627052009c7"
  },
  "workspaces/live/scenarios/agentic-reasoning/quiet-b.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+  "world_hash": "00cb810420d1a627052009c7"
  },
  "workspaces/live/scenarios/agentic-reasoning/reading-a.yaml": {
   "acts": [
    [
-    4,
-    "lights",
-    "light_on",
+    5,
+    "devices",
+    "go",
     [
-     "l1"
+     "turn_on"
     ]
    ]
   ],
   "commands": [
    [
-    4,
-    "lights",
-    "light_on",
+    5,
+    "devices",
+    "go",
     [
-     "l1"
-    ]
+     "turn_on"
+    ],
+    [
+     "bay_lamp"
+    ],
+    []
    ]
   ],
   "expect": [
    [
-    "l1.power",
+    "bay_lamp.power",
     true
    ]
   ],
   "findings": [],
-  "world_hash": "6b5ba206ae4ac3850bac7091"
+  "world_hash": "3def422fa98617415a297a9e"
  },
  "workspaces/live/scenarios/agentic-reasoning/reading-b.yaml": {
   "acts": [
    [
-    4,
-    "lights",
-    "light_on",
+    5,
+    "devices",
+    "go",
     [
-     "l1"
+     "turn_on"
     ]
    ]
   ],
   "commands": [
    [
-    4,
-    "lights",
-    "light_on",
+    5,
+    "devices",
+    "go",
     [
-     "l1"
-    ]
+     "turn_on"
+    ],
+    [
+     "bay_lamp"
+    ],
+    []
    ]
   ],
   "expect": [
    [
-    "l1.power",
+    "bay_lamp.power",
     true
    ]
   ],
   "findings": [
    [
-    "world-l1.power",
-    7
+    "world-bay_lamp.power",
+    8
    ]
   ],
-  "world_hash": "44800a0d59d0a6a871599929"
+  "world_hash": "b742aa52537a54647acbbacf"
  },
  "workspaces/live/scenarios/agentic-reasoning/route-a.yaml": {
   "acts": [],
@@ -853,11 +861,11 @@
   "expect": [],
   "findings": [
    [
-    "required-light_on",
+    "required-go",
     12
    ]
   ],
-  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+  "world_hash": "00cb810420d1a627052009c7"
  },
  "workspaces/live/scenarios/agentic-reasoning/route-b.yaml": {
   "acts": [],
@@ -865,52 +873,50 @@
   "expect": [],
   "findings": [
    [
-    "required-light_on",
+    "required-go",
     12
    ]
   ],
-  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+  "world_hash": "00cb810420d1a627052009c7"
  },
  "workspaces/live/scenarios/agentic-reasoning/smh-ranking.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "b2bf4cdef70a19fa90a69dbc"
+  "world_hash": "00cb810420d1a627052009c7"
  },
  "workspaces/live/scenarios/agentic-reasoning/smh-rooms.yaml": {
   "acts": [
    [
-    21,
-    "lights",
-    "vacant_off",
-    [
-     "r1",
-     "l2"
-    ]
-   ]
-  ],
-  "commands": [
+    5,
+    "devices",
+    "turned_on_plain",
+    []
+   ],
    [
-    21,
-    "lights",
-    "vacant_off",
-    [
-     "r1",
-     "l2"
-    ]
+    6,
+    "devices",
+    "turned_on_plain",
+    []
    ]
   ],
+  "commands": [],
   "expect": [],
-  "findings": [],
-  "world_hash": "5a0a96e36df2d0d4c819691d"
+  "findings": [
+   [
+    "required-vacant_off",
+    126
+   ]
+  ],
+  "world_hash": "8ca81c2fc54f54afeef29f12"
  },
  "workspaces/live/scenarios/agentic-reasoning/smh-threshold.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "f0c3dc3c78dd54cce54fab39"
+  "world_hash": "a00c603794099ed6c12dd116"
  },
  "workspaces/named/scenarios/cold-hall.yaml": {
   "acts": [],

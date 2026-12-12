@@ -43,6 +43,28 @@ from person_sim import Person  # noqa: E402
 from project import Projector  # noqa: E402
 from ontology_feed import Feed  # noqa: E402
 
+# the home's modes that have its lights off (scenes): set, they are the world's occurrence on the home
+DARK_MODES = ('night', 'away')
+
+
+def selection(slots):
+    """A call's slots as the world's selection, and what a set sets to which value (metis-runtime subject.go)."""
+    def s(k):
+        v = slots.get(k)
+        return '' if v is None else str(v).strip()
+    sel = {k: s(k) for k in ('device', 'room', 'floor', 'kind') if s(k)}
+    home = slots.get('home')
+    if home is True or str(home).strip().lower() in ('yes', 'true'):
+        sel['home'] = True
+    x = slots.get('except')
+    out = [str(w).strip() for w in x] if isinstance(x, list) else [w.strip() for w in str(x or '').split(',')]
+    if [w for w in out if w]:
+        sel['except'] = [w for w in out if w]
+    if not ({'device', 'room', 'floor'} & set(sel)) and not sel.get('home') and sel.get('kind'):
+        sel['home'] = True                          # "all the lights": the home's of that kind
+    return sel, s('what'), s('value')
+
+
 WORLD_KINDS = {'ha_state', 'feed_down', 'command', 'conclude', 'set', 'settle', 'strain', 'discovered'}
 
 
@@ -215,6 +237,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
     # subject, named to the world before the beat's settle; the world's frame of it comes back as the member's level
     # lines. One matter at a time: the subject is the home's attention.
     frame, focused = {}, None                       # member -> its frame's lines not yet given; the member in focus
+    scene_except = None                             # what the person left out of the scene last asked (its `except`)
     feed = RuntimeFeed(workspace, 'sitl', domain=comp.get('name', 'home'))
     feed.start()
     feed.run_started(run_id, 'traces/' + run_id, dict(scenario=sc['scenario'], seed=seed))
@@ -513,6 +536,8 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                             focused = ev['member']
                             log.write(json.dumps({'subject': fo.get('Subject'), 'member': ev['member'], 'atom': ev['atom'],
                                                   'k': k}, sort_keys=True) + '\n')
+                        if ev['member'] == 'scenes':
+                            scene_except = ev.get('except')
                         person_cmds.append(ev)
                         continue
                     if ev.get('kind') == 'utterance':           # a person's words: the oracle's intent, or the model's
@@ -538,6 +563,14 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                             if who is None or not who.t.get('role'):
                                 log.write(json.dumps({'k': k, 'unresolved_speaker': ev.get('person'),
                                                       'intent': got[1]}, sort_keys=True) + '\n')
+                                continue
+                            if got[0] == 'scenes':
+                                scene_except = j.get('except')
+                            if families.get(got[0], {}).get('arrivals'):  # a subject package's card: its slots are the
+                                sel, what, value = selection(j)           # subject, named to the world first (a beat on)
+                                pending.append((t + beat_s, dict(at=t + beat_s, kind='say', member=got[0], subject=sel,
+                                                                 atom=got[1], what=what, value=value, origin='voice',
+                                                                 words=ev['text'], role=who.t['role'])))
                                 continue
                             person_cmds.append({'member': got[0], 'atom': got[1], 'origin': 'voice', 'words': ev['text'],
                                                 'role': who.t['role']})
@@ -658,6 +691,16 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                         for f in monitors.check(acts[-1]):
                             findings.append(f)
                             feed.finding(f)
+                        if n == 'scenes' and rule == 'scene_set' and args and args[0] in DARK_MODES:
+                            # a mode with its lights off: the world says so on the home, less what the person left out,
+                            # to the members that take it (metis-runtime internal/host/home.go, the same)
+                            sel = {'home': True, 'except': selection({'except': scene_except})[0].get('except') or []}
+                            for n2 in names:
+                                if args[0] in (families.get(n2, {}).get('occurrences') or ()):
+                                    pending.append((t + beat_s, dict(at=t + beat_s, kind='say', member=n2, subject=sel,
+                                                                     atom='occurred(%s)' % args[0], origin='world', role='nina')))
+                            log.write(json.dumps({'occurred': {'what': args[0], 'subject': sel}, 'k': k}, sort_keys=True) + '\n')
+                            scene_except = None
                         if rule not in rules:
                             continue
                         family, cmd, spec = rules[rule]
@@ -680,6 +723,9 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                                                   'left': do.get('Left') or []}, sort_keys=True) + '\n')
                             acts[-1]['orders'] = [o['handle'] for o in do.get('Orders') or []]   # the deed's essence:
                             acts[-1]['left'] = [[x['handle'], x['why']] for x in do.get('Left') or []]   # who, and who not
+                            for f in monitors.ordered(acts[-1]):   # a device the scene forbids, now that it is known
+                                findings.append(f)
+                                feed.finding(f)
                             mcp = adapter['mcp']
                             for o in do.get('Orders') or []:
                                 if o['act'] not in mcp['actions']:      # an order this contract's adapter cannot carry:

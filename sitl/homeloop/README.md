@@ -1,7 +1,7 @@
 # The home loop: a home from discovery, her rules naming no device
 
 **EXPERIMENT (nina-controller, 2026-12-12): nothing deployed.** The design is `methodology/HOME-MODEL.md`; this is
-its closed loop (§9), with no model in it. Her rules are one image for every home (70 ground events): the home is
+its closed loop (§9), with no model in it. Her rules are one image for every home (74 ground events; 70 before the two rules of a dark mode, HOME-MODEL.md §10 step 7): the home is
 the semantic world's, told to it by a provider, and the rules read one subject at a time.
 
 ```

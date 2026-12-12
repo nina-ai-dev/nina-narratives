@@ -55,8 +55,8 @@ carriers:
      reads: {member: comfort, high: {damp: humid}, fair: {damp: dry}}}
   - {quality: temperature, sphere: outside, map: "unit.outside", observed_by: "air (out_cold)",
      reads: {member: air, low: {outside: cold_out}, fair: {outside: mild_out}}}
-  - {quality: presence, sphere: here, map: "presence", observed_by: "lights (present)",
-     reads: {member: lights, high: {presence: someone}, low: {presence: nobody}}}
+  - {quality: presence, sphere: here, map: "presence", observed_by: "comfort (present)",
+     reads: {member: comfort, high: {presence: someone}, low: {presence: nobody}}}
 
 # A supply's stock: no member of her home reads a pantry; a provider's read tool does (the kitchen's Grocy). A plugin
 # names the tool and the list of its answer that holds what runs low (its ontology.yaml, stock: one entry a supply

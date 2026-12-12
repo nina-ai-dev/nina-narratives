@@ -11,7 +11,7 @@ import bridges  # noqa: E402
 import joint  # noqa: E402
 
 DEVICES = os.path.join(HERE, '..', 'devices')
-LIGHTS = os.path.join(DEVICES, 'lights')
+LIGHTS = os.path.join(HERE, 'testdata', 'lights', 'lights')   # the retired lights, frozen (testdata/lights/README.md)
 ALL = sorted(d for d in os.listdir(DEVICES) if os.path.isfile(os.path.join(DEVICES, d, 'joint.yaml')))
 
 

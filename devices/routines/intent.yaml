@@ -41,9 +41,9 @@ guidance: |
   {"wait": minutes}; or a wait for a change, {"wait_on": key, "to": reading, "within": minutes}. Only what the
   person asked for. One thing once at a time is a timer or an alarm, not a routine.
 examples:
-  - ["every weekday at seven turn on the kitchen light", {"intent":"PROPOSE","name":"morning kitchen","at":"07:00","every":"weekdays","steps":"[{\"card\":\"home_lights\",\"intent\":\"ON\",\"room\":\"kitchen\"}]"}]
-  - ["when nobody has been in the living room for ten minutes, turn its light off", {"intent":"PROPOSE","name":"empty living room","on":"living_room.presence","to":"no","held":10,"steps":"[{\"card\":\"home_lights\",\"intent\":\"OFF\",\"room\":\"living room\"}]"}]
-  - ["half an hour before sunset turn on the hall light", {"intent":"PROPOSE","name":"dusk hall","at":"sunset","offset":-30,"steps":"[{\"card\":\"home_lights\",\"intent\":\"ON\",\"room\":\"hall\"}]"}]
+  - ["every weekday at seven turn on the kitchen light", {"intent":"PROPOSE","name":"morning kitchen","at":"07:00","every":"weekdays","steps":"[{\"card\":\"home_devices\",\"intent\":\"ON\",\"room\":\"kitchen\",\"kind\":\"light\"}]"}]
+  - ["when nobody has been in the living room for ten minutes, turn its light off", {"intent":"PROPOSE","name":"empty living room","on":"living_room.presence","to":"no","held":10,"steps":"[{\"card\":\"home_devices\",\"intent\":\"OFF\",\"room\":\"living room\",\"kind\":\"light\"}]"}]
+  - ["half an hour before sunset turn on the hall light", {"intent":"PROPOSE","name":"dusk hall","at":"sunset","offset":-30,"steps":"[{\"card\":\"home_devices\",\"intent\":\"ON\",\"room\":\"hall\",\"kind\":\"light\"}]"}]
   - ["yes, keep it", {"intent":"KEEP"}]
   - ["turn off the morning routine", {"intent":"OFF","name":"morning kitchen"}]
   - ["forget the morning routine", {"intent":"FORGET","name":"morning kitchen"}]

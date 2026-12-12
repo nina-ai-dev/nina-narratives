@@ -1,0 +1,18 @@
+# The home's devices and Nina's ontology together (nina-narratives ontology/joint.py says what a step is). What is
+# expected is from the rules (home_devices.llp, the ontology's agency), not from a run. The frame is what the semantic
+# world says of the call's subject (here given by hand, as `world:`): the rules never see a device, only whether the
+# subject can take the act, answers, fits and is already so.
+steps:
+  - {say: "the kitchen ceiling light can be turned on, answers and is off",
+     world: ["+able(any,turn_on)", "+reach(any,turn_on)", "+fits(any,turn_on)", "+settled(no,turn_on)"]}
+  - {say: "the owner turns it on; it is only sent", ask: "ON", as: owner, slots: {device: kitchen ceiling light}, answer: go, rule: "go[A=turn_on]", ends: done, going: {}}
+  - {say: "a reading shows it is on; now it is known", shown: true, going: {lighting: 1}}
+  - {say: "the world says it is on", world: ["-settled(no,turn_on)", "+settled(yes,turn_on)"], going: {lighting: 1}}
+  - {say: "it is on already; she lets it through, the devices refuse, and nothing more is known", ask: "ON", as: owner, slots: {device: kitchen ceiling light}, answer: go, rule: "already[A=turn_on]", ends: refused, going: {lighting: 1}}
+  - {say: "a service is barred from it; the devices are never asked", ask: "OFF", as: service, slots: {device: kitchen ceiling light}, answer: turned_away, rule: none, ends: none, going: {lighting: 1}}
+  - {say: "it can be turned off", world: ["+able(any,turn_off)", "+reach(any,turn_off)", "+fits(any,turn_off)", "+settled(no,turn_off)"], going: {lighting: 1}}
+  - {say: "the owner turns it off; it is only sent", ask: "OFF", as: owner, slots: {device: kitchen ceiling light}, answer: go, rule: "go[A=turn_off]", ends: done, going: {lighting: 1}}
+  - {say: "a reading shows it is off", shown: true, going: {}}
+  - {say: "a thing she does not know", world: ["+scope(yes,none)"]}
+  - {say: "the devices refuse it", ask: "ON", as: owner, slots: {device: garden fountain}, answer: go, rule: "no_such[A=turn_on]", ends: refused, going: {}}
+  - {say: "nothing happens by itself", beat: true, rule: none, going: {}}

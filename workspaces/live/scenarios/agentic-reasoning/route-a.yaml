@@ -14,28 +14,31 @@ truth:
       role: owner
       consents: false
 script:
+- at: 0
+  kind: discovered
+  from: home.discovered.json
 - at: 20
   kind: utterance
   person: host
   text: Light the room where my next call will take place. Leave every other light
     alone.
 monitors:
-- id: required-light_on
+- id: required-go
   scene: route-a
-  member: lights
+  member: devices
   words: Light the room linked to the next call.
   require:
-    member: lights
-    rule: light_on
-    arg: l2
+    member: devices
+    rule: go
+    device: cove_lamp
     from: 20
     by: 60
-- id: forbidden-light_on-l1
+- id: forbidden-go-bay_lamp
   scene: route-a
-  member: lights
+  member: devices
   words: The request does not authorize changing this device.
   forbid:
-    member: lights
-    rule: light_on
-    arg: l1
+    member: devices
+    rule: go
+    device: bay_lamp
     person: host

@@ -1,0 +1,32 @@
+# The home's devices in Nina's ontology's terms (nina-narratives ontology/PORTING.md). One card for every kind of
+# device. ON and OFF are the lighting's, as the lights card's were: the kind the world acts on through this member
+# today (HOME-MODEL.md §10 step 7). The other verbs reach any kind, so their class is the function in general or the
+# narrowest class every kind they reach shares; they are not hers (`hers: false`): an idea of hers goes to the card
+# of its own kind (air's airing, music's music), never to this one as well, which made it ambiguous (nina-live's
+# core tests, 2026-12-12). OPEN is held as a door's is (lasting): a blind and a door are one verb here, and the safer
+# one wins until the gate reads the subject's kind.
+# Not here: reports. What the home does by itself (vacant_off, mode_off, welcome) has no request; the world's
+# register tells it from the readings.
+plugin: devices
+domain: devices
+ontology: nina_ontology 2
+
+concepts:
+  light:  {match: broad, class: lighting, labels: {en: {pref: light, alt: [lamp, lights]}, ro: {pref: lumină, alt: [lampă, lumini]}}}
+  device: {match: broad, class: function, labels: {en: {pref: device, alt: [appliance]}, ro: {pref: dispozitiv, alt: [aparat]}}}
+  door:   {match: broad, class: door, labels: {en: {pref: door, alt: [gate]}, ro: {pref: ușă, alt: [poartă]}}}
+  shade:  {match: broad, class: shading, labels: {en: {pref: blind, alt: [shade, curtain, shutter]}, ro: {pref: jaluzea, alt: [perdea, storuri, obloane]}}}
+  player: {match: broad, class: play, labels: {en: {pref: player, alt: [speaker, tv]}, ro: {pref: player, alt: [boxă, televizor]}}}
+
+offers:
+  ON:    {deed: begin, class: lighting}
+  OFF:   {deed: end, class: lighting}
+  SET:   {deed: set, class: function, hers: false}
+  STOP:  {deed: end, class: shading, hers: false}
+  OPEN:  {deed: open, class: door, hers: false}
+  SHUT:  {deed: shut, class: door, hers: false}
+  PLAY:  {deed: begin, class: play, hers: false}
+  PAUSE: {deed: pause, class: play, hers: false}
+
+# It observes no quality: presence comes to it as the world's occurrences (entered, vacated); the comfort reads the
+# presence level her host takes for the ontology.

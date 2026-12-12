@@ -13,7 +13,7 @@ edges:                           # asserted by the host for one beat, on the edg
 commands: {}
 receipts: {via: none}
 freshness: {feed_down: forget}   # the radar's "off" decays only while the feed is up (semantic-world DESIGN §4)
-consumers: [lights, comfort, scenes, attention, social]
+consumers: [comfort, scenes, attention, social]
 families:
   scenes:
     reads:

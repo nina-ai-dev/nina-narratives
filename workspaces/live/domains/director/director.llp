@@ -1,7 +1,7 @@
 % director — Nina's one director (the redesign's W4, notes/step3-cognition-live.md): the devices' cards and the
 % cognition's members under one planner, attention. A person's goal to a card arrives as its ask_<pkg> kind (the
 % runtime's intent route); the cognition's offers (reminder_offer, topic_offer) go to the planner; the receipt of an
-% utterance (uttered) to the commitments. Scene mode goes to the world, and the lighting scope goes to its card.
+% utterance (uttered) to the commitments. Scene mode goes to the world (its lights through the world: the member devices).
 catalog director 1.
 provenance text "the one director: the person's goals to the cards, the cognition's offers to attention" "2026-11-28".
 include "../director_domain.llp".
@@ -9,9 +9,9 @@ include "../capacity.llp".
 % level 1 of her ontology (ontology/): what there is, what does what to what, who may do what. Its rules run in the
 % director's act stage; its questions and readings come from the semantic world.
 include "../../../../ontology/ontology.llp".
-type kind {ask_lights ask_air ask_comfort ask_scenes ask_timers ask_agenda ask_music ask_habits ask_glow ask_temperament ask_escalate reminder_offer uttered topic_offer scene_light_scope apply_light_scope}.
+type kind {ask_devices ask_air ask_comfort ask_scenes ask_timers ask_agenda ask_music ask_habits ask_glow ask_temperament ask_escalate reminder_offer uttered topic_offer}.
 planner(attention).
-specialist(lights).
+specialist(devices).
 specialist(air).
 specialist(comfort).
 specialist(scenes).
@@ -28,9 +28,7 @@ specialist(social).
 specialist(curiosity).
 specialist(self_model).
 specialist(persona).
-handles(lights, ask_lights).
-handles(lights, apply_light_scope).
-rename(scene_light_scope, apply_light_scope, apply_light_scope).
+handles(devices, ask_devices).
 handles(air, ask_air).
 handles(comfort, ask_comfort).
 handles(scenes, ask_scenes).
@@ -47,7 +45,7 @@ handles(attention, topic_offer).
 #init fresh 1
 #init attention(attention) 1
 #init active(attention) 1
-#init inactive(lights) 1
+#init inactive(devices) 1
 #init inactive(air) 1
 #init inactive(comfort) 1
 #init inactive(scenes) 1
@@ -75,14 +73,12 @@ pred changed(domain) : dir.
 pred tick_s(domain) : dir.
 pred age_of(domain,age) : dir.
 stage act {
-  %% The lighting card takes the scene's scope.
-  forward_light_scope [dyn] : seen(scene_light_scope) -o forward(lights, apply_light_scope).
   %% The status of {D} changed on this boundary.
   status_reset [dyn] : changed(D) * age_of(D,A) -o age_of(D,a0).
   %% The status of {D} held for another boundary.
   status_age [dyn] : tick_s(D) * age_of(D,A) * $older(A,B) -o age_of(D,B).
 }
-#init age_of(lights,a0) 1
+#init age_of(devices,a0) 1
 #init age_of(air,a0) 1
 #init age_of(comfort,a0) 1
 #init age_of(scenes,a0) 1

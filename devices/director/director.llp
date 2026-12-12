@@ -1,18 +1,18 @@
 % director — Nina's director (nina-live, 2026-11-24): the catalog's lifted base (../director_domain.llp, a
-% byte-equal copy) and this home's instance. The scenes package is the planner: a scene's three wishes arrive as
-% kinds, and each goes to the one package that handles it. The packages run every tick whatever the director says:
-% its wake and sleep are its own bookkeeping (Nina serves all five cards).
+% byte-equal copy) and this home's instance. The scenes package is the planner: it concludes the home's mode into
+% the world, and the world brings a mode with its lights off to the home's devices (the member devices). The packages
+% run every tick whatever the director says: its wake and sleep are its own bookkeeping (Nina serves every card).
 catalog director 1.
-provenance text "the home's director: a scene's wishes to the lights and the air" "2026-11-24".
+provenance text "the home's director: the person's intents to the cards" "2026-12-12".
 include "../director_domain.llp".
 % level 1 of her ontology (../../ontology): what there is, what does what to what, who may do what. Its rules run
 % in the director's act stage; its questions and readings come from the semantic world.
 include "../../ontology/ontology.llp".
 
-type domain {lights air comfort scenes timers agenda music habits glow temperament escalate routines told}.
-type kind {ask_lights ask_air ask_comfort ask_scenes ask_timers ask_agenda ask_music ask_habits ask_glow ask_temperament ask_escalate ask_routines ask_told scene_light_scope apply_light_scope}.
+type domain {devices air comfort scenes timers agenda music habits glow temperament escalate routines told}.
+type kind {ask_devices ask_air ask_comfort ask_scenes ask_timers ask_agenda ask_music ask_habits ask_glow ask_temperament ask_escalate ask_routines ask_told}.
 
-specialist(lights).
+specialist(devices).
 specialist(air).
 specialist(comfort).
 specialist(timers).
@@ -27,9 +27,7 @@ specialist(told).
 planner(scenes).
 % the person's intents, one kind per card (iface/home.llp): the director wakes and forwards them; its
 % attention is then the card the person last spoke to.
-handles(lights, ask_lights).
-handles(lights, apply_light_scope).
-rename(scene_light_scope, apply_light_scope, apply_light_scope).
+handles(devices, ask_devices).
 handles(air, ask_air).
 handles(comfort, ask_comfort).
 handles(scenes, ask_scenes).
@@ -43,15 +41,11 @@ handles(escalate, ask_escalate).
 handles(routines, ask_routines).
 handles(told, ask_told).
 
-stage act {
-  %% The lighting card takes the scene's scope.
-  forward_light_scope [dyn] : seen(scene_light_scope) -o forward(lights, apply_light_scope).
-}
 
 #init active(scenes) 1
 #init attention(scenes) 1
 #init fresh 1
-#init inactive(lights) 1
+#init inactive(devices) 1
 #init inactive(air) 1
 #init inactive(comfort) 1
 #init inactive(timers) 1

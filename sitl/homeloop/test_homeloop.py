@@ -79,7 +79,7 @@ def test_the_image_is_one_for_every_home_and_names_none():
     r = subprocess.run([metisc(), '--wire', str(HERE / 'home_devices.llp')], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     events = sum(1 for line in r.stdout.splitlines() if line.startswith('E'))
-    assert events == 70 == image()['events']
+    assert events == 74 == image()['events']   # 70, and the two rules of a dark mode (step 7)
 
 
 @pytest.mark.parametrize('name', HOMES)
@@ -123,6 +123,8 @@ def test_the_subject_spec_is_the_programs():
     src = (HERE / 'home_devices.llp').read_text()
     assert spec['occurrences'] == re.search(r'^type home_event \{([^}]*)\}', src, re.M).group(1).split()
     assert sorted(spec['deeds']) == sorted(yaml.safe_load((HERE / 'domain.yaml').read_text())['commands'])
+    # her member (devices/devices) is the same package in her composition
+    assert sorted(spec['deeds']) == sorted(yaml.safe_load((HERE.parent.parent / 'devices/devices/domain.yaml').read_text())['commands'])
     for p in spec['arrivals'] + spec['outcomes']:
         assert re.search(r'^pred %s\(' % p, src, re.M), p
     card = yaml.safe_load((HERE / 'intent.yaml').read_text())

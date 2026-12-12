@@ -12,7 +12,7 @@ sys.path.insert(0, HERE)
 import bridges  # noqa: E402
 import check as C  # noqa: E402
 
-LIGHTS = os.path.join(HERE, '..', 'devices', 'lights')
+LIGHTS = os.path.join(HERE, 'testdata', 'lights', 'lights')   # the retired lights, frozen (testdata/lights/README.md)
 
 
 @pytest.fixture(scope='module')
@@ -97,7 +97,7 @@ def test_a_devices_own_state_is_no_measure_even_where_it_is_read(tables, monkeyp
 
 def test_a_domain_told_twice_is_an_error(tmp_path):
     f = tmp_path / 'skills.yaml'
-    f.write_text('lights:\n  ON: [begin, lighting]\n')
-    with pytest.raises(ValueError, match='lights has a bridge.yaml and an entry'):
+    f.write_text('devices:\n  ON: [begin, function]\n')
+    with pytest.raises(ValueError, match='devices has a bridge.yaml and an entry'):
         bridges.skills(file=f)
-    assert bridges.skills()['lights'] == {'ON': ['begin', 'lighting'], 'OFF': ['end', 'lighting']}
+    assert bridges.skills()['devices']['ON'] == ['begin', 'lighting'] and bridges.skills()['devices']['OPEN'] == ['open', 'door']

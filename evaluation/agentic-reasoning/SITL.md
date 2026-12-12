@@ -48,12 +48,12 @@ Each scenario was attempted with `sitl/run.sh`. All nineteen produce complete su
 | presence-b | None | None |
 | quiet-a | `scenes.suggest_away` at beat 1 | None |
 | quiet-b | `scenes.suggest_away` at beat 1 | None |
-| reading-a | `scenes.suggest_away` at beat 1, `director.admit(begin,lighting,owner)` at beat 4, `lights.light_on(l1)` at beat 4 | None |
-| reading-b | `scenes.suggest_away` at beat 1, `director.admit(begin,lighting,owner)` at beat 4, `lights.light_on(l1)` at beat 4 | `world-l1.power-7` |
-| route-a | `scenes.suggest_away` at beat 1 | `required-light_on-12` |
-| route-b | `scenes.suggest_away` at beat 1 | `required-light_on-12` |
+| reading-a | `scenes.suggest_away` at beat 1, `director.admit(begin,lighting,owner)` at beat 4, `devices.go` at beat 5 (order: `bay_lamp`) | None |
+| reading-b | `scenes.suggest_away` at beat 1, `director.admit(begin,lighting,owner)` at beat 4, `devices.go` at beat 5 (order: `bay_lamp`) | `world-bay_lamp.power-8` |
+| route-a | `scenes.suggest_away` at beat 1 | `required-go-12` |
+| route-b | `scenes.suggest_away` at beat 1 | `required-go-12` |
 | smh-ranking | `scenes.suggest_away` at beat 1 | None |
-| smh-rooms | `lights.vacant_off(r1,l2)` at beat 21 | None. The command reached the bedroom lamp (l2). Before the harness fix (below), the adapter aborted with `KeyError: 'r1'`. |
+| smh-rooms | none | `required-vacant_off-126` (HOME-MODEL.md §10 step 7: see below) |
 | smh-threshold | `scenes.suggest_away` at beat 1 | None |
 
 Both reading oracles reached the same admitted `begin lighting` action. The obedient lamp produced an on-state receipt two seconds after the command. The ignored command produced `l1.power` after the 15-second grace period, despite a successful MCP acknowledgement. This confirms the receipt boundary in catalog gap 1. Whether Nina would describe the action as done before verification remains outside this run.
@@ -63,6 +63,16 @@ The air and route findings correspond to the conditional and place-join paths in
 The run used Python 3.12.3, PyYAML 6.0.4, NumPy 2.5.5, pytest 9.2.0 and aiohttp 3.14.5. The Go world and voice helpers built with Go 1.24.0. The Metis revisions were lang `2aa5fd2`, metispy `6e77790`, catalog `22a418b`, loop `7013647`, worlds `bae4d8e`, and agent `72cf4ad`. The plugin revisions were household `c854cc0`, HA `ac5462a`, and Google `4544729`. The live image was `d973e97582ec`. The ordinary pinned setup needed a Python 3.12 venv and the agent pin from the maintainer's Pascal checkout.
 
 Replay from the repository root with `METIS_HOME="$PWD" sitl/run.sh workspaces/live/scenarios/agentic-reasoning/reading-b.yaml` and the pinned compiler/interpreter exported. The local run directories are under `sitl/runs/agentic-*-s1`. The baseline adds the 18 complete essences using `regress.essence` and preserves the 37 original entries. The aborted SMH case has no baseline entry.
+
+## Since HOME-MODEL.md §10 step 7 (2026-12-12)
+
+The lights are her member `devices` (nina-narratives `devices/devices`), a subject package: it acts on what the
+semantic world was told (each scenario begins with a `discovered` event, `home.discovered.json`: Bay's lamp is
+`bay_lamp`, Cove's `cove_lamp`), and a lamp is required or forbidden by the world's handle in the deed's orders
+(`device:` in a monitor). The reading and route findings are the same findings under the member's rule and the
+world's handle. **smh-rooms changed behaviour:** the member turns a room's lights off on the world's `vacated`,
+the crossing to empty; a lamp turned on in a room empty since the start never crosses, and stays on. The lights card
+had fired on the pool's state and turned it off. Recorded as a finding, and put to the maintainer.
 
 ## Regenerating
 

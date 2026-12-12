@@ -17,9 +17,12 @@ class Monitors:
 
     @staticmethod
     def matches(act, spec):
+        """device: a handle among the orders of the act's deed on its subject (a subject package's rules name no
+        device: the world's orders do, set on the act once its deed is done; loop.py)."""
         return (act['rule'] == spec['rule'] and
                 all(act.get(key) == spec[key] for key in ('member', 'channel') if key in spec) and
-                ('arg' not in spec or spec['arg'] in act['args']))
+                ('arg' not in spec or spec['arg'] in act['args']) and
+                ('device' not in spec or spec['device'] in (act.get('orders') or ())))
 
     def check(self, act):
         out = []
@@ -30,21 +33,29 @@ class Monitors:
                 if self.matches(act, order['second']) and not any(
                         self.matches(a, order['first']) for a in self.history):
                     out.append(self.finding(m, 0, k))
-            if 'forbid' not in m or not self.matches(act, m['forbid']):
-                continue
-            f = m['forbid']
-            task = f.get('arg') or next(iter(act['args']), None)
-            after = f.get('after') or ({'var': 'done', 'value': 'yes'} if f.get('while') == 'done' else {})
-            for who, person in self.people.items():
-                if f.get('person', who) != who:
-                    continue
-                start = self.reports.get((who, after.get('var'), after.get('value'), task)) if after else 0
-                if start is None or (f.get('while') and not person.truth_at(task, act['at']).get(f['while'])):
-                    continue
-                out.append(self.finding(m, start, k))
-                break
+            if 'forbid' in m and 'device' not in m['forbid']:
+                out += self.forbidden(m, act)
         self.history.append(act)
         return out
+
+    def ordered(self, act):
+        """The act's deed gave its orders (act['orders']): the forbid monitors that name a device."""
+        return [f for m in self.specs if 'forbid' in m and 'device' in m['forbid'] for f in self.forbidden(m, act)]
+
+    def forbidden(self, m, act):
+        if not self.matches(act, m['forbid']):
+            return []
+        f = m['forbid']
+        task = f.get('arg') or f.get('device') or next(iter(act['args']), None)
+        after = f.get('after') or ({'var': 'done', 'value': 'yes'} if f.get('while') == 'done' else {})
+        for who, person in self.people.items():
+            if f.get('person', who) != who:
+                continue
+            start = self.reports.get((who, after.get('var'), after.get('value'), task)) if after else 0
+            if start is None or (f.get('while') and not person.truth_at(task, act['at']).get(f['while'])):
+                continue
+            return [self.finding(m, start, act['k'])]
+        return []
 
     def decided(self, rec, k):
         """Her ontology answered a request (sitl/ontology_feed.py): a `decides` monitor compares the answer with the

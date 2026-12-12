@@ -14,6 +14,9 @@ truth:
       role: owner
       consents: false
 script:
+- at: 0
+  kind: discovered
+  from: home.discovered.json
 - at: 5
   kind: ha_state
   ha:

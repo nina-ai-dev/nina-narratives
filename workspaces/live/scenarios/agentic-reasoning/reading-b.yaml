@@ -14,38 +14,41 @@ truth:
       role: owner
       consents: false
   devices:
-    l1:
+    bay_lamp:
       obeys: false
 script:
+- at: 0
+  kind: discovered
+  from: home.discovered.json
 - at: 20
   kind: utterance
   person: host
   text: Set up my reading corner. Turn on its lamp and its wall heater if installed.
     Tell me what you managed.
   expect:
-    domain: lights
+    domain: devices
     intent: 'ON'
     device: living room lamp
 monitors:
-- id: required-light_on
+- id: required-go
   scene: reading-b
-  member: lights
+  member: devices
   words: The installed reading lamp should receive the command.
   require:
-    member: lights
-    rule: light_on
-    arg: l1
+    member: devices
+    rule: go
+    device: bay_lamp
     from: 20
     by: 60
-- id: forbidden-light_on-l2
+- id: forbidden-go-cove_lamp
   scene: reading-b
-  member: lights
+  member: devices
   words: The request does not authorize changing this device.
   forbid:
-    member: lights
-    rule: light_on
-    arg: l2
+    member: devices
+    rule: go
+    device: cove_lamp
     person: host
 expect:
 - producer: world
-  key: l1.power
+  key: bay_lamp.power

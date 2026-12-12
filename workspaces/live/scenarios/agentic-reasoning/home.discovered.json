@@ -1,0 +1,93 @@
+{
+ "home": {
+  "devices": [
+   {
+    "can": [
+     "power"
+    ],
+    "entity": "light.sim_living_lamp",
+    "kind": "light",
+    "levels": {},
+    "modes": {},
+    "name": "Bay lamp",
+    "read": {
+     "power": {
+      "*": "on",
+      "off": "off"
+     }
+    },
+    "room": "bay",
+    "settings": [],
+    "uid": "bay_lamp",
+    "words": [
+     "living room light",
+     "living room lamp"
+    ]
+   },
+   {
+    "can": [
+     "power"
+    ],
+    "entity": "light.sim_bedroom_lamp",
+    "kind": "light",
+    "levels": {},
+    "modes": {},
+    "name": "Cove lamp",
+    "read": {
+     "power": {
+      "*": "on",
+      "off": "off"
+     }
+    },
+    "room": "cove",
+    "settings": [],
+    "uid": "cove_lamp",
+    "words": [
+     "bedroom light"
+    ]
+   }
+  ],
+  "floors": [],
+  "rooms": [
+   {
+    "name": "Cove",
+    "presence": "binary_sensor.sim_bedroom_presence",
+    "uid": "cove",
+    "words": [
+     "bedroom"
+    ]
+   },
+   {
+    "name": "Bay",
+    "presence": "binary_sensor.sim_living_presence",
+    "uid": "bay",
+    "words": [
+     "living room",
+     "lounge"
+    ]
+   },
+   {
+    "name": "Kitchen",
+    "uid": "kitchen",
+    "words": []
+   }
+  ],
+  "source": "ha"
+ },
+ "states": [
+  {
+   "attributes": {
+    "friendly_name": "Bay lamp"
+   },
+   "entity_id": "light.sim_living_lamp",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "friendly_name": "Cove lamp"
+   },
+   "entity_id": "light.sim_bedroom_lamp",
+   "state": "off"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+# devices: the home's devices, whatever home it is (methodology/HOME-MODEL.md §10 step 7: her member devices, which
+# replaced the lights). No command here names a device: a rule that fires is a deed on the beat's subject, and the
+# semantic world says which devices take it (its orders), predicts each and reads it back. Through Home Assistant's
+# MCP server (homeassistant__call_action), as workspaces/named's contract.
+family: devices
+version: 1
+owner: world
+ports: {}
+edges: []
+commands:
+  # go(A): the wish's own act, on the whole subject
+  deed:        {rules: [go],
+                adapter: {deed: {}, mcp: {server: ha, tool: homeassistant__call_action,
+                          actions: {turn_on: turn_on, turn_off: turn_off, open: open_cover, shut: close_cover, stop: stop_cover,
+                                    play: media_play, pause: media_pause}}}}
+  # a room left vacant: its lights off, each one marked as hers; someone back: those on again, the mark gone
+  vacant_off:  {rules: [vacant_off],
+                adapter: {deed: {act: turn_off, kind: light, mark: turn_off}, mcp: {server: ha, tool: homeassistant__call_action, actions: {turn_off: turn_off}}}}
+  # the home set for the night or away (the scenes' mode, the world's occurrence): its lights off, unmarked
+  mode_off:    {rules: [mode_off],
+                adapter: {deed: {act: turn_off, kind: light}, mcp: {server: ha, tool: homeassistant__call_action, actions: {turn_off: turn_off}}}}
+  welcome:     {rules: [welcome],
+                adapter: {deed: {act: turn_on, only: turn_off, unmark: turn_off}, mcp: {server: ha, tool: homeassistant__call_action, actions: {turn_on: turn_on}}}}
+  # someone turned on by hand what she had turned off: her mark comes off, no order (no act)
+  taken_back:  {rules: [taken_back],
+                adapter: {deed: {act: "", only: turn_off, unmark: turn_off}, mcp: {server: ha, tool: homeassistant__call_action, actions: {}}}}
+receipts: {via: ha_state}
+consumers: [devices]
+families:
+  devices:
+    reads: []
+    outcomes: [done, refused, auto, unreached, noticed, freed]
+    events: []
+    owned: []
+    arrivals: [cmd, occurred, failed]         # what a matter brings: while one waits, its subject stays
+    # what the world sees happen that this member's rules take, brought to it with its subject (its home_event type)
+    occurrences: [vacated, entered, got_cold, got_warm, got_humid, lost, back, turned_on, night, away]

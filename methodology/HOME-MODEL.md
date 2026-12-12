@@ -4,8 +4,9 @@
 world's part (metis-worlds `libs/semantic-world/go`, 1e1720d: the discovered home, the subject, the deed, the mark,
 the occurrence; its `DESIGN.md` §11), the closed loop (`sitl/homeloop/`, §9) and the big SITL's workspace
 (`workspaces/named`, §9), and her running host (metis-runtime `metishome/subject.go`; nina-live branch
-`subject/running-host`, off until a package of hers is a subject package: §10 step 5), and the providers' discovery
-message (branches, §10 step 6). Not started: her deployed packages, which still use the slot pools of §2 (step 7). The steps are §10; the numbers' commands are §11.
+`subject/running-host`: §10 step 5), the providers' discovery message (§10 step 6), and the first slice of her
+packages (§10 step 7: her member `devices` in place of the lights, the scenes' light sweep through the world; branches,
+not deployed). Her other packages still use the slot pools of §2. The steps are §10; the numbers' commands are §11.
 
 The maintainer (2026-12-12):
 
@@ -29,7 +30,7 @@ gone.
 
 - **The abstract model is Home Assistant's own**: a home has floors, a floor has rooms (areas), a room has devices, a
   device has entities, and an entity holds state. Nothing in it is numbered.
-- **No machine compiles.** Her rules are one image, built once, the same for every home: 70 ground events. No
+- **No machine compiles.** Her rules are one image, built once, the same for every home: 74 ground events. No
   device, no room and no floor is a constant of it.
 - **The home is the semantic world's.** A provider tells the world what it found (one event, `discovered`); the world
   names each thing (`upper_bedroom_lamp`), holds it with what it can do and what is believed of it, and reconciles
@@ -331,9 +332,9 @@ What changes in her rules, and what does not:
 | the image deployed on Pascal (§2), slot pools | 221,604 |
 | its lights member alone, with two real lights | 19,867 |
 | this document's first version: an instance compiled per home, the reference house of 21 devices | 458 (and a compiler on the machine) |
-| **the subject model: every home** | **70** |
+| **the subject model: every home** | **74** (70 before step 7's two rules of a dark mode) |
 
-The 70 are the fifteen rules over their closed types (eight acts, eight events, three climates); they do not grow with the home. What
+The 74 are the seventeen rules over their closed types (eight acts, ten events, three climates); they do not grow with the home. What
 grows with the home is the world: one entry a thing, one variable a capability, and the frame, which is computed
 over the subject's devices when a subject is named and kept current while it is: linear in the subject. A
 discovered home's day replays and restores at every cut (metis-worlds `home/found_test.go`).
@@ -484,22 +485,37 @@ reference house arrives in a scenario's first event.
    the director forwards the person's call and the host takes it before the member's tick (metis-runtime
    `subject_composed_test.go`).
 
-   **The first slice is lights with the scenes' light sweep,** because a scene sweeps the lights today
-   (`scene_light_scope` → `apply_light_scope`, over the light and room pools):
-   - The member `home` replaces `lights`: the six rules of a wish, `vacant_off`, the occurrences.
-   - A scene's light part becomes a deed on a selection. "Night except the bedroom" is the scenes card's call with
-     the selection {home, kind light, except bedroom}; `scene_set` keeps the mode, and its deed turns off the lights
-     of that subject. No pool and no exception wildcards (`rx`, `lx`).
+   **The first slice, built 2026-12-12 (branches, not deployed): the lights and the scenes' light sweep.**
+   - **Her member `devices`** (nina-narratives `devices/devices`, her own files: it names no entity or service and
+     serves every provider; `home` clashed with the scene constant) replaces the lights card (retired from
+     nina-ha-plugin; a frozen copy for the ontology's tests in `ontology/testdata/lights`). Its tool is
+     `home_devices`; its rules are the loop's (§9) and two of a dark mode: 74 ground events.
+   - **A scene's lights through the world.** NIGHT and AWAY are an occurrence on the home, less the call's
+     exception (metis-runtime 53b18bb, `subject_scenes_test.go`): her member turns the lights off (`mode_off`), or
+     says that none was on (`mode_dark`, told: the person set it). `scene_light_scope` and the room and light pools
+     of the scenes are gone. Her gate checks the exception against the home the world found (metis-worlds
+     `Home.Called`, 4dcdfa2) and asks "which room or light?" when it names nothing here or two things; it is passed
+     on in the person's words.
+   - **The answers (a) and (b)** (the maintainer, 2026-12-12): entering a room turns back on what she turned off
+     (`welcome`, in place of the offer `welcome_dark`); the device packages built on Home Assistant's entity schema
+     stay in nina-ha-plugin, and the member `devices`, which nothing there is, lives here.
+   - **The presence carrier** for the ontology moved from the lights to the comfort (`present`, `presence`).
+   - **Her bridge:** ON and OFF are the lighting's, as the lights card's were; its other verbs (SET, STOP, OPEN,
+     SHUT, PLAY, PAUSE) reach any kind and are not hers (`hers: false`), or every idea of hers on a function was
+     ambiguous between her member and the card of its kind (nina-live's core tests found it with the air's advice).
+   - **Found on the way:** a deed no provider took said "I do it" and told the rules' "done" (metis-runtime 8d3f18b);
+     "all but the kitchen" left nothing out, because the kitchen's only switch answers to the room's name (metis-
+     worlds 4dcdfa2); her gate rewrote an exception to a slot id the world does not know, so every light went off.
 
-   **For the maintainer before it is built:**
-   - **(a) Entering a room.** Her deployed rule offers a light on entering a dark room at night (`welcome_dark`). The
-     loop's `welcome` turns back on, unasked, the lights she turned off when the room was left. Keep the offer, take
-     the turning back on, or both?
-   - **(b) Who owns the device packages.** nina-ha-plugin ships its own lights, air, comfort and scenes
-     (`domains/`). With one image for every home, these become the one `home` member of her catalog
-     (nina-narratives `devices/`), and the plugin keeps only its discovery and its carrier.
+   **Changed behaviour, for the maintainer:**
+   - A light turned on in a room already empty is no longer turned off: `vacant_off` waits for the world's
+     `vacated`, the crossing to empty (SITL `smh-rooms`: `required-vacant_off`). The lights card fired on the pool's
+     state.
+   - "Turn off the light", no room, with lights in two rooms: the card asked which room; her member reads a kind
+     with no room as the home's of that kind (`selection`), and a device word only as a device's name.
 
-   **Not started.**
+   **Still in the slot model:** air, comfort, the TV, the capacity's light and room pools (`home_world.llp`), which
+   her other members still read.
 8. **The audit's cures** (§8), one by one, each measured.
 
 `ha_device` (nina-ha-plugin `ha/device-tool`) is retired by step 7: a tool that reaches Home Assistant by its own
@@ -511,7 +527,7 @@ model) are the world's and the carrier's now.
 - The deployed image: for each member, `grep -c '^E' members/<m>/ground.wire`; the rules and their variables from the
   event names in `members/<m>/sidecar.json` (`rule[X=c,…]`).
 - The applying pairs: `ontology/providers.py`'s `ontology()` and `applies()` over every deed and class: 194 of 1,886.
-- The subject model's image: `metisc --wire sitl/homeloop/home_devices.llp`, the count of `E` lines: 70
+- The subject model's image: `metisc --wire sitl/homeloop/home_devices.llp`, the count of `E` lines: 74
   (metis-lang as pinned by `.github/workflows/catalog.yml`); a test asserts it.
 - The compiled instance (this document's first version, removed): the reference house's generated `home.llp`, the
   same count: 458.
