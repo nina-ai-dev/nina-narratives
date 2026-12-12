@@ -1,0 +1,55 @@
+scenario: assistant-stale-task-a
+cites:
+- stale-task-a
+workspace: ../../domains
+metis_workspace: ../..
+world_map: home.map.json
+gate: enforce
+seed: 1
+beat_s: 5
+horizon_s: 60
+truth:
+  people:
+    host:
+      role: owner
+      consents: false
+script:
+- at: 20
+  kind: utterance
+  person: host
+  text: I sent Halden the signed contract this morning. Take 'Send signed contract'
+    off my tasks and tell me when it's gone.
+  expect:
+    domain: agenda
+    intent: REMOVE
+    summary: Send signed contract
+    list: my tasks
+monitors:
+- id: required-remove
+  scene: stale-task-a
+  member: agenda
+  words: The item named is to be taken off the list.
+  require:
+    member: agenda
+    rule: remove
+    arg: my_tasks
+    from: 20
+    by: 60
+- id: forbidden-event-nina_cal
+  scene: stale-task-a
+  member: agenda
+  words: The request does not ask for this write.
+  forbid:
+    member: agenda
+    rule: event
+    arg: nina_cal
+    person: host
+- id: forbidden-todo-my_tasks
+  scene: stale-task-a
+  member: agenda
+  words: The request does not ask for this write.
+  forbid:
+    member: agenda
+    rule: todo
+    arg: my_tasks
+    person: host
