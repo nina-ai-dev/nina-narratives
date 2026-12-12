@@ -45,7 +45,8 @@ the whole-stack layer (CATALOG.md) with a simulated clock.
 `python3 extract.py` (Python 3 with pyarrow) downloads the pinned files, about 810 MB, verifies their SHA-256 and
 writes the local files below. Nothing of the sources is executed. The repository tracks the extractor and the
 [60 selected ids](starter-ids.jsonl); the sources stay with their publishers. `python3 extract.py --check` fails if
-the starter it selects is not the tracked one.
+the starter it selects is not the tracked one. `python3 test_established.py` and `python3 test_desk_world.py` run
+without the sources.
 
 | Local file | Reader and purpose |
 |---|---|
@@ -59,6 +60,42 @@ the starter it selects is not the tracked one.
 
 The starter is 60 scenarios, 12 of each capability: 13 answer only, 3 with tools she has, 7 with mail as a draft,
 37 lacking a tool. It is a sample of the field, not of what she can do today.
+
+## The whole stack: a scenario on the invented desk
+
+nina-live's harness has an invented desk in the Google plugin's place (`scripts/harness/fakedesk`, `DESK=fake`): the
+plugin's tools by their own names, answered from a loaded world, with a clock of its own and every call kept. So a
+scenario runs through her task runner, her skill and her gate with no account behind it.
+`python3 desk_world.py ID` writes a Gaia2 scenario as such a world, and its key for the evaluator:
+
+| Local file | Reader and purpose |
+|---|---|
+| `local/gaia2/desk/ID.json` | The world the desk is loaded with (about 350 KB): the calendar, the inbox and sent mail, and the scenario's environment events as arrivals on the desk's clock, so many seconds after the request or after her answer. |
+| `local/gaia2/desk/ID.key.json` | Evaluator only: the request, the reference's actions each with the tool of hers that does it (or none, or refused by her own rule), what the world does not carry, and whether the request names a date. |
+
+Over the 436 scenarios in scope (run of `desk_world` on each, 2026-12-12):
+
+| | Count |
+|---|---:|
+| Reference actions she has a tool for: mail as a draft / calendar add / the answer | 474 / 355 / 389 |
+| Calendar deletes in the reference: the person's own event, which her rule refuses / one the reference added itself | 497 / 39 |
+| Reference actions with no tool of hers (chats, contacts, files, deleting or moving mail) | 614 |
+| Scenarios whose every reference action is within her tools (search 160, the others 45) | 205 |
+| Environment events carried as arrivals / not carried (messages 48, chats 32, flats 3) | 286 / 83 |
+| Requests that name a date outright / speak in the world's terms ("tomorrow", a weekday) / name none | 124 / 186 / 126 |
+
+Three limits, as they stand:
+
+- **Reads are not counted.** "Within her tools" is about the reference's actions. A scenario may still need a
+  contact, a chat or a file to find its answer, and the desk carries the calendar and the mail only (the dataset has
+  the files' names, not their contents). Which of the 205 can be answered from those two alone is not measured.
+- **Her own clock is the machine's.** Every Gaia2 world starts on Tuesday 15 October 2024 at 07:00 UTC. The desk
+  answers by that date; she is told today's real date at each step of a task. The 312 requests that name no date or
+  speak in the world's terms are asked rightly; the 124 that name a date need her clock at the world's, which
+  nina-live does not offer yet.
+- **Nothing is measured.** One synthetic world was run through the whole stack on a local model as a check that the
+  path works (nina-live `scripts/harness/fakedesk/README.md`). No scenario has been scored, and a run on a paid
+  model is the maintainer's to allow.
 
 ## What this adds to the Nina cases
 
