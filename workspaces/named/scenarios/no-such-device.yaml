@@ -1,0 +1,14 @@
+# The home by name: a device the home does not have, a wish a device cannot take. Each is refused by a rule of hers
+# (the standing member no_device; the static lacks), and nothing is called.
+scenario: named-no-such-device
+workspace: ../domains
+world_map: ../world/home.map.json
+world_contracts: ../world/contracts
+seed: 1
+beat_s: 5
+horizon_s: 90
+truth:
+  devices: {}
+script:
+  - {at: 20, kind: say, member: home, atom: "cmd_on(no_device)", words: "turn the attic light on"}
+  - {at: 40, kind: say, member: home, atom: "cmd_open(ground_kitchen_ceiling_light)", words: "open the kitchen ceiling light"}

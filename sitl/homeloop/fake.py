@@ -87,6 +87,8 @@ def _entity(e):
         state = str(e.get('value', '21'))
         if e.get('device_class'):
             a['device_class'] = e['device_class']
+    elif d == 'binary_sensor':
+        a['device_class'] = e.get('device_class', 'occupancy')
     if f:
         a['supported_features'] = f
     return e.get('state', state), a

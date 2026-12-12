@@ -36,6 +36,9 @@ class Projector:
         for l, d in lights.items():
             r['light_lit(%s)' % l], r['light_dark(%s)' % l] = d['Lit'], not d['Lit']
             r['light_ok(%s)' % l], r['light_missing(%s)' % l] = d['OK'], not d['OK']
+            # the same readings under the home-by-name's words (methodology/HOME-MODEL.md: a member reads only its own)
+            r['is_on(%s)' % l], r['is_off(%s)' % l] = d['Lit'], not d['Lit']
+            r['ok(%s)' % l], r['missing(%s)' % l] = d['OK'], not d['OK']
         vacant_s = self._th('vacant_after_s', [600])[0]
         presence = state.get('Presence') or {}
         for room in sorted(k for k in self.m['rooms'] if not k.startswith('_')):
@@ -50,6 +53,7 @@ class Projector:
                    else 'vacant' if now - self.empty_since[room] >= vacant_s else 'empty')
             for c in ('occupied', 'empty', 'vacant', 'unsensed'):
                 r['%s(%s)' % (c, room)] = c == cls
+            r['nobody(%s)' % room] = cls == 'vacant'
             if cls == 'occupied' and prev.get('cls_' + room) not in (None, 'occupied', 'unsensed'):
                 ev.append('entered(%s)' % room)
             prev['cls_' + room] = cls

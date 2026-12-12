@@ -13,13 +13,16 @@ config/device_registry/list, config/entity_registry/list, get_states):
 
 The home:
 
-    {floors: {name: {id, name, words}}, rooms: {name: {id, floor, name, words}},
+    {floors: {name: {id, name, words}}, rooms: {name: {id, floor, name, words, presence: entity | None}},
      devices: {name: {id, device_id, entity, room, kind, can, levels, modes, words, said}},
      settings: {name: {id, entity, device, domain, words, said}},
      unmodelled: [{entity, why}], findings: [text]}
 """
 import kinds as K
 import naming as N
+
+
+PRESENCE = ('occupancy', 'presence', 'motion')
 
 
 def _words(*texts):
@@ -49,7 +52,7 @@ def discover(reg):
         words = _words(a['name'], *(a.get('aliases') or []))
         if fl and storeyed:
             words += _words(home['floors'][fl]['name'] + ' ' + a['name'])
-        home['rooms'][n] = {'id': a['area_id'], 'floor': fl, 'name': a['name'], 'words': words}
+        home['rooms'][n] = {'id': a['area_id'], 'floor': fl, 'name': a['name'], 'words': words, 'presence': None}
 
     states = {s['entity_id']: s for s in reg.get('states') or []}
     devices = {d['id']: d for d in reg.get('devices') or [] if not d.get('disabled_by')}
@@ -87,6 +90,15 @@ def discover(reg):
             n = n[len(device_words):].strip() or None
         return n
 
+    def presence(e, area_id):
+        """A room's presence sensor (a binary sensor of the occupancy, presence or motion class in its area) is the
+        room's reading, not a device: the first one found."""
+        if domain(e) != 'binary_sensor' or attrs(e).get('device_class') not in PRESENCE or area_id not in room_of:
+            return False
+        room = home['rooms'][room_of[area_id]]
+        room['presence'] = room['presence'] or e['entity_id']
+        return True
+
     def add_device(e, said, area_id, device_id):
         k = kind(e)
         can, levels, modes = K.features(domain(e), attrs(e))
@@ -119,6 +131,8 @@ def discover(reg):
                 continue
             if first and e.get('entity_category') == 'config' and domain(e) in K.SETTING_DOMAINS:
                 add_setting(e, first, home['devices'][first]['said'], own_name(e, said) or domain(e))
+            elif presence(e, e.get('area_id') or d.get('area_id')):
+                pass
             else:
                 home['unmodelled'].append({'entity': e['entity_id'], 'why': 'no kind of mine for %s%s' % (
                     domain(e), (' (%s)' % e['entity_category']) if e.get('entity_category') else '')})
@@ -126,6 +140,8 @@ def discover(reg):
         if kind(e):
             add_device(e, e.get('name') or e.get('original_name') or attrs(e).get('friendly_name') or e['entity_id'],
                        e.get('area_id'), None)
+        elif presence(e, e.get('area_id')):
+            pass
         else:
             home['unmodelled'].append({'entity': e['entity_id'], 'why': 'no kind of mine for %s' % domain(e)})
 

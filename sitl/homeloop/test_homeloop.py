@@ -81,6 +81,8 @@ def test_the_house_by_name():
     assert d['device_light']['room'] == 'nowhere'
     assert h['settings']['ground_living_room_diffuser_intensity']['device'] == 'ground_living_room_diffuser'
     assert {u['entity'] for u in h['unmodelled']} == {'sensor.living_room_diffuser_oil_left', 'sensor.hall_thermometer'}
+    assert h['rooms']['ground_kitchen']['presence'] == 'binary_sensor.kitchen_presence'   # a room's reading, no device
+    assert h['rooms']['ground_garage']['presence'] is None
     assert 'halt' in d['ground_living_room_curtain']['can'] and 'halt' not in d['upper_bedroom_blinds']['can']
     assert 'living room light' in d['ground_living_room_light']['words']
     assert 'garage door' in d['ground_garage_door']['words']               # the room's only door
@@ -115,6 +117,17 @@ def test_the_closed_loop(name, tmp_path):
     wrong = ['%s: %s' % (r['case'], r['got']) for r in rows if not r['ok']]
     assert not wrong, '\n'.join(wrong)
     assert len(rows) >= {'house': 250, 'flat': 45, 'one_floor': 45, 'empty': 8}[name]
+
+
+def test_the_named_workspace_is_what_the_reference_house_generates():
+    """workspaces/named (the big SITL's: its instance, its maps) is generated; a stale copy is caught here."""
+    import workspace
+    for path, text in workspace.files().items():
+        assert path.read_text() == text, '%s is stale: python3 sitl/homeloop/workspace.py' % path
+    m = __import__('json').loads((workspace.WS / 'world/home.map.json').read_text())
+    assert 'ground_kitchen_ceiling_light' in m['lights'] and m['lights']['ground_kitchen_ceiling_light']['room'] == 'ground_kitchen'
+    assert not any(k in m['lights'] or k in m['rooms'] for k in ('l1', 'r1'))         # the world's map by name: no pool
+    assert m['radar']['ground_kitchen'] == 'binary_sensor.kitchen_presence'
 
 
 def test_the_cases_can_fail(tmp_path):

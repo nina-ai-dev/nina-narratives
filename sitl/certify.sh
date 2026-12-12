@@ -28,7 +28,7 @@ trap 'rm -rf "$W"' EXIT
 fail=0
 
 # 1. Rebuild each composition with the source root its manifests use.
-IMAGES="devices workspaces/live/domains workspaces/persona/domains workspaces/persona-kitchen/domains workspaces/home/domains workspaces/office/domains"
+IMAGES="devices workspaces/live/domains workspaces/persona/domains workspaces/persona-kitchen/domains workspaces/home/domains workspaces/office/domains workspaces/named/domains"
 : > "$W/images"
 for d in $IMAGES; do
   want=$(cat "$ROOT/$d/image.golden")

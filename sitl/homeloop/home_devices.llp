@@ -16,16 +16,17 @@ stages (serve).
 
 types (floor room device setting).
 % Home Assistant's own vocabularies, the same in every home: the entity's domain (and device class), what it can do
-type kind {light climate fan humidifier dehumidifier shade door water_heater player switch}.
+% (a composition's types are one namespace: `kind` is the director's, an `act` every package's own)
+type device_kind {light climate fan humidifier dehumidifier shade door water_heater player switch}.
 type capability {power level mode motion halt playback}.
-type act {on off set open shut stop play pause tune}.
+type home_act {on off set open shut stop play pause tune}.
 
 % the home, static: the instance's facts (they guard the grounding: a rule over a device and its room grounds once
 % per device)
 bwd on(room, floor).            % the room's floor (Home Assistant: the area's floor)
 bwd in(device, room).           % the device's room (the device's area, or its entity's own)
 bwd of(setting, device).        % a setting of the device (an entity of the config category)
-bwd is(device, kind).
+bwd is(device, device_kind).
 bwd can(device, capability).
 bwd lacks(device, capability).  % the complement, so that a wish the device cannot take is refused by a rule
 bwd absent(device).             % the standing member: a device named that this home does not have
@@ -53,8 +54,8 @@ pred cmd_play(device) : home.
 pred cmd_pause(device) : home.
 pred cmd_tune(setting) : home.               % a setting; the value is the payload
 
-pred done(act) : home.
-pred refused(act) : home.
+pred done(home_act) : home.
+pred refused(home_act) : home.
 pred auto_off(device) : home.
 pred failed(device) : home.      % the carrier's: Home Assistant refused the call, or did not answer
 pred unreached(device) : home.

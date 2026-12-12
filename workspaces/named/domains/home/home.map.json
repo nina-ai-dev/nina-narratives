@@ -1,0 +1,675 @@
+{
+ "devices": {
+  "bucatarie_de_vara_cuptor_light": {
+   "can": [
+    "power"
+   ],
+   "device_id": "dev0046",
+   "entity": "light.cuptor_light",
+   "id": "ent0047",
+   "kind": "light",
+   "levels": {},
+   "modes": {},
+   "room": "bucatarie_de_vara",
+   "said": "Cuptor light",
+   "words": [
+    "cuptor light",
+    "buc\u0103t\u0103rie de var\u0103 light"
+   ]
+  },
+  "device_light": {
+   "can": [
+    "power"
+   ],
+   "device_id": "dev0048",
+   "entity": "light.light",
+   "id": "ent0049",
+   "kind": "light",
+   "levels": {},
+   "modes": {},
+   "room": "nowhere",
+   "said": "Light",
+   "words": [
+    "light"
+   ]
+  },
+  "ground_garage_door": {
+   "can": [
+    "motion"
+   ],
+   "device_id": "dev0032",
+   "entity": "cover.garage",
+   "id": "ent0033",
+   "kind": "door",
+   "levels": {},
+   "modes": {},
+   "room": "ground_garage",
+   "said": "Garage",
+   "words": [
+    "garage",
+    "garage door"
+   ]
+  },
+  "ground_hall_porch_socket": {
+   "can": [
+    "power"
+   ],
+   "device_id": null,
+   "entity": "switch.porch_socket",
+   "id": "ent0052",
+   "kind": "switch",
+   "levels": {},
+   "modes": {},
+   "room": "ground_hall",
+   "said": "Porch socket",
+   "words": [
+    "porch socket",
+    "hall switch"
+   ]
+  },
+  "ground_kitchen_ceiling_light": {
+   "can": [
+    "power",
+    "level"
+   ],
+   "device_id": "dev0026",
+   "entity": "light.kitchen_ceiling_light",
+   "id": "ent0027",
+   "kind": "light",
+   "levels": {
+    "brightness": {
+     "field": "brightness_pct",
+     "max": 100,
+     "min": 0,
+     "service": "light.turn_on"
+    }
+   },
+   "modes": {},
+   "room": "ground_kitchen",
+   "said": "Kitchen ceiling light",
+   "words": [
+    "kitchen ceiling light"
+   ]
+  },
+  "ground_kitchen_counter_light": {
+   "can": [
+    "power"
+   ],
+   "device_id": "dev0028",
+   "entity": "light.kitchen_counter_light",
+   "id": "ent0029",
+   "kind": "light",
+   "levels": {},
+   "modes": {},
+   "room": "ground_kitchen",
+   "said": "Kitchen counter light",
+   "words": [
+    "kitchen counter light"
+   ]
+  },
+  "ground_kitchen_water_heater": {
+   "can": [
+    "power",
+    "level",
+    "mode"
+   ],
+   "device_id": "dev0030",
+   "entity": "water_heater.kitchen_water_heater",
+   "id": "ent0031",
+   "kind": "water_heater",
+   "levels": {
+    "temperature": {
+     "field": "temperature",
+     "max": 75,
+     "min": 30,
+     "service": "water_heater.set_temperature"
+    }
+   },
+   "modes": {
+    "operation_mode": {
+     "field": "operation_mode",
+     "options": [
+      "eco",
+      "performance",
+      "off"
+     ],
+     "service": "water_heater.set_operation_mode"
+    }
+   },
+   "room": "ground_kitchen",
+   "said": "Kitchen water heater",
+   "words": [
+    "kitchen water heater"
+   ]
+  },
+  "ground_living_room_air_conditioner": {
+   "can": [
+    "power",
+    "level",
+    "mode"
+   ],
+   "device_id": "dev0010",
+   "entity": "climate.living_room_air_conditioner",
+   "id": "ent0011",
+   "kind": "climate",
+   "levels": {
+    "temperature": {
+     "field": "temperature",
+     "max": 30,
+     "min": 16,
+     "service": "climate.set_temperature"
+    }
+   },
+   "modes": {
+    "fan_mode": {
+     "field": "fan_mode",
+     "options": [
+      "low",
+      "medium",
+      "high"
+     ],
+     "service": "climate.set_fan_mode"
+    },
+    "hvac_mode": {
+     "field": "hvac_mode",
+     "options": [
+      "off",
+      "cool",
+      "heat",
+      "dry"
+     ],
+     "service": "climate.set_hvac_mode"
+    },
+    "swing_mode": {
+     "field": "swing_mode",
+     "options": [
+      "off",
+      "vertical"
+     ],
+     "service": "climate.set_swing_mode"
+    }
+   },
+   "room": "ground_living_room",
+   "said": "Living room air conditioner",
+   "words": [
+    "living room air conditioner"
+   ]
+  },
+  "ground_living_room_ceiling_fan": {
+   "can": [
+    "power",
+    "level",
+    "mode"
+   ],
+   "device_id": "dev0023",
+   "entity": "fan.ceiling_fan",
+   "id": "ent0024",
+   "kind": "fan",
+   "levels": {
+    "percentage": {
+     "field": "percentage",
+     "max": 100,
+     "min": 0,
+     "service": "fan.set_percentage"
+    }
+   },
+   "modes": {
+    "oscillating": {
+     "field": "oscillating",
+     "options": [
+      "True",
+      "False"
+     ],
+     "service": "fan.oscillate"
+    },
+    "preset_mode": {
+     "field": "preset_mode",
+     "options": [
+      "sleep",
+      "auto"
+     ],
+     "service": "fan.set_preset_mode"
+    }
+   },
+   "room": "ground_living_room",
+   "said": "Ceiling fan",
+   "words": [
+    "ceiling fan",
+    "living room fan"
+   ]
+  },
+  "ground_living_room_ceiling_fan_light": {
+   "can": [
+    "power",
+    "level"
+   ],
+   "device_id": "dev0023",
+   "entity": "light.ceiling_fan_light",
+   "id": "ent0025",
+   "kind": "light",
+   "levels": {
+    "brightness": {
+     "field": "brightness_pct",
+     "max": 100,
+     "min": 0,
+     "service": "light.turn_on"
+    }
+   },
+   "modes": {},
+   "room": "ground_living_room",
+   "said": "Ceiling fan Light",
+   "words": [
+    "ceiling fan light"
+   ]
+  },
+  "ground_living_room_curtain": {
+   "can": [
+    "level",
+    "motion",
+    "halt"
+   ],
+   "device_id": "dev0014",
+   "entity": "cover.living_room_curtain",
+   "id": "ent0015",
+   "kind": "shade",
+   "levels": {
+    "position": {
+     "field": "position",
+     "max": 100,
+     "min": 0,
+     "service": "cover.set_cover_position"
+    }
+   },
+   "modes": {},
+   "room": "ground_living_room",
+   "said": "Living room curtain",
+   "words": [
+    "living room curtain",
+    "living room shade"
+   ]
+  },
+  "ground_living_room_diffuser": {
+   "can": [
+    "power"
+   ],
+   "device_id": "dev0018",
+   "entity": "switch.living_room_diffuser",
+   "id": "ent0019",
+   "kind": "switch",
+   "levels": {},
+   "modes": {},
+   "room": "ground_living_room",
+   "said": "Living room diffuser",
+   "words": [
+    "living room diffuser",
+    "living room switch"
+   ]
+  },
+  "ground_living_room_heater": {
+   "can": [
+    "power",
+    "level",
+    "mode"
+   ],
+   "device_id": "dev0012",
+   "entity": "climate.living_room_heater",
+   "id": "ent0013",
+   "kind": "climate",
+   "levels": {
+    "temperature": {
+     "field": "temperature",
+     "max": 30,
+     "min": 5,
+     "service": "climate.set_temperature"
+    }
+   },
+   "modes": {
+    "hvac_mode": {
+     "field": "hvac_mode",
+     "options": [
+      "off",
+      "heat",
+      "auto"
+     ],
+     "service": "climate.set_hvac_mode"
+    }
+   },
+   "room": "ground_living_room",
+   "said": "Living room heater",
+   "words": [
+    "living room heater"
+   ]
+  },
+  "ground_living_room_light": {
+   "can": [
+    "power",
+    "level",
+    "mode"
+   ],
+   "device_id": "dev0008",
+   "entity": "light.living_room_light",
+   "id": "ent0009",
+   "kind": "light",
+   "levels": {
+    "brightness": {
+     "field": "brightness_pct",
+     "max": 100,
+     "min": 0,
+     "service": "light.turn_on"
+    }
+   },
+   "modes": {
+    "rgb_color": {
+     "field": "rgb_color",
+     "options": null,
+     "service": "light.turn_on"
+    }
+   },
+   "room": "ground_living_room",
+   "said": "Living room light",
+   "words": [
+    "living room light"
+   ]
+  },
+  "ground_living_room_media_player": {
+   "can": [
+    "power",
+    "level",
+    "mode",
+    "halt",
+    "playback"
+   ],
+   "device_id": "dev0016",
+   "entity": "media_player.living_room_media_player",
+   "id": "ent0017",
+   "kind": "player",
+   "levels": {
+    "volume_level": {
+     "field": "volume_level",
+     "max": 1,
+     "min": 0,
+     "service": "media_player.volume_set"
+    }
+   },
+   "modes": {
+    "source": {
+     "field": "source",
+     "options": [
+      "radio",
+      "tv"
+     ],
+     "service": "media_player.select_source"
+    }
+   },
+   "room": "ground_living_room",
+   "said": "Living room media player",
+   "words": [
+    "living room media player",
+    "living room player"
+   ]
+  },
+  "upper_2nd_bedroom_lampa": {
+   "can": [
+    "power"
+   ],
+   "device_id": "dev0044",
+   "entity": "light.lampa",
+   "id": "ent0045",
+   "kind": "light",
+   "levels": {},
+   "modes": {},
+   "room": "upper_2nd_bedroom",
+   "said": "Lamp\u0103",
+   "words": [
+    "lamp\u0103",
+    "2nd bedroom light"
+   ]
+  },
+  "upper_bedroom_blinds": {
+   "can": [
+    "motion"
+   ],
+   "device_id": "dev0042",
+   "entity": "cover.bedroom_blinds",
+   "id": "ent0043",
+   "kind": "shade",
+   "levels": {},
+   "modes": {},
+   "room": "upper_bedroom",
+   "said": "Bedroom blinds",
+   "words": [
+    "bedroom blinds",
+    "bedroom shade"
+   ]
+  },
+  "upper_bedroom_dehumidifier": {
+   "can": [
+    "power",
+    "level"
+   ],
+   "device_id": "dev0040",
+   "entity": "humidifier.bedroom_dehumidifier",
+   "id": "ent0041",
+   "kind": "dehumidifier",
+   "levels": {
+    "humidity": {
+     "field": "humidity",
+     "max": 100,
+     "min": 0,
+     "service": "humidifier.set_humidity"
+    }
+   },
+   "modes": {},
+   "room": "upper_bedroom",
+   "said": "Bedroom dehumidifier",
+   "words": [
+    "bedroom dehumidifier"
+   ]
+  },
+  "upper_bedroom_humidifier": {
+   "can": [
+    "power",
+    "level",
+    "mode"
+   ],
+   "device_id": "dev0038",
+   "entity": "humidifier.bedroom_humidifier",
+   "id": "ent0039",
+   "kind": "humidifier",
+   "levels": {
+    "humidity": {
+     "field": "humidity",
+     "max": 100,
+     "min": 0,
+     "service": "humidifier.set_humidity"
+    }
+   },
+   "modes": {
+    "mode": {
+     "field": "mode",
+     "options": [
+      "normal",
+      "sleep"
+     ],
+     "service": "humidifier.set_mode"
+    }
+   },
+   "room": "upper_bedroom",
+   "said": "Bedroom humidifier",
+   "words": [
+    "bedroom humidifier"
+   ]
+  },
+  "upper_bedroom_lamp": {
+   "can": [
+    "power",
+    "level"
+   ],
+   "device_id": "dev0034",
+   "entity": "light.bedroom_lamp",
+   "id": "ent0035",
+   "kind": "light",
+   "levels": {
+    "brightness": {
+     "field": "brightness_pct",
+     "max": 100,
+     "min": 0,
+     "service": "light.turn_on"
+    }
+   },
+   "modes": {},
+   "room": "upper_bedroom",
+   "said": "Bedroom lamp",
+   "words": [
+    "bedroom lamp"
+   ]
+  },
+  "upper_bedroom_lamp_2": {
+   "can": [
+    "power",
+    "level"
+   ],
+   "device_id": "dev0036",
+   "entity": "light.bedroom_lamp_2",
+   "id": "ent0037",
+   "kind": "light",
+   "levels": {
+    "brightness": {
+     "field": "brightness_pct",
+     "max": 100,
+     "min": 0,
+     "service": "light.turn_on"
+    }
+   },
+   "modes": {},
+   "room": "upper_bedroom",
+   "said": "Bedroom lamp",
+   "words": [
+    "bedroom lamp"
+   ]
+  }
+ },
+ "findings": [
+  "device Bedroom lamp and device Bedroom lamp come to the same name upper_bedroom_lamp: the second is upper_bedroom_lamp_2 (name one of them apart in Home Assistant)"
+ ],
+ "floors": {
+  "ground": {
+   "id": "ground",
+   "name": "Ground",
+   "words": [
+    "ground"
+   ]
+  },
+  "upper": {
+   "id": "upper",
+   "name": "Upper",
+   "words": [
+    "upper"
+   ]
+  }
+ },
+ "rooms": {
+  "bucatarie_de_vara": {
+   "floor": null,
+   "id": "area0007",
+   "name": "Buc\u0103t\u0103rie de var\u0103",
+   "presence": null,
+   "words": [
+    "buc\u0103t\u0103rie de var\u0103"
+   ]
+  },
+  "ground_garage": {
+   "floor": "ground",
+   "id": "area0003",
+   "name": "Garage",
+   "presence": null,
+   "words": [
+    "garage",
+    "ground garage"
+   ]
+  },
+  "ground_hall": {
+   "floor": "ground",
+   "id": "area0004",
+   "name": "Hall",
+   "presence": null,
+   "words": [
+    "hall",
+    "ground hall"
+   ]
+  },
+  "ground_kitchen": {
+   "floor": "ground",
+   "id": "area0002",
+   "name": "Kitchen",
+   "presence": "binary_sensor.kitchen_presence",
+   "words": [
+    "kitchen",
+    "ground kitchen"
+   ]
+  },
+  "ground_living_room": {
+   "floor": "ground",
+   "id": "area0001",
+   "name": "Living room",
+   "presence": "binary_sensor.living_room_presence",
+   "words": [
+    "living room",
+    "the lounge",
+    "ground living room"
+   ]
+  },
+  "upper_2nd_bedroom": {
+   "floor": "upper",
+   "id": "area0006",
+   "name": "2nd bedroom",
+   "presence": null,
+   "words": [
+    "2nd bedroom",
+    "upper 2nd bedroom"
+   ]
+  },
+  "upper_bedroom": {
+   "floor": "upper",
+   "id": "area0005",
+   "name": "Bedroom",
+   "presence": "binary_sensor.bedroom_presence",
+   "words": [
+    "bedroom",
+    "upper bedroom"
+   ]
+  }
+ },
+ "settings": {
+  "ground_living_room_diffuser_intensity": {
+   "device": "ground_living_room_diffuser",
+   "domain": "number",
+   "entity": "number.living_room_diffuser_intensity",
+   "id": "ent0020",
+   "said": "Living room diffuser Intensity",
+   "words": [
+    "living room diffuser intensity"
+   ]
+  },
+  "ground_living_room_diffuser_scent": {
+   "device": "ground_living_room_diffuser",
+   "domain": "select",
+   "entity": "select.living_room_diffuser_scent",
+   "id": "ent0021",
+   "said": "Living room diffuser Scent",
+   "words": [
+    "living room diffuser scent"
+   ]
+  }
+ },
+ "unmodelled": [
+  {
+   "entity": "sensor.living_room_diffuser_oil_left",
+   "why": "no kind of mine for sensor (diagnostic)"
+  },
+  {
+   "entity": "sensor.hall_thermometer",
+   "why": "no kind of mine for sensor"
+  }
+ ]
+}

@@ -77,25 +77,29 @@ Home Assistant's model (its developer documentation: `core/entities`, `core/inte
 | floor (floor registry) | a level of the building; an area has a `floor_id` | **floor** | abstract type `floor` |
 | area (area registry) | a room, with aliases | **room** | abstract type `room`; fact `on(room, floor)` |
 | device (device registry) | one appliance: identifiers, name, manufacturer, model, its area | **device** | abstract type `device`; fact `in(device, room)` |
-| entity that is the device's main feature (name `None`) | the appliance's state and its services | the device itself | facts `is(device, kind)`, `can(device, capability)` |
+| entity that is the device's main feature (name `None`) | the appliance's state and its services | the device itself | facts `is(device, device_kind)`, `can(device, capability)` |
 | entity that is a setting of the device (`EntityCategory.CONFIG`, a `number` or `select`) | one adjustable value | **setting** | abstract type `setting`; fact `of(setting, device)` |
-| entity domain + device class (`light`; `cover` + `garage`) | what the appliance is | **kind** | closed type `kind`, Home Assistant's vocabulary |
+| entity domain + device class (`light`; `cover` + `garage`) | what the appliance is | **kind** | closed type `device_kind`, Home Assistant's vocabulary |
 | supported features and the domain's services | what it can do | **capability** | closed type `capability` |
 | state and attributes (the state machine) | what is true now | readings | `pred`s over `device`, published by the world |
 | registry ids (`device.id`, an entity's `unique_id`) | identity that survives a rename | the binding | the home's map only: never in a rule |
 
 Three things are **closed** vocabularies, because Home Assistant publishes them and they are the same in every home:
-`kind`, `capability`, and what a reading can say. Four things are **abstract**, because only a home knows its own:
+`device_kind`, `capability`, and what a reading can say. Four things are **abstract**, because only a home knows its own:
 `floor`, `room`, `device`, `setting`.
 
 **kind** is the entity domain, refined by the device class where the domain has one. No kind is an appliance's trade
 name: an air purifier is a `fan` and an aroma diffuser is a `switch` with settings, because that is what Home
 Assistant says they are.
 
-    type kind {light climate fan humidifier dehumidifier shade door water_heater player switch}.
+    type device_kind {light climate fan humidifier dehumidifier shade door water_heater player switch}.
+
+(The type is `device_kind`, not `kind`: a composition's types are one namespace across its members, and `kind` is the
+director's, the kinds of atom it routes. `metisc build` refused the first name: I6.)
 
 A sensor is no device: it is a reading (of its device, or of its room), listed by discovery until readings by name
-are modelled. One Home Assistant device with several main features (a ceiling fan with its light) is as many of her
+are modelled. One reading is modelled already: a room's presence sensor (a binary sensor of the occupancy, presence
+or motion class in its area) is the room's own, the `nobody(room)` of the rules. One Home Assistant device with several main features (a ceiling fan with its light) is as many of her
 devices, the second named by its entity's own name (`…_ceiling_fan`, `…_ceiling_fan_light`); an entity with no device
 (a helper) is a device named by its own name.
 
@@ -162,10 +166,10 @@ leads back to its one Home Assistant device.
 
     catalog home_devices 1.
     types (floor room device setting).
-    type kind {light climate fan humidifier dehumidifier shade door water_heater player switch}.
+    type device_kind {light climate fan humidifier dehumidifier shade door water_heater player switch}.
     type capability {power level mode motion halt playback}.
     bwd on(room, floor).        bwd in(device, room).       bwd of(setting, device).
-    bwd is(device, kind).       bwd can(device, capability).   bwd lacks(device, capability).
+    bwd is(device, device_kind).  bwd can(device, capability).   bwd lacks(device, capability).
     bwd absent(device).         bwd unset(setting).           % the standing members: named, and not in this home
 
     pred is_on(device) : home.  pred is_off(device) : home.  pred ok(device) : home.  pred missing(device) : home.
@@ -200,7 +204,7 @@ What changes in the rules, and what does not:
 | today | becomes |
 |---|---|
 | `type light {l1 .. l16 lx la}` and three more pools | `types (floor room device setting)`, completed by the instance |
-| `$light_in(L, R)`, `$unit_in`, `$tv_in`, `has_unit`, `no_unit`: readings every beat | `in(D, R)`, `is(D, kind)`: static facts, guards |
+| `$light_in(L, R)`, `$unit_in`, `$tv_in`, `has_unit`, `no_unit`: readings every beat | `in(D, R)`, `is(D, K)`: static facts, guards |
 | one package's rules per appliance (`light_on`, the unit's, the TV's) | one rule family per capability, guarded by `can(D, …)`; a kind's own policy rules guarded by `is(D, kind)` |
 | `lx`, `la`, `ux`, `ua`, `tx`, `rx` | `no_device`, `no_room`; "which one?" settled by interpretation |
 | `#init light_swept(l1, home) 1` × 16 | generated with the instance, one line per device that has the latch |
@@ -296,19 +300,45 @@ A limited SITL that closes the loop through Home Assistant's MCP server and her 
   name → registry id → name, and the words of each name.
 - **Measures**: ground events and build time of the real lifted packages for each reference home.
 
+### In the big SITL (built and run, 2026-12-12)
+
+The same instance runs under this repository's own loop (`sitl/loop.py`: metis-agent's `Live` on a linked image, the
+semantic world of metis-worlds, the world contracts, the adapters, `sitl/regress.py`'s baseline), as the composition
+`workspaces/named`: one member, `home`, the reference house's instance, under a director of its own.
+
+- **The world's map is by name.** `sitl/homeloop/worldmap.py` writes the map the Go world takes (`home.Map`): its
+  rooms and lights are keyed `ground_kitchen`, `ground_kitchen_ceiling_light`. The world's keys were never bound to
+  a pool; only her rules' types were. No change to metis-worlds was needed for rooms, lights and presence.
+- **One contract**, `workspaces/named/world/contracts/home.yaml`: the family `home` reads `ok missing is_on is_off
+  nobody`, and its two commands carry `turn_on`, `turn_off` and `vacant_off` as Home Assistant's own
+  `homeassistant__call_action {action: "<domain>.turn_on", target: {entity_id}}`, the tool the closed loop used
+  against the running Home Assistant.
+- **Four scenarios**, in the baseline: a light on, on again (the rule says it is on, nothing is called) and off, by
+  name; a light that takes the call and does not move (the world, which predicted the light on by its name, raises
+  its own surprise after 15 s); a kitchen left vacant (its two lights off through the static `in`, the living
+  room's stays on); a device the home lacks and a wish a device cannot take (each refused by a rule, nothing
+  called).
+- **What it does not show.** The world tracks lights and presence; every other kind (a shade, a player, a climate
+  device, a setting) is in the map's `devices` for the carrier and has no state in the world: generic devices by
+  name in metis-worlds are step 3's remaining part. The person's words do not enter: the scenarios say the atom
+  (`cmd_on(ground_kitchen_ceiling_light)`); which name the words mean is interpretation's, with the words discovery
+  gives each name. Her ontology's gate is off in these scenarios.
+
 ## 10. Steps
 
 1. **This document.**
 2. **The closed loop** (§9), in `sitl/homeloop/`: the lifted domain, the instance generator, the naming, the three
    tools, the cases. Nothing deployed changes.
-3. **The world and the host** by name (metis-worlds `home`, metis-runtime's home host, nina-ha-plugin's discovery and
-   carrier): behind the closed loop's cases.
-4. **Her packages lifted** (lights, air, comfort, scenes, the fans of a scene's wish) and the new capability rules,
+3. **The big SITL** (§9, built and run): the named home as a composition under `sitl/loop.py`, the world's map by
+   name, lights and presence through the real semantic world, four scenarios in the baseline, its image certified.
+4. **The world and the host** by name for every kind (metis-worlds `home`: generic devices; metis-runtime's home
+   host; nina-ha-plugin's discovery and carrier): behind the closed loop's cases.
+5. **Her packages lifted** (lights, air, comfort, scenes, the fans of a scene's wish) and the new capability rules,
    through this repository's loop (`sitl/regress.py`, the real-Nina SITL); the slot pools and the wildcards retired.
-5. **The big SITL** and HomeBench's targeted subsets (`mine.py --vs`), then the deployment.
+   HomeBench's targeted subsets (`mine.py --vs`), then the deployment.
 6. **The audit's cures** (§8), one by one, each measured.
 
-`ha_device` (nina-ha-plugin `ha/device-tool`) is retired by step 4: a tool that reaches Home Assistant by its own
+`ha_device` (nina-ha-plugin `ha/device-tool`) is retired by step 5: a tool that reaches Home Assistant by its own
 names beside her rules is the wrong shape. Its checks (a refused service is no done; a kind by Home Assistant's own
 model) move into the carrier.
 

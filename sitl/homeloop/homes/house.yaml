@@ -43,3 +43,6 @@ devices:
   - {name: Hall thermometer, area: Hall, entities: [{domain: sensor, device_class: temperature}]}
 entities:
   - {domain: switch, name: Porch socket, area: Hall}
+  - {domain: binary_sensor, name: Living room presence, area: Living room, device_class: occupancy}
+  - {domain: binary_sensor, name: Kitchen presence, area: Kitchen, device_class: occupancy}
+  - {domain: binary_sensor, name: Bedroom presence, area: Bedroom, device_class: occupancy}

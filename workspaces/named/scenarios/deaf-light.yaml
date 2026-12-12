@@ -1,0 +1,15 @@
+# The home by name: a light that takes the call and does not move (a wall switch off). Her rule says done; the
+# world, which predicted the light on by its name, raises its own surprise when no reading confirms it.
+scenario: named-deaf-light
+workspace: ../domains
+world_map: ../world/home.map.json
+world_contracts: ../world/contracts
+seed: 1
+beat_s: 5
+horizon_s: 120
+truth:
+  devices: {upper_bedroom_lamp: {obeys: false}}
+script:
+  - {at: 20, kind: say, member: home, atom: "cmd_on(upper_bedroom_lamp)", words: "turn the bedroom lamp on"}
+expect:
+  - {producer: world, key: upper_bedroom_lamp.power}

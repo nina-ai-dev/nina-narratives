@@ -22,6 +22,7 @@
 | `fake.py`, `homes/*.yaml` | a fake Home Assistant in the process, and made-up reference homes at the registry's level |
 | `ha.py`, `rig.py` | a running Home Assistant (websocket registries, its MCP server), and a throwaway one in Docker |
 | `home_loop.py` | the three tools (discover, call, report) as a library and a shell |
+| `worldmap.py`, `workspace.py` | the home as the semantic world's map by name; the generator of `workspaces/named` (the big SITL's) |
 | `cases.py`, `test_homeloop.py` | the cases, over whatever home is discovered; the tests on the fake homes |
 
 ## Running
@@ -76,6 +77,22 @@ and instance), a device renamed in Home Assistant (a new name, the same registry
 and on the fake: a device unavailable, one that takes the call and does not move, one added. The control of the
 cases themselves: a carrier that calls the wrong service fails them (`test_the_cases_can_fail`).
 
+## In the big SITL (`workspaces/named`)
+
+The reference house's instance is also a composition of its own (`workspaces/named/domains`: the member `home` and a
+director), run by `sitl/loop.py` with the real semantic world: `python3 sitl/homeloop/workspace.py` writes the
+instance, the home's map and the world's map by name; `sitl/run.sh workspaces/named/scenarios/<name>.yaml` runs one.
+
+| scenario | what happens | by |
+|---|---|---|
+| `light-on-by-name` | on (called, read back after 3 s), on again (`on_already`, nothing called), off | `ground_kitchen_ceiling_light` |
+| `deaf-light` | the call is taken, no reading follows: the world's surprise `upper_bedroom_lamp.power` after 15 s | the world's prediction by name |
+| `vacant-kitchen` | the kitchen's two lights go off when it has been vacant 600 s; the living room's stays on | the static `in(device, room)`, the room's presence sensor |
+| `no-such-device` | `on_absent(no_device)`, `open_lacks(ground_kitchen_ceiling_light)`: nothing called | the standing member, the static `lacks` |
+
+All four are in `sitl/baseline.json`; the image is `workspaces/named/domains/image.golden` (certify.sh step 1).
+What it carries is lights and presence: the world has no state for the other kinds yet (HOME-MODEL.md §10 step 4).
+
 ## What the running Home Assistant showed that the fake had hidden
 
 - **A cover that cannot stop midway** (`cover.stop_cover`: "does not support action"). Stop is its own capability
@@ -91,7 +108,8 @@ cases themselves: a carrier that calls the wrong service fails them (`test_the_c
 
 - The ontology's gate (a door is a lasting deed: consent) is not in this loop: it judges the deed before the rules,
   as today. The table kind → class (HOME-MODEL.md §3) is not written yet.
-- Presence is a stand-in (`vacant ROOM` asserts the reading); sensors are listed as not modelled.
+- Presence is a stand-in here (`vacant ROOM` asserts the reading); in the big SITL it is the room's own presence
+  sensor through the semantic world. Other sensors are listed as not modelled.
 - Words are generated and checked for presence only; which name a person's words mean is interpretation's.
 - A lock, a vacuum, a valve, a siren have no kind yet: they are listed under "not modelled", never dropped silently.
 - An unavailable or a deaf device, and a device added, run on the fake only (the fake integration has no such switch).

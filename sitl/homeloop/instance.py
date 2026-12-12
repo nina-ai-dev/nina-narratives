@@ -24,11 +24,12 @@ def metisc():
     raise SystemExit('metisc is not found: set METISC')
 
 
-def text(home):
+def text(home, includes=()):
     """The instance's source. Each abstract type gets its standing members: a device named that the home lacks
-    (no_device), a setting likewise, the room of a device with no area (nowhere)."""
+    (no_device), a setting likewise, the room of a device with no area (nowhere). `includes`: what a composition
+    asks of its members (its capacity, its interface), by their paths from the instance."""
     out = ['% GENERATED from Home Assistant\'s registries by sitl/homeloop/instance.py: do not edit.',
-           'catalog home 1.', 'include "home_devices.llp".',
+           'catalog home 1.', 'include "home_devices.llp".', *('include "%s".' % i for i in includes),
            'type floor {%s}.' % ' '.join([*home['floors'], 'no_floor']),
            'type room {%s}.' % ' '.join([*home['rooms'], 'nowhere', 'no_room']),
            'type device {%s}.' % ' '.join([*home['devices'], 'no_device']),
@@ -46,12 +47,12 @@ def text(home):
     return '\n'.join(out) + '\n'
 
 
-def build(home, out):
+def build(home, out, includes=()):
     """Write the home's build directory (home.llp, the lifted source, home.map.json) and ground it with metisc:
     {dir, program, hash, events, seconds}."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    src = text(home)
+    src = text(home, includes)
     shutil.copyfile(LIFTED, out / LIFTED.name)
     (out / 'home.llp').write_text(src)
     h = hashlib.sha256(LIFTED.read_bytes() + src.encode()).hexdigest()[:12]

@@ -11,7 +11,7 @@ scenario's monitors read it. No member does.
 
 
 class HomeAssistantSim:
-    TOOLS = ('HassTurnOn', 'HassTurnOff', 'HassFanSetPresetMode')
+    TOOLS = ('HassTurnOn', 'HassTurnOff', 'HassFanSetPresetMode', 'homeassistant__call_action')
 
     def __init__(self, truth=None):
         self.truth = truth or {}
@@ -27,6 +27,17 @@ class HomeAssistantSim:
             self.calls.append((at, cid, tool, args, answer))
             return answer, []
         dev = self._device(role)
+        if tool == 'homeassistant__call_action':    # Home Assistant's own: {action, target: {entity_id}, data}
+            entity, service = args['target']['entity_id'], args['action'].split('.', 1)[1]
+            if service not in ('turn_on', 'turn_off'):
+                answer = {'isError': False, 'text': '{"error": "Action %s not found"}' % args['action']}
+                self.calls.append((at, cid, tool, args, answer))
+                return answer, []
+            answer = {'isError': False, 'text': '{"success": true}'}
+            self.calls.append((at, cid, tool, args, answer))
+            if not dev['obeys']:
+                return answer, []
+            return answer, [(at + float(dev['delay_s']), {'entity_id': entity, 'state': service[5:], 'attributes': {}})]
         names = args['name'] if isinstance(args['name'], list) else [args['name']]
         answer = {'isError': False, 'text': '%s %s' % (tool, ' '.join(names))}
         self.calls.append((at, cid, tool, args, answer))

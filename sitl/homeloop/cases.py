@@ -89,7 +89,9 @@ class Cases:
                 self.expect('%s set %s' % (n, what), r, 'done', 'set', 1, ([10, 20, 30], list(self.reading(n)['values'][what] or [])))
                 continue
             now = str(self.reading(n)['values'][what])
-            pick = next((o for o in md['options'] if o not in (now, 'off', 'False')), None)
+            # another option than now's (never the one that switches the device off: its power has its own cases)
+            off = ('off',) if what in ('hvac_mode', 'operation_mode') else ()
+            pick = next((o for o in md['options'] if o != now and o not in off), None)
             if pick is None:
                 continue
             r = L.call(n, 'set', what, pick)

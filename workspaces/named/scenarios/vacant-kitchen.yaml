@@ -1,0 +1,19 @@
+# The home by name: a room left vacant. Both kitchen lights and the living room's are on; someone leaves the
+# kitchen; when it has been vacant a while its two lights go off, by the static topology of the home's instance
+# (in(device, room)), and the living room's stays on: somebody is there.
+scenario: named-vacant-kitchen
+workspace: ../domains
+world_map: ../world/home.map.json
+world_contracts: ../world/contracts
+seed: 1
+beat_s: 30
+horizon_s: 1500
+truth:
+  devices: {}
+script:
+  - {at: 0, kind: ha_state, ha: {entity_id: binary_sensor.kitchen_presence, state: "on", attributes: {}}}
+  - {at: 0, kind: ha_state, ha: {entity_id: binary_sensor.living_room_presence, state: "on", attributes: {}}}
+  - {at: 30, kind: say, member: home, atom: "cmd_on(ground_kitchen_ceiling_light)", words: "kitchen ceiling light on"}
+  - {at: 60, kind: say, member: home, atom: "cmd_on(ground_kitchen_counter_light)", words: "and the counter light"}
+  - {at: 90, kind: say, member: home, atom: "cmd_on(ground_living_room_light)", words: "and the living room light"}
+  - {at: 300, kind: ha_state, ha: {entity_id: binary_sensor.kitchen_presence, state: "off", attributes: {}}}

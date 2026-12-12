@@ -1,0 +1,16 @@
+# The home by name (methodology/HOME-MODEL.md, EXPERIMENT): a light named for its floor, its room and what it is,
+# switched on and off at a word. Her rule decides, the world predicts, Home Assistant's own call_action carries it,
+# the reading confirms it. No pool binds anything: the name in the rule is the name in the world's map.
+scenario: named-light-on-by-name
+workspace: ../domains
+world_map: ../world/home.map.json
+world_contracts: ../world/contracts
+seed: 1
+beat_s: 5
+horizon_s: 120
+truth:
+  devices: {ground_kitchen_ceiling_light: {obeys: true, delay_s: 3}}
+script:
+  - {at: 20, kind: say, member: home, atom: "cmd_on(ground_kitchen_ceiling_light)", words: "turn the kitchen ceiling light on"}
+  - {at: 50, kind: say, member: home, atom: "cmd_on(ground_kitchen_ceiling_light)", words: "turn the kitchen ceiling light on"}
+  - {at: 80, kind: say, member: home, atom: "cmd_off(ground_kitchen_ceiling_light)", words: "and off again"}

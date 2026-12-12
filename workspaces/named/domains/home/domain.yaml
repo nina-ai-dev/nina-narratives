@@ -1,0 +1,9 @@
+# The home's devices by name: the reference house's instance (home.llp, GENERATED) of the lifted domain.
+display: the home's devices
+line: "the home's devices by name: on and off, a level, a mode, open and shut, play and pause, a setting"
+voice: line
+program: home.llp
+host: nina_world.host:home
+clock: {beats: 1, period: 1}
+commands: [turn_on, turn_off, set, open, shut, stop, play, play_idle, pause, tune, vacant_off]
+shared: {ask_home: in}
