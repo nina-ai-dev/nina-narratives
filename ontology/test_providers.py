@@ -53,6 +53,22 @@ def test_tied_and_each_way_of_being_untied():
         assert run(adapter) == [want.strip()], (want, run(adapter))
 
 
+def test_a_plugins_own_class_is_under_one_of_hers():
+    """classes: {NAME: PARENT}: a device kind of the plugin's own (a diffuser's scenting), a deed on it judged as on its
+    parent; never a name of hers again, never under a class she lacks, never a deed its parent does not take."""
+    by = {"class": "function", "by": "action", "deeds": {"on": {"deed": "begin", "class": "scenting"},
+                                                         "level": {"deed": "set", "class": "scenting"}}}
+    mine = dict(GOOD, classes={"scenting": "function"}, tools={"lamp_list": "read", "lamp_set": by})
+    assert run(mine) == []
+    assert run(dict(mine, classes={})) == ["tool lamp_set", "tool lamp_set"]                       # CONTROL: not declared
+    assert run(dict(mine, classes={"scenting": "fragrance"})) == ["class scenting", "tool lamp_set", "tool lamp_set"]
+    assert run(dict(mine, classes={"scenting": "function", "lighting": "function"})) == ["class lighting"]  # hers already
+    assert run(dict(mine, classes={"scenting": "function", "Bad Name": "function"})) == ["class Bad Name"]
+    opened = dict(by, deeds={"on": {"deed": "open", "class": "scenting"}})                         # open is not a function's
+    assert run(dict(mine, tools={"lamp_list": "read", "lamp_set": opened})) == ["tool lamp_set"]
+    assert run(dict(mine, entities={"diffuser": {"class": "scenting"}})) == []                     # an entity of it
+
+
 def test_a_host_tool_is_its_packages():
     """host: a tool her host calls (its package's readings and told), never a task's: only one its bridge names."""
     global MAN

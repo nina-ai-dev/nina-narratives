@@ -17,7 +17,7 @@ from pathlib import Path
 import voluptuous as vol
 
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
-from homeassistant.helpers import area_registry as ar, discovery, entity_registry as er
+from homeassistant.helpers import area_registry as ar, discovery, entity_registry as er, label_registry as lr
 from homeassistant.components.homeassistant.exposed_entities import async_expose_entity
 
 from .model import Device, spoken
@@ -95,9 +95,13 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
             batch = [e for _, q, e in made if q == p]
             if batch:
                 await data['platforms'][p].async_add_entities(batch)
+        labels = lr.async_get(hass)
         for area_id, _, e in made:
             if e.entity_id:
                 ents.async_update_entity(e.entity_id, area_id=area_id)
+                if (word := kinds.LABELS.get(e.d.kind)) is not None:
+                    label = labels.async_get_label_by_name(word) or labels.async_create(word)
+                    ents.async_update_entity(e.entity_id, labels={label.label_id})
                 async_expose_entity(hass, 'conversation', e.entity_id, True)
         data['entities'] = [e for _, _, e in made]
         data['home'] = home_id

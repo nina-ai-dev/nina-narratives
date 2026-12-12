@@ -7,6 +7,7 @@
 A plugin's adapter is ontology.yaml beside its plugin.yaml:
 
   ontology: nina_ontology
+  classes: {scenting: function}                       # its own kinds of device her ontology has no word for, each under one of hers
   entities: {device: {class: device}}                 # its own notions, each of a class
   tools:                                              # every tool of its module that is not Nina's own (nina_*)
     tuya_devices: read                                # changes nothing
@@ -119,6 +120,33 @@ def host_tools(plugin_dir, mod):
     return {(b.get(k) or {}).get("tool") for k in ("readings", "told")} - {None}
 
 
+def with_own_classes(o, classes):
+    """A plugin's own classes (classes: {NAME: PARENT}): the kinds of its own devices her ontology has no word for (the
+    user, 2026-12-12: "literally Home Assistant devices", the plugin's domain, not her ontology), each under one of
+    hers, so a deed on it is one on its parent wherever her rules are asked (nina-live app/adapter.go). A name of hers
+    is not taken again (no second name for one thing). -> (o with them, problems)."""
+    if not classes:
+        return o, []
+    if not isinstance(classes, dict):
+        return o, [("classes", "{NAME: PARENT}: %r" % (classes,))]
+    out, mine = [], {}
+    for c, parent in classes.items():
+        if c in o["classes"]:
+            out.append((c, "is a class of hers already: name its deeds on it, not a class of its own"))
+        elif not re.fullmatch(r"[a-z][a-z0-9_]*", str(c)):
+            out.append((c, "a name of lower-case letters, digits and _"))
+        elif parent not in o["classes"]:
+            out.append((c, "its parent %s is not in the ontology" % (parent,)))
+        else:
+            mine[c] = parent
+    if not mine:
+        return o, out
+    above = dict(o["above"])
+    for c, parent in mine.items():
+        above[c] = {parent} | o["above"].get(parent, set())
+    return dict(o, classes=o["classes"] | set(mine), above=above), out
+
+
 def check(plugin_dir, o):
     """-> (name, kind, problems): problems are (what, why) pairs; none: tied."""
     man = yaml.safe_load(open(os.path.join(plugin_dir, "plugin.yaml"))) or {}
@@ -138,6 +166,8 @@ def check(plugin_dir, o):
                         % (len(tools), "yes" if reads else "no", skills or "nothing")))
         return name, kind, out
     ad = yaml.safe_load(open(path)) or {}
+    o, why = with_own_classes(o, ad.get("classes"))
+    out += [("class " + str(c), w) for c, w in why]
     for e, v in (ad.get("entities") or {}).items():
         c = (v or {}).get("class")
         if c and c not in o["classes"]:

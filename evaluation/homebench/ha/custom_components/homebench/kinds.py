@@ -72,7 +72,13 @@ class HBClimate(HBEntity, ClimateEntity):
     def __init__(self, d):
         super().__init__(d)
         opts = d.options('mode')
-        self.modes = [m for m in opts if m in HVAC_OK] or (['heat'] if d.kind == 'heating' else ['cool'])
+        # what the device is, as Home Assistant tells it: an air conditioner can cool, a heater heats and cannot
+        # (nina-ha-plugin's ha_device tells cooling from heating by these modes)
+        self.modes = [m for m in opts if m in HVAC_OK]
+        if d.kind == 'heating':
+            self.modes = ['heat'] + [m for m in self.modes if m not in ('heat', 'cool', 'heat_cool')]
+        elif 'cool' not in self.modes:
+            self.modes = ['cool'] + self.modes
         self._attr_hvac_modes = [HVACMode.OFF] + [HVACMode(m) for m in self.modes]
         self.presets = [m for m in opts if m not in HVAC_OK]
         f = ClimateEntityFeature.TURN_ON | ClimateEntityFeature.TURN_OFF
@@ -418,6 +424,11 @@ class HBPack(HBEntity, ButtonEntity):
     async def async_press(self):
         self.d.state = 'empty'          # HomeBench's pack: the bag taken, the bin empty
         self.done()
+
+
+# The kinds Home Assistant has no domain or device class for are told by a label on their entities, as a household
+# marks them (nina-ha-plugin's ha_device: a purifier is a fan labelled so, an aroma diffuser a switch and numbers).
+LABELS = {'air_purifiers': 'air purifier', 'aromatherapy': 'aroma diffuser'}
 
 
 def entities(d: Device):
