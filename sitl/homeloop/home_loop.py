@@ -8,6 +8,9 @@ is about a subject the loop names to the world, and the rules read the world's f
     call NAME ACT …       a wish about one device or setting: the subject, the rules, the deed, the orders over MCP
     sweep SCOPE NAME ACT  the same wish about a room, a floor or the home (optionally only one kind)
     vacant ROOM / enter ROOM   the room's presence sensor; what the world sees happen and what her rules do about it
+    air ROOM TEMP [HUMIDITY]   the room's thermometer (and hygrometer) move there, a little every five minutes
+    hand NAME ACT         someone changes a device themselves (on off open shut play pause), not through her
+    away NAME / answers NAME   a device stops answering, and answers again (the fake only)
     report                each name's state as Home Assistant has it and as the world believes it
 
     python3 sitl/homeloop/home_loop.py --fake sitl/homeloop/homes/house.yaml            # the fake in the process
@@ -41,16 +44,21 @@ COMMANDS = MANIFEST['commands']
 # the rule that fires → the deed it is on the subject (go: the wish's own act, on all of it). A mark is an act: her
 # own deed on the thing (the lights she turned off herself)
 DEEDS = {'go': {}, 'vacant_off': {'act': 'turn_off', 'kind': 'light', 'mark': 'turn_off'},
-         'welcome': {'act': 'turn_on', 'only': 'turn_off', 'unmark': 'turn_off'}}
+         'welcome': {'act': 'turn_on', 'only': 'turn_off', 'unmark': 'turn_off'},
+         'taken_back': {'only': 'turn_off', 'unmark': 'turn_off'}}       # no act: only her mark comes off
 MEMBER = 'home'
 # the shell's words → the act
 ACTS = {'on': 'turn_on', 'off': 'turn_off', 'open': 'open', 'shut': 'shut', 'stop': 'stop', 'play': 'play',
         'pause': 'pause', 'set': 'set', 'tune': 'set'}
 ARRIVALS = ('cmd', 'occurred', 'failed')
-OUTCOMES = ('done', 'refused', 'auto', 'unreached')
+OUTCOMES = ('done', 'refused', 'auto', 'unreached', 'noticed', 'freed')
+# what the world sees happen that her rules take (the package's home_event type); the world says more
+TAKEN = re.search(r'^type home_event \{([^}]*)\}', PROGRAM.read_text(), re.M).group(1).split()
 FIRED = re.compile(r'^(\w+)(?:\[(.*)\])?$')
 GRACE = 15          # s the world gives a commanded device to obey (metis-worlds home.DefaultParams.Grace)
 VACANT = 600        # s of "nobody" for a room's presence to fall (home.DefaultParams.Vacate)
+BEAT = 300          # s between a room's readings as the loop moves its air
+STEP = {'temperature': 0.5, 'humidity': 2.0}    # how far a reading moves a beat (the world weighs a far one as noise)
 
 
 def metisc():
@@ -103,6 +111,7 @@ class Loop:
         self.says = sentences()
         self.home, self.things, self.names, self.state = None, {}, [], {}
         self.fed, self.occurred, self.surprises, self.receipts, self.sent = {}, [], [], {}, {}
+        self.passed = []            # what the world said happened that no rule of hers takes (turned_off, opened, …)
         self.watched = []           # the entities the world reads: the discovered things', the rooms' presence
 
     # ── the world ──
@@ -154,7 +163,7 @@ class Loop:
             home['floors'][by_uid['floor', f['uid']]['handle']] = f
         for r in p['home']['rooms']:
             home['rooms'][by_uid['room', r['uid']]['handle']] = r
-        self.watched = [r['presence'] for r in p['home']['rooms'] if r.get('presence')]
+        self.watched = [r[k] for r in p['home']['rooms'] for k in D.ROOM_READS if r.get(k)]
         for d in p['home']['devices']:
             n = by_uid['device', d['uid']]
             home['devices'][n['handle']] = {**d, **self.things[d['entity']], 'room': n.get('in')}
@@ -202,7 +211,7 @@ class Loop:
         while fired:
             rule, b = fired.pop(0)
             res['fired'].append(rule)
-            res['said'].append(self.says.get(rule, rule))
+            res['said'].append(re.sub(r'\{(\w+)\}', lambda m: b.get(m.group(1), m.group(0)).replace('_', ' '), self.says.get(rule, rule)))
             if rule not in COMMANDS:
                 continue
             deed = {'act': b.get('A', ''), **DEEDS.get(rule, {})}
@@ -229,6 +238,8 @@ class Loop:
         res['outcome'] = ('failed' if any(a.startswith('unreached(') for a in counts) else
                           'done' if any(a.startswith(('done(', 'auto(')) for a in counts) else
                           'refused' if any(a.startswith('refused(') for a in counts) else
+                          'told' if any(a.startswith('noticed(') for a in counts) else
+                          'freed' if any(a.startswith('freed(') for a in counts) else
                           'quiet' if res['fired'] else 'unanswered')     # quiet: a rule took it and had nothing to do
         res['why'] = next((a[:-1].split(',')[1] for a in counts if a.startswith('refused(')), None)
         for a in [a for a in counts if a.split('(')[0] in OUTCOMES + ARRIVALS]:
@@ -250,10 +261,12 @@ class Loop:
         setting, with `value`)."""
         if act not in ACTS:
             return {'name': name, 'act': act, 'outcome': 'invalid', 'fired': [], 'said': ['no act %s' % act], 'called': []}
+        self.notice()           # what happened before the wish is brought first
         return {'name': name, 'act': act, **self.matter({'device': name}, 'cmd(%s)' % ACTS[act], what, value)}
 
     def sweep(self, scope, name, act, kind=None, what=None, value=None, exc=()):
         """The same wish about a room, a floor or the home, optionally only its devices of one kind."""
+        self.notice()
         sel = {'home': True} if scope == 'home' else {scope: name}
         if kind:
             sel['kind'] = kind
@@ -262,23 +275,76 @@ class Loop:
         return {'name': name, 'act': act, **self.matter(sel, 'cmd(%s)' % ACTS[act], what, value)}
 
     # ── what the world sees happen ──
+    def notice(self):
+        """Each occurrence the world has said, brought to the rules as a person's words are: its subject named, the
+        arrival asserted. One no rule of hers takes is kept in `passed`."""
+        out = []
+        while self.occurred:
+            o = self.occurred.pop(0)
+            if o['what'] not in TAKEN:
+                self.passed.append(o)
+                continue
+            s = o['subject']
+            out.append({'name': s.get('room') or s.get('device'), 'act': o['what'], **self.matter(s, 'occurred(%s)' % o['what'])})
+        return out
+
+    def _until(self, beats, dt):
+        """Time passes, a beat at a time, until the world says something happened (or BEATS have passed)."""
+        self.sync()
+        for _ in range(beats):
+            if self.occurred:
+                break
+            self.sync(dt)
+        return self.notice()
+
     def presence(self, room, someone):
         """The room's presence sensor says so (the fake's state, or a running Home Assistant's state API); then time
         passes until the world has seen what it means. Each occurrence is brought to the rules with its subject."""
         e = (self.home['rooms'].get(room) or {}).get('presence')
         if not e:
             return [{'name': room, 'act': 'presence', 'outcome': 'invalid', 'fired': [], 'said': ['%s has no presence sensor' % room], 'called': []}]
+        self.notice()
         self.ha.set_state(e, 'on' if someone else 'off')
-        self.sync()
-        for _ in range(0 if someone else (2 * VACANT) // 60):
-            if self.occurred:
-                break
-            self.sync(60)
+        return self._until(0 if someone else (2 * VACANT) // 60, 60)
+
+    def air(self, room, temperature=None, humidity=None):
+        """The room's thermometer and hygrometer move to these, a step a beat (as air does), each beat read; what
+        the world says happened on the way is brought to the rules."""
+        r = self.home['rooms'].get(room) or {}
+        goal = {k: float(v) for k, v in (('temperature', temperature), ('humidity', humidity)) if v is not None}
+        if not goal or any(not r.get(k) for k in goal):
+            return [{'name': room, 'act': 'air', 'outcome': 'invalid', 'fired': [], 'said': ['%s has no such reading' % room], 'called': []}]
+        self.notice()
+        states = {s['entity_id']: s for s in self.ha.states()}
+        now = {k: float(states[r[k]]['state']) for k in goal}
         out = []
-        while self.occurred:
-            o = self.occurred.pop(0)
-            out.append({'name': o['subject'].get('room'), 'act': o['what'], **self.matter(o['subject'], 'occurred(%s)' % o['what'])})
-        return out
+        while now != goal:
+            for k in goal:
+                d = goal[k] - now[k]
+                now[k] = goal[k] if abs(d) <= STEP[k] else now[k] + STEP[k] * (1 if d > 0 else -1)
+                self.ha.set_state(r[k], '%g' % now[k])
+            self.sync(BEAT)
+            out += self.notice()
+        return out + self._until(2, BEAT)
+
+    def by_hand(self, name, act):
+        """Someone changes a device themselves: Home Assistant is called, not through her (the world sees only the
+        reading); then a beat."""
+        d = self.home['devices'].get(name)
+        if not d or act not in ACTS or act in ('set', 'tune'):
+            return [{'name': name, 'act': act, 'outcome': 'invalid', 'fired': [], 'said': ['no such device or act'], 'called': []}]
+        self.notice()
+        self.ha.call(K.service(ACTS[act], d['entity']), d['entity'], {})
+        return self._until(1, 1)
+
+    def away(self, name, gone=True):
+        """The device stops answering (its state unavailable), or answers again: the fake's own."""
+        d = self.home['devices'].get(name)
+        if not d or not hasattr(self.ha, 'unavailable'):
+            return [{'name': name, 'act': 'away', 'outcome': 'invalid', 'fired': [], 'said': ['not here'], 'called': []}]
+        self.notice()
+        self.ha.unavailable(d['entity'], gone)
+        return self._until(1, 1)
 
     # ── report ──
     def report(self):
@@ -384,12 +450,38 @@ class Shell(cmd.Cmd):
 
     def do_vacant(self, arg):
         """vacant ROOM — its presence sensor says nobody, and time passes"""
-        for r in self.loop.presence(arg.strip(), False) or [{'outcome': 'nothing occurred', 'fired': [], 'said': [], 'called': []}]:
-            self.result(r)
+        self.results(self.loop.presence(arg.strip(), False))
 
     def do_enter(self, arg):
         """enter ROOM — its presence sensor says someone"""
-        for r in self.loop.presence(arg.strip(), True) or [{'outcome': 'nothing occurred', 'fired': [], 'said': [], 'called': []}]:
+        self.results(self.loop.presence(arg.strip(), True))
+
+    def do_air(self, arg):
+        """air ROOM TEMP [HUMIDITY] — the room's air moves there, a step every five minutes"""
+        a = shlex.split(arg)
+        if len(a) not in (2, 3):
+            return self.say('usage: air ROOM TEMP [HUMIDITY]')
+        self.results(self.loop.air(a[0], None if a[1] == '-' else a[1], a[2] if len(a) > 2 else None))
+
+    def do_hand(self, arg):
+        """hand NAME ACT — someone changes the device themselves"""
+        a = shlex.split(arg)
+        if len(a) != 2:
+            return self.say('usage: hand NAME ACT')
+        self.results(self.loop.by_hand(a[0], a[1]))
+
+    def do_away(self, arg):
+        """away NAME — the device stops answering"""
+        self.results(self.loop.away(arg.strip()))
+
+    def do_answers(self, arg):
+        """answers NAME — the device answers again"""
+        self.results(self.loop.away(arg.strip(), False))
+
+    def results(self, rs):
+        for r in rs or [{'outcome': 'nothing occurred', 'fired': [], 'said': [], 'called': []}]:
+            if r.get('act') and r['outcome'] != 'invalid':
+                self.say('occurred: %s %s' % (r['act'], r.get('name') or ''))
             self.result(r)
 
     def do_report(self, arg):

@@ -1,0 +1,28 @@
+# The home from discovery: a room's own air. The hall has a thermometer and a hygrometer (the provider names them
+# as the room's readings, not devices). It cools from 21 °C by half a degree every five minutes; past the home's
+# threshold (19 °C, its band ±0.5) the world says once that the hall got cold, with the hall as its subject, and her
+# rule tells it while the frame still has it cold. It warms again: nothing more is said.
+scenario: named-cold-hall
+workspace: ../domains
+world_map: ../world/home.map.json
+world_contracts: ../world/contracts
+seed: 1
+beat_s: 60
+horizon_s: 4500
+truth:
+  devices: {}
+script:
+  - {at: 0, kind: discovered, from: ../world/house.discovered.json}
+  - {at: 300, kind: ha_state, ha: {entity_id: sensor.hall_thermometer, state: "20.5", attributes: {device_class: temperature}}}
+  - {at: 600, kind: ha_state, ha: {entity_id: sensor.hall_thermometer, state: "20", attributes: {device_class: temperature}}}
+  - {at: 900, kind: ha_state, ha: {entity_id: sensor.hall_thermometer, state: "19.5", attributes: {device_class: temperature}}}
+  - {at: 1200, kind: ha_state, ha: {entity_id: sensor.hall_thermometer, state: "19", attributes: {device_class: temperature}}}
+  - {at: 1500, kind: ha_state, ha: {entity_id: sensor.hall_thermometer, state: "18.5", attributes: {device_class: temperature}}}
+  - {at: 1800, kind: ha_state, ha: {entity_id: sensor.hall_thermometer, state: "18", attributes: {device_class: temperature}}}
+  - {at: 2100, kind: ha_state, ha: {entity_id: sensor.hall_thermometer, state: "18", attributes: {device_class: temperature}}}
+  - {at: 2400, kind: ha_state, ha: {entity_id: sensor.hall_thermometer, state: "18.5", attributes: {device_class: temperature}}}
+  - {at: 2700, kind: ha_state, ha: {entity_id: sensor.hall_thermometer, state: "19", attributes: {device_class: temperature}}}
+  - {at: 3000, kind: ha_state, ha: {entity_id: sensor.hall_thermometer, state: "19.5", attributes: {device_class: temperature}}}
+  - {at: 3300, kind: ha_state, ha: {entity_id: sensor.hall_thermometer, state: "20", attributes: {device_class: temperature}}}
+  - {at: 3600, kind: ha_state, ha: {entity_id: sensor.hall_thermometer, state: "20.5", attributes: {device_class: temperature}}}
+  - {at: 3900, kind: ha_state, ha: {entity_id: sensor.hall_thermometer, state: "21", attributes: {device_class: temperature}}}

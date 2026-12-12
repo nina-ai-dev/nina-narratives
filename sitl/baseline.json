@@ -912,6 +912,13 @@
   "findings": [],
   "world_hash": "f0c3dc3c78dd54cce54fab39"
  },
+ "workspaces/named/scenarios/cold-hall.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "1ee65a4bc4596510c3a92854"
+ },
  "workspaces/named/scenarios/deaf-light.yaml": {
   "acts": [],
   "commands": [
@@ -940,7 +947,7 @@
     7
    ]
   ],
-  "world_hash": "afa07a97f32b4be62ddbb8cd"
+  "world_hash": "a7e33482ec398b049fd6791c"
  },
  "workspaces/named/scenarios/light-on-by-name.yaml": {
   "acts": [],
@@ -972,7 +979,7 @@
   ],
   "expect": [],
   "findings": [],
-  "world_hash": "2bff1d3076fb155f0969a348"
+  "world_hash": "18bf0e20e37672d18657fc2b"
  },
  "workspaces/named/scenarios/no-such-device.yaml": {
   "acts": [],
@@ -993,7 +1000,50 @@
   ],
   "expect": [],
   "findings": [],
-  "world_hash": "f4359afa706ecc15438e2877"
+  "world_hash": "f59c11de8d18bf5aac0147cb"
+ },
+ "workspaces/named/scenarios/taken-back.yaml": {
+  "acts": [],
+  "commands": [
+   [
+    1,
+    "home",
+    "go",
+    [
+     "turn_on"
+    ],
+    [
+     "ground_kitchen_ceiling_light"
+    ],
+    []
+   ],
+   [
+    30,
+    "home",
+    "vacant_off",
+    [],
+    [
+     "ground_kitchen_ceiling_light"
+    ],
+    [
+     [
+      "ground_kitchen_counter_light",
+      "already"
+     ]
+    ]
+   ],
+   [
+    41,
+    "home",
+    "taken_back",
+    [],
+    [],
+    []
+   ]
+  ],
+  "expect": [],
+  "findings": [],
+  "world_hash": "1865ab84848c98ca7ed70f1f"
  },
  "workspaces/named/scenarios/vacant-kitchen.yaml": {
   "acts": [],
@@ -1050,7 +1100,7 @@
   ],
   "expect": [],
   "findings": [],
-  "world_hash": "eb5e7f055c7d77bf9860bd15"
+  "world_hash": "3bc5e913a28e12bf25cf8d68"
  },
  "workspaces/office/scenarios/cognition/office-01-interview.yaml": {
   "acts": [

@@ -19,6 +19,10 @@ config/device_registry/list, config/entity_registry/list, get_states):
 import kinds as K
 
 PRESENCE = ('occupancy', 'presence', 'motion')
+AIR = {'temperature': 'temperature', 'humidity': 'humidity'}     # a sensor's device class → the room's reading
+
+
+ROOM_READS = ('presence', 'temperature', 'humidity')     # a room's own readings, the world's to read
 
 
 def discover(reg, source='ha'):
@@ -77,6 +81,17 @@ def discover(reg, source='ha'):
         rooms[area_id].setdefault('presence', e['entity_id'])
         return True
 
+    def air(e, area_id):
+        """A room's thermometer or hygrometer (a sensor of the temperature or humidity class in its area) is the
+        room's reading too, not a device: the first one of each found."""
+        if domain(e) != 'sensor' or attrs(e).get('device_class') not in AIR or area_id not in rooms:
+            return False
+        rooms[area_id].setdefault(AIR[attrs(e)['device_class']], e['entity_id'])
+        return True
+
+    def reading(e, area_id):
+        return presence(e, area_id) or air(e, area_id)
+
     def add_device(e, said, area_id, device_id):
         k, dom = kind(e), domain(e)
         can, levels, modes = K.features(dom, attrs(e))
@@ -123,7 +138,7 @@ def discover(reg, source='ha'):
                 continue
             if first and e.get('entity_category') == 'config' and domain(e) in K.SETTING_DOMAINS:
                 add_setting(e, first, own_name(e, said) or domain(e))
-            elif presence(e, e.get('area_id') or d.get('area_id')):
+            elif reading(e, e.get('area_id') or d.get('area_id')):
                 pass
             else:
                 unmodelled.append({'entity': e['entity_id'], 'why': 'no kind of mine for %s%s' % (
@@ -132,7 +147,7 @@ def discover(reg, source='ha'):
         if kind(e):
             add_device(e, e.get('name') or e.get('original_name') or attrs(e).get('friendly_name') or e['entity_id'],
                        e.get('area_id'), None)
-        elif presence(e, e.get('area_id')):
+        elif reading(e, e.get('area_id')):
             pass
         else:
             unmodelled.append({'entity': e['entity_id'], 'why': 'no kind of mine for %s' % domain(e)})
@@ -143,7 +158,7 @@ def found(ha, source='ha'):
     """A backend's home as a scenario takes it (sitl/loop.py's `discovered` event `from` a file): what its provider
     found, and its first reading of every state the world reads."""
     p = discover(ha.registries(), source)
-    read = set(p['things']) | {r['presence'] for r in p['home']['rooms'] if r.get('presence')}
+    read = set(p['things']) | {r[k] for r in p['home']['rooms'] for k in ROOM_READS if r.get(k)}
     return {'home': p['home'], 'states': [K.told(s) for s in ha.states() if s['entity_id'] in read]}
 
 

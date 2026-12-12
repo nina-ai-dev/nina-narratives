@@ -670,7 +670,7 @@
     },
     "room": "area0004",
     "settings": [],
-    "uid": "ent0052",
+    "uid": "ent0053",
     "words": [
      "Porch socket"
     ]
@@ -713,7 +713,9 @@
    },
    {
     "floor": "ground",
+    "humidity": "sensor.hall_thermometer_humidity",
     "name": "Hall",
+    "temperature": "sensor.hall_thermometer",
     "uid": "area0004",
     "words": []
    },
@@ -1011,6 +1013,22 @@
    },
    "entity_id": "light.light",
    "state": "off"
+  },
+  {
+   "attributes": {
+    "device_class": "temperature",
+    "friendly_name": "Hall thermometer"
+   },
+   "entity_id": "sensor.hall_thermometer",
+   "state": "21"
+  },
+  {
+   "attributes": {
+    "device_class": "humidity",
+    "friendly_name": "Hall thermometer Humidity"
+   },
+   "entity_id": "sensor.hall_thermometer_humidity",
+   "state": "45"
   },
   {
    "attributes": {

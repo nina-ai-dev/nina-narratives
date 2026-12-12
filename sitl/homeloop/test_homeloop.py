@@ -40,9 +40,10 @@ def test_the_provider_says_what_each_thing_is_and_gives_no_name():
     fan, lamp = p['things']['fan.ceiling_fan'], p['things']['light.ceiling_fan_light']
     assert fan['device_id'] == lamp['device_id'] and (fan['kind'], lamp['kind']) == ('fan', 'light')
     assert {s['name'] for d in h['devices'] for s in d['settings']} >= {'Intensity', 'Scent'}
-    assert {u['entity'] for u in p['unmodelled']} == {'sensor.living_room_diffuser_oil_left', 'sensor.hall_thermometer'}
+    assert {u['entity'] for u in p['unmodelled']} == {'sensor.living_room_diffuser_oil_left'}
     rooms = {r['name']: r for r in h['rooms']}
     assert rooms['Kitchen']['presence'] == 'binary_sensor.kitchen_presence'   # a room's reading, no device
+    assert (rooms['Hall']['temperature'], rooms['Hall']['humidity']) == ('sensor.hall_thermometer', 'sensor.hall_thermometer_humidity')
     assert 'presence' not in rooms['Garage']
     assert not any('handle' in x for x in h['floors'] + h['rooms'] + h['devices'])     # the names are the world's
 
@@ -77,7 +78,7 @@ def test_the_image_is_one_for_every_home_and_names_none():
     r = subprocess.run([metisc(), '--wire', str(HERE / 'home_devices.llp')], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     events = sum(1 for line in r.stdout.splitlines() if line.startswith('E'))
-    assert events == 60 == image()['events']
+    assert events == 70 == image()['events']
 
 
 @pytest.mark.parametrize('name', HOMES)

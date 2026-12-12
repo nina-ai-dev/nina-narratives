@@ -1,0 +1,21 @@
+# The home from discovery: what she turned off, someone turns on by hand. The kitchen's ceiling light is on;
+# the kitchen is left vacant and her rule turns the light off, and marks it. Then someone turns it on themselves
+# (Home Assistant's reading, no command of hers): the world says so with the light as its subject, and her rule
+# takes her mark off it; it is theirs again. When someone comes back to the kitchen there is nothing of hers to
+# turn on again.
+scenario: named-taken-back
+workspace: ../domains
+world_map: ../world/home.map.json
+world_contracts: ../world/contracts
+seed: 1
+beat_s: 30
+horizon_s: 1800
+truth:
+  devices: {}
+script:
+  - {at: 0, kind: discovered, from: ../world/house.discovered.json}
+  - {at: 0, kind: ha_state, ha: {entity_id: binary_sensor.kitchen_presence, state: "on", attributes: {}}}
+  - {at: 30, kind: say, member: home, subject: {device: ground_kitchen_ceiling_light}, atom: "cmd(turn_on)", words: "kitchen ceiling light on"}
+  - {at: 300, kind: ha_state, ha: {entity_id: binary_sensor.kitchen_presence, state: "off", attributes: {}}}
+  - {at: 1200, kind: ha_state, ha: {entity_id: light.kitchen_ceiling_light, state: "on", attributes: {}}}
+  - {at: 1500, kind: ha_state, ha: {entity_id: binary_sensor.kitchen_presence, state: "on", attributes: {}}}

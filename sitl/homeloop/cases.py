@@ -288,8 +288,70 @@ class Cases:
         r = rs[0] if rs else {'outcome': 'nothing occurred', 'fired': [], 'called': []}
         self.row('%s vacant and entered once more: she had turned it off again, and turns it on again' % room,
                  'welcome' in r['fired'] and sorted(c['handle'] for c in r['called']) == mine[:1], '%s %s' % (r['outcome'], ' '.join(r['fired'])))
+        L.presence(room, False)                 # she turns it off and marks it; someone turns it on themselves
+        rs = L.by_hand(mine[0], 'on')
+        r = rs[0] if len(rs) == 1 else {'act': None, 'outcome': '%d occurred' % len(rs), 'fired': [], 'called': []}
+        self.row('%s turned on by hand after she turned it off: the world says so, and she leaves it to them (her mark off, nothing called)' % mine[0],
+                 r['act'] == 'turned_on' and r['outcome'] == 'freed' and 'taken_back' in r['fired'] and not r['called']
+                 and r['subject'].get('name') == mine[0], '%s %s %s' % (r['act'], r['outcome'], ' '.join(r['fired'])))
+        rs = L.presence(room, True)
+        r = rs[0] if rs else {'outcome': 'nothing occurred', 'fired': [], 'called': []}
+        self.row('%s entered after: nothing of hers to turn on again' % room,
+                 len(rs) == 1 and 'entered_plain' in r['fired'] and not r['called'], '%s %s' % (r['outcome'], ' '.join(r['fired'])))
         for n in mine[:1] + [other]:
             L.call(n, 'off')
+
+    def happened(self):
+        """What the world sees happen besides a room's presence: a room's air, someone else's change, a device
+        that stops answering. Her own deeds are not among them."""
+        L, h = self.loop, self.loop.home
+        for room, rm in h['rooms'].items():
+            if not rm.get('temperature'):
+                continue
+            rs = L.air(room, temperature=18)
+            r = rs[0] if len(rs) == 1 else {'act': '%d occurred' % len(rs), 'outcome': '', 'fired': [], 'called': [], 'said': []}
+            self.row('%s cools to 18 °C: the world says it got cold, once, and she tells it' % room,
+                     r['act'] == 'got_cold' and r['outcome'] == 'told' and 'still' in r['fired'] and not r['called'] and r['subject'].get('name') == room,
+                     '%s %s %s' % (r['act'], r['outcome'], ' '.join(r['said'])))
+            rs = L.air(room, temperature=21)
+            self.row('%s warms to 21 °C again: nothing happened (it is not warm)' % room, not rs, ' '.join(r['act'] for r in rs) or '-')
+            if rm.get('humidity'):
+                rs = L.air(room, humidity=72)
+                r = rs[0] if len(rs) == 1 else {'act': '%d occurred' % len(rs), 'outcome': '', 'fired': [], 'called': []}
+                self.row('%s gets damp (72 %%): the world says it got humid, and she tells it' % room,
+                         r['act'] == 'got_humid' and r['outcome'] == 'told' and 'still' in r['fired'], '%s %s' % (r['act'], r['outcome']))
+                L.air(room, humidity=45)
+            break
+        lights = [n for n, d in h['devices'].items() if d['kind'] == 'light' and 'power' in d['can']]
+        if not lights:
+            return
+        n = lights[-1]
+        if 'is_on' in self.reading(n)['ha']:
+            L.call(n, 'off')
+        L.notice()
+        rs = L.by_hand(n, 'on')
+        r = rs[0] if len(rs) == 1 else {'act': '%d occurred' % len(rs), 'outcome': '', 'fired': [], 'called': []}
+        self.row('%s turned on by hand: the world says someone did, about it; nothing of hers to take back' % n,
+                 r['act'] == 'turned_on' and r['subject'].get('name') == n and 'turned_on_plain' in r['fired'] and not r['called'],
+                 '%s %s %s' % (r['act'], r['outcome'], ' '.join(r['fired'])))
+        before = len(L.passed)
+        rs = L.by_hand(n, 'off')
+        self.row('%s turned off by hand: said by the world, taken by no rule of hers' % n,
+                 not rs and [o['what'] for o in L.passed[before:]] == ['turned_off'], ' '.join(o['what'] for o in L.passed[before:]) or '-')
+        before = len(L.passed)
+        L.call(n, 'on')
+        L.call(n, 'off')
+        self.row('%s on and off by her: her own deeds, no occurrence' % n,
+                 not L.notice() and len(L.passed) == before, ' '.join(o['what'] for o in L.passed[before:]) or '-')
+        if hasattr(L.ha, 'unavailable'):
+            rs = L.away(n)
+            r = rs[0] if len(rs) == 1 else {'act': '%d occurred' % len(rs), 'outcome': '', 'fired': [], 'called': []}
+            self.row('%s stops answering: the world says it is lost, and she tells it' % n,
+                     r['act'] == 'lost' and r['outcome'] == 'told' and 'answering' in r['fired'], '%s %s' % (r['act'], r['outcome']))
+            rs = L.away(n, False)
+            r = rs[0] if len(rs) == 1 else {'act': '%d occurred' % len(rs), 'outcome': '', 'fired': [], 'called': []}
+            self.row('%s answers again: back, and nothing guessed of what it did meanwhile' % n,
+                     r['act'] == 'back' and r['outcome'] == 'told' and len(rs) == 1, '%s %s' % (r['act'], r['outcome']))
 
     def again(self, first):
         r = self.loop.discover()
@@ -361,6 +423,7 @@ class Cases:
         self.absent()
         self.groups()
         self.vacant()
+        self.happened()
         self.again(first)
         self.owner()
         unanswered = [r for r in self.rows if 'unanswered' in r['got']]

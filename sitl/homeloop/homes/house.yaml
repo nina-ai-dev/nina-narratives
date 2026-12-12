@@ -40,7 +40,7 @@ devices:
   - {name: Lampă, area: 2nd bedroom, entities: [{domain: light}]}
   - {name: Cuptor light, area: Bucătărie de vară, entities: [{domain: light}]}
   - {name: Light, entities: [{domain: light}]}                                            # no room; a word of the rules
-  - {name: Hall thermometer, area: Hall, entities: [{domain: sensor, device_class: temperature}]}
+  - {name: Hall thermometer, area: Hall, entities: [{domain: sensor, device_class: temperature}, {domain: sensor, name: Humidity, device_class: humidity, value: '45'}]}
 entities:
   - {domain: switch, name: Porch socket, area: Hall}
   - {domain: binary_sensor, name: Living room presence, area: Living room, device_class: occupancy}

@@ -1,7 +1,7 @@
 # The home model: the home from discovery, in the semantic world; her rules name no device
 
 **Status: DESIGN, partly built (nina-controller, 2026-12-12). Nothing here is deployed.** Built and run: the semantic
-world's part (metis-worlds `libs/semantic-world/go`, 3186641: the discovered home, the subject, the deed, the mark,
+world's part (metis-worlds `libs/semantic-world/go`, 1e1720d: the discovered home, the subject, the deed, the mark,
 the occurrence; its `DESIGN.md` §11), the closed loop (`sitl/homeloop/`, §9) and the big SITL's workspace
 (`workspaces/named`, §9). Design only: her running host (nina-live, metis-runtime), the plugins' discovery message,
 and her deployed packages, which still use the slot pools of §2. The steps are §10; the numbers' commands are §11.
@@ -28,7 +28,7 @@ gone.
 
 - **The abstract model is Home Assistant's own**: a home has floors, a floor has rooms (areas), a room has devices, a
   device has entities, and an entity holds state. Nothing in it is numbered.
-- **No machine compiles.** Her rules are one image, built once, the same for every home: 60 ground events. No
+- **No machine compiles.** Her rules are one image, built once, the same for every home: 70 ground events. No
   device, no room and no floor is a constant of it.
 - **The home is the semantic world's.** A provider tells the world what it found (one event, `discovered`); the world
   names each thing (`upper_bedroom_lamp`), holds it with what it can do and what is believed of it, and reconciles
@@ -263,9 +263,21 @@ no thing. It is a fact of the thing, kept in the world as her conclusion about i
 own deed on the thing), so its vocabulary is closed too. `vacant_off` marks only the lights it gave an order: a
 light that was off before is not turned on when someone comes back.
 
-**The occurrence.** The world sees some things happen by itself and says so with their subject: a room with a
-presence sensor is `vacated` (its presence has decayed: the world's own watch) or `entered`. The host brings each to
-the rules as it brings a person's words: focus on its subject, then the arrival.
+**The occurrence.** The world sees some things happen by itself and says so, once, with their subject:
+
+| subject | occurrence | seen by |
+|---|---|---|
+| a room with a presence sensor | `vacated`, `entered` | its presence decays or rises (the world's own watch) |
+| a room with a thermometer, a hygrometer | `got_cold`, `got_warm`, `got_humid` | the reading crosses the home's threshold (the world's own watch; the threshold pair its band) |
+| a device | `lost`, `back` | a reading says it does not answer, or answers again |
+| a device | `turned_on`, `turned_off`, `opened`, `shut`, `played`, `paused`, `stopped` | someone else's change: a reading that differs from the last, no command of hers waiting on the device (her deed's side effects are hers) |
+
+A room's thermometer and hygrometer are the room's readings, as its presence sensor is: the provider names them, the
+world reads them, and the frame says how the subject's rooms are (`climate(yes|no, cold|warm|humid)`). The host
+brings each occurrence to the rules as it brings a person's words: focus on its subject, then the arrival. A package
+takes the occurrences its `home_event` type lists; the others are said and kept, not dropped. `still` tells a
+room's climate while the frame still has it so; `taken_back` is a deed with no act: someone turned on what she had
+turned off, and her mark comes off, so she does not turn it on again when someone comes back.
 
 **The host's part** (`sitl/homeloop/home_loop.py`; in the big SITL `sitl/loop.py`): for each matter, focus, give the
 frame's lines with the arrival, run the rules, send the fired rule's deed, hand each order to its provider, and
@@ -318,9 +330,9 @@ What changes in her rules, and what does not:
 | the image deployed on Pascal (§2), slot pools | 221,604 |
 | its lights member alone, with two real lights | 19,867 |
 | this document's first version: an instance compiled per home, the reference house of 21 devices | 458 (and a compiler on the machine) |
-| **the subject model: every home** | **60** |
+| **the subject model: every home** | **70** |
 
-The 60 are the eleven rules over their closed types (eight acts, two events); they do not grow with the home. What
+The 70 are the fifteen rules over their closed types (eight acts, eight events, three climates); they do not grow with the home. What
 grows with the home is the world: one entry a thing, one variable a capability, and the frame, which is computed
 over the subject's devices when a subject is named and kept current while it is: linear in the subject. A
 discovered home's day replays and restores at every cut (metis-worlds `home/found_test.go`).
@@ -354,9 +366,9 @@ show it before it ships.
 ## 9. The closed loop (the first test)
 
 **Built and run (2026-12-12): `sitl/homeloop/`, its README the report.** On the subject model, through the real
-semantic world (metis-worlds 3186641, `sitl/semworld-step`) and one image for every home: 327 cases on the
-reference house, 66 on a flat (its fan of three speeds), 65 on the same flat with one floor, 11 on an empty home,
-and 257 on a running Home Assistant (2026.11.3, the fake integration, its real registries and MCP server, run
+semantic world (metis-worlds 1e1720d, `sitl/semworld-step`) and one image for every home: 337 cases on the
+reference house, 71 on a flat (its fan of three speeds), 70 on the same flat with one floor, 11 on an empty home,
+and 260 on a running Home Assistant (2026.11.3, the fake integration, its real registries and MCP server, run
 twice from different states): none wrong.
 
 A limited SITL that closes the loop through Home Assistant's MCP server and her rules, with no model in it:
@@ -373,7 +385,8 @@ A limited SITL that closes the loop through Home Assistant's MCP server and her 
   registries, its MCP server); `rig.py` starts a throwaway one, never the house's.
 - **Tools, from a REPL or a script** (`home_loop.py`): `discover` (the home as the world names it), `call` (a wish
   about a device or a setting), `sweep` (a wish about a room, a floor, the home), `vacant` and `enter` (a room's
-  presence), `find` (what words lead to), `report` (each thing's state as Home Assistant has it and as the world
+  presence), `air` (a room's thermometer and hygrometer moving), `hand` (someone's own change), `away` and
+  `answers` (a device that stops answering), `find` (what words lead to), `report` (each thing's state as Home Assistant has it and as the world
   believes it).
 - **Cases** (`cases.py`), written over whatever home is discovered, each with its control: every device's every
   capability once (on, off, each level, each mode, open, shut, stop, play, pause, each setting), the same wish again
@@ -411,15 +424,18 @@ reference house arrives in a scenario's first event.
   the world before the beat's settle and gives the frame's lines with the beat's; one matter at a time, a second
   one waits a beat. What the world sees happen comes back the same way, a beat later.
 - **One contract**, `workspaces/named/world/contracts/home.yaml`: no command names a device. A fired rule is a deed
-  (`go`; `vacant_off`: off, the lights, marked; `welcome`: on, the marked, unmarked); the loop sends it to the world
+  (`go`; `vacant_off`: off, the lights, marked; `welcome`: on, the marked, unmarked; `taken_back`: no act, the mark
+  off); the loop sends it to the world
   and carries each order as Home Assistant's own `homeassistant__call_action {action: "<domain>.turn_on", target:
   {entity_id}}`. A scenario's essence in the baseline records which devices each deed ordered and which it left.
-- **Four scenarios**, in the baseline: a light on by the words it is called by, on again (`already`, nothing is
+- **Six scenarios**, in the baseline: a light on by the words it is called by, on again (`already`, nothing is
   called) and off; a light that takes the call and does not move (the world, which predicted it on, raises its own
   surprise after 15 s, at the same beat as before); a name the home lacks, a door that cannot be turned on, and a
   room's lights as one subject (two orders from the one rule); a kitchen left vacant (its light that was on goes
   off and is marked, the living room's stays on) and entered again (the marked light on again, the counter light,
-  off before, left off).
+  off before, left off); the same kitchen whose light someone turns on themselves before coming back (`turned_on`
+  about the light, her mark taken off; on `entered` nothing is turned on); the hall's own thermometer cooling past
+  the home's threshold (`got_cold` once, told by `still`; warmed again, nothing more).
 - **What it does not show.** The device simulator of this loop carries on and off only; the other acts are the closed
   loop's. Which subject a person's words mean is interpretation's: the scenarios give the selection. Her
   ontology's gate is off in these scenarios.
@@ -428,10 +444,11 @@ reference house arrives in a scenario's first event.
 
 1. **This document.**
 2. **The world**: the discovered home, the subject, the frame, the deed, the mark, the occurrence (metis-worlds
-   `libs/semantic-world/go`, 3186641; its tests replay and restore a discovered home at every cut). **Built.**
+   `libs/semantic-world/go`, 1e1720d; its tests replay and restore a discovered home at every cut). A room's
+   climate and the occurrences besides presence (§5) since 1e1720d. **Built.**
 3. **The closed loop** (§9), `sitl/homeloop/`: the one package, the provider's part, the cases on four reference
    homes and on a running Home Assistant. **Built.**
-4. **The big SITL** (§9): `workspaces/named` on the fixed image, the loop's subject, deed and occurrence, four
+4. **The big SITL** (§9): `workspaces/named` on the fixed image, the loop's subject, deed and occurrence, six
    scenarios in the baseline, its image certified. **Built.**
 5. **Her running host** (nina-live, metis-runtime's home host): focus before the beat; a tool call's target becomes
    a selection and its value the payload; the fired rule's deed to the world; each order to its provider
@@ -454,7 +471,7 @@ model) are the world's and the carrier's now.
 - The deployed image: for each member, `grep -c '^E' members/<m>/ground.wire`; the rules and their variables from the
   event names in `members/<m>/sidecar.json` (`rule[X=c,…]`).
 - The applying pairs: `ontology/providers.py`'s `ontology()` and `applies()` over every deed and class: 194 of 1,886.
-- The subject model's image: `metisc --wire sitl/homeloop/home_devices.llp`, the count of `E` lines: 60
+- The subject model's image: `metisc --wire sitl/homeloop/home_devices.llp`, the count of `E` lines: 70
   (metis-lang as pinned by `.github/workflows/catalog.yml`); a test asserts it.
 - The compiled instance (this document's first version, removed): the reference house's generated `home.llp`, the
   same count: 458.

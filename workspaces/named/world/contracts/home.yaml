@@ -16,13 +16,18 @@ commands:
                 adapter: {deed: {act: turn_off, kind: light, mark: turn_off}, mcp: {server: ha, tool: homeassistant__call_action, actions: {turn_off: turn_off}}}}
   welcome:     {rules: [welcome],
                 adapter: {deed: {act: turn_on, only: turn_off, unmark: turn_off}, mcp: {server: ha, tool: homeassistant__call_action, actions: {turn_on: turn_on}}}}
+  # someone turned on by hand what she had turned off: her mark comes off, no order (no act)
+  taken_back:  {rules: [taken_back],
+                adapter: {deed: {act: "", only: turn_off, unmark: turn_off}, mcp: {server: ha, tool: homeassistant__call_action, actions: {}}}}
 receipts: {via: ha_state}
 consumers: [home]
 families:
   home:
     reads: []
-    outcomes: [done, refused, auto, unreached]
+    outcomes: [done, refused, auto, unreached, noticed, freed]
     events: []
     owned: []
     arrivals: [cmd, occurred, failed]         # what a matter brings: while one waits, its subject stays
-    occurrences: [vacated, entered]           # what the world sees happen, brought to this member with its subject
+    # what the world sees happen that this member's rules take, brought to it with its subject (the package's
+    # home_event type; the world says more: turned_off, opened, … go to no one here)
+    occurrences: [vacated, entered, got_cold, got_warm, got_humid, lost, back, turned_on]

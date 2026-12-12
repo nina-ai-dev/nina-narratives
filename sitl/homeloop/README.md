@@ -1,7 +1,7 @@
 # The home loop: a home from discovery, her rules naming no device
 
 **EXPERIMENT (nina-controller, 2026-12-12): nothing deployed.** The design is `methodology/HOME-MODEL.md`; this is
-its closed loop (§9), with no model in it. Her rules are one image for every home (60 ground events): the home is
+its closed loop (§9), with no model in it. Her rules are one image for every home (70 ground events): the home is
 the semantic world's, told to it by a provider, and the rules read one subject at a time.
 
 ```
@@ -15,7 +15,7 @@ the semantic world's, told to it by a provider, and the rules read one subject a
 
 | file | what it is |
 |---|---|
-| `home_devices.llp`, `domain.yaml` | the one package: eleven rules over closed vocabularies (acts, kinds, states), the frame's beliefs and levels |
+| `home_devices.llp`, `domain.yaml` | the one package: fifteen rules over closed vocabularies (acts, kinds, states, what happens), the frame's beliefs and levels |
 | `kinds.py` | an entity's kind, capabilities, levels and modes (with its own bounds and options), how its state is read, its services |
 | `discover.py` | Home Assistant's registries → what a provider tells the world (`discovered`): no names, no pool; what is not modelled |
 | `world.py` | the semantic world as a subprocess (`sitl/semworld-step`: metis-worlds' Go world, one event in, one reply out) |
@@ -88,21 +88,25 @@ done: welcome  "Someone is back: I turn on what I had turned off."
 One device and a room of them are the same rule (`go`); the garage door, which cannot stop midway, and the lamp the
 home does not have are refused by rules that name neither.
 
-## What ran (2026-12-12; metis-worlds 3186641, Home Assistant 2026.11.3)
+## What ran (2026-12-12; metis-worlds 1e1720d, Home Assistant 2026.11.3)
 
 | home | floors, rooms, devices, settings | ground events | cases | wrong |
 |---|---|---|---|---|
-| `homes/house.yaml` (fake in the process) | 2, 7, 21, 2 | 60 | 327 | 0 |
-| `homes/flat.yaml` (its fan has three speeds), `homes/one_floor.yaml` | 0 or 1, 2, 3, 0 | 60 | 66, 65 | 0 |
-| `homes/empty.yaml` | 0, 0, 0, 0 | 60 | 11 | 0 |
-| the throwaway Home Assistant (`rig.py`: the fake integration, its real registries and MCP server), run twice | 2, 5, 16, 2 | 60 | 257 | 0 |
+| `homes/house.yaml` (fake in the process) | 2, 7, 21, 2 | 70 | 337 | 0 |
+| `homes/flat.yaml` (its fan has three speeds), `homes/one_floor.yaml` | 0 or 1, 2, 3, 0 | 70 | 71, 70 | 0 |
+| `homes/empty.yaml` | 0, 0, 0, 0 | 70 | 11 | 0 |
+| the throwaway Home Assistant (`rig.py`: the fake integration, its real registries and MCP server), run twice | 2, 5, 16, 2 | 70 | 260 | 0 |
 
 The cases, each with its control: every device's every capability (on, off, each level, each mode, open, shut,
 stop, play, pause, each setting), the same wish again (`already`, nothing called), a level of few values asked
 between two of them (ordered at the nearer), a value out of the entity's own bounds or options (`unfit`), a wish the device cannot take (`cannot`), a thing the home does not have (`no_such`), a
 wish about a room, a floor and the whole home (one rule; an order for each device that takes it, the others left
 with why), a room left vacant and entered again (its lights off and marked; the marked ones on again; one that was
-off before left off), a second discovery (the same handles), and what the home's owner changes: a device
+off before left off; the light she turned off turned on again by hand: her mark taken off, nothing turned on when
+someone comes back), what the world sees happen besides (a room's air cooled past the home's threshold: `got_cold`
+said once and told, not again on the way back; damp: `got_humid`; a light turned on by hand: `turned_on`, about
+it; turned off by hand: said by the world, taken by no rule; her own on and off: no occurrence; a device that stops
+answering and answers again: `lost`, `back`), a second discovery (the same handles), and what the home's owner changes: a device
 unavailable (`deaf`), one that takes the call and does not move (done, and the world's own surprise), a provider
 that refuses (`not_reached`), a device renamed (a new handle, the same entry and beliefs), a device added. The
 control of the cases themselves: a carrier that calls the wrong service fails them (`test_the_cases_can_fail`).
@@ -124,8 +128,10 @@ sitl/run.sh workspaces/named/scenarios/vacant-kitchen.yaml
 | `deaf-light` | the call is taken, no reading follows: the world's surprise `upper_bedroom_lamp.power` after 15 s |
 | `no-such-device` | a lamp the home lacks (`no_such`), a door that cannot be turned on (`cannot`), a room's lights as one subject (`go`, two orders) |
 | `vacant-kitchen` | the kitchen's lit light goes off and is marked when the world sees the room vacated; the living room's stays on; someone comes back: the marked light on again, the counter light left off |
+| `taken-back` | the same, and before anyone comes back someone turns the light on themselves: the world says `turned_on` about the light, `taken_back` takes her mark off (a deed with no order); on `entered` nothing is turned on |
+| `cold-hall` | the hall's thermometer (a room's reading, not a device) cools by half a degree every five minutes: `got_cold` once, at 18.5 °C, told by `still`; warmed again, nothing more |
 
-All four are in `sitl/baseline.json`, each deed with the devices it ordered and left; the image is
+All six are in `sitl/baseline.json`, each deed with the devices it ordered and left; the image is
 `workspaces/named/domains/image.golden` (certify.sh step 1), the same for every home.
 
 ## What the running Home Assistant showed that the fake had hidden
@@ -150,4 +156,10 @@ All four are in `sitl/baseline.json`, each deed with the devices it ordered and 
 - A mixed subject gets one answer from the rules; what the deed left (`cannot`, `already`, …) is reported by the
   loop, not by a rule.
 - A lock, a vacuum, a valve, a siren have no kind yet: they are listed under "not modelled", never dropped silently.
-- A room's temperature and humidity are not discovered yet; the only occurrences are a room vacated and entered.
+- A room's temperature and humidity are discovered (a sensor of that class in its area) and occur; a person's goal
+  for the room moves the frame's `climate`, not yet the world's watch (it keeps the home's threshold).
+- Of someone else's changes only `turned_on` is taken by a rule (`taken_back`, `turned_on_plain`); `turned_off`,
+  `opened`, `shut`, `played`, `paused`, `stopped` are said by the world and kept by the loop (`passed`) until a
+  package wants them.
+- The running Home Assistant's fake integration has no room sensors and no way to take a device away: the air and
+  `lost`/`back` run in the process only.
