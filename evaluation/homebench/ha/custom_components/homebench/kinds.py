@@ -13,7 +13,7 @@ from homeassistant.components.number import NumberEntity
 from homeassistant.components.sensor import SensorEntity
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.components.water_heater import WaterHeaterEntity, WaterHeaterEntityFeature
-from homeassistant.const import ATTR_TEMPERATURE, UnitOfTemperature
+from homeassistant.const import ATTR_TEMPERATURE, EntityCategory, UnitOfTemperature
 from homeassistant.util.percentage import ordered_list_item_to_percentage, percentage_to_ordered_list_item
 
 from .entity import HBEntity
@@ -397,7 +397,7 @@ class HBSwitch(HBEntity, SwitchEntity):
 
 class HBNumber(HBEntity, NumberEntity):
     def __init__(self, d, name):
-        super().__init__(d, ' ' + name, name)
+        super().__init__(d, name, name.capitalize(), EntityCategory.CONFIG)   # a setting of its device
         self.key = name
         self._attr_native_min_value, self._attr_native_max_value = d.bounds(name)
         self._attr_native_step = 1
@@ -419,16 +419,11 @@ class HBTrash(HBEntity, SensorEntity):
 
 class HBPack(HBEntity, ButtonEntity):
     def __init__(self, d):
-        super().__init__(d, ' pack', 'pack')
+        super().__init__(d, 'pack', 'Pack')
 
     async def async_press(self):
         self.d.state = 'empty'          # HomeBench's pack: the bag taken, the bin empty
         self.done()
-
-
-# The kinds Home Assistant has no domain or device class for are told by a label on their entities, as a household
-# marks them (nina-ha-plugin's ha_device: a purifier is a fan labelled so, an aroma diffuser a switch and numbers).
-LABELS = {'air_purifiers': 'air purifier', 'aromatherapy': 'aroma diffuser'}
 
 
 def entities(d: Device):

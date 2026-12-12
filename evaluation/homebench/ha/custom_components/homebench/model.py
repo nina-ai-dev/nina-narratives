@@ -72,5 +72,18 @@ WORDS = {'air_conditioner': 'air conditioner', 'air_purifiers': 'air purifier', 
          'water_heater': 'water heater', 'garage_door': 'garage door', 'media_player': 'media player'}
 
 
-def name_of(d: Device, suffix: str = '') -> str:
-    return '%s %s%s' % (spoken(d.room), WORDS.get(d.kind, d.kind.replace('_', ' ')), suffix)
+def name_of(d: Device) -> str:
+    """The device's name (its entities' names follow it: the main feature's is this, a setting's is this and its own)."""
+    return '%s %s' % (spoken(d.room), WORDS.get(d.kind, d.kind.replace('_', ' ')))
+
+
+# Each kind's device model (the device registry's model: what the device is, as its maker would say): what tells a
+# purifier from a fan and a diffuser from a switch, where Home Assistant has no domain or device class for it.
+MODELS = {'light': 'Light', 'air_conditioner': 'Air conditioner', 'heating': 'Heater', 'water_heater': 'Water heater',
+          'fan': 'Fan', 'air_purifiers': 'Air purifier', 'humidifier': 'Humidifier', 'dehumidifiers': 'Dehumidifier',
+          'curtain': 'Curtain', 'blinds': 'Blinds', 'garage_door': 'Garage door opener', 'media_player': 'Media player',
+          'aromatherapy': 'Aroma diffuser', 'trash': 'Trash can'}
+
+
+def model_of(d: Device) -> str:
+    return MODELS.get(d.kind, d.kind.replace('_', ' ').capitalize())

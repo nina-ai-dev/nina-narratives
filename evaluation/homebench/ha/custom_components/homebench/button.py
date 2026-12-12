@@ -1,5 +1,5 @@
 from . import keep_platform
 
 
-async def async_setup_platform(hass, config, add_entities, discovery_info=None):
+async def async_setup_entry(hass, entry, async_add_entities):
     keep_platform(hass, 'button')
