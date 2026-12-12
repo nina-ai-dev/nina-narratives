@@ -2,6 +2,7 @@
 the world, the names the world gives, the one image for every home, and every case of cases.py on each reference
 home. A running Home Assistant runs the same cases by hand (README.md)."""
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -113,3 +114,18 @@ def test_the_cases_can_fail(tmp_path):
     finally:
         kinds.SERVICE['turn_on'] = old
     assert any(not r['ok'] and r['case'].endswith(' on') for r in rows)
+
+
+def test_the_subject_spec_is_the_programs():
+    """subject.yaml (the running host's spec) takes what the program has: its occurrences are the home_event type,
+    its deeds' rules are the manifest's commands, its arrivals and outcomes are predicates of the program."""
+    spec = yaml.safe_load((HERE / 'subject.yaml').read_text())
+    src = (HERE / 'home_devices.llp').read_text()
+    assert spec['occurrences'] == re.search(r'^type home_event \{([^}]*)\}', src, re.M).group(1).split()
+    assert sorted(spec['deeds']) == sorted(yaml.safe_load((HERE / 'domain.yaml').read_text())['commands'])
+    for p in spec['arrivals'] + spec['outcomes']:
+        assert re.search(r'^pred %s\(' % p, src, re.M), p
+    card = yaml.safe_load((HERE / 'intent.yaml').read_text())
+    assert set(card['outcomes']) == set(spec['outcomes'])
+    acts = re.search(r'^type home_act \{([^}]*)\}', src, re.M).group(1).split()
+    assert all(r['atom'] == 'cmd(%s)' % r['act'] and r['act'] in acts for r in card['map'])

@@ -3,8 +3,9 @@
 **Status: DESIGN, partly built (nina-controller, 2026-12-12). Nothing here is deployed.** Built and run: the semantic
 world's part (metis-worlds `libs/semantic-world/go`, 1e1720d: the discovered home, the subject, the deed, the mark,
 the occurrence; its `DESIGN.md` §11), the closed loop (`sitl/homeloop/`, §9) and the big SITL's workspace
-(`workspaces/named`, §9). Design only: her running host (nina-live, metis-runtime), the plugins' discovery message,
-and her deployed packages, which still use the slot pools of §2. The steps are §10; the numbers' commands are §11.
+(`workspaces/named`, §9), and her running host (metis-runtime `metishome/subject.go`; nina-live branch
+`subject/running-host`, off until a package of hers is a subject package: §10 step 5). Design only: the plugins'
+discovery message, and her deployed packages, which still use the slot pools of §2. The steps are §10; the numbers' commands are §11.
 
 The maintainer (2026-12-12):
 
@@ -450,9 +451,17 @@ reference house arrives in a scenario's first event.
    homes and on a running Home Assistant. **Built.**
 4. **The big SITL** (§9): `workspaces/named` on the fixed image, the loop's subject, deed and occurrence, six
    scenarios in the baseline, its image certified. **Built.**
-5. **Her running host** (nina-live, metis-runtime's home host): focus before the beat; a tool call's target becomes
-   a selection and its value the payload; the fired rule's deed to the world; each order to its provider
-   (`nina_home_do`); what was left, said. **Design only.**
+5. **Her running host** (metis-runtime `pkg/metishome/subject.go`, 1dda49b; nina-live branch
+   `subject/running-host`). A package with a `subject.yaml` beside its program (`sitl/homeloop/`: the deeds, the
+   arrivals, the occurrences it takes, its outcomes) is served by the subject host. A call's target is a selection,
+   its value the payload (`intent.yaml`: every slot rides; no atom carries a device): the host takes the command
+   before the tick and names its subject to the world, so the frame and `cmd(A)` reach the rules in one beat, one
+   matter at a time. A fired deed's orders go to each device's provider (the embedding's carrier: her providers'
+   `nina_home_do`); what the deed left and what was not reached are said with the call's outcome; a deed none of
+   whose orders was carried fails the call. What the world sees happen comes to the rules the same way. In nina-live
+   the providers' device lists are told to the world as their `discovered` events (a bridge until step 6), and her
+   log hands each settle's occurrences in. Tested in metis-runtime on a discovered home (the host as the world's
+   writer, and under an embedding's log). **Built; off:** no composition of hers has a subject package (step 7).
 6. **The providers** (nina-ha-plugin, the Tuya and ventilation plugins): `nina_home_discover` tells the home as the
    `discovered` event takes it, with no names and no pool; the slot binding in nina-ha-plugin `discover/` is
    retired. **Design only.**

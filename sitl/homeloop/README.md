@@ -16,6 +16,7 @@ the semantic world's, told to it by a provider, and the rules read one subject a
 | file | what it is |
 |---|---|
 | `home_devices.llp`, `domain.yaml` | the one package: fifteen rules over closed vocabularies (acts, kinds, states, what happens), the frame's beliefs and levels |
+| `subject.yaml`, `intent.yaml` | its host's spec (the deeds, the arrivals, the occurrences it takes, its outcomes) and its card: what her running host reads (metis-runtime `metishome/subject.go`); the loop reads the same spec |
 | `kinds.py` | an entity's kind, capabilities, levels and modes (with its own bounds and options), how its state is read, its services |
 | `discover.py` | Home Assistant's registries → what a provider tells the world (`discovered`): no names, no pool; what is not modelled |
 | `world.py` | the semantic world as a subprocess (`sitl/semworld-step`: metis-worlds' Go world, one event in, one reply out) |

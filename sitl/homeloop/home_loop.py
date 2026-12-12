@@ -43,15 +43,14 @@ MANIFEST = yaml.safe_load((HERE / 'domain.yaml').read_text())
 COMMANDS = MANIFEST['commands']
 # the rule that fires → the deed it is on the subject (go: the wish's own act, on all of it). A mark is an act: her
 # own deed on the thing (the lights she turned off herself)
-DEEDS = {'go': {}, 'vacant_off': {'act': 'turn_off', 'kind': 'light', 'mark': 'turn_off'},
-         'welcome': {'act': 'turn_on', 'only': 'turn_off', 'unmark': 'turn_off'},
-         'taken_back': {'only': 'turn_off', 'unmark': 'turn_off'}}       # no act: only her mark comes off
+SUBJECT = yaml.safe_load((HERE / 'subject.yaml').read_text())     # the host's spec, as her running host reads it
+DEEDS = SUBJECT['deeds']
 MEMBER = 'home'
 # the shell's words → the act
 ACTS = {'on': 'turn_on', 'off': 'turn_off', 'open': 'open', 'shut': 'shut', 'stop': 'stop', 'play': 'play',
         'pause': 'pause', 'set': 'set', 'tune': 'set'}
-ARRIVALS = ('cmd', 'occurred', 'failed')
-OUTCOMES = ('done', 'refused', 'auto', 'unreached', 'noticed', 'freed')
+ARRIVALS = tuple(SUBJECT['arrivals'])
+OUTCOMES = tuple(SUBJECT['outcomes'])
 # what the world sees happen that her rules take (the package's home_event type); the world says more
 TAKEN = re.search(r'^type home_event \{([^}]*)\}', PROGRAM.read_text(), re.M).group(1).split()
 FIRED = re.compile(r'^(\w+)(?:\[(.*)\])?$')
