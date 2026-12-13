@@ -1,0 +1,8 @@
+% a timer rings; a guest says 'stop': the timer is ended
+assert attending(timer)
+assert held_by(rang)
+assert single
+assert asker(guest)
+assert bare(end)
+run 40
+state

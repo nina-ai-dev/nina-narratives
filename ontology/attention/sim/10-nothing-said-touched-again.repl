@@ -1,0 +1,7 @@
+% touched again a moment later (the world gives no anew): before them, nothing said
+assert attending(airing)
+assert held_by(touched)
+assert single
+assert drawn(airing,touched)
+run 40
+state

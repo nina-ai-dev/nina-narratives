@@ -1,0 +1,8 @@
+% a contact before them; a guest says 'invite': it is that person, and a guest's invite is not carried out
+assert attending(person)
+assert held_by(touched)
+assert single
+assert asker(guest)
+assert bare(invite)
+run 40
+state

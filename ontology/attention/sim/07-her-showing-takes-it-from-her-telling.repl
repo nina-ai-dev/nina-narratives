@@ -1,0 +1,7 @@
+% she told of a parcel, then shows the weather: of a kind, the later one has it
+assert attending(parcel)
+assert held_by(told)
+assert single
+assert drawn(weather,shown)
+run 40
+state

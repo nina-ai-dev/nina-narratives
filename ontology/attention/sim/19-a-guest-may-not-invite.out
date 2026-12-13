@@ -1,0 +1,6 @@
+asker(guest) 1
+attending(person) 1
+held_by(touched) 1
+meant(invite,person) 1
+single 1
+turned_away(invite,person) 1

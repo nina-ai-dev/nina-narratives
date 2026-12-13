@@ -1,0 +1,7 @@
+% she had told of a message; a person touches a contact: the person's thing is before them
+assert attending(person)
+assert held_by(told)
+assert single
+assert drawn(person,touched)
+run 40
+state

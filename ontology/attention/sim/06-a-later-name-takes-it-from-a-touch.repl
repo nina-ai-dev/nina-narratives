@@ -1,0 +1,7 @@
+% a contact touched, then a calendar named: of a kind, the later one has it
+assert attending(person)
+assert held_by(touched)
+assert single
+assert drawn(calendar,named)
+run 40
+state

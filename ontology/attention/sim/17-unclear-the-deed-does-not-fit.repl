@@ -1,0 +1,8 @@
+% a contact before them; 'stop': nothing to end in a person, so she says she does not know what
+assert attending(person)
+assert held_by(touched)
+assert single
+assert asker(owner)
+assert bare(end)
+run 40
+state

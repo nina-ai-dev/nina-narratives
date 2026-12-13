@@ -1,0 +1,6 @@
+% a room's reading touched on the sensors card: the place is told of
+assert unattended
+assert drawn(place,touched)
+assert anew(place)
+run 40
+state

@@ -1,0 +1,7 @@
+% the same while quiet is asked: before them, and told later
+assert unattended
+assert quiet
+assert drawn(airing,touched)
+assert anew(airing)
+run 40
+state

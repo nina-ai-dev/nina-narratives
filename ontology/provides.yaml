@@ -22,6 +22,9 @@ skills:
   channel:
     classes: [person, group, statement]
     port: "plugin.Channel, her chat layer (nina-live chat/)"
+  contacts:
+    classes: [person, group]   # reads only: whom she may write to or invite; a book never sends (nina-live docs/design/card-gestures.md)
+    port: "her contacts facility (nina-live: find by words, read by id; each entry keeps its provider's id), her People card"
   search:
     classes: [statement]
     port: "her web search (nina-live websearch)"

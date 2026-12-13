@@ -1,0 +1,79 @@
+% ontology/attention: what a person and she have before them now, and so what a touch, or words that name no thing,
+% are about (the maintainer, 2026-12-13: "we need attention and context for actions"; nina-live
+% docs/design/card-gestures.md). Attention is drawn to a thing in one of a few ways: it calls by itself (a timer
+% rings), a person touches it on a card or names it, she tells about it or shows it. One thing is before them at a
+% time. What calls by itself is before everything until it is over; what a person did is before what she did; between
+% two of a kind the later one has it. What does not get attention waits beside it, and the world brings it back when
+% what was before them is over.
+% Two things follow from it. A thing touched that has a level to tell (a place and its readings, something going on
+% that moves a quality) is told of, once, and she asks whether that is right: agency says whether now or later.
+% Anything else touched is only before them, in silence. And a request whose words name a deed and no thing ("send
+% the message", "stop") is about what is before them, when the deed makes sense on it and nothing else of its kind
+% stands beside it; with a rival she asks which, and with nothing it could be she says so.
+% No individuals: which person, which room, which timer rides beside the atom, in the semantic world. The world also
+% says what LLP cannot test: that nothing is before them, that the thing stands alone, that it was not told of a
+% moment ago.
+% needs: classes qualities activity influence agency
+catalog onto_attention 1.
+types (class deed draw urgency).
+bwd drawing(draw).                 % a way attention is drawn
+bwd before(draw, draw).          % one step: drawn the first way, it is before what was drawn the second way
+bwd above(draw, draw).
+bwd alike(draw, draw).           % of a kind: the later one has it (stated once)
+bwd akin(draw, draw).            % either way round, and each with itself
+bwd yields(draw, draw).          % held the first way, attention gives way to what is drawn the second way
+bwd keeps(draw, draw).           % ... or stays, and what was drawn waits beside it
+bwd speaks(class).               % a thing that has levels of its own to tell (stated)
+bwd levelled(class).             % touched, there is something to tell of it: how it is
+bwd flaw_before(draw, draw).      % before it and of its kind at once
+bwd flaw_above(draw).            % before itself
+
+above(S, T) :- before(S, T).
+above(S, T) :- before(S, M), above(M, T).
+akin(S, S) :- drawing(S).
+akin(S, T) :- alike(S, T).
+akin(S, T) :- alike(T, S).
+yields(T, S) :- above(S, T).
+yields(T, S) :- akin(T, S).
+keeps(T, S) :- above(T, S).
+levelled(K) :- speaks(K).
+levelled(K) :- pushing(K, Q, L).
+flaw_before(S, T) :- above(S, T), akin(S, T).
+flaw_above(S) :- above(S, S).
+
+namespace attention produce (dyn).
+pred drawn(class, draw) : attention.      % an edge: attention is drawn to a K, that way
+pred attending(class) : attention.        % a reading: what is before them now (the world keeps one)
+pred held_by(draw) : attention.           % a reading, with it: how it was drawn
+pred unattended : attention.              % a reading: nothing is before them
+pred single : attention.                  % a reading, with attending: nothing else of its class stands beside it
+pred rivalled : attention.                % a reading, with attending: another of its class stands beside it
+pred anew(class) : attention.             % a reading, with a touch: she has not told of it a moment ago
+pred bare(deed) : attention.              % an edge: a request whose words name a deed and no thing
+pred attend(class, draw) : attention.     % it is before them now (the world keeps it)
+pred beside(class, draw) : attention.     % it waits beside what is before them
+pred tell_of(class) : attention.          % she tells how it is, and asks whether that is right
+pred meant(deed, class) : attention.      % the thing the words did not name
+pred which(deed, class) : attention.      % two of a kind it could be: she asks which
+pred no_thing(deed) : attention.           % nothing before them it could be done to: she says so
+
+stage act {
+  % ── where attention goes ──
+  %% The {K} is before us now.
+  turn_to [dyn] : drawn(K, S) * $unattended -o attend(K, S).
+  %% The {K} is before us now.
+  turn_from [dyn] : drawn(K, S) * $held_by(T) * yields(T, S) -o attend(K, S).
+  %% I keep the {K} in mind, and stay with what is before us.
+  stay_with [dyn] : drawn(K, S) * $held_by(T) * keeps(T, S) -o beside(K, S).
+  % ── a thing touched that has something to tell: once, and agency says when ──
+  %% You are looking at the {K}: I tell you how it is, and ask whether that is right for you.
+  tell [dyn] : $attend(K, touched) * levelled(K) * anew(K) -o tell_of(K) * telling(plain, K).
+  % ── words that name a deed and no thing are about what is before them ──
+  %% You mean the {K}.
+  it [dyn] : bare(D) * $attending(K) * $single * applying(D, K) -o asked(D, K) * meant(D, K).
+  %% Two of them it could be: which {K} do you mean?
+  it_which [dyn] : bare(D) * $attending(K) * $rivalled * applying(D, K) -o which(D, K).
+}
+% What is left of the words when nothing before them took them.
+%% I do not know what to {D}: tell me which.
+qui it_nothing [dyn] : act * bare(D) -o act * no_thing(D).

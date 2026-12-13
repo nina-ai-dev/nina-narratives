@@ -1,0 +1,5 @@
+% a person touches a contact, nothing before them: it is before them now, in silence
+assert unattended
+assert drawn(person,touched)
+run 40
+state

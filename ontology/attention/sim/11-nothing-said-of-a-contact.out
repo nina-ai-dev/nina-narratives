@@ -1,0 +1,3 @@
+anew(person) 1
+attend(person,touched) 1
+unattended 1

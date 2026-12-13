@@ -1,0 +1,7 @@
+% a timer rings; a person touches the music: it waits beside until the ring is over
+assert attending(timer)
+assert held_by(rang)
+assert single
+assert drawn(music,touched)
+run 40
+state

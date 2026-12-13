@@ -229,3 +229,9 @@ bent:
   more: {nina_only: "A relative wish for more of a quality: a direction, never a level."}
   less: {nina_only: "A relative wish for less of a quality."}
   enough: {nina_only: "It is right as it is now."}
+draw:
+  rang: {nina_only: "What draws attention to a thing: it rang or alarmed (a timer, a door left open); it comes before anything else."}
+  touched: {nina_only: "What draws attention to a thing: a person touched it on one of her screens, without words."}
+  named: {nina_only: "What draws attention to a thing: a person named it in words."}
+  told: {nina_only: "What draws attention to a thing: she spoke of it on her own (a message she read out, a reading she gave)."}
+  shown: {nina_only: "What draws attention to a thing: she showed it on her screen unasked (the stage, a card)."}

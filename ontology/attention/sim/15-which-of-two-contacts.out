@@ -1,0 +1,5 @@
+asker(owner) 1
+attending(person) 1
+held_by(touched) 1
+rivalled 1
+which(tell,person) 1

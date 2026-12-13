@@ -1,0 +1,4 @@
+attend(place,touched) 1
+say_now(place) 1
+tell_of(place) 1
+unattended 1

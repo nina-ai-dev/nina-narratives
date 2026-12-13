@@ -1,0 +1,15 @@
+catalog onto_attention_facts 1.
+% How attention is drawn to a thing: it calls by itself (a timer rings, a call comes in, an alarm); a person touches
+% it on one of her cards; a person names it; she tells about it (a message she reads out, a result); she shows it (a
+% card she brings up, her stage).
+type draw {rang touched named told shown}.
+drawing(rang). drawing(touched). drawing(named). drawing(told). drawing(shown).
+% What calls by itself is before everything, until it is over. What a person did is before what she did: her own
+% telling never takes a person's thing from before them (it waits beside it).
+before(rang, touched). before(rang, named).
+before(touched, told). before(touched, shown). before(named, told). before(named, shown).
+% Of a kind, the later one has it: a person's touch and a person's word; her telling and her showing.
+alike(touched, named). alike(told, shown).
+% A place has levels of its own to tell (its readings: the temperature there, the air). What goes on and moves a
+% quality has too, and that is derived (influence: pushes).
+speaks(place).

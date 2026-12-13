@@ -1,0 +1,4 @@
+attending(person) 1
+beside(person,told) 1
+held_by(touched) 1
+single 1

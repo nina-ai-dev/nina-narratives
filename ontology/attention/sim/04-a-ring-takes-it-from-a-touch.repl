@@ -1,0 +1,7 @@
+% a contact is before them; a timer rings: the timer is before them
+assert attending(person)
+assert held_by(touched)
+assert single
+assert drawn(timer,rang)
+run 40
+state

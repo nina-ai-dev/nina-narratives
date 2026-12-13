@@ -1,0 +1,6 @@
+% a contact has no level to tell: before them, nothing said, though it is new
+assert unattended
+assert drawn(person,touched)
+assert anew(person)
+run 40
+state

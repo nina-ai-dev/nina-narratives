@@ -1,0 +1,6 @@
+% nothing before them; 'send the message': she says she does not know to whom
+assert unattended
+assert asker(owner)
+assert bare(tell)
+run 40
+state

@@ -1,0 +1,4 @@
+attend(timer,rang) 1
+attending(person) 1
+held_by(touched) 1
+single 1

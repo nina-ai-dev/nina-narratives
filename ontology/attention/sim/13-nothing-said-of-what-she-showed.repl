@@ -1,0 +1,6 @@
+% she shows the ventilation herself: before them, and she does not tell of it by that
+assert unattended
+assert drawn(airing,shown)
+assert anew(airing)
+run 40
+state

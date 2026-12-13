@@ -1,0 +1,4 @@
+attend(airing,touched) 1
+say_now(airing) 1
+tell_of(airing) 1
+unattended 1

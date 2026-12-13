@@ -1,0 +1,6 @@
+% a person touches the ventilation, not told of lately: before them, told of, and now
+assert unattended
+assert drawn(airing,touched)
+assert anew(airing)
+run 40
+state
