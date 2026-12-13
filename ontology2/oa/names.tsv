@@ -1,0 +1,77 @@
+atom	iri	kind	label
+as_ordered_collection_term	http://www.w3.org/ns/activitystreams#OrderedCollection	term	
+oa_annotation	http://www.w3.org/ns/oa#Annotation	class	Annotation
+oa_annotation_service	http://www.w3.org/ns/oa#annotationService	property	annotationService
+oa_assessing	http://www.w3.org/ns/oa#assessing	individual	assessing
+oa_body_value	http://www.w3.org/ns/oa#bodyValue	property	bodyValue
+oa_bookmarking	http://www.w3.org/ns/oa#bookmarking	individual	bookmarking
+oa_cached_source	http://www.w3.org/ns/oa#cachedSource	property	cachedSource
+oa_canonical	http://www.w3.org/ns/oa#canonical	property	canonical
+oa_choice	http://www.w3.org/ns/oa#Choice	class	Choice
+oa_classifying	http://www.w3.org/ns/oa#classifying	individual	classifying
+oa_commenting	http://www.w3.org/ns/oa#commenting	individual	commenting
+oa_css_selector	http://www.w3.org/ns/oa#CssSelector	class	CssSelector
+oa_css_style	http://www.w3.org/ns/oa#CssStyle	class	CssStyle
+oa_data_position_selector	http://www.w3.org/ns/oa#DataPositionSelector	class	DataPositionSelector
+oa_describing	http://www.w3.org/ns/oa#describing	individual	describing
+oa_direction	http://www.w3.org/ns/oa#Direction	class	Direction
+oa_editing	http://www.w3.org/ns/oa#editing	individual	editing
+oa_end	http://www.w3.org/ns/oa#end	property	end
+oa_exact	http://www.w3.org/ns/oa#exact	property	exact
+oa_fragment_selector	http://www.w3.org/ns/oa#FragmentSelector	class	FragmentSelector
+oa_has_body	http://www.w3.org/ns/oa#hasBody	property	hasBody
+oa_has_end_selector	http://www.w3.org/ns/oa#hasEndSelector	property	hasEndSelector
+oa_has_purpose	http://www.w3.org/ns/oa#hasPurpose	property	hasPurpose
+oa_has_scope	http://www.w3.org/ns/oa#hasScope	property	hasScope
+oa_has_selector	http://www.w3.org/ns/oa#hasSelector	property	hasSelector
+oa_has_source	http://www.w3.org/ns/oa#hasSource	property	hasSource
+oa_has_start_selector	http://www.w3.org/ns/oa#hasStartSelector	property	hasStartSelector
+oa_has_state	http://www.w3.org/ns/oa#hasState	property	hasState
+oa_has_target	http://www.w3.org/ns/oa#hasTarget	property	hasTarget
+oa_highlighting	http://www.w3.org/ns/oa#highlighting	individual	highlighting
+oa_http_request_state	http://www.w3.org/ns/oa#HttpRequestState	class	HttpRequestState
+oa_identifying	http://www.w3.org/ns/oa#identifying	individual	identifying
+oa_linking	http://www.w3.org/ns/oa#linking	individual	linking
+oa_ltr_direction	http://www.w3.org/ns/oa#ltrDirection	individual	ltrDirection
+oa_moderating	http://www.w3.org/ns/oa#moderating	individual	moderating
+oa_motivated_by	http://www.w3.org/ns/oa#motivatedBy	property	motivatedBy
+oa_motivation	http://www.w3.org/ns/oa#Motivation	class	Motivation
+oa_namespace	http://www.w3.org/ns/oa#	term	
+oa_prefer_contained_descriptions	http://www.w3.org/ns/oa#PreferContainedDescriptions	individual	PreferContainedDescriptions
+oa_prefer_contained_ir_is	http://www.w3.org/ns/oa#PreferContainedIRIs	individual	PreferContainedIRIs
+oa_prefix	http://www.w3.org/ns/oa#prefix	property	prefix
+oa_processing_language	http://www.w3.org/ns/oa#processingLanguage	property	processingLanguage
+oa_questioning	http://www.w3.org/ns/oa#questioning	individual	questioning
+oa_range_selector	http://www.w3.org/ns/oa#RangeSelector	class	RangeSelector
+oa_refined_by	http://www.w3.org/ns/oa#refinedBy	property	refinedBy
+oa_rendered_via	http://www.w3.org/ns/oa#renderedVia	property	renderedVia
+oa_replying	http://www.w3.org/ns/oa#replying	individual	replying
+oa_resource_selection	http://www.w3.org/ns/oa#ResourceSelection	class	ResourceSelection
+oa_rtl_direction	http://www.w3.org/ns/oa#rtlDirection	individual	rtlDirection
+oa_selector	http://www.w3.org/ns/oa#Selector	class	Selector
+oa_source_date	http://www.w3.org/ns/oa#sourceDate	property	sourceDate
+oa_source_date_end	http://www.w3.org/ns/oa#sourceDateEnd	property	sourceDateEnd
+oa_source_date_start	http://www.w3.org/ns/oa#sourceDateStart	property	sourceDateStart
+oa_specific_resource	http://www.w3.org/ns/oa#SpecificResource	class	SpecificResource
+oa_start	http://www.w3.org/ns/oa#start	property	start
+oa_state	http://www.w3.org/ns/oa#State	class	State
+oa_style	http://www.w3.org/ns/oa#Style	class	Style
+oa_style_class	http://www.w3.org/ns/oa#styleClass	property	styleClass
+oa_styled_by	http://www.w3.org/ns/oa#styledBy	property	styledBy
+oa_suffix	http://www.w3.org/ns/oa#suffix	property	suffix
+oa_svg_selector	http://www.w3.org/ns/oa#SvgSelector	class	SvgSelector
+oa_tagging	http://www.w3.org/ns/oa#tagging	individual	tagging
+oa_text_direction	http://www.w3.org/ns/oa#textDirection	property	textDirection
+oa_text_position_selector	http://www.w3.org/ns/oa#TextPositionSelector	class	TextPositionSelector
+oa_text_quote_selector	http://www.w3.org/ns/oa#TextQuoteSelector	class	TextQuoteSelector
+oa_textual_body	http://www.w3.org/ns/oa#TextualBody	class	TextualBody
+oa_time_state	http://www.w3.org/ns/oa#TimeState	class	TimeState
+oa_via	http://www.w3.org/ns/oa#via	property	via
+oa_x_path_selector	http://www.w3.org/ns/oa#XPathSelector	class	XPathSelector
+prov_was_revision_of	http://www.w3.org/ns/prov#wasRevisionOf	property	
+rdfs_resource	http://www.w3.org/2000/01/rdf-schema#Resource	term	
+skos_concept	http://www.w3.org/2004/02/skos/core#Concept	class	
+x_openannotation_org_spec__7e9b_oa_owl	http://www.openannotation.org/spec/core/20130208/oa.owl	term	
+xsd_date_time	http://www.w3.org/2001/XMLSchema#dateTime	term	
+xsd_non_negative_integer	http://www.w3.org/2001/XMLSchema#nonNegativeInteger	term	
+xsd_string	http://www.w3.org/2001/XMLSchema#string	term	

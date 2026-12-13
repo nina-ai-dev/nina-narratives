@@ -1,0 +1,58 @@
+atom	iri	kind	label
+foaf_agent	http://xmlns.com/foaf/0.1/Agent	class	
+foaf_member	http://xmlns.com/foaf/0.1/member	term	
+foaf_organization	http://xmlns.com/foaf/0.1/Organization	class	
+foaf_person	http://xmlns.com/foaf/0.1/Person	class	
+org_based_at	http://www.w3.org/ns/org#basedAt	property	based At
+org_change_event	http://www.w3.org/ns/org#ChangeEvent	class	Change Event
+org_changed_by	http://www.w3.org/ns/org#changedBy	property	changed by
+org_classification	http://www.w3.org/ns/org#classification	property	classification
+org_formal_organization	http://www.w3.org/ns/org#FormalOrganization	class	Formal Organization
+org_has_member	http://www.w3.org/ns/org#hasMember	property	has member
+org_has_membership	http://www.w3.org/ns/org#hasMembership	property	membership
+org_has_post	http://www.w3.org/ns/org#hasPost	property	post
+org_has_primary_site	http://www.w3.org/ns/org#hasPrimarySite	property	primary Site
+org_has_registered_site	http://www.w3.org/ns/org#hasRegisteredSite	property	registered Site
+org_has_site	http://www.w3.org/ns/org#hasSite	property	has site
+org_has_sub_organization	http://www.w3.org/ns/org#hasSubOrganization	property	has SubOrganization
+org_has_unit	http://www.w3.org/ns/org#hasUnit	property	has Unit
+org_head	http://www.w3.org/ns/org#Head	individual	head
+org_head_of	http://www.w3.org/ns/org#headOf	property	head of
+org_held_by	http://www.w3.org/ns/org#heldBy	property	held by
+org_holds	http://www.w3.org/ns/org#holds	property	holds
+org_identifier	http://www.w3.org/ns/org#identifier	property	identifier
+org_linked_to	http://www.w3.org/ns/org#linkedTo	property	linked to
+org_location	http://www.w3.org/ns/org#location	property	location
+org_member	http://www.w3.org/ns/org#member	property	member
+org_member_during	http://www.w3.org/ns/org#memberDuring	property	member During
+org_member_of	http://www.w3.org/ns/org#memberOf	property	member of
+org_membership	http://www.w3.org/ns/org#Membership	class	Membership
+org_organization	http://www.w3.org/ns/org#Organization	class	Organization
+org_organization_prop	http://www.w3.org/ns/org#organization	property	organization
+org_organizational_collaboration	http://www.w3.org/ns/org#OrganizationalCollaboration	class	Endeavour
+org_organizational_unit	http://www.w3.org/ns/org#OrganizationalUnit	class	OrganizationalUnit
+org_original_organization	http://www.w3.org/ns/org#originalOrganization	property	original organization
+org_post	http://www.w3.org/ns/org#Post	class	Post
+org_post_in	http://www.w3.org/ns/org#postIn	property	post in
+org_purpose	http://www.w3.org/ns/org#purpose	property	purpose
+org_remuneration	http://www.w3.org/ns/org#remuneration	property	remuneration
+org_reports_to	http://www.w3.org/ns/org#reportsTo	property	reports to
+org_resulted_from	http://www.w3.org/ns/org#resultedFrom	property	resulted from
+org_resulting_organization	http://www.w3.org/ns/org#resultingOrganization	property	resulted in
+org_role	http://www.w3.org/ns/org#Role	class	Role
+org_role_prop	http://www.w3.org/ns/org#role	property	role
+org_role_property	http://www.w3.org/ns/org#roleProperty	property	role (property)
+org_site	http://www.w3.org/ns/org#Site	class	Site
+org_site_address	http://www.w3.org/ns/org#siteAddress	property	site Address
+org_site_of	http://www.w3.org/ns/org#siteOf	property	site Of
+org_sub_organization_of	http://www.w3.org/ns/org#subOrganizationOf	property	subOrganization of
+org_transitive_sub_organization_of	http://www.w3.org/ns/org#transitiveSubOrganizationOf	property	transitive sub-organization
+org_unit_of	http://www.w3.org/ns/org#unitOf	property	unit Of
+prov_activity	http://www.w3.org/ns/prov#Activity	class	
+prov_used	http://www.w3.org/ns/prov#used	property	
+prov_was_generated_by	http://www.w3.org/ns/prov#wasGeneratedBy	property	
+rdf_property	http://www.w3.org/1999/02/22-rdf-syntax-ns#Property	term	
+skos_concept	http://www.w3.org/2004/02/skos/core#Concept	class	
+skos_notation	http://www.w3.org/2004/02/skos/core#notation	property	
+x_purl_org_goodrelations_v_0d7d_business_entity	http://purl.org/goodrelations/v1#BusinessEntity	term	
+xsd_string	http://www.w3.org/2001/XMLSchema#string	term	

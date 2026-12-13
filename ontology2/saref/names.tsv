@@ -1,0 +1,121 @@
+atom	iri	kind	label
+dcterms_creator	http://purl.org/dc/terms/creator	property	
+dcterms_description	http://purl.org/dc/terms/description	property	
+dcterms_issued	http://purl.org/dc/terms/issued	property	
+dcterms_license	http://purl.org/dc/terms/license	property	
+dcterms_modified	http://purl.org/dc/terms/modified	property	
+dcterms_publisher	http://purl.org/dc/terms/publisher	property	
+dcterms_source	http://purl.org/dc/terms/source	property	
+dcterms_title	http://purl.org/dc/terms/title	property	
+saref_accomplishes	https://saref.etsi.org/core/accomplishes	property	accomplishes
+saref_actuation	https://saref.etsi.org/core/Actuation	class	Actuation
+saref_actuator	https://saref.etsi.org/core/Actuator	class	Actuator
+saref_appliance	https://saref.etsi.org/core/Appliance	class	Appliance
+saref_command	https://saref.etsi.org/core/Command	class	Command
+saref_command_execution	https://saref.etsi.org/core/CommandExecution	class	Command Execution
+saref_command_of_interest	https://saref.etsi.org/core/CommandOfInterest	class	Command Of Interest
+saref_commodity	https://saref.etsi.org/core/Commodity	class	Commodity
+saref_consists_of	https://saref.etsi.org/core/consistsOf	property	consists of
+saref_consumes	https://saref.etsi.org/core/consumes	property	consumes
+saref_controls	https://saref.etsi.org/core/controls	property	controls
+saref_device	https://saref.etsi.org/core/Device	class	Device
+saref_device_kind	https://saref.etsi.org/core/DeviceKind	class	Device kinds
+saref_feature_kind	https://saref.etsi.org/core/FeatureKind	class	Feature kinds
+saref_feature_of_interest	https://saref.etsi.org/core/FeatureOfInterest	class	Feature of interest
+saref_function	https://saref.etsi.org/core/Function	class	Function
+saref_function_of_interest	https://saref.etsi.org/core/FunctionOfInterest	class	Function of Interest
+saref_has_applicable_time	https://saref.etsi.org/core/hasApplicableTime	property	has applicable time
+saref_has_command	https://saref.etsi.org/core/hasCommand	property	has command
+saref_has_command_kind	https://saref.etsi.org/core/hasCommandKind	property	has command kind
+saref_has_command_of_interest	https://saref.etsi.org/core/hasCommandOfInterest	property	has command of interest
+saref_has_device_kind	https://saref.etsi.org/core/hasDeviceKind	property	has device kind
+saref_has_feature_kind	https://saref.etsi.org/core/hasFeatureKind	property	has feature kind
+saref_has_function	https://saref.etsi.org/core/hasFunction	property	has function
+saref_has_function_kind	https://saref.etsi.org/core/hasFunctionKind	property	has function kind
+saref_has_function_of_interest	https://saref.etsi.org/core/hasFunctionOfInterest	property	has function of interest
+saref_has_identifier	https://saref.etsi.org/core/hasIdentifier	property	has identifier
+saref_has_input	https://saref.etsi.org/core/hasInput	property	has input
+saref_has_mandatory_command	https://saref.etsi.org/core/hasMandatoryCommand	property	has mandatory command
+saref_has_manufacturer	https://saref.etsi.org/core/hasManufacturer	property	has manufacturer
+saref_has_model	https://saref.etsi.org/core/hasModel	property	has model
+saref_has_operation	https://saref.etsi.org/core/hasOperation	property	has operation
+saref_has_optional_command	https://saref.etsi.org/core/hasOptionalCommand	property	has optional command
+saref_has_output	https://saref.etsi.org/core/hasOutput	property	has output
+saref_has_phenomenon_time	https://saref.etsi.org/core/hasPhenomenonTime	property	has phenomenon time
+saref_has_profile	https://saref.etsi.org/core/hasProfile	property	has profile
+saref_has_property	https://saref.etsi.org/core/hasProperty	property	has property
+saref_has_property_kind	https://saref.etsi.org/core/hasPropertyKind	property	has property kind
+saref_has_property_of_interest	https://saref.etsi.org/core/hasPropertyOfInterest	property	has property of interest
+saref_has_property_value	https://saref.etsi.org/core/hasPropertyValue	property	has property value
+saref_has_result	https://saref.etsi.org/core/hasResult	property	has result
+saref_has_result_time	https://saref.etsi.org/core/hasResultTime	property	has result time
+saref_has_revision_number	https://saref.etsi.org/core/hasRevisionNumber	property	has revision number
+saref_has_state	https://saref.etsi.org/core/hasState	property	has state
+saref_has_state_kind	https://saref.etsi.org/core/hasStateKind	property	has state kind
+saref_has_state_of_interest	https://saref.etsi.org/core/hasStateOfInterest	property	has state of interest
+saref_has_state_value	https://saref.etsi.org/core/hasStateValue	property	has state value
+saref_has_timestamp	https://saref.etsi.org/core/hasTimestamp	property	has timestamp
+saref_has_value	https://saref.etsi.org/core/hasValue	property	has value
+saref_has_version	https://saref.etsi.org/core/hasVersion	property	has version
+saref_is_accomplished_by	https://saref.etsi.org/core/isAccomplishedBy	property	is accomplished by
+saref_is_command_of	https://saref.etsi.org/core/isCommandOf	property	is command of
+saref_is_command_of_interest_of	https://saref.etsi.org/core/isCommandOfInterestOf	property	is command of interest of
+saref_is_consumed_by	https://saref.etsi.org/core/isConsumedBy	property	is consumed by
+saref_is_controlled_by	https://saref.etsi.org/core/isControlledBy	property	is controlled by
+saref_is_execution_of	https://saref.etsi.org/core/isExecutionOf	property	is execution of
+saref_is_function_of	https://saref.etsi.org/core/isFunctionOf	property	is function of
+saref_is_function_of_interest_of	https://saref.etsi.org/core/isFunctionOfInterestOf	property	is function of interest of
+saref_is_measured_in	https://saref.etsi.org/core/isMeasuredIn	property	is measured in
+saref_is_observed_by	https://saref.etsi.org/core/isObservedBy	property	is observed by
+saref_is_offered_by	https://saref.etsi.org/core/isOfferedBy	property	is offered by
+saref_is_operation_of	https://saref.etsi.org/core/isOperationOf	property	is operation of
+saref_is_produced_by	https://saref.etsi.org/core/isProducedBy	property	is produced by
+saref_is_profile_of	https://saref.etsi.org/core/isProfileOf	property	is profile of
+saref_is_property_of	https://saref.etsi.org/core/isPropertyOf	property	is property of
+saref_is_property_of_interest_of	https://saref.etsi.org/core/isPropertyOfInterestOf	property	is property of interest of
+saref_is_state_of	https://saref.etsi.org/core/isStateOf	property	is state of
+saref_is_state_of_interest_of	https://saref.etsi.org/core/isStateOfInterestOf	property	is state of interest of
+saref_is_stored_by	https://saref.etsi.org/core/isStoredBy	property	is stored by
+saref_is_target_of	https://saref.etsi.org/core/isTargetOf	property	is target of
+saref_is_value_of_property	https://saref.etsi.org/core/isValueOfProperty	property	is value of property
+saref_is_value_of_state	https://saref.etsi.org/core/isValueOfState	property	is value of state
+saref_made_by	https://saref.etsi.org/core/madeBy	property	made by
+saref_made_execution	https://saref.etsi.org/core/madeExecution	property	made execution
+saref_meter	https://saref.etsi.org/core/Meter	class	Meter
+saref_observation	https://saref.etsi.org/core/Observation	class	Observation
+saref_observes	https://saref.etsi.org/core/observes	property	observes
+saref_offers	https://saref.etsi.org/core/offers	property	offers
+saref_operation	https://saref.etsi.org/core/Operation	class	Operation
+saref_operation_execution	https://saref.etsi.org/core/OperationExecution	class	Operation Execution
+saref_procedure_execution	https://saref.etsi.org/core/ProcedureExecution	class	Procedure Execution
+saref_produces	https://saref.etsi.org/core/produces	property	produces
+saref_profile	https://saref.etsi.org/core/Profile	class	Profile
+saref_profile_has_price	https://saref.etsi.org/core/profileHasPrice	property	has price
+saref_property	https://saref.etsi.org/core/Property	class	Property
+saref_property_of_interest	https://saref.etsi.org/core/PropertyOfInterest	class	Property of Interest
+saref_property_value	https://saref.etsi.org/core/PropertyValue	class	Property Value
+saref_represents	https://saref.etsi.org/core/represents	property	represents
+saref_sensor	https://saref.etsi.org/core/Sensor	class	Sensor
+saref_service	https://saref.etsi.org/core/Service	class	Service
+saref_state	https://saref.etsi.org/core/State	class	State
+saref_state_of_interest	https://saref.etsi.org/core/StateOfInterest	class	State of Interest
+saref_state_value	https://saref.etsi.org/core/StateValue	class	State Value
+saref_stores	https://saref.etsi.org/core/stores	property	stores
+saref_targets	https://saref.etsi.org/core/targets	property	targets
+saref_task	https://saref.etsi.org/core/Task	class	Task
+saref_unit_of_measure	https://saref.etsi.org/core/UnitOfMeasure	class	Unit of measure
+saref_when_property_value	https://saref.etsi.org/core/whenPropertyValue	property	when property value
+saref_when_state	https://saref.etsi.org/core/whenState	property	when state
+skos_broader	http://www.w3.org/2004/02/skos/core#broader	property	
+skos_example	http://www.w3.org/2004/02/skos/core#example	property	
+skos_history_note	http://www.w3.org/2004/02/skos/core#historyNote	property	
+skos_narrower	http://www.w3.org/2004/02/skos/core#narrower	property	
+skos_note	http://www.w3.org/2004/02/skos/core#note	property	
+skos_scope_note	http://www.w3.org/2004/02/skos/core#scopeNote	property	
+time_temporal_entity	http://www.w3.org/2006/time#TemporalEntity	class	
+time_temporal_position	http://www.w3.org/2006/time#TemporalPosition	class	
+vann_preferred_namespace_prefix	http://purl.org/vocab/vann/preferredNamespacePrefix	property	
+vann_preferred_namespace_uri	http://purl.org/vocab/vann/preferredNamespaceUri	property	
+x_saref_etsi_org_saref4sys_5261_system	https://saref.etsi.org/saref4syst/System	class	
+xsd_date_time	http://www.w3.org/2001/XMLSchema#dateTime	term	
+xsd_string	http://www.w3.org/2001/XMLSchema#string	term	

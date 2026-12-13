@@ -1,0 +1,4 @@
+% ontology2/fixture: invented terms for the rules' own test (check.py §3): no vocabulary's.
+catalog o2_fixture_terms 1.
+type term {a b c d e f p q r s t i1 i2 i3 i4 x y z}.
+type bound {exactly_1}.

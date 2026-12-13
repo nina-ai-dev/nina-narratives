@@ -1,0 +1,106 @@
+atom	iri	kind	label
+owl_thing	http://www.w3.org/2002/07/owl#Thing	class	
+owl_version_info	http://www.w3.org/2002/07/owl#versionInfo	property	
+prov_acted_on_behalf_of	http://www.w3.org/ns/prov#actedOnBehalfOf	property	actedOnBehalfOf
+prov_activity	http://www.w3.org/ns/prov#Activity	class	Activity
+prov_activity_influence	http://www.w3.org/ns/prov#ActivityInfluence	class	ActivityInfluence
+prov_activity_prop	http://www.w3.org/ns/prov#activity	property	activity
+prov_agent	http://www.w3.org/ns/prov#Agent	class	Agent
+prov_agent_influence	http://www.w3.org/ns/prov#AgentInfluence	class	AgentInfluence
+prov_agent_prop	http://www.w3.org/ns/prov#agent	property	agent
+prov_alternate_of	http://www.w3.org/ns/prov#alternateOf	property	alternateOf
+prov_aq	http://www.w3.org/ns/prov#aq	property	
+prov_association	http://www.w3.org/ns/prov#Association	class	Association
+prov_at_location	http://www.w3.org/ns/prov#atLocation	property	atLocation
+prov_at_time	http://www.w3.org/ns/prov#atTime	class	atTime
+prov_attribution	http://www.w3.org/ns/prov#Attribution	class	Attribution
+prov_bundle	http://www.w3.org/ns/prov#Bundle	class	Bundle
+prov_category	http://www.w3.org/ns/prov#category	property	
+prov_collection	http://www.w3.org/ns/prov#Collection	class	Collection
+prov_communication	http://www.w3.org/ns/prov#Communication	class	Communication
+prov_component	http://www.w3.org/ns/prov#component	property	
+prov_constraints	http://www.w3.org/ns/prov#constraints	property	
+prov_definition	http://www.w3.org/ns/prov#definition	property	
+prov_delegation	http://www.w3.org/ns/prov#Delegation	class	Delegation
+prov_derivation	http://www.w3.org/ns/prov#Derivation	class	Derivation
+prov_dm	http://www.w3.org/ns/prov#dm	property	
+prov_editorial_note	http://www.w3.org/ns/prov#editorialNote	property	
+prov_editors_definition	http://www.w3.org/ns/prov#editorsDefinition	property	
+prov_empty_collection	http://www.w3.org/ns/prov#EmptyCollection	class	EmptyCollection
+prov_end	http://www.w3.org/ns/prov#End	class	End
+prov_ended_at_time	http://www.w3.org/ns/prov#endedAtTime	property	endedAtTime
+prov_entity	http://www.w3.org/ns/prov#Entity	class	Entity
+prov_entity_influence	http://www.w3.org/ns/prov#EntityInfluence	class	EntityInfluence
+prov_entity_prop	http://www.w3.org/ns/prov#entity	property	entity
+prov_generated	http://www.w3.org/ns/prov#generated	property	generated
+prov_generated_at_time	http://www.w3.org/ns/prov#generatedAtTime	property	generatedAtTime
+prov_generation	http://www.w3.org/ns/prov#Generation	class	Generation
+prov_had_activity	http://www.w3.org/ns/prov#hadActivity	property	hadActivity
+prov_had_generation	http://www.w3.org/ns/prov#hadGeneration	property	hadGeneration
+prov_had_member	http://www.w3.org/ns/prov#hadMember	property	hadMember
+prov_had_plan	http://www.w3.org/ns/prov#hadPlan	property	hadPlan
+prov_had_primary_source	http://www.w3.org/ns/prov#hadPrimarySource	property	hadPrimarySource
+prov_had_role	http://www.w3.org/ns/prov#hadRole	property	hadRole
+prov_had_usage	http://www.w3.org/ns/prov#hadUsage	property	hadUsage
+prov_influence	http://www.w3.org/ns/prov#Influence	class	Influence
+prov_influenced	http://www.w3.org/ns/prov#influenced	property	influenced
+prov_influencer	http://www.w3.org/ns/prov#influencer	property	influencer
+prov_instantaneous_event	http://www.w3.org/ns/prov#InstantaneousEvent	class	InstantaneousEvent
+prov_invalidated	http://www.w3.org/ns/prov#invalidated	property	invalidated
+prov_invalidated_at_time	http://www.w3.org/ns/prov#invalidatedAtTime	property	invalidatedAtTime
+prov_invalidation	http://www.w3.org/ns/prov#Invalidation	class	Invalidation
+prov_inverse	http://www.w3.org/ns/prov#inverse	property	
+prov_location	http://www.w3.org/ns/prov#Location	class	Location
+prov_n	http://www.w3.org/ns/prov#n	property	
+prov_order	http://www.w3.org/ns/prov#order	property	
+prov_organization	http://www.w3.org/ns/prov#Organization	class	Organization
+prov_person	http://www.w3.org/ns/prov#Person	class	Person
+prov_plan	http://www.w3.org/ns/prov#Plan	class	Plan
+prov_primary_source	http://www.w3.org/ns/prov#PrimarySource	class	PrimarySource
+prov_qualified_association	http://www.w3.org/ns/prov#qualifiedAssociation	property	qualifiedAssociation
+prov_qualified_attribution	http://www.w3.org/ns/prov#qualifiedAttribution	property	qualifiedAttribution
+prov_qualified_communication	http://www.w3.org/ns/prov#qualifiedCommunication	property	qualifiedCommunication
+prov_qualified_delegation	http://www.w3.org/ns/prov#qualifiedDelegation	property	qualifiedDelegation
+prov_qualified_derivation	http://www.w3.org/ns/prov#qualifiedDerivation	property	qualifiedDerivation
+prov_qualified_end	http://www.w3.org/ns/prov#qualifiedEnd	property	qualifiedEnd
+prov_qualified_form	http://www.w3.org/ns/prov#qualifiedForm	property	
+prov_qualified_generation	http://www.w3.org/ns/prov#qualifiedGeneration	property	qualifiedGeneration
+prov_qualified_influence	http://www.w3.org/ns/prov#qualifiedInfluence	property	qualifiedInfluence
+prov_qualified_invalidation	http://www.w3.org/ns/prov#qualifiedInvalidation	property	qualifiedInvalidation
+prov_qualified_primary_source	http://www.w3.org/ns/prov#qualifiedPrimarySource	property	qualifiedPrimarySource
+prov_qualified_quotation	http://www.w3.org/ns/prov#qualifiedQuotation	property	qualifiedQuotation
+prov_qualified_revision	http://www.w3.org/ns/prov#qualifiedRevision	property	qualifiedRevision
+prov_qualified_start	http://www.w3.org/ns/prov#qualifiedStart	property	qualifiedStart
+prov_qualified_usage	http://www.w3.org/ns/prov#qualifiedUsage	property	qualifiedUsage
+prov_quotation	http://www.w3.org/ns/prov#Quotation	class	Quotation
+prov_revision	http://www.w3.org/ns/prov#Revision	class	Revision
+prov_role	http://www.w3.org/ns/prov#Role	class	Role
+prov_shares_definition_with	http://www.w3.org/ns/prov#sharesDefinitionWith	property	
+prov_software_agent	http://www.w3.org/ns/prov#SoftwareAgent	class	SoftwareAgent
+prov_specialization_of	http://www.w3.org/ns/prov#specializationOf	property	specializationOf
+prov_start	http://www.w3.org/ns/prov#Start	class	Start
+prov_started_at_time	http://www.w3.org/ns/prov#startedAtTime	property	startedAtTime
+prov_todo	http://www.w3.org/ns/prov#todo	property	
+prov_unqualified_form	http://www.w3.org/ns/prov#unqualifiedForm	property	
+prov_usage	http://www.w3.org/ns/prov#Usage	class	Usage
+prov_used	http://www.w3.org/ns/prov#used	property	used
+prov_value	http://www.w3.org/ns/prov#value	property	value
+prov_was_associated_with	http://www.w3.org/ns/prov#wasAssociatedWith	property	wasAssociatedWith
+prov_was_attributed_to	http://www.w3.org/ns/prov#wasAttributedTo	property	wasAttributedTo
+prov_was_derived_from	http://www.w3.org/ns/prov#wasDerivedFrom	property	wasDerivedFrom
+prov_was_ended_by	http://www.w3.org/ns/prov#wasEndedBy	property	wasEndedBy
+prov_was_generated_by	http://www.w3.org/ns/prov#wasGeneratedBy	property	wasGeneratedBy
+prov_was_influenced_by	http://www.w3.org/ns/prov#wasInfluencedBy	property	wasInfluencedBy
+prov_was_informed_by	http://www.w3.org/ns/prov#wasInformedBy	property	wasInformedBy
+prov_was_invalidated_by	http://www.w3.org/ns/prov#wasInvalidatedBy	property	wasInvalidatedBy
+prov_was_quoted_from	http://www.w3.org/ns/prov#wasQuotedFrom	property	wasQuotedFrom
+prov_was_revision_of	http://www.w3.org/ns/prov#wasRevisionOf	property	wasRevisionOf
+prov_was_started_by	http://www.w3.org/ns/prov#wasStartedBy	property	wasStartedBy
+rdfs_comment	http://www.w3.org/2000/01/rdf-schema#comment	property	
+rdfs_is_defined_by	http://www.w3.org/2000/01/rdf-schema#isDefinedBy	property	
+rdfs_label	http://www.w3.org/2000/01/rdf-schema#label	property	
+rdfs_see_also	http://www.w3.org/2000/01/rdf-schema#seeAlso	property	
+x_w3_org_ns_b975_prov_o	http://www.w3.org/ns/prov-o	term	
+x_w3_org_ns_b975_prov_o_20130312	http://www.w3.org/ns/prov-o-20130312	term	
+xcda391_it	http://www.w3.org/ns/prov-o#	term	W3C PROVenance Interchange Ontology (PROV-O)
+xsd_date_time	http://www.w3.org/2001/XMLSchema#dateTime	term	

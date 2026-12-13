@@ -1,0 +1,8 @@
+% ontology2/fixture with the rdf member: what metispy's solver and check.py's least model must both answer alike.
+catalog o2_fixture_sim 1.
+layers (dyn).
+stages (act).
+include "terms.llp".
+include "../rdf/rdf.llp".
+include "../rdf/facts.llp".
+include "facts.llp".

@@ -1,0 +1,114 @@
+% ontology2/rdf: what the vocabularies' statements mean, as RDF Schema and OWL 2 define it, and where they cannot all
+% hold. Every vocabulary member is facts of these relations, generated from its published file (tools/gen.py); this
+% member is the one written by hand. The names are the standards' own: a fact is one statement of a file whose parts
+% are all named, and the derived relations are the entailments the standards give them (RDFS rdfs2, rdfs3, rdfs5,
+% rdfs7, rdfs9, rdfs11; OWL 2 RL's equivalence, inverse, symmetric and transitive properties, intersections and
+% unions of named classes). OWL's open world stays open: nothing here concludes from what is not stated, and two
+% names are never taken to be two things (OWL makes no unique-name assumption).
+% needs: -
+catalog o2_rdf 1.
+types (term bound).
+
+% ── what a file states (one relation per kind of statement) ──
+bwd class(term).                    % rdf:type owl:Class / rdfs:Class
+bwd property(term).                 % rdf:type rdf:Property, or any of OWL's kinds of property
+bwd datatype(term).                 % rdf:type rdfs:Datatype
+bwd object_property(term).
+bwd datatype_property(term).
+bwd annotation_property(term).
+bwd functional(term).
+bwd inverse_functional(term).
+bwd transitive(term).
+bwd symmetric(term).
+bwd asymmetric(term).
+bwd reflexive(term).
+bwd irreflexive(term).
+bwd deprecated(term).               % owl:deprecated true, or an owl:DeprecatedClass / DeprecatedProperty
+bwd member(term, term).             % member(C, I): I rdf:type C, C no type of the languages themselves
+bwd sub_class(term, term).          % rdfs:subClassOf a named class (also each named class of an intersection)
+bwd equivalent_class(term, term).   % owl:equivalentClass a named class
+bwd disjoint(term, term).           % owl:disjointWith, AllDisjointClasses, disjointUnionOf, complementOf
+bwd union_of(term, term).           % union_of(C, A): C is the union of named classes, A one of them
+bwd sub_union(term, term).          % sub_union(C, A): C is under the union of named classes, A one of them
+bwd iff_all(term, term).            % iff_all(C, A): C is the intersection of classes, A a named one
+bwd one_of(term, term).             % one_of(C, I): C is exactly the individuals listed, I one of them
+bwd sub_property(term, term).       % rdfs:subPropertyOf
+bwd equivalent_property(term, term).
+bwd inverse(term, term).            % owl:inverseOf
+bwd property_disjoint(term, term).  % owl:propertyDisjointWith
+bwd domain(term, term).             % rdfs:domain a named class
+bwd range(term, term).              % rdfs:range a named class or datatype
+bwd domain_union(term, term).       % rdfs:domain the union of named classes, the class one of them
+bwd range_union(term, term).
+bwd domain_includes(term, term).    % schema.org's domainIncludes: a class it is meant for (no entailment)
+bwd range_includes(term, term).     % schema.org's rangeIncludes: a class its values are meant to be (no entailment)
+bwd some(term, term, term).         % some(C, P, D): C is under P some D (owl:someValuesFrom)
+bwd only(term, term, term).         % only(C, P, D): C is under P only D (owl:allValuesFrom)
+bwd has_value(term, term, term).    % has_value(C, P, V): C is under P value V
+bwd card(term, term, bound).        % card(C, P, B): C is under a cardinality B of P (exactly_1, min_0, max_1, …)
+bwd qcard(term, term, bound, term). % qcard(C, P, B, D): the same, counting only values of class D
+bwd iff_some(term, term, term).     % the same five, when C is equivalent to (not only under) the restriction
+bwd iff_only(term, term, term).
+bwd iff_has_value(term, term, term).
+bwd iff_card(term, term, bound).
+bwd iff_qcard(term, term, bound, term).
+bwd holds(term, term, term).        % holds(P, S, O): any other statement S P O of named terms (skos:broader, …)
+
+% ── what follows (RDFS, OWL 2 RL) ──
+% Written right-recursive, one stated step and then the rest, so a top-down reading (metispy's tabled SLD) and a
+% bottom-up one (check.py's least model) give the same answers on what has no circle; with circles (equivalent
+% classes are one), the least model is the standards' reading.
+bwd up(term, term).                 % up(C, D): one stated step from C to a class above it
+up(C, D) :- sub_class(C, D).
+up(C, D) :- equivalent_class(C, D).
+up(D, C) :- equivalent_class(C, D).
+up(C, A) :- iff_all(C, A).
+up(A, C) :- union_of(C, A).
+bwd above(term, term).              % above(C, D): every C is a D (reflexive on classes; rdfs9, rdfs11)
+above(C, C) :- class(C).
+above(C, D) :- up(C, D).
+above(C, E) :- up(C, D), above(D, E).
+bwd prop_up(term, term).            % one stated step from a property to one above it
+prop_up(P, Q) :- sub_property(P, Q).
+prop_up(P, Q) :- equivalent_property(P, Q).
+prop_up(Q, P) :- equivalent_property(P, Q).
+bwd prop_above(term, term).         % prop_above(P, Q): whatever is P is Q (rdfs5)
+prop_above(P, P) :- property(P).
+prop_above(P, Q) :- prop_up(P, Q).
+prop_above(P, R) :- prop_up(P, Q), prop_above(Q, R).
+bwd entails(term, term, term).      % entails(P, S, O): S P O, stated or following (rdfs7, inverse, symmetric, transitive)
+entails(P, S, O) :- holds(P, S, O).
+entails(Q, S, O) :- holds(P, S, O), prop_up(P, Q).
+entails(Q, S, O) :- prop_up(P, Q), entails(P, S, O).
+entails(Q, O, S) :- inverse(P, Q), entails(P, S, O).
+entails(P, O, S) :- inverse(P, Q), entails(Q, S, O).
+entails(P, O, S) :- symmetric(P), entails(P, S, O).
+entails(P, S, O) :- transitive(P), entails(P, S, M), entails(P, M, O). % prp-trp (doubly recursive: the least model's)
+bwd instance(term, term).           % instance(I, C): I is a C (rdfs2, rdfs3, rdfs9; one_of)
+bwd typed(term, term).              % typed(I, C): I is a C by a statement, before the classes above
+typed(I, C) :- member(C, I).
+typed(I, C) :- one_of(C, I).
+typed(S, C) :- domain(P, C), entails(P, S, O).
+typed(O, C) :- range(P, C), entails(P, S, O).
+instance(I, C) :- typed(I, C).
+instance(I, D) :- typed(I, C), above(C, D).
+
+% ── where they cannot all hold ──
+bwd flaw_unsatisfiable(term, term, term). % C is under two disjoint classes A and B: nothing can be a C
+bwd flaw_clash(term, term, term).         % I is an A and a B, and A and B are disjoint: the statements contradict
+bwd flaw_sorts(term).                     % P is both an object and a datatype property (OWL 2 DL forbids it)
+bwd flaw_asymmetric(term, term, term).    % P asymmetric, and S P O and O P S
+bwd flaw_irreflexive(term, term).         % P irreflexive, and S P S
+bwd flaw_property_disjoint(term, term, term, term). % P and Q disjoint, and S P O and S Q O
+flaw_unsatisfiable(C, A, B) :- above(C, A), above(C, B), disjoint(A, B).
+flaw_clash(I, A, B) :- instance(I, A), instance(I, B), disjoint(A, B).
+flaw_sorts(P) :- object_property(P), datatype_property(P).
+flaw_asymmetric(P, S, O) :- asymmetric(P), entails(P, S, O), entails(P, O, S).
+flaw_irreflexive(P, S) :- irreflexive(P), entails(P, S, S).
+flaw_property_disjoint(P, Q, S, O) :- property_disjoint(P, Q), entails(P, S, O), entails(Q, S, O).
+
+% ── what is odd but not wrong (the check lists it) ──
+bwd circular(term, term).           % C under D under C: OWL reads it as C and D the same class
+bwd pun(term).                      % one name for a class and a property (OWL 2 punning)
+circular(C, D) :- sub_class(C, D), above(D, C).
+pun(T) :- class(T), property(T).

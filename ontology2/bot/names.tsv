@@ -1,0 +1,47 @@
+atom	iri	kind	label
+bot_adjacent_element	https://w3id.org/bot#adjacentElement	property	adjacent element
+bot_adjacent_zone	https://w3id.org/bot#adjacentZone	property	adjacent zone
+bot_aggregates	https://w3id.org/bot#aggregates	property	aggregates
+bot_building	https://w3id.org/bot#Building	class	Building
+bot_contains_element	https://w3id.org/bot#containsElement	property	contains element
+bot_contains_zone	https://w3id.org/bot#containsZone	property	contains zone
+bot_element	https://w3id.org/bot#Element	class	Building element
+bot_has3_d_model	https://w3id.org/bot#has3DModel	property	has 3D model
+bot_has_building	https://w3id.org/bot#hasBuilding	property	has building
+bot_has_element	https://w3id.org/bot#hasElement	property	has element
+bot_has_simple3_d_model	https://w3id.org/bot#hasSimple3DModel	property	has simple 3D model
+bot_has_space	https://w3id.org/bot#hasSpace	property	has space
+bot_has_storey	https://w3id.org/bot#hasStorey	property	has storey
+bot_has_sub_element	https://w3id.org/bot#hasSubElement	property	has sub-element
+bot_has_zero_point	https://w3id.org/bot#hasZeroPoint	property	has zero point
+bot_hosts_element	https://w3id.org/bot#hostsElement	property	hosts element
+bot_interface	https://w3id.org/bot#Interface	class	Interface
+bot_interface_of	https://w3id.org/bot#interfaceOf	property	interface of
+bot_intersecting_element	https://w3id.org/bot#intersectingElement	property	intersecting element
+bot_intersects_zone	https://w3id.org/bot#intersectsZone	property	intersects zone
+bot_namespace	https://w3id.org/bot#	individual	
+bot_site	https://w3id.org/bot#Site	class	Site
+bot_space	https://w3id.org/bot#Space	class	Space
+bot_storey	https://w3id.org/bot#Storey	class	Storey
+bot_zone	https://w3id.org/bot#Zone	class	Zone
+dcterms_contributor	http://purl.org/dc/terms/contributor	property	
+dcterms_creator	http://purl.org/dc/terms/creator	property	
+dcterms_description	http://purl.org/dc/terms/description	property	
+dcterms_issued	http://purl.org/dc/terms/issued	property	
+dcterms_license	http://purl.org/dc/terms/license	property	
+dcterms_modified	http://purl.org/dc/terms/modified	property	
+dcterms_title	http://purl.org/dc/terms/title	property	
+schema_domain_includes	https://schema.org/domainIncludes	property	
+schema_name	https://schema.org/name	property	
+schema_person	https://schema.org/Person	class	
+schema_range_includes	https://schema.org/rangeIncludes	property	
+vann_preferred_namespace_prefix	http://purl.org/vocab/vann/preferredNamespacePrefix	property	
+vann_preferred_namespace_uri	http://purl.org/vocab/vann/preferredNamespaceUri	property	
+vcard_fn	http://www.w3.org/2006/vcard/ns#fn	property	
+vcard_individual	http://www.w3.org/2006/vcard/ns#Individual	class	
+vs_term_status	http://www.w3.org/2003/06/sw-vocab-status/ns#term_status	property	
+x703a64_it	http://maxime-lefrancois.info/me#	individual	
+x_orcid_org_5947_0000_0001_8020_4609	https://orcid.org/0000-0001-8020-4609	individual	
+x_orcid_org_5947_0000_0002_2033_859_x	https://orcid.org/0000-0002-2033-859X	individual	
+x_orcid_org_5947_0000_0002_6519_7057	https://orcid.org/0000-0002-6519-7057	individual	
+x_purl_org_vocommons_voaf_cc78_vocabulary	http://purl.org/vocommons/voaf#Vocabulary	class	

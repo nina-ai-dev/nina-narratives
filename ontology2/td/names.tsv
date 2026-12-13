@@ -1,0 +1,67 @@
+atom	iri	kind	label
+dcterms_description	http://purl.org/dc/terms/description	property	
+dcterms_title	http://purl.org/dc/terms/title	property	
+hctl_form	https://www.w3.org/2019/wot/hypermedia#Form	term	
+hctl_link	https://www.w3.org/2019/wot/hypermedia#Link	term	
+jsonschema_data_schema	https://www.w3.org/2019/wot/json-schema#DataSchema	term	
+td_action_affordance	https://www.w3.org/2019/wot/td#ActionAffordance	class	ActionAffordance
+td_base_uri	https://www.w3.org/2019/wot/td#baseURI	property	baseURI
+td_cancel_action	https://www.w3.org/2019/wot/td#cancelAction	individual	cancelAction
+td_defines_security_scheme	https://www.w3.org/2019/wot/td#definesSecurityScheme	property	definesSecurityScheme
+td_description	https://www.w3.org/2019/wot/td#description	property	description
+td_description_in_language	https://www.w3.org/2019/wot/td#descriptionInLanguage	property	descriptionInLanguage
+td_event_affordance	https://www.w3.org/2019/wot/td#EventAffordance	class	EventAffordance
+td_follows_profile	https://www.w3.org/2019/wot/td#followsProfile	property	followsProfile
+td_has_action_affordance	https://www.w3.org/2019/wot/td#hasActionAffordance	property	hasActionAffordance
+td_has_cancellation_schema	https://www.w3.org/2019/wot/td#hasCancellationSchema	property	hasCancellationSchema
+td_has_event_affordance	https://www.w3.org/2019/wot/td#hasEventAffordance	property	hasEventAffordance
+td_has_form	https://www.w3.org/2019/wot/td#hasForm	property	hasForm
+td_has_input_schema	https://www.w3.org/2019/wot/td#hasInputSchema	property	hasInputSchema
+td_has_instance_configuration	https://www.w3.org/2019/wot/td#hasInstanceConfiguration	property	hasInstanceConfiguration
+td_has_interaction_affordance	https://www.w3.org/2019/wot/td#hasInteractionAffordance	property	hasInteractionAffordance
+td_has_link	https://www.w3.org/2019/wot/td#hasLink	property	hasLink
+td_has_notification_response_schema	https://www.w3.org/2019/wot/td#hasNotificationResponseSchema	property	hasNotificationResponseSchema
+td_has_notification_schema	https://www.w3.org/2019/wot/td#hasNotificationSchema	property	hasNotificationSchema
+td_has_output_schema	https://www.w3.org/2019/wot/td#hasOutputSchema	property	hasOutputSchema
+td_has_property_affordance	https://www.w3.org/2019/wot/td#hasPropertyAffordance	property	hasPropertyAffordance
+td_has_security_configuration	https://www.w3.org/2019/wot/td#hasSecurityConfiguration	property	hasSecurityConfiguration
+td_has_subscription_schema	https://www.w3.org/2019/wot/td#hasSubscriptionSchema	property	hasSubscriptionSchema
+td_has_uri_template_schema	https://www.w3.org/2019/wot/td#hasUriTemplateSchema	property	hasUriTemplateSchema
+td_instance	https://www.w3.org/2019/wot/td#instance	property	instance
+td_interaction_affordance	https://www.w3.org/2019/wot/td#InteractionAffordance	class	InteractionAffordance
+td_invoke_action	https://www.w3.org/2019/wot/td#invokeAction	individual	invokeAction
+td_is_idempotent	https://www.w3.org/2019/wot/td#isIdempotent	property	isIdempotent
+td_is_observable	https://www.w3.org/2019/wot/td#isObservable	property	isObservable
+td_is_safe	https://www.w3.org/2019/wot/td#isSafe	property	isSafe
+td_is_synchronous	https://www.w3.org/2019/wot/td#isSynchronous	property	isSynchronous
+td_model	https://www.w3.org/2019/wot/td#model	property	model
+td_name	https://www.w3.org/2019/wot/td#name	property	name
+td_observe_all_properties	https://www.w3.org/2019/wot/td#observeAllProperties	individual	observeAllProperties
+td_observe_property	https://www.w3.org/2019/wot/td#observeProperty	individual	observeProperty
+td_operation_type	https://www.w3.org/2019/wot/td#OperationType	class	OperationType
+td_property_affordance	https://www.w3.org/2019/wot/td#PropertyAffordance	class	PropertyAffordance
+td_query_action	https://www.w3.org/2019/wot/td#queryAction	individual	queryAction
+td_query_all_actions	https://www.w3.org/2019/wot/td#queryAllActions	individual	queryAllActions
+td_read_all_properties	https://www.w3.org/2019/wot/td#readAllProperties	individual	readAllProperties
+td_read_multiple_properties	https://www.w3.org/2019/wot/td#readMultipleProperties	individual	readMultipleProperties
+td_read_property	https://www.w3.org/2019/wot/td#readProperty	individual	readProperty
+td_subscribe_all_events	https://www.w3.org/2019/wot/td#subscribeAllEvents	individual	subscribeAllEvents
+td_subscribe_event	https://www.w3.org/2019/wot/td#subscribeEvent	individual	subscribeEvent
+td_support_contact	https://www.w3.org/2019/wot/td#supportContact	property	supportContact
+td_thing	https://www.w3.org/2019/wot/td#Thing	class	Thing
+td_title	https://www.w3.org/2019/wot/td#title	property	title
+td_title_in_language	https://www.w3.org/2019/wot/td#titleInLanguage	property	titleInLanguage
+td_unobserve_all_properties	https://www.w3.org/2019/wot/td#unobserveAllProperties	individual	unobserveAllProperties
+td_unobserve_property	https://www.w3.org/2019/wot/td#unobserveProperty	individual	unobserveProperty
+td_unsubscribe_all_events	https://www.w3.org/2019/wot/td#unsubscribeAllEvents	individual	unsubscribeAllEvents
+td_unsubscribe_event	https://www.w3.org/2019/wot/td#unsubscribeEvent	individual	unsubscribeEvent
+td_version_info	https://www.w3.org/2019/wot/td#versionInfo	property	versionInfo
+td_write_all_properties	https://www.w3.org/2019/wot/td#writeAllProperties	individual	writeAllProperties
+td_write_multiple_properties	https://www.w3.org/2019/wot/td#writeMultipleProperties	individual	writeMultipleProperties
+td_write_property	https://www.w3.org/2019/wot/td#writeProperty	individual	writeProperty
+wotsec_security_scheme	https://www.w3.org/2019/wot/security#SecurityScheme	term	
+x_schema_org_bc1f_boolean	http://schema.org/Boolean	term	
+x_schema_org_bc1f_enumeration	http://schema.org/Enumeration	term	
+x_schema_org_bc1f_text	http://schema.org/Text	term	
+x_schema_org_bc1f_url	http://schema.org/URL	term	
+xsd_any_uri	http://www.w3.org/2001/XMLSchema#anyURI	term	

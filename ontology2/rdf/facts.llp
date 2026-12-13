@@ -1,0 +1,2 @@
+% ontology2/rdf: no knowledge of its own. Each vocabulary is its own member's facts (tools/gen.py).
+catalog o2_rdf_facts 1.

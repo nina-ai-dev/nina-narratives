@@ -1,0 +1,110 @@
+atom	iri	kind	label
+owl_on_datatype	http://www.w3.org/2002/07/owl#onDatatype	term	
+owl_thing	http://www.w3.org/2002/07/owl#Thing	class	
+time_after	http://www.w3.org/2006/time#after	property	after
+time_before	http://www.w3.org/2006/time#before	property	before
+time_date_time_description	http://www.w3.org/2006/time#DateTimeDescription	class	Date-Time description
+time_date_time_interval	http://www.w3.org/2006/time#DateTimeInterval	class	Date-time interval
+time_day	http://www.w3.org/2006/time#day	property	day
+time_day_of_week	http://www.w3.org/2006/time#DayOfWeek	class	Day of week
+time_day_of_week_prop	http://www.w3.org/2006/time#dayOfWeek	property	day of week
+time_day_of_year	http://www.w3.org/2006/time#dayOfYear	property	day of year
+time_days	http://www.w3.org/2006/time#days	property	days duration
+time_duration	http://www.w3.org/2006/time#Duration	class	duración de tiempo
+time_duration_description	http://www.w3.org/2006/time#DurationDescription	class	Duration description
+time_friday	http://www.w3.org/2006/time#Friday	individual	Friday
+time_general_date_time_description	http://www.w3.org/2006/time#GeneralDateTimeDescription	class	Generalized date-time description
+time_general_day	http://www.w3.org/2006/time#generalDay	datatype	Generalized day
+time_general_duration_description	http://www.w3.org/2006/time#GeneralDurationDescription	class	Generalized duration description
+time_general_month	http://www.w3.org/2006/time#generalMonth	datatype	Generalized month
+time_general_year	http://www.w3.org/2006/time#generalYear	datatype	Generalized year
+time_has_beginning	http://www.w3.org/2006/time#hasBeginning	property	has beginning
+time_has_date_time_description	http://www.w3.org/2006/time#hasDateTimeDescription	property	has Date-Time description
+time_has_duration	http://www.w3.org/2006/time#hasDuration	property	has duration
+time_has_duration_description	http://www.w3.org/2006/time#hasDurationDescription	property	has duration description
+time_has_end	http://www.w3.org/2006/time#hasEnd	property	has end
+time_has_temporal_duration	http://www.w3.org/2006/time#hasTemporalDuration	property	has temporal duration
+time_has_time	http://www.w3.org/2006/time#hasTime	property	has time
+time_has_trs	http://www.w3.org/2006/time#hasTRS	property	Temporal reference system used
+time_has_xsd_duration	http://www.w3.org/2006/time#hasXSDDuration	property	has XSD duration
+time_hour	http://www.w3.org/2006/time#hour	property	hour
+time_hours	http://www.w3.org/2006/time#hours	property	hours duration
+time_in_date_time	http://www.w3.org/2006/time#inDateTime	property	in date-time description
+time_in_temporal_position	http://www.w3.org/2006/time#inTemporalPosition	property	Temporal position
+time_in_time_position	http://www.w3.org/2006/time#inTimePosition	property	Time position
+time_in_xs_dg_year	http://www.w3.org/2006/time#inXSDgYear	property	in XSD g-Year
+time_in_xs_dg_year_month	http://www.w3.org/2006/time#inXSDgYearMonth	property	in XSD g-YearMonth
+time_in_xsd_date	http://www.w3.org/2006/time#inXSDDate	property	in XSD date
+time_in_xsd_date_time	http://www.w3.org/2006/time#inXSDDateTime	property	in XSD Date-Time
+time_in_xsd_date_time_stamp	http://www.w3.org/2006/time#inXSDDateTimeStamp	property	in XSD Date-Time-Stamp
+time_inside	http://www.w3.org/2006/time#inside	property	has time instant inside
+time_instant	http://www.w3.org/2006/time#Instant	class	Time instant
+time_interval	http://www.w3.org/2006/time#Interval	class	Time interval
+time_interval_after	http://www.w3.org/2006/time#intervalAfter	property	interval after
+time_interval_before	http://www.w3.org/2006/time#intervalBefore	property	interval before
+time_interval_contains	http://www.w3.org/2006/time#intervalContains	property	interval contains
+time_interval_disjoint	http://www.w3.org/2006/time#intervalDisjoint	property	interval disjoint
+time_interval_during	http://www.w3.org/2006/time#intervalDuring	property	interval during
+time_interval_equals	http://www.w3.org/2006/time#intervalEquals	property	interval equals
+time_interval_finished_by	http://www.w3.org/2006/time#intervalFinishedBy	property	interval finished by
+time_interval_finishes	http://www.w3.org/2006/time#intervalFinishes	property	interval finishes
+time_interval_in	http://www.w3.org/2006/time#intervalIn	property	interval in
+time_interval_meets	http://www.w3.org/2006/time#intervalMeets	property	interval meets
+time_interval_met_by	http://www.w3.org/2006/time#intervalMetBy	property	interval met by
+time_interval_overlapped_by	http://www.w3.org/2006/time#intervalOverlappedBy	property	interval overlapped by
+time_interval_overlaps	http://www.w3.org/2006/time#intervalOverlaps	property	interval overlaps
+time_interval_started_by	http://www.w3.org/2006/time#intervalStartedBy	property	interval started by
+time_interval_starts	http://www.w3.org/2006/time#intervalStarts	property	interval starts
+time_january	http://www.w3.org/2006/time#January	class	January
+time_minute	http://www.w3.org/2006/time#minute	property	minute
+time_minutes	http://www.w3.org/2006/time#minutes	property	minutes
+time_monday	http://www.w3.org/2006/time#Monday	individual	Monday
+time_month	http://www.w3.org/2006/time#month	property	month
+time_month_of_year	http://www.w3.org/2006/time#MonthOfYear	class	Month of year
+time_month_of_year_prop	http://www.w3.org/2006/time#monthOfYear	property	month of year
+time_months	http://www.w3.org/2006/time#months	property	months duration
+time_nominal_position	http://www.w3.org/2006/time#nominalPosition	property	Name of temporal position
+time_numeric_duration	http://www.w3.org/2006/time#numericDuration	property	Numeric value of temporal duration
+time_numeric_position	http://www.w3.org/2006/time#numericPosition	property	Numeric value of temporal position
+time_proper_interval	http://www.w3.org/2006/time#ProperInterval	class	Proper interval
+time_saturday	http://www.w3.org/2006/time#Saturday	individual	Saturday
+time_second	http://www.w3.org/2006/time#second	property	second
+time_seconds	http://www.w3.org/2006/time#seconds	property	seconds duration
+time_sunday	http://www.w3.org/2006/time#Sunday	individual	Sunday
+time_temporal_duration	http://www.w3.org/2006/time#TemporalDuration	class	Temporal duration
+time_temporal_entity	http://www.w3.org/2006/time#TemporalEntity	class	Temporal entity
+time_temporal_position	http://www.w3.org/2006/time#TemporalPosition	class	Temporal position
+time_temporal_unit	http://www.w3.org/2006/time#TemporalUnit	class	Temporal unit
+time_thursday	http://www.w3.org/2006/time#Thursday	individual	Thursday
+time_time_position	http://www.w3.org/2006/time#TimePosition	class	Time position
+time_time_zone	http://www.w3.org/2006/time#TimeZone	class	Time Zone
+time_time_zone_prop	http://www.w3.org/2006/time#timeZone	property	in time zone
+time_trs	http://www.w3.org/2006/time#TRS	class	Temporal Reference System
+time_tuesday	http://www.w3.org/2006/time#Tuesday	individual	Tuesday
+time_unit_day	http://www.w3.org/2006/time#unitDay	individual	day
+time_unit_hour	http://www.w3.org/2006/time#unitHour	individual	один час"@ru
+time_unit_minute	http://www.w3.org/2006/time#unitMinute	individual	Minute (unit of temporal duration)
+time_unit_month	http://www.w3.org/2006/time#unitMonth	individual	Month (unit of temporal duration)
+time_unit_second	http://www.w3.org/2006/time#unitSecond	individual	Second (unit of temporal duration)
+time_unit_type	http://www.w3.org/2006/time#unitType	property	temporal unit type
+time_unit_week	http://www.w3.org/2006/time#unitWeek	individual	week
+time_unit_year	http://www.w3.org/2006/time#unitYear	individual	year
+time_wednesday	http://www.w3.org/2006/time#Wednesday	individual	Wednesday
+time_week	http://www.w3.org/2006/time#week	property	week
+time_weeks	http://www.w3.org/2006/time#weeks	property	weeks duration
+time_xsd_date_time	http://www.w3.org/2006/time#xsdDateTime	property	has XSD date-time
+time_year	http://www.w3.org/2006/time#Year	class	Year
+time_year_prop	http://www.w3.org/2006/time#year	property	year
+time_years	http://www.w3.org/2006/time#years	property	years duration
+x_opengis_net_def_uom_iso__831f_gregorian	http://www.opengis.net/def/uom/ISO-8601/0/Gregorian	term	
+xsd_date	http://www.w3.org/2001/XMLSchema#date	term	
+xsd_date_time	http://www.w3.org/2001/XMLSchema#dateTime	term	
+xsd_date_time_stamp	http://www.w3.org/2001/XMLSchema#dateTimeStamp	term	
+xsd_decimal	http://www.w3.org/2001/XMLSchema#decimal	term	
+xsd_duration	http://www.w3.org/2001/XMLSchema#duration	term	
+xsd_g_day	http://www.w3.org/2001/XMLSchema#gDay	term	
+xsd_g_month	http://www.w3.org/2001/XMLSchema#gMonth	term	
+xsd_g_year	http://www.w3.org/2001/XMLSchema#gYear	term	
+xsd_g_year_month	http://www.w3.org/2001/XMLSchema#gYearMonth	term	
+xsd_non_negative_integer	http://www.w3.org/2001/XMLSchema#nonNegativeInteger	term	
+xsd_string	http://www.w3.org/2001/XMLSchema#string	term	
