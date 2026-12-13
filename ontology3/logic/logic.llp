@@ -1,0 +1,128 @@
+% ontology3/logic: what the statements of the united vocabulary mean, and where they cannot all hold.
+% The modules are facts of the relations declared here; this member is rules only, and it names no term. Its four
+% types are ABSTRACT: a class, a property, a value (an individual), a datatype. A module declares its terms
+% (class(C). property(P). value(V). datatype(D).) and states what it knows of them; it completes no type. An
+% instance completes them: terms.llp for the whole vocabulary, <module>/sim/terms.llp for one module alone,
+% fixture/terms.llp for the rules' own test, and any image that needs only some of the terms (tools/terms.py
+% derives the first two from the declarations). So every rule here is about the types, and reads alike whatever
+% the instance holds.
+% A name is of one type only: what one vocabulary called a class and another an individual is a class here, and a
+% property never shares a name with a class. Statements about a class itself (the units a kind of quantity is
+% measured in, the tags of a kind of device) are told apart from statements about its instances.
+% The meaning is RDF Schema's and OWL 2 RL's (rdfs2, 3, 5, 7, 9, 11; inverse, symmetric and transitive properties,
+% intersections and unions of named classes). The world stays open: nothing here concludes from what is not stated.
+% needs: -
+catalog o3_logic 1.
+types (class property value datatype).
+type bound {exactly_0 exactly_1 max_0 max_1 min_0 min_1}.
+
+% ── what a module declares: each term once, in the module of its domain ──
+bwd class(class).
+bwd property(property).
+bwd value(value).
+bwd datatype(datatype).
+
+% ── what a module states of a class ──
+bwd sub_class(class, class).             % every one of the first is one of the second
+bwd disjoint(class, class).              % nothing is both
+bwd union_of(class, class).              % union_of(C, A): C is the union of classes, A one of them
+bwd sub_union(class, class).             % sub_union(C, A): C is under the union of classes, A one of them
+bwd iff_all(class, class).               % iff_all(C, A): C is the intersection of classes, A one of them
+bwd one_of(class, value).                % one_of(C, V): C is exactly the values listed, V one of them
+bwd only(class, property, class).        % only(C, P, D): whatever a C has by P is a D
+bwd only_data(class, property, datatype).
+bwd iff_only(class, property, class).    % the same, and whatever has only D by P is a C
+bwd has_value(class, property, value).   % has_value(C, P, V): every C has V by P
+bwd card(class, property, bound).        % card(C, P, B): how many a C has by P (exactly_1, min_0, max_1, …)
+bwd qcard(class, property, bound, class). % qcard(C, P, B, D): the same, counting only values that are D
+bwd sub_datatype(datatype, datatype).
+
+% ── what a module states of a property ──
+bwd object_property(property).           % its values are things
+bwd datatype_property(property).         % its values are data
+bwd annotation_property(property).       % it says something about a term, not about the world
+bwd functional(property).
+bwd inverse_functional(property).
+bwd transitive(property).
+bwd symmetric(property).
+bwd asymmetric(property).
+bwd reflexive(property).
+bwd irreflexive(property).
+bwd sub_property(property, property).
+bwd inverse(property, property).
+bwd property_disjoint(property, property).
+bwd domain(property, class).             % whatever has it is of this class (several: of each)
+bwd range(property, class).              % whatever it leads to is of this class
+bwd range_data(property, datatype).
+bwd domain_union(property, class).       % whatever has it is of one of these classes
+bwd range_union(property, class).
+bwd range_data_union(property, datatype).
+bwd domain_includes(property, class).    % it is meant for this class, among others (no entailment)
+bwd range_includes(property, class).
+bwd range_data_includes(property, datatype).
+
+% ── what a module states of a value, and of a class itself ──
+bwd member(class, value).                % member(C, V): V is a C
+bwd holds(property, value, value).       % holds(P, S, O): S has O by P
+bwd kind_holds(property, class, value).  % the class itself has O by P (a quantity kind's unit, a device kind's tag)
+bwd holds_kind(property, value, class).  % S has the class itself by P (a unit's quantity kind)
+bwd kinds_hold(property, class, class).  % the class itself has that class by P (what a kind of point measures)
+
+% ── what follows ──
+% Written right-recursive, one stated step and then the rest, so a top-down reading (metispy's tabled SLD) and a
+% bottom-up one (model.py's least model) give the same answers on what has no circle.
+bwd up(class, class).                    % one stated step from a class to one above it
+up(C, D) :- sub_class(C, D).
+up(C, A) :- iff_all(C, A).
+up(A, C) :- union_of(C, A).
+bwd above(class, class).                 % above(C, D): every C is a D (reflexive)
+above(C, C) :- class(C).
+above(C, D) :- up(C, D).
+above(C, E) :- up(C, D), above(D, E).
+bwd prop_above(property, property).      % prop_above(P, Q): whatever is P is Q (reflexive)
+prop_above(P, P) :- property(P).
+prop_above(P, Q) :- sub_property(P, Q).
+prop_above(P, R) :- sub_property(P, Q), prop_above(Q, R).
+bwd entails(property, value, value).     % entails(P, S, O): S has O by P, stated or following
+entails(P, S, O) :- holds(P, S, O).
+entails(Q, S, O) :- holds(P, S, O), sub_property(P, Q).
+entails(Q, S, O) :- sub_property(P, Q), entails(P, S, O).
+entails(Q, O, S) :- inverse(P, Q), entails(P, S, O).
+entails(P, O, S) :- inverse(P, Q), entails(Q, S, O).
+entails(P, O, S) :- symmetric(P), entails(P, S, O).
+entails(P, S, O) :- transitive(P), entails(P, S, M), entails(P, M, O).
+bwd typed(value, class).                 % typed(V, C): V is a C by a statement, before the classes above
+typed(V, C) :- member(C, V).
+typed(V, C) :- one_of(C, V).
+typed(S, C) :- domain(P, C), entails(P, S, O).
+typed(O, C) :- range(P, C), entails(P, S, O).
+bwd instance(value, class).              % instance(V, C): V is a C
+instance(V, C) :- typed(V, C).
+instance(V, D) :- typed(V, C), above(C, D).
+
+% ── where the statements cannot all hold: none may fire ──
+bwd flaw_circle(class, class).           % C is under D and D under C: two names for one class
+bwd flaw_unsatisfiable(class, class, class). % C is under A and under B, and A and B are disjoint: nothing can be a C
+bwd flaw_clash(value, class, class).     % V is an A and a B, and A and B are disjoint
+bwd flaw_sorts(property).                % P is both an object and a datatype property
+bwd flaw_range_sorts(property, class, datatype). % P leads to things of a class and to data
+bwd flaw_domain(property, class, class). % P is on A and on B, and A and B are disjoint: nothing can have P
+bwd flaw_range(property, class, class).  % P leads to A and to B, and A and B are disjoint: P can have no value
+bwd flaw_misplaced(property, class, class). % a class itself has something by P, and it is disjoint with P's domain D
+bwd flaw_asymmetric(property, value, value).
+bwd flaw_irreflexive(property, value).
+bwd flaw_property_disjoint(property, property, value, value).
+flaw_circle(C, D) :- sub_class(C, D), above(D, C).
+flaw_unsatisfiable(C, A, B) :- above(C, A), above(C, B), disjoint(A, B).
+flaw_clash(V, A, B) :- instance(V, A), instance(V, B), disjoint(A, B).
+flaw_sorts(P) :- object_property(P), datatype_property(P).
+flaw_range_sorts(P, C, D) :- range(P, C), range_data(P, D).
+flaw_domain(P, A, B) :- domain(P, X), domain(P, Y), above(X, A), above(Y, B), disjoint(A, B).
+flaw_range(P, A, B) :- range(P, X), range(P, Y), above(X, A), above(Y, B), disjoint(A, B).
+flaw_misplaced(P, C, D) :- kind_holds(P, C, O), domain(P, D), above(C, A), above(D, B), disjoint(A, B).
+flaw_misplaced(P, C, D) :- kind_holds(P, C, O), domain(P, D), above(C, A), above(D, B), disjoint(B, A).
+flaw_misplaced(P, C, D) :- kinds_hold(P, C, K), domain(P, D), above(C, A), above(D, B), disjoint(A, B).
+flaw_misplaced(P, C, D) :- kinds_hold(P, C, K), domain(P, D), above(C, A), above(D, B), disjoint(B, A).
+flaw_asymmetric(P, S, O) :- asymmetric(P), entails(P, S, O), entails(P, O, S).
+flaw_irreflexive(P, S) :- irreflexive(P), entails(P, S, S).
+flaw_property_disjoint(P, Q, S, O) :- property_disjoint(P, Q), entails(P, S, O), entails(Q, S, O).

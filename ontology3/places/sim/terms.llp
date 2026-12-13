@@ -1,0 +1,58 @@
+% ontology3/places alone: its own terms and those of other modules that it names, by type.
+% DERIVED by tools/terms.py: do not edit.
+catalog o3_places_terms 1.
+type class {access_control_zone access_panel accommodation administrative_area admitting_room apartment
+  apartment_complex aquarium architectural_asset architecture architecture_area architecture_capacity asset atrium
+  auditorium back_office balcony bar_room barrier_asset basement_level bathroom beach bed bed_details bed_type bedroom
+  bicycle_garage boat_terminal body_of_water bookcase bridge buddhist_temple building building_element bulletin_board
+  bus_station bus_stop cabinet cable_room cafeteria_room campground camping_pitch canal cart catholic_church cemetery
+  chair change_event church cinema city city_hall civic_structure classroom cleaning_room climate_control_room
+  cloak_room cloud_location coat_rack coffee_table computer_cart conference_room conference_table continent
+  conversation_room cooking_room copying_room country courthouse crematorium data_server_room defence_establishment
+  defined_region desk desk_lamp dining_room disabled_toilet dishing_room door dressing_room economic_union
+  educational_room electricity_room elevator_room elevator_shaft embassy end_table entrance event_venue exercise_room
+  exhibition_room facade filing_cabinet fire_station fitting_room floor_lamp floor_mat floor_plan folding_chair
+  folding_table food_handling_room footrest furniture garage gated_residence_community geo_circle geo_coordinates
+  geo_shape geometry geometry_point georeference geotransform government_building group_room hallway healthcare_room
+  hindu_temple hospital_building hotel_room house hvac_zone hybrid_public_private_space ifc_project image information
+  intangible inverse_jurisdiction jurisdiction kitchenette laboratory laboratory_dry laboratory_wet lake_body_of_water
+  lamp landform landmarks_or_historical_buildings laundry_room legislative_building library_room living_room
+  loading_receiving_room lobby local_location location_locality locker_room lounge mail_room mailroom_cart
+  main_entrance map meditation_room meeting_room mezzanine_level mobile_desk morgue mosque mothers_room mountain
+  movie_theater multi_point multi_polygon multi_purpose_room museum music_venue neonatal_nursing_room occupancy_zone
+  occurrence ocean_body_of_water office office_chair office_landscape office_room opening_hours_specification
+  operating_room organization outdoor_space outpatient_services_room pantry park parking_facility parking_space
+  partition performing_arts_theater personal_hygiene personal_space pharmacy_room phone_booth photograph
+  physical_object place place_of_worship playground point_of_interest police_station polygon pond
+  postal_code_range_specification printer_cart printer_stand private_communal_space private_location private_space
+  privately_operated_public_space privately_owned_public_space privately_owned_space public_location public_space
+  public_toilet publicly_accessible_space publicly_owned_space quantitative_value radiology_room reception
+  reception_table recording_room recreational_room region remote_location reservoir residence resting_room retail_room
+  river_body_of_water roof roof_level room rv_park safe sauna school_building school_district sea_body_of_water
+  security_room semi_private_space service_entrance service_shaft shelter shelter_gas_lock shelter_room shopping_mall
+  shower_room single_family_residence site slab small_study_room sofa space sprinkler_room stadium stadium_or_arena
+  staff_room stairwell stand state_area storage storage_cabinet storey structured_value sub_building subway_station
+  suite supra_national_union synagogue table taxi_stand team_room telecommunication_room temporal_entity theater
+  therapy_room thing third_country toilet train_station treatment_room treatment_waiting_room tv_stand utilities_room
+  virtual_building volcano wall wall_inner waste_basket waste_management_room waterfall window wing within_device
+  within_physical_environment within_virtual_environment workshop workspace zone zone_interface zoo}.
+type property {accommodation_category accommodation_floor_plan accuracy acknowledged_by acknowledged_time
+  address_line1 address_line2 adjacent_element adjacent_zone architected_by asset_tag battery_percentage box
+  branch_code category circle closed_by closed_time commissioned_by commissioning_date constructed_by contained_in
+  contained_in_place contains_element contains_place contains_zone coordinate_system created_by created_time
+  current_level document_topic elevation end_level floor_size geo geo_midpoint geo_radius has3_d_model has_altitude
+  has_bed has_building has_capacity has_city has_drive_through_service has_element has_generation has_georeference
+  has_image has_inverse_jurisdiction has_location has_map has_occupancy has_opening_hours_specification has_polygon
+  has_radius has_simple3_d_model has_site has_space has_standard has_storey has_sub_element has_zero_point height_r_us
+  height_scale_factor includes initial_cost installation_date installed_by interface_of intersecting_element
+  intersects_zone ip_address is_member_of is_plan_for_apartment latitude layout_image lease_of leasee leasor
+  level_number line longitude mac_address maintenance_interval manufactured_by maps max_occupancy model_number
+  mounted_on number_of_accommodation_units number_of_available_accommodation_units number_of_bathrooms_total
+  number_of_bedrooms number_of_full_bathrooms number_of_partial_bathrooms number_of_ports object_of_interest
+  operated_by origin_x origin_y owned_by permitted_usage photo photos poe_type port_speed postal_code_prefix
+  postal_code_range produced_by public_access regulated_by regulates rentable_area screen_count serviced_by
+  site_address site_of smoking_allowed source_point special_opening_hours_specification start_level target_point
+  tour_booking_page trip_direction turnover_date units width_scale_factor wifi_signal_strength
+  x_rotational_scale_factor y_rotational_scale_factor year_built}.
+type value {}.
+type datatype {boolean distance_magnitude float integer number text url}.

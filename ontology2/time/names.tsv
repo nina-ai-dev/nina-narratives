@@ -81,11 +81,11 @@ time_time_zone	http://www.w3.org/2006/time#TimeZone	class	Time Zone
 time_time_zone_prop	http://www.w3.org/2006/time#timeZone	property	in time zone
 time_trs	http://www.w3.org/2006/time#TRS	class	Temporal Reference System
 time_tuesday	http://www.w3.org/2006/time#Tuesday	individual	Tuesday
-time_unit_day	http://www.w3.org/2006/time#unitDay	individual	day
+time_unit_day	http://www.w3.org/2006/time#unitDay	individual	Day (unit of temporal duration)
 time_unit_hour	http://www.w3.org/2006/time#unitHour	individual	один час"@ru
 time_unit_minute	http://www.w3.org/2006/time#unitMinute	individual	Minute (unit of temporal duration)
 time_unit_month	http://www.w3.org/2006/time#unitMonth	individual	Month (unit of temporal duration)
-time_unit_second	http://www.w3.org/2006/time#unitSecond	individual	Second (unit of temporal duration)
+time_unit_second	http://www.w3.org/2006/time#unitSecond	individual	second
 time_unit_type	http://www.w3.org/2006/time#unitType	property	temporal unit type
 time_unit_week	http://www.w3.org/2006/time#unitWeek	individual	week
 time_unit_year	http://www.w3.org/2006/time#unitYear	individual	year

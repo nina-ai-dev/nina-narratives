@@ -7,7 +7,8 @@ no_domain: core
 several_domains: core
 fallback: {time: time, prov: actions, org: agents, foaf: agents, vcard: agents, odrl: rights, dpv: privacy, dcat: records,
            sosa: sensing, ssn: sensing, saref: devices, td: devices, brick: devices, ref: devices, bot: places, rec: places,
-           as: communication, oa: communication, skos: core, schema: core}
+           as: communication, oa: communication, skos: core, schema: core,
+           qudt: quantities, qk: quantities, unit: quantities, qkdv: quantities, prefix: quantities, sou: quantities}
 modules:
   health:
     holds: "schema.org's medical and biochemical branch"
@@ -30,9 +31,12 @@ modules:
   communication:
     holds: "messages, notes, threads, annotations"
     roots: [message, note, comment, conversation, annotation, selector, textual_body, resource_state, resource_selection, style, choice, motivation, link, tombstone, profile, communicate_action]
+  quantities:
+    holds: "kinds of quantity, units, prefixes, systems of units, dimensions"
+    roots: [abstract_quantity_kind, quantity_kind, quantity, unit, scale, prefix, system_of_units, system_of_quantity_kinds, quantity_kind_dimension_vector, base_dimension_magnitude, factor_unit, enumerated_quantity, enumerated_value, quantity_rule, symbol, discipline, datatype, data_item, scalar_data_item, figure, citation, quantitative_value]
   sensing:
     holds: "observations, actuations, measured properties, quantities, substances"
-    roots: [observable_property, feature_of_interest, measurable, substance, procedure_execution, sampling, stimulus, deployment, platform, result, input, output, procedure, unit_of_measure, commodity, statistical_observation, quantitative_value, property_value]
+    roots: [observable_property, feature_of_interest, measurable, substance, procedure_execution, sampling, stimulus, deployment, platform, result, input, output, procedure, commodity, statistical_observation, property_value]
   devices:
     holds: "equipment, systems, sensors, actuators, data points, functions, commands, states"
     roots: [asset, device, point, web_thing, interaction_affordance, operation_type, function, function_of_interest, command, command_of_interest, state, state_of_interest, state_value, property_of_interest, device_service, usage_profile, feature_kind, task, operation, external_reference, tag, system, loop]
@@ -44,7 +48,7 @@ modules:
     roots: [temporal_entity, temporal_position, duration, temporal_duration, time_zone, trs, temporal_unit, day_of_week, month_of_year, general_duration_description, opening_hours_specification, schedule]
   agents:
     holds: "people, groups, organizations, roles, membership, contact details"
-    roots: [agent, organization, person, role, membership, post, personal_name, v_card, address, contact_point, related_type, telephone_type, online_account, gender, audience, occupation, home, work, relationship]
+    roots: [agent, organization, person, role, membership, post, personal_name, address, contact_point, related_type, telephone_type, online_account, gender, audience, occupation, home_contact, work_contact, relationship]
   actions:
     holds: "what is done and what happens, who did what"
     roots: [occurrence, action, event, influence, plan, instantaneous_event]

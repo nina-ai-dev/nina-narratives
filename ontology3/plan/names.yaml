@@ -16,6 +16,11 @@ conventions:
   - {family: odrl_action, members: true, suffix: _action, as_class: true, why: "ODRL's play, use: kinds of action; classes, as DPV's and AS2's of the same names are"}
   # Brick's points are data points, and their names say so: Temperature_Sensor is a reading, not the device
   - {family: brick_point, below: true, suffix: _point, unless: [setpoint], why: "Brick's points: a sensor point, a command point, an alarm point; a setpoint keeps its name"}
+  # QUDT's and Brick's quantity kinds are classes: a temperature is a kind of quantity, and a room's temperature is one
+  - {family: qudt_quantity_kind, members: true, suffix: "", as_class: true, why: "QUDT's quantity kinds (Temperature, Power): classes under quantity_kind"}
+  - {family: brick_quantity, members: true, suffix: "", as_class: true, why: "Brick's quantities, each a narrower kind of one of QUDT's"}
+  # a unit's name says it is a unit: m, s, bar, day, count and pond are other things too
+  - {prefix: unit_, suffix: _unit, why: "QUDT's units (M, DEG_C, KiloW-HR)"}
   # ODRL's operands and WoT's operation types are values whose names are other things' (event, language, purpose)
   - {family: odrl_left_operand, members: true, suffix: _operand, why: "what a constraint compares: not the event or the language itself"}
   - {family: td_operation_type, members: true, suffix: _operation, why: "WoT's form operations (readproperty, cancelaction)"}
@@ -33,6 +38,13 @@ foreign:
     "https://w3id.org/rec#": "RealEstateCore, as Brick 1.5 carries it"
     "https://brickschema.org/schema/BrickTag#": "Brick's tags"
     "https://brickschema.org/schema/Brick/ref#": "Brick's references to BACnet, IFC and timeseries"
+
+# Statements that say only which publication or scheme a term belongs to: provenance, which the united vocabulary
+# does not keep.
+provenance: [skos_in_scheme, skos_has_top_concept, skos_top_concept_of]
+
+# A term stated an alias of another is that term: Brick's AHU is its Air_Handling_Unit, its discharge air its supply air.
+aliases: [brick_alias_of]
 
 rename:
   # ── the same name, another meaning: split ──
@@ -69,7 +81,38 @@ rename:
   rec_hospital: hospital_building       # REC's kinds of building and room; the hospital, the school, the library are organizations
   rec_school: school_building
   rec_library: library_room
+  qk_action: action_quantity            # the physical quantity (energy × time)
+  qk_unknown: unknown_quantity
+  qk_asset: asset_quantity              # what is owned, as an amount; an asset is a thing in a building
+  dpv_frequency: processing_frequency   # how often processing happens (continuous, sporadic); frequency is the quantity kind
+  dpv_scale: processing_scale           # how large the processing is; a scale is how a quantity is measured
+  org_has_unit: has_organizational_unit # a part of an organization; has_unit names a unit of measure
+  vcard_work: work_contact              # vCard's marks on an address or a number: of work, of home
+  vcard_home: home_contact
+  qkdv_not_applicable: not_applicable_dimension
+  schema_distance: distance_magnitude   # schema.org's datatypes for an amount with its unit, as text; distance, energy, mass are quantity kinds
+  schema_energy: energy_magnitude
+  schema_mass: mass_magnitude
+  schema_time: time_of_day              # the datatype (hh:mm:ss); time is the quantity kind
+  qudt_rule: quantity_rule              # QUDT's rule about quantities; a rule is ODRL's and DPV's
   # ── another name, the same meaning: merge ──
+  brick_quantity: quantity_kind         # Brick's Quantity is the class of quantity kinds; QUDT's quantity is one particular quantity
+  qudt_quantity_value: quantitative_value
+  saref_unit_of_measure: unit
+  vcard_v_card: contact_point           # schema.org states ContactPoint and vCard's VCard equivalent
+  schema_data_download: distribution    # schema.org states DataDownload and DCAT's Distribution equivalent
+  brick_has_location: located_in        # Brick states hasLocation and REC's locatedIn equivalent
+  vcard_adr: has_address                # vCard's old names for its properties are its new ones
+  vcard_email_prop: has_email
+  vcard_geo: has_geo
+  vcard_key: has_key
+  vcard_logo: has_logo
+  vcard_n: has_name
+  vcard_photo: has_photo
+  vcard_sound: has_sound
+  vcard_tel_prop: has_telephone
+  vcard_org: organization_name
+  schema_timestamp: at_time             # schema.org states its timestamp and PROV's atTime equivalent (as classes: both are properties)
   bot_zone: place                       # BOT's zone is any part of the world with an extent; a zone is Brick's and REC's (an HVAC zone)
   rec_space: place
   rec_level: storey
@@ -107,6 +150,9 @@ rename:
 values:
   vcard_female: {name: female, of: schema_gender_type}    # vCard's gender classes are schema.org's gender values
   vcard_male: {name: male, of: schema_gender_type}
+  vcard_other: {name: other_gender, of: schema_gender_type}
+  vcard_none: {name: no_gender, of: schema_gender_type}
+  vcard_unknown: {name: unknown_gender, of: schema_gender_type}
 
 # Classes of one vocabulary that are datatypes in the united one: schema.org's DataType and everything under it
 # (Text, Number, Date, URL, Quantity and its Distance, Mass, Energy).
@@ -114,6 +160,12 @@ datatypes:
   - {family: schema_data_type, why: "schema.org's data types: datatype(T) says it"}
 
 drop:
+  qudt_concept: "QUDT's root for its own classes: a bookkeeping term"
+  qudt_aspect_class: "QUDT's class of aspects: bookkeeping"
+  qudt_aspect: "QUDT's aspect: bookkeeping"
+  qudt_verifiable: "QUDT's aspect of what has references: bookkeeping"
+  qudt_quantifiable: "QUDT's aspect of what has a value: bookkeeping"
+  qudt_symmetric_relation: "QUDT's term for a symmetric property: the relation symmetric(P) says it"
   schema_data_type: "schema.org's term for a datatype: the relation datatype(T) says it"
   foaf_label_property: "FOAF's bookkeeping for labels"
   brick_class: "Brick's root for its own classes: a bookkeeping term, no kind of thing"

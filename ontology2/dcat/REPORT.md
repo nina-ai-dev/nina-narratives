@@ -40,25 +40,25 @@ Data Catalog Vocabulary (DCAT) 3, https://www.w3.org/ns/dcat3.ttl, sha256 `d1624
 | a literal: dcterms:modified | 8 |
 | said of an unnamed node: rdfs:seeAlso | 7 |
 | an unnamed value: x_purl_org_ontology_bibo_8e21:editor | 6 |
-| an unnamed value: x_purl_org_ontology_bibo_8e21:translator | 5 |
 | a literal: adms:versionNotes | 5 |
+| an unnamed value: x_purl_org_ontology_bibo_8e21:translator | 5 |
 | said of an unnamed node: org:memberOf | 4 |
 | documentation: owl:imports | 3 |
 | documentation: owl:backwardCompatibleWith | 2 |
-| a literal: vann:preferredNamespacePrefix | 1 |
-| a property chain | 1 |
-| documentation: dcterms:creator | 1 |
-| documentation: owl:versionIRI | 1 |
-| a literal: owl:versionInfo | 1 |
-| documentation: dcterms:publisher | 1 |
-| a literal: owl:cardinality | 1 |
-| a literal: dcat:version | 1 |
-| documentation: dcterms:contributor | 1 |
-| documentation: rdfs:seeAlso | 1 |
-| a literal: dcterms:created | 1 |
-| a literal: vann:preferredNamespaceUri | 1 |
 | documentation: dcterms:license | 1 |
-| said of an unnamed node: foaf:workInfoHomepage | 1 |
+| a property chain | 1 |
+| a literal: owl:cardinality | 1 |
+| documentation: rdfs:seeAlso | 1 |
+| documentation: dcterms:publisher | 1 |
+| documentation: dcterms:creator | 1 |
 | documentation: owl:priorVersion | 1 |
+| documentation: dcterms:contributor | 1 |
+| a literal: vann:preferredNamespacePrefix | 1 |
+| a literal: dcat:version | 1 |
+| a literal: dcterms:created | 1 |
+| a literal: owl:versionInfo | 1 |
+| documentation: owl:versionIRI | 1 |
+| a literal: vann:preferredNamespaceUri | 1 |
+| said of an unnamed node: foaf:workInfoHomepage | 1 |
 
 Terms of other encoded vocabularies it names: foaf (9), prov (3), skos (3), vcard (1).

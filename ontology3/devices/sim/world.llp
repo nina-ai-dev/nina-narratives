@@ -1,0 +1,9 @@
+% ontology3/devices alone, with the logic member. Load it with metisc or metispy.
+% DERIVED by tools/terms.py: do not edit.
+catalog o3_devices_sim 1.
+layers (dyn).
+stages (act).
+include "terms.llp".
+include "../../logic/logic.llp".
+include "../devices.llp".
+include "../facts.llp".

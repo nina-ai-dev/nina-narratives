@@ -1,0 +1,278 @@
+atom	iri	kind	label
+dcterms_abstract	http://purl.org/dc/terms/abstract	property	abstract
+dcterms_contributor	http://purl.org/dc/terms/contributor	property	contributor
+dcterms_created	http://purl.org/dc/terms/created	property	created
+dcterms_creator	http://purl.org/dc/terms/creator	property	creator
+dcterms_description	http://purl.org/dc/terms/description	property	description
+dcterms_is_replaced_by	http://purl.org/dc/terms/isReplacedBy	property	is replaced by
+dcterms_modified	http://purl.org/dc/terms/modified	property	modified
+dcterms_rights	http://purl.org/dc/terms/rights	property	rights
+dcterms_source	http://purl.org/dc/terms/source	property	source
+dcterms_subject	http://purl.org/dc/terms/subject	property	subject
+dcterms_title	http://purl.org/dc/terms/title	property	title
+prov_derived_from	http://www.w3.org/ns/prov#derivedFrom	term	
+prov_was_derived_from	http://www.w3.org/ns/prov#wasDerivedFrom	property	was derived from
+qudt_abbreviation	http://qudt.org/schema/qudt/abbreviation	property	abbreviation
+qudt_abstract_quantity_kind	http://qudt.org/schema/qudt/AbstractQuantityKind	class	Quantity Kind (abstract)
+qudt_acronym	http://qudt.org/schema/qudt/acronym	property	acronym
+qudt_alt_symbol	http://qudt.org/schema/qudt/altSymbol	property	alt symbol
+qudt_angle_unit	http://qudt.org/schema/qudt/AngleUnit	class	Angle unit
+qudt_applicable_cgs_unit	http://qudt.org/schema/qudt/applicableCGSUnit	property	applicable CGS unit
+qudt_applicable_imperial_unit	http://qudt.org/schema/qudt/applicableImperialUnit	property	applicable Imperial unit
+qudt_applicable_iso_unit	http://qudt.org/schema/qudt/applicableISOUnit	property	applicable ISO unit
+qudt_applicable_physical_constant	http://qudt.org/schema/qudt/applicablePhysicalConstant	property	applicable physical constant
+qudt_applicable_planck_unit	http://qudt.org/schema/qudt/applicablePlanckUnit	property	applicable Planck unit
+qudt_applicable_si_unit	http://qudt.org/schema/qudt/applicableSIUnit	property	applicable SI unit
+qudt_applicable_system	http://qudt.org/schema/qudt/applicableSystem	property	applicable system
+qudt_applicable_unit	http://qudt.org/schema/qudt/applicableUnit	term	applicable unit
+qudt_applicable_us_customary_unit	http://qudt.org/schema/qudt/applicableUSCustomaryUnit	property	applicable US Customary unit
+qudt_aspect	http://qudt.org/schema/qudt/Aspect	class	QUDT Aspect
+qudt_aspect_class	http://qudt.org/schema/qudt/AspectClass	class	Aspect Class
+qudt_base_cgs_unit_dimensions	http://qudt.org/schema/qudt/baseCGSUnitDimensions	property	base CGS unit dimensions
+qudt_base_dimension_enumeration	http://qudt.org/schema/qudt/baseDimensionEnumeration	property	base dimension enumeration
+qudt_base_dimension_magnitude	http://qudt.org/schema/qudt/BaseDimensionMagnitude	class	Base Dimension Magnitude
+qudt_base_imperial_unit_dimensions	http://qudt.org/schema/qudt/baseImperialUnitDimensions	property	base imperial unit dimensions
+qudt_base_iso_unit_dimensions	http://qudt.org/schema/qudt/baseISOUnitDimensions	property	base ISO unit dimensions
+qudt_base_si_unit_dimensions	http://qudt.org/schema/qudt/baseSIUnitDimensions	property	base SI unit dimensions
+qudt_base_unit_of_system	http://qudt.org/schema/qudt/baseUnitOfSystem	property	is base unit of system
+qudt_base_us_customary_unit_dimensions	http://qudt.org/schema/qudt/baseUSCustomaryUnitDimensions	property	base US customary unit dimensions
+qudt_belongs_to_system_of_quantities	http://qudt.org/schema/qudt/belongsToSystemOfQuantities	property	belongs to system of quantities
+qudt_binary_prefix	http://qudt.org/schema/qudt/BinaryPrefix	class	Binary Prefix
+qudt_blockchain_network	http://qudt.org/schema/qudt/blockchainNetwork	property	blockchain network
+qudt_categorized_as	http://qudt.org/schema/qudt/categorizedAs	property	categorized as
+qudt_categorized_by_quantity_kind	http://qudt.org/schema/qudt/categorizedByQuantityKind	property	categorized by quantity kind
+qudt_citation	http://qudt.org/schema/qudt/Citation	class	Citation
+qudt_coherent_unit_system	http://qudt.org/schema/qudt/coherentUnitSystem	property	coherent unit system
+qudt_comment	http://qudt.org/schema/qudt/Comment	class	Comment
+qudt_concept	http://qudt.org/schema/qudt/Concept	class	QUDT Concept
+qudt_constant_value	http://qudt.org/schema/qudt/ConstantValue	class	Constant value
+qudt_contextual_unit	http://qudt.org/schema/qudt/ContextualUnit	class	Contextual Unit
+qudt_conversion_multiplier	http://qudt.org/schema/qudt/conversionMultiplier	property	conversion multiplier
+qudt_conversion_multiplier_sn	http://qudt.org/schema/qudt/conversionMultiplierSN	property	conversion multiplier scientific
+qudt_conversion_offset	http://qudt.org/schema/qudt/conversionOffset	property	conversion offset
+qudt_conversion_offset_sn	http://qudt.org/schema/qudt/conversionOffsetSN	property	conversion offset scientific
+qudt_counting_unit	http://qudt.org/schema/qudt/CountingUnit	class	Counting Unit
+qudt_currency_code	http://qudt.org/schema/qudt/currencyCode	property	currency code
+qudt_currency_exponent	http://qudt.org/schema/qudt/currencyExponent	property	currency exponent
+qudt_currency_number	http://qudt.org/schema/qudt/currencyNumber	property	currency number
+qudt_currency_unit	http://qudt.org/schema/qudt/CurrencyUnit	class	Currency Unit
+qudt_data_item	http://qudt.org/schema/qudt/DataItem	class	Data Item
+qudt_data_structure	http://qudt.org/schema/qudt/dataStructure	property	data structure
+qudt_datatype	http://qudt.org/schema/qudt/Datatype	class	Datatype
+qudt_datatype_prop	http://qudt.org/schema/qudt/datatype	property	
+qudt_dbpedia_match	http://qudt.org/schema/qudt/dbpediaMatch	property	dbpedia match
+qudt_decimal_prefix	http://qudt.org/schema/qudt/DecimalPrefix	class	Decimal Prefix
+qudt_default	http://qudt.org/schema/qudt/default	property	default
+qudt_defined_unit_of_system	http://qudt.org/schema/qudt/definedUnitOfSystem	property	defined unit of system
+qudt_denominator_dimension_vector	http://qudt.org/schema/qudt/denominatorDimensionVector	property	denominator dimension vector
+qudt_deprecated	http://qudt.org/schema/qudt/deprecated	property	deprecated
+qudt_deprecated_in_version	http://qudt.org/schema/qudt/deprecatedInVersion	property	deprecated in version
+qudt_derived_coherent_unit_of_system	http://qudt.org/schema/qudt/derivedCoherentUnitOfSystem	property	is coherent derived unit of system
+qudt_derived_non_coherent_unit_of_system	http://qudt.org/schema/qudt/derivedNonCoherentUnitOfSystem	property	is non-coherent derived unit of system
+qudt_derived_unit	http://qudt.org/schema/qudt/DerivedUnit	class	Derived Unit
+qudt_derived_unit_of_system	http://qudt.org/schema/qudt/derivedUnitOfSystem	property	is derived unit of system
+qudt_digital_currency_unit	http://qudt.org/schema/qudt/DigitalCurrencyUnit	class	Digital Currency Unit
+qudt_dimension_exponent	http://qudt.org/schema/qudt/dimensionExponent	property	dimension exponent
+qudt_dimension_exponent_for_amount_of_substance	http://qudt.org/schema/qudt/dimensionExponentForAmountOfSubstance	property	dimension exponent for amount of substance
+qudt_dimension_exponent_for_electric_current	http://qudt.org/schema/qudt/dimensionExponentForElectricCurrent	property	dimension exponent for electric current
+qudt_dimension_exponent_for_length	http://qudt.org/schema/qudt/dimensionExponentForLength	property	dimension exponent for length
+qudt_dimension_exponent_for_luminous_intensity	http://qudt.org/schema/qudt/dimensionExponentForLuminousIntensity	property	dimension exponent for luminous intensity
+qudt_dimension_exponent_for_mass	http://qudt.org/schema/qudt/dimensionExponentForMass	property	dimension exponent for mass
+qudt_dimension_exponent_for_thermodynamic_temperature	http://qudt.org/schema/qudt/dimensionExponentForThermodynamicTemperature	property	dimension exponent for thermodynamic temperature
+qudt_dimension_exponent_for_time	http://qudt.org/schema/qudt/dimensionExponentForTime	property	dimension exponent for time
+qudt_dimension_inverse	http://qudt.org/schema/qudt/dimensionInverse	property	dimension inverse
+qudt_dimension_vector_for_si	http://qudt.org/schema/qudt/dimensionVectorForSI	property	dimension vector for SI
+qudt_dimensionless_exponent	http://qudt.org/schema/qudt/dimensionlessExponent	property	dimensionless exponent
+qudt_dimensionless_unit	http://qudt.org/schema/qudt/DimensionlessUnit	class	Dimensionless Unit
+qudt_discipline	http://qudt.org/schema/qudt/Discipline	class	Discipline
+qudt_eclass_code	http://qudt.org/schema/qudt/eclassCode	property	ECLASS code
+qudt_element	http://qudt.org/schema/qudt/element	property	element
+qudt_enumerated_quantity	http://qudt.org/schema/qudt/EnumeratedQuantity	class	Enumerated Quantity
+qudt_enumerated_value	http://qudt.org/schema/qudt/EnumeratedValue	class	Enumerated Value
+qudt_enumerated_value_prop	http://qudt.org/schema/qudt/enumeratedValue	property	enumerated value
+qudt_enumeration	http://qudt.org/schema/qudt/Enumeration	class	Enumeration
+qudt_enumeration_prop	http://qudt.org/schema/qudt/enumeration	property	
+qudt_exact_constant	http://qudt.org/schema/qudt/exactConstant	property	exact constant
+qudt_exact_match	http://qudt.org/schema/qudt/exactMatch	property	exact match
+qudt_example	http://qudt.org/schema/qudt/example	property	example
+qudt_exponent	http://qudt.org/schema/qudt/exponent	property	exponent
+qudt_expression	http://qudt.org/schema/qudt/expression	property	expression
+qudt_factor_unit	http://qudt.org/schema/qudt/FactorUnit	class	Factor Unit
+qudt_factor_unit_scalar	http://qudt.org/schema/qudt/factorUnitScalar	property	factorUnitScalar
+qudt_field_code	http://qudt.org/schema/qudt/fieldCode	property	field code
+qudt_figure	http://qudt.org/schema/qudt/Figure	class	Figure
+qudt_figure_caption	http://qudt.org/schema/qudt/figureCaption	property	figure caption
+qudt_figure_label	http://qudt.org/schema/qudt/figureLabel	property	figure label
+qudt_figure_prop	http://qudt.org/schema/qudt/figure	property	figure
+qudt_guidance	http://qudt.org/schema/qudt/guidance	property	guidance
+qudt_has_allowed_unit	http://qudt.org/schema/qudt/hasAllowedUnit	property	allowed unit
+qudt_has_base_quantity_kind	http://qudt.org/schema/qudt/hasBaseQuantityKind	property	has base quantity kind
+qudt_has_base_unit	http://qudt.org/schema/qudt/hasBaseUnit	property	base unit
+qudt_has_coherent_unit	http://qudt.org/schema/qudt/hasCoherentUnit	property	coherent unit
+qudt_has_defined_unit	http://qudt.org/schema/qudt/hasDefinedUnit	property	defined unit
+qudt_has_denominator_part	http://qudt.org/schema/qudt/hasDenominatorPart	property	has quantity kind dimension vector denominator part
+qudt_has_derived_coherent_unit	http://qudt.org/schema/qudt/hasDerivedCoherentUnit	property	derived coherent unit
+qudt_has_derived_non_coherent_unit	http://qudt.org/schema/qudt/hasDerivedNonCoherentUnit	property	has coherent derived unit
+qudt_has_derived_unit	http://qudt.org/schema/qudt/hasDerivedUnit	property	derived unit
+qudt_has_dimension	http://qudt.org/schema/qudt/hasDimension	property	has dimension
+qudt_has_dimension_expression	http://qudt.org/schema/qudt/hasDimensionExpression	property	dimension expression
+qudt_has_dimension_vector	http://qudt.org/schema/qudt/hasDimensionVector	term	has dimension vector
+qudt_has_dti_code	http://qudt.org/schema/qudt/hasDTICode	property	has DTI code
+qudt_has_factor_unit	http://qudt.org/schema/qudt/hasFactorUnit	property	hasFactorUnit
+qudt_has_numerator_part	http://qudt.org/schema/qudt/hasNumeratorPart	property	has numerator part
+qudt_has_prefix_unit	http://qudt.org/schema/qudt/hasPrefixUnit	property	prefix unit
+qudt_has_quantity	http://qudt.org/schema/qudt/hasQuantity	property	has quantity
+qudt_has_quantity_kind	http://qudt.org/schema/qudt/hasQuantityKind	term	has quantity kind
+qudt_has_reciprocal_unit	http://qudt.org/schema/qudt/hasReciprocalUnit	property	has reciprocal unit
+qudt_has_reference_quantity_kind	http://qudt.org/schema/qudt/hasReferenceQuantityKind	property	has reference quantity kind
+qudt_has_rule	http://qudt.org/schema/qudt/hasRule	property	has rule
+qudt_has_unit	http://qudt.org/schema/qudt/hasUnit	property	has unit
+qudt_has_unit_system	http://qudt.org/schema/qudt/hasUnitSystem	property	has unit system
+qudt_has_vocabulary	http://qudt.org/schema/qudt/hasVocabulary	property	has vocabulary
+qudt_height	http://qudt.org/schema/qudt/height	property	height
+qudt_id	http://qudt.org/schema/qudt/id	property	qudt id
+qudt_iec61360_code	http://qudt.org/schema/qudt/iec61360Code	property	IEC 61360 code
+qudt_image	http://qudt.org/schema/qudt/image	property	image
+qudt_image_location	http://qudt.org/schema/qudt/imageLocation	property	image location
+qudt_informative_reference	http://qudt.org/schema/qudt/informativeReference	property	informative reference
+qudt_interval_scale	http://qudt.org/schema/qudt/IntervalScale	class	Interval scale
+qudt_is_delta_quantity	http://qudt.org/schema/qudt/isDeltaQuantity	property	is Delta Quantity
+qudt_is_dimension_in_system	http://qudt.org/schema/qudt/isDimensionInSystem	property	is dimension in system
+qudt_is_metric_unit	http://qudt.org/schema/qudt/isMetricUnit	property	is metric unit
+qudt_is_unit_of_system	http://qudt.org/schema/qudt/isUnitOfSystem	property	is unit of system
+qudt_iso_normative_reference	http://qudt.org/schema/qudt/isoNormativeReference	property	normative reference (ISO)
+qudt_landscape	http://qudt.org/schema/qudt/landscape	property	landscape
+qudt_latex_definition	http://qudt.org/schema/qudt/latexDefinition	property	latex definition
+qudt_latex_string	http://qudt.org/schema/qudt/LatexString	class	Latex String
+qudt_latex_symbol	http://qudt.org/schema/qudt/latexSymbol	property	latex symbol
+qudt_logarithmic_unit	http://qudt.org/schema/qudt/LogarithmicUnit	class	Logarithmic Unit
+qudt_math_definition	http://qudt.org/schema/qudt/mathDefinition	property	math definition
+qudt_math_m_ldefinition	http://qudt.org/schema/qudt/mathMLdefinition	property	mathML definition
+qudt_maths_function_type	http://qudt.org/schema/qudt/MathsFunctionType	term	
+qudt_nist_sp811_comment	http://qudt.org/schema/qudt/NIST_SP811_Comment	class	NIST SP~811 Comment
+qudt_nominal_scale	http://qudt.org/schema/qudt/NominalScale	class	Nominal scale
+qudt_normative_reference	http://qudt.org/schema/qudt/normativeReference	property	normative reference
+qudt_numerator_dimension_vector	http://qudt.org/schema/qudt/numeratorDimensionVector	property	numerator dimension vector
+qudt_numeric_value	http://qudt.org/schema/qudt/numericValue	property	numeric value
+qudt_om_unit	http://qudt.org/schema/qudt/omUnit	property	om unit
+qudt_online_reference	http://qudt.org/schema/qudt/onlineReference	property	online reference
+qudt_order	http://qudt.org/schema/qudt/order	property	order
+qudt_ordinal_scale	http://qudt.org/schema/qudt/OrdinalScale	class	Ordinal scale
+qudt_organization	http://qudt.org/schema/qudt/Organization	class	Organization
+qudt_organized_under	http://qudt.org/schema/qudt/organizedUnder	property	organized under
+qudt_out_of_scope	http://qudt.org/schema/qudt/outOfScope	property	out of scope
+qudt_permissible_maths	http://qudt.org/schema/qudt/permissibleMaths	property	permissible maths
+qudt_permissible_transformation	http://qudt.org/schema/qudt/permissibleTransformation	property	permissible transformation
+qudt_physical_constant	http://qudt.org/schema/qudt/PhysicalConstant	class	Physical Constant
+qudt_plain_text_description	http://qudt.org/schema/qudt/plainTextDescription	property	description (plain text)
+qudt_plane_angle_unit	http://qudt.org/schema/qudt/PlaneAngleUnit	class	Plane Angle Unit
+qudt_prefix	http://qudt.org/schema/qudt/Prefix	class	Prefix
+qudt_prefix_multiplier	http://qudt.org/schema/qudt/prefixMultiplier	property	prefix multiplier
+qudt_prefix_multiplier_sn	http://qudt.org/schema/qudt/prefixMultiplierSN	property	prefix multiplier scientific
+qudt_prefix_prop	http://qudt.org/schema/qudt/prefix	property	prefix
+qudt_qkdv_denominator	http://qudt.org/schema/qudt/qkdvDenominator	property	denominator dimension vector
+qudt_qkdv_numerator	http://qudt.org/schema/qudt/qkdvNumerator	property	numerator dimension vector
+qudt_quantifiable	http://qudt.org/schema/qudt/Quantifiable	class	Quantifiable
+qudt_quantity	http://qudt.org/schema/qudt/Quantity	class	Quantity
+qudt_quantity_kind	http://qudt.org/schema/qudt/QuantityKind	class	Quantity Kind
+qudt_quantity_kind_dimension_vector	http://qudt.org/schema/qudt/QuantityKindDimensionVector	class	Quantity Kind Dimension Vector
+qudt_quantity_kind_dimension_vector_cgs	http://qudt.org/schema/qudt/QuantityKindDimensionVector_CGS	class	CGS Dimension vector
+qudt_quantity_kind_dimension_vector_cgs_emu	http://qudt.org/schema/qudt/QuantityKindDimensionVector_CGS-EMU	class	CGS EMU Dimension vector
+qudt_quantity_kind_dimension_vector_cgs_esu	http://qudt.org/schema/qudt/QuantityKindDimensionVector_CGS-ESU	class	CGS ESU Dimension vector
+qudt_quantity_kind_dimension_vector_cgs_gauss	http://qudt.org/schema/qudt/QuantityKindDimensionVector_CGS-GAUSS	class	CGS GAUSS Dimension vector
+qudt_quantity_kind_dimension_vector_cgs_lh	http://qudt.org/schema/qudt/QuantityKindDimensionVector_CGS-LH	class	CGS LH Dimension vector
+qudt_quantity_kind_dimension_vector_imperial	http://qudt.org/schema/qudt/QuantityKindDimensionVector_Imperial	class	Imperial dimension vector
+qudt_quantity_kind_dimension_vector_iso	http://qudt.org/schema/qudt/QuantityKindDimensionVector_ISO	class	ISO Dimension vector
+qudt_quantity_kind_dimension_vector_si	http://qudt.org/schema/qudt/QuantityKindDimensionVector_SI	class	Quantity Kind Dimension vector (SI)
+qudt_quantity_prop	http://qudt.org/schema/qudt/quantity	property	quantity
+qudt_quantity_type	http://qudt.org/schema/qudt/QuantityType	class	Quantity type
+qudt_quantity_value	http://qudt.org/schema/qudt/QuantityValue	class	Quantity value
+qudt_quantity_value_prop	http://qudt.org/schema/qudt/quantityValue	property	quantity value
+qudt_ratio_scale	http://qudt.org/schema/qudt/RatioScale	class	Ratio scale
+qudt_rationale	http://qudt.org/schema/qudt/rationale	property	rationale
+qudt_reference	http://qudt.org/schema/qudt/reference	property	reference
+qudt_reference_unit	http://qudt.org/schema/qudt/referenceUnit	property	reference unit
+qudt_relative_standard_uncertainty	http://qudt.org/schema/qudt/relativeStandardUncertainty	property	relative standard uncertainty
+qudt_relevant_quantity_kind	http://qudt.org/schema/qudt/relevantQuantityKind	property	relevant quantity kind
+qudt_relevant_unit	http://qudt.org/schema/qudt/relevantUnit	property	Relevant Unit
+qudt_rule	http://qudt.org/schema/qudt/Rule	class	Rule
+qudt_rule_type	http://qudt.org/schema/qudt/RuleType	class	Rule Type
+qudt_rule_type_prop	http://qudt.org/schema/qudt/ruleType	property	rule type
+qudt_scalar_data_item	http://qudt.org/schema/qudt/ScalarDataItem	class	Scalar Data Item
+qudt_scalar_datatype	http://qudt.org/schema/qudt/ScalarDatatype	class	Scalar Datatype
+qudt_scale	http://qudt.org/schema/qudt/Scale	class	Scale
+qudt_scale_type	http://qudt.org/schema/qudt/ScaleType	class	Scale type
+qudt_scale_type_prop	http://qudt.org/schema/qudt/scaleType	property	scale type
+qudt_scaling_of	http://qudt.org/schema/qudt/scalingOf	property	scalingOf
+qudt_si_exact_match	http://qudt.org/schema/qudt/siExactMatch	property	Individual from SI Reference Point
+qudt_si_units_expression	http://qudt.org/schema/qudt/siUnitsExpression	property	si units expression
+qudt_solid_angle_unit	http://qudt.org/schema/qudt/SolidAngleUnit	class	Solid Angle Unit
+qudt_specialization_of	http://qudt.org/schema/qudt/specializationOf	property	specialization of
+qudt_standard_uncertainty	http://qudt.org/schema/qudt/standardUncertainty	property	standard uncertainty
+qudt_standard_uncertainty_sn	http://qudt.org/schema/qudt/standardUncertaintySN	property	standard uncertainty scientific
+qudt_statement	http://qudt.org/schema/qudt/Statement	class	Statement
+qudt_symbol	http://qudt.org/schema/qudt/Symbol	class	Symbol
+qudt_symbol_prop	http://qudt.org/schema/qudt/symbol	property	symbol
+qudt_symmetric_relation	http://qudt.org/schema/qudt/SymmetricRelation	class	Symmetric relation
+qudt_system_definition	http://qudt.org/schema/qudt/systemDefinition	property	system definition
+qudt_system_derived_quantity_kind	http://qudt.org/schema/qudt/systemDerivedQuantityKind	property	system derived quantity kind
+qudt_system_dimension	http://qudt.org/schema/qudt/systemDimension	property	system dimension
+qudt_system_of_quantity_kinds	http://qudt.org/schema/qudt/SystemOfQuantityKinds	class	System of Quantity Kinds
+qudt_system_of_units	http://qudt.org/schema/qudt/SystemOfUnits	class	System of Units
+qudt_transform_type	http://qudt.org/schema/qudt/TransformType	class	Transform type
+qudt_ucu_mcs	http://qudt.org/schema/qudt/UCUMcs	class	case-sensitive UCUM code
+qudt_ucum_code	http://qudt.org/schema/qudt/ucumCode	property	ucum code
+qudt_udunits_code	http://qudt.org/schema/qudt/udunitsCode	property	udunits code
+qudt_unece_common_code	http://qudt.org/schema/qudt/uneceCommonCode	property	unece common code
+qudt_unit	http://qudt.org/schema/qudt/Unit	class	Unit
+qudt_unit_for	http://qudt.org/schema/qudt/unitFor	property	unit for
+qudt_unit_for_quantity_kind	http://qudt.org/schema/qudt/unitForQuantityKind	property	unit for quantity kind
+qudt_url	http://qudt.org/schema/qudt/url	property	url
+qudt_user_quantity_kind	http://qudt.org/schema/qudt/UserQuantityKind	class	User Quantity Kind
+qudt_value	http://qudt.org/schema/qudt/value	term	value
+qudt_value_quantity	http://qudt.org/schema/qudt/valueQuantity	property	value for quantity
+qudt_value_sn	http://qudt.org/schema/qudt/valueSN	property	value scientific
+qudt_vector_magnitude	http://qudt.org/schema/qudt/vectorMagnitude	property	vector magnitude
+qudt_verifiable	http://qudt.org/schema/qudt/Verifiable	class	Verifiable
+qudt_width	http://qudt.org/schema/qudt/width	property	width
+qudt_wikidata_match	http://qudt.org/schema/qudt/wikidataMatch	property	Wikidata match
+rdf_html	http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML	term	
+rdf_property	http://www.w3.org/1999/02/22-rdf-syntax-ns#Property	term	
+rdf_statement	http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement	term	
+rdfs_class	http://www.w3.org/2000/01/rdf-schema#Class	class	
+rdfs_literal	http://www.w3.org/2000/01/rdf-schema#Literal	term	
+skos_broader	http://www.w3.org/2004/02/skos/core#broader	property	
+skos_exact_match	http://www.w3.org/2004/02/skos/core#exactMatch	property	
+skos_notation	http://www.w3.org/2004/02/skos/core#notation	property	
+x89d2a7_it	https://dtif.org/	term	
+x_dbpedia_org_resource_c2c4_category_units_of_angle	http://dbpedia.org/resource/Category:Units_of_angle	term	
+x_iso_org_standard_889a_79891_html	https://www.iso.org/standard/79891.html	term	
+x_linkedmodel_org_schema_d_7804_enumerated_value	http://www.linkedmodel.org/schema/dtype#EnumeratedValue	term	
+x_linkedmodel_org_schema_d_7804_literal	http://www.linkedmodel.org/schema/dtype#literal	property	
+x_linkedmodel_org_schema_d_7804_value	http://www.linkedmodel.org/schema/dtype#value	property	
+x_linkedmodel_org_schema_v_ea74_catalog_entry	http://www.linkedmodel.org/schema/vaem#CatalogEntry	term	
+x_linkedmodel_org_schema_v_ea74_gmd_qudt_schema	http://www.linkedmodel.org/schema/vaem#GMD_QUDT-SCHEMA	individual	QUDT Schema Metadata Version 3.5.4
+x_linkedmodel_org_schema_v_ea74_graph_meta_data	http://www.linkedmodel.org/schema/vaem#GraphMetaData	term	
+x_linkedmodel_org_schema_v_ea74_has_graph_metadata	http://www.linkedmodel.org/schema/vaem#hasGraphMetadata	term	
+x_linkedmodel_org_schema_v_ea74_has_graph_role	http://www.linkedmodel.org/schema/vaem#hasGraphRole	term	
+x_linkedmodel_org_schema_v_ea74_has_owner	http://www.linkedmodel.org/schema/vaem#hasOwner	term	
+x_linkedmodel_org_schema_v_ea74_has_steward	http://www.linkedmodel.org/schema/vaem#hasSteward	term	
+x_linkedmodel_org_schema_v_ea74_is_metadata_for	http://www.linkedmodel.org/schema/vaem#isMetadataFor	term	
+x_linkedmodel_org_schema_v_ea74_party	http://www.linkedmodel.org/schema/vaem#Party	term	
+x_linkedmodel_org_schema_v_ea74_qudt	http://www.linkedmodel.org/schema/vaem#QUDT	individual	QUDT
+x_linkedmodel_org_schema_v_ea74_schema_graph	http://www.linkedmodel.org/schema/vaem#SchemaGraph	term	
+x_linkedmodel_org_schema_v_ea74_uses_non_imported_resource	http://www.linkedmodel.org/schema/vaem#usesNonImportedResource	term	
+x_linkedmodel_org_schema_v_ea74_with_attribution_to	http://www.linkedmodel.org/schema/vaem#withAttributionTo	term	
+x_qudt_org_schema_413b_qudt	http://qudt.org/schema/qudt	term	QUDT Schema - Version 3.5.4
+x_qudt_org_schema_shacl_a6cd_qudt	http://qudt.org/schema/shacl/qudt	term	
+x_voag_linkedmodel_org_sch_3581_qudt_attribution	http://voag.linkedmodel.org/schema/voag#QUDT-Attribution	term	
+x_voag_linkedmodel_org_sch_3581_qudt_schema_catalog_entry	http://voag.linkedmodel.org/schema/voag#QUDT-SchemaCatalogEntry	individual	QUDT Schema Catalog Entry
+x_voag_linkedmodel_org_sch_3581_superseded_by	http://voag.linkedmodel.org/schema/voag#supersededBy	property	superseded by
+xsd_any_uri	http://www.w3.org/2001/XMLSchema#anyURI	term	
+xsd_boolean	http://www.w3.org/2001/XMLSchema#boolean	term	
+xsd_decimal	http://www.w3.org/2001/XMLSchema#decimal	term	
+xsd_double	http://www.w3.org/2001/XMLSchema#double	term	
+xsd_float	http://www.w3.org/2001/XMLSchema#float	term	
+xsd_integer	http://www.w3.org/2001/XMLSchema#integer	term	
+xsd_non_negative_integer	http://www.w3.org/2001/XMLSchema#nonNegativeInteger	term	
+xsd_string	http://www.w3.org/2001/XMLSchema#string	term	

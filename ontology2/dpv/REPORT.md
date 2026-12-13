@@ -39,19 +39,19 @@ Data Privacy Vocabulary (DPV) 2.3, https://w3id.org/dpv, sha256 `f9108745fa58065
 | documentation: dcterms:creator | 6 |
 | a literal: foaf:homepage | 3 |
 | a literal: dcterms:conformsTo | 2 |
-| documentation: dcterms:license | 1 |
-| a literal: schema:version | 1 |
-| documentation: owl:versionIRI | 1 |
-| a literal: rdfs:Label | 1 |
-| a literal: vann:preferredNamespaceUri | 1 |
 | a literal: dcterms:bibliographicCitation | 1 |
-| a literal: x_purl_org_ontology_bibo_8e21:status | 1 |
-| a literal: owl:versionInfo | 1 |
 | a literal: dcterms:description | 1 |
 | documentation: dcterms:publisher | 1 |
-| a literal: vann:preferredNamespacePrefix | 1 |
-| a literal: x_purl_org_ontology_bibo_8e21:doi | 1 |
-| a literal: dcterms:identifier | 1 |
 | a literal: dcterms:issued | 1 |
+| a literal: dcterms:identifier | 1 |
+| a literal: x_purl_org_ontology_bibo_8e21:doi | 1 |
+| documentation: dcterms:license | 1 |
+| a literal: owl:versionInfo | 1 |
+| a literal: vann:preferredNamespaceUri | 1 |
+| a literal: schema:version | 1 |
+| a literal: x_purl_org_ontology_bibo_8e21:status | 1 |
+| documentation: owl:versionIRI | 1 |
+| a literal: rdfs:Label | 1 |
+| a literal: vann:preferredNamespacePrefix | 1 |
 
 Terms of other encoded vocabularies it names: dcat (3), foaf (6), skos (3392).

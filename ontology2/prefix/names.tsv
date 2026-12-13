@@ -1,0 +1,79 @@
+atom	iri	kind	label
+dcterms_abstract	http://purl.org/dc/terms/abstract	property	
+dcterms_created	http://purl.org/dc/terms/created	property	
+dcterms_creator	http://purl.org/dc/terms/creator	property	
+dcterms_modified	http://purl.org/dc/terms/modified	property	
+dcterms_title	http://purl.org/dc/terms/title	property	
+prefix_atto	http://qudt.org/vocab/prefix/Atto	term	Atto
+prefix_centi	http://qudt.org/vocab/prefix/Centi	term	Centi
+prefix_deca	http://qudt.org/vocab/prefix/Deca	term	Deca
+prefix_deci	http://qudt.org/vocab/prefix/Deci	term	Deci
+prefix_deka	http://qudt.org/vocab/prefix/Deka	individual	Deka
+prefix_exa	http://qudt.org/vocab/prefix/Exa	term	Exa
+prefix_exbi	http://qudt.org/vocab/prefix/Exbi	term	Exbi
+prefix_femto	http://qudt.org/vocab/prefix/Femto	term	Femto
+prefix_gibi	http://qudt.org/vocab/prefix/Gibi	term	Gibi
+prefix_giga	http://qudt.org/vocab/prefix/Giga	term	Giga
+prefix_hecto	http://qudt.org/vocab/prefix/Hecto	term	Hecto
+prefix_kibi	http://qudt.org/vocab/prefix/Kibi	term	Kibi
+prefix_kilo	http://qudt.org/vocab/prefix/Kilo	term	Kilo
+prefix_mebi	http://qudt.org/vocab/prefix/Mebi	term	Mebi
+prefix_mega	http://qudt.org/vocab/prefix/Mega	term	Mega
+prefix_micro	http://qudt.org/vocab/prefix/Micro	term	Micro
+prefix_milli	http://qudt.org/vocab/prefix/Milli	term	Milli
+prefix_nano	http://qudt.org/vocab/prefix/Nano	term	Nano
+prefix_pebi	http://qudt.org/vocab/prefix/Pebi	term	Pebi
+prefix_peta	http://qudt.org/vocab/prefix/Peta	term	Peta
+prefix_pico	http://qudt.org/vocab/prefix/Pico	term	Pico
+prefix_quecto	http://qudt.org/vocab/prefix/Quecto	individual	Quecto
+prefix_quetta	http://qudt.org/vocab/prefix/Quetta	individual	Quetta
+prefix_ronna	http://qudt.org/vocab/prefix/Ronna	individual	Ronna
+prefix_ronto	http://qudt.org/vocab/prefix/Ronto	individual	Ronto
+prefix_tebi	http://qudt.org/vocab/prefix/Tebi	term	Tebi
+prefix_tera	http://qudt.org/vocab/prefix/Tera	term	Tera
+prefix_yobi	http://qudt.org/vocab/prefix/Yobi	individual	Yobi
+prefix_yocto	http://qudt.org/vocab/prefix/Yocto	term	Yocto
+prefix_yotta	http://qudt.org/vocab/prefix/Yotta	term	Yotta
+prefix_zebi	http://qudt.org/vocab/prefix/Zebi	individual	Zebi
+prefix_zepto	http://qudt.org/vocab/prefix/Zepto	term	Zepto
+prefix_zetta	http://qudt.org/vocab/prefix/Zetta	term	Zetta
+qudt_binary_prefix	http://qudt.org/schema/qudt/BinaryPrefix	class	
+qudt_decimal_prefix	http://qudt.org/schema/qudt/DecimalPrefix	class	
+qudt_exact_match	http://qudt.org/schema/qudt/exactMatch	property	
+qudt_prefix	http://qudt.org/schema/qudt/Prefix	class	
+qudt_si_exact_match	http://qudt.org/schema/qudt/siExactMatch	property	
+x_linkedmodel_org_schema_v_ea74_gmd_qudt_prefixes	http://www.linkedmodel.org/schema/vaem#GMD_QUDT-PREFIXES	individual	QUDT Prefix Vocabulary Version Metadata 3.5.4
+x_linkedmodel_org_schema_v_ea74_graph_meta_data	http://www.linkedmodel.org/schema/vaem#GraphMetaData	term	
+x_linkedmodel_org_schema_v_ea74_has_graph_metadata	http://www.linkedmodel.org/schema/vaem#hasGraphMetadata	term	
+x_linkedmodel_org_schema_v_ea74_has_graph_role	http://www.linkedmodel.org/schema/vaem#hasGraphRole	term	
+x_linkedmodel_org_schema_v_ea74_has_owner	http://www.linkedmodel.org/schema/vaem#hasOwner	term	
+x_linkedmodel_org_schema_v_ea74_has_steward	http://www.linkedmodel.org/schema/vaem#hasSteward	term	
+x_linkedmodel_org_schema_v_ea74_is_metadata_for	http://www.linkedmodel.org/schema/vaem#isMetadataFor	term	
+x_linkedmodel_org_schema_v_ea74_qudt_org	http://www.linkedmodel.org/schema/vaem#QUDT.org	term	
+x_linkedmodel_org_schema_v_ea74_uses_non_imported_resource	http://www.linkedmodel.org/schema/vaem#usesNonImportedResource	term	
+x_linkedmodel_org_schema_v_ea74_vocabulary_graph	http://www.linkedmodel.org/schema/vaem#VocabularyGraph	term	
+x_qudt_org_vocab_c89c_prefix	http://qudt.org/vocab/prefix	term	QUDT VOCAB Decimal Prefixes Release 3.5.4
+x_si_digital_framework_org_ba2d_atto	https://si-digital-framework.org/SI/prefixes/atto	term	
+x_si_digital_framework_org_ba2d_centi	https://si-digital-framework.org/SI/prefixes/centi	term	
+x_si_digital_framework_org_ba2d_deca	https://si-digital-framework.org/SI/prefixes/deca	term	
+x_si_digital_framework_org_ba2d_deci	https://si-digital-framework.org/SI/prefixes/deci	term	
+x_si_digital_framework_org_ba2d_exa	https://si-digital-framework.org/SI/prefixes/exa	term	
+x_si_digital_framework_org_ba2d_femto	https://si-digital-framework.org/SI/prefixes/femto	term	
+x_si_digital_framework_org_ba2d_giga	https://si-digital-framework.org/SI/prefixes/giga	term	
+x_si_digital_framework_org_ba2d_hecto	https://si-digital-framework.org/SI/prefixes/hecto	term	
+x_si_digital_framework_org_ba2d_kilo	https://si-digital-framework.org/SI/prefixes/kilo	term	
+x_si_digital_framework_org_ba2d_mega	https://si-digital-framework.org/SI/prefixes/mega	term	
+x_si_digital_framework_org_ba2d_micro	https://si-digital-framework.org/SI/prefixes/micro	term	
+x_si_digital_framework_org_ba2d_milli	https://si-digital-framework.org/SI/prefixes/milli	term	
+x_si_digital_framework_org_ba2d_nano	https://si-digital-framework.org/SI/prefixes/nano	term	
+x_si_digital_framework_org_ba2d_peta	https://si-digital-framework.org/SI/prefixes/peta	term	
+x_si_digital_framework_org_ba2d_pico	https://si-digital-framework.org/SI/prefixes/pico	term	
+x_si_digital_framework_org_ba2d_quecto	https://si-digital-framework.org/SI/prefixes/quecto	term	
+x_si_digital_framework_org_ba2d_quetta	https://si-digital-framework.org/SI/prefixes/quetta	term	
+x_si_digital_framework_org_ba2d_ronna	https://si-digital-framework.org/SI/prefixes/ronna	term	
+x_si_digital_framework_org_ba2d_ronto	https://si-digital-framework.org/SI/prefixes/ronto	term	
+x_si_digital_framework_org_ba2d_tera	https://si-digital-framework.org/SI/prefixes/tera	term	
+x_si_digital_framework_org_ba2d_yocto	https://si-digital-framework.org/SI/prefixes/yocto	term	
+x_si_digital_framework_org_ba2d_yotta	https://si-digital-framework.org/SI/prefixes/yotta	term	
+x_si_digital_framework_org_ba2d_zepto	https://si-digital-framework.org/SI/prefixes/zepto	term	
+x_si_digital_framework_org_ba2d_zetta	https://si-digital-framework.org/SI/prefixes/zetta	term	

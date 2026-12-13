@@ -29,9 +29,9 @@ Brick 1.5.0, https://brickschema.org/schema/Brick.ttl, sha256 `f665c93e5426a6625
 |---|---|
 | an unnamed individual | 6520 |
 | an unnamed value: sh:rule | 6134 |
+| said of an unnamed node: sh:object | 6111 |
 | said of an unnamed node: sh:subject | 6111 |
 | said of an unnamed node: sh:predicate | 6111 |
-| said of an unnamed node: sh:object | 6111 |
 | a literal: skos:definition | 1370 |
 | said of an unnamed node: sh:path | 430 |
 | an unnamed value: sh:property | 422 |
@@ -53,8 +53,8 @@ Brick 1.5.0, https://brickschema.org/schema/Brick.ttl, sha256 `f665c93e5426a6625
 | documentation: rdfs:isDefinedBy | 36 |
 | said of an unnamed node: sh:prefixes | 31 |
 | a literal: sh:construct | 25 |
-| a literal: sh:namespace | 15 |
 | a literal: sh:prefix | 15 |
+| a literal: sh:namespace | 15 |
 | an unnamed value: sh:declare | 14 |
 | an unnamed value: sh:not | 12 |
 | an unnamed value: sh:or | 9 |
@@ -62,41 +62,41 @@ Brick 1.5.0, https://brickschema.org/schema/Brick.ttl, sha256 `f665c93e5426a6625
 | said of an unnamed node: sh:property | 8 |
 | a literal: rdfs:seeAlso | 7 |
 | a literal: qudt:isDeltaQuantity | 7 |
-| said of an unnamed node: sh:not | 5 |
-| an unnamed value: sh:target | 5 |
-| said of an unnamed node: sh:qualifiedValueShape | 5 |
 | an unnamed value: sh:node | 5 |
+| said of an unnamed node: sh:qualifiedValueShape | 5 |
+| an unnamed value: sh:target | 5 |
 | a literal: sh:qualifiedMaxCount | 5 |
+| said of an unnamed node: sh:not | 5 |
 | documentation: owl:imports | 4 |
 | an unnamed value: sh:sparql | 3 |
 | said of an unnamed node: sh:condition | 3 |
 | said of an unnamed node: sh:rule | 2 |
-| a literal: x_schema_org_bc1f:name | 2 |
-| said of an unnamed node: sh:targetSubjectsOf | 2 |
-| a literal: sh:qualifiedMinCount | 2 |
-| said of an unnamed node: sh:severity | 2 |
 | a literal: sh:minInclusive | 2 |
+| said of an unnamed node: sh:targetSubjectsOf | 2 |
 | an unnamed value: brick:deprecation | 2 |
-| a literal: x_schema_org_bc1f:email | 2 |
 | said of an unnamed node: brick:deprecationMitigationRule | 2 |
+| a literal: sh:qualifiedMinCount | 2 |
+| a literal: x_schema_org_bc1f:name | 2 |
 | a literal: sh:qualifiedValueShapesDisjoint | 2 |
-| a literal: sh:pattern | 1 |
-| documentation: dcterms:license | 1 |
-| a literal: x_schema_org_bc1f:legalName | 1 |
-| documentation: dcterms:creator | 1 |
-| a literal: dcterms:modified | 1 |
-| an unnamed value: rdf:first | 1 |
-| a literal: sh:maxInclusive | 1 |
-| a literal: sh:minLength | 1 |
-| a literal: dcterms:issued | 1 |
-| said of an unnamed node: sh:defaultValue | 1 |
-| said of an unnamed node: x_schema_org_bc1f:sameAs | 1 |
+| said of an unnamed node: sh:severity | 2 |
+| a literal: x_schema_org_bc1f:email | 2 |
 | said of an unnamed node: sh:inversePath | 1 |
-| an unnamed value: rdf:rest | 1 |
-| a literal: sh:hasValue | 1 |
-| a literal: sh:minExclusive | 1 |
 | range an unnamed class expression | 1 |
 | documentation: dcterms:publisher | 1 |
+| a literal: sh:maxInclusive | 1 |
+| a literal: sh:minExclusive | 1 |
+| a literal: x_schema_org_bc1f:legalName | 1 |
+| an unnamed value: rdf:rest | 1 |
+| a literal: sh:minLength | 1 |
+| said of an unnamed node: sh:defaultValue | 1 |
+| a literal: dcterms:issued | 1 |
+| documentation: dcterms:creator | 1 |
+| an unnamed value: rdf:first | 1 |
+| a literal: dcterms:modified | 1 |
+| documentation: dcterms:license | 1 |
 | a literal: owl:versionInfo | 1 |
+| a literal: sh:pattern | 1 |
+| a literal: sh:hasValue | 1 |
+| said of an unnamed node: x_schema_org_bc1f:sameAs | 1 |
 
-Terms of other encoded vocabularies it names: skos (325), sosa (4), vcard (2).
+Terms of other encoded vocabularies it names: qk (1158), qkdv (45), qudt (1087), skos (325), sosa (4), unit (356), vcard (2).

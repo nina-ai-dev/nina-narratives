@@ -26,15 +26,15 @@ ODRL Vocabulary 2.2, https://www.w3.org/ns/odrl/2/ODRL22.ttl, sha256 `7895765e80
 
 | left out | statements |
 |---|---|
-| a literal: skos:definition | 215 |
 | documentation: rdfs:isDefinedBy | 215 |
+| a literal: skos:definition | 215 |
 | a literal: skos:note | 149 |
 | a literal: skos:scopeNote | 130 |
 | a literal: dcterms:creator | 4 |
-| a literal: rdfs:comment | 1 |
-| a literal: owl:versionInfo | 1 |
-| a literal: dcterms:description | 1 |
 | documentation: dcterms:license | 1 |
+| a literal: owl:versionInfo | 1 |
 | a literal: dcterms:contributor | 1 |
+| a literal: rdfs:comment | 1 |
+| a literal: dcterms:description | 1 |
 
 Terms of other encoded vocabularies it names: foaf (3), skos (493), vcard (3).

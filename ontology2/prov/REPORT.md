@@ -36,11 +36,11 @@ PROV-O (Recommendation 2013-04-30), https://www.w3.org/ns/prov-o, sha256 `7d2039
 | a property chain | 13 |
 | a literal: prov:constraints | 13 |
 | documentation: rdfs:seeAlso | 10 |
-| said of an unnamed node: owl:annotatedTarget | 8 |
-| an unnamed individual | 8 |
 | said of an unnamed node: owl:annotatedSource | 8 |
 | said of an unnamed node: owl:annotatedProperty | 8 |
 | a literal: prov:editorsDefinition | 8 |
+| an unnamed individual | 8 |
+| said of an unnamed node: owl:annotatedTarget | 8 |
 | a literal: owl:maxCardinality | 1 |
-| documentation: owl:versionIRI | 1 |
 | a literal: owl:versionInfo | 1 |
+| documentation: owl:versionIRI | 1 |

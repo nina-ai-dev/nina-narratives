@@ -1,0 +1,21 @@
+% ontology3/communication alone: its own terms and those of other modules that it names, by type.
+% DERIVED by tools/terms.py: do not edit.
+catalog o3_communication_terms 1.
+type class {action annotation answer ask_action audience check_in_action check_out_action choice comment
+  comment_action communicate_action confirm_action contact_point conversation correction_comment creative_work
+  css_selector css_style data_position_selector disclose_action email_message fragment_selector http_request_state
+  inform_action information intangible interact_action invite_action item_list link mention message motivation
+  nist_sp811_comment note offer_action organization person profile question range_selector reply_action
+  resource_selection resource_state rsvp_action rsvp_response_type scope selector share_action specific_resource style
+  svg_selector text_direction text_position_selector text_quote_selector textual_body thing time_state tombstone
+  use_action web_content x_path_selector}.
+type property {accepted_answer additional_number_of_guests annotation_service answer_count answer_explanation
+  bcc_recipient body_value cached_source canonical cc_recipient date_read date_received date_sent deleted describes
+  downvote_count exact former_type has_body has_end_selector has_question has_recipient has_result has_scope
+  has_selector has_source has_start_selector has_target has_text_direction href hreflang message_attachment
+  motivated_by object parent_item processing_language rationale refined_by rel rendered_via result_comment
+  rsvp_response source_date source_date_end source_date_start style_class styled_by suffix suggested_answer
+  to_recipient upvote_count via}.
+type value {assessing bookmarking classifying commenting describing editing highlighting identifying linking
+  moderating questioning replying tagging}.
+type datatype {any_uri date date_time integer language_tag number string}.

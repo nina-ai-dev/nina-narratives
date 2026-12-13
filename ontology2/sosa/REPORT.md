@@ -20,19 +20,19 @@ Sensor, Observation, Sample, and Actuator (SOSA), https://www.w3.org/ns/sosa/, s
 | left out | statements |
 |---|---|
 | a literal: rdfs:comment | 39 |
-| a literal: skos:definition | 36 |
 | documentation: rdfs:isDefinedBy | 36 |
+| a literal: skos:definition | 36 |
 | a literal: skos:example | 28 |
-| documentation: dcterms:license | 2 |
 | a literal: skos:note | 2 |
-| a literal: dcterms:rights | 1 |
+| documentation: dcterms:license | 2 |
 | a literal: dcterms:description | 1 |
-| a literal: vann:preferredNamespaceUri | 1 |
-| a literal: dcterms:title | 1 |
-| an unnamed individual | 1 |
+| a literal: dcterms:rights | 1 |
 | a literal: dcterms:created | 1 |
-| a literal: vann:preferredNamespacePrefix | 1 |
+| an unnamed individual | 1 |
 | documentation: dcterms:creator | 1 |
+| a literal: dcterms:title | 1 |
 | a literal: foaf:name | 1 |
+| a literal: vann:preferredNamespaceUri | 1 |
+| a literal: vann:preferredNamespacePrefix | 1 |
 
 Terms of other encoded vocabularies it names: foaf (3), skos (6), time (2).

@@ -1,0 +1,6 @@
+% ontology3/travel: trips, reservations, tickets, lodging.
+% Its terms and what is stated of them are in facts.llp; the rules that read them are the logic member's, over
+% the four abstract types an instance completes (sim/world.llp: this module alone).
+% needs: logic commerce quantities places agents actions records core
+catalog o3_travel 1.
+types (class property value datatype).

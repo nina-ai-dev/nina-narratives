@@ -1,0 +1,102 @@
+% ontology3/food: recipes, menus, nutrition, places to eat. Each term it declares, and what is stated of it.
+catalog o3_food_facts 1.
+
+% ── classes, each under its parent ──
+class(cook_action). sub_class(cook_action, create_action).
+class(drink_action). sub_class(drink_action, consume_action).
+class(eat_action). sub_class(eat_action, consume_action).
+class(food_establishment). sub_class(food_establishment, local_business).
+class(bakery). sub_class(bakery, food_establishment).
+class(bar_or_pub). sub_class(bar_or_pub, food_establishment).
+class(brewery). sub_class(brewery, food_establishment).
+class(cafe_or_coffee_shop). sub_class(cafe_or_coffee_shop, food_establishment).
+class(distillery). sub_class(distillery, food_establishment).
+class(fast_food_restaurant). sub_class(fast_food_restaurant, food_establishment).
+class(ice_cream_shop). sub_class(ice_cream_shop, food_establishment).
+class(restaurant). sub_class(restaurant, food_establishment).
+class(winery). sub_class(winery, food_establishment).
+class(food_event). sub_class(food_event, event).
+class(food_service). sub_class(food_service, service).
+class(menu). sub_class(menu, creative_work).
+class(menu_item). sub_class(menu_item, intangible).
+class(menu_section). sub_class(menu_section, creative_work).
+class(nutrition_information). sub_class(nutrition_information, structured_value).
+class(recipe). sub_class(recipe, how_to).
+class(restricted_diet). sub_class(restricted_diet, enumeration).
+
+% ── properties ──
+property(accepts_reservations). domain_includes(accepts_reservations, food_establishment).
+  range_data_includes(accepts_reservations, boolean). range_data_includes(accepts_reservations, text).
+  range_data_includes(accepts_reservations, url).
+property(calories). domain_includes(calories, nutrition_information). range_data_includes(calories, energy_magnitude).
+property(carbohydrate_content). domain_includes(carbohydrate_content, nutrition_information).
+  range_data_includes(carbohydrate_content, mass_magnitude).
+property(cholesterol_content). domain_includes(cholesterol_content, nutrition_information).
+  range_data_includes(cholesterol_content, mass_magnitude).
+property(cook_time). domain_includes(cook_time, recipe). range_data_includes(cook_time, iso_duration).
+  sub_property(cook_time, perform_time).
+property(cooking_method). domain_includes(cooking_method, recipe). range_data_includes(cooking_method, text).
+property(fat_content). domain_includes(fat_content, nutrition_information).
+  range_data_includes(fat_content, mass_magnitude).
+property(fiber_content). domain_includes(fiber_content, nutrition_information).
+  range_data_includes(fiber_content, mass_magnitude).
+property(has_food_establishment). domain_includes(has_food_establishment, cook_action).
+  range_includes(has_food_establishment, food_establishment). range_includes(has_food_establishment, place).
+  sub_property(has_food_establishment, location).
+property(has_food_event). domain_includes(has_food_event, cook_action). range_includes(has_food_event, food_event).
+  sub_property(has_food_event, location).
+property(has_menu). domain_includes(has_menu, food_establishment). range_data_includes(has_menu, text).
+  range_data_includes(has_menu, url). range_includes(has_menu, menu).
+property(has_menu_item). domain_includes(has_menu_item, menu). domain_includes(has_menu_item, menu_section).
+  range_includes(has_menu_item, menu_item).
+property(has_menu_section). domain_includes(has_menu_section, menu). domain_includes(has_menu_section, menu_section).
+  range_includes(has_menu_section, menu_section).
+property(has_recipe). domain_includes(has_recipe, cook_action). range_includes(has_recipe, recipe).
+  sub_property(has_recipe, instrument).
+property(ingredients). domain_includes(ingredients, recipe). range_data_includes(ingredients, text).
+  sub_property(ingredients, supply).
+property(menu_add_on). domain_includes(menu_add_on, menu_item). range_includes(menu_add_on, menu_item).
+  range_includes(menu_add_on, menu_section).
+property(nutrition). domain_includes(nutrition, menu_item). domain_includes(nutrition, recipe).
+  range_includes(nutrition, nutrition_information).
+property(protein_content). domain_includes(protein_content, nutrition_information).
+  range_data_includes(protein_content, mass_magnitude).
+property(recipe_category). domain_includes(recipe_category, recipe). range_data_includes(recipe_category, text).
+property(recipe_cuisine). domain_includes(recipe_cuisine, recipe). range_data_includes(recipe_cuisine, text).
+property(recipe_ingredient). domain_includes(recipe_ingredient, recipe). range_data_includes(recipe_ingredient, text).
+  range_includes(recipe_ingredient, item_list). range_includes(recipe_ingredient, property_value).
+  sub_property(recipe_ingredient, supply).
+property(recipe_instructions). domain_includes(recipe_instructions, recipe).
+  range_data_includes(recipe_instructions, text). range_includes(recipe_instructions, creative_work).
+  range_includes(recipe_instructions, item_list). sub_property(recipe_instructions, step).
+property(recipe_yield). domain_includes(recipe_yield, recipe). range_data_includes(recipe_yield, text).
+  range_includes(recipe_yield, quantitative_value). sub_property(recipe_yield, yield).
+property(saturated_fat_content). domain_includes(saturated_fat_content, nutrition_information).
+  range_data_includes(saturated_fat_content, mass_magnitude).
+property(serves_cuisine). domain_includes(serves_cuisine, food_establishment).
+  range_data_includes(serves_cuisine, text).
+property(serving_size). domain_includes(serving_size, nutrition_information). range_data_includes(serving_size, text).
+property(sodium_content). domain_includes(sodium_content, nutrition_information).
+  range_data_includes(sodium_content, mass_magnitude).
+property(sugar_content). domain_includes(sugar_content, nutrition_information).
+  range_data_includes(sugar_content, mass_magnitude).
+property(suitable_for_diet). domain_includes(suitable_for_diet, menu_item).
+  domain_includes(suitable_for_diet, recipe). range_includes(suitable_for_diet, diet).
+  range_includes(suitable_for_diet, restricted_diet).
+property(trans_fat_content). domain_includes(trans_fat_content, nutrition_information).
+  range_data_includes(trans_fat_content, mass_magnitude).
+property(unsaturated_fat_content). domain_includes(unsaturated_fat_content, nutrition_information).
+  range_data_includes(unsaturated_fat_content, mass_magnitude).
+
+% ── values ──
+value(diabetic_diet). member(restricted_diet, diabetic_diet).
+value(gluten_free_diet). member(restricted_diet, gluten_free_diet).
+value(halal_diet). member(restricted_diet, halal_diet).
+value(hindu_diet). member(restricted_diet, hindu_diet).
+value(kosher_diet). member(restricted_diet, kosher_diet).
+value(low_calorie_diet). member(restricted_diet, low_calorie_diet).
+value(low_fat_diet). member(restricted_diet, low_fat_diet).
+value(low_lactose_diet). member(restricted_diet, low_lactose_diet).
+value(low_salt_diet). member(restricted_diet, low_salt_diet).
+value(vegan_diet). member(restricted_diet, vegan_diet).
+value(vegetarian_diet). member(restricted_diet, vegetarian_diet).

@@ -1,0 +1,34 @@
+% ontology3/sensing alone: its own terms and those of other modules that it names, by type.
+% DERIVED by tools/terms.py: do not edit.
+catalog o3_sensing_terms 1.
+type class {actuatable_property actuation actuator air ammonia blowdown_water brine building_air building_hot_water
+  bypass_air bypass_water chilled_water co co2 collection_basin_water command command_execution command_of_interest
+  commodity condensate condenser_water deionized_water deployment device device_kind discharge_air district_hot_water
+  domestic_hot_water domestic_water entering_building_hot_water entering_chilled_water entering_condenser_water
+  entering_district_hot_water entering_domestic_hot_water entering_heating_hot_water
+  entering_high_temperature_hot_water entering_hot_water entering_medium_temperature_hot_water entering_water
+  exhaust_air feature_kind feature_of_interest fluid formaldehyde frost fuel_oil gas gasoline glycol hail
+  heating_hot_water high_temperature_hot_water hot_water ice information input intangible leaving_building_hot_water
+  leaving_chilled_water leaving_condenser_water leaving_district_hot_water leaving_domestic_hot_water
+  leaving_heating_hot_water leaving_high_temperature_hot_water leaving_hot_water leaving_medium_temperature_hot_water
+  leaving_water liquid liquid_co2 location_feature_specification makeup_water measurable medium_temperature_hot_water
+  methane mixed_air natural_gas no2 observable_property observation occurrence oil operation operation_execution
+  output outside_air ozone particulate_matter place platform pm1 pm10 pm2_5 potable_water procedure
+  procedure_execution property_of_interest property_value quantitative_value radon refrigerant result return_air
+  return_building_hot_water return_chilled_water return_district_hot_water return_heating_hot_water return_hot_water
+  return_water room_air sample sampler sampling sensor soil solid state_of_interest statistical_observation steam
+  stimulus structured_value substance supply_air supply_building_hot_water supply_chilled_water
+  supply_district_hot_water supply_heating_hot_water supply_hot_water supply_water system temporal_entity thing tvoc
+  water zone_air}.
+type property {acts_on_property broader consists_of consumes controls deployed_on_platform deployed_system detects
+  for_property has_associated_tag has_deployment has_feature_kind has_feature_of_interest has_input has_output
+  has_property has_property_of_interest has_result has_result_time has_sample has_simple_result has_state_of_interest
+  has_sub_system has_tag has_value hosts implemented_by implements in_deployment is_acted_on_by is_consumed_by
+  is_execution_of is_feature_of_interest_of is_hosted_by is_measured_in is_observed_by is_produced_by is_property_of
+  is_property_of_interest_of is_proxy_for is_result_of is_sample_of is_state_of_interest_of is_stored_by is_target_of
+  is_value_of_property made_actuation made_by made_by_actuator made_by_sampler made_by_sensor made_execution
+  made_observation made_sampling margin_of_error narrower observation_about observation_date observation_period
+  observed_property observes phenomenon_time produces property_id result_time stores used_procedure value_group
+  was_originated_by}.
+type value {light measurable_tag}.
+type datatype {date date_time text url}.

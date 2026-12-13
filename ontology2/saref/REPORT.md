@@ -36,19 +36,19 @@ SAREF Core v4.1.1, https://saref.etsi.org/core/, sha256 `28189acd8cfb49bf6b7e570
 | documentation: rdfs:seeAlso | 4 |
 | sub only of an unnamed class expression | 3 |
 | sub: another class expression | 3 |
-| a literal: owl:maxCardinality | 2 |
 | a literal: owl:minQualifiedCardinality | 2 |
-| documentation: owl:priorVersion | 1 |
+| a literal: owl:maxCardinality | 2 |
+| documentation: owl:versionIRI | 1 |
 | documentation: dcterms:source | 1 |
-| documentation: dcterms:license | 1 |
+| documentation: owl:priorVersion | 1 |
+| a literal: dcterms:issued | 1 |
+| a literal: dcterms:title | 1 |
 | a literal: owl:versionInfo | 1 |
-| a literal: dcterms:description | 1 |
-| documentation: dcterms:publisher | 1 |
 | a literal: vann:preferredNamespacePrefix | 1 |
+| documentation: dcterms:publisher | 1 |
 | a literal: dcterms:modified | 1 |
 | a literal: vann:preferredNamespaceUri | 1 |
-| a literal: dcterms:title | 1 |
-| a literal: dcterms:issued | 1 |
-| documentation: owl:versionIRI | 1 |
+| a literal: dcterms:description | 1 |
+| documentation: dcterms:license | 1 |
 
 Terms of other encoded vocabularies it names: skos (32), time (5).

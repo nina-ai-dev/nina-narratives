@@ -1,0 +1,6 @@
+% ontology3/core: the top of the tree, collections, enumerations and structured values with no domain of their own, datatypes.
+% Its terms and what is stated of them are in facts.llp; the rules that read them are the logic member's, over
+% the four abstract types an instance completes (sim/world.llp: this module alone).
+% needs: logic health food travel commerce privacy rights communication quantities sensing devices places time agents actions records
+catalog o3_core 1.
+types (class property value datatype).

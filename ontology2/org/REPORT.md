@@ -34,17 +34,17 @@ The Organization Ontology 0.8, https://www.w3.org/ns/org.ttl, sha256 `3e01f89a17
 | a literal: rdfs:label | 143 |
 | documentation: rdfs:isDefinedBy | 45 |
 | a literal: dcterms:modified | 10 |
-| a literal: foaf:name | 9 |
 | documentation: dcterms:contributor | 9 |
+| a literal: foaf:name | 9 |
 | a literal: foaf:mbox | 8 |
 | a literal: dcterms:title | 4 |
 | a literal: skos:prefLabel | 2 |
+| documentation: rdfs:seeAlso | 1 |
+| a literal: owl:versionInfo | 1 |
 | a property chain | 1 |
 | an unnamed value: owl:hasKey | 1 |
-| a literal: owl:versionInfo | 1 |
-| a literal: dcterms:created | 1 |
-| said of an unnamed node: foaf:homepage | 1 |
-| documentation: rdfs:seeAlso | 1 |
 | documentation: dcterms:license | 1 |
+| said of an unnamed node: foaf:homepage | 1 |
+| a literal: dcterms:created | 1 |
 
 Terms of other encoded vocabularies it names: foaf (15), prov (3), skos (3).

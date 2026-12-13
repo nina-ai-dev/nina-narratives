@@ -21,15 +21,15 @@ WoT Thing Description Ontology 0.9.0, https://www.w3.org/2019/wot/td, sha256 `41
 |---|---|
 | a literal: rdfs:comment | 56 |
 | documentation: rdfs:isDefinedBy | 55 |
-| documentation: dcterms:contributor | 2 |
 | documentation: rdfs:seeAlso | 2 |
+| documentation: dcterms:contributor | 2 |
+| a literal: vann:preferredNamespaceUri | 1 |
 | a literal: dcterms:title | 1 |
-| a literal: vann:preferredNamespacePrefix | 1 |
+| documentation: dcterms:publisher | 1 |
+| documentation: dcterms:license | 1 |
+| a literal: x_schema_org_bc1f:name | 1 |
 | a literal: owl:versionInfo | 1 |
 | documentation: dcterms:author | 1 |
-| a literal: x_schema_org_bc1f:name | 1 |
 | said of an unnamed node: x_schema_org_bc1f:url | 1 |
+| a literal: vann:preferredNamespacePrefix | 1 |
 | an unnamed individual | 1 |
-| documentation: dcterms:license | 1 |
-| documentation: dcterms:publisher | 1 |
-| a literal: vann:preferredNamespaceUri | 1 |

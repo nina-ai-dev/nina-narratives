@@ -24,10 +24,10 @@ Friend of a Friend (FOAF) 0.99, http://xmlns.com/foaf/spec/index.rdf, sha256 `3d
 
 | left out | statements |
 |---|---|
-| a literal: vs:term_status | 75 |
 | a literal: rdfs:comment | 75 |
+| a literal: vs:term_status | 75 |
 | documentation: rdfs:isDefinedBy | 72 |
-| a literal: dce:description | 1 |
 | a literal: dce:title | 1 |
+| a literal: dce:description | 1 |
 
 Terms of other encoded vocabularies it names: skos (1).

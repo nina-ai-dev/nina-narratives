@@ -1,0 +1,39 @@
+% ontology3, all of it: the logic member, every module, and their terms. Load it with metisc or metispy.
+% DERIVED by tools/terms.py: do not edit.
+catalog o3_world 1.
+layers (dyn).
+stages (act).
+include "terms.llp".
+include "logic/logic.llp".
+include "actions/actions.llp".
+include "actions/facts.llp".
+include "agents/agents.llp".
+include "agents/facts.llp".
+include "commerce/commerce.llp".
+include "commerce/facts.llp".
+include "communication/communication.llp".
+include "communication/facts.llp".
+include "core/core.llp".
+include "core/facts.llp".
+include "devices/devices.llp".
+include "devices/facts.llp".
+include "food/food.llp".
+include "food/facts.llp".
+include "health/health.llp".
+include "health/facts.llp".
+include "places/places.llp".
+include "places/facts.llp".
+include "privacy/privacy.llp".
+include "privacy/facts.llp".
+include "quantities/quantities.llp".
+include "quantities/facts.llp".
+include "records/records.llp".
+include "records/facts.llp".
+include "rights/rights.llp".
+include "rights/facts.llp".
+include "sensing/sensing.llp".
+include "sensing/facts.llp".
+include "time/time.llp".
+include "time/facts.llp".
+include "travel/travel.llp".
+include "travel/facts.llp".

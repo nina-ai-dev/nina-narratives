@@ -70,7 +70,6 @@ attach:
   external_reference: information
   ifc_project: information
   personal_name: information
-  v_card: information
   notice_icon: information
   notice_layer: information
   public_register_of_entities: information
@@ -84,8 +83,8 @@ attach:
   observable_property: intangible
   related_type: intangible
   telephone_type: intangible
-  home: intangible
-  work: intangible
+  home_contact: intangible
+  work_contact: intangible
   motivation: intangible
   left_operand: intangible
   right_operand: intangible
@@ -124,7 +123,6 @@ attach:
   commodity: intangible
   device_service: intangible
   usage_profile: intangible
-  unit_of_measure: intangible
   membership: intangible
   post: intangible
   relationship: intangible
@@ -133,6 +131,27 @@ attach:
   temporal_duration: intangible
   text_direction: intangible
   structured_value: information     # a value with parts (an address, coordinates, an amount) is a description: REC files them so
+  # quantities and units
+  abstract_quantity_kind: observable_property
+  quantity: intangible
+  unit: intangible
+  scale: intangible
+  prefix: intangible
+  system_of_units: intangible
+  system_of_quantity_kinds: intangible
+  quantity_kind_dimension_vector: intangible
+  base_dimension_magnitude: intangible
+  factor_unit: intangible
+  enumerated_quantity: intangible
+  enumerated_value: intangible
+  quantity_rule: intangible
+  symbol: intangible
+  discipline: intangible
+  datatype: intangible
+  citation: information
+  data_item: information
+  scalar_data_item: information
+  figure: information
   # lists
   series: collection
   item_list: collection

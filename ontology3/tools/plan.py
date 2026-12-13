@@ -139,6 +139,10 @@ class Plan:
                 if s and not n.endswith((s,) + unless):
                     n += s
             self.name[a] = n
+        for prop in N.get("aliases", []):   # a term stated an alias of another takes its name
+            for q, a, b in self.F["holds"]:
+                if q == prop and a in self.name and b in self.name:
+                    self.name[a] = self.name[b]
         for a, v in values.items():  # a class of one vocabulary that is a value here
             self.cls.discard(a)
             self.ind.add(a)
@@ -255,10 +259,15 @@ class Plan:
                 self.pmodule[p] = next(iter(fb)) if len(fb) == 1 and None not in fb else M["no_domain"]
                 self.by_fallback += 1
         self.vmodule = {}
+        cand = collections.defaultdict(set)
         for c, i in self.member:
             cm = self.module.get(self.name[c] if c in self.name else c)
             if cm:
-                self.vmodule.setdefault(self.name[i], cm)
+                cand[self.name[i]].add(cm)
+        for a in self.ind:   # a value is in the module of its class; of several, the first listed
+            n = self.name[a]
+            fb = M["fallback"].get(owner(a))
+            self.vmodule[n] = min(cand[n], key=order.index) if cand[n] else self.vmodule.get(n) or fb or M["no_domain"]
 
     # ── the report ──
     def report(self):
@@ -359,6 +368,12 @@ def main():
             for c in both:
                 if not (p.up[c] & set(both)):
                     print(f"{c} ({len(p.below(c) & set(both))} below) under {sorted(p.up[c])}: {sorted(p.atoms[c])}")
+        elif what == "shared":   # names that atoms of the given vocabulary share with another's
+            v = sys.argv[sys.argv.index("--list") + 2]
+            for n, atoms in sorted(p.atoms.items()):
+                own = {a.split("_")[0] for a in atoms}
+                if v in own and len(own) > 1:
+                    print(f"{n} [{'/'.join(sorted(p.kind[n]))}] {sorted(atoms)} under {sorted(p.up.get(n, []))}")
         elif what == "spread":
             for q, v in sorted(p.spread.items()):
                 print(q, p.pmodule[q], v)

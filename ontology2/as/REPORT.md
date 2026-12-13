@@ -32,7 +32,7 @@ Activity Streams 2.0 (OWL), https://www.w3.org/ns/activitystreams-owl, sha256 `e
 | range an unnamed class expression | 5 |
 | a literal: xsd:minInclusive | 3 |
 | sub only of an unnamed class expression | 2 |
+| documentation: owl:imports | 1 |
 | a literal: xsd:maxInclusive | 1 |
 | a literal: rdfs:name | 1 |
-| documentation: owl:imports | 1 |
 | a literal: owl:maxCardinality | 1 |

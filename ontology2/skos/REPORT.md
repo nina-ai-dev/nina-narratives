@@ -24,13 +24,13 @@ SKOS Core, http://www.w3.org/2004/02/skos/core.rdf, sha256 `e79633b8d0564816cee8
 
 | left out | statements |
 |---|---|
-| a literal: skos:definition | 32 |
 | documentation: rdfs:isDefinedBy | 32 |
+| a literal: skos:definition | 32 |
 | a literal: rdfs:comment | 13 |
 | a literal: skos:scopeNote | 11 |
 | a literal: dcterms:contributor | 3 |
-| a literal: dcterms:creator | 2 |
 | a literal: skos:example | 2 |
+| a literal: dcterms:creator | 2 |
 | a literal: dcterms:description | 1 |
-| documentation: rdfs:seeAlso | 1 |
 | a literal: dcterms:title | 1 |
+| documentation: rdfs:seeAlso | 1 |

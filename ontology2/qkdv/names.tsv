@@ -1,0 +1,448 @@
+atom	iri	kind	label
+dce_contributor	http://purl.org/dc/elements/1.1/contributor	term	
+dce_creator	http://purl.org/dc/elements/1.1/creator	term	
+dce_description	http://purl.org/dc/elements/1.1/description	property	
+dce_rights	http://purl.org/dc/elements/1.1/rights	term	
+dce_subject	http://purl.org/dc/elements/1.1/subject	term	
+dce_title	http://purl.org/dc/elements/1.1/title	property	
+dcterms_contributor	http://purl.org/dc/terms/contributor	property	
+dcterms_created	http://purl.org/dc/terms/created	property	
+dcterms_creator	http://purl.org/dc/terms/creator	property	
+dcterms_description	http://purl.org/dc/terms/description	property	
+dcterms_modified	http://purl.org/dc/terms/modified	property	
+dcterms_rights	http://purl.org/dc/terms/rights	property	
+dcterms_subject	http://purl.org/dc/terms/subject	property	
+dcterms_title	http://purl.org/dc/terms/title	property	
+qk_absorbed_dose_rate	http://qudt.org/vocab/quantitykind/AbsorbedDoseRate	individual	
+qk_amount_of_substance	http://qudt.org/vocab/quantitykind/AmountOfSubstance	individual	
+qk_amount_of_substance_per_mass	http://qudt.org/vocab/quantitykind/AmountOfSubstancePerMass	individual	
+qk_amount_of_substance_per_mass_pressure	http://qudt.org/vocab/quantitykind/AmountOfSubstancePerMassPressure	individual	
+qk_amount_of_substance_per_volume	http://qudt.org/vocab/quantitykind/AmountOfSubstancePerVolume	individual	
+qk_angular_acceleration	http://qudt.org/vocab/quantitykind/AngularAcceleration	term	
+qk_angular_momentum	http://qudt.org/vocab/quantitykind/AngularMomentum	individual	
+qk_apparent_thermal_inertia	http://qudt.org/vocab/quantitykind/ApparentThermalInertia	individual	
+qk_area	http://qudt.org/vocab/quantitykind/Area	term	
+qk_area_per_time	http://qudt.org/vocab/quantitykind/AreaPerTime	individual	
+qk_area_temperature	http://qudt.org/vocab/quantitykind/AreaTemperature	individual	
+qk_area_thermal_expansion	http://qudt.org/vocab/quantitykind/AreaThermalExpansion	individual	
+qk_area_time	http://qudt.org/vocab/quantitykind/AreaTime	individual	
+qk_area_time_temperature	http://qudt.org/vocab/quantitykind/AreaTimeTemperature	individual	
+qk_capacitance	http://qudt.org/vocab/quantitykind/Capacitance	term	
+qk_catalytic_activity	http://qudt.org/vocab/quantitykind/CatalyticActivity	individual	
+qk_coefficient_of_heat_transfer	http://qudt.org/vocab/quantitykind/CoefficientOfHeatTransfer	individual	
+qk_cubic_electric_dipole_moment_per_square_energy	http://qudt.org/vocab/quantitykind/CubicElectricDipoleMomentPerSquareEnergy	individual	
+qk_curvature	http://qudt.org/vocab/quantitykind/Curvature	individual	
+qk_density	http://qudt.org/vocab/quantitykind/Density	term	
+qk_dimensionless	http://qudt.org/vocab/quantitykind/Dimensionless	term	
+qk_dynamic_viscosity	http://qudt.org/vocab/quantitykind/DynamicViscosity	individual	
+qk_electric_charge	http://qudt.org/vocab/quantitykind/ElectricCharge	term	
+qk_electric_charge_line_density	http://qudt.org/vocab/quantitykind/ElectricChargeLineDensity	individual	
+qk_electric_charge_per_amount_of_substance	http://qudt.org/vocab/quantitykind/ElectricChargePerAmountOfSubstance	individual	
+qk_electric_charge_per_area	http://qudt.org/vocab/quantitykind/ElectricChargePerArea	individual	
+qk_electric_charge_per_mass	http://qudt.org/vocab/quantitykind/ElectricChargePerMass	individual	
+qk_electric_charge_volume_density	http://qudt.org/vocab/quantitykind/ElectricChargeVolumeDensity	individual	
+qk_electric_current	http://qudt.org/vocab/quantitykind/ElectricCurrent	term	
+qk_electric_current_density	http://qudt.org/vocab/quantitykind/ElectricCurrentDensity	individual	
+qk_electric_current_per_energy	http://qudt.org/vocab/quantitykind/ElectricCurrentPerEnergy	individual	
+qk_electric_current_per_temperature	http://qudt.org/vocab/quantitykind/ElectricCurrentPerTemperature	individual	
+qk_electric_dipole_moment	http://qudt.org/vocab/quantitykind/ElectricDipoleMoment	individual	
+qk_electric_field_strength	http://qudt.org/vocab/quantitykind/ElectricFieldStrength	individual	
+qk_electric_flux	http://qudt.org/vocab/quantitykind/ElectricFlux	individual	
+qk_electric_quadrupole_moment	http://qudt.org/vocab/quantitykind/ElectricQuadrupoleMoment	individual	
+qk_electromagnetic_permeability	http://qudt.org/vocab/quantitykind/ElectromagneticPermeability	individual	
+qk_energy	http://qudt.org/vocab/quantitykind/Energy	term	
+qk_energy_density	http://qudt.org/vocab/quantitykind/EnergyDensity	individual	
+qk_energy_per_area	http://qudt.org/vocab/quantitykind/EnergyPerArea	individual	
+qk_energy_per_area_electric_charge	http://qudt.org/vocab/quantitykind/EnergyPerAreaElectricCharge	individual	
+qk_energy_per_electric_charge	http://qudt.org/vocab/quantitykind/EnergyPerElectricCharge	individual	
+qk_energy_per_square_magnetic_flux_density	http://qudt.org/vocab/quantitykind/EnergyPerSquareMagneticFluxDensity	individual	
+qk_energy_per_temperature	http://qudt.org/vocab/quantitykind/EnergyPerTemperature	individual	
+qk_exposure_rate	http://qudt.org/vocab/quantitykind/ExposureRate	individual	
+qk_force	http://qudt.org/vocab/quantitykind/Force	term	
+qk_force_per_area	http://qudt.org/vocab/quantitykind/ForcePerArea	individual	
+qk_force_per_area_time	http://qudt.org/vocab/quantitykind/ForcePerAreaTime	individual	
+qk_force_per_length	http://qudt.org/vocab/quantitykind/ForcePerLength	individual	
+qk_frequency	http://qudt.org/vocab/quantitykind/Frequency	term	
+qk_inductance	http://qudt.org/vocab/quantitykind/Inductance	term	
+qk_inverse_amount_of_substance	http://qudt.org/vocab/quantitykind/InverseAmountOfSubstance	individual	
+qk_inverse_energy	http://qudt.org/vocab/quantitykind/InverseEnergy	individual	
+qk_inverse_length	http://qudt.org/vocab/quantitykind/InverseLength	individual	
+qk_inverse_length_temperature	http://qudt.org/vocab/quantitykind/InverseLengthTemperature	individual	
+qk_inverse_magnetic_flux	http://qudt.org/vocab/quantitykind/InverseMagneticFlux	individual	
+qk_inverse_permittivity	http://qudt.org/vocab/quantitykind/InversePermittivity	individual	
+qk_inverse_pressure	http://qudt.org/vocab/quantitykind/InversePressure	individual	
+qk_inverse_square_energy	http://qudt.org/vocab/quantitykind/InverseSquareEnergy	individual	
+qk_inverse_time_temperature	http://qudt.org/vocab/quantitykind/InverseTimeTemperature	individual	
+qk_length	http://qudt.org/vocab/quantitykind/Length	term	
+qk_length_energy	http://qudt.org/vocab/quantitykind/LengthEnergy	individual	
+qk_length_mass	http://qudt.org/vocab/quantitykind/LengthMass	individual	
+qk_length_molar_energy	http://qudt.org/vocab/quantitykind/LengthMolarEnergy	individual	
+qk_length_per_electric_current	http://qudt.org/vocab/quantitykind/LengthPerElectricCurrent	individual	
+qk_length_temperature	http://qudt.org/vocab/quantitykind/LengthTemperature	individual	
+qk_linear_acceleration	http://qudt.org/vocab/quantitykind/LinearAcceleration	individual	
+qk_linear_momentum	http://qudt.org/vocab/quantitykind/LinearMomentum	individual	
+qk_linear_thermal_expansion	http://qudt.org/vocab/quantitykind/LinearThermalExpansion	individual	
+qk_linear_velocity	http://qudt.org/vocab/quantitykind/LinearVelocity	individual	
+qk_luminance	http://qudt.org/vocab/quantitykind/Luminance	term	
+qk_luminous_intensity	http://qudt.org/vocab/quantitykind/LuminousIntensity	term	
+qk_magnetic_dipole_moment	http://qudt.org/vocab/quantitykind/MagneticDipoleMoment	individual	
+qk_magnetic_flux	http://qudt.org/vocab/quantitykind/MagneticFlux	term	
+qk_magnetic_flux_density	http://qudt.org/vocab/quantitykind/MagneticFluxDensity	individual	
+qk_magnetic_flux_per_length	http://qudt.org/vocab/quantitykind/MagneticFluxPerLength	individual	
+qk_magnetic_reluctivity	http://qudt.org/vocab/quantitykind/MagneticReluctivity	individual	
+qk_mass	http://qudt.org/vocab/quantitykind/Mass	term	
+qk_mass_flow_rate	http://qudt.org/vocab/quantitykind/MassFlowRate	term	
+qk_mass_per_area	http://qudt.org/vocab/quantitykind/MassPerArea	individual	
+qk_mass_per_area_time	http://qudt.org/vocab/quantitykind/MassPerAreaTime	individual	
+qk_mass_per_electric_charge	http://qudt.org/vocab/quantitykind/MassPerElectricCharge	individual	
+qk_mass_per_length	http://qudt.org/vocab/quantitykind/MassPerLength	individual	
+qk_mass_temperature	http://qudt.org/vocab/quantitykind/MassTemperature	individual	
+qk_molar_angular_momentum	http://qudt.org/vocab/quantitykind/MolarAngularMomentum	individual	
+qk_molar_energy	http://qudt.org/vocab/quantitykind/MolarEnergy	individual	
+qk_molar_flux_density	http://qudt.org/vocab/quantitykind/MolarFluxDensity	individual	
+qk_molar_heat_capacity	http://qudt.org/vocab/quantitykind/MolarHeatCapacity	individual	
+qk_molar_mass	http://qudt.org/vocab/quantitykind/MolarMass	individual	
+qk_molar_volume	http://qudt.org/vocab/quantitykind/MolarVolume	individual	
+qk_moment_of_force	http://qudt.org/vocab/quantitykind/MomentOfForce	individual	
+qk_moment_of_inertia	http://qudt.org/vocab/quantitykind/MomentOfInertia	individual	
+qk_motor_constant	http://qudt.org/vocab/quantitykind/MotorConstant	individual	
+qk_permittivity	http://qudt.org/vocab/quantitykind/Permittivity	individual	
+qk_polarizability	http://qudt.org/vocab/quantitykind/Polarizability	individual	
+qk_power	http://qudt.org/vocab/quantitykind/Power	term	
+qk_power_area	http://qudt.org/vocab/quantitykind/PowerArea	individual	
+qk_power_per_area	http://qudt.org/vocab/quantitykind/PowerPerArea	individual	
+qk_power_per_area_quartic_temperature	http://qudt.org/vocab/quantitykind/PowerPerAreaQuarticTemperature	individual	
+qk_power_per_electric_charge	http://qudt.org/vocab/quantitykind/PowerPerElectricCharge	individual	
+qk_quartic_electric_dipole_moment_per_cubic_energy	http://qudt.org/vocab/quantitykind/QuarticElectricDipoleMomentPerCubicEnergy	individual	
+qk_radiant_intensity	http://qudt.org/vocab/quantitykind/RadiantIntensity	individual	
+qk_resistance	http://qudt.org/vocab/quantitykind/Resistance	term	
+qk_second_axial_moment_of_area	http://qudt.org/vocab/quantitykind/SecondAxialMomentOfArea	individual	
+qk_second_order_reaction_rate_constant	http://qudt.org/vocab/quantitykind/SecondOrderReactionRateConstant	individual	
+qk_specific_electric_charge	http://qudt.org/vocab/quantitykind/SpecificElectricCharge	individual	
+qk_specific_electric_current	http://qudt.org/vocab/quantitykind/SpecificElectricCurrent	individual	
+qk_specific_energy	http://qudt.org/vocab/quantitykind/SpecificEnergy	individual	
+qk_specific_heat_capacity	http://qudt.org/vocab/quantitykind/SpecificHeatCapacity	individual	
+qk_specific_heat_pressure	http://qudt.org/vocab/quantitykind/SpecificHeatPressure	individual	
+qk_specific_heat_volume	http://qudt.org/vocab/quantitykind/SpecificHeatVolume	individual	
+qk_specific_volume	http://qudt.org/vocab/quantitykind/SpecificVolume	individual	
+qk_spectral_emittance	http://qudt.org/vocab/quantitykind/SpectralEmittance	individual	
+qk_spectral_irradiance	http://qudt.org/vocab/quantitykind/SpectralIrradiance	individual	
+qk_spectral_radiant_energy_density	http://qudt.org/vocab/quantitykind/SpectralRadiantEnergyDensity	individual	
+qk_square_energy	http://qudt.org/vocab/quantitykind/SquareEnergy	individual	
+qk_square_time	http://qudt.org/vocab/quantitykind/SquareTime	individual	
+qk_standard_gravitational_parameter	http://qudt.org/vocab/quantitykind/StandardGravitationalParameter	individual	
+qk_stress_intensity_factor	http://qudt.org/vocab/quantitykind/StressIntensityFactor	individual	
+qk_temperature_amount_of_substance	http://qudt.org/vocab/quantitykind/TemperatureAmountOfSubstance	individual	
+qk_temperature_per_magnetic_flux_density	http://qudt.org/vocab/quantitykind/TemperaturePerMagneticFluxDensity	individual	
+qk_temperature_per_square_time	http://qudt.org/vocab/quantitykind/TemperaturePerSquareTime	individual	
+qk_temperature_per_time	http://qudt.org/vocab/quantitykind/TemperaturePerTime	individual	
+qk_temperature_related_molar_mass	http://qudt.org/vocab/quantitykind/TemperatureRelatedMolarMass	individual	
+qk_thermal_conductivity	http://qudt.org/vocab/quantitykind/ThermalConductivity	individual	
+qk_thermal_energy_length	http://qudt.org/vocab/quantitykind/ThermalEnergyLength	individual	
+qk_thermal_inertia	http://qudt.org/vocab/quantitykind/ThermalInertia	individual	
+qk_thermal_insulance	http://qudt.org/vocab/quantitykind/ThermalInsulance	individual	
+qk_thermal_resistance	http://qudt.org/vocab/quantitykind/ThermalResistance	individual	
+qk_thermal_resistivity	http://qudt.org/vocab/quantitykind/ThermalResistivity	individual	
+qk_thermodynamic_temperature	http://qudt.org/vocab/quantitykind/ThermodynamicTemperature	individual	
+qk_thrust_to_mass_ratio	http://qudt.org/vocab/quantitykind/ThrustToMassRatio	individual	
+qk_time	http://qudt.org/vocab/quantitykind/Time	term	
+qk_time_temperature	http://qudt.org/vocab/quantitykind/TimeTemperature	individual	
+qk_torque	http://qudt.org/vocab/quantitykind/Torque	term	
+qk_volume	http://qudt.org/vocab/quantitykind/Volume	term	
+qk_volume_flow_rate	http://qudt.org/vocab/quantitykind/VolumeFlowRate	term	
+qk_volume_thermal_expansion	http://qudt.org/vocab/quantitykind/VolumeThermalExpansion	individual	
+qk_volumetric_heat_capacity	http://qudt.org/vocab/quantitykind/VolumetricHeatCapacity	individual	
+qkdv_a0_e0_l0_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H0T0D0	individual	A0E0L0I0M0H0T0D0
+qkdv_a0_e0_l0_i0_m0_h0_t0_d1	http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H0T0D1	term	A0E0L0I0M0H0T0D1
+qkdv_a0_e0_l0_i0_m0_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H0T1D0	term	A0E0L0I0M0H0T1D0
+qkdv_a0_e0_l0_i0_m0_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H0T2D0	term	A0E0L0I0M0H0T2D0
+qkdv_a0_e0_l0_i0_m0_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H0T-1D0	term	A0E0L0I0M0H0T-1D0
+qkdv_a0_e0_l0_i0_m0_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H0T-2D0	term	A0E0L0I0M0H0T-2D0
+qkdv_a0_e0_l0_i0_m0_h1_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H1T0D0	term	A0E0L0I0M0H1T0D0
+qkdv_a0_e0_l0_i0_m0_h1_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H1T1D0	term	A0E0L0I0M0H1T1D0
+qkdv_a0_e0_l0_i0_m0_h1_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H1T-1D0	term	A0E0L0I0M0H1T-1D0
+qkdv_a0_e0_l0_i0_m0_h1_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H1T-2D0	term	A0E0L0I0M0H1T-2D0
+qkdv_a0_e0_l0_i0_m0_h2_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H2T0D0	term	A0E0L0I0M0H2T0D0
+qkdv_a0_e0_l0_i0_m0_h2_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H2T-1D0	term	A0E0L0I0M0H2T-1D0
+qkdv_a0_e0_l0_i0_m0_h_1_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H-1T0D0	term	A0E0L0I0M0H-1T0D0
+qkdv_a0_e0_l0_i0_m0_h_1_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M0H-1T-1D0	term	A0E0L0I0M0H-1T-1D0
+qkdv_a0_e0_l0_i0_m1_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M1H0T0D0	term	A0E0L0I0M1H0T0D0
+qkdv_a0_e0_l0_i0_m1_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M1H0T1D0	term	A0E0L0I0M1H0T1D0
+qkdv_a0_e0_l0_i0_m1_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M1H0T2D0	term	A0E0L0I0M1H0T2D0
+qkdv_a0_e0_l0_i0_m1_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M1H0T-1D0	term	A0E0L0I0M1H0T-1D0
+qkdv_a0_e0_l0_i0_m1_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M1H0T-2D0	term	A0E0L0I0M1H0T-2D0
+qkdv_a0_e0_l0_i0_m1_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M1H0T-3D0	term	A0E0L0I0M1H0T-3D0
+qkdv_a0_e0_l0_i0_m1_h0_t_3_d1	http://qudt.org/vocab/dimensionvector/A0E0L0I0M1H0T-3D1	individual	A0E0L0I0M1H0T-3D1
+qkdv_a0_e0_l0_i0_m1_h0_t_4_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M1H0T-4D0	term	A0E0L0I0M1H0T-4D0
+qkdv_a0_e0_l0_i0_m1_h1_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M1H1T0D0	term	A0E0L0I0M1H1T0D0
+qkdv_a0_e0_l0_i0_m1_h_1_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M1H-1T0D0	term	A0E0L0I0M1H-1T0D0
+qkdv_a0_e0_l0_i0_m1_h_1_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M1H-1T-1D0	term	A0E0L0I0M1H-1T-1D0
+qkdv_a0_e0_l0_i0_m1_h_1_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M1H-1T-3D0	term	A0E0L0I0M1H-1T-3D0
+qkdv_a0_e0_l0_i0_m1_h_4_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M1H-4T-3D0	term	A0E0L0I0M1H-4T-3D0
+qkdv_a0_e0_l0_i0_m2_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M2H0T-2D0	term	A0E0L0I0M2H0T-2D0
+qkdv_a0_e0_l0_i0_m_1_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M-1H0T0D0	term	A0E0L0I0M-1H0T0D0
+qkdv_a0_e0_l0_i0_m_1_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M-1H0T1D0	term	A0E0L0I0M-1H0T1D0
+qkdv_a0_e0_l0_i0_m_1_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M-1H0T2D0	term	A0E0L0I0M-1H0T2D0
+qkdv_a0_e0_l0_i0_m_1_h0_t3_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M-1H0T3D0	term	A0E0L0I0M-1H0T3D0
+qkdv_a0_e0_l0_i0_m_1_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M-1H0T-1D0	term	A0E0L0I0M-1H0T-1D0
+qkdv_a0_e0_l0_i0_m_1_h1_t3_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M-1H1T3D0	term	A0E0L0I0M-1H1T3D0
+qkdv_a0_e0_l0_i0_m_2_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I0M-2H0T0D0	term	A0E0L0I0M-2H0T0D0
+qkdv_a0_e0_l0_i1_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I1M0H0T0D0	term	A0E0L0I1M0H0T0D0
+qkdv_a0_e0_l0_i1_m0_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L0I1M0H0T1D0	term	A0E0L0I1M0H0T1D0
+qkdv_a0_e0_l0dot5_i0_m0dot5_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L0dot5I0M0dot5H0T0D0	individual	A0E0L0.5I0M0.5H0T0D0
+qkdv_a0_e0_l0dot5_i0_m0dot5_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L0dot5I0M0dot5H0T-1D0	individual	A0E0L0.5I0M0.5H0T-1D0
+qkdv_a0_e0_l0dot5_i0_m0dot5_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L0dot5I0M0dot5H0T-2D0	individual	A0E0L0.5I0M0.5H0T-2D0
+qkdv_a0_e0_l1_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M0H0T0D0	term	A0E0L1I0M0H0T0D0
+qkdv_a0_e0_l1_i0_m0_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M0H0T1D0	term	A0E0L1I0M0H0T1D0
+qkdv_a0_e0_l1_i0_m0_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M0H0T2D0	term	A0E0L1I0M0H0T2D0
+qkdv_a0_e0_l1_i0_m0_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M0H0T-1D0	term	A0E0L1I0M0H0T-1D0
+qkdv_a0_e0_l1_i0_m0_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M0H0T-2D0	term	A0E0L1I0M0H0T-2D0
+qkdv_a0_e0_l1_i0_m0_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M0H0T-3D0	term	A0E0L1I0M0H0T-3D0
+qkdv_a0_e0_l1_i0_m0_h1_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M0H1T0D0	term	A0E0L1I0M0H1T0D0
+qkdv_a0_e0_l1_i0_m0_h1_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M0H1T1D0	term	A0E0L1I0M0H1T1D0
+qkdv_a0_e0_l1_i0_m0_h1_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M0H1T-1D0	term	A0E0L1I0M0H1T-1D0
+qkdv_a0_e0_l1_i0_m0_h_1_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M0H-1T0D0	term	A0E0L1I0M0H-1T0D0
+qkdv_a0_e0_l1_i0_m0_h_1_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M0H-1T-1D0	term	A0E0L1I0M0H-1T-1D0
+qkdv_a0_e0_l1_i0_m0dot5_h0_t_0dot5_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M0dot5H0T-0dot5D0	term	A0E0L1I0M0dot5H0T-0dot5D0
+qkdv_a0_e0_l1_i0_m1_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M1H0T0D0	term	A0E0L1I0M1H0T0D0
+qkdv_a0_e0_l1_i0_m1_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M1H0T-1D0	term	A0E0L1I0M1H0T-1D0
+qkdv_a0_e0_l1_i0_m1_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M1H0T-2D0	term	A0E0L1I0M1H0T-2D0
+qkdv_a0_e0_l1_i0_m1_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M1H0T-3D0	term	A0E0L1I0M1H0T-3D0
+qkdv_a0_e0_l1_i0_m1_h_1_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M1H-1T-3D0	term	A0E0L1I0M1H-1T-3D0
+qkdv_a0_e0_l1_i0_m_1_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M-1H0T1D0	term	A0E0L1I0M-1H0T1D0
+qkdv_a0_e0_l1_i0_m_1_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M-1H0T2D0	term	A0E0L1I0M-1H0T2D0
+qkdv_a0_e0_l1_i0_m_1_h1_t2_d0	http://qudt.org/vocab/dimensionvector/A0E0L1I0M-1H1T2D0	term	A0E0L1I0M-1H1T2D0
+qkdv_a0_e0_l1dot5_i0_m0dot5_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L1dot5I0M0dot5H0T-1D0	individual	A0E0L1.5I0M0.5H0T-1D0
+qkdv_a0_e0_l1dot5_i0_m0dot5_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L1dot5I0M0dot5H0T-2D0	individual	A0E0L1.5I0M0.5H0T-2D0
+qkdv_a0_e0_l2_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M0H0T0D0	term	A0E0L2I0M0H0T0D0
+qkdv_a0_e0_l2_i0_m0_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M0H0T1D0	term	A0E0L2I0M0H0T1D0
+qkdv_a0_e0_l2_i0_m0_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M0H0T2D0	term	A0E0L2I0M0H0T2D0
+qkdv_a0_e0_l2_i0_m0_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M0H0T-1D0	term	A0E0L2I0M0H0T-1D0
+qkdv_a0_e0_l2_i0_m0_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M0H0T-2D0	term	A0E0L2I0M0H0T-2D0
+qkdv_a0_e0_l2_i0_m0_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M0H0T-3D0	term	A0E0L2I0M0H0T-3D0
+qkdv_a0_e0_l2_i0_m0_h0_t_4_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M0H0T-4D0	term	A0E0L2I0M0H0T-4D0
+qkdv_a0_e0_l2_i0_m0_h1_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M0H1T0D0	term	A0E0L2I0M0H1T0D0
+qkdv_a0_e0_l2_i0_m0_h1_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M0H1T1D0	term	A0E0L2I0M0H1T1D0
+qkdv_a0_e0_l2_i0_m0_h_1_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M0H-1T0D0	term	A0E0L2I0M0H-1T0D0
+qkdv_a0_e0_l2_i0_m0_h_1_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M0H-1T-1D0	term	A0E0L2I0M0H-1T-1D0
+qkdv_a0_e0_l2_i0_m0_h_1_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M0H-1T-2D0	term	A0E0L2I0M0H-1T-2D0
+qkdv_a0_e0_l2_i0_m0_h_1_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M0H-1T-3D0	individual	A0E0L2I0M0H-1T-3D0
+qkdv_a0_e0_l2_i0_m1_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M1H0T0D0	term	A0E0L2I0M1H0T0D0
+qkdv_a0_e0_l2_i0_m1_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M1H0T-1D0	term	A0E0L2I0M1H0T-1D0
+qkdv_a0_e0_l2_i0_m1_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M1H0T-2D0	term	A0E0L2I0M1H0T-2D0
+qkdv_a0_e0_l2_i0_m1_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M1H0T-3D0	term	A0E0L2I0M1H0T-3D0
+qkdv_a0_e0_l2_i0_m1_h0_t_3_d_1	http://qudt.org/vocab/dimensionvector/A0E0L2I0M1H0T-3D-1	individual	A0E0L2I0M1H0T-3D-1
+qkdv_a0_e0_l2_i0_m1_h0_t_4_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M1H0T-4D0	individual	A0E0L2I0M1H0T-4D0
+qkdv_a0_e0_l2_i0_m1_h_1_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M1H-1T-2D0	term	A0E0L2I0M1H-1T-2D0
+qkdv_a0_e0_l2_i0_m1_h_1_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M1H-1T-3D0	term	A0E0L2I0M1H-1T-3D0
+qkdv_a0_e0_l2_i0_m_1_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M-1H0T0D0	term	A0E0L2I0M-1H0T0D0
+qkdv_a0_e0_l2_i0_m_1_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M-1H0T1D0	term	A0E0L2I0M-1H0T1D0
+qkdv_a0_e0_l2_i0_m_1_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M-1H0T2D0	term	A0E0L2I0M-1H0T2D0
+qkdv_a0_e0_l2_i0_m_1_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M-1H0T-1D0	individual	A0E0L2I0M-1H0T-1D0
+qkdv_a0_e0_l2_i0_m_1_h1_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L2I0M-1H1T-1D0	term	A0E0L2I0M-1H1T-1D0
+qkdv_a0_e0_l3_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L3I0M0H0T0D0	term	A0E0L3I0M0H0T0D0
+qkdv_a0_e0_l3_i0_m0_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L3I0M0H0T-1D0	term	A0E0L3I0M0H0T-1D0
+qkdv_a0_e0_l3_i0_m0_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L3I0M0H0T-2D0	term	A0E0L3I0M0H0T-2D0
+qkdv_a0_e0_l3_i0_m0_h1_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L3I0M0H1T0D0	term	A0E0L3I0M0H1T0D0
+qkdv_a0_e0_l3_i0_m0_h_1_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L3I0M0H-1T0D0	term	A0E0L3I0M0H-1T0D0
+qkdv_a0_e0_l3_i0_m0_h_1_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L3I0M0H-1T-1D0	term	A0E0L3I0M0H-1T-1D0
+qkdv_a0_e0_l3_i0_m1_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L3I0M1H0T0D0	individual	A1E0L-3I0M1H0T0D0
+qkdv_a0_e0_l3_i0_m1_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L3I0M1H0T1D0	term	A0E0L3I0M1H0T1D0
+qkdv_a0_e0_l3_i0_m1_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L3I0M1H0T-1D0	individual	A0E0L3I0M1H0T-1D0
+qkdv_a0_e0_l3_i0_m1_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L3I0M1H0T-2D0	term	A0E0L3I0M1H0T-2D0
+qkdv_a0_e0_l3_i0_m_1_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L3I0M-1H0T0D0	term	A0E0L3I0M-1H0T0D0
+qkdv_a0_e0_l3_i0_m_1_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L3I0M-1H0T1D0	term	A0E0L3I0M-1H0T1D0
+qkdv_a0_e0_l3_i0_m_1_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L3I0M-1H0T-2D0	term	A0E0L3I0M-1H0T-2D0
+qkdv_a0_e0_l3_i0_m_1_h_1_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L3I0M-1H-1T0D0	term	A0E0L3I0M-1H-1T0D0
+qkdv_a0_e0_l4_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L4I0M0H0T0D0	term	A0E0L4I0M0H0T0D0
+qkdv_a0_e0_l4_i0_m0_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L4I0M0H0T-1D0	term	A0E0L4I0M0H0T-1D0
+qkdv_a0_e0_l4_i0_m0_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L4I0M0H0T-2D0	term	A0E0L4I0M0H0T-2D0
+qkdv_a0_e0_l4_i0_m1_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L4I0M1H0T-2D0	term	A0E0L4I0M1H0T-2D0
+qkdv_a0_e0_l4_i0_m1_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L4I0M1H0T-3D0	term	A0E0L4I0M1H0T-3D0
+qkdv_a0_e0_l4_i0_m1_h0_t_3_d_1	http://qudt.org/vocab/dimensionvector/A0E0L4I0M1H0T-3D-1	individual	A0E0L4I0M1H0T-3D-1
+qkdv_a0_e0_l4_i0_m2_h0_t_4_d0	http://qudt.org/vocab/dimensionvector/A0E0L4I0M2H0T-4D0	term	A0E0L4I0M2H0T-4D0
+qkdv_a0_e0_l4_i0_m_1_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L4I0M-1H0T1D0	term	A0E0L4I0M-1H0T1D0
+qkdv_a0_e0_l4_i0_m_1_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E0L4I0M-1H0T2D0	term	A0E0L4I0M-1H0T2D0
+qkdv_a0_e0_l5_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L5I0M0H0T0D0	term	A0E0L5I0M0H0T0D0
+qkdv_a0_e0_l6_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L6I0M0H0T0D0	term	A0E0L6I0M0H0T0D0
+qkdv_a0_e0_l_0dot5_i0_m0dot5_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L-0dot5I0M0dot5H0T-1D0	individual	A0E0L-0.5I0M0.5H0T-1D0
+qkdv_a0_e0_l_0dot5_i0_m0dot5_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L-0dot5I0M0dot5H0T-2D0	individual	A0E0L-0.5I0M0.5H0T-2D0
+qkdv_a0_e0_l_0dot5_i0_m1_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L-0dot5I0M1H0T-2D0	term	A0E0L-0dot5I0M1H0T-2D0
+qkdv_a0_e0_l_1_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1I0M0H0T0D0	term	A0E0L-1I0M0H0T0D0
+qkdv_a0_e0_l_1_i0_m0_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1I0M0H0T1D0	term	A0E0L-1I0M0H0T1D0
+qkdv_a0_e0_l_1_i0_m0_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1I0M0H0T2D0	individual	A0E0L-1I0M0H0T2D0
+qkdv_a0_e0_l_1_i0_m0_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1I0M0H0T-1D0	term	A0E0L-1I0M0H0T-1D0
+qkdv_a0_e0_l_1_i0_m0_h1_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1I0M0H1T0D0	term	A0E0L-1I0M0H1T0D0
+qkdv_a0_e0_l_1_i0_m0_h_1_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1I0M0H-1T0D0	term	A0E0L-1I0M0H-1T0D0
+qkdv_a0_e0_l_1_i0_m0_h_1_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1I0M0H-1T-2D0	term	A0E0L-1I0M0H-1T-2D0
+qkdv_a0_e0_l_1_i0_m1_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1I0M1H0T0D0	term	A0E0L-1I0M1H0T0D0
+qkdv_a0_e0_l_1_i0_m1_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1I0M1H0T-1D0	term	A0E0L-1I0M1H0T-1D0
+qkdv_a0_e0_l_1_i0_m1_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1I0M1H0T-2D0	term	A0E0L-1I0M1H0T-2D0
+qkdv_a0_e0_l_1_i0_m1_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1I0M1H0T-3D0	term	A0E0L-1I0M1H0T-3D0
+qkdv_a0_e0_l_1_i0_m1_h1_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1I0M1H1T-3D0	term	A0E0L-1I0M1H1T-3D0
+qkdv_a0_e0_l_1_i0_m1_h_1_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1I0M1H-1T-1D0	term	A0E0L-1I0M1H-1T-1D0
+qkdv_a0_e0_l_1_i0_m1_h_1_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1I0M1H-1T-2D0	term	A0E0L-1I0M1H-1T-2D0
+qkdv_a0_e0_l_1_i0_m2_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1I0M2H0T-2D0	term	A0E0L-1I0M2H0T-2D0
+qkdv_a0_e0_l_1_i0_m_1_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1I0M-1H0T2D0	term	A0E0L-1I0M-1H0T2D0
+qkdv_a0_e0_l_1_i0_m_1_h0_t3_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1I0M-1H0T3D0	individual	A0E0L-1I0M-1H0T3D0
+qkdv_a0_e0_l_1_i0_m_1_h1_t3_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1I0M-1H1T3D0	term	A0E0L-1I0M-1H1T3D0
+qkdv_a0_e0_l_1dot5_i0_m0dot5_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1dot5I0M0dot5H0T0D0	individual	A0E0L-1.5I0M0.5H0T0D0
+qkdv_a0_e0_l_1dot5_i0_m0dot5_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L-1dot5I0M0dot5H0T-1D0	individual	A0E0L-1.5I0M0.5H0T-1D0
+qkdv_a0_e0_l_2_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I0M0H0T0D0	term	A0E0L-2I0M0H0T0D0
+qkdv_a0_e0_l_2_i0_m0_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I0M0H0T1D0	term	A0E0L-2I0M0H0T1D0
+qkdv_a0_e0_l_2_i0_m0_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I0M0H0T2D0	term	A0E0L-2I0M0H0T2D0
+qkdv_a0_e0_l_2_i0_m0_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I0M0H0T-1D0	term	A0E0L-2I0M0H0T-1D0
+qkdv_a0_e0_l_2_i0_m0_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I0M0H0T-2D0	term	A0E0L-2I0M0H0T-2D0
+qkdv_a0_e0_l_2_i0_m0_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I0M0H0T-3D0	individual	A0E0L-2I0M0H0T-3D0
+qkdv_a0_e0_l_2_i0_m1_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I0M1H0T0D0	term	A0E0L-2I0M1H0T0D0
+qkdv_a0_e0_l_2_i0_m1_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I0M1H0T-1D0	term	A0E0L-2I0M1H0T-1D0
+qkdv_a0_e0_l_2_i0_m1_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I0M1H0T-2D0	term	A0E0L-2I0M1H0T-2D0
+qkdv_a0_e0_l_2_i0_m1_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I0M1H0T-3D0	individual	A0E0L-2I0M1H0T-3D0
+qkdv_a0_e0_l_2_i0_m1_h1_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I0M1H1T0D0	term	A0E0L-2I0M1H1T0D0
+qkdv_a0_e0_l_2_i0_m1_h_1_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I0M1H-1T-3D0	individual	A0E0L-2I0M1H-1T-3D0
+qkdv_a0_e0_l_2_i0_m2_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I0M2H0T-2D0	individual	A0E0L-2I0M2H0T-2D0
+qkdv_a0_e0_l_2_i0_m2_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I0M2H0T-3D0	term	A0E0L-2I0M2H0T-3D0
+qkdv_a0_e0_l_2_i0_m2_h0_t_6_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I0M2H0T-6D0	term	A0E0L-2I0M2H0T-6D0
+qkdv_a0_e0_l_2_i0_m_1_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I0M-1H0T2D0	term	A0E0L-2I0M-1H0T2D0
+qkdv_a0_e0_l_2_i0_m_1_h0_t3_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I0M-1H0T3D0	term	A0E0L-2I0M-1H0T3D0
+qkdv_a0_e0_l_2_i0_m_1_h1_t3_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I0M-1H1T3D0	term	A0E0L-2I0M-1H1T3D0
+qkdv_a0_e0_l_2_i1_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I1M0H0T0D0	term	A0E0L-2I1M0H0T0D0
+qkdv_a0_e0_l_2_i1_m0_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I1M0H0T1D0	term	A0E0L-2I1M0H0T1D0
+qkdv_a0_e0_l_2_i1_m_1_h0_t3_d0	http://qudt.org/vocab/dimensionvector/A0E0L-2I1M-1H0T3D0	term	A0E0L-2I1M-1H0T3D0
+qkdv_a0_e0_l_3_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L-3I0M0H0T0D0	term	A0E0L-3I0M0H0T0D0
+qkdv_a0_e0_l_3_i0_m0_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L-3I0M0H0T1D0	term	A0E0L-3I0M0H0T1D0
+qkdv_a0_e0_l_3_i0_m0_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L-3I0M0H0T-1D0	term	A0E0L-3I0M0H0T-1D0
+qkdv_a0_e0_l_3_i0_m1_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L-3I0M1H0T0D0	term	A0E0L-3I0M1H0T0D0
+qkdv_a0_e0_l_3_i0_m1_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L-3I0M1H0T-1D0	term	A0E0L-3I0M1H0T-1D0
+qkdv_a0_e0_l_3_i0_m1_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L-3I0M1H0T-3D0	term	A0E0L-3I0M1H0T-3D0
+qkdv_a0_e0_l_3_i0_m1_h_1_t0_d0	http://qudt.org/vocab/dimensionvector/A0E0L-3I0M1H-1T0D0	term	A0E0L-3I0M1H-1T0D0
+qkdv_a0_e0_l_4_i0_m0_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L-4I0M0H0T-3D0	individual	A0E0L-4I0M0H0T-3D0
+qkdv_a0_e0_l_4_i0_m1_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E0L-4I0M1H0T-1D0	term	A0E0L-4I0M1H0T-1D0
+qkdv_a0_e0_l_4_i0_m1_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E0L-4I0M1H0T-3D0	individual	A0E0L-4I0M1H0T-3D0
+qkdv_a0_e0_l_4_i0_m_2_h0_t4_d0	http://qudt.org/vocab/dimensionvector/A0E0L-4I0M-2H0T4D0	term	A0E0L-4I0M-2H0T4D0
+qkdv_a0_e0_l_5_i0_m_1_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E0L-5I0M-1H0T2D0	term	A0E0L-5I0M-1H0T2D0
+qkdv_a0_e0_l_6_i0_m1_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E0L-6I0M1H0T1D0	term	A0E0L-6I0M1H0T1D0
+qkdv_a0_e1_l0_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E1L0I0M0H0T0D0	term	A0E1L0I0M0H0T0D0
+qkdv_a0_e1_l0_i0_m0_h0_t0_d_1	http://qudt.org/vocab/dimensionvector/A0E1L0I0M0H0T0D-1	individual	A0E1L0I0M0H0T0D-1
+qkdv_a0_e1_l0_i0_m0_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E1L0I0M0H0T1D0	term	A0E1L0I0M0H0T1D0
+qkdv_a0_e1_l0_i0_m0_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E1L0I0M0H0T2D0	term	A0E1L0I0M0H0T2D0
+qkdv_a0_e1_l0_i0_m0_h_1_t0_d0	http://qudt.org/vocab/dimensionvector/A0E1L0I0M0H-1T0D0	term	A0E1L0I0M0H-1T0D0
+qkdv_a0_e1_l0_i0_m0_h_1_t1_d0	http://qudt.org/vocab/dimensionvector/A0E1L0I0M0H-1T1D0	term	A0E1L0I0M0H-1T1D0
+qkdv_a0_e1_l0_i0_m_1_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E1L0I0M-1H0T0D0	term	A0E1L0I0M-1H0T0D0
+qkdv_a0_e1_l0_i0_m_1_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E1L0I0M-1H0T1D0	term	A0E1L0I0M-1H0T1D0
+qkdv_a0_e1_l0_i0_m_1_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E1L0I0M-1H0T2D0	term	A0E1L0I0M-1H0T2D0
+qkdv_a0_e1_l0_i0_m_1_h0_t4_d0	http://qudt.org/vocab/dimensionvector/A0E1L0I0M-1H0T4D0	individual	A0E1L0I0M-1H0T4D0
+qkdv_a0_e1_l0_i0_m_1_h1_t2_d0	http://qudt.org/vocab/dimensionvector/A0E1L0I0M-1H1T2D0	term	A0E1L0I0M-1H1T2D0
+qkdv_a0_e1_l1_i0_m0_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E1L1I0M0H0T1D0	term	A0E1L1I0M0H0T1D0
+qkdv_a0_e1_l1_i0_m_1_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E1L1I0M-1H0T2D0	term	A0E1L1I0M-1H0T2D0
+qkdv_a0_e1_l2_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E1L2I0M0H0T0D0	term	A0E1L2I0M0H0T0D0
+qkdv_a0_e1_l2_i0_m0_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E1L2I0M0H0T1D0	term	A0E1L2I0M0H0T1D0
+qkdv_a0_e1_l2_i0_m_1_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E1L2I0M-1H0T1D0	term	A0E1L2I0M-1H0T1D0
+qkdv_a0_e1_l_1_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E1L-1I0M0H0T0D0	term	A0E1L-1I0M0H0T0D0
+qkdv_a0_e1_l_1_i0_m0_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E1L-1I0M0H0T1D0	term	A0E1L-1I0M0H0T1D0
+qkdv_a0_e1_l_1_i0_m_1_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E1L-1I0M-1H0T2D0	term	A0E1L-1I0M-1H0T2D0
+qkdv_a0_e1_l_2_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E1L-2I0M0H0T0D0	term	A0E1L-2I0M0H0T0D0
+qkdv_a0_e1_l_2_i0_m0_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E1L-2I0M0H0T1D0	term	A0E1L-2I0M0H0T1D0
+qkdv_a0_e1_l_2_i0_m0_h_2_t0_d0	http://qudt.org/vocab/dimensionvector/A0E1L-2I0M0H-2T0D0	term	A0E1L-2I0M0H-2T0D0
+qkdv_a0_e1_l_2_i0_m_1_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E1L-2I0M-1H0T2D0	term	A0E1L-2I0M-1H0T2D0
+qkdv_a0_e1_l_2_i0_m_1_h0_t3_d0	http://qudt.org/vocab/dimensionvector/A0E1L-2I0M-1H0T3D0	term	A0E1L-2I0M-1H0T3D0
+qkdv_a0_e1_l_3_i0_m0_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E1L-3I0M0H0T1D0	term	A0E1L-3I0M0H0T1D0
+qkdv_a0_e1_l_3_i0_m0_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E1L-3I0M0H0T-1D0	term	A0E1L-3I0M0H0T-1D0
+qkdv_a0_e1_l_3_i0_m_1_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E1L-3I0M-1H0T2D0	term	A0E1L-3I0M-1H0T2D0
+qkdv_a0_e2_l0_i0_m0_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A0E2L0I0M0H0T1D0	term	A0E2L0I0M0H0T1D0
+qkdv_a0_e2_l0_i0_m_1_h0_t4_d0	http://qudt.org/vocab/dimensionvector/A0E2L0I0M-1H0T4D0	term	A0E2L0I0M-1H0T4D0
+qkdv_a0_e2_l2_i0_m_1_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E2L2I0M-1H0T2D0	term	A0E2L2I0M-1H0T2D0
+qkdv_a0_e2_l_1_i0_m_1_h0_t4_d0	http://qudt.org/vocab/dimensionvector/A0E2L-1I0M-1H0T4D0	individual	A0E2L-1I0M-1H0T4D0
+qkdv_a0_e2_l_2_i0_m_1_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A0E2L-2I0M-1H0T2D0	term	A0E2L-2I0M-1H0T2D0
+qkdv_a0_e2_l_2_i0_m_1_h0_t3_d0	http://qudt.org/vocab/dimensionvector/A0E2L-2I0M-1H0T3D0	term	A0E2L-2I0M-1H0T3D0
+qkdv_a0_e2_l_2_i0_m_1_h0_t4_d0	http://qudt.org/vocab/dimensionvector/A0E2L-2I0M-1H0T4D0	term	A0E2L-2I0M-1H0T4D0
+qkdv_a0_e2_l_3_i0_m_1_h0_t3_d0	http://qudt.org/vocab/dimensionvector/A0E2L-3I0M-1H0T3D0	term	A0E2L-3I0M-1H0T3D0
+qkdv_a0_e2_l_3_i0_m_1_h0_t4_d0	http://qudt.org/vocab/dimensionvector/A0E2L-3I0M-1H0T4D0	term	A0E2L-3I0M-1H0T4D0
+qkdv_a0_e2_l_4_i0_m_1_h0_t3_d0	http://qudt.org/vocab/dimensionvector/A0E2L-4I0M-1H0T3D0	individual	A0E2L-4I0M-1H0T3D0
+qkdv_a0_e3_l0_i0_m0_h_1_t0_d0	http://qudt.org/vocab/dimensionvector/A0E3L0I0M0H-1T0D0	individual	A0E3L0I0M0H-1T0D0
+qkdv_a0_e3_l_1_i0_m_2_h0_t7_d0	http://qudt.org/vocab/dimensionvector/A0E3L-1I0M-2H0T7D0	individual	A0E3L-1I0M-2H0T7D0
+qkdv_a0_e3_l_3_i0_m_2_h0_t7_d0	http://qudt.org/vocab/dimensionvector/A0E3L-3I0M-2H0T7D0	term	A0E3L-3I0M-2H0T7D0
+qkdv_a0_e4_l_2_i0_m_3_h0_t10_d0	http://qudt.org/vocab/dimensionvector/A0E4L-2I0M-3H0T10D0	term	A0E4L-2I0M-3H0T10D0
+qkdv_a0_e4_l_5_i0_m_3_h0_t10_d0	http://qudt.org/vocab/dimensionvector/A0E4L-5I0M-3H0T10D0	individual	A0E4L-5I0M-3H0T10D0
+qkdv_a0_e4_l_6_i0_m_2_h0_t6_d0	http://qudt.org/vocab/dimensionvector/A0E4L-6I0M-2H0T6D0	term	A0E4L-6I0M-2H0T6D0
+qkdv_a0_e_1_l0_i0_m1_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E-1L0I0M1H0T-1D0	term	A0E-1L0I0M1H0T-1D0
+qkdv_a0_e_1_l0_i0_m1_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E-1L0I0M1H0T-2D0	term	A0E-1L0I0M1H0T-2D0
+qkdv_a0_e_1_l0_i0_m1_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E-1L0I0M1H0T-3D0	term	A0E-1L0I0M1H0T-3D0
+qkdv_a0_e_1_l1_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A0E-1L1I0M0H0T0D0	term	A0E-1L1I0M0H0T0D0
+qkdv_a0_e_1_l1_i0_m1_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E-1L1I0M1H0T-2D0	term	A0E-1L1I0M1H0T-2D0
+qkdv_a0_e_1_l1_i0_m1_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E-1L1I0M1H0T-3D0	term	A0E-1L1I0M1H0T-3D0
+qkdv_a0_e_1_l2_i0_m1_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E-1L2I0M1H0T-2D0	term	A0E-1L2I0M1H0T-2D0
+qkdv_a0_e_1_l2_i0_m1_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E-1L2I0M1H0T-3D0	term	A0E-1L2I0M1H0T-3D0
+qkdv_a0_e_1_l2_i0_m1_h0_t_4_d0	http://qudt.org/vocab/dimensionvector/A0E-1L2I0M1H0T-4D0	term	A0E-1L2I0M1H0T-4D0
+qkdv_a0_e_1_l2_i0_m1_h_1_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E-1L2I0M1H-1T-3D0	term	A0E-1L2I0M1H-1T-3D0
+qkdv_a0_e_1_l3_i0_m0_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E-1L3I0M0H0T-1D0	term	A0E-1L3I0M0H0T-1D0
+qkdv_a0_e_1_l3_i0_m1_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E-1L3I0M1H0T-2D0	term	A0E-1L3I0M1H0T-2D0
+qkdv_a0_e_1_l3_i0_m1_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E-1L3I0M1H0T-3D0	term	A0E-1L3I0M1H0T-3D0
+qkdv_a0_e_1_l_1_i0_m1_h0_t_4_d0	http://qudt.org/vocab/dimensionvector/A0E-1L-1I0M1H0T-4D0	term	A0E-1L-1I0M1H0T-4D0
+qkdv_a0_e_1_l_2_i0_m1_h_1_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E-1L-2I0M1H-1T-3D0	individual	A0E-1L-2I0M1H-1T-3D0
+qkdv_a0_e_1_l_5_i0_m1_h0_t_4_d0	http://qudt.org/vocab/dimensionvector/A0E-1L-5I0M1H0T-4D0	individual	A0E-1L-5I0M1H0T-4D0
+qkdv_a0_e_2_l1_i0_m1_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E-2L1I0M1H0T-2D0	term	A0E-2L1I0M1H0T-2D0
+qkdv_a0_e_2_l1_i0_m1_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E-2L1I0M1H0T-3D0	term	A0E-2L1I0M1H0T-3D0
+qkdv_a0_e_2_l2_i0_m1_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A0E-2L2I0M1H0T-2D0	term	A0E-2L2I0M1H0T-2D0
+qkdv_a0_e_2_l2_i0_m1_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E-2L2I0M1H0T-3D0	term	A0E-2L2I0M1H0T-3D0
+qkdv_a0_e_2_l2_i0_m1_h_1_t_2_5_d0	http://qudt.org/vocab/dimensionvector/A0E-2L2I0M1H-1T-2.5D0	individual	A0E-2L2I0M1H-1T-2.5D0
+qkdv_a0_e_2_l2_i0_m1_h_1_t_2dot5_d0	http://qudt.org/vocab/dimensionvector/A0E-2L2I0M1H-1T-2dot5D0	term	A0E-2L2I0M1H-1T-2dot5D0
+qkdv_a0_e_2_l2_i0_m1_h_1_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E-2L2I0M1H-1T-3D0	term	A0E-2L2I0M1H-1T-3D0
+qkdv_a0_e_2_l3_i0_m0_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A0E-2L3I0M0H0T-1D0	term	A0E-2L3I0M0H0T-1D0
+qkdv_a0_e_2_l3_i0_m1_h0_t_3_d0	http://qudt.org/vocab/dimensionvector/A0E-2L3I0M1H0T-3D0	term	A0E-2L3I0M1H0T-3D0
+qkdv_a0_e_2_l3_i0_m1_h0_t_4_d0	http://qudt.org/vocab/dimensionvector/A0E-2L3I0M1H0T-4D0	term	A0E-2L3I0M1H0T-4D0
+qkdv_a0_e_2_l4_i0_m2_h_2_t_6_d0	http://qudt.org/vocab/dimensionvector/A0E-2L4I0M2H-2T-6D0	term	A0E-2L4I0M2H-2T-6D0
+qkdv_a0_e_9_l0_i0_m0_h_1_t0_d0	http://qudt.org/vocab/dimensionvector/A0E-9L0I0M0H-1T0D0	individual	A0E-9L0I0M0H-1T0D0
+qkdv_a1_e0_l0_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A1E0L0I0M0H0T0D0	term	A1E0L0I0M0H0T0D0
+qkdv_a1_e0_l0_i0_m0_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A1E0L0I0M0H0T-1D0	term	A1E0L0I0M0H0T-1D0
+qkdv_a1_e0_l0_i0_m0_h1_t0_d0	http://qudt.org/vocab/dimensionvector/A1E0L0I0M0H1T0D0	term	A1E0L0I0M0H1T0D0
+qkdv_a1_e0_l0_i0_m1_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A1E0L0I0M1H0T0D0	individual	A1E0L0I0M1H0T0D0
+qkdv_a1_e0_l0_i0_m_1_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A1E0L0I0M-1H0T0D0	term	A1E0L0I0M-1H0T0D0
+qkdv_a1_e0_l0_i0_m_1_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A1E0L0I0M-1H0T-1D0	term	A1E0L0I0M-1H0T-1D0
+qkdv_a1_e0_l0_i0_m_1_h_1_t0_d0	http://qudt.org/vocab/dimensionvector/A1E0L0I0M-1H-1T0D0	term	A1E0L0I0M-1H-1T0D0
+qkdv_a1_e0_l1_i0_m_2_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A1E0L1I0M-2H0T2D0	term	A1E0L1I0M-2H0T2D0
+qkdv_a1_e0_l_2_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A1E0L-2I0M0H0T0D0	term	A1E0L-2I0M0H0T0D0
+qkdv_a1_e0_l_2_i0_m0_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A1E0L-2I0M0H0T-1D0	term	A1E0L-2I0M0H0T-1D0
+qkdv_a1_e0_l_2_i0_m0_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A1E0L-2I0M0H0T-2D0	term	A1E0L-2I0M0H0T-2D0
+qkdv_a1_e0_l_2_i0_m1_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A1E0L-2I0M1H0T2D0	individual	A1E0L-2I0M1H0T2D0
+qkdv_a1_e0_l_2_i0_m_1_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A1E0L-2I0M-1H0T2D0	term	A1E0L-2I0M-1H0T2D0
+qkdv_a1_e0_l_3_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A1E0L-3I0M0H0T0D0	term	A1E0L-3I0M0H0T0D0
+qkdv_a1_e0_l_3_i0_m0_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A1E0L-3I0M0H0T-1D0	term	A1E0L-3I0M0H0T-1D0
+qkdv_a1_e0_l_3_i0_m0_h_1_t0_d0	http://qudt.org/vocab/dimensionvector/A1E0L-3I0M0H-1T0D0	term	A1E0L-3I0M0H-1T0D0
+qkdv_a1_e0_l_3_i0_m_1_h0_t2_d0	http://qudt.org/vocab/dimensionvector/A1E0L-3I0M-1H0T2D0	term	A1E0L-3I0M-1H0T2D0
+qkdv_a2_e0_l_4_i0_m0_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A2E0L-4I0M0H0T-2D0	term	A2E0L-4I0M0H0T-2D0
+qkdv_a_1_e0_l0_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A-1E0L0I0M0H0T0D0	term	A-1E0L0I0M0H0T0D0
+qkdv_a_1_e0_l0_i0_m1_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A-1E0L0I0M1H0T0D0	term	A-1E0L0I0M1H0T0D0
+qkdv_a_1_e0_l0_i0_m1_h_1_t0_d0	http://qudt.org/vocab/dimensionvector/A-1E0L0I0M1H-1T0D0	term	A-1E0L0I0M1H-1T0D0
+qkdv_a_1_e0_l2_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A-1E0L2I0M0H0T0D0	term	A-1E0L2I0M0H0T0D0
+qkdv_a_1_e0_l2_i0_m1_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A-1E0L2I0M1H0T-1D0	term	A-1E0L2I0M1H0T-1D0
+qkdv_a_1_e0_l2_i0_m1_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A-1E0L2I0M1H0T-2D0	term	A-1E0L2I0M1H0T-2D0
+qkdv_a_1_e0_l2_i0_m1_h_1_t_2_d0	http://qudt.org/vocab/dimensionvector/A-1E0L2I0M1H-1T-2D0	term	A-1E0L2I0M1H-1T-2D0
+qkdv_a_1_e0_l3_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A-1E0L3I0M0H0T0D0	term	A-1E0L3I0M0H0T0D0
+qkdv_a_1_e0_l3_i0_m0_h0_t_1_d0	http://qudt.org/vocab/dimensionvector/A-1E0L3I0M0H0T-1D0	term	A-1E0L3I0M0H0T-1D0
+qkdv_a_1_e0_l3_i0_m1_h0_t_2_d0	http://qudt.org/vocab/dimensionvector/A-1E0L3I0M1H0T-2D0	term	A-1E0L3I0M1H0T-2D0
+qkdv_a_1_e0_l_3_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A-1E0L-3I0M0H0T0D0	term	A-1E0L-3I0M0H0T0D0
+qkdv_a_1_e1_l0_i0_m0_h0_t1_d0	http://qudt.org/vocab/dimensionvector/A-1E1L0I0M0H0T1D0	term	A-1E1L0I0M0H0T1D0
+qkdv_a_1_e1_l_3_i0_m0_h0_t0_d0	http://qudt.org/vocab/dimensionvector/A-1E1L-3I0M0H0T0D0	term	A-1E1L-3I0M0H0T0D0
+qkdv_a_1_e2_l0_i0_m_1_h0_t3_d0	http://qudt.org/vocab/dimensionvector/A-1E2L0I0M-1H0T3D0	term	A-1E2L0I0M-1H0T3D0
+qkdv_not_applicable	http://qudt.org/vocab/dimensionvector/NotApplicable	term	NotApplicable
+qudt_has_reference_quantity_kind	http://qudt.org/schema/qudt/hasReferenceQuantityKind	property	
+qudt_quantity_kind_dimension_vector	http://qudt.org/schema/qudt/QuantityKindDimensionVector	class	
+qudt_quantity_kind_dimension_vector_cgs	http://qudt.org/schema/qudt/QuantityKindDimensionVector_CGS	class	
+qudt_quantity_kind_dimension_vector_imperial	http://qudt.org/schema/qudt/QuantityKindDimensionVector_Imperial	class	
+qudt_quantity_kind_dimension_vector_iso	http://qudt.org/schema/qudt/QuantityKindDimensionVector_ISO	class	
+qudt_quantity_kind_dimension_vector_si	http://qudt.org/schema/qudt/QuantityKindDimensionVector_SI	class	
+skos_close_match	http://www.w3.org/2004/02/skos/core#closeMatch	property	
+skos_exact_match	http://www.w3.org/2004/02/skos/core#exactMatch	property	
+x_linkedmodel_org_schema_v_ea74_catalog_entry	http://www.linkedmodel.org/schema/vaem#CatalogEntry	term	
+x_linkedmodel_org_schema_v_ea74_gmd_qudt_dimension_vectors	http://www.linkedmodel.org/schema/vaem#GMD_QUDT-DIMENSION-VECTORS	individual	QUDT Dimension Vector Vocabulary Metadata Version 3.5.4
+x_linkedmodel_org_schema_v_ea74_graph_meta_data	http://www.linkedmodel.org/schema/vaem#GraphMetaData	term	
+x_linkedmodel_org_schema_v_ea74_has_graph_metadata	http://www.linkedmodel.org/schema/vaem#hasGraphMetadata	term	
+x_linkedmodel_org_schema_v_ea74_has_graph_role	http://www.linkedmodel.org/schema/vaem#hasGraphRole	term	
+x_linkedmodel_org_schema_v_ea74_is_metadata_for	http://www.linkedmodel.org/schema/vaem#isMetadataFor	term	
+x_linkedmodel_org_schema_v_ea74_uses_non_imported_resource	http://www.linkedmodel.org/schema/vaem#usesNonImportedResource	term	
+x_linkedmodel_org_schema_v_ea74_vocabulary_graph	http://www.linkedmodel.org/schema/vaem#VocabularyGraph	term	
+x_linkedmodel_org_schema_v_ea74_with_attribution_to	http://www.linkedmodel.org/schema/vaem#withAttributionTo	term	
+x_qudt_org_vocab_c89c_dimensionvector	http://qudt.org/vocab/dimensionvector	term	QUDT VOCAB Dimension Vectors Release 3.5.4
+x_voag_linkedmodel_org_sch_3581_qudt_attribution	http://voag.linkedmodel.org/schema/voag#QUDT-Attribution	term	
+x_voag_linkedmodel_org_sch_3581_qudt_dimensions_vocab_catalog_entry	http://voag.linkedmodel.org/schema/voag#QUDT-DIMENSIONS-VocabCatalogEntry	individual	QUDT DIMENSIONS Vocab Catalog Entry

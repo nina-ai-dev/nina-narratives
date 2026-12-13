@@ -1,0 +1,68 @@
+atom	iri	kind	label
+prefix_atto	http://qudt.org/vocab/prefix/Atto	term	
+prefix_centi	http://qudt.org/vocab/prefix/Centi	term	
+prefix_deca	http://qudt.org/vocab/prefix/Deca	term	
+prefix_deci	http://qudt.org/vocab/prefix/Deci	term	
+prefix_deka	http://qudt.org/vocab/prefix/Deka	individual	
+prefix_exa	http://qudt.org/vocab/prefix/Exa	term	
+prefix_femto	http://qudt.org/vocab/prefix/Femto	term	
+prefix_giga	http://qudt.org/vocab/prefix/Giga	term	
+prefix_hecto	http://qudt.org/vocab/prefix/Hecto	term	
+prefix_kilo	http://qudt.org/vocab/prefix/Kilo	term	
+prefix_mega	http://qudt.org/vocab/prefix/Mega	term	
+prefix_micro	http://qudt.org/vocab/prefix/Micro	term	
+prefix_milli	http://qudt.org/vocab/prefix/Milli	term	
+prefix_nano	http://qudt.org/vocab/prefix/Nano	term	
+prefix_peta	http://qudt.org/vocab/prefix/Peta	term	
+prefix_pico	http://qudt.org/vocab/prefix/Pico	term	
+prefix_quecto	http://qudt.org/vocab/prefix/Quecto	individual	
+prefix_quetta	http://qudt.org/vocab/prefix/Quetta	individual	
+prefix_ronna	http://qudt.org/vocab/prefix/Ronna	individual	
+prefix_ronto	http://qudt.org/vocab/prefix/Ronto	individual	
+prefix_tera	http://qudt.org/vocab/prefix/Tera	term	
+prefix_yocto	http://qudt.org/vocab/prefix/Yocto	term	
+prefix_yotta	http://qudt.org/vocab/prefix/Yotta	term	
+prefix_zepto	http://qudt.org/vocab/prefix/Zepto	term	
+prefix_zetta	http://qudt.org/vocab/prefix/Zetta	term	
+prov_was_influenced_by	http://www.w3.org/ns/prov#wasInfluencedBy	property	
+prov_was_informed_by	http://www.w3.org/ns/prov#wasInformedBy	property	
+qudt_has_base_unit	http://qudt.org/schema/qudt/hasBaseUnit	property	
+qudt_prefix_prop	http://qudt.org/schema/qudt/prefix	property	
+qudt_system_of_units	http://qudt.org/schema/qudt/SystemOfUnits	class	
+sou_asu	http://qudt.org/vocab/sou/ASU	term	Astronomic System Of Units
+sou_cgs	http://qudt.org/vocab/sou/CGS	term	CGS System of Units
+sou_cgs_emu	http://qudt.org/vocab/sou/CGS-EMU	term	CGS System of Units - EMU
+sou_cgs_esu	http://qudt.org/vocab/sou/CGS-ESU	term	CGS System of Units ESU
+sou_cgs_gauss	http://qudt.org/vocab/sou/CGS-GAUSS	term	CGS System of Units - Gaussian
+sou_imperial	http://qudt.org/vocab/sou/IMPERIAL	term	Imperial System of Units
+sou_planck	http://qudt.org/vocab/sou/PLANCK	term	Planck System of Units
+sou_si	http://qudt.org/vocab/sou/SI	term	International System of Units
+sou_unstated	http://qudt.org/vocab/sou/UNSTATED	individual	Unstated System Of Units
+sou_uscs	http://qudt.org/vocab/sou/USCS	term	US Customary Unit System
+unit_a	http://qudt.org/vocab/unit/A	term	
+unit_biot	http://qudt.org/vocab/unit/BIOT	term	
+unit_cd	http://qudt.org/vocab/unit/CD	term	
+unit_centi_m	http://qudt.org/vocab/unit/CentiM	term	
+unit_gm	http://qudt.org/vocab/unit/GM	term	
+unit_k	http://qudt.org/vocab/unit/K	term	
+unit_kilo_gm	http://qudt.org/vocab/unit/KiloGM	term	
+unit_m	http://qudt.org/vocab/unit/M	term	
+unit_mol	http://qudt.org/vocab/unit/MOL	term	
+unit_planck_charge	http://qudt.org/vocab/unit/PlanckCharge	term	
+unit_planck_length	http://qudt.org/vocab/unit/PlanckLength	term	
+unit_planck_mass	http://qudt.org/vocab/unit/PlanckMass	term	
+unit_planck_temperature	http://qudt.org/vocab/unit/PlanckTemperature	term	
+unit_planck_time	http://qudt.org/vocab/unit/PlanckTime	term	
+unit_sec	http://qudt.org/vocab/unit/SEC	term	
+unit_unitless	http://qudt.org/vocab/unit/UNITLESS	term	
+x_linkedmodel_org_schema_v_ea74_gmd_qudt_sou	http://www.linkedmodel.org/schema/vaem#GMD_QUDT-SOU	individual	QUDT System of Units Vocabulary Metadata Version v3.5.4
+x_linkedmodel_org_schema_v_ea74_graph_meta_data	http://www.linkedmodel.org/schema/vaem#GraphMetaData	term	
+x_linkedmodel_org_schema_v_ea74_has_graph_metadata	http://www.linkedmodel.org/schema/vaem#hasGraphMetadata	term	
+x_linkedmodel_org_schema_v_ea74_has_graph_role	http://www.linkedmodel.org/schema/vaem#hasGraphRole	term	
+x_linkedmodel_org_schema_v_ea74_has_owner	http://www.linkedmodel.org/schema/vaem#hasOwner	term	
+x_linkedmodel_org_schema_v_ea74_has_steward	http://www.linkedmodel.org/schema/vaem#hasSteward	term	
+x_linkedmodel_org_schema_v_ea74_is_metadata_for	http://www.linkedmodel.org/schema/vaem#isMetadataFor	term	
+x_linkedmodel_org_schema_v_ea74_qudt	http://www.linkedmodel.org/schema/vaem#QUDT	individual	
+x_linkedmodel_org_schema_v_ea74_uses_non_imported_resource	http://www.linkedmodel.org/schema/vaem#usesNonImportedResource	term	
+x_linkedmodel_org_schema_v_ea74_vocabulary_graph	http://www.linkedmodel.org/schema/vaem#VocabularyGraph	term	
+x_qudt_org_vocab_c89c_sou	http://qudt.org/vocab/sou	term	QUDT VOCAB Systems of Units Release 3.5.4

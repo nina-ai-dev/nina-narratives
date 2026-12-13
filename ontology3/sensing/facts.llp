@@ -1,0 +1,306 @@
+% ontology3/sensing: observations, actuations, measured properties, quantities, substances. Each term it declares, and what is stated of it.
+catalog o3_sensing_facts 1.
+
+% ── classes, each under its parent ──
+class(commodity). only(commodity, broader, commodity). only(commodity, narrower, commodity).
+  sub_class(commodity, intangible).
+class(deployment). only(deployment, deployed_on_platform, platform). only(deployment, deployed_system, system).
+  only(deployment, for_property, observable_property). sub_class(deployment, occurrence).
+class(feature_of_interest). card(feature_of_interest, has_property, min_1).
+  only(feature_of_interest, consists_of, feature_of_interest).
+  only(feature_of_interest, has_property, observable_property). only(feature_of_interest, has_sample, sample).
+  sub_class(feature_of_interest, thing).
+class(sample). card(sample, is_result_of, min_1). card(sample, is_sample_of, min_1).
+  only(sample, is_result_of, sampling). only(sample, is_sample_of, feature_of_interest).
+  sub_class(sample, feature_of_interest). sub_class(sample, result).
+class(substance). sub_class(substance, feature_of_interest). sub_class(substance, measurable).
+class(blowdown_water). kind_holds(has_tag, blowdown_water, measurable_tag). sub_class(blowdown_water, substance).
+  sub_class(blowdown_water, water).
+class(brine). kind_holds(has_tag, brine, measurable_tag). sub_class(brine, substance). sub_class(brine, water).
+class(bypass_water). kind_holds(has_tag, bypass_water, measurable_tag). sub_class(bypass_water, substance).
+  sub_class(bypass_water, water).
+class(chilled_water). kind_holds(has_tag, chilled_water, measurable_tag). sub_class(chilled_water, substance).
+  sub_class(chilled_water, water).
+class(entering_chilled_water). kind_holds(has_tag, entering_chilled_water, measurable_tag).
+  sub_class(entering_chilled_water, chilled_water). sub_class(entering_chilled_water, entering_water).
+class(leaving_chilled_water). kind_holds(has_tag, leaving_chilled_water, measurable_tag).
+  sub_class(leaving_chilled_water, chilled_water). sub_class(leaving_chilled_water, leaving_water).
+class(return_chilled_water). kind_holds(has_tag, return_chilled_water, measurable_tag).
+  sub_class(return_chilled_water, chilled_water). sub_class(return_chilled_water, return_water).
+class(supply_chilled_water). kind_holds(has_tag, supply_chilled_water, measurable_tag).
+  sub_class(supply_chilled_water, chilled_water). sub_class(supply_chilled_water, supply_water).
+class(collection_basin_water). kind_holds(has_tag, collection_basin_water, measurable_tag).
+  sub_class(collection_basin_water, substance). sub_class(collection_basin_water, water).
+class(condensate). kind_holds(has_tag, condensate, measurable_tag). sub_class(condensate, substance).
+  sub_class(condensate, water).
+class(condenser_water). kind_holds(has_tag, condenser_water, measurable_tag). sub_class(condenser_water, substance).
+  sub_class(condenser_water, water).
+class(entering_condenser_water). kind_holds(has_tag, entering_condenser_water, measurable_tag).
+  sub_class(entering_condenser_water, condenser_water).
+class(leaving_condenser_water). kind_holds(has_tag, leaving_condenser_water, measurable_tag).
+  sub_class(leaving_condenser_water, condenser_water).
+class(deionized_water). kind_holds(has_tag, deionized_water, measurable_tag). sub_class(deionized_water, substance).
+  sub_class(deionized_water, water).
+class(domestic_water). kind_holds(has_tag, domestic_water, measurable_tag). sub_class(domestic_water, substance).
+  sub_class(domestic_water, water).
+class(domestic_hot_water). kind_holds(has_tag, domestic_hot_water, measurable_tag).
+  sub_class(domestic_hot_water, domestic_water). sub_class(domestic_hot_water, hot_water).
+  sub_class(domestic_hot_water, substance).
+class(entering_domestic_hot_water). kind_holds(has_tag, entering_domestic_hot_water, measurable_tag).
+  sub_class(entering_domestic_hot_water, domestic_hot_water). sub_class(entering_domestic_hot_water, entering_water).
+class(leaving_domestic_hot_water). kind_holds(has_tag, leaving_domestic_hot_water, measurable_tag).
+  sub_class(leaving_domestic_hot_water, domestic_hot_water). sub_class(leaving_domestic_hot_water, leaving_water).
+class(entering_water). kind_holds(has_tag, entering_water, measurable_tag). sub_class(entering_water, substance).
+  sub_class(entering_water, water).
+class(entering_heating_hot_water). kind_holds(has_tag, entering_heating_hot_water, measurable_tag).
+  sub_class(entering_heating_hot_water, entering_water). sub_class(entering_heating_hot_water, heating_hot_water).
+  sub_class(entering_heating_hot_water, substance).
+class(entering_high_temperature_hot_water). kind_holds(has_tag, entering_high_temperature_hot_water, measurable_tag).
+  sub_class(entering_high_temperature_hot_water, entering_water).
+  sub_class(entering_high_temperature_hot_water, high_temperature_hot_water).
+  sub_class(entering_high_temperature_hot_water, substance).
+class(entering_hot_water). kind_holds(has_tag, entering_hot_water, measurable_tag).
+  sub_class(entering_hot_water, entering_water). sub_class(entering_hot_water, hot_water).
+  sub_class(entering_hot_water, substance).
+class(entering_medium_temperature_hot_water).
+  kind_holds(has_tag, entering_medium_temperature_hot_water, measurable_tag).
+  sub_class(entering_medium_temperature_hot_water, entering_water).
+  sub_class(entering_medium_temperature_hot_water, medium_temperature_hot_water).
+  sub_class(entering_medium_temperature_hot_water, substance).
+class(fluid). kind_holds(has_tag, fluid, measurable_tag). sub_class(fluid, substance).
+class(gas). kind_holds(has_tag, gas, measurable_tag). sub_class(gas, fluid).
+class(air). kind_holds(has_tag, air, measurable_tag). sub_class(air, gas). sub_class(air, substance).
+class(building_air). kind_holds(has_tag, building_air, measurable_tag). sub_class(building_air, air).
+class(bypass_air). kind_holds(has_tag, bypass_air, measurable_tag). sub_class(bypass_air, air).
+class(discharge_air). kind_holds(has_tag, discharge_air, measurable_tag). sub_class(discharge_air, air).
+class(exhaust_air). kind_holds(has_tag, exhaust_air, measurable_tag). sub_class(exhaust_air, air).
+class(mixed_air). kind_holds(has_tag, mixed_air, measurable_tag). sub_class(mixed_air, air).
+class(outside_air). kind_holds(has_tag, outside_air, measurable_tag). sub_class(outside_air, air).
+class(return_air). kind_holds(has_tag, return_air, measurable_tag). sub_class(return_air, air).
+class(room_air). kind_holds(has_tag, room_air, measurable_tag). sub_class(room_air, air).
+class(supply_air). kind_holds(has_tag, supply_air, measurable_tag). sub_class(supply_air, air).
+class(zone_air). kind_holds(has_tag, zone_air, measurable_tag). sub_class(zone_air, air).
+class(ammonia). kind_holds(has_tag, ammonia, measurable_tag). sub_class(ammonia, gas). sub_class(ammonia, substance).
+class(co). kind_holds(has_tag, co, measurable_tag). sub_class(co, gas). sub_class(co, substance).
+class(co2). kind_holds(has_tag, co2, measurable_tag). sub_class(co2, gas). sub_class(co2, substance).
+class(formaldehyde). kind_holds(has_tag, formaldehyde, measurable_tag). sub_class(formaldehyde, gas).
+class(methane). kind_holds(has_tag, methane, measurable_tag). sub_class(methane, gas).
+class(natural_gas). kind_holds(has_tag, natural_gas, measurable_tag). sub_class(natural_gas, gas).
+class(no2). kind_holds(has_tag, no2, measurable_tag). sub_class(no2, gas).
+class(ozone). kind_holds(has_tag, ozone, measurable_tag). sub_class(ozone, gas).
+class(radon). kind_holds(has_tag, radon, measurable_tag). sub_class(radon, gas).
+class(steam). kind_holds(has_tag, steam, measurable_tag). sub_class(steam, gas).
+class(tvoc). kind_holds(has_tag, tvoc, measurable_tag). sub_class(tvoc, gas).
+class(liquid). kind_holds(has_tag, liquid, measurable_tag). sub_class(liquid, fluid).
+class(gasoline). kind_holds(has_tag, gasoline, measurable_tag). sub_class(gasoline, liquid).
+class(glycol). kind_holds(has_tag, glycol, measurable_tag). sub_class(glycol, liquid).
+class(liquid_co2). kind_holds(has_tag, liquid_co2, measurable_tag). sub_class(liquid_co2, liquid).
+class(oil). kind_holds(has_tag, oil, measurable_tag). sub_class(oil, liquid).
+class(fuel_oil). kind_holds(has_tag, fuel_oil, measurable_tag). sub_class(fuel_oil, oil).
+class(water). kind_holds(has_tag, water, measurable_tag). sub_class(water, liquid).
+class(hot_water). kind_holds(has_tag, hot_water, measurable_tag). sub_class(hot_water, water).
+class(heating_hot_water). kind_holds(has_tag, heating_hot_water, measurable_tag).
+  sub_class(heating_hot_water, hot_water).
+class(building_hot_water). kind_holds(has_tag, building_hot_water, measurable_tag).
+  sub_class(building_hot_water, heating_hot_water). sub_class(building_hot_water, substance).
+class(entering_building_hot_water). kind_holds(has_tag, entering_building_hot_water, measurable_tag).
+  sub_class(entering_building_hot_water, building_hot_water). sub_class(entering_building_hot_water, entering_water).
+class(leaving_building_hot_water). kind_holds(has_tag, leaving_building_hot_water, measurable_tag).
+  sub_class(leaving_building_hot_water, building_hot_water). sub_class(leaving_building_hot_water, leaving_water).
+class(return_building_hot_water). kind_holds(has_tag, return_building_hot_water, measurable_tag).
+  sub_class(return_building_hot_water, building_hot_water). sub_class(return_building_hot_water, return_water).
+class(supply_building_hot_water). kind_holds(has_tag, supply_building_hot_water, measurable_tag).
+  sub_class(supply_building_hot_water, building_hot_water). sub_class(supply_building_hot_water, supply_water).
+class(district_hot_water). kind_holds(has_tag, district_hot_water, measurable_tag).
+  sub_class(district_hot_water, heating_hot_water). sub_class(district_hot_water, substance).
+class(entering_district_hot_water). kind_holds(has_tag, entering_district_hot_water, measurable_tag).
+  sub_class(entering_district_hot_water, district_hot_water). sub_class(entering_district_hot_water, entering_water).
+class(leaving_district_hot_water). kind_holds(has_tag, leaving_district_hot_water, measurable_tag).
+  sub_class(leaving_district_hot_water, district_hot_water). sub_class(leaving_district_hot_water, leaving_water).
+class(return_district_hot_water). kind_holds(has_tag, return_district_hot_water, measurable_tag).
+  sub_class(return_district_hot_water, district_hot_water). sub_class(return_district_hot_water, return_water).
+class(supply_district_hot_water). kind_holds(has_tag, supply_district_hot_water, measurable_tag).
+  sub_class(supply_district_hot_water, district_hot_water). sub_class(supply_district_hot_water, supply_water).
+class(high_temperature_hot_water). kind_holds(has_tag, high_temperature_hot_water, measurable_tag).
+  sub_class(high_temperature_hot_water, heating_hot_water).
+class(leaving_high_temperature_hot_water). kind_holds(has_tag, leaving_high_temperature_hot_water, measurable_tag).
+  sub_class(leaving_high_temperature_hot_water, high_temperature_hot_water).
+  sub_class(leaving_high_temperature_hot_water, leaving_water).
+class(leaving_heating_hot_water). kind_holds(has_tag, leaving_heating_hot_water, measurable_tag).
+  sub_class(leaving_heating_hot_water, heating_hot_water). sub_class(leaving_heating_hot_water, leaving_water).
+class(medium_temperature_hot_water). kind_holds(has_tag, medium_temperature_hot_water, measurable_tag).
+  sub_class(medium_temperature_hot_water, heating_hot_water).
+class(return_heating_hot_water). kind_holds(has_tag, return_heating_hot_water, measurable_tag).
+  sub_class(return_heating_hot_water, heating_hot_water). sub_class(return_heating_hot_water, return_water).
+class(supply_heating_hot_water). kind_holds(has_tag, supply_heating_hot_water, measurable_tag).
+  sub_class(supply_heating_hot_water, heating_hot_water). sub_class(supply_heating_hot_water, supply_water).
+class(leaving_hot_water). kind_holds(has_tag, leaving_hot_water, measurable_tag).
+  sub_class(leaving_hot_water, hot_water). sub_class(leaving_hot_water, leaving_water).
+class(return_hot_water). kind_holds(has_tag, return_hot_water, measurable_tag).
+  sub_class(return_hot_water, hot_water). sub_class(return_hot_water, return_water).
+class(supply_hot_water). kind_holds(has_tag, supply_hot_water, measurable_tag).
+  sub_class(supply_hot_water, hot_water). sub_class(supply_hot_water, supply_water).
+class(leaving_water). kind_holds(has_tag, leaving_water, measurable_tag). sub_class(leaving_water, water).
+class(leaving_medium_temperature_hot_water).
+  kind_holds(has_tag, leaving_medium_temperature_hot_water, measurable_tag).
+  sub_class(leaving_medium_temperature_hot_water, leaving_water).
+  sub_class(leaving_medium_temperature_hot_water, medium_temperature_hot_water).
+class(makeup_water). kind_holds(has_tag, makeup_water, measurable_tag). sub_class(makeup_water, water).
+class(potable_water). kind_holds(has_tag, potable_water, measurable_tag). sub_class(potable_water, water).
+class(return_water). kind_holds(has_tag, return_water, measurable_tag). sub_class(return_water, water).
+class(supply_water). kind_holds(has_tag, supply_water, measurable_tag). sub_class(supply_water, water).
+class(refrigerant). kind_holds(has_tag, refrigerant, measurable_tag). sub_class(refrigerant, fluid).
+class(particulate_matter). kind_holds(has_tag, particulate_matter, measurable_tag).
+  sub_class(particulate_matter, substance).
+class(pm1). kind_holds(has_tag, pm1, measurable_tag). sub_class(pm1, particulate_matter).
+class(pm10). kind_holds(has_tag, pm10, measurable_tag). sub_class(pm10, particulate_matter).
+class(pm2_5). kind_holds(has_tag, pm2_5, measurable_tag). sub_class(pm2_5, particulate_matter).
+class(solid). kind_holds(has_tag, solid, measurable_tag). sub_class(solid, substance).
+class(frost). kind_holds(has_tag, frost, measurable_tag). sub_class(frost, solid). sub_class(frost, substance).
+class(hail). kind_holds(has_tag, hail, measurable_tag). sub_class(hail, solid). sub_class(hail, substance).
+class(ice). kind_holds(has_tag, ice, measurable_tag). sub_class(ice, solid). sub_class(ice, substance).
+class(soil). kind_holds(has_tag, soil, measurable_tag). sub_class(soil, solid). sub_class(soil, substance).
+class(input). sub_class(input, information).
+class(measurable). kind_holds(has_associated_tag, measurable, measurable_tag). sub_class(measurable, thing).
+class(observable_property). only(observable_property, broader, observable_property).
+  only(observable_property, is_observed_by, sensor). only(observable_property, is_property_of, feature_of_interest).
+  only(observable_property, narrower, observable_property). sub_class(observable_property, intangible).
+class(actuatable_property). only(actuatable_property, is_acted_on_by, actuation).
+  sub_class(actuatable_property, observable_property).
+class(output). sub_class(output, information).
+class(platform). only(platform, hosts, system). only(platform, in_deployment, deployment). sub_class(platform, thing).
+class(procedure). only(procedure, has_input, input). only(procedure, has_output, output).
+  only(procedure, implemented_by, system). sub_class(procedure, information).
+class(procedure_execution). sub_class(procedure_execution, occurrence).
+class(actuation). card(actuation, acts_on_property, min_1). card(actuation, controls, min_1).
+  card(actuation, has_feature_of_interest, exactly_1). card(actuation, has_result, min_1).
+  card(actuation, made_by_actuator, exactly_1). card(actuation, result_time, exactly_1).
+  only(actuation, acts_on_property, actuatable_property).
+  only(actuation, has_feature_of_interest, feature_of_interest). only(actuation, has_result, result).
+  only(actuation, made_by, actuator). only(actuation, made_by_actuator, actuator).
+  only(actuation, used_procedure, procedure). sub_class(actuation, procedure_execution).
+class(command_execution). sub_class(command_execution, procedure_execution).
+class(observation). card(observation, has_feature_of_interest, exactly_1). card(observation, has_result, min_1).
+  card(observation, made_by_sensor, exactly_1). card(observation, observed_property, exactly_1).
+  card(observation, observes, min_1). card(observation, phenomenon_time, exactly_1).
+  card(observation, result_time, exactly_1). card(observation, was_originated_by, exactly_1).
+  only(observation, has_feature_of_interest, feature_of_interest). only(observation, has_result, result).
+  only(observation, made_by, sensor). only(observation, made_by_sensor, sensor).
+  only(observation, observed_property, observable_property). only(observation, used_procedure, procedure).
+  only(observation, was_originated_by, stimulus). sub_class(observation, procedure_execution).
+class(operation_execution). only(operation_execution, is_execution_of, operation).
+  sub_class(operation_execution, procedure_execution).
+class(property_value). card(property_value, has_value, max_1). card(property_value, is_measured_in, max_1).
+  sub_class(property_value, structured_value).
+class(location_feature_specification). sub_class(location_feature_specification, property_value).
+class(result). card(result, is_result_of, min_1). sub_class(result, thing).
+class(sampling). card(sampling, has_feature_of_interest, exactly_1). card(sampling, has_result, min_1).
+  card(sampling, made_by_sampler, exactly_1). card(sampling, result_time, exactly_1).
+  only(sampling, has_feature_of_interest, feature_of_interest). only(sampling, has_result, sample).
+  only(sampling, made_by_sampler, sampler). only(sampling, used_procedure, procedure).
+  sub_class(sampling, occurrence).
+class(statistical_observation). sub_class(statistical_observation, quantitative_value).
+class(stimulus). only(stimulus, is_proxy_for, observable_property). sub_class(stimulus, occurrence).
+
+% ── properties ──
+property(acts_on_property). domain_includes(acts_on_property, actuation). inverse(acts_on_property, is_acted_on_by).
+  object_property(acts_on_property). range_includes(acts_on_property, actuatable_property).
+property(deployed_on_platform). inverse(deployed_on_platform, in_deployment). object_property(deployed_on_platform).
+property(deployed_system). inverse(deployed_system, has_deployment). object_property(deployed_system).
+property(detects). object_property(detects).
+property(for_property). object_property(for_property).
+property(has_deployment). inverse(has_deployment, deployed_system). object_property(has_deployment).
+property(has_feature_kind). domain(has_feature_kind, feature_of_interest). object_property(has_feature_kind).
+  range(has_feature_kind, feature_kind).
+property(has_feature_of_interest). domain_includes(has_feature_of_interest, actuation).
+  domain_includes(has_feature_of_interest, observation). domain_includes(has_feature_of_interest, sampling).
+  inverse(has_feature_of_interest, is_feature_of_interest_of). object_property(has_feature_of_interest).
+  range_includes(has_feature_of_interest, feature_of_interest). range_includes(has_feature_of_interest, sample).
+property(has_property_of_interest). domain(has_property_of_interest, feature_of_interest).
+  inverse(has_property_of_interest, is_property_of_interest_of). object_property(has_property_of_interest).
+  range(has_property_of_interest, property_of_interest).
+property(has_result_time). datatype_property(has_result_time). domain(has_result_time, procedure_execution).
+  range_data(has_result_time, date_time).
+property(has_sample). domain_includes(has_sample, feature_of_interest). inverse(has_sample, is_sample_of).
+  inverse_functional(has_sample). object_property(has_sample). range_includes(has_sample, sample).
+property(has_simple_result). datatype_property(has_simple_result). domain_includes(has_simple_result, actuation).
+  domain_includes(has_simple_result, observation). domain_includes(has_simple_result, sampling).
+property(has_state_of_interest). domain(has_state_of_interest, feature_of_interest).
+  inverse(has_state_of_interest, is_state_of_interest_of). object_property(has_state_of_interest).
+  range(has_state_of_interest, state_of_interest).
+property(has_sub_system). object_property(has_sub_system).
+property(hosts). asymmetric(hosts). domain_includes(hosts, platform). inverse(hosts, is_hosted_by).
+  irreflexive(hosts). object_property(hosts). range_includes(hosts, actuator). range_includes(hosts, platform).
+  range_includes(hosts, sampler). range_includes(hosts, sensor).
+property(implemented_by). inverse(implemented_by, implements). object_property(implemented_by).
+property(implements). inverse(implements, implemented_by). object_property(implements).
+property(in_deployment). inverse(in_deployment, deployed_on_platform). object_property(in_deployment).
+property(is_acted_on_by). domain_includes(is_acted_on_by, actuatable_property).
+  inverse(is_acted_on_by, acts_on_property). object_property(is_acted_on_by).
+  range_includes(is_acted_on_by, actuation).
+property(is_consumed_by). domain(is_consumed_by, commodity). inverse(is_consumed_by, consumes).
+  object_property(is_consumed_by). range_union(is_consumed_by, device). range_union(is_consumed_by, device_kind).
+  range_union(is_consumed_by, feature_kind). range_union(is_consumed_by, feature_of_interest).
+property(is_execution_of). domain(is_execution_of, procedure_execution). object_property(is_execution_of).
+  range_union(is_execution_of, command). range_union(is_execution_of, command_of_interest).
+  range_union(is_execution_of, operation).
+property(is_feature_of_interest_of). domain_includes(is_feature_of_interest_of, feature_of_interest).
+  domain_includes(is_feature_of_interest_of, sample). inverse(is_feature_of_interest_of, has_feature_of_interest).
+  object_property(is_feature_of_interest_of). range_includes(is_feature_of_interest_of, actuation).
+  range_includes(is_feature_of_interest_of, observation). range_includes(is_feature_of_interest_of, sampling).
+property(is_observed_by). domain_includes(is_observed_by, observable_property). inverse(is_observed_by, observes).
+  object_property(is_observed_by). range_includes(is_observed_by, sensor). sub_property(is_observed_by, is_target_of).
+property(is_produced_by). domain(is_produced_by, commodity). inverse(is_produced_by, produces).
+  object_property(is_produced_by). range_union(is_produced_by, device). range_union(is_produced_by, device_kind).
+  range_union(is_produced_by, feature_kind). range_union(is_produced_by, feature_of_interest).
+property(is_property_of). domain(is_property_of, observable_property). inverse(is_property_of, has_property).
+  object_property(is_property_of). range_union(is_property_of, feature_kind).
+  range_union(is_property_of, feature_of_interest).
+property(is_proxy_for). object_property(is_proxy_for).
+property(is_result_of). domain_includes(is_result_of, result). domain_includes(is_result_of, sample).
+  inverse(is_result_of, has_result). object_property(is_result_of). range_includes(is_result_of, actuation).
+  range_includes(is_result_of, observation). range_includes(is_result_of, sampling).
+property(is_sample_of). domain_includes(is_sample_of, sample). functional(is_sample_of).
+  inverse(is_sample_of, has_sample). object_property(is_sample_of). range_includes(is_sample_of, feature_of_interest).
+property(is_stored_by). domain(is_stored_by, commodity). inverse(is_stored_by, stores). object_property(is_stored_by).
+  range_union(is_stored_by, device). range_union(is_stored_by, device_kind). range_union(is_stored_by, feature_kind).
+  range_union(is_stored_by, feature_of_interest).
+property(is_value_of_property). domain(is_value_of_property, property_value). object_property(is_value_of_property).
+  range_union(is_value_of_property, feature_kind). range_union(is_value_of_property, feature_of_interest).
+  range_union(is_value_of_property, observable_property). range_union(is_value_of_property, property_of_interest).
+property(made_by). domain(made_by, procedure_execution). inverse(made_by, made_execution). object_property(made_by).
+  range(made_by, feature_of_interest).
+property(made_by_actuator). domain_includes(made_by_actuator, actuation). inverse(made_by_actuator, made_actuation).
+  object_property(made_by_actuator). range_includes(made_by_actuator, actuator).
+property(made_by_sampler). domain_includes(made_by_sampler, sampling). inverse(made_by_sampler, made_sampling).
+  object_property(made_by_sampler). range_includes(made_by_sampler, sampler).
+property(made_by_sensor). domain_includes(made_by_sensor, observation). inverse(made_by_sensor, made_observation).
+  object_property(made_by_sensor). range_includes(made_by_sensor, sensor).
+property(made_execution). domain(made_execution, feature_of_interest). inverse(made_execution, made_by).
+  object_property(made_execution). range(made_execution, procedure_execution).
+property(margin_of_error). domain_includes(margin_of_error, statistical_observation).
+  range_includes(margin_of_error, quantitative_value).
+property(observation_about). domain_includes(observation_about, statistical_observation).
+  range_includes(observation_about, place). range_includes(observation_about, thing).
+property(observation_date). domain_includes(observation_date, statistical_observation).
+  range_data_includes(observation_date, date). range_data_includes(observation_date, date_time).
+property(observation_period). domain_includes(observation_period, statistical_observation).
+  range_data_includes(observation_period, text).
+property(observed_property). domain_includes(observed_property, observation). object_property(observed_property).
+  range_includes(observed_property, observable_property).
+property(phenomenon_time). domain_includes(phenomenon_time, actuation). domain_includes(phenomenon_time, observation).
+  domain_includes(phenomenon_time, sampling). object_property(phenomenon_time).
+  range_includes(phenomenon_time, temporal_entity).
+property(property_id). domain_includes(property_id, property_value). range_data_includes(property_id, text).
+  range_data_includes(property_id, url).
+property(result_time). datatype_property(result_time). domain_includes(result_time, actuation).
+  domain_includes(result_time, observation). domain_includes(result_time, sampling).
+  range_data(result_time, date_time).
+property(used_procedure). domain_includes(used_procedure, actuation). domain_includes(used_procedure, observation).
+  domain_includes(used_procedure, sampling). object_property(used_procedure).
+  range_includes(used_procedure, procedure).
+property(value_group). domain_includes(value_group, property_value). range_data_includes(value_group, text).
+property(was_originated_by). functional(was_originated_by). object_property(was_originated_by).
+
+% ── values ──
+value(light). holds(has_tag, light, measurable_tag). member(substance, light).

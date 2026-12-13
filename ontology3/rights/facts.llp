@@ -1,0 +1,136 @@
+% ontology3/rights: policies, permissions, prohibitions, duties, constraints. Each term it declares, and what is stated of it.
+catalog o3_rights_facts 1.
+
+% ── classes, each under its parent ──
+class(conflict_term). sub_class(conflict_term, intangible).
+class(constraint). sub_class(constraint, intangible).
+class(left_operand). sub_class(left_operand, intangible).
+class(absolute_position_operand). sub_class(absolute_position_operand, left_operand).
+class(absolute_spatial_position_operand). sub_class(absolute_spatial_position_operand, absolute_position_operand).
+class(absolute_temporal_position_operand). sub_class(absolute_temporal_position_operand, absolute_position_operand).
+class(relative_position_operand). sub_class(relative_position_operand, left_operand).
+class(relative_spatial_position_operand). sub_class(relative_spatial_position_operand, relative_position_operand).
+class(relative_temporal_position_operand). sub_class(relative_temporal_position_operand, relative_position_operand).
+class(spatial_operand). sub_class(spatial_operand, left_operand).
+class(spatial_coordinates_operand). sub_class(spatial_coordinates_operand, spatial_operand).
+class(logical_constraint). sub_class(logical_constraint, intangible).
+class(operator). sub_class(operator, intangible).
+class(policy). sub_class(policy, intangible).
+class(agreement). disjoint(agreement, assertion). disjoint(agreement, offer_policy). disjoint(agreement, privacy).
+  disjoint(agreement, request). disjoint(agreement, ticket_policy). sub_class(agreement, policy).
+class(assertion). disjoint(assertion, offer_policy). disjoint(assertion, privacy). disjoint(assertion, request).
+  disjoint(assertion, ticket_policy). sub_class(assertion, policy).
+class(offer_policy). disjoint(offer_policy, agreement). disjoint(offer_policy, assertion).
+  disjoint(offer_policy, privacy). disjoint(offer_policy, request). disjoint(offer_policy, ticket_policy).
+  sub_class(offer_policy, policy).
+class(privacy). disjoint(privacy, agreement). disjoint(privacy, assertion). disjoint(privacy, offer_policy).
+  disjoint(privacy, request). disjoint(privacy, ticket_policy). sub_class(privacy, policy).
+class(request). disjoint(request, agreement). disjoint(request, assertion). disjoint(request, offer_policy).
+  disjoint(request, privacy). disjoint(request, ticket_policy). sub_class(request, policy).
+class(set). disjoint(set, agreement). disjoint(set, assertion). disjoint(set, offer_policy). disjoint(set, privacy).
+  disjoint(set, request). disjoint(set, ticket_policy). sub_class(set, policy).
+class(ticket_policy). disjoint(ticket_policy, agreement). disjoint(ticket_policy, assertion).
+  disjoint(ticket_policy, offer_policy). disjoint(ticket_policy, privacy). disjoint(ticket_policy, request).
+  sub_class(ticket_policy, policy).
+class(right_operand). sub_class(right_operand, intangible).
+class(rule). sub_class(rule, intangible).
+class(acceptable_rule). sub_class(acceptable_rule, rule).
+class(duty). disjoint(duty, permission). disjoint(duty, prohibition). sub_class(duty, acceptable_rule).
+  sub_class(duty, rule).
+class(permission). disjoint(permission, duty). disjoint(permission, prohibition).
+  sub_class(permission, acceptable_rule). sub_class(permission, rule).
+class(recommendation). sub_class(recommendation, acceptable_rule).
+class(prohibition). disjoint(prohibition, duty). disjoint(prohibition, permission). sub_class(prohibition, rule).
+  sub_class(prohibition, unacceptable_rule).
+class(unacceptable_rule). sub_class(unacceptable_rule, rule).
+class(deterrence). sub_class(deterrence, unacceptable_rule).
+
+% ── properties ──
+property(and). object_property(and). sub_property(and, operand).
+property(and_sequence). object_property(and_sequence). sub_property(and_sequence, operand).
+property(assignee). domain_union(assignee, policy). domain_union(assignee, rule). object_property(assignee).
+  range(assignee, agent). sub_property(assignee, has_function).
+property(assigner). domain_union(assigner, policy). domain_union(assigner, rule). object_property(assigner).
+  range(assigner, agent). sub_property(assigner, has_function).
+property(attributed_party). object_property(attributed_party). sub_property(attributed_party, has_function).
+property(attributing_party). object_property(attributing_party). sub_property(attributing_party, has_function).
+property(compensated_party). object_property(compensated_party). sub_property(compensated_party, has_function).
+property(compensating_party). object_property(compensating_party). sub_property(compensating_party, has_function).
+property(conflict). domain(conflict, policy). object_property(conflict). range(conflict, conflict_term).
+property(consented_party). object_property(consented_party). sub_property(consented_party, has_function).
+property(consenting_party). object_property(consenting_party). sub_property(consenting_party, has_function).
+property(contracted_party). object_property(contracted_party). sub_property(contracted_party, has_function).
+property(contracting_party). object_property(contracting_party). sub_property(contracting_party, has_function).
+property(data_type). domain(data_type, constraint).
+property(failure). domain(failure, rule). object_property(failure). range(failure, rule).
+property(has_action). domain_union(has_action, policy). domain_union(has_action, rule). object_property(has_action).
+  range(has_action, action).
+property(has_consequence). domain(has_consequence, duty). object_property(has_consequence).
+  range(has_consequence, duty). range_includes(has_consequence, consequence). sub_property(has_consequence, failure).
+property(has_constraint). domain_union(has_constraint, policy). domain_union(has_constraint, rule).
+  object_property(has_constraint). range_union(has_constraint, constraint).
+  range_union(has_constraint, logical_constraint).
+property(has_duty). domain(has_duty, permission). object_property(has_duty). range(has_duty, duty).
+property(has_left_operand). domain(has_left_operand, constraint). range(has_left_operand, left_operand).
+property(has_operator). domain(has_operator, constraint). object_property(has_operator).
+  range(has_operator, operator).
+property(has_right_operand). datatype_property(has_right_operand). domain(has_right_operand, constraint).
+  range_data_union(has_right_operand, any_uri). range_union(has_right_operand, right_operand).
+property(has_unit). asymmetric(has_unit). domain(has_unit, constraint). irreflexive(has_unit).
+  object_property(has_unit). range(has_unit, unit).
+property(informed_party). object_property(informed_party). sub_property(informed_party, has_function).
+property(informing_party). object_property(informing_party). sub_property(informing_party, has_function).
+property(inherit_from). domain(inherit_from, policy). object_property(inherit_from). range(inherit_from, policy).
+property(obligation). domain(obligation, policy). object_property(obligation). range(obligation, duty).
+property(operand). domain(operand, logical_constraint). object_property(operand).
+property(or). object_property(or). sub_property(or, operand).
+property(relation). domain_union(relation, policy). domain_union(relation, rule). object_property(relation).
+  range(relation, thing).
+property(remedy). domain(remedy, prohibition). object_property(remedy). range(remedy, duty).
+  sub_property(remedy, failure).
+property(right_operand_reference). domain(right_operand_reference, constraint).
+property(tracked_party). object_property(tracked_party). sub_property(tracked_party, has_function).
+property(tracking_party). object_property(tracking_party). sub_property(tracking_party, has_function).
+property(xone). object_property(xone). sub_property(xone, operand).
+
+% ── values ──
+value(absolute_size_operand). member(left_operand, absolute_size_operand).
+value(count_operand). member(left_operand, count_operand).
+value(date_time_operand). member(left_operand, date_time_operand).
+value(delay_period_operand). member(left_operand, delay_period_operand).
+value(delivery_channel_operand). member(left_operand, delivery_channel_operand).
+value(elapsed_time_operand). member(left_operand, elapsed_time_operand).
+value(eq). member(operator, eq).
+value(event_operand). member(left_operand, event_operand).
+value(file_format_operand). member(left_operand, file_format_operand).
+value(gt). member(operator, gt).
+value(gteq). member(operator, gteq).
+value(has_part). member(operator, has_part).
+value(industry_operand). member(left_operand, industry_operand).
+value(invalid). member(conflict_term, invalid).
+value(is_a). member(operator, is_a).
+value(is_all_of). member(operator, is_all_of).
+value(is_any_of). member(operator, is_any_of).
+value(is_none_of). member(operator, is_none_of).
+value(is_part_of). member(operator, is_part_of).
+value(language_operand). member(left_operand, language_operand).
+value(lt). member(operator, lt).
+value(lteq). member(operator, lteq).
+value(media_operand). member(left_operand, media_operand).
+value(metered_time_operand). member(left_operand, metered_time_operand).
+value(neq). member(operator, neq).
+value(pay_amount_operand). member(left_operand, pay_amount_operand).
+value(percentage_operand). member(left_operand, percentage_operand).
+value(perm). member(conflict_term, perm).
+value(policy_usage). member(right_operand, policy_usage).
+value(product_operand). member(left_operand, product_operand).
+value(prohibit). member(conflict_term, prohibit).
+value(purpose_operand). member(left_operand, purpose_operand).
+value(recipient_operand). member(left_operand, recipient_operand).
+value(relative_size_operand). member(left_operand, relative_size_operand).
+value(resolution_operand). member(left_operand, resolution_operand).
+value(system_device_operand). member(left_operand, system_device_operand).
+value(time_interval_operand). member(left_operand, time_interval_operand).
+value(unit_of_count_operand). member(left_operand, unit_of_count_operand).
+value(version_operand). member(left_operand, version_operand).
+value(virtual_location_operand). member(left_operand, virtual_location_operand).

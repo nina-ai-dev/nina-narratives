@@ -28,24 +28,24 @@ Building Topology Ontology (BOT) 0.3.2, https://w3id.org/bot, sha256 `0f51c7f192
 |---|---|
 | a literal: rdfs:comment | 357 |
 | a literal: rdfs:label | 334 |
-| documentation: rdfs:isDefinedBy | 22 |
 | a literal: vs:term_status | 22 |
+| documentation: rdfs:isDefinedBy | 22 |
 | a literal: dcterms:contributor | 19 |
 | documentation: rdfs:seeAlso | 6 |
 | a literal: schema:name | 4 |
 | a literal: vcard:fn | 4 |
-| a literal: dcterms:creator | 4 |
 | documentation: dcterms:creator | 4 |
+| a literal: dcterms:creator | 4 |
 | a property chain | 2 |
-| a literal: dcterms:description | 1 |
-| a literal: vann:preferredNamespacePrefix | 1 |
-| a literal: dcterms:title | 1 |
-| documentation: vann:preferredNamespaceUri | 1 |
-| documentation: dcterms:license | 1 |
+| documentation: owl:versionIRI | 1 |
+| a literal: owl:versionInfo | 1 |
 | documentation: owl:priorVersion | 1 |
 | a literal: dcterms:modified | 1 |
 | a literal: dcterms:issued | 1 |
-| a literal: owl:versionInfo | 1 |
-| documentation: owl:versionIRI | 1 |
+| documentation: vann:preferredNamespaceUri | 1 |
+| a literal: dcterms:description | 1 |
+| documentation: dcterms:license | 1 |
+| a literal: vann:preferredNamespacePrefix | 1 |
+| a literal: dcterms:title | 1 |
 
 Terms of other encoded vocabularies it names: schema (10), vcard (6).

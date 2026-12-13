@@ -1,0 +1,6 @@
+% ontology3/devices: equipment, systems, sensors, actuators, data points, functions, commands, states.
+% Its terms and what is stated of them are in facts.llp; the rules that read them are the logic member's, over
+% the four abstract types an instance completes (sim/world.llp: this module alone).
+% needs: logic commerce quantities sensing time records core
+catalog o3_devices 1.
+types (class property value datatype).

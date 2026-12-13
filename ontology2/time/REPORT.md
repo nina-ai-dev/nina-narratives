@@ -39,28 +39,28 @@ OWL-Time (2016 edition, modified 2017-04-06), https://www.w3.org/2006/time, sha2
 | a literal: owl:cardinality | 21 |
 | a literal: owl:maxCardinality | 18 |
 | a literal: skos:editorialNote | 8 |
-| a literal: skos:historyNote | 7 |
-| a literal: time:seconds | 7 |
 | a literal: time:days | 7 |
 | a literal: time:weeks | 7 |
-| a literal: time:hours | 7 |
 | a literal: time:months | 7 |
-| a literal: time:years | 7 |
-| a literal: time:minutes | 7 |
 | a literal: skos:changeNote | 7 |
+| a literal: time:hours | 7 |
+| a literal: time:years | 7 |
+| a literal: skos:historyNote | 7 |
+| a literal: time:minutes | 7 |
+| a literal: time:seconds | 7 |
 | documentation: rdfs:seeAlso | 4 |
-| an unnamed value: owl:withRestrictions | 3 |
-| documentation: dcterms:creator | 3 |
 | a literal: xsd:pattern | 3 |
 | a literal: skos:scopeNote | 3 |
+| documentation: dcterms:creator | 3 |
+| an unnamed value: owl:withRestrictions | 3 |
 | documentation: dcterms:contributor | 2 |
-| sub hasValue of a literal | 1 |
-| documentation: dcterms:isVersionOf | 1 |
-| a literal: dcterms:created | 1 |
-| a literal: dcterms:modified | 1 |
+| documentation: dcterms:license | 1 |
 | documentation: owl:versionIRI | 1 |
+| a literal: dcterms:created | 1 |
+| sub hasValue of a literal | 1 |
+| sub: another class expression | 1 |
 | a literal: owl:hasValue | 1 |
 | documentation: owl:priorVersion | 1 |
-| sub: another class expression | 1 |
-| documentation: dcterms:license | 1 |
+| a literal: dcterms:modified | 1 |
+| documentation: dcterms:isVersionOf | 1 |
 | a literal: dcterms:rights | 1 |

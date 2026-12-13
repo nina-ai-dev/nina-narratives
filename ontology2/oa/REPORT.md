@@ -18,12 +18,12 @@ Web Annotation Ontology (2016-11-12), https://www.w3.org/ns/oa.ttl, sha256 `f661
 |---|---|
 | a literal: rdfs:comment | 68 |
 | documentation: rdfs:isDefinedBy | 67 |
+| an unnamed individual | 3 |
 | documentation: dcterms:creator | 3 |
 | a literal: foaf:name | 3 |
-| an unnamed individual | 3 |
 | a literal: dcterms:modified | 1 |
+| a literal: dce:title | 1 |
 | documentation: rdfs:seeAlso | 1 |
 | a literal: owl:versionInfo | 1 |
-| a literal: dce:title | 1 |
 
 Terms of other encoded vocabularies it names: as (1), prov (1), skos (1).

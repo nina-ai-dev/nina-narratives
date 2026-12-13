@@ -4,10 +4,10 @@ Written by `tools/plan.py --write`. Nothing is merged yet: this says what the de
 
 ## Size
 
-- terms of ontology2 that are kept: 7719 (of 9199); left out: 331 deprecated, 1105 of vocabularies not encoded, 9 by decision
-- united names: 7390: 3759 classes, 2357 properties, 1243 values, 31 datatypes
-- names that several vocabularies share, now one term: 229
-- properties renamed `has_<name>` because a class, a value or a datatype has the name: 133
+- terms of ontology2 that are kept: 12441 (of 15501); left out: 331 deprecated, 2680 of vocabularies not encoded, 15 by decision
+- united names: 11941: 4958 classes, 2493 properties, 4456 values, 34 datatypes
+- names that several vocabularies share, now one term: 248
+- properties renamed `has_<name>` because a class, a value or a datatype has the name: 159
 
 ## Decisions that do not fit ontology2
 
@@ -19,6 +19,9 @@ None.
 - `dpv_processing` → `…_action`: 55 terms. DPV's Store, Use, Transfer: kinds of action on data
 - `odrl_action` → `…_action`: 72 terms. ODRL's play, use: kinds of action; classes, as DPV's and AS2's of the same names are
 - `brick_point` → `…_point`: 891 terms. Brick's points: a sensor point, a command point, an alarm point; a setpoint keeps its name
+- `qudt_quantity_kind` → `…`: 1240 terms. QUDT's quantity kinds (Temperature, Power): classes under quantity_kind
+- `brick_quantity` → `…`: 45 terms. Brick's quantities, each a narrower kind of one of QUDT's
+- `unit_…` → `…_unit`: 2945 terms. QUDT's units (M, DEG_C, KiloW-HR)
 - `odrl_left_operand` → `…_operand`: 34 terms. what a constraint compares: not the event or the language itself
 - `td_operation_type` → `…_operation`: 18 terms. WoT's form operations (readproperty, cancelaction)
 - `tag_…` → `…_tag`: 537 terms. Brick's tags (Air, Temperature, Sensor): marks a class carries, not the things themselves
@@ -37,17 +40,17 @@ None.
 
 | class | under | below it | what it is |
 |---|---|---:|---|
-| `thing` |  | 3760 | anything |
+| `thing` |  | 4959 | anything |
 | `agent` | thing | 249 | who can act and answer for it: a person, a group, an organization, software |
 | `place` | thing | 217 | where things are: a site, a building, a room, a region |
-| `physical_object` | thing | 404 | what is there and can be touched: a device, a product, a part of a building, a substance |
+| `physical_object` | thing | 380 | what is there and can be touched: a device, a product, a part of a building, a substance |
 | `occurrence` | thing | 301 | what happens or is done, in time: an action, an event, an observation |
 | `temporal_entity` | thing | 4 | time itself: an instant, an interval |
-| `information` | thing | 1220 | what is recorded or said about things: a document, a dataset, a message, an address, a data point |
-| `intangible` | thing | 1115 | what exists by convention or description: a role, a service, a rule, a purpose, a status, a quality, a value |
-| `feature_of_interest` | thing | 439 | aspect: whatever is observed or acted on |
-| `measurable` | thing | 136 | aspect: whatever has a measure (a quantity, a substance) |
-| `collection` | thing | 77 | aspect: whatever has members (a system of devices, a campus, a list) |
+| `information` | thing | 1149 | what is recorded or said about things: a document, a dataset, a message, an address, a data point |
+| `intangible` | thing | 2411 | what exists by convention or description: a role, a service, a rule, a purpose, a status, a quality, a value |
+| `feature_of_interest` | thing | 415 | aspect: whatever is observed or acted on |
+| `measurable` | thing | 1353 | aspect: whatever has a measure (a quantity, a substance) |
+| `collection` | thing | 75 | aspect: whatever has members (a system of devices, a campus, a list) |
 | `influence` | thing | 16 | aspect: a relation between things told as a thing of its own (PROV's qualified relations) |
 | `result` | thing | 1 | aspect: whatever came out of an observation, an actuation or a sampling |
 | `platform` | thing | 0 | aspect: whatever carries sensors and actuators |
@@ -95,27 +98,28 @@ Every pair of upper classes, and the classes that stand under both. A pair with 
 | `food` | 21 | 31 | 11 | recipes, menus, nutrition, places to eat |
 | `travel` | 38 | 106 | 0 | trips, reservations, tickets, lodging |
 | `commerce` | 152 | 199 | 0 | products, offers, orders, deliveries, payments |
-| `privacy` | 847 | 114 | 0 | purposes, processing, legal bases, data categories, consent, measures, risk |
+| `privacy` | 846 | 115 | 0 | purposes, processing, legal bases, data categories, consent, measures, risk |
 | `rights` | 30 | 35 | 40 | policies, permissions, prohibitions, duties, constraints |
-| `communication` | 43 | 49 | 13 | messages, notes, threads, annotations |
-| `sensing` | 158 | 46 | 4 | observations, actuations, measured properties, quantities, substances |
-| `devices` | 1303 | 146 | 555 | equipment, systems, sensors, actuators, data points, functions, commands, states |
-| `places` | 276 | 128 | 0 | sites, buildings, storeys, rooms, zones, regions, geometry |
+| `communication` | 44 | 48 | 13 | messages, notes, threads, annotations |
+| `quantities` | 1349 | 141 | 3213 | kinds of quantity, units, prefixes, systems of units, dimensions |
+| `sensing` | 114 | 46 | 1 | observations, actuations, measured properties, quantities, substances |
+| `devices` | 1203 | 144 | 555 | equipment, systems, sensors, actuators, data points, functions, commands, states |
+| `places` | 276 | 127 | 0 | sites, buildings, storeys, rooms, zones, regions, geometry |
 | `time` | 20 | 64 | 15 | instants, intervals, durations, calendars |
-| `agents` | 127 | 243 | 2 | people, groups, organizations, roles, membership, contact details |
-| `actions` | 282 | 125 | 0 | what is done and what happens, who did what |
-| `records` | 209 | 444 | 53 | documents, datasets, catalogs, creative works, media |
-| `core` | 151 | 476 | 430 | the top of the tree, collections, enumerations and structured values with no domain of their own, datatypes |
+| `agents` | 123 | 238 | 5 | people, groups, organizations, roles, membership, contact details |
+| `actions` | 282 | 124 | 0 | what is done and what happens, who did what |
+| `records` | 208 | 444 | 53 | documents, datasets, catalogs, creative works, media |
+| `core` | 150 | 480 | 430 | the top of the tree, collections, enumerations and structured values with no domain of their own, datatypes |
 
 - classes with no module: 0
 - classes whose nearest module roots disagree (the first in the list above takes them): 11
   - communication + actions: 3 (confirm_action, inform_action, rsvp_action)
   - commerce + sensing: 2 (dietary_supplement, drug)
-  - commerce + core: 1 (product_collection)
-  - privacy + agents: 1 (legal_agent)
+  - health + commerce: 1 (dentist)
   - travel + commerce: 1 (ski_resort)
   - commerce + actions: 1 (sell_action)
+  - privacy + agents: 1 (legal_agent)
+  - commerce + core: 1 (product_collection)
   - health + agents: 1 (hospital)
-  - health + commerce: 1 (dentist)
 - properties used on classes of several modules (in the module of the nearest class above them all): 239
-- properties that name no class they apply to (placed by their vocabulary's subject): 416
+- properties that name no class they apply to (placed by their vocabulary's subject): 552

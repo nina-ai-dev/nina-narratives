@@ -30,17 +30,17 @@ Semantic Sensor Network (SSN), https://www.w3.org/ns/ssn/, sha256 `184d861891911
 | a literal: skos:example | 6 |
 | a property chain | 4 |
 | documentation: dcterms:license | 2 |
-| a literal: vann:preferredNamespacePrefix | 1 |
-| a literal: dcterms:title | 1 |
-| a literal: dcterms:description | 1 |
-| documentation: dcterms:creator | 1 |
-| a literal: foaf:name | 1 |
-| a literal: dcterms:rights | 1 |
 | documentation: rdfs:seeAlso | 1 |
-| a literal: dcterms:created | 1 |
-| an unnamed individual | 1 |
-| a literal: owl:versionInfo | 1 |
 | a literal: vann:preferredNamespaceUri | 1 |
+| a literal: owl:versionInfo | 1 |
+| a literal: dcterms:description | 1 |
 | documentation: owl:imports | 1 |
+| a literal: dcterms:title | 1 |
+| a literal: foaf:name | 1 |
+| documentation: dcterms:creator | 1 |
+| a literal: vann:preferredNamespacePrefix | 1 |
+| an unnamed individual | 1 |
+| a literal: dcterms:rights | 1 |
+| a literal: dcterms:created | 1 |
 
 Terms of other encoded vocabularies it names: foaf (3), skos (4), sosa (144).

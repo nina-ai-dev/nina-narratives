@@ -1,0 +1,6 @@
+% ontology3/privacy: purposes, processing, legal bases, data categories, consent, measures, risk.
+% Its terms and what is stated of them are in facts.llp; the rules that read them are the logic member's, over
+% the four abstract types an instance completes (sim/world.llp: this module alone).
+% needs: logic rights quantities places agents actions records core
+catalog o3_privacy 1.
+types (class property value datatype).

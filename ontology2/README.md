@@ -28,8 +28,9 @@ implementation. It is experimental: no image includes it, and no rule of hers re
 | `schema` | schema.org (current, with pending) | 11,467 |
 | `saref` | ETSI SAREF Core 4.1.1 | 504 |
 | `brick` | Brick 1.5.0 | 23,130 |
+| `qudt`, `qk`, `unit`, `qkdv`, `prefix`, `sou` | QUDT 3.5.4: its schema, quantity kinds, units, dimension vectors, prefixes, systems of units (added for ontology3) | 942, 18,040, 23,787, 1,221, 104, 69 |
 
-45,354 facts over 9,199 terms. `sources.yaml` names each file: its address, its sha256 and its licence. The files
+89,517 facts over 15,501 terms. `sources.yaml` names each file: its address, its sha256 and its licence. The files
 themselves are not kept here: their licences differ, and the hash says exactly which file was read.
 Wikidata, which `align.yaml` also uses, is a knowledge base, not an ontology file: it is not here.
 
@@ -72,13 +73,13 @@ Each member's `REPORT.md` counts every statement that did not become a fact, by 
   class);
 - Brick's SHACL rules (about 6,100: how Brick infers a point's class from its tags) and its shapes. A SHACL rule
   is no class statement; an `ontology2/shacl` member would be its own work;
-- the vocabularies Brick imports (QUDT quantity kinds and units, BACnet, REC): their terms are atoms, dangling.
+- the vocabularies Brick imports and ontology2 does not encode (BACnet, REC): their terms are atoms, dangling.
 
 ## The check
 
     METISC=… METISPY=… ontology2/check.py
 
-1. each member compiles alone with `rdf/`, and all 18 together (metisc);
+1. each member compiles alone with `rdf/`, and all together (metisc);
 2. the rules read alike: on `fixture/` (invented terms, no circles), metispy's tabled SLD solver and the least model
    give every derived relation the same members, metisc's grounding of the flaws agrees, and every flaw fires;
 3. the flaws of each member and of all together, and one bad row for each in a real vocabulary;
@@ -88,7 +89,7 @@ Each member's `REPORT.md` counts every statement that did not become a fact, by 
 The findings are kept in `FINDINGS.golden`: a change of a vocabulary or of the rules that changes them fails the
 check until a person reads them and runs `check.py --update`.
 
-**Why a least model** (`model.py`): metisc grounds a rule by enumerating each variable over its type, and 9,199
+**Why a least model** (`model.py`): metisc grounds a rule by enumerating each variable over its type, and 15,501
 terms make a three-place relation 7.8 × 10¹¹ candidates. metispy's top-down solver falls back to plain SLD where a
 call meets itself, and real vocabularies are full of circles: every `owl:equivalentClass` is one. The least model of
 the same rules (`model.py` reads `rdf/rdf.llp` as written and holds no rule of its own) is what the standards mean
@@ -108,7 +109,7 @@ No statements that cannot all hold, in any vocabulary alone or all together. Wha
   each is deprecated and what replaces it, never what it is), DCAT 6 (`dcat:next`, `dcat:inCatalog`, …: named only as
   the `owl:inverseOf` of a declared property, with no type of their own, which OWL 2 DL asks for), schema.org 18
   (pages under `schema.org/docs/`, named as contributors).
-- Dangling into vocabularies not encoded: xsd datatypes, Dublin Core, QUDT, GeoSPARQL, … (allowed: section 4 lists
+- Dangling into vocabularies not encoded: xsd datatypes, Dublin Core, GeoSPARQL, … (allowed: section 4 lists
   them by member).
 
 ## Regenerating
