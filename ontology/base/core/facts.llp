@@ -1,0 +1,1722 @@
+% ontology/base/core: the top of the tree, collections, enumerations and structured values with no domain of their own, datatypes. Each term it declares, and what is stated of it.
+catalog o3_core_facts 1.
+
+% ── classes, each under its parent ──
+class(thing).
+class(asset_collection). sub_class(asset_collection, thing).
+class(entity). disjoint(entity, instantaneous_event). sub_class(entity, thing).
+class(collection). disjoint(collection, concept_scheme). sub_class(collection, entity). sub_class(collection, object).
+class(apartment). sub_class(apartment, accommodation). sub_class(apartment, collection).
+class(automation_collection). sub_class(automation_collection, collection).
+class(campus). sub_class(campus, collection).
+class(collection_page). sub_class(collection_page, collection).
+class(ordered_collection_page). sub_class(ordered_collection_page, collection_page).
+  sub_class(ordered_collection_page, ordered_collection).
+class(electric_vehicle_charging_hub). sub_class(electric_vehicle_charging_hub, collection).
+class(empty_collection). sub_class(empty_collection, collection).
+class(equipment_collection). sub_class(equipment_collection, collection).
+class(furniture_collection). sub_class(furniture_collection, collection).
+class(item_list). sub_class(item_list, collection).
+class(breadcrumb_list). sub_class(breadcrumb_list, item_list).
+class(offer_catalog). sub_class(offer_catalog, item_list).
+class(ordered_collection). sub_class(ordered_collection, collection).
+class(point_collection). sub_class(point_collection, collection).
+class(portfolio). sub_class(portfolio, collection).
+class(premises). sub_class(premises, collection).
+class(pv_array). sub_class(pv_array, collection).
+class(real_estate). sub_class(real_estate, collection).
+class(series). sub_class(series, collection).
+class(intangible). sub_class(intangible, thing).
+class(action_access_specification). sub_class(action_access_specification, intangible).
+class(alignment_object). sub_class(alignment_object, intangible).
+class(bed_details). sub_class(bed_details, intangible).
+class(broadcast_channel). sub_class(broadcast_channel, intangible).
+class(radio_channel). sub_class(radio_channel, broadcast_channel).
+class(am_radio_channel). sub_class(am_radio_channel, radio_channel).
+class(fm_radio_channel). sub_class(fm_radio_channel, radio_channel).
+class(television_channel). sub_class(television_channel, broadcast_channel).
+class(broadcast_frequency_specification). sub_class(broadcast_frequency_specification, intangible).
+class(computer_language). sub_class(computer_language, intangible).
+class(constraint_node). sub_class(constraint_node, intangible).
+class(statistical_variable). sub_class(statistical_variable, constraint_node).
+class(data_feed_item). sub_class(data_feed_item, intangible).
+class(defined_term). sub_class(defined_term, intangible).
+class(category_code). sub_class(category_code, defined_term).
+class(digital_document_permission). sub_class(digital_document_permission, intangible).
+class(educational_occupational_program). sub_class(educational_occupational_program, intangible).
+class(work_based_program). sub_class(work_based_program, educational_occupational_program).
+class(energy_consumption_details). sub_class(energy_consumption_details, intangible).
+class(entry_point). sub_class(entry_point, intangible).
+class(enumeration). card(enumeration, abbreviation, max_1). card(enumeration, default, max_1).
+  card(enumeration, element, min_1). only(enumeration, default, enumerated_value).
+  only(enumeration, element, enumerated_value). only_data(enumeration, abbreviation, string).
+  sub_class(enumeration, intangible).
+class(adult_oriented_enumeration). sub_class(adult_oriented_enumeration, enumeration).
+class(boarding_policy_type). sub_class(boarding_policy_type, enumeration).
+class(book_format_type). sub_class(book_format_type, enumeration).
+class(business_entity_type). sub_class(business_entity_type, enumeration).
+class(business_function). sub_class(business_function, enumeration).
+class(car_usage_type). sub_class(car_usage_type, enumeration).
+class(certification_status_enumeration). sub_class(certification_status_enumeration, enumeration).
+class(contact_point_option). sub_class(contact_point_option, enumeration).
+class(delivery_method). sub_class(delivery_method, enumeration).
+class(digital_document_permission_type). sub_class(digital_document_permission_type, enumeration).
+class(digital_platform_enumeration). sub_class(digital_platform_enumeration, enumeration).
+class(energy_efficiency_enumeration). sub_class(energy_efficiency_enumeration, enumeration).
+class(energy_star_energy_efficiency_enumeration).
+  sub_class(energy_star_energy_efficiency_enumeration, energy_efficiency_enumeration).
+class(eu_energy_efficiency_enumeration). sub_class(eu_energy_efficiency_enumeration, energy_efficiency_enumeration).
+class(event_attendance_mode_enumeration). sub_class(event_attendance_mode_enumeration, enumeration).
+class(fulfillment_type_enumeration). sub_class(fulfillment_type_enumeration, enumeration).
+class(game_availability_enumeration). sub_class(game_availability_enumeration, enumeration).
+class(game_play_mode). sub_class(game_play_mode, enumeration).
+class(government_benefits_type). sub_class(government_benefits_type, enumeration).
+class(health_aspect_enumeration). sub_class(health_aspect_enumeration, enumeration).
+class(incentive_qualified_expense_type). sub_class(incentive_qualified_expense_type, enumeration).
+class(incentive_status). sub_class(incentive_status, enumeration).
+class(incentive_type). sub_class(incentive_type, enumeration).
+class(item_availability). sub_class(item_availability, enumeration).
+class(item_list_order_type). sub_class(item_list_order_type, enumeration).
+class(legal_value_level). sub_class(legal_value_level, enumeration).
+class(map_category_type). sub_class(map_category_type, enumeration).
+class(measurement_method_enum). sub_class(measurement_method_enum, enumeration).
+class(measurement_type_enumeration). sub_class(measurement_type_enumeration, enumeration).
+class(body_measurement_type_enumeration). sub_class(body_measurement_type_enumeration, measurement_type_enumeration).
+class(wearable_measurement_type_enumeration).
+  sub_class(wearable_measurement_type_enumeration, measurement_type_enumeration).
+class(media_enumeration). sub_class(media_enumeration, enumeration).
+class(iptc_digital_source_enumeration). sub_class(iptc_digital_source_enumeration, media_enumeration).
+class(media_manipulation_rating_enumeration). sub_class(media_manipulation_rating_enumeration, enumeration).
+class(merchant_return_enumeration). sub_class(merchant_return_enumeration, enumeration).
+class(music_album_production_type). sub_class(music_album_production_type, enumeration).
+class(music_album_release_type). sub_class(music_album_release_type, enumeration).
+class(music_release_format_type). sub_class(music_release_format_type, enumeration).
+class(nonprofit_type). sub_class(nonprofit_type, enumeration).
+class(de_nonprofit_type). sub_class(de_nonprofit_type, nonprofit_type).
+class(it_nonprofit_type). sub_class(it_nonprofit_type, nonprofit_type).
+class(nl_nonprofit_type). sub_class(nl_nonprofit_type, nonprofit_type).
+class(uk_nonprofit_type). sub_class(uk_nonprofit_type, nonprofit_type).
+class(us_nonprofit_type). sub_class(us_nonprofit_type, nonprofit_type).
+class(offer_item_condition). sub_class(offer_item_condition, enumeration).
+class(payment_method_type). sub_class(payment_method_type, enumeration).
+class(physical_activity_category). sub_class(physical_activity_category, enumeration).
+class(price_component_type_enumeration). sub_class(price_component_type_enumeration, enumeration).
+class(price_type_enumeration). sub_class(price_type_enumeration, enumeration).
+class(product_return_enumeration). kinds_hold(superseded_by, product_return_enumeration, merchant_return_enumeration).
+  sub_class(product_return_enumeration, enumeration).
+class(purchase_type). sub_class(purchase_type, enumeration).
+class(qualitative_value). sub_class(qualitative_value, enumeration).
+class(bed_type). sub_class(bed_type, qualitative_value).
+class(drive_wheel_configuration_value). sub_class(drive_wheel_configuration_value, qualitative_value).
+class(size_specification). sub_class(size_specification, qualitative_value).
+class(steering_position_value). sub_class(steering_position_value, qualitative_value).
+class(refund_type_enumeration). sub_class(refund_type_enumeration, enumeration).
+class(return_fees_enumeration). sub_class(return_fees_enumeration, enumeration).
+class(return_label_source_enumeration). sub_class(return_label_source_enumeration, enumeration).
+class(return_method_enumeration). sub_class(return_method_enumeration, enumeration).
+class(rsvp_response_type). sub_class(rsvp_response_type, enumeration).
+class(size_group_enumeration). sub_class(size_group_enumeration, enumeration).
+class(wearable_size_group_enumeration). sub_class(wearable_size_group_enumeration, size_group_enumeration).
+class(size_system_enumeration). sub_class(size_system_enumeration, enumeration).
+class(wearable_size_system_enumeration). sub_class(wearable_size_system_enumeration, size_system_enumeration).
+class(specialty). sub_class(specialty, enumeration).
+class(status_enumeration). sub_class(status_enumeration, enumeration).
+class(action_status_type). sub_class(action_status_type, status_enumeration).
+class(event_status_type). sub_class(event_status_type, status_enumeration).
+class(game_server_status). sub_class(game_server_status, status_enumeration).
+class(legal_force_status). sub_class(legal_force_status, status_enumeration).
+class(order_status). sub_class(order_status, status_enumeration).
+class(payment_status_type). sub_class(payment_status_type, status_enumeration).
+class(reservation_status_type). sub_class(reservation_status_type, status_enumeration).
+class(tier_benefit_enumeration). sub_class(tier_benefit_enumeration, enumeration).
+class(warranty_scope). sub_class(warranty_scope, enumeration).
+class(financial_incentive). sub_class(financial_incentive, intangible).
+class(game_server). sub_class(game_server, intangible).
+class(geospatial_geometry). sub_class(geospatial_geometry, intangible).
+class(grant). sub_class(grant, intangible).
+class(monetary_grant). sub_class(monetary_grant, grant).
+class(health_plan_cost_sharing_specification). sub_class(health_plan_cost_sharing_specification, intangible).
+class(health_plan_formulary). sub_class(health_plan_formulary, intangible).
+class(health_plan_network). sub_class(health_plan_network, intangible).
+class(job_posting). sub_class(job_posting, intangible).
+class(language). sub_class(language, intangible).
+class(media_subscription). sub_class(media_subscription, intangible).
+class(member_program). sub_class(member_program, intangible).
+class(member_program_tier). sub_class(member_program_tier, intangible).
+class(merchant_return_policy_seasonal_override). sub_class(merchant_return_policy_seasonal_override, intangible).
+class(occupational_experience_requirements). sub_class(occupational_experience_requirements, intangible).
+class(permit). sub_class(permit, intangible).
+class(government_permit). sub_class(government_permit, permit).
+class(product_return_policy). sub_class(product_return_policy, intangible).
+class(program_membership). sub_class(program_membership, intangible).
+class(property_value_specification). sub_class(property_value_specification, intangible).
+class(rating). sub_class(rating, intangible).
+class(aggregate_rating). sub_class(aggregate_rating, rating).
+class(employer_aggregate_rating). sub_class(employer_aggregate_rating, aggregate_rating).
+class(endorsement_rating). sub_class(endorsement_rating, rating).
+class(service_channel). sub_class(service_channel, intangible).
+class(speakable_specification). sub_class(speakable_specification, intangible).
+class(statistical_population). sub_class(statistical_population, intangible).
+class(text_direction). sub_class(text_direction, intangible).
+class(virtual_location). sub_class(virtual_location, intangible).
+class(object). sub_class(object, thing).
+class(physical_object). disjoint(physical_object, information). disjoint(physical_object, intangible).
+  disjoint(physical_object, occurrence). disjoint(physical_object, temporal_entity).
+  sub_class(physical_object, thing).
+class(asset). sub_class(asset, physical_object).
+
+% ── properties ──
+property(about). domain_includes(about, certification). domain_includes(about, creative_work).
+  domain_includes(about, defined_term). domain_includes(about, defined_term_set). domain_includes(about, event).
+  range_includes(about, thing).
+property(accepted_payment_method). domain_includes(accepted_payment_method, organization).
+  range_data_includes(accepted_payment_method, text).
+property(action_application). domain_includes(action_application, entry_point).
+  range_includes(action_application, software_application).
+property(action_platform). domain_includes(action_platform, entry_point). range_data_includes(action_platform, text).
+  range_data_includes(action_platform, url). range_includes(action_platform, digital_platform_enumeration).
+property(active_ingredient). domain_includes(active_ingredient, substance).
+  range_data_includes(active_ingredient, text).
+property(additional_property). domain_includes(additional_property, place).
+  domain_includes(additional_property, qualitative_value). domain_includes(additional_property, quantitative_value).
+  range_includes(additional_property, property_value).
+property(additional_type). domain_includes(additional_type, thing). range_data_includes(additional_type, text).
+  range_data_includes(additional_type, url).
+property(address_country). domain_includes(address_country, address).
+  domain_includes(address_country, defined_region). domain_includes(address_country, geo_coordinates).
+  domain_includes(address_country, geo_shape). range_data_includes(address_country, text).
+  range_includes(address_country, country).
+property(address_region). datatype_property(address_region). domain_includes(address_region, address).
+  domain_includes(address_region, defined_region). range_data_includes(address_region, string).
+  range_data_includes(address_region, text). range_includes(address_region, administrative_area).
+property(aggregate_element). domain_includes(aggregate_element, item_list). range_includes(aggregate_element, thing).
+property(alignment_type). domain_includes(alignment_type, alignment_object).
+  range_data_includes(alignment_type, text).
+property(alt_label). annotation_property(alt_label).
+property(alternate_name). domain_includes(alternate_name, thing). range_data_includes(alternate_name, text).
+property(alternate_of). domain(alternate_of, entity). object_property(alternate_of). range(alternate_of, entity).
+property(amenity_feature). domain_includes(amenity_feature, accommodation).
+  domain_includes(amenity_feature, floor_plan). domain_includes(amenity_feature, place).
+  range_includes(amenity_feature, location_feature_specification).
+property(amount). domain_includes(amount, dated_money_specification). domain_includes(amount, monetary_grant).
+  domain_includes(amount, money_transfer). range_data_includes(amount, number).
+property(applicant_location_requirements). domain_includes(applicant_location_requirements, job_posting).
+  range_includes(applicant_location_requirements, administrative_area).
+property(application_contact). domain_includes(application_contact, job_posting).
+  range_includes(application_contact, contact_point).
+property(application_deadline). domain_includes(application_deadline, educational_occupational_program).
+  range_data_includes(application_deadline, date). range_data_includes(application_deadline, text).
+property(application_start_date). domain_includes(application_start_date, educational_occupational_program).
+  range_data_includes(application_start_date, date).
+property(area_served). domain_includes(area_served, contact_point). domain_includes(area_served, financial_incentive).
+  domain_includes(area_served, organization). range_data_includes(area_served, text).
+  range_includes(area_served, administrative_area). range_includes(area_served, geo_shape).
+  range_includes(area_served, place).
+property(assesses). domain_includes(assesses, creative_work). domain_includes(assesses, education_event).
+  domain_includes(assesses, learning_resource). range_data_includes(assesses, text).
+  range_includes(assesses, defined_term).
+property(at_location). domain_union(at_location, action). domain_union(at_location, agent).
+  domain_union(at_location, entity). domain_union(at_location, instantaneous_event). object_property(at_location).
+  range(at_location, place).
+property(attachment). domain(attachment, object). object_property(attachment). range_union(attachment, object).
+property(attributed_to). domain_union(attributed_to, object). object_property(attributed_to).
+  range_union(attributed_to, object).
+property(authenticator). domain_includes(authenticator, media_subscription).
+  range_includes(authenticator, organization).
+property(author). domain_includes(author, creative_work). domain_includes(author, rating).
+  range_includes(author, organization). range_includes(author, person).
+property(authorized_representative). domain_includes(authorized_representative, organization).
+  range_includes(authorized_representative, organization). range_includes(authorized_representative, person).
+property(availability_ends). domain_includes(availability_ends, action_access_specification).
+  range_data_includes(availability_ends, date). range_data_includes(availability_ends, date_time).
+  range_data_includes(availability_ends, time_of_day).
+property(availability_starts). domain_includes(availability_starts, action_access_specification).
+  range_data_includes(availability_starts, date). range_data_includes(availability_starts, date_time).
+  range_data_includes(availability_starts, time_of_day).
+property(available_language). domain_includes(available_language, contact_point).
+  domain_includes(available_language, course). domain_includes(available_language, service_channel).
+  range_data_includes(available_language, text). range_includes(available_language, language).
+property(award). domain_includes(award, creative_work). domain_includes(award, organization).
+  domain_includes(award, person). range_data_includes(award, text).
+property(awards). domain_includes(awards, creative_work). domain_includes(awards, organization).
+  domain_includes(awards, person). range_data_includes(awards, text).
+property(base_salary). domain_includes(base_salary, employee_role). domain_includes(base_salary, job_posting).
+  range_data_includes(base_salary, number).
+property(bcc). domain(bcc, object). object_property(bcc). range_union(bcc, object).
+property(benefits). domain_includes(benefits, job_posting). range_data_includes(benefits, text).
+property(best_rating). domain_includes(best_rating, rating). range_data_includes(best_rating, number).
+  range_data_includes(best_rating, text).
+property(broad_match). inverse(broad_match, narrow_match). object_property(broad_match).
+  sub_property(broad_match, broader). sub_property(broad_match, mapping_relation).
+property(broadcast_channel_id). domain_includes(broadcast_channel_id, broadcast_channel).
+  range_data_includes(broadcast_channel_id, text).
+property(broadcast_frequency). domain_includes(broadcast_frequency, broadcast_channel).
+  range_data_includes(broadcast_frequency, text).
+  range_includes(broadcast_frequency, broadcast_frequency_specification).
+property(broadcast_frequency_value). domain_includes(broadcast_frequency_value, broadcast_frequency_specification).
+  range_data_includes(broadcast_frequency_value, number).
+  range_includes(broadcast_frequency_value, quantitative_value).
+property(broadcast_service_tier). domain_includes(broadcast_service_tier, broadcast_channel).
+  range_data_includes(broadcast_service_tier, text).
+property(broadcast_signal_modulation).
+  domain_includes(broadcast_signal_modulation, broadcast_frequency_specification).
+  range_data_includes(broadcast_signal_modulation, text).
+  range_includes(broadcast_signal_modulation, qualitative_value).
+property(broadcast_sub_channel). domain_includes(broadcast_sub_channel, broadcast_frequency_specification).
+  range_data_includes(broadcast_sub_channel, text).
+property(broader). annotation_property(broader). inverse(broader, narrower). object_property(broader).
+  range(broader, quantity_kind). range(broader, unit). sub_property(broader, broader_transitive).
+property(broader_transitive). inverse(broader_transitive, narrower_transitive). object_property(broader_transitive).
+  sub_property(broader_transitive, semantic_relation). transitive(broader_transitive).
+property(broker). range_includes(broker, organization). range_includes(broker, person).
+property(bto). domain(bto, object). object_property(bto). range_union(bto, object).
+property(call_sign). domain_includes(call_sign, person). range_data_includes(call_sign, text).
+  sub_property(call_sign, identifier).
+property(carrier). range_includes(carrier, organization).
+property(cast_actor). domain_includes(cast_actor, clip). domain_includes(cast_actor, creative_work_season).
+  domain_includes(cast_actor, episode). domain_includes(cast_actor, event). domain_includes(cast_actor, movie).
+  domain_includes(cast_actor, movie_series). domain_includes(cast_actor, podcast_series).
+  domain_includes(cast_actor, radio_series). domain_includes(cast_actor, tv_series).
+  domain_includes(cast_actor, video). domain_includes(cast_actor, video_game).
+  domain_includes(cast_actor, video_game_series). range_includes(cast_actor, performing_group).
+  range_includes(cast_actor, person).
+property(category). datatype_property(category). domain_includes(category, action_access_specification).
+  domain_includes(category, guide). domain_includes(category, recommendation_review).
+  domain_includes(category, special_announcement). range_data_includes(category, string).
+  range_data_includes(category, text). range_data_includes(category, url). range_includes(category, category_code).
+  range_includes(category, physical_activity_category). range_includes(category, thing).
+property(cc). domain(cc, object). object_property(cc). range_union(cc, object).
+property(change_note). annotation_property(change_note). sub_property(change_note, note_text).
+property(close_match). object_property(close_match). sub_property(close_match, mapping_relation).
+  symmetric(close_match).
+property(code_value). domain_includes(code_value, category_code). range_data_includes(code_value, text).
+  sub_property(code_value, term_code).
+property(collection_member). annotation_property(collection_member). domain(collection_member, collection).
+  object_property(collection_member). range_union(collection_member, collection).
+property(collection_size). domain_includes(collection_size, collection).
+  range_data_includes(collection_size, integer).
+property(composer). domain_includes(composer, event). domain_includes(composer, music_composition).
+  range_includes(composer, organization). range_includes(composer, person).
+property(constraint_property). domain_includes(constraint_property, constraint_node).
+  range_data_includes(constraint_property, url).
+property(consumes). domain_union(consumes, feature_of_interest). inverse(consumes, is_consumed_by).
+  object_property(consumes). range(consumes, commodity).
+property(content). datatype_property(content). domain(content, object). range_data_union(content, lang_string).
+  range_data_union(content, string).
+property(content_type). domain_includes(content_type, entry_point). range_data_includes(content_type, text).
+property(contributor). domain_includes(contributor, creative_work). domain_includes(contributor, event).
+  range_includes(contributor, organization). range_includes(contributor, person).
+property(controls). asymmetric(controls). domain_includes(controls, actuation). irreflexive(controls).
+  object_property(controls). sub_property(controls, targets).
+property(country_of_origin). domain_includes(country_of_origin, creative_work).
+  domain_includes(country_of_origin, movie). domain_includes(country_of_origin, tv_episode).
+  domain_includes(country_of_origin, tv_season). domain_includes(country_of_origin, tv_series).
+  range_includes(country_of_origin, country).
+property(creator). domain_includes(creator, creative_work). domain_includes(creator, user_comments).
+  range_includes(creator, organization). range_includes(creator, person).
+property(current). domain(current, collection). functional(current). object_property(current).
+  range_union(current, collection_page).
+property(date_created). domain_includes(date_created, creative_work). domain_includes(date_created, data_feed_item).
+  range_data_includes(date_created, date). range_data_includes(date_created, date_time).
+property(date_deleted). domain_includes(date_deleted, data_feed_item). range_data_includes(date_deleted, date).
+  range_data_includes(date_deleted, date_time).
+property(date_modified). domain_includes(date_modified, creative_work).
+  domain_includes(date_modified, data_feed_item). range_data_includes(date_modified, date).
+  range_data_includes(date_modified, date_time).
+property(date_posted). domain_includes(date_posted, cdcpmd_record). domain_includes(date_posted, job_posting).
+  domain_includes(date_posted, real_estate_listing). domain_includes(date_posted, special_announcement).
+  range_data_includes(date_posted, date). range_data_includes(date_posted, date_time).
+property(default_value). domain_includes(default_value, property_value_specification).
+  range_data_includes(default_value, text). range_includes(default_value, thing).
+property(definition). annotation_property(definition). sub_property(definition, note_text).
+property(deprecated_in_version). asymmetric(deprecated_in_version). datatype_property(deprecated_in_version).
+  functional(deprecated_in_version). irreflexive(deprecated_in_version).
+  range_data_includes(deprecated_in_version, string).
+property(description). datatype_property(description). domain_includes(description, thing).
+  range_data_includes(description, text). range_includes(description, text_object).
+property(direct_apply). domain_includes(direct_apply, job_posting). range_data_includes(direct_apply, boolean).
+property(director). domain_includes(director, clip). domain_includes(director, creative_work_season).
+  domain_includes(director, episode). domain_includes(director, event). domain_includes(director, movie).
+  domain_includes(director, movie_series). domain_includes(director, radio_series).
+  domain_includes(director, tv_series). domain_includes(director, video). domain_includes(director, video_game).
+  domain_includes(director, video_game_series). range_includes(director, person).
+property(disambiguating_description). domain_includes(disambiguating_description, thing).
+  range_data_includes(disambiguating_description, text). sub_property(disambiguating_description, description).
+property(display_location). domain_includes(display_location, creative_work). range_includes(display_location, place).
+property(domain_includes). annotation_property(domain_includes).
+property(drug_unit). range_data_includes(drug_unit, text).
+property(editorial_note). annotation_property(editorial_note). sub_property(editorial_note, note_text).
+property(edu_question_type). domain_includes(edu_question_type, solve_math_action).
+  range_data_includes(edu_question_type, text).
+property(education_requirements). domain_includes(education_requirements, job_posting).
+  domain_includes(education_requirements, occupation). range_data_includes(education_requirements, text).
+  range_includes(education_requirements, educational_occupational_credential).
+property(educational_credential_awarded). domain_includes(educational_credential_awarded, course).
+  domain_includes(educational_credential_awarded, educational_occupational_program).
+  range_data_includes(educational_credential_awarded, text). range_data_includes(educational_credential_awarded, url).
+  range_includes(educational_credential_awarded, educational_occupational_credential).
+property(educational_framework). domain_includes(educational_framework, alignment_object).
+  range_data_includes(educational_framework, text).
+property(educational_level). domain_includes(educational_level, creative_work).
+  domain_includes(educational_level, education_event).
+  domain_includes(educational_level, educational_occupational_credential).
+  domain_includes(educational_level, learning_resource). range_data_includes(educational_level, text).
+  range_data_includes(educational_level, url). range_includes(educational_level, defined_term).
+property(educational_program_mode). domain_includes(educational_program_mode, educational_occupational_program).
+  range_data_includes(educational_program_mode, text). range_data_includes(educational_program_mode, url).
+property(eligibility_to_work_requirement). domain_includes(eligibility_to_work_requirement, job_posting).
+  range_data_includes(eligibility_to_work_requirement, text).
+property(eligible_region). domain_includes(eligible_region, action_access_specification).
+  range_data_includes(eligible_region, text). range_includes(eligible_region, geo_shape).
+  range_includes(eligible_region, place). sub_property(eligible_region, area_served).
+property(eligible_with_supplier). domain_includes(eligible_with_supplier, financial_incentive).
+  range_includes(eligible_with_supplier, organization).
+property(employer_overview). domain_includes(employer_overview, job_posting).
+  range_data_includes(employer_overview, text).
+property(employment_type). domain_includes(employment_type, job_posting). range_data_includes(employment_type, text).
+property(employment_unit). domain_includes(employment_unit, job_posting).
+  range_includes(employment_unit, organization).
+property(encoding_type). domain_includes(encoding_type, entry_point). range_data_includes(encoding_type, text).
+property(end_date). datatype_property(end_date). domain_includes(end_date, creative_work_season).
+  domain_includes(end_date, creative_work_series). domain_includes(end_date, dated_money_specification).
+  domain_includes(end_date, educational_occupational_program). domain_includes(end_date, event).
+  domain_includes(end_date, merchant_return_policy_seasonal_override). domain_includes(end_date, role).
+  domain_includes(end_date, schedule). range_data_includes(end_date, date). range_data_includes(end_date, date_time).
+property(end_time). datatype_property(end_time). domain_includes(end_time, action).
+  domain_includes(end_time, interaction_counter). domain_includes(end_time, media_object).
+  domain_includes(end_time, object). domain_includes(end_time, schedule). functional(end_time).
+  range_data_includes(end_time, date_time). range_data_includes(end_time, time_of_day).
+property(energy_efficiency_scale_max). domain_includes(energy_efficiency_scale_max, energy_consumption_details).
+  range_includes(energy_efficiency_scale_max, eu_energy_efficiency_enumeration).
+property(energy_efficiency_scale_min). domain_includes(energy_efficiency_scale_min, energy_consumption_details).
+  range_includes(energy_efficiency_scale_min, eu_energy_efficiency_enumeration).
+property(equal). domain_includes(equal, qualitative_value). range_includes(equal, qualitative_value).
+property(estimated_salary). domain_includes(estimated_salary, job_posting).
+  domain_includes(estimated_salary, occupation). range_data_includes(estimated_salary, number).
+  range_includes(estimated_salary, monetary_amount_distribution).
+property(events). domain_includes(events, organization). domain_includes(events, place).
+  range_includes(events, event).
+property(exact_match). object_property(exact_match). sub_property(exact_match, close_match). symmetric(exact_match).
+  transitive(exact_match).
+property(example). annotation_property(example). sub_property(example, note_text).
+property(exercise_type). domain_includes(exercise_type, exercise_action). range_data_includes(exercise_type, text).
+property(expects_acceptance_of). domain_includes(expects_acceptance_of, action_access_specification).
+  domain_includes(expects_acceptance_of, consume_action). domain_includes(expects_acceptance_of, media_subscription).
+property(experience_in_place_of_education). domain_includes(experience_in_place_of_education, job_posting).
+  range_data_includes(experience_in_place_of_education, boolean).
+property(experience_requirements). domain_includes(experience_requirements, job_posting).
+  domain_includes(experience_requirements, occupation). range_data_includes(experience_requirements, text).
+  range_includes(experience_requirements, occupational_experience_requirements).
+property(fax_number). domain_includes(fax_number, contact_point). domain_includes(fax_number, organization).
+  domain_includes(fax_number, person). domain_includes(fax_number, place). range_data_includes(fax_number, text).
+property(financial_aid_eligible). domain_includes(financial_aid_eligible, course).
+  domain_includes(financial_aid_eligible, educational_occupational_program).
+  range_data_includes(financial_aid_eligible, text). range_includes(financial_aid_eligible, defined_term).
+property(first). domain_includes(first, collection). functional(first). object_property(first).
+  range_includes(first, collection_page).
+property(floor_level). domain_includes(floor_level, accommodation). domain_includes(floor_level, residence).
+  range_data_includes(floor_level, text).
+property(fuel_type). domain_includes(fuel_type, engine_specification). range_data_includes(fuel_type, text).
+  range_data_includes(fuel_type, url). range_includes(fuel_type, qualitative_value).
+property(funded_item). domain_includes(funded_item, grant). range_includes(funded_item, creative_work).
+  range_includes(funded_item, event). range_includes(funded_item, organization). range_includes(funded_item, person).
+property(funder). domain_includes(funder, creative_work). domain_includes(funder, event).
+  domain_includes(funder, grant). domain_includes(funder, monetary_grant). domain_includes(funder, organization).
+  domain_includes(funder, person). range_includes(funder, organization). range_includes(funder, person).
+  sub_property(funder, sponsor).
+property(funding). domain_includes(funding, creative_work). domain_includes(funding, event).
+  domain_includes(funding, organization). domain_includes(funding, person). range_includes(funding, grant).
+property(generated_at_time). datatype_property(generated_at_time). domain(generated_at_time, entity).
+  range_data(generated_at_time, date_time).
+property(generator). domain(generator, object). object_property(generator). range_union(generator, object).
+property(genre). domain_includes(genre, broadcast_channel). domain_includes(genre, creative_work).
+  domain_includes(genre, music_group). range_data_includes(genre, text). range_data_includes(genre, url).
+  range_includes(genre, defined_term).
+property(geo_contains). domain_includes(geo_contains, geospatial_geometry). domain_includes(geo_contains, place).
+  range_includes(geo_contains, geospatial_geometry). range_includes(geo_contains, place).
+property(geo_covered_by). domain_includes(geo_covered_by, geospatial_geometry).
+  domain_includes(geo_covered_by, place). range_includes(geo_covered_by, geospatial_geometry).
+  range_includes(geo_covered_by, place).
+property(geo_covers). domain_includes(geo_covers, geospatial_geometry). domain_includes(geo_covers, place).
+  range_includes(geo_covers, geospatial_geometry). range_includes(geo_covers, place).
+property(geo_crosses). domain_includes(geo_crosses, geospatial_geometry). domain_includes(geo_crosses, place).
+  range_includes(geo_crosses, geospatial_geometry). range_includes(geo_crosses, place).
+property(geo_disjoint). domain_includes(geo_disjoint, geospatial_geometry). domain_includes(geo_disjoint, place).
+  range_includes(geo_disjoint, geospatial_geometry). range_includes(geo_disjoint, place).
+property(geo_equals). domain_includes(geo_equals, geospatial_geometry). domain_includes(geo_equals, place).
+  range_includes(geo_equals, geospatial_geometry). range_includes(geo_equals, place).
+property(geo_intersects). domain_includes(geo_intersects, geospatial_geometry).
+  domain_includes(geo_intersects, place). range_includes(geo_intersects, geospatial_geometry).
+  range_includes(geo_intersects, place).
+property(geo_overlaps). domain_includes(geo_overlaps, geospatial_geometry). domain_includes(geo_overlaps, place).
+  range_includes(geo_overlaps, geospatial_geometry). range_includes(geo_overlaps, place).
+property(geo_touches). domain_includes(geo_touches, geospatial_geometry). domain_includes(geo_touches, place).
+  range_includes(geo_touches, geospatial_geometry). range_includes(geo_touches, place).
+property(geo_within). domain_includes(geo_within, geospatial_geometry). domain_includes(geo_within, place).
+  range_includes(geo_within, geospatial_geometry). range_includes(geo_within, place).
+property(global_location_number). domain_includes(global_location_number, organization).
+  domain_includes(global_location_number, person). domain_includes(global_location_number, place).
+  range_data_includes(global_location_number, text). sub_property(global_location_number, identifier).
+property(grantee). domain_includes(grantee, digital_document_permission). range_includes(grantee, audience).
+  range_includes(grantee, contact_point). range_includes(grantee, organization). range_includes(grantee, person).
+property(greater). domain_includes(greater, qualitative_value). range_includes(greater, qualitative_value).
+property(greater_or_equal). domain_includes(greater_or_equal, qualitative_value).
+  range_includes(greater_or_equal, qualitative_value).
+property(had_member). domain(had_member, collection). object_property(had_member). range(had_member, entity).
+  sub_property(had_member, was_influenced_by).
+property(had_primary_source). domain(had_primary_source, entity). object_property(had_primary_source).
+  range(had_primary_source, entity). sub_property(had_primary_source, was_derived_from).
+property(had_role). domain_union(had_role, association). domain_union(had_role, attribution).
+  domain_union(had_role, influence). domain_union(had_role, instantaneous_event).
+  domain_union(had_role, relationship). object_property(had_role). range(had_role, role).
+property(has_address). asymmetric(has_address). domain_includes(has_address, agent).
+  domain_includes(has_address, geo_coordinates). domain_includes(has_address, geo_shape).
+  domain_includes(has_address, organization). domain_includes(has_address, person).
+  domain_includes(has_address, place). irreflexive(has_address). object_property(has_address).
+  range_data_includes(has_address, text). range_includes(has_address, address).
+property(has_aggregate_rating). domain_includes(has_aggregate_rating, creative_work).
+  domain_includes(has_aggregate_rating, event). domain_includes(has_aggregate_rating, organization).
+  domain_includes(has_aggregate_rating, place). range_includes(has_aggregate_rating, aggregate_rating).
+property(has_application). domain_includes(has_application, entry_point).
+  range_includes(has_application, software_application).
+property(has_audience). domain_includes(has_audience, creative_work). domain_includes(has_audience, event).
+  domain_includes(has_audience, object). domain_includes(has_audience, play_action). object_property(has_audience).
+  range_includes(has_audience, audience). range_includes(has_audience, object).
+property(has_brand). domain_includes(has_brand, organization). domain_includes(has_brand, person).
+  range_includes(has_brand, organization).
+property(has_business_function). domain_includes(has_business_function, type_and_quantity_node).
+  range_includes(has_business_function, business_function).
+property(has_certification). domain_includes(has_certification, organization).
+  domain_includes(has_certification, person). domain_includes(has_certification, place).
+  range_includes(has_certification, certification).
+property(has_comment). domain_includes(has_comment, creative_work).
+property(has_contact_point). domain_includes(has_contact_point, organization).
+  domain_includes(has_contact_point, person). object_property(has_contact_point).
+  range_includes(has_contact_point, contact_point).
+property(has_country). datatype_property(has_country). range_includes(has_country, country).
+  sub_property(has_country, has_location).
+property(has_course). domain_includes(has_course, educational_occupational_program).
+  domain_includes(has_course, exercise_action). range_includes(has_course, course). range_includes(has_course, place).
+  sub_property(has_course, location).
+property(has_css_selector). domain_includes(has_css_selector, speakable_specification).
+  domain_includes(has_css_selector, web_page_element). range_data_includes(has_css_selector, css_selector_type).
+property(has_currency). domain_includes(has_currency, dated_money_specification).
+  domain_includes(has_currency, exchange_rate_specification).
+  domain_includes(has_currency, monetary_amount_distribution). range_data_includes(has_currency, text).
+property(has_day_of_week). domain_includes(has_day_of_week, educational_occupational_program).
+  domain_includes(has_day_of_week, general_date_time_description).
+  domain_includes(has_day_of_week, opening_hours_specification). object_property(has_day_of_week).
+  range_includes(has_day_of_week, day_of_week).
+property(has_defined_term). domain_includes(has_defined_term, defined_term_set).
+  range_includes(has_defined_term, defined_term).
+property(has_delivery_method). domain_includes(has_delivery_method, delivery).
+  domain_includes(has_delivery_method, receive_action). domain_includes(has_delivery_method, send_action).
+  domain_includes(has_delivery_method, track_action). range_includes(has_delivery_method, delivery_method).
+  sub_property(has_delivery_method, instrument).
+property(has_depth). domain_includes(has_depth, offer_shipping_details).
+  domain_includes(has_depth, shipping_conditions). domain_includes(has_depth, visual_artwork).
+  range_data_includes(has_depth, distance_magnitude). range_includes(has_depth, quantitative_value).
+property(has_dose_schedule).
+property(has_duration_value). datatype_property(has_duration_value). domain_includes(has_duration_value, audiobook).
+  domain_includes(has_duration_value, episode). domain_includes(has_duration_value, event).
+  domain_includes(has_duration_value, media_object). domain_includes(has_duration_value, movie).
+  domain_includes(has_duration_value, music_recording). domain_includes(has_duration_value, music_release).
+  domain_includes(has_duration_value, object). domain_includes(has_duration_value, quantitative_value_distribution).
+  domain_includes(has_duration_value, schedule). domain_includes(has_duration_value, service_period).
+  functional(has_duration_value). range_data_includes(has_duration_value, iso_duration).
+  range_includes(has_duration_value, quantitative_value).
+property(has_energy_efficiency_category). domain_includes(has_energy_efficiency_category, energy_consumption_details).
+  range_includes(has_energy_efficiency_category, energy_efficiency_enumeration).
+property(has_event). domain_includes(has_event, join_action). domain_includes(has_event, leave_action).
+  domain_includes(has_event, organization). domain_includes(has_event, place).
+  domain_includes(has_event, play_action). range_includes(has_event, event).
+property(has_function). domain_union(has_function, feature_of_interest). object_property(has_function).
+property(has_game). domain_includes(has_game, game_server). range_includes(has_game, video_game).
+property(has_gs1_digital_link). domain_includes(has_gs1_digital_link, organization).
+  domain_includes(has_gs1_digital_link, place). range_data_includes(has_gs1_digital_link, url).
+  sub_property(has_gs1_digital_link, identifier).
+property(has_height). datatype_property(has_height). domain_includes(has_height, media_object).
+  domain_includes(has_height, offer_shipping_details). domain_includes(has_height, person).
+  domain_includes(has_height, shipping_conditions). domain_includes(has_height, visual_artwork).
+  functional(has_height). range_data_includes(has_height, distance_magnitude).
+  range_data_includes(has_height, non_negative_integer). range_data_includes(has_height, string).
+  range_includes(has_height, quantitative_value).
+property(has_identifier). datatype_property(has_identifier).
+property(has_image). domain_includes(has_image, object). domain_includes(has_image, thing).
+  object_property(has_image). range_data_includes(has_image, url). range_includes(has_image, image).
+property(has_incentive_status). domain_includes(has_incentive_status, financial_incentive).
+  range_includes(has_incentive_status, incentive_status).
+property(has_incentive_type). domain_includes(has_incentive_type, financial_incentive).
+  range_includes(has_incentive_type, incentive_type).
+property(has_input). domain_includes(has_input, procedure_execution). object_property(has_input).
+property(has_jurisdiction). domain_includes(has_jurisdiction, legislation).
+  range_data_includes(has_jurisdiction, text). range_includes(has_jurisdiction, administrative_area).
+  range_includes(has_jurisdiction, place).
+property(has_manufacturer). datatype_property(has_manufacturer). domain_union(has_manufacturer, feature_of_interest).
+property(has_measurement). domain_includes(has_measurement, certification).
+  domain_includes(has_measurement, size_specification). range_includes(has_measurement, quantitative_value).
+property(has_member). asymmetric(has_member). domain_includes(has_member, group).
+  domain_includes(has_member, organization). domain_includes(has_member, program_membership).
+  inverse(has_member, member_of). irreflexive(has_member). object_property(has_member).
+  range_includes(has_member, agent). range_includes(has_member, organization). range_includes(has_member, person).
+property(has_merchant_return_policy). domain_includes(has_merchant_return_policy, organization).
+property(has_model). datatype_property(has_model). domain_union(has_model, feature_of_interest).
+property(has_object). domain_includes(has_object, action). domain_includes(has_object, relationship).
+  object_property(has_object). range_includes(has_object, object). range_includes(has_object, thing).
+property(has_offer_catalog). domain_includes(has_offer_catalog, organization).
+  domain_includes(has_offer_catalog, person). range_includes(has_offer_catalog, offer_catalog).
+property(has_output). object_property(has_output). range_includes(has_output, thing).
+  sub_property(has_output, relation).
+property(has_permission). object_property(has_permission). sub_property(has_permission, has_rule).
+property(has_point). asymmetric(has_point). irreflexive(has_point). object_property(has_point).
+property(has_policy). domain(has_policy, thing). object_property(has_policy).
+property(has_price_specification). domain_includes(has_price_specification, donate_action).
+property(has_product_return_policy). domain_includes(has_product_return_policy, organization).
+  range_includes(has_product_return_policy, product_return_policy).
+property(has_prohibition). object_property(has_prohibition). sub_property(has_prohibition, has_rule).
+property(has_property). domain_includes(has_property, feature_of_interest). inverse(has_property, is_property_of).
+  object_property(has_property). range_includes(has_property, observable_property).
+property(has_property_value). domain_union(has_property_value, feature_of_interest).
+  object_property(has_property_value). range(has_property_value, property_value).
+property(has_purchase_type). domain_includes(has_purchase_type, financial_incentive).
+  range_includes(has_purchase_type, purchase_type).
+property(has_quantity_kind). asymmetric(has_quantity_kind). irreflexive(has_quantity_kind).
+  object_property(has_quantity_kind). range_includes(has_quantity_kind, quantity_kind).
+property(has_recipient). domain_includes(has_recipient, authorize_action).
+  domain_includes(has_recipient, donate_action). domain_includes(has_recipient, give_action).
+  domain_includes(has_recipient, return_action). domain_includes(has_recipient, send_action).
+  range_includes(has_recipient, audience). range_includes(has_recipient, contact_point).
+  range_includes(has_recipient, organization). range_includes(has_recipient, person).
+  sub_property(has_recipient, has_agent). sub_property(has_recipient, has_participant).
+property(has_review). domain_includes(has_review, creative_work). domain_includes(has_review, event).
+  domain_includes(has_review, organization). domain_includes(has_review, place). range_includes(has_review, review).
+property(has_severity). datatype_property(has_severity).
+property(has_shipping_service). domain_includes(has_shipping_service, offer_shipping_details).
+  domain_includes(has_shipping_service, organization). range_includes(has_shipping_service, shipping_service).
+property(has_state). domain_union(has_state, feature_of_interest). object_property(has_state).
+property(has_state_value). domain_union(has_state_value, feature_of_interest). object_property(has_state_value).
+property(has_status). datatype_property(has_status). range_data_includes(has_status, text).
+  range_includes(has_status, event_status_type).
+property(has_substance). annotation_property(has_substance). asymmetric(has_substance). irreflexive(has_substance).
+  object_property(has_substance).
+property(has_tag). asymmetric(has_tag). domain_includes(has_tag, object). irreflexive(has_tag).
+  object_property(has_tag). range_includes(has_tag, object).
+property(has_tier_benefit). domain_includes(has_tier_benefit, member_program_tier).
+  range_includes(has_tier_benefit, tier_benefit_enumeration).
+property(has_tier_requirement). domain_includes(has_tier_requirement, member_program_tier).
+  range_data_includes(has_tier_requirement, text).
+property(has_tiers). domain_includes(has_tiers, member_program). range_includes(has_tiers, member_program_tier).
+property(has_time_of_day). domain_includes(has_time_of_day, educational_occupational_program).
+  range_data_includes(has_time_of_day, text).
+property(has_timestamp). datatype_property(has_timestamp). domain_union(has_timestamp, procedure_execution).
+  range_data(has_timestamp, date_time).
+property(has_url). asymmetric(has_url). domain_includes(has_url, object). domain_includes(has_url, thing).
+  irreflexive(has_url). object_property(has_url). range_data_includes(has_url, url).
+property(has_weight). datatype_property(has_weight). domain_includes(has_weight, offer_shipping_details).
+  domain_includes(has_weight, person). domain_includes(has_weight, shipping_conditions).
+  domain_includes(has_weight, visual_artwork). range_data_includes(has_weight, mass_magnitude).
+  range_includes(has_weight, quantitative_value).
+property(has_width). datatype_property(has_width). domain_includes(has_width, media_object).
+  domain_includes(has_width, offer_shipping_details). domain_includes(has_width, shipping_conditions).
+  domain_includes(has_width, visual_artwork). functional(has_width).
+  range_data_includes(has_width, distance_magnitude). range_data_includes(has_width, non_negative_integer).
+  range_data_includes(has_width, string). range_includes(has_width, quantitative_value).
+property(health_condition). domain_includes(health_condition, people_audience).
+property(health_plan_coinsurance_option).
+  domain_includes(health_plan_coinsurance_option, health_plan_cost_sharing_specification).
+  range_data_includes(health_plan_coinsurance_option, text).
+property(health_plan_coinsurance_rate).
+  domain_includes(health_plan_coinsurance_rate, health_plan_cost_sharing_specification).
+  range_data_includes(health_plan_coinsurance_rate, number).
+property(health_plan_copay). domain_includes(health_plan_copay, health_plan_cost_sharing_specification).
+property(health_plan_copay_option). domain_includes(health_plan_copay_option, health_plan_cost_sharing_specification).
+  range_data_includes(health_plan_copay_option, text).
+property(health_plan_cost_sharing). domain_includes(health_plan_cost_sharing, health_plan_formulary).
+  domain_includes(health_plan_cost_sharing, health_plan_network).
+  range_data_includes(health_plan_cost_sharing, boolean).
+  range_includes(health_plan_cost_sharing, health_plan_cost_sharing_specification).
+property(health_plan_drug_tier). domain_includes(health_plan_drug_tier, health_plan_formulary).
+  range_data_includes(health_plan_drug_tier, text).
+property(health_plan_network_id). domain_includes(health_plan_network_id, health_plan_network).
+  range_data_includes(health_plan_network_id, text).
+property(health_plan_network_tier). domain_includes(health_plan_network_tier, health_plan_network).
+  range_data_includes(health_plan_network_tier, text).
+property(health_plan_pharmacy_category).
+  domain_includes(health_plan_pharmacy_category, health_plan_cost_sharing_specification).
+  range_data_includes(health_plan_pharmacy_category, text).
+property(hidden_label). annotation_property(hidden_label).
+property(hiring_organization). domain_includes(hiring_organization, job_posting).
+  range_includes(hiring_organization, organization). range_includes(hiring_organization, person).
+property(history_note). annotation_property(history_note). sub_property(history_note, note_text).
+property(hosting_organization). domain_includes(hosting_organization, member_program).
+  domain_includes(hosting_organization, program_membership). range_includes(hosting_organization, organization).
+property(hours_available). domain_includes(hours_available, contact_point).
+  domain_includes(hours_available, location_feature_specification).
+  range_includes(hours_available, opening_hours_specification).
+property(http_method). domain_includes(http_method, entry_point). range_data_includes(http_method, text).
+property(icon). domain(icon, object). object_property(icon). range_union(icon, image).
+property(identifier). datatype_property(identifier). domain_includes(identifier, organization).
+  domain_includes(identifier, thing). range_data_includes(identifier, text). range_data_includes(identifier, url).
+  range_includes(identifier, property_value). sub_property(identifier, notation).
+property(image_url). datatype_property(image_url). functional(image_url). range_data_includes(image_url, any_uri).
+property(in_broadcast_lineup). domain_includes(in_broadcast_lineup, broadcast_channel).
+property(in_code_set). domain_includes(in_code_set, category_code). range_data_includes(in_code_set, url).
+  range_includes(in_code_set, category_code_set). sub_property(in_code_set, in_defined_term_set).
+property(in_context). domain(in_context, object). object_property(in_context). range_union(in_context, object).
+property(in_defined_term_set). domain_includes(in_defined_term_set, defined_term).
+  range_data_includes(in_defined_term_set, url). range_includes(in_defined_term_set, defined_term_set).
+  sub_property(in_defined_term_set, has_is_part_of).
+property(in_language). domain_includes(in_language, creative_work). domain_includes(in_language, event).
+  domain_includes(in_language, link_role). domain_includes(in_language, write_action).
+  range_data_includes(in_language, text). range_includes(in_language, language).
+property(in_reply_to). domain(in_reply_to, object). object_property(in_reply_to). range_union(in_reply_to, object).
+property(in_scheme). object_property(in_scheme). range(in_scheme, concept_scheme).
+property(incentive_amount). domain_includes(incentive_amount, financial_incentive).
+  range_includes(incentive_amount, quantitative_value).
+property(incentive_compensation). domain_includes(incentive_compensation, job_posting).
+  range_data_includes(incentive_compensation, text).
+property(incentives). domain_includes(incentives, job_posting). range_data_includes(incentives, text).
+property(incentivized_item). domain_includes(incentivized_item, financial_incentive).
+  range_includes(incentivized_item, defined_term).
+property(income_limit). domain_includes(income_limit, financial_incentive). range_data_includes(income_limit, text).
+property(industry). domain_includes(industry, job_posting). range_data_includes(industry, text).
+  range_includes(industry, defined_term).
+property(ineligible_region). domain_includes(ineligible_region, action_access_specification).
+  domain_includes(ineligible_region, media_object). range_data_includes(ineligible_region, text).
+  range_includes(ineligible_region, geo_shape). range_includes(ineligible_region, place).
+property(interaction_count).
+property(interaction_statistic). domain_includes(interaction_statistic, creative_work).
+  domain_includes(interaction_statistic, organization). domain_includes(interaction_statistic, person).
+  range_includes(interaction_statistic, interaction_counter).
+property(invalidated_at_time). datatype_property(invalidated_at_time). domain(invalidated_at_time, entity).
+  range_data(invalidated_at_time, date_time).
+property(inverse_of).
+property(is_accessible_for_free). domain_includes(is_accessible_for_free, creative_work).
+  domain_includes(is_accessible_for_free, event). domain_includes(is_accessible_for_free, place).
+  range_data_includes(is_accessible_for_free, boolean).
+property(is_family_friendly). domain_includes(is_family_friendly, creative_work).
+  range_data_includes(is_family_friendly, boolean).
+property(is_fed_by). asymmetric(is_fed_by). irreflexive(is_fed_by). object_property(is_fed_by).
+property(is_hosted_by). asymmetric(is_hosted_by). domain_includes(is_hosted_by, platform).
+  inverse(is_hosted_by, hosts). irreflexive(is_hosted_by). object_property(is_hosted_by).
+  range_includes(is_hosted_by, platform).
+property(is_location_of). asymmetric(is_location_of). inverse(is_location_of, located_in).
+  irreflexive(is_location_of). object_property(is_location_of).
+property(is_target_of). domain_union(is_target_of, feature_of_interest).
+  domain_union(is_target_of, observable_property). inverse(is_target_of, targets). object_property(is_target_of).
+  range_union(is_target_of, procedure_execution).
+property(is_tier_of). domain_includes(is_tier_of, member_program_tier). range_includes(is_tier_of, member_program).
+property(isic_v4). domain_includes(isic_v4, organization). domain_includes(isic_v4, person).
+  domain_includes(isic_v4, place). range_data_includes(isic_v4, text).
+property(issued_by). domain_includes(issued_by, certification). domain_includes(issued_by, permit).
+  range_includes(issued_by, organization).
+property(issued_through). domain_includes(issued_through, permit).
+property(item). domain_includes(item, data_feed_item). domain_includes(item, list_item). range_includes(item, thing).
+property(item_list_element). domain_includes(item_list_element, item_list).
+  range_data_includes(item_list_element, text). range_includes(item_list_element, list_item).
+  range_includes(item_list_element, thing).
+property(item_list_order). domain_includes(item_list_order, item_list). range_data_includes(item_list_order, text).
+  range_includes(item_list_order, item_list_order_type).
+property(item_reviewed). domain_includes(item_reviewed, aggregate_rating). domain_includes(item_reviewed, review).
+  range_includes(item_reviewed, thing).
+property(items). domain(items, collection). object_property(items).
+property(job_benefits). domain_includes(job_benefits, job_posting). range_data_includes(job_benefits, text).
+property(job_duration). domain_includes(job_duration, job_posting). range_data_includes(job_duration, iso_duration).
+  range_includes(job_duration, quantitative_value).
+property(job_immediate_start). domain_includes(job_immediate_start, job_posting).
+  range_data_includes(job_immediate_start, boolean).
+property(job_location). domain_includes(job_location, job_posting). range_includes(job_location, place).
+property(job_location_type). domain_includes(job_location_type, job_posting).
+  range_data_includes(job_location_type, text).
+property(job_start_date). domain_includes(job_start_date, job_posting). range_data_includes(job_start_date, date).
+  range_data_includes(job_start_date, text).
+property(keywords). domain_includes(keywords, creative_work). domain_includes(keywords, event).
+  domain_includes(keywords, organization). domain_includes(keywords, place). range_data_includes(keywords, text).
+  range_data_includes(keywords, url). range_includes(keywords, defined_term).
+property(last). domain_includes(last, collection). functional(last). object_property(last).
+  range_includes(last, collection_page).
+property(lease_length). domain_includes(lease_length, accommodation).
+  domain_includes(lease_length, real_estate_listing). range_data_includes(lease_length, iso_duration).
+  range_includes(lease_length, quantitative_value).
+property(legal_status). range_data_includes(legal_status, text).
+property(lesser). domain_includes(lesser, qualitative_value). range_includes(lesser, qualitative_value).
+property(lesser_or_equal). domain_includes(lesser_or_equal, qualitative_value).
+  range_includes(lesser_or_equal, qualitative_value).
+property(located_in). asymmetric(located_in). inverse(located_in, is_location_of). irreflexive(located_in).
+  object_property(located_in).
+property(location). domain_includes(location, action). domain_includes(location, event).
+  domain_includes(location, interaction_counter). domain_includes(location, object).
+  domain_includes(location, organization). object_property(location). range_data_includes(location, text).
+  range_includes(location, address). range_includes(location, object). range_includes(location, place).
+  range_includes(location, virtual_location).
+property(logo). domain_includes(logo, certification). domain_includes(logo, organization).
+  domain_includes(logo, place). inverse_functional(logo). object_property(logo). range_data_includes(logo, url).
+  range_includes(logo, image). sub_property(logo, has_image).
+property(main_entity_of_page). domain_includes(main_entity_of_page, thing).
+  range_data_includes(main_entity_of_page, url). range_includes(main_entity_of_page, creative_work).
+property(mapping_relation). object_property(mapping_relation). sub_property(mapping_relation, semantic_relation).
+property(material). domain_includes(material, creative_work). range_data_includes(material, text).
+  range_data_includes(material, url).
+property(max_value). domain_includes(max_value, property_value).
+  domain_includes(max_value, property_value_specification). domain_includes(max_value, quantitative_value).
+  range_data_includes(max_value, number).
+property(maximum_attendee_capacity). domain_includes(maximum_attendee_capacity, event).
+  domain_includes(maximum_attendee_capacity, place). range_data_includes(maximum_attendee_capacity, integer).
+property(maximum_enrollment). domain_includes(maximum_enrollment, educational_occupational_program).
+  range_data_includes(maximum_enrollment, integer).
+property(maximum_intake). domain_includes(maximum_intake, substance).
+property(measured_property). domain_includes(measured_property, statistical_observation).
+  domain_includes(measured_property, statistical_variable).
+property(measurement_denominator). domain_includes(measurement_denominator, statistical_observation).
+  domain_includes(measurement_denominator, statistical_variable).
+  range_includes(measurement_denominator, statistical_variable).
+property(measurement_method). domain_includes(measurement_method, catalog).
+  domain_includes(measurement_method, dataset). domain_includes(measurement_method, distribution).
+  domain_includes(measurement_method, property_value). domain_includes(measurement_method, statistical_observation).
+  domain_includes(measurement_method, statistical_variable). range_data_includes(measurement_method, text).
+  range_data_includes(measurement_method, url). range_includes(measurement_method, defined_term).
+  range_includes(measurement_method, measurement_method_enum).
+  sub_property(measurement_method, measurement_technique).
+property(measurement_qualifier). domain_includes(measurement_qualifier, statistical_observation).
+  domain_includes(measurement_qualifier, statistical_variable). range_includes(measurement_qualifier, enumeration).
+property(measurement_technique). domain_includes(measurement_technique, catalog).
+  domain_includes(measurement_technique, dataset). domain_includes(measurement_technique, distribution).
+  domain_includes(measurement_technique, property_value).
+  domain_includes(measurement_technique, statistical_observation).
+  domain_includes(measurement_technique, statistical_variable). range_data_includes(measurement_technique, text).
+  range_data_includes(measurement_technique, url). range_includes(measurement_technique, defined_term).
+  range_includes(measurement_technique, measurement_method_enum).
+property(media_type_text). datatype_property(media_type_text). domain_union(media_type_text, object).
+  functional(media_type_text). range_data(media_type_text, string).
+property(member_list). domain(member_list, ordered_collection). functional(member_list). object_property(member_list).
+property(members). domain_includes(members, organization). domain_includes(members, program_membership).
+  range_includes(members, organization). range_includes(members, person).
+property(membership_number). domain_includes(membership_number, program_membership).
+  range_data_includes(membership_number, text).
+property(membership_points_earned). domain_includes(membership_points_earned, member_program_tier).
+  domain_includes(membership_points_earned, program_membership).
+  range_data_includes(membership_points_earned, number). range_includes(membership_points_earned, quantitative_value).
+property(merchant_return_days). domain_includes(merchant_return_days, merchant_return_policy_seasonal_override).
+  range_data_includes(merchant_return_days, date). range_data_includes(merchant_return_days, date_time).
+  range_data_includes(merchant_return_days, integer).
+property(min_value). domain_includes(min_value, property_value).
+  domain_includes(min_value, property_value_specification). domain_includes(min_value, quantitative_value).
+  range_data_includes(min_value, number).
+property(months_of_experience). domain_includes(months_of_experience, occupational_experience_requirements).
+  range_data_includes(months_of_experience, number).
+property(multiple_values). domain_includes(multiple_values, property_value_specification).
+  range_data_includes(multiple_values, boolean).
+property(name). annotation_property(name). datatype_property(name). domain_includes(name, agent).
+  domain_includes(name, object). domain_includes(name, thing). range_data_includes(name, lang_string).
+  range_data_includes(name, string). range_data_includes(name, text).
+property(narrow_match). inverse(narrow_match, broad_match). object_property(narrow_match).
+  sub_property(narrow_match, mapping_relation). sub_property(narrow_match, narrower).
+property(narrower). inverse(narrower, broader). object_property(narrower).
+  sub_property(narrower, narrower_transitive).
+property(narrower_transitive). inverse(narrower_transitive, broader_transitive). object_property(narrower_transitive).
+  sub_property(narrower_transitive, semantic_relation). transitive(narrower_transitive).
+property(negative_notes). domain_includes(negative_notes, review). range_data_includes(negative_notes, text).
+  range_includes(negative_notes, item_list). range_includes(negative_notes, list_item).
+  range_includes(negative_notes, web_content).
+property(next). domain(next, collection_page). functional(next). object_property(next).
+  range_union(next, collection_page).
+property(non_equal). domain_includes(non_equal, qualitative_value). range_includes(non_equal, qualitative_value).
+property(notation). datatype_property(notation).
+property(note_text). annotation_property(note_text). datatype_property(note_text).
+  range_data_includes(note_text, string).
+property(num_constraints). domain_includes(num_constraints, constraint_node).
+  range_data_includes(num_constraints, integer).
+property(number_of_beds). domain_includes(number_of_beds, bed_details). range_data_includes(number_of_beds, number).
+property(number_of_credits). domain_includes(number_of_credits, course).
+  domain_includes(number_of_credits, educational_occupational_program).
+  range_data_includes(number_of_credits, integer). range_includes(number_of_credits, structured_value).
+property(number_of_items). domain_includes(number_of_items, item_list). range_data_includes(number_of_items, integer).
+property(number_of_rooms). domain_includes(number_of_rooms, accommodation).
+  domain_includes(number_of_rooms, apartment). domain_includes(number_of_rooms, floor_plan).
+  domain_includes(number_of_rooms, house). domain_includes(number_of_rooms, single_family_residence).
+  domain_includes(number_of_rooms, suite). range_data_includes(number_of_rooms, number).
+  range_includes(number_of_rooms, quantitative_value).
+property(observes). domain_includes(observes, observation). inverse(observes, is_observed_by).
+  object_property(observes). range_includes(observes, observable_property). sub_property(observes, for_property).
+  sub_property(observes, targets).
+property(occupational_category). domain_includes(occupational_category, educational_occupational_program).
+  domain_includes(occupational_category, job_posting). domain_includes(occupational_category, occupation).
+  domain_includes(occupational_category, work_based_program). range_data_includes(occupational_category, text).
+  range_includes(occupational_category, category_code).
+property(occupational_credential_awarded). domain_includes(occupational_credential_awarded, course).
+  domain_includes(occupational_credential_awarded, educational_occupational_program).
+  range_data_includes(occupational_credential_awarded, text).
+  range_data_includes(occupational_credential_awarded, url).
+  range_includes(occupational_credential_awarded, educational_occupational_credential).
+property(offers). domain_includes(offers, creative_work). domain_includes(offers, educational_occupational_program).
+  domain_includes(offers, event).
+property(offers_prescription_by_mail). domain_includes(offers_prescription_by_mail, health_plan_formulary).
+  range_data_includes(offers_prescription_by_mail, boolean).
+property(opening_hours). domain_includes(opening_hours, civic_structure). range_data_includes(opening_hours, text).
+property(order_delivery). domain_includes(order_delivery, order_item).
+property(ordered_item). domain_includes(ordered_item, order_item). range_includes(ordered_item, order_item).
+property(owner). domain_includes(owner, thing). range_includes(owner, organization). range_includes(owner, person).
+property(part_of). domain_union(part_of, agent). domain_union(part_of, collection_page). domain_union(part_of, thing).
+  functional(part_of). object_property(part_of). range_union(part_of, asset_collection).
+  range_union(part_of, collection). range_union(part_of, party_collection).
+property(pattern). domain_includes(pattern, creative_work). range_data_includes(pattern, text).
+  range_includes(pattern, defined_term).
+property(permission_type). domain_includes(permission_type, digital_document_permission).
+  range_includes(permission_type, digital_document_permission_type).
+property(permit_audience). domain_includes(permit_audience, permit). range_includes(permit_audience, audience).
+property(pets_allowed). domain_includes(pets_allowed, accommodation).
+  domain_includes(pets_allowed, apartment_complex). domain_includes(pets_allowed, floor_plan).
+  range_data_includes(pets_allowed, boolean). range_data_includes(pets_allowed, text).
+property(phonetic_text). range_data_includes(phonetic_text, text).
+property(physical_requirement). domain_includes(physical_requirement, job_posting).
+  range_data_includes(physical_requirement, text). range_data_includes(physical_requirement, url).
+  range_includes(physical_requirement, defined_term).
+property(players_online). domain_includes(players_online, game_server). range_data_includes(players_online, integer).
+property(population_type). domain_includes(population_type, statistical_population).
+  domain_includes(population_type, statistical_variable).
+property(positive_notes). domain_includes(positive_notes, review). range_data_includes(positive_notes, text).
+  range_includes(positive_notes, item_list). range_includes(positive_notes, list_item).
+  range_includes(positive_notes, web_content).
+property(postal_code). datatype_property(postal_code). domain_includes(postal_code, address).
+  domain_includes(postal_code, defined_region). domain_includes(postal_code, geo_coordinates).
+  domain_includes(postal_code, geo_shape). range_data_includes(postal_code, string).
+  range_data_includes(postal_code, text).
+property(potential_action). domain_includes(potential_action, thing). range_includes(potential_action, action).
+property(pref_label). annotation_property(pref_label).
+property(prev). domain_includes(prev, collection_page). functional(prev). object_property(prev).
+  range_includes(prev, collection_page).
+property(preview). domain_union(preview, object). object_property(preview). range_union(preview, object).
+property(price). domain_includes(price, donate_action). range_data_includes(price, number).
+  range_data_includes(price, text).
+property(price_currency). domain_includes(price_currency, donate_action). range_data_includes(price_currency, text).
+property(processing_time). domain_includes(processing_time, service_channel).
+  range_data_includes(processing_time, iso_duration).
+property(produces). domain_includes(produces, feature_of_interest). inverse(produces, is_produced_by).
+  object_property(produces). range_includes(produces, commodity). range_includes(produces, thing).
+property(product_return_days). domain_includes(product_return_days, product_return_policy).
+  range_data_includes(product_return_days, integer).
+property(product_return_link). domain_includes(product_return_link, product_return_policy).
+  range_data_includes(product_return_link, url).
+property(program). domain_includes(program, program_membership). range_includes(program, member_program).
+property(program_name). domain_includes(program_name, program_membership). range_data_includes(program_name, text).
+property(program_prerequisites). domain_includes(program_prerequisites, educational_occupational_program).
+  range_data_includes(program_prerequisites, text). range_includes(program_prerequisites, alignment_object).
+  range_includes(program_prerequisites, course).
+  range_includes(program_prerequisites, educational_occupational_credential).
+property(program_type). domain_includes(program_type, educational_occupational_program).
+  range_data_includes(program_type, text). range_includes(program_type, defined_term).
+property(provider). domain_includes(provider, action). domain_includes(provider, creative_work).
+  domain_includes(provider, educational_occupational_program). domain_includes(provider, financial_incentive).
+  domain_includes(provider, offer_shipping_details). range_includes(provider, organization).
+  range_includes(provider, person).
+property(provides_broadcast_service). domain_includes(provides_broadcast_service, broadcast_channel).
+property(provides_service). domain_includes(provides_service, service_channel).
+property(published). datatype_property(published). domain(published, object). functional(published).
+  range_data(published, date_time).
+property(publisher). domain_includes(publisher, creative_work). domain_includes(publisher, financial_incentive).
+  range_includes(publisher, organization). range_includes(publisher, person).
+property(publishing_principles). domain_includes(publishing_principles, creative_work).
+  domain_includes(publishing_principles, organization). domain_includes(publishing_principles, person).
+  range_data_includes(publishing_principles, url). range_includes(publishing_principles, creative_work).
+property(purchase_price_limit). domain_includes(purchase_price_limit, financial_incentive).
+property(qualifications). domain_includes(qualifications, job_posting). domain_includes(qualifications, occupation).
+  range_data_includes(qualifications, text). range_includes(qualifications, credential).
+property(qualified_attribution). domain(qualified_attribution, entity). object_property(qualified_attribution).
+  range(qualified_attribution, attribution). sub_property(qualified_attribution, qualified_influence).
+property(qualified_derivation). domain(qualified_derivation, entity). object_property(qualified_derivation).
+  range(qualified_derivation, derivation). sub_property(qualified_derivation, qualified_influence).
+property(qualified_expense). domain_includes(qualified_expense, financial_incentive).
+  range_includes(qualified_expense, incentive_qualified_expense_type).
+property(qualified_generation). domain(qualified_generation, entity). object_property(qualified_generation).
+  range(qualified_generation, generation). sub_property(qualified_generation, qualified_influence).
+property(qualified_influence). domain_union(qualified_influence, action). domain_union(qualified_influence, agent).
+  domain_union(qualified_influence, entity). object_property(qualified_influence).
+  range(qualified_influence, influence).
+property(qualified_invalidation). domain(qualified_invalidation, entity). object_property(qualified_invalidation).
+  range(qualified_invalidation, invalidation). sub_property(qualified_invalidation, qualified_influence).
+property(qualified_primary_source). domain(qualified_primary_source, entity).
+  object_property(qualified_primary_source). range(qualified_primary_source, primary_source).
+  sub_property(qualified_primary_source, qualified_influence).
+property(qualified_quotation). domain(qualified_quotation, entity). object_property(qualified_quotation).
+  range(qualified_quotation, quotation_derivation). sub_property(qualified_quotation, qualified_influence).
+property(qualified_revision). domain(qualified_revision, entity). object_property(qualified_revision).
+  range(qualified_revision, revision). sub_property(qualified_revision, qualified_influence).
+property(range_includes). annotation_property(range_includes).
+property(rating_count). domain_includes(rating_count, aggregate_rating). range_data_includes(rating_count, integer).
+property(rating_explanation). domain_includes(rating_explanation, rating).
+  range_data_includes(rating_explanation, text).
+property(rating_value). domain_includes(rating_value, rating). range_data_includes(rating_value, number).
+  range_data_includes(rating_value, text).
+property(readonly_value). domain_includes(readonly_value, property_value_specification).
+  range_data_includes(readonly_value, boolean).
+property(refinement). domain_union(refinement, action). domain_union(refinement, asset_collection).
+  domain_union(refinement, party_collection). object_property(refinement).
+property(refund_type). domain_includes(refund_type, merchant_return_policy_seasonal_override).
+  range_includes(refund_type, refund_type_enumeration).
+property(related). object_property(related). sub_property(related, semantic_relation). symmetric(related).
+property(related_match). object_property(related_match). sub_property(related_match, mapping_relation).
+  sub_property(related_match, related). symmetric(related_match).
+property(relevant_occupation). domain_includes(relevant_occupation, job_posting).
+  range_includes(relevant_occupation, occupation).
+property(replies). domain(replies, object). object_property(replies). range(replies, collection).
+property(requires_subscription). domain_includes(requires_subscription, action_access_specification).
+  domain_includes(requires_subscription, media_object). range_data_includes(requires_subscription, boolean).
+  range_includes(requires_subscription, media_subscription).
+property(responsibilities). domain_includes(responsibilities, job_posting).
+  domain_includes(responsibilities, occupation). range_data_includes(responsibilities, text).
+property(restocking_fee). domain_includes(restocking_fee, merchant_return_policy_seasonal_override).
+  range_data_includes(restocking_fee, number).
+property(return_fees). domain_includes(return_fees, merchant_return_policy_seasonal_override).
+  range_includes(return_fees, return_fees_enumeration).
+property(return_method). domain_includes(return_method, merchant_return_policy_seasonal_override).
+  range_includes(return_method, return_method_enumeration).
+property(return_policy_category). domain_includes(return_policy_category, merchant_return_policy_seasonal_override).
+  range_includes(return_policy_category, merchant_return_enumeration).
+property(return_shipping_fees_amount).
+  domain_includes(return_shipping_fees_amount, merchant_return_policy_seasonal_override).
+property(review_aspect). domain_includes(review_aspect, guide). domain_includes(review_aspect, rating).
+  domain_includes(review_aspect, review). range_data_includes(review_aspect, text).
+  range_includes(review_aspect, structured_value).
+property(review_count). domain_includes(review_count, aggregate_rating). range_data_includes(review_count, integer).
+property(reviews). domain_includes(reviews, creative_work). domain_includes(reviews, organization).
+  domain_includes(reviews, place). range_includes(reviews, review).
+property(salary_currency). domain_includes(salary_currency, employee_role).
+  domain_includes(salary_currency, job_posting). range_data_includes(salary_currency, text).
+property(salary_upon_completion). domain_includes(salary_upon_completion, educational_occupational_program).
+  range_includes(salary_upon_completion, monetary_amount_distribution).
+property(same_as). domain_includes(same_as, thing). range_data_includes(same_as, url).
+property(scope_note). annotation_property(scope_note). sub_property(scope_note, note_text).
+property(security_clearance_requirement). domain_includes(security_clearance_requirement, job_posting).
+  range_data_includes(security_clearance_requirement, text). range_data_includes(security_clearance_requirement, url).
+property(seller). range_includes(seller, organization). range_includes(seller, person).
+  sub_property(seller, has_participant).
+property(semantic_relation). object_property(semantic_relation).
+property(sender). domain_includes(sender, receive_action). range_includes(sender, audience).
+  range_includes(sender, organization). range_includes(sender, person). sub_property(sender, has_participant).
+property(sensory_requirement). domain_includes(sensory_requirement, job_posting).
+  range_data_includes(sensory_requirement, text). range_data_includes(sensory_requirement, url).
+  range_includes(sensory_requirement, defined_term).
+property(server_status). domain_includes(server_status, game_server).
+  range_includes(server_status, game_server_status).
+property(service_area). domain_includes(service_area, contact_point). domain_includes(service_area, organization).
+  range_includes(service_area, administrative_area). range_includes(service_area, geo_shape).
+  range_includes(service_area, place).
+property(service_location). domain_includes(service_location, service_channel).
+  range_includes(service_location, place).
+property(service_phone). domain_includes(service_phone, service_channel).
+  range_includes(service_phone, contact_point).
+property(service_postal_address). domain_includes(service_postal_address, service_channel).
+  range_includes(service_postal_address, address).
+property(service_sms_number). domain_includes(service_sms_number, service_channel).
+  range_includes(service_sms_number, contact_point).
+property(service_url). domain_includes(service_url, service_channel). range_data_includes(service_url, url).
+property(size). domain_includes(size, creative_work). range_data_includes(size, text).
+  range_includes(size, defined_term). range_includes(size, quantitative_value).
+  range_includes(size, size_specification).
+property(size_group). domain_includes(size_group, size_specification). range_data_includes(size_group, text).
+  range_includes(size_group, size_group_enumeration).
+property(size_system). domain_includes(size_system, size_specification). range_data_includes(size_system, text).
+  range_includes(size_system, size_system_enumeration).
+property(skills). domain_includes(skills, job_posting). domain_includes(skills, occupation).
+  domain_includes(skills, organization). domain_includes(skills, person). range_data_includes(skills, text).
+  range_includes(skills, defined_term).
+property(slogan). domain_includes(slogan, organization). domain_includes(slogan, place).
+  range_data_includes(slogan, text).
+property(source). domain_includes(source, asset_collection). domain_includes(source, instantaneous_event).
+  domain_includes(source, party_collection). range_includes(source, thing).
+property(special_commitments). domain_includes(special_commitments, job_posting).
+  range_data_includes(special_commitments, text).
+property(specialization_of). annotation_property(specialization_of). domain_includes(specialization_of, entity).
+  object_property(specialization_of). range_union(specialization_of, entity).
+  range_union(specialization_of, quantity_kind). sub_property(specialization_of, alternate_of).
+  sub_property(specialization_of, broader).
+property(speech_to_text_markup). range_data_includes(speech_to_text_markup, text).
+property(sponsor). domain_includes(sponsor, creative_work). domain_includes(sponsor, event).
+  domain_includes(sponsor, grant). domain_includes(sponsor, organization). domain_includes(sponsor, person).
+  range_includes(sponsor, organization). range_includes(sponsor, person).
+property(sport). domain_includes(sport, sports_event). domain_includes(sport, sports_organization).
+  range_data_includes(sport, text). range_data_includes(sport, url).
+property(start_date). datatype_property(start_date). domain_includes(start_date, creative_work_season).
+  domain_includes(start_date, creative_work_series). domain_includes(start_date, dated_money_specification).
+  domain_includes(start_date, educational_occupational_program). domain_includes(start_date, event).
+  domain_includes(start_date, merchant_return_policy_seasonal_override). domain_includes(start_date, role).
+  domain_includes(start_date, schedule). range_data_includes(start_date, date).
+  range_data_includes(start_date, date_time).
+property(start_index). datatype_property(start_index). domain(start_index, ordered_collection_page).
+  functional(start_index). range_data(start_index, non_negative_integer).
+property(start_offset). domain_includes(start_offset, clip). domain_includes(start_offset, seek_to_action).
+  range_data_includes(start_offset, number). range_includes(start_offset, hyper_toc_entry).
+property(start_time). datatype_property(start_time). domain_includes(start_time, action).
+  domain_includes(start_time, interaction_counter). domain_includes(start_time, media_object).
+  domain_includes(start_time, object). domain_includes(start_time, schedule). functional(start_time).
+  range_data_includes(start_time, date_time). range_data_includes(start_time, time_of_day).
+property(stat_type). domain_includes(stat_type, statistical_variable). range_data_includes(stat_type, text).
+  range_data_includes(stat_type, url).
+property(step_value). domain_includes(step_value, property_value_specification).
+  range_data_includes(step_value, number).
+property(stores). domain_union(stores, feature_of_interest). inverse(stores, is_stored_by). object_property(stores).
+  range(stores, commodity).
+property(subject_of). domain_includes(subject_of, thing). range_includes(subject_of, creative_work).
+  range_includes(subject_of, event).
+property(subtitle_language). domain_includes(subtitle_language, broadcast_event).
+  domain_includes(subtitle_language, movie). domain_includes(subtitle_language, screening_event).
+  domain_includes(subtitle_language, tv_episode). range_data_includes(subtitle_language, text).
+  range_includes(subtitle_language, language).
+property(suggested_age). domain_includes(suggested_age, people_audience).
+  domain_includes(suggested_age, size_specification). range_includes(suggested_age, quantitative_value).
+property(suggested_gender). domain_includes(suggested_gender, people_audience).
+  domain_includes(suggested_gender, size_specification). range_data_includes(suggested_gender, text).
+  range_includes(suggested_gender, gender).
+property(suggested_measurement). domain_includes(suggested_measurement, people_audience).
+  domain_includes(suggested_measurement, size_specification).
+  range_includes(suggested_measurement, quantitative_value).
+property(summary). datatype_property(summary). domain(summary, object). range_data_union(summary, lang_string).
+  range_data_union(summary, string).
+property(superseded_by). domain_includes(superseded_by, enumeration). range_includes(superseded_by, enumeration).
+property(target). domain_includes(target, action). object_property(target). range_data_includes(target, url).
+  range_includes(target, entry_point). range_includes(target, object). range_includes(target, thing).
+  sub_property(target, relation).
+property(target_description). domain_includes(target_description, alignment_object).
+  range_data_includes(target_description, text).
+property(target_name). domain_includes(target_name, alignment_object). range_data_includes(target_name, text).
+property(target_population). range_data_includes(target_population, text).
+property(target_url). domain_includes(target_url, alignment_object). range_data_includes(target_url, url).
+property(targets). domain_union(targets, procedure_execution). object_property(targets).
+  range_union(targets, feature_of_interest). range_union(targets, observable_property).
+property(teaches). domain_includes(teaches, creative_work). domain_includes(teaches, education_event).
+  domain_includes(teaches, learning_resource). range_data_includes(teaches, text).
+  range_includes(teaches, defined_term).
+property(telephone). domain_includes(telephone, contact_point). domain_includes(telephone, organization).
+  domain_includes(telephone, person). domain_includes(telephone, place). range_data_includes(telephone, text).
+property(term_code). domain_includes(term_code, defined_term). range_data_includes(term_code, text).
+property(term_duration). domain_includes(term_duration, educational_occupational_program).
+  range_data_includes(term_duration, iso_duration).
+property(terms_per_year). domain_includes(terms_per_year, educational_occupational_program).
+  range_data_includes(terms_per_year, number).
+property(text_value). range_data_includes(text_value, text).
+property(theme). object_property(theme).
+property(time_to_complete). domain_includes(time_to_complete, educational_occupational_program).
+  range_data_includes(time_to_complete, iso_duration).
+property(timestamp). datatype_property(timestamp).
+property(title). datatype_property(title). domain_includes(title, job_posting). range_data_includes(title, string).
+  range_data_includes(title, text).
+property(to). domain(to, object). object_property(to). range_union(to, object).
+property(top_concept_of). inverse(top_concept_of, has_top_concept). object_property(top_concept_of).
+  range(top_concept_of, concept_scheme). sub_property(top_concept_of, in_scheme).
+property(total_items). datatype_property(total_items). domain(total_items, collection). functional(total_items).
+  range_data(total_items, non_negative_integer).
+property(total_job_openings). domain_includes(total_job_openings, job_posting).
+  range_data_includes(total_job_openings, integer).
+property(track). domain_includes(track, music_group). domain_includes(track, music_playlist).
+  range_includes(track, item_list). range_includes(track, music_recording).
+property(tracks). domain_includes(tracks, music_group). domain_includes(tracks, music_playlist).
+  range_includes(tracks, music_recording).
+property(training_salary). domain_includes(training_salary, educational_occupational_program).
+  domain_includes(training_salary, work_based_program). range_includes(training_salary, monetary_amount_distribution).
+property(translator). domain_includes(translator, creative_work). domain_includes(translator, event).
+  range_includes(translator, organization). range_includes(translator, person).
+property(type_of_bed). domain_includes(type_of_bed, bed_details). range_data_includes(type_of_bed, text).
+  range_includes(type_of_bed, bed_type).
+property(typical_age_range). domain_includes(typical_age_range, creative_work).
+  domain_includes(typical_age_range, event). range_data_includes(typical_age_range, text).
+property(typical_credits_per_term). domain_includes(typical_credits_per_term, educational_occupational_program).
+  range_data_includes(typical_credits_per_term, integer). range_includes(typical_credits_per_term, structured_value).
+property(uid). domain_union(uid, agent). domain_union(uid, thing).
+property(updated). datatype_property(updated). domain(updated, object). functional(updated).
+  range_data(updated, date_time).
+property(url_template). domain_includes(url_template, entry_point). range_data_includes(url_template, text).
+property(valid_for). domain_includes(valid_for, credential). domain_includes(valid_for, permit).
+  range_data_includes(valid_for, iso_duration).
+property(valid_for_member_tier). domain_includes(valid_for_member_tier, offer_shipping_details).
+  domain_includes(valid_for_member_tier, shipping_service).
+  range_includes(valid_for_member_tier, member_program_tier).
+property(valid_from). domain_includes(valid_from, certification). domain_includes(valid_from, financial_incentive).
+  domain_includes(valid_from, location_feature_specification).
+  domain_includes(valid_from, opening_hours_specification). domain_includes(valid_from, permit).
+  range_data_includes(valid_from, date). range_data_includes(valid_from, date_time).
+property(valid_in). domain_includes(valid_in, certification). domain_includes(valid_in, credential).
+  domain_includes(valid_in, permit). range_includes(valid_in, administrative_area).
+property(valid_through). domain_includes(valid_through, financial_incentive).
+  domain_includes(valid_through, job_posting). domain_includes(valid_through, location_feature_specification).
+  domain_includes(valid_through, opening_hours_specification). range_data_includes(valid_through, date).
+  range_data_includes(valid_through, date_time).
+property(valid_until). domain_includes(valid_until, permit). range_data_includes(valid_until, date).
+property(value). datatype_property(value). domain_includes(value, entity). domain_includes(value, property_value).
+  domain_includes(value, quantitative_value). range_data_includes(value, boolean). range_data_includes(value, number).
+  range_data_includes(value, text). range_includes(value, qualitative_value). range_includes(value, structured_value).
+property(value_max_length). domain_includes(value_max_length, property_value_specification).
+  range_data_includes(value_max_length, number).
+property(value_min_length). domain_includes(value_min_length, property_value_specification).
+  range_data_includes(value_min_length, number).
+property(value_name). domain_includes(value_name, property_value_specification).
+  range_data_includes(value_name, text).
+property(value_pattern). domain_includes(value_pattern, property_value_specification).
+  range_data_includes(value_pattern, text).
+property(value_reference). domain_includes(value_reference, property_value).
+  domain_includes(value_reference, qualitative_value). domain_includes(value_reference, quantitative_value).
+  range_data_includes(value_reference, text). range_includes(value_reference, defined_term).
+  range_includes(value_reference, enumeration). range_includes(value_reference, measurement_type_enumeration).
+  range_includes(value_reference, property_value). range_includes(value_reference, qualitative_value).
+  range_includes(value_reference, quantitative_value). range_includes(value_reference, structured_value).
+property(value_required). domain_includes(value_required, property_value_specification).
+  range_data_includes(value_required, boolean).
+property(video_format). domain_includes(video_format, broadcast_event).
+  domain_includes(video_format, screening_event). range_data_includes(video_format, text).
+property(was_attributed_to). domain(was_attributed_to, entity). object_property(was_attributed_to).
+  range(was_attributed_to, agent). sub_property(was_attributed_to, was_influenced_by).
+property(was_derived_from). annotation_property(was_derived_from). domain(was_derived_from, entity).
+  object_property(was_derived_from). range(was_derived_from, entity).
+  sub_property(was_derived_from, was_influenced_by).
+property(was_generated_by). domain(was_generated_by, entity). object_property(was_generated_by).
+  range(was_generated_by, action). sub_property(was_generated_by, was_influenced_by).
+property(was_influenced_by). domain_union(was_influenced_by, action). domain_union(was_influenced_by, agent).
+  domain_union(was_influenced_by, entity). object_property(was_influenced_by). range_union(was_influenced_by, action).
+  range_union(was_influenced_by, agent). range_union(was_influenced_by, entity).
+property(was_invalidated_by). domain(was_invalidated_by, entity). object_property(was_invalidated_by).
+  range(was_invalidated_by, action). sub_property(was_invalidated_by, was_influenced_by).
+property(was_quoted_from). domain(was_quoted_from, entity). object_property(was_quoted_from).
+  range(was_quoted_from, entity). sub_property(was_quoted_from, was_derived_from).
+property(was_revision_of). annotation_property(was_revision_of). domain(was_revision_of, entity).
+  object_property(was_revision_of). range(was_revision_of, entity). sub_property(was_revision_of, was_derived_from).
+property(work_hours). domain_includes(work_hours, job_posting). range_data_includes(work_hours, text).
+property(worst_rating). domain_includes(worst_rating, rating). range_data_includes(worst_rating, number).
+  range_data_includes(worst_rating, text).
+property(xpath). domain_includes(xpath, speakable_specification). domain_includes(xpath, web_page_element).
+  range_data_includes(xpath, x_path_type).
+property(has_rule).
+property(relation). object_property(relation). range(relation, thing).
+
+% ── values ──
+value(action_concepts). holds_kind(collection_member, action_concepts, action). member(collection, action_concepts).
+value(actions). holds_kind(collection_member, actions, transfer_action).
+  holds_kind(collection_member, actions, use_action). member(collection, actions).
+value(actions_common). holds_kind(collection_member, actions_common, accept_tracking_action).
+  holds_kind(collection_member, actions_common, aggregate_action).
+  holds_kind(collection_member, actions_common, annotate_action).
+  holds_kind(collection_member, actions_common, anonymize_action).
+  holds_kind(collection_member, actions_common, archive_action).
+  holds_kind(collection_member, actions_common, attribute_action).
+  holds_kind(collection_member, actions_common, compensate_action).
+  holds_kind(collection_member, actions_common, concurrent_use_action).
+  holds_kind(collection_member, actions_common, delete_action).
+  holds_kind(collection_member, actions_common, derive_action).
+  holds_kind(collection_member, actions_common, digitize_action).
+  holds_kind(collection_member, actions_common, display_action).
+  holds_kind(collection_member, actions_common, distribute_action).
+  holds_kind(collection_member, actions_common, ensure_exclusivity_action).
+  holds_kind(collection_member, actions_common, execute_action).
+  holds_kind(collection_member, actions_common, extract_action).
+  holds_kind(collection_member, actions_common, give_action).
+  holds_kind(collection_member, actions_common, grant_use_action).
+  holds_kind(collection_member, actions_common, include_action).
+  holds_kind(collection_member, actions_common, index_action).
+  holds_kind(collection_member, actions_common, install_action).
+  holds_kind(collection_member, actions_common, modify_action).
+  holds_kind(collection_member, actions_common, move_action).
+  holds_kind(collection_member, actions_common, next_policy_action).
+  holds_kind(collection_member, actions_common, obtain_consent_action).
+  holds_kind(collection_member, actions_common, playback_action).
+  holds_kind(collection_member, actions_common, present_action).
+  holds_kind(collection_member, actions_common, print_action).
+  holds_kind(collection_member, actions_common, read_action).
+  holds_kind(collection_member, actions_common, reproduce_action).
+  holds_kind(collection_member, actions_common, review_policy_action).
+  holds_kind(collection_member, actions_common, stream_action).
+  holds_kind(collection_member, actions_common, synchronize_action).
+  holds_kind(collection_member, actions_common, text_to_speech_action).
+  holds_kind(collection_member, actions_common, transform_action).
+  holds_kind(collection_member, actions_common, translate_action).
+  holds_kind(collection_member, actions_common, uninstall_action).
+  holds_kind(collection_member, actions_common, watermark_action). member(collection, actions_common).
+value(activation_fee). member(price_component_type_enumeration, activation_fee).
+value(active_action_status). member(action_status_type, active_action_status).
+value(aerobic_activity). member(physical_activity_category, aerobic_activity).
+value(album_release). member(music_album_release_type, album_release).
+value(alcohol_consideration). member(adult_oriented_enumeration, alcohol_consideration).
+value(algorithmic_media_digital_source). member(iptc_digital_source_enumeration, algorithmic_media_digital_source).
+value(algorithmically_enhanced_digital_source).
+  member(iptc_digital_source_enumeration, algorithmically_enhanced_digital_source).
+value(all_wheel_drive_configuration). member(drive_wheel_configuration_value, all_wheel_drive_configuration).
+value(allergies_health_aspect). member(health_aspect_enumeration, allergies_health_aspect).
+value(anaerobic_activity). member(physical_activity_category, anaerobic_activity).
+value(android_platform). member(digital_platform_enumeration, android_platform).
+value(asset_concepts). holds_kind(collection_member, asset_concepts, asset_collection).
+  holds_kind(collection_member, asset_concepts, thing). member(collection, asset_concepts).
+value(asset_party). member(collection, asset_party).
+value(asset_relations). member(collection, asset_relations).
+value(asset_relations_common). member(collection, asset_relations_common).
+value(audiobook_format). member(book_format_type, audiobook_format).
+value(authoritative_legal_value). member(legal_value_level, authoritative_legal_value).
+value(back_order). member(item_availability, back_order).
+value(balance). member(physical_activity_category, balance).
+value(basic_income). member(government_benefits_type, basic_income).
+value(benefits_health_aspect). member(health_aspect_enumeration, benefits_health_aspect).
+value(body_measurement_arm). member(body_measurement_type_enumeration, body_measurement_arm).
+value(body_measurement_bust). member(body_measurement_type_enumeration, body_measurement_bust).
+value(body_measurement_chest). member(body_measurement_type_enumeration, body_measurement_chest).
+value(body_measurement_foot). member(body_measurement_type_enumeration, body_measurement_foot).
+value(body_measurement_hand). member(body_measurement_type_enumeration, body_measurement_hand).
+value(body_measurement_head). member(body_measurement_type_enumeration, body_measurement_head).
+value(body_measurement_height). member(body_measurement_type_enumeration, body_measurement_height).
+value(body_measurement_hips). member(body_measurement_type_enumeration, body_measurement_hips).
+value(body_measurement_inside_leg). member(body_measurement_type_enumeration, body_measurement_inside_leg).
+value(body_measurement_neck). member(body_measurement_type_enumeration, body_measurement_neck).
+value(body_measurement_underbust). member(body_measurement_type_enumeration, body_measurement_underbust).
+value(body_measurement_waist). member(body_measurement_type_enumeration, body_measurement_waist).
+value(body_measurement_weight). member(body_measurement_type_enumeration, body_measurement_weight).
+value(broadcast_release). member(music_album_release_type, broadcast_release).
+value(business_support). member(government_benefits_type, business_support).
+value(by_bank_transfer_in_advance). member(payment_method_type, by_bank_transfer_in_advance).
+value(by_invoice). member(payment_method_type, by_invoice).
+value(cash). member(payment_method_type, cash).
+value(cassette_format). member(music_release_format_type, cassette_format).
+value(causes_health_aspect). member(health_aspect_enumeration, causes_health_aspect).
+value(cd_format). member(music_release_format_type, cd_format).
+value(certification_active). member(certification_status_enumeration, certification_active).
+value(certification_inactive). member(certification_status_enumeration, certification_inactive).
+value(charitable_incorporated_organization). member(uk_nonprofit_type, charitable_incorporated_organization).
+value(check_in_advance). member(payment_method_type, check_in_advance).
+value(cleaning_fee). member(price_component_type_enumeration, cleaning_fee).
+value(co_op). member(game_play_mode, co_op).
+value(cod). member(payment_method_type, cod).
+value(comment_permission). member(digital_document_permission_type, comment_permission).
+value(compilation_album). member(music_album_production_type, compilation_album).
+value(completed_action_status). member(action_status_type, completed_action_status).
+value(composite_capture_digital_source). member(iptc_digital_source_enumeration, composite_capture_digital_source).
+value(composite_digital_source). member(iptc_digital_source_enumeration, composite_digital_source).
+value(composite_synthetic_digital_source).
+  member(iptc_digital_source_enumeration, composite_synthetic_digital_source).
+value(composite_with_trained_algorithmic_media_digital_source).
+  member(iptc_digital_source_enumeration, composite_with_trained_algorithmic_media_digital_source).
+value(conflict_concepts). member(collection, conflict_concepts).
+value(constraint_left_operand_common). member(collection, constraint_left_operand_common).
+value(constraint_logical_operands). member(collection, constraint_logical_operands).
+value(constraint_relational_operators). member(collection, constraint_relational_operators).
+value(constraint_right_op_common). member(collection, constraint_right_op_common).
+value(constraints). member(collection, constraints).
+value(contagiousness_health_aspect). member(health_aspect_enumeration, contagiousness_health_aspect).
+value(damaged_condition). member(offer_item_condition, damaged_condition).
+value(dangerous_good_consideration). member(adult_oriented_enumeration, dangerous_good_consideration).
+value(data_driven_media_digital_source). member(iptc_digital_source_enumeration, data_driven_media_digital_source).
+value(de_cooperative_charity). member(de_nonprofit_type, de_cooperative_charity).
+value(de_foundation_charity). member(de_nonprofit_type, de_foundation_charity).
+value(de_joint_stock_company_charity). member(de_nonprofit_type, de_joint_stock_company_charity).
+value(de_limited_liability_charity). member(de_nonprofit_type, de_limited_liability_charity).
+value(de_not_registered_association_charity). member(de_nonprofit_type, de_not_registered_association_charity).
+value(de_public_charity). member(de_nonprofit_type, de_public_charity).
+value(de_registered_association_charity). member(de_nonprofit_type, de_registered_association_charity).
+value(decontextualized_content). member(media_manipulation_rating_enumeration, decontextualized_content).
+value(definitive_legal_value). member(legal_value_level, definitive_legal_value).
+value(demo_album). member(music_album_production_type, demo_album).
+value(demo_game_availability). member(game_availability_enumeration, demo_game_availability).
+value(deprecated_terms). member(collection, deprecated_terms).
+value(desktop_web_platform). member(digital_platform_enumeration, desktop_web_platform).
+value(digital_art_digital_source). member(iptc_digital_source_enumeration, digital_art_digital_source).
+value(digital_audio_tape_format). member(music_release_format_type, digital_audio_tape_format).
+value(digital_capture_digital_source). member(iptc_digital_source_enumeration, digital_capture_digital_source).
+value(digital_format). member(music_release_format_type, digital_format).
+value(direct_debit). member(payment_method_type, direct_debit).
+value(disability_support). member(government_benefits_type, disability_support).
+value(discontinued). member(item_availability, discontinued).
+value(distance_fee). member(price_component_type_enumeration, distance_fee).
+value(dj_mix_album). member(music_album_production_type, dj_mix_album).
+value(downpayment). member(price_component_type_enumeration, downpayment).
+value(driving_school_vehicle_usage). member(car_usage_type, driving_school_vehicle_usage).
+value(duties). member(collection, duties).
+value(dvd_format). member(music_release_format_type, dvd_format).
+value(e_book). member(book_format_type, e_book).
+value(edited_or_cropped_content). member(media_manipulation_rating_enumeration, edited_or_cropped_content).
+value(effectiveness_health_aspect). member(health_aspect_enumeration, effectiveness_health_aspect).
+value(energy_star_certified). member(energy_star_energy_efficiency_enumeration, energy_star_certified).
+value(ep_release). member(music_album_release_type, ep_release).
+value(eu_energy_efficiency_category_a). member(eu_energy_efficiency_enumeration, eu_energy_efficiency_category_a).
+value(eu_energy_efficiency_category_a1_plus).
+  member(eu_energy_efficiency_enumeration, eu_energy_efficiency_category_a1_plus).
+value(eu_energy_efficiency_category_a2_plus).
+  member(eu_energy_efficiency_enumeration, eu_energy_efficiency_category_a2_plus).
+value(eu_energy_efficiency_category_a3_plus).
+  member(eu_energy_efficiency_enumeration, eu_energy_efficiency_category_a3_plus).
+value(eu_energy_efficiency_category_b). member(eu_energy_efficiency_enumeration, eu_energy_efficiency_category_b).
+value(eu_energy_efficiency_category_c). member(eu_energy_efficiency_enumeration, eu_energy_efficiency_category_c).
+value(eu_energy_efficiency_category_d). member(eu_energy_efficiency_enumeration, eu_energy_efficiency_category_d).
+value(eu_energy_efficiency_category_e). member(eu_energy_efficiency_enumeration, eu_energy_efficiency_category_e).
+value(eu_energy_efficiency_category_f). member(eu_energy_efficiency_enumeration, eu_energy_efficiency_category_f).
+value(eu_energy_efficiency_category_g). member(eu_energy_efficiency_enumeration, eu_energy_efficiency_category_g).
+value(event_cancelled). member(event_status_type, event_cancelled).
+value(event_moved_online). member(event_status_type, event_moved_online).
+value(event_postponed). member(event_status_type, event_postponed).
+value(event_rescheduled). member(event_status_type, event_rescheduled).
+value(event_scheduled). member(event_status_type, event_scheduled).
+value(example_measurement_method_enum). member(measurement_method_enum, example_measurement_method_enum).
+value(exchange_refund). member(refund_type_enumeration, exchange_refund).
+value(failed_action_status). member(action_status_type, failed_action_status).
+value(flexibility). member(physical_activity_category, flexibility).
+value(four_wheel_drive_configuration). member(drive_wheel_configuration_value, four_wheel_drive_configuration).
+value(free_return). member(return_fees_enumeration, free_return).
+value(front_wheel_drive_configuration). member(drive_wheel_configuration_value, front_wheel_drive_configuration).
+value(fulfillment_type_collection_point). member(fulfillment_type_enumeration, fulfillment_type_collection_point).
+value(fulfillment_type_delivery). member(fulfillment_type_enumeration, fulfillment_type_delivery).
+value(fulfillment_type_pickup_dropoff). member(fulfillment_type_enumeration, fulfillment_type_pickup_dropoff).
+value(fulfillment_type_pickup_in_store). member(fulfillment_type_enumeration, fulfillment_type_pickup_in_store).
+value(fulfillment_type_scheduled_delivery). member(fulfillment_type_enumeration, fulfillment_type_scheduled_delivery).
+value(full_game_availability). member(game_availability_enumeration, full_game_availability).
+value(full_refund). member(refund_type_enumeration, full_refund).
+value(generic_web_platform). member(digital_platform_enumeration, generic_web_platform).
+value(getting_access_health_aspect). member(health_aspect_enumeration, getting_access_health_aspect).
+value(graphic_novel). member(book_format_type, graphic_novel).
+value(group_boarding_policy). member(boarding_policy_type, group_boarding_policy).
+value(hardcover). member(book_format_type, hardcover).
+value(health_care). member(government_benefits_type, health_care).
+value(healthcare_consideration). member(adult_oriented_enumeration, healthcare_consideration).
+value(hearing_impaired_supported). member(contact_point_option, hearing_impaired_supported).
+value(how_it_works_health_aspect). member(health_aspect_enumeration, how_it_works_health_aspect).
+value(how_or_where_health_aspect). member(health_aspect_enumeration, how_or_where_health_aspect).
+value(in_force). member(legal_force_status, in_force).
+value(in_stock). member(item_availability, in_stock).
+value(in_store_only). member(item_availability, in_store_only).
+value(in_store_prepay). member(payment_method_type, in_store_prepay).
+value(incentive_qualified_expense_type_goods_only).
+  member(incentive_qualified_expense_type, incentive_qualified_expense_type_goods_only).
+value(incentive_qualified_expense_type_goods_or_services).
+  member(incentive_qualified_expense_type, incentive_qualified_expense_type_goods_or_services).
+value(incentive_qualified_expense_type_services_only).
+  member(incentive_qualified_expense_type, incentive_qualified_expense_type_services_only).
+value(incentive_qualified_expense_type_utility_bill).
+  member(incentive_qualified_expense_type, incentive_qualified_expense_type_utility_bill).
+value(incentive_status_active). member(incentive_status, incentive_status_active).
+value(incentive_status_in_development). member(incentive_status, incentive_status_in_development).
+value(incentive_status_on_hold). member(incentive_status, incentive_status_on_hold).
+value(incentive_status_retired). member(incentive_status, incentive_status_retired).
+value(incentive_type_loan). member(incentive_type, incentive_type_loan).
+value(incentive_type_rebate_or_subsidy). member(incentive_type, incentive_type_rebate_or_subsidy).
+value(incentive_type_tax_credit). member(incentive_type, incentive_type_tax_credit).
+value(incentive_type_tax_deduction). member(incentive_type, incentive_type_tax_deduction).
+value(incentive_type_tax_waiver). member(incentive_type, incentive_type_tax_waiver).
+value(ingredients_health_aspect). member(health_aspect_enumeration, ingredients_health_aspect).
+value(installment). member(price_component_type_enumeration, installment).
+value(invoice_price). member(price_type_enumeration, invoice_price).
+value(ios_platform). member(digital_platform_enumeration, ios_platform).
+value(it_amateur_sports_club_charity). member(it_nonprofit_type, it_amateur_sports_club_charity).
+value(it_associative_network_charity). member(it_nonprofit_type, it_associative_network_charity).
+value(it_cooperative_charity). holds(superseded_by, it_cooperative_charity, it_social_cooperative_charity).
+  member(it_nonprofit_type, it_cooperative_charity).
+value(it_mutual_aid_charity). member(it_nonprofit_type, it_mutual_aid_charity).
+value(it_other_third_sector_entity_charity). member(it_nonprofit_type, it_other_third_sector_entity_charity).
+value(it_philanthropic_entity_charity). member(it_nonprofit_type, it_philanthropic_entity_charity).
+value(it_social_company_charity). holds(superseded_by, it_social_company_charity, it_social_enterprise_charity).
+  member(it_nonprofit_type, it_social_company_charity).
+value(it_social_cooperative_charity). member(it_nonprofit_type, it_social_cooperative_charity).
+value(it_social_enterprise_charity). member(it_nonprofit_type, it_social_enterprise_charity).
+value(it_social_promotion_charity). member(it_nonprofit_type, it_social_promotion_charity).
+value(it_sport_company_charity). holds(superseded_by, it_sport_company_charity, it_amateur_sports_club_charity).
+  member(it_nonprofit_type, it_sport_company_charity).
+value(it_volunteer_association_charity). member(it_nonprofit_type, it_volunteer_association_charity).
+value(item_list_order_ascending). member(item_list_order_type, item_list_order_ascending).
+value(item_list_order_descending). member(item_list_order_type, item_list_order_descending).
+value(item_list_unordered). member(item_list_order_type, item_list_unordered).
+value(keep_product). member(return_method_enumeration, keep_product).
+value(laser_disc_format). member(music_release_format_type, laser_disc_format).
+value(left_hand_driving). member(steering_position_value, left_hand_driving).
+value(leisure_time_activity). member(physical_activity_category, leisure_time_activity).
+value(limited_availability). member(item_availability, limited_availability).
+value(limited_by_guarantee_charity). member(uk_nonprofit_type, limited_by_guarantee_charity).
+value(list_price). member(price_type_enumeration, list_price).
+value(live_album). member(music_album_production_type, live_album).
+value(living_with_health_aspect). member(health_aspect_enumeration, living_with_health_aspect).
+value(locker_delivery). member(delivery_method, locker_delivery).
+value(logical_constraints). member(collection, logical_constraints).
+value(ltr_direction). member(text_direction, ltr_direction).
+value(made_to_order). member(item_availability, made_to_order).
+value(maximum_retail_price). member(price_type_enumeration, maximum_retail_price).
+value(may_treat_health_aspect). member(health_aspect_enumeration, may_treat_health_aspect).
+value(merchant_return_finite_return_window).
+  member(merchant_return_enumeration, merchant_return_finite_return_window).
+value(merchant_return_not_permitted). member(merchant_return_enumeration, merchant_return_not_permitted).
+value(merchant_return_unlimited_window). member(merchant_return_enumeration, merchant_return_unlimited_window).
+value(merchant_return_unspecified). member(merchant_return_enumeration, merchant_return_unspecified).
+value(minimum_advertised_price). member(price_type_enumeration, minimum_advertised_price).
+value(minor_human_edits_digital_source). member(iptc_digital_source_enumeration, minor_human_edits_digital_source).
+value(misconceptions_health_aspect). member(health_aspect_enumeration, misconceptions_health_aspect).
+value(mixed_event_attendance_mode). member(event_attendance_mode_enumeration, mixed_event_attendance_mode).
+value(mixtape_album). member(music_album_production_type, mixtape_album).
+value(mobile_web_platform). member(digital_platform_enumeration, mobile_web_platform).
+value(msrp). member(price_type_enumeration, msrp).
+value(multi_frame_computational_capture_digital_source).
+  member(iptc_digital_source_enumeration, multi_frame_computational_capture_digital_source).
+value(multi_player). member(game_play_mode, multi_player).
+value(narcotic_consideration). member(adult_oriented_enumeration, narcotic_consideration).
+value(negative_film_digital_source). member(iptc_digital_source_enumeration, negative_film_digital_source).
+value(new_condition). member(offer_item_condition, new_condition).
+value(nonprofit501a). member(us_nonprofit_type, nonprofit501a).
+value(nonprofit501c1). member(us_nonprofit_type, nonprofit501c1).
+value(nonprofit501c10). member(us_nonprofit_type, nonprofit501c10).
+value(nonprofit501c11). member(us_nonprofit_type, nonprofit501c11).
+value(nonprofit501c12). member(us_nonprofit_type, nonprofit501c12).
+value(nonprofit501c13). member(us_nonprofit_type, nonprofit501c13).
+value(nonprofit501c14). member(us_nonprofit_type, nonprofit501c14).
+value(nonprofit501c15). member(us_nonprofit_type, nonprofit501c15).
+value(nonprofit501c16). member(us_nonprofit_type, nonprofit501c16).
+value(nonprofit501c17). member(us_nonprofit_type, nonprofit501c17).
+value(nonprofit501c18). member(us_nonprofit_type, nonprofit501c18).
+value(nonprofit501c19). member(us_nonprofit_type, nonprofit501c19).
+value(nonprofit501c2). member(us_nonprofit_type, nonprofit501c2).
+value(nonprofit501c20). member(us_nonprofit_type, nonprofit501c20).
+value(nonprofit501c21). member(us_nonprofit_type, nonprofit501c21).
+value(nonprofit501c22). member(us_nonprofit_type, nonprofit501c22).
+value(nonprofit501c23). member(us_nonprofit_type, nonprofit501c23).
+value(nonprofit501c24). member(us_nonprofit_type, nonprofit501c24).
+value(nonprofit501c25). member(us_nonprofit_type, nonprofit501c25).
+value(nonprofit501c26). member(us_nonprofit_type, nonprofit501c26).
+value(nonprofit501c27). member(us_nonprofit_type, nonprofit501c27).
+value(nonprofit501c28). member(us_nonprofit_type, nonprofit501c28).
+value(nonprofit501c3). member(us_nonprofit_type, nonprofit501c3).
+value(nonprofit501c4). member(us_nonprofit_type, nonprofit501c4).
+value(nonprofit501c5). member(us_nonprofit_type, nonprofit501c5).
+value(nonprofit501c6). member(us_nonprofit_type, nonprofit501c6).
+value(nonprofit501c7). member(us_nonprofit_type, nonprofit501c7).
+value(nonprofit501c8). member(us_nonprofit_type, nonprofit501c8).
+value(nonprofit501c9). member(us_nonprofit_type, nonprofit501c9).
+value(nonprofit501d). member(us_nonprofit_type, nonprofit501d).
+value(nonprofit501e). member(us_nonprofit_type, nonprofit501e).
+value(nonprofit501f). member(us_nonprofit_type, nonprofit501f).
+value(nonprofit501k). member(us_nonprofit_type, nonprofit501k).
+value(nonprofit501n). member(us_nonprofit_type, nonprofit501n).
+value(nonprofit501q). member(us_nonprofit_type, nonprofit501q).
+value(nonprofit527). member(us_nonprofit_type, nonprofit527).
+value(nonprofit_anbi). member(nl_nonprofit_type, nonprofit_anbi).
+value(nonprofit_sbbi). member(nl_nonprofit_type, nonprofit_sbbi).
+value(not_in_force). member(legal_force_status, not_in_force).
+value(occupational_activity). member(physical_activity_category, occupational_activity).
+value(official_legal_value). member(legal_value_level, official_legal_value).
+value(offline_event_attendance_mode). member(event_attendance_mode_enumeration, offline_event_attendance_mode).
+value(offline_permanently). member(game_server_status, offline_permanently).
+value(offline_temporarily). member(game_server_status, offline_temporarily).
+value(on_site_pickup). member(delivery_method, on_site_pickup).
+value(one_time_payments). member(government_benefits_type, one_time_payments).
+value(online). member(game_server_status, online).
+value(online_event_attendance_mode). member(event_attendance_mode_enumeration, online_event_attendance_mode).
+value(online_full). member(game_server_status, online_full).
+value(online_only). member(item_availability, online_only).
+value(order_cancelled). member(order_status, order_cancelled).
+value(order_delivered). member(order_status, order_delivered).
+value(order_in_transit). member(order_status, order_in_transit).
+value(order_payment_due). member(order_status, order_payment_due).
+value(order_pickup_available). member(order_status, order_pickup_available).
+value(order_problem). member(order_status, order_problem).
+value(order_processing). member(order_status, order_processing).
+value(order_returned). member(order_status, order_returned).
+value(original_media_content). member(media_manipulation_rating_enumeration, original_media_content).
+value(original_shipping_fees). member(return_fees_enumeration, original_shipping_fees).
+value(out_of_stock). member(item_availability, out_of_stock).
+value(overview_health_aspect). member(health_aspect_enumeration, overview_health_aspect).
+value(paid_leave). member(government_benefits_type, paid_leave).
+value(pamphlet). member(book_format_type, pamphlet).
+value(paperback). member(book_format_type, paperback).
+value(parcel_service). member(delivery_method, parcel_service).
+value(parental_support). member(government_benefits_type, parental_support).
+value(parking_map). member(map_category_type, parking_map).
+value(partially_in_force). member(legal_force_status, partially_in_force).
+value(party_concepts). holds_kind(collection_member, party_concepts, agent).
+  holds_kind(collection_member, party_concepts, party_collection). member(collection, party_concepts).
+value(party_roles). member(collection, party_roles).
+value(party_roles_common). member(collection, party_roles_common).
+value(patient_experience_health_aspect). member(health_aspect_enumeration, patient_experience_health_aspect).
+value(payment_automatically_applied). member(payment_status_type, payment_automatically_applied).
+value(payment_complete). member(payment_status_type, payment_complete).
+value(payment_declined). member(payment_status_type, payment_declined).
+value(payment_due). member(payment_status_type, payment_due).
+value(payment_past_due). member(payment_status_type, payment_past_due).
+value(permissions). member(collection, permissions).
+value(phone_carrier_payment). member(payment_method_type, phone_carrier_payment).
+value(policy_concepts). member(collection, policy_concepts).
+value(policy_sub_classes). member(collection, policy_sub_classes).
+value(policy_sub_classes_common). member(collection, policy_sub_classes_common).
+value(positive_film_digital_source). member(iptc_digital_source_enumeration, positive_film_digital_source).
+value(potential_action_status). member(action_status_type, potential_action_status).
+value(pre_order). member(item_availability, pre_order).
+value(pre_sale). member(item_availability, pre_sale).
+value(pregnancy_health_aspect). member(health_aspect_enumeration, pregnancy_health_aspect).
+value(prevention_health_aspect). member(health_aspect_enumeration, prevention_health_aspect).
+value(print_digital_source). member(iptc_digital_source_enumeration, print_digital_source).
+value(product_return_finite_return_window).
+  holds(superseded_by, product_return_finite_return_window, merchant_return_finite_return_window).
+  member(product_return_enumeration, product_return_finite_return_window).
+value(product_return_not_permitted).
+  holds(superseded_by, product_return_not_permitted, merchant_return_not_permitted).
+  member(product_return_enumeration, product_return_not_permitted).
+value(product_return_unlimited_window).
+  holds(superseded_by, product_return_unlimited_window, merchant_return_unlimited_window).
+  member(product_return_enumeration, product_return_unlimited_window).
+value(product_return_unspecified). holds(superseded_by, product_return_unspecified, merchant_return_unspecified).
+  member(product_return_enumeration, product_return_unspecified).
+value(prognosis_health_aspect). member(health_aspect_enumeration, prognosis_health_aspect).
+value(prohibitions). member(collection, prohibitions).
+value(purchase_type_lease). member(purchase_type, purchase_type_lease).
+value(purchase_type_new_purchase). member(purchase_type, purchase_type_new_purchase).
+value(purchase_type_trade_in). member(purchase_type, purchase_type_trade_in).
+value(purchase_type_used_purchase). member(purchase_type, purchase_type_used_purchase).
+value(read_permission). member(digital_document_permission_type, read_permission).
+value(rear_wheel_drive_configuration). member(drive_wheel_configuration_value, rear_wheel_drive_configuration).
+value(reduced_relevance_for_children_consideration).
+  member(adult_oriented_enumeration, reduced_relevance_for_children_consideration).
+value(refurbished_condition). member(offer_item_condition, refurbished_condition).
+value(regular_price). member(price_type_enumeration, regular_price).
+value(related_topics_health_aspect). member(health_aspect_enumeration, related_topics_health_aspect).
+value(remix_album). member(music_album_production_type, remix_album).
+value(rental_vehicle_usage). member(car_usage_type, rental_vehicle_usage).
+value(reservation_cancelled). member(reservation_status_type, reservation_cancelled).
+value(reservation_confirmed). member(reservation_status_type, reservation_confirmed).
+value(reservation_hold). member(reservation_status_type, reservation_hold).
+value(reservation_pending). member(reservation_status_type, reservation_pending).
+value(reserved). member(item_availability, reserved).
+value(restocking_fees). member(return_fees_enumeration, restocking_fees).
+value(return_at_kiosk). member(return_method_enumeration, return_at_kiosk).
+value(return_by_mail). member(return_method_enumeration, return_by_mail).
+value(return_fees_customer_responsibility). member(return_fees_enumeration, return_fees_customer_responsibility).
+value(return_in_store). member(return_method_enumeration, return_in_store).
+value(return_label_customer_responsibility).
+  member(return_label_source_enumeration, return_label_customer_responsibility).
+value(return_label_download_and_print). member(return_label_source_enumeration, return_label_download_and_print).
+value(return_label_in_box). member(return_label_source_enumeration, return_label_in_box).
+value(return_shipping_fees). member(return_fees_enumeration, return_shipping_fees).
+value(right_hand_driving). member(steering_position_value, right_hand_driving).
+value(risks_or_complications_health_aspect). member(health_aspect_enumeration, risks_or_complications_health_aspect).
+value(rsvp_response_maybe). member(rsvp_response_type, rsvp_response_maybe).
+value(rsvp_response_no). member(rsvp_response_type, rsvp_response_no).
+value(rsvp_response_yes). member(rsvp_response_type, rsvp_response_yes).
+value(rtl_direction). member(text_direction, rtl_direction).
+value(rule_concepts). member(collection, rule_concepts).
+value(safety_health_aspect). member(health_aspect_enumeration, safety_health_aspect).
+value(sale_price). member(price_type_enumeration, sale_price).
+value(satire_or_parody_content). member(media_manipulation_rating_enumeration, satire_or_parody_content).
+value(screen_capture_digital_source). member(iptc_digital_source_enumeration, screen_capture_digital_source).
+value(screening_health_aspect). member(health_aspect_enumeration, screening_health_aspect).
+value(seating_map). member(map_category_type, seating_map).
+value(see_doctor_health_aspect). member(health_aspect_enumeration, see_doctor_health_aspect).
+value(self_care_health_aspect). member(health_aspect_enumeration, self_care_health_aspect).
+value(sexual_content_consideration). member(adult_oriented_enumeration, sexual_content_consideration).
+value(side_effects_health_aspect). member(health_aspect_enumeration, side_effects_health_aspect).
+value(single_player). member(game_play_mode, single_player).
+value(single_release). member(music_album_release_type, single_release).
+value(size_system_imperial). member(size_system_enumeration, size_system_imperial).
+value(size_system_metric). member(size_system_enumeration, size_system_metric).
+value(sold_out). member(item_availability, sold_out).
+value(soundtrack_album). member(music_album_production_type, soundtrack_album).
+value(spoken_word_album). member(music_album_production_type, spoken_word_album).
+value(srp). member(price_type_enumeration, srp).
+value(staged_content). member(media_manipulation_rating_enumeration, staged_content).
+value(stages_health_aspect). member(health_aspect_enumeration, stages_health_aspect).
+value(store_credit_refund). member(refund_type_enumeration, store_credit_refund).
+value(strength_training). member(physical_activity_category, strength_training).
+value(strikethrough_price). member(price_type_enumeration, strikethrough_price).
+value(studio_album). member(music_album_production_type, studio_album).
+value(subscription). member(price_component_type_enumeration, subscription).
+value(symptoms_health_aspect). member(health_aspect_enumeration, symptoms_health_aspect).
+value(taxi_vehicle_usage). member(car_usage_type, taxi_vehicle_usage).
+value(tier_benefit_loyalty_points). member(tier_benefit_enumeration, tier_benefit_loyalty_points).
+value(tier_benefit_loyalty_price). member(tier_benefit_enumeration, tier_benefit_loyalty_price).
+value(tier_benefit_loyalty_returns). member(tier_benefit_enumeration, tier_benefit_loyalty_returns).
+value(tier_benefit_loyalty_shipping). member(tier_benefit_enumeration, tier_benefit_loyalty_shipping).
+value(tobacco_nicotine_consideration). member(adult_oriented_enumeration, tobacco_nicotine_consideration).
+value(toll_free). member(contact_point_option, toll_free).
+value(trained_algorithmic_media_digital_source).
+  member(iptc_digital_source_enumeration, trained_algorithmic_media_digital_source).
+value(transformed_content). member(media_manipulation_rating_enumeration, transformed_content).
+value(transit_map). member(map_category_type, transit_map).
+value(treatments_health_aspect). member(health_aspect_enumeration, treatments_health_aspect).
+value(types_health_aspect). member(health_aspect_enumeration, types_health_aspect).
+value(uk_trust). member(uk_nonprofit_type, uk_trust).
+value(unclassified_adult_consideration). member(adult_oriented_enumeration, unclassified_adult_consideration).
+value(unemployment_support). member(government_benefits_type, unemployment_support).
+value(unincorporated_association_charity). member(uk_nonprofit_type, unincorporated_association_charity).
+value(unofficial_legal_value). member(legal_value_level, unofficial_legal_value).
+value(usage_or_schedule_health_aspect). member(health_aspect_enumeration, usage_or_schedule_health_aspect).
+value(used_condition). member(offer_item_condition, used_condition).
+value(venue_map). member(map_category_type, venue_map).
+value(vinyl_format). member(music_release_format_type, vinyl_format).
+value(violence_consideration). member(adult_oriented_enumeration, violence_consideration).
+value(virtual_recording_digital_source). member(iptc_digital_source_enumeration, virtual_recording_digital_source).
+value(weapon_consideration). member(adult_oriented_enumeration, weapon_consideration).
+value(wearable_measurement_back). member(wearable_measurement_type_enumeration, wearable_measurement_back).
+value(wearable_measurement_chest_or_bust).
+  member(wearable_measurement_type_enumeration, wearable_measurement_chest_or_bust).
+value(wearable_measurement_collar). member(wearable_measurement_type_enumeration, wearable_measurement_collar).
+value(wearable_measurement_cup). member(wearable_measurement_type_enumeration, wearable_measurement_cup).
+value(wearable_measurement_height). member(wearable_measurement_type_enumeration, wearable_measurement_height).
+value(wearable_measurement_hips). member(wearable_measurement_type_enumeration, wearable_measurement_hips).
+value(wearable_measurement_inseam). member(wearable_measurement_type_enumeration, wearable_measurement_inseam).
+value(wearable_measurement_length). member(wearable_measurement_type_enumeration, wearable_measurement_length).
+value(wearable_measurement_outside_leg).
+  member(wearable_measurement_type_enumeration, wearable_measurement_outside_leg).
+value(wearable_measurement_sleeve). member(wearable_measurement_type_enumeration, wearable_measurement_sleeve).
+value(wearable_measurement_waist). member(wearable_measurement_type_enumeration, wearable_measurement_waist).
+value(wearable_measurement_width). member(wearable_measurement_type_enumeration, wearable_measurement_width).
+value(wearable_size_group_big). member(wearable_size_group_enumeration, wearable_size_group_big).
+value(wearable_size_group_boys). member(wearable_size_group_enumeration, wearable_size_group_boys).
+value(wearable_size_group_extra_short). member(wearable_size_group_enumeration, wearable_size_group_extra_short).
+value(wearable_size_group_extra_tall). member(wearable_size_group_enumeration, wearable_size_group_extra_tall).
+value(wearable_size_group_girls). member(wearable_size_group_enumeration, wearable_size_group_girls).
+value(wearable_size_group_husky). member(wearable_size_group_enumeration, wearable_size_group_husky).
+value(wearable_size_group_infants). member(wearable_size_group_enumeration, wearable_size_group_infants).
+value(wearable_size_group_juniors). member(wearable_size_group_enumeration, wearable_size_group_juniors).
+value(wearable_size_group_maternity). member(wearable_size_group_enumeration, wearable_size_group_maternity).
+value(wearable_size_group_mens). member(wearable_size_group_enumeration, wearable_size_group_mens).
+value(wearable_size_group_misses). member(wearable_size_group_enumeration, wearable_size_group_misses).
+value(wearable_size_group_petite). member(wearable_size_group_enumeration, wearable_size_group_petite).
+value(wearable_size_group_plus). member(wearable_size_group_enumeration, wearable_size_group_plus).
+value(wearable_size_group_regular). member(wearable_size_group_enumeration, wearable_size_group_regular).
+value(wearable_size_group_short). member(wearable_size_group_enumeration, wearable_size_group_short).
+value(wearable_size_group_tall). member(wearable_size_group_enumeration, wearable_size_group_tall).
+value(wearable_size_group_womens). member(wearable_size_group_enumeration, wearable_size_group_womens).
+value(wearable_size_system_au). member(wearable_size_system_enumeration, wearable_size_system_au).
+value(wearable_size_system_br). member(wearable_size_system_enumeration, wearable_size_system_br).
+value(wearable_size_system_cn). member(wearable_size_system_enumeration, wearable_size_system_cn).
+value(wearable_size_system_continental). member(wearable_size_system_enumeration, wearable_size_system_continental).
+value(wearable_size_system_de). member(wearable_size_system_enumeration, wearable_size_system_de).
+value(wearable_size_system_en13402). member(wearable_size_system_enumeration, wearable_size_system_en13402).
+value(wearable_size_system_europe). member(wearable_size_system_enumeration, wearable_size_system_europe).
+value(wearable_size_system_fr). member(wearable_size_system_enumeration, wearable_size_system_fr).
+value(wearable_size_system_gs1). member(wearable_size_system_enumeration, wearable_size_system_gs1).
+value(wearable_size_system_it). member(wearable_size_system_enumeration, wearable_size_system_it).
+value(wearable_size_system_jp). member(wearable_size_system_enumeration, wearable_size_system_jp).
+value(wearable_size_system_mx). member(wearable_size_system_enumeration, wearable_size_system_mx).
+value(wearable_size_system_uk). member(wearable_size_system_enumeration, wearable_size_system_uk).
+value(wearable_size_system_us). member(wearable_size_system_enumeration, wearable_size_system_us).
+value(write_permission). member(digital_document_permission_type, write_permission).
+value(zone_boarding_policy). member(boarding_policy_type, zone_boarding_policy).
+
+% ── datatypes ──
+datatype(any_uri).
+datatype(boolean).
+datatype(css_selector_type). sub_datatype(css_selector_type, text).
+datatype(date).
+datatype(date_time).
+datatype(date_time_stamp).
+datatype(decimal).
+datatype(distance_magnitude). sub_datatype(distance_magnitude, magnitude).
+datatype(double).
+datatype(energy_magnitude). sub_datatype(energy_magnitude, magnitude).
+datatype(float). sub_datatype(float, number).
+datatype(g_day).
+datatype(g_month).
+datatype(g_year).
+datatype(g_year_month).
+datatype(general_day).
+datatype(general_month).
+datatype(general_year).
+datatype(integer). sub_datatype(integer, number).
+datatype(iso_duration). sub_datatype(iso_duration, magnitude).
+datatype(lang_string).
+datatype(language_tag).
+datatype(latex_string). sub_datatype(latex_string, string).
+datatype(magnitude).
+datatype(mass_magnitude). sub_datatype(mass_magnitude, magnitude).
+datatype(non_negative_integer).
+datatype(number).
+datatype(pronounceable_text). sub_datatype(pronounceable_text, text).
+datatype(string).
+datatype(text).
+datatype(time_of_day).
+datatype(ucu_mcs). sub_datatype(ucu_mcs, string).
+datatype(url). sub_datatype(url, text).
+datatype(x_path_type). sub_datatype(x_path_type, text).

@@ -2,14 +2,14 @@
 % ontology includes this file after its own layers and stages (which must have stages "act", "remedies" and "price_remedies" and a layer "dyn").
 catalog nina_ontology 2.
 include "classes/classes.llp".       include "classes/facts.llp".
-include "qualities/qualities.llp".   include "qualities/facts.llp".
-include "evidence/evidence.llp".     include "evidence/facts.llp".
-include "activity/activity.llp".     include "activity/facts.llp".
-include "influence/influence.llp".   include "influence/facts.llp".
-include "remedy/remedy.llp".         include "remedy/facts.llp".
-include "remedy/offer.llp".          % the remedy choice offered to a person (inert without person_chooses)
-include "agency/agency.llp".         include "agency/facts.llp".
-include "meaning/meaning.llp".       include "meaning/facts.llp".
-include "security/security.llp".     include "security/facts.llp".   % her trust model: privacy, the one confirmation protocol (SECURITY.md)
-include "pursuit/pursuit.llp".       include "pursuit/facts.llp".    % the recursion of her loop: base case, budget, progress (LOOP.md)
-include "attention/attention.llp".   include "attention/facts.llp".  % what is before them, and what a bare "it" means (nina-live docs/design/card-gestures.md)
+include "behavior/qualities/qualities.llp".   include "behavior/qualities/facts.llp".
+include "policy/evidence/evidence.llp".     include "policy/evidence/facts.llp".
+include "behavior/activity/activity.llp".     include "behavior/activity/facts.llp".
+include "behavior/influence/influence.llp".   include "behavior/influence/facts.llp".
+include "behavior/remedy/remedy.llp".         include "behavior/remedy/facts.llp".
+include "behavior/remedy/offer.llp".          % the remedy choice offered to a person (inert without person_chooses)
+include "behavior/agency/agency.llp".         include "behavior/agency/facts.llp".
+include "behavior/meaning/meaning.llp".       include "behavior/meaning/facts.llp".
+include "policy/security/security.llp".     include "policy/security/facts.llp".   % her trust model: privacy, the one confirmation protocol (SECURITY.md)
+include "behavior/pursuit/pursuit.llp".       include "behavior/pursuit/facts.llp".    % the recursion of her loop: base case, budget, progress (LOOP.md)
+include "behavior/attention/attention.llp".   include "behavior/attention/facts.llp".  % what is before them, and what a bare "it" means (nina-live docs/design/card-gestures.md)

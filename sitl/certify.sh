@@ -48,8 +48,11 @@ done
 
 # 1b. Her ontology (ontology/): its consistency (the flaw_* relations empty, the skills aligned) and its traces in
 #     the metis shell, each domain alone and all together; and the generated cases of the families that are whole
-#     (ontology/gen.py: every combination through the rules, against an oracle of its own: check.py sees tables only).
+#     (ontology/gen.py: every combination through the rules, against an oracle of its own: check.py sees tables only);
+#     and the united vocabulary her classes are cut from (ontology/vocabulary.py: one vocabulary, no flaw; its cut's
+#     files current).
 set +e
+(cd "$ROOT" && python3 ontology/vocabulary.py && python3 ontology/tools/terms.py --check && python3 ontology/tools/cut.py --check) > "$W/vocabulary" 2>&1; vrc=$?
 (cd "$ROOT" && METISC="$METISC" "$METIS_PY" ontology/check.py) > "$W/onto" 2>&1; orc=$?
 (cd "$ROOT" && METIS="$(dirname "$METIS_PY")/metis" "$METIS_PY" ontology/pysim.py) > "$W/traces" 2>&1; trc0=$?
 (cd "$ROOT" && METISC="$METISC" "$METIS_PY" ontology/gen.py evidence own remedy security pursuit) > "$W/generated" 2>&1; grc=$?
@@ -58,7 +61,8 @@ set -e
 (cd "$ROOT" && METISC="$METISC" "$METIS_PY" plugins/kitchen/joint.py) > "$W/joint" 2>&1 || trc0=1
 echo "ontology  $(tail -1 "$W/onto")  $(tail -1 "$W/traces")  generated: $(tail -1 "$W/generated")"
 echo "kitchen   $(tail -1 "$W/ktraces")  with the ontology: $(tail -1 "$W/joint")"
-[ $orc = 0 ] && [ $trc0 = 0 ] && [ $grc = 0 ] || { fail=1; grep -E "FAIL|MISSED|WRONG|ERROR|wrong|Traceback" "$W/onto" "$W/traces" "$W/generated" "$W/ktraces" "$W/joint" | head -10; }
+echo "vocabulary  $(grep -E '^(CONSISTENT|INCONSISTENT)' "$W/vocabulary" | tail -1)  $(tail -1 "$W/vocabulary")"
+[ $orc = 0 ] && [ $trc0 = 0 ] && [ $grc = 0 ] && [ $vrc = 0 ] || { fail=1; grep -E "FAIL|MISSED|WRONG|ERROR|wrong|Traceback|STALE|BAD" "$W/onto" "$W/traces" "$W/generated" "$W/ktraces" "$W/joint" "$W/vocabulary" | head -10; }
 
 # 2. The composition and the semantic world, every scenario.
 (cd "$ROOT/sitl/semworld-step" && GOWORK=off go build -o semworld-step .)

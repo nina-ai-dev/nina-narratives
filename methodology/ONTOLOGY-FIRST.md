@@ -110,7 +110,7 @@ becomes a note to her voice at her ordinary level, and she offers to put what is
 nothing before a yes.
 
 The united vocabulary (2026-12-13). Her classes are now a cut of one vocabulary of about 5,000 classes
-(`ontology3/`), and an adapter may name any of them: an entity's class, a tool's, a reading's, a skill's. Each is
+(`ontology/`), and an adapter may name any of them: an entity's class, a tool's, a reading's, a skill's. Each is
 judged as one class of hers (`ontology/classes/above.tsv`: what it serves, else what is above it), by
 `providers.py` when the plugin is checked and by her host when her rules are asked (nina-live `core/judged.go`).
 So a provider with kinds she has no word for (a luminaire, a ceiling fan, a radiator) names them as they are, and

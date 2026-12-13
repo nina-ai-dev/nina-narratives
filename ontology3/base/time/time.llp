@@ -1,6 +1,0 @@
-% ontology3/base/time: instants, intervals, durations, calendars.
-% Its terms and what is stated of them are in facts.llp; the rules that read them are the logic member's, over
-% the four abstract types an instance completes (sim/world.llp: this module alone).
-% needs: logic core records
-catalog o3_time 1.
-types (class property value datatype).

@@ -10,11 +10,14 @@ The options always use the rules' own words so that each label describes the eve
 """
 import json
 import re
+import sys
 import time
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'ontology'))
+import units  # noqa: E402  (her units' files: ontology/units.py)
 WORDS = {  # the context's facts, in words
     'at': '{0} is going on {1}', 'became': '{0} became {2} {1}', 'level_is': '{0} is {2} {1}', 'part': 'it is {0}',
     'because': 'the {0} makes {1} {2}', 'going': '{0} goes on', 'on': '{0} goes on', 'alert': 'the {0} must not be left: {1} is {2}',
@@ -24,7 +27,7 @@ WORDS = {  # the context's facts, in words
 
 def docs():
     out = {}
-    for f in sorted((ROOT / 'ontology').glob('*/*.llp')) + sorted((ROOT / 'experiments/interactive').glob('*.llp')):
+    for f in [Path(p) for p in units.files(str(ROOT / 'ontology'))] + sorted((ROOT / 'experiments/interactive').glob('*.llp')):
         lines = f.read_text().splitlines()
         for i, line in enumerate(lines):
             m = re.match(r'\s*(?:qui\s+)?([a-z_][a-z0-9_]*)\s*\[', line)

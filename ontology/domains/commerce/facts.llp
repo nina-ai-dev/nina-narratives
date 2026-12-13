@@ -1,0 +1,655 @@
+% ontology/domains/commerce: products, offers, orders, deliveries, payments. Each term it declares, and what is stated of it.
+catalog o3_commerce_facts 1.
+
+% ── classes, each under its parent ──
+class(brand). domain_includes(has_aggregate_rating, brand). domain_includes(has_review, brand).
+  domain_includes(logo, brand). domain_includes(slogan, brand). range_includes(has_brand, brand).
+  sub_class(brand, intangible).
+class(demand). domain_includes(accepted_payment_method, demand). domain_includes(area_served, demand).
+  domain_includes(availability_ends, demand). domain_includes(availability_starts, demand).
+  domain_includes(eligible_region, demand). domain_includes(has_business_function, demand).
+  domain_includes(has_price_specification, demand). domain_includes(ineligible_region, demand).
+  domain_includes(seller, demand). domain_includes(valid_from, demand). domain_includes(valid_through, demand).
+  range_includes(offers, demand). range_includes(seeks, demand). sub_class(demand, intangible).
+class(invoice). domain_includes(broker, invoice). domain_includes(category, invoice).
+  domain_includes(provider, invoice). sub_class(invoice, intangible).
+class(local_business). domain_includes(floor_level, local_business). domain_includes(opening_hours, local_business).
+  range_includes(announcement_location, local_business). sub_class(local_business, organization).
+class(animal_shelter). sub_class(animal_shelter, local_business).
+class(archive_organization). range_includes(holding_archive, archive_organization).
+  sub_class(archive_organization, local_business).
+class(automotive_business). sub_class(automotive_business, local_business).
+class(auto_body_shop). sub_class(auto_body_shop, automotive_business).
+class(auto_dealer). sub_class(auto_dealer, automotive_business).
+class(auto_parts_store). sub_class(auto_parts_store, automotive_business). sub_class(auto_parts_store, store).
+class(auto_rental). sub_class(auto_rental, automotive_business).
+class(auto_repair). sub_class(auto_repair, automotive_business).
+class(auto_wash). sub_class(auto_wash, automotive_business).
+class(gas_station). sub_class(gas_station, automotive_business).
+class(motorcycle_dealer). sub_class(motorcycle_dealer, automotive_business).
+class(motorcycle_repair). sub_class(motorcycle_repair, automotive_business).
+class(child_care). sub_class(child_care, local_business).
+class(dry_cleaning_or_laundry). sub_class(dry_cleaning_or_laundry, local_business).
+class(emergency_service). sub_class(emergency_service, local_business).
+class(employment_agency). sub_class(employment_agency, local_business).
+class(entertainment_business). range_includes(has_entertainment_business, entertainment_business).
+  sub_class(entertainment_business, local_business).
+class(adult_entertainment). sub_class(adult_entertainment, entertainment_business).
+class(amusement_park). sub_class(amusement_park, entertainment_business).
+class(art_gallery). sub_class(art_gallery, entertainment_business).
+class(casino). sub_class(casino, entertainment_business).
+class(comedy_club). sub_class(comedy_club, entertainment_business).
+class(night_club). sub_class(night_club, entertainment_business).
+class(financial_service). sub_class(financial_service, local_business).
+class(accounting_service). sub_class(accounting_service, financial_service).
+class(automated_teller). sub_class(automated_teller, financial_service).
+class(bank_or_credit_union). range_includes(beneficiary_bank, bank_or_credit_union).
+  sub_class(bank_or_credit_union, financial_service).
+class(insurance_agency). sub_class(insurance_agency, financial_service).
+class(government_office). sub_class(government_office, local_business).
+class(post_office). sub_class(post_office, government_office).
+class(health_and_beauty_business). sub_class(health_and_beauty_business, local_business).
+class(beauty_salon). sub_class(beauty_salon, health_and_beauty_business).
+class(day_spa). sub_class(day_spa, health_and_beauty_business).
+class(hair_salon). sub_class(hair_salon, health_and_beauty_business).
+class(health_club). sub_class(health_club, health_and_beauty_business).
+  sub_class(health_club, sports_activity_location).
+class(nail_salon). sub_class(nail_salon, health_and_beauty_business).
+class(tattoo_parlor). sub_class(tattoo_parlor, health_and_beauty_business).
+class(home_and_construction_business). sub_class(home_and_construction_business, local_business).
+class(electrician). sub_class(electrician, home_and_construction_business).
+class(general_contractor). sub_class(general_contractor, home_and_construction_business).
+class(house_painter). sub_class(house_painter, home_and_construction_business).
+class(hvac_business). sub_class(hvac_business, home_and_construction_business).
+class(locksmith). sub_class(locksmith, home_and_construction_business).
+class(moving_company). sub_class(moving_company, home_and_construction_business).
+class(plumber). sub_class(plumber, home_and_construction_business).
+class(roofing_contractor). sub_class(roofing_contractor, home_and_construction_business).
+class(internet_cafe). sub_class(internet_cafe, local_business).
+class(legal_service). sub_class(legal_service, local_business).
+class(attorney). sub_class(attorney, legal_service).
+class(notary). sub_class(notary, legal_service).
+class(library). sub_class(library, local_business).
+class(professional_service). sub_class(professional_service, local_business).
+class(radio_station). sub_class(radio_station, local_business).
+class(real_estate_agent). sub_class(real_estate_agent, local_business).
+class(recycling_center). sub_class(recycling_center, local_business).
+class(self_storage). sub_class(self_storage, local_business).
+class(shopping_center). sub_class(shopping_center, local_business).
+class(sports_activity_location). range_includes(has_sports_activity_location, sports_activity_location).
+  sub_class(sports_activity_location, local_business).
+class(bowling_alley). sub_class(bowling_alley, sports_activity_location).
+class(exercise_gym). sub_class(exercise_gym, sports_activity_location).
+class(golf_course). sub_class(golf_course, sports_activity_location).
+class(public_swimming_pool). sub_class(public_swimming_pool, sports_activity_location).
+class(sports_club). sub_class(sports_club, sports_activity_location).
+class(tennis_complex). sub_class(tennis_complex, sports_activity_location).
+class(store). sub_class(store, local_business).
+class(bike_store). sub_class(bike_store, store).
+class(book_store). sub_class(book_store, store).
+class(clothing_store). sub_class(clothing_store, store).
+class(computer_store). sub_class(computer_store, store).
+class(convenience_store). sub_class(convenience_store, store).
+class(department_store). sub_class(department_store, store).
+class(electronics_store). sub_class(electronics_store, store).
+class(florist). sub_class(florist, store).
+class(furniture_store). sub_class(furniture_store, store).
+class(garden_store). sub_class(garden_store, store).
+class(grocery_store). sub_class(grocery_store, store).
+class(hardware_store). sub_class(hardware_store, store).
+class(hobby_shop). sub_class(hobby_shop, store).
+class(home_goods_store). sub_class(home_goods_store, store).
+class(jewelry_store). sub_class(jewelry_store, store).
+class(liquor_store). sub_class(liquor_store, store).
+class(mens_clothing_store). sub_class(mens_clothing_store, store).
+class(mobile_phone_store). sub_class(mobile_phone_store, store).
+class(movie_rental_store). sub_class(movie_rental_store, store).
+class(music_store). sub_class(music_store, store).
+class(office_equipment_store). sub_class(office_equipment_store, store).
+class(outlet_store). sub_class(outlet_store, store).
+class(pawn_shop). sub_class(pawn_shop, store).
+class(pet_store). sub_class(pet_store, store).
+class(shoe_store). sub_class(shoe_store, store).
+class(sporting_goods_store). sub_class(sporting_goods_store, store).
+class(tire_shop). sub_class(tire_shop, store).
+class(toy_store). sub_class(toy_store, store).
+class(wholesale_store). sub_class(wholesale_store, store).
+class(television_station). sub_class(television_station, local_business).
+class(tourist_information_center). sub_class(tourist_information_center, local_business).
+class(merchant_return_policy). domain_includes(additional_property, merchant_return_policy).
+  domain_includes(merchant_return_days, merchant_return_policy). domain_includes(refund_type, merchant_return_policy).
+  domain_includes(restocking_fee, merchant_return_policy). domain_includes(return_fees, merchant_return_policy).
+  domain_includes(return_method, merchant_return_policy).
+  domain_includes(return_policy_category, merchant_return_policy).
+  domain_includes(return_shipping_fees_amount, merchant_return_policy).
+  domain_includes(valid_for_member_tier, merchant_return_policy).
+  kinds_hold(superseded_by, product_return_policy, merchant_return_policy).
+  range_includes(has_merchant_return_policy, merchant_return_policy). sub_class(merchant_return_policy, intangible).
+class(monetary_amount). domain_includes(has_currency, monetary_amount). domain_includes(max_value, monetary_amount).
+  domain_includes(min_value, monetary_amount). domain_includes(valid_from, monetary_amount).
+  domain_includes(valid_through, monetary_amount). domain_includes(value, monetary_amount).
+  kinds_hold(superseded_by, dated_money_specification, monetary_amount). range_includes(amount, monetary_amount).
+  range_includes(base_salary, monetary_amount). range_includes(down_payment, monetary_amount).
+  range_includes(early_prepayment_penalty, monetary_amount). range_includes(estimated_cost, monetary_amount).
+  range_includes(estimated_salary, monetary_amount). range_includes(exchange_rate_spread, monetary_amount).
+  range_includes(free_shipping_threshold, monetary_amount). range_includes(has_tier_requirement, monetary_amount).
+  range_includes(income_limit, monetary_amount). range_includes(loan_payment_amount, monetary_amount).
+  range_includes(minimum_order_value, monetary_amount). range_includes(net_worth, monetary_amount).
+  range_includes(order_value, monetary_amount). range_includes(purchase_price_limit, monetary_amount).
+  range_includes(restocking_fee, monetary_amount). range_includes(return_shipping_fees_amount, monetary_amount).
+  range_includes(shipping_rate, monetary_amount). sub_class(monetary_amount, structured_value).
+class(offer). domain_includes(accepted_payment_method, offer). domain_includes(additional_property, offer).
+  domain_includes(area_served, offer). domain_includes(availability_ends, offer).
+  domain_includes(availability_starts, offer). domain_includes(category, offer).
+  domain_includes(eligible_region, offer). domain_includes(has_aggregate_rating, offer).
+  domain_includes(has_business_function, offer). domain_includes(has_gs1_digital_link, offer).
+  domain_includes(has_measurement, offer). domain_includes(has_merchant_return_policy, offer).
+  domain_includes(has_price_specification, offer). domain_includes(has_review, offer).
+  domain_includes(ineligible_region, offer). domain_includes(is_family_friendly, offer).
+  domain_includes(lease_length, offer). domain_includes(price, offer). domain_includes(price_currency, offer).
+  domain_includes(reviews, offer). domain_includes(seller, offer). domain_includes(valid_for_member_tier, offer).
+  domain_includes(valid_from, offer). domain_includes(valid_through, offer).
+  range_includes(expects_acceptance_of, offer). range_includes(has_participation_offer, offer).
+  range_includes(has_sponsorship_offer, offer). range_includes(makes_offer, offer). range_includes(offers, offer).
+  sub_class(offer, intangible).
+class(aggregate_offer). domain_includes(offers, aggregate_offer). sub_class(aggregate_offer, offer).
+class(offer_for_lease). sub_class(offer_for_lease, offer).
+class(offer_for_purchase). sub_class(offer_for_purchase, offer).
+% Provisioning: shopping and cooking (ontology/fields/provisioning.yaml, from the providers read on 2026-12-09). What
+% is still to buy is an entry of a list, as before. An order is the record of a purchase placed with a seller (its
+% number, its day, its total, what was ordered); a parcel is the thing on its way, with its carrier's number; a
+% delivery is its arriving, which happens whether or not anybody is in. A recipe is the record of how a dish is
+% made: what it needs (food) and its steps; cooking it is the procedure, a week's recipes a plan. The seller and the
+% carrier are services; a price, a rate or a tracking line is a statement of theirs.
+class(order). disjoint(calendar, order). disjoint(document, order). disjoint(document_collection, order).
+  disjoint(feed, order). disjoint(order, entry). disjoint(order, plan). disjoint(order, statement).
+  disjoint(order, ticket). domain_includes(broker, order). domain_includes(order_delivery, order).
+  domain_includes(ordered_item, order). domain_includes(seller, order). sub_class(order, record).
+class(parcel_delivery). domain_includes(carrier, parcel_delivery).
+  domain_includes(has_delivery_method, parcel_delivery). domain_includes(provider, parcel_delivery).
+  range_includes(order_delivery, parcel_delivery). sub_class(parcel_delivery, intangible).
+class(payment_method). range_includes(accepted_payment_method, payment_method). sub_class(payment_method, intangible).
+class(price_specification). domain_includes(membership_points_earned, price_specification).
+  domain_includes(price, price_specification). domain_includes(price_currency, price_specification).
+  domain_includes(valid_for_member_tier, price_specification). domain_includes(valid_from, price_specification).
+  domain_includes(valid_through, price_specification). range_includes(base_salary, price_specification).
+  range_includes(has_price_specification, price_specification).
+  range_includes(health_plan_copay, price_specification). range_includes(minimum_order_value, price_specification).
+  range_includes(net_worth, price_specification). sub_class(price_specification, structured_value).
+class(compound_price_specification). sub_class(compound_price_specification, price_specification).
+class(delivery_charge_specification). domain_includes(area_served, delivery_charge_specification).
+  domain_includes(eligible_region, delivery_charge_specification).
+  domain_includes(ineligible_region, delivery_charge_specification).
+  range_includes(free_shipping_threshold, delivery_charge_specification).
+  sub_class(delivery_charge_specification, price_specification).
+class(payment_charge_specification). sub_class(payment_charge_specification, price_specification).
+class(unit_price_specification). domain_includes(unit_code, unit_price_specification).
+  domain_includes(unit_text, unit_price_specification).
+  range_includes(current_exchange_rate, unit_price_specification).
+  range_includes(has_tier_requirement, unit_price_specification).
+  range_includes(incentive_amount, unit_price_specification).
+  sub_class(unit_price_specification, price_specification).
+class(product). domain_includes(additional_property, product). domain_includes(authorized_representative, product).
+  domain_includes(award, product). domain_includes(awards, product). domain_includes(category, product).
+  domain_includes(country_of_origin, product). domain_includes(display_location, product).
+  domain_includes(funding, product). domain_includes(has_aggregate_rating, product).
+  domain_includes(has_audience, product). domain_includes(has_brand, product).
+  domain_includes(has_certification, product). domain_includes(has_depth, product).
+  domain_includes(has_gs1_digital_link, product). domain_includes(has_height, product).
+  domain_includes(has_measurement, product). domain_includes(has_merchant_return_policy, product).
+  domain_includes(has_product_return_policy, product). domain_includes(has_review, product).
+  domain_includes(has_weight, product). domain_includes(has_width, product).
+  domain_includes(is_family_friendly, product). domain_includes(keywords, product). domain_includes(logo, product).
+  domain_includes(material, product). domain_includes(negative_notes, product). domain_includes(offers, product).
+  domain_includes(pattern, product). domain_includes(positive_notes, product). domain_includes(reviews, product).
+  domain_includes(size, product). domain_includes(slogan, product). range_includes(funded_item, product).
+  range_includes(incentivized_item, product). range_includes(is_based_on, product).
+  range_includes(is_based_on_url, product). range_includes(material, product). range_includes(ordered_item, product).
+  range_includes(product_supported, product). range_includes(type_of_good, product).
+  sub_class(product, physical_object).
+class(dietary_supplement). domain_includes(active_ingredient, dietary_supplement).
+  domain_includes(legal_status, dietary_supplement). domain_includes(maximum_intake, dietary_supplement).
+  domain_includes(target_population, dietary_supplement). sub_class(dietary_supplement, product).
+  sub_class(dietary_supplement, substance).
+class(drug). domain_includes(active_ingredient, drug). domain_includes(drug_unit, drug).
+  domain_includes(has_dose_schedule, drug). domain_includes(legal_status, drug).
+  domain_includes(maximum_intake, drug). sub_class(drug, product). sub_class(drug, substance).
+class(individual_product). disjoint(individual_product, product_model). sub_class(individual_product, product).
+class(product_collection). sub_class(product_collection, collection). sub_class(product_collection, product).
+class(product_group). sub_class(product_group, product).
+class(product_model). sub_class(product_model, product).
+class(some_products). sub_class(some_products, product).
+class(service). domain_includes(area_served, service). domain_includes(award, service).
+  domain_includes(broker, service). domain_includes(category, service).
+  domain_includes(has_aggregate_rating, service). domain_includes(has_audience, service).
+  domain_includes(has_brand, service). domain_includes(has_certification, service).
+  domain_includes(has_offer_catalog, service). domain_includes(has_review, service).
+  domain_includes(hours_available, service). domain_includes(logo, service). domain_includes(offers, service).
+  domain_includes(produces, service). domain_includes(provider, service). domain_includes(service_area, service).
+  domain_includes(slogan, service). range_includes(has_service, service). range_includes(issued_through, service).
+  range_includes(ordered_item, service). range_includes(provides_service, service).
+  range_includes(type_of_good, service). sub_class(service, intangible).
+class(broadcast_service). domain_includes(broadcast_frequency, broadcast_service).
+  domain_includes(call_sign, broadcast_service). domain_includes(in_language, broadcast_service).
+  domain_includes(video_format, broadcast_service). range_includes(provides_broadcast_service, broadcast_service).
+  range_includes(published_on, broadcast_service). sub_class(broadcast_service, service).
+class(radio_broadcast_service). sub_class(radio_broadcast_service, broadcast_service).
+class(cable_or_satellite_service). range_includes(in_broadcast_lineup, cable_or_satellite_service).
+  sub_class(cable_or_satellite_service, service).
+class(financial_product). sub_class(financial_product, service).
+class(bank_account). sub_class(bank_account, financial_product).
+class(deposit_account). sub_class(deposit_account, bank_account). sub_class(deposit_account, investment_or_deposit).
+class(currency_conversion_service). sub_class(currency_conversion_service, financial_product).
+class(investment_or_deposit). domain_includes(amount, investment_or_deposit).
+  sub_class(investment_or_deposit, financial_product).
+class(brokerage_account). sub_class(brokerage_account, investment_or_deposit).
+class(investment_fund). sub_class(investment_fund, investment_or_deposit).
+class(loan_or_credit). domain_includes(amount, loan_or_credit). domain_includes(has_currency, loan_or_credit).
+  range_includes(accepted_payment_method, loan_or_credit). range_includes(incentive_amount, loan_or_credit).
+  sub_class(loan_or_credit, financial_product).
+class(credit_card). range_includes(has_tier_requirement, credit_card). sub_class(credit_card, loan_or_credit).
+  sub_class(credit_card, payment_card).
+class(mortgage_loan). sub_class(mortgage_loan, loan_or_credit).
+class(payment_card). sub_class(payment_card, financial_product). sub_class(payment_card, payment_method).
+class(payment_service). sub_class(payment_service, financial_product). sub_class(payment_service, payment_method).
+class(government_service). domain_includes(has_jurisdiction, government_service).
+  range_includes(government_benefits_info, government_service). sub_class(government_service, service).
+class(taxi). kinds_hold(superseded_by, taxi, taxi_service). sub_class(taxi, service).
+class(taxi_service). sub_class(taxi_service, service).
+class(web_api). sub_class(web_api, service).
+class(trade_action). domain_includes(has_price_specification, trade_action). domain_includes(price, trade_action).
+  domain_includes(price_currency, trade_action). sub_class(trade_action, action).
+class(buy_action). domain_includes(seller, buy_action). sub_class(buy_action, trade_action).
+class(order_action). domain_includes(has_delivery_method, order_action). sub_class(order_action, trade_action).
+class(pay_action). domain_includes(has_recipient, pay_action). sub_class(pay_action, trade_action).
+class(pre_order_action). sub_class(pre_order_action, trade_action).
+class(quote_action). sub_class(quote_action, trade_action).
+class(rent_action). sub_class(rent_action, trade_action).
+class(sell_action). holds_kind(collection_member, actions_common, sell_action). sub_class(sell_action, action).
+  sub_class(sell_action, trade_action). sub_class(sell_action, transfer_action).
+class(tip_action). domain_includes(has_recipient, tip_action). sub_class(tip_action, trade_action).
+class(warranty_promise). sub_class(warranty_promise, structured_value).
+class(parcel). disjoint(parcel, device). disjoint(parcel, door). disjoint(parcel, lock). disjoint(parcel, opening).
+  disjoint(parcel, record). disjoint(parcel, tool). sub_class(parcel, physical_object).
+
+% ── properties ──
+property(accepted_offer). domain_includes(accepted_offer, order). range_includes(accepted_offer, offer).
+property(account_id). domain_includes(account_id, invoice). range_data_includes(account_id, text).
+  sub_property(account_id, identifier).
+property(account_minimum_inflow). domain_includes(account_minimum_inflow, bank_account).
+  range_includes(account_minimum_inflow, monetary_amount).
+property(account_overdraft_limit). domain_includes(account_overdraft_limit, bank_account).
+  range_includes(account_overdraft_limit, monetary_amount).
+property(add_on). domain_includes(add_on, offer). range_includes(add_on, offer).
+property(administration_route). domain_includes(administration_route, drug).
+  range_data_includes(administration_route, text).
+property(advance_booking_requirement). domain_includes(advance_booking_requirement, demand).
+  domain_includes(advance_booking_requirement, offer).
+  range_includes(advance_booking_requirement, quantitative_value).
+property(alcohol_warning). domain_includes(alcohol_warning, drug). range_data_includes(alcohol_warning, text).
+property(annual_percentage_rate). domain_includes(annual_percentage_rate, financial_product).
+  range_data_includes(annual_percentage_rate, number). range_includes(annual_percentage_rate, quantitative_value).
+property(applicable_country). domain_includes(applicable_country, merchant_return_policy).
+  range_data_includes(applicable_country, text). range_includes(applicable_country, country).
+property(applies_to_delivery_method). domain_includes(applies_to_delivery_method, delivery_charge_specification).
+  domain_includes(applies_to_delivery_method, payment_charge_specification).
+  range_includes(applies_to_delivery_method, delivery_method).
+property(applies_to_payment_method). domain_includes(applies_to_payment_method, payment_charge_specification).
+  range_includes(applies_to_payment_method, payment_method).
+property(archive_held). domain_includes(archive_held, archive_organization).
+  range_includes(archive_held, archive_component).
+property(asin). domain_includes(asin, demand). domain_includes(asin, offer). domain_includes(asin, product).
+  range_data_includes(asin, text). range_data_includes(asin, url). sub_property(asin, identifier).
+property(availability). domain_includes(availability, demand). domain_includes(availability, offer).
+  range_includes(availability, item_availability).
+property(available_at_or_from). domain_includes(available_at_or_from, demand).
+  domain_includes(available_at_or_from, offer). range_includes(available_at_or_from, place).
+  sub_property(available_at_or_from, area_served).
+property(available_channel). domain_includes(available_channel, service).
+  range_includes(available_channel, service_channel).
+property(available_delivery_method). domain_includes(available_delivery_method, demand).
+  domain_includes(available_delivery_method, offer). range_includes(available_delivery_method, delivery_method).
+property(available_strength). domain_includes(available_strength, drug).
+  range_includes(available_strength, drug_strength).
+property(bank_account_type). domain_includes(bank_account_type, bank_account).
+  range_data_includes(bank_account_type, text). range_data_includes(bank_account_type, url).
+property(billing_address). domain_includes(billing_address, order). range_includes(billing_address, address).
+property(billing_duration). domain_includes(billing_duration, unit_price_specification).
+  range_data_includes(billing_duration, iso_duration). range_data_includes(billing_duration, number).
+  range_includes(billing_duration, quantitative_value).
+property(billing_increment). domain_includes(billing_increment, unit_price_specification).
+  range_data_includes(billing_increment, number).
+property(billing_period). domain_includes(billing_period, invoice). range_data_includes(billing_period, iso_duration).
+property(billing_start). domain_includes(billing_start, unit_price_specification).
+  range_data_includes(billing_start, number).
+property(branch_of). domain_includes(branch_of, local_business). range_includes(branch_of, organization).
+property(breastfeeding_warning). domain_includes(breastfeeding_warning, drug).
+  range_data_includes(breastfeeding_warning, text).
+property(broadcast_affiliate_of). domain_includes(broadcast_affiliate_of, broadcast_service).
+  range_includes(broadcast_affiliate_of, organization).
+property(broadcast_display_name). domain_includes(broadcast_display_name, broadcast_service).
+  range_data_includes(broadcast_display_name, text).
+property(broadcast_timezone). domain_includes(broadcast_timezone, broadcast_service).
+  range_data_includes(broadcast_timezone, text).
+property(broadcaster). domain_includes(broadcaster, broadcast_service). range_includes(broadcaster, organization).
+property(buyer). domain_includes(buyer, sell_action). range_includes(buyer, organization).
+  range_includes(buyer, person). sub_property(buyer, has_participant).
+property(cash_back). domain_includes(cash_back, payment_card). range_data_includes(cash_back, boolean).
+  range_data_includes(cash_back, number).
+property(checkout_page_url_template). domain_includes(checkout_page_url_template, offer).
+  range_data_includes(checkout_page_url_template, text).
+property(clincal_pharmacology). domain_includes(clincal_pharmacology, drug).
+  range_data_includes(clincal_pharmacology, text).
+property(clinical_pharmacology). domain_includes(clinical_pharmacology, drug).
+  range_data_includes(clinical_pharmacology, text).
+property(color). domain_includes(color, product). range_data_includes(color, text).
+property(color_swatch). domain_includes(color_swatch, product). range_data_includes(color_swatch, url).
+  range_includes(color_swatch, image). sub_property(color_swatch, has_image).
+property(confirmation_number). domain_includes(confirmation_number, invoice).
+  domain_includes(confirmation_number, order). range_data_includes(confirmation_number, text).
+  sub_property(confirmation_number, identifier).
+property(consumer_notice). domain_includes(consumer_notice, product). range_data_includes(consumer_notice, text).
+  range_data_includes(consumer_notice, url). range_includes(consumer_notice, text_object).
+  range_includes(consumer_notice, web_content).
+property(contactless_payment). domain_includes(contactless_payment, payment_card).
+  range_data_includes(contactless_payment, boolean).
+property(country_of_assembly). domain_includes(country_of_assembly, product).
+  range_data_includes(country_of_assembly, text).
+property(country_of_last_processing). domain_includes(country_of_last_processing, product).
+  range_data_includes(country_of_last_processing, text).
+property(currencies_accepted). domain_includes(currencies_accepted, local_business).
+  range_data_includes(currencies_accepted, text).
+property(customer_remorse_return_fees). domain_includes(customer_remorse_return_fees, merchant_return_policy).
+  range_includes(customer_remorse_return_fees, return_fees_enumeration).
+property(customer_remorse_return_label_source).
+  domain_includes(customer_remorse_return_label_source, merchant_return_policy).
+  range_includes(customer_remorse_return_label_source, return_label_source_enumeration).
+property(customer_remorse_return_shipping_fees_amount).
+  domain_includes(customer_remorse_return_shipping_fees_amount, merchant_return_policy).
+  range_includes(customer_remorse_return_shipping_fees_amount, monetary_amount).
+property(delivery_address). domain_includes(delivery_address, parcel_delivery).
+  range_includes(delivery_address, address).
+property(delivery_lead_time). domain_includes(delivery_lead_time, demand). domain_includes(delivery_lead_time, offer).
+  range_includes(delivery_lead_time, quantitative_value).
+property(delivery_status). domain_includes(delivery_status, parcel_delivery).
+  range_includes(delivery_status, delivery).
+property(discount). domain_includes(discount, order). range_data_includes(discount, number).
+  range_data_includes(discount, text).
+property(discount_code). domain_includes(discount_code, order). range_data_includes(discount_code, text).
+property(discount_currency). domain_includes(discount_currency, order). range_data_includes(discount_currency, text).
+property(documentation). asymmetric(documentation). domain_includes(documentation, web_api).
+  irreflexive(documentation). object_property(documentation). range_data_includes(documentation, url).
+  range_includes(documentation, creative_work).
+property(domiciled_mortgage). domain_includes(domiciled_mortgage, mortgage_loan).
+  range_data_includes(domiciled_mortgage, boolean).
+property(dosage_form). domain_includes(dosage_form, drug). range_data_includes(dosage_form, text).
+property(duration_of_warranty). domain_includes(duration_of_warranty, warranty_promise).
+  range_includes(duration_of_warranty, quantitative_value). sub_property(duration_of_warranty, has_duration_value).
+property(eligible_customer_type). domain_includes(eligible_customer_type, demand).
+  domain_includes(eligible_customer_type, offer). range_includes(eligible_customer_type, business_entity_type).
+property(eligible_duration). domain_includes(eligible_duration, demand). domain_includes(eligible_duration, offer).
+  range_includes(eligible_duration, quantitative_value).
+property(eligible_quantity). domain_includes(eligible_quantity, demand). domain_includes(eligible_quantity, offer).
+  domain_includes(eligible_quantity, price_specification). range_includes(eligible_quantity, quantitative_value).
+property(eligible_transaction_volume). domain_includes(eligible_transaction_volume, demand).
+  domain_includes(eligible_transaction_volume, offer).
+  domain_includes(eligible_transaction_volume, price_specification).
+  range_includes(eligible_transaction_volume, price_specification).
+property(expected_arrival_from). domain_includes(expected_arrival_from, parcel_delivery).
+  range_data_includes(expected_arrival_from, date). range_data_includes(expected_arrival_from, date_time).
+property(expected_arrival_until). domain_includes(expected_arrival_until, parcel_delivery).
+  range_data_includes(expected_arrival_until, date). range_data_includes(expected_arrival_until, date_time).
+property(fees_and_commissions_specification). domain_includes(fees_and_commissions_specification, financial_product).
+  domain_includes(fees_and_commissions_specification, financial_service).
+  range_data_includes(fees_and_commissions_specification, text).
+  range_data_includes(fees_and_commissions_specification, url).
+property(floor_limit). domain_includes(floor_limit, payment_card). range_includes(floor_limit, monetary_amount).
+property(food_warning). domain_includes(food_warning, drug). range_data_includes(food_warning, text).
+property(grace_period). domain_includes(grace_period, loan_or_credit).
+  range_data_includes(grace_period, iso_duration).
+property(gtin). domain_includes(gtin, demand). domain_includes(gtin, offer). domain_includes(gtin, product).
+  range_data_includes(gtin, text). range_data_includes(gtin, url). sub_property(gtin, identifier).
+property(gtin12). domain_includes(gtin12, demand). domain_includes(gtin12, offer). domain_includes(gtin12, product).
+  range_data_includes(gtin12, text). sub_property(gtin12, gtin). sub_property(gtin12, identifier).
+property(gtin13). domain_includes(gtin13, demand). domain_includes(gtin13, offer). domain_includes(gtin13, product).
+  range_data_includes(gtin13, text). sub_property(gtin13, gtin). sub_property(gtin13, identifier).
+property(gtin14). domain_includes(gtin14, demand). domain_includes(gtin14, offer). domain_includes(gtin14, product).
+  range_data_includes(gtin14, text). sub_property(gtin14, gtin). sub_property(gtin14, identifier).
+property(gtin8). domain_includes(gtin8, demand). domain_includes(gtin8, offer). domain_includes(gtin8, product).
+  range_data_includes(gtin8, text). sub_property(gtin8, gtin). sub_property(gtin8, identifier).
+property(has_adult_consideration). domain_includes(has_adult_consideration, offer).
+  domain_includes(has_adult_consideration, product).
+  range_includes(has_adult_consideration, adult_oriented_enumeration).
+property(has_area). asymmetric(has_area). domain_includes(has_area, broadcast_service). irreflexive(has_area).
+  object_property(has_area). range_includes(has_area, place).
+property(has_broadcast_channel). domain_includes(has_broadcast_channel, broadcast_service).
+  range_includes(has_broadcast_channel, broadcast_channel).
+property(has_customer). domain_includes(has_customer, invoice). domain_includes(has_customer, order).
+  range_includes(has_customer, organization). range_includes(has_customer, person).
+property(has_digital_product_passport). domain_includes(has_digital_product_passport, offer).
+  domain_includes(has_digital_product_passport, product). range_data_includes(has_digital_product_passport, url).
+  range_includes(has_digital_product_passport, digital_product_passport).
+  sub_property(has_digital_product_passport, has_certification).
+property(has_drug_class). domain_includes(has_drug_class, drug). range_includes(has_drug_class, drug_class).
+property(has_energy_consumption_details). domain_includes(has_energy_consumption_details, product).
+  range_includes(has_energy_consumption_details, energy_consumption_details).
+property(has_order_status). domain_includes(has_order_status, order). range_includes(has_order_status, order_status).
+property(has_payment_due). domain_includes(has_payment_due, invoice). domain_includes(has_payment_due, order).
+  range_data_includes(has_payment_due, date_time).
+property(has_payment_method). domain_includes(has_payment_method, invoice).
+  domain_includes(has_payment_method, order). range_data_includes(has_payment_method, text).
+  range_includes(has_payment_method, payment_method).
+property(has_payment_method_type). domain_includes(has_payment_method_type, payment_method).
+  range_includes(has_payment_method_type, payment_method_type).
+property(has_real_estate_agent). domain_includes(has_real_estate_agent, rent_action).
+  range_includes(has_real_estate_agent, real_estate_agent). sub_property(has_real_estate_agent, has_participant).
+property(has_service_consumer). domain_includes(has_service_consumer, service).
+  sub_property(has_service_consumer, has_agent).
+property(has_service_provider). domain_includes(has_service_provider, service).
+  sub_property(has_service_provider, has_agent).
+property(has_terms_of_service). domain_includes(has_terms_of_service, service).
+  range_data_includes(has_terms_of_service, text). range_data_includes(has_terms_of_service, url).
+property(has_variant). domain_includes(has_variant, product_group). range_includes(has_variant, product).
+property(has_warranty_promise). domain_includes(has_warranty_promise, buy_action).
+  domain_includes(has_warranty_promise, sell_action). range_includes(has_warranty_promise, warranty_promise).
+property(has_warranty_scope). domain_includes(has_warranty_scope, warranty_promise).
+  range_includes(has_warranty_scope, warranty_scope).
+property(high_price). domain_includes(high_price, aggregate_offer). range_data_includes(high_price, number).
+  range_data_includes(high_price, text).
+property(importer). domain_includes(importer, product). range_includes(importer, organization).
+  range_includes(importer, person).
+property(in_product_group_with_id). domain_includes(in_product_group_with_id, product).
+  range_data_includes(in_product_group_with_id, text).
+property(in_store_returns_offered). domain_includes(in_store_returns_offered, merchant_return_policy).
+  range_data_includes(in_store_returns_offered, boolean).
+property(included_in_health_insurance_plan). domain_includes(included_in_health_insurance_plan, drug).
+  range_includes(included_in_health_insurance_plan, health_insurance_plan).
+property(includes_object). domain_includes(includes_object, demand). domain_includes(includes_object, offer).
+  domain_includes(includes_object, product_collection). range_includes(includes_object, type_and_quantity_node).
+property(interacting_drug). domain_includes(interacting_drug, drug). range_includes(interacting_drug, drug).
+property(interest_rate). domain_includes(interest_rate, financial_product).
+  range_data_includes(interest_rate, number). range_includes(interest_rate, quantitative_value).
+property(inventory_level). domain_includes(inventory_level, demand). domain_includes(inventory_level, offer).
+  domain_includes(inventory_level, some_products). range_includes(inventory_level, quantitative_value).
+property(is_accessory_or_spare_part_for). domain_includes(is_accessory_or_spare_part_for, product).
+  range_includes(is_accessory_or_spare_part_for, product).
+property(is_available_generically). domain_includes(is_available_generically, drug).
+  range_data_includes(is_available_generically, boolean).
+property(is_consumable_for). domain_includes(is_consumable_for, product). range_includes(is_consumable_for, product).
+property(is_gift). domain_includes(is_gift, order). range_data_includes(is_gift, boolean).
+property(is_often_bought_with). domain_includes(is_often_bought_with, product).
+  range_includes(is_often_bought_with, product). sub_property(is_often_bought_with, is_related_to).
+property(is_proprietary). domain_includes(is_proprietary, dietary_supplement). domain_includes(is_proprietary, drug).
+  range_data_includes(is_proprietary, boolean).
+property(is_related_to). domain_includes(is_related_to, product). domain_includes(is_related_to, service).
+  range_includes(is_related_to, product). range_includes(is_related_to, service).
+property(is_similar_to). domain_includes(is_similar_to, product). domain_includes(is_similar_to, service).
+  range_includes(is_similar_to, product). range_includes(is_similar_to, service).
+property(is_variant_of). domain_includes(is_variant_of, product). domain_includes(is_variant_of, product_model).
+  range_includes(is_variant_of, product_group). range_includes(is_variant_of, product_model).
+  sub_property(is_variant_of, broader).
+property(item_condition). domain_includes(item_condition, demand).
+  domain_includes(item_condition, merchant_return_policy). domain_includes(item_condition, offer).
+  domain_includes(item_condition, product). range_includes(item_condition, offer_item_condition).
+property(item_defect_return_fees). domain_includes(item_defect_return_fees, merchant_return_policy).
+  range_includes(item_defect_return_fees, return_fees_enumeration).
+property(item_defect_return_label_source). domain_includes(item_defect_return_label_source, merchant_return_policy).
+  range_includes(item_defect_return_label_source, return_label_source_enumeration).
+property(item_defect_return_shipping_fees_amount).
+  domain_includes(item_defect_return_shipping_fees_amount, merchant_return_policy).
+  range_includes(item_defect_return_shipping_fees_amount, monetary_amount).
+property(item_offered). domain_includes(item_offered, demand). domain_includes(item_offered, offer).
+  range_includes(item_offered, aggregate_offer). range_includes(item_offered, creative_work).
+  range_includes(item_offered, event). range_includes(item_offered, menu_item). range_includes(item_offered, product).
+  range_includes(item_offered, service). range_includes(item_offered, trip).
+property(item_popularity). domain_includes(item_popularity, offer). range_data_includes(item_popularity, number).
+  range_includes(item_popularity, quantitative_value).
+property(item_shipped). domain_includes(item_shipped, parcel_delivery). range_includes(item_shipped, product).
+property(label_details). domain_includes(label_details, drug). range_data_includes(label_details, url).
+property(landlord). domain_includes(landlord, rent_action). range_includes(landlord, organization).
+  range_includes(landlord, person). sub_property(landlord, has_participant).
+property(loan_mortgage_mandate_amount). domain_includes(loan_mortgage_mandate_amount, mortgage_loan).
+  range_includes(loan_mortgage_mandate_amount, monetary_amount).
+property(loan_repayment_form). domain_includes(loan_repayment_form, loan_or_credit).
+  range_includes(loan_repayment_form, repayment_specification).
+property(loan_term). domain_includes(loan_term, loan_or_credit). range_includes(loan_term, quantitative_value).
+  sub_property(loan_term, has_duration_value).
+property(loan_type). domain_includes(loan_type, loan_or_credit). range_data_includes(loan_type, text).
+  range_data_includes(loan_type, url).
+property(low_price). domain_includes(low_price, aggregate_offer). range_data_includes(low_price, number).
+  range_data_includes(low_price, text).
+property(manufacturer). domain_includes(manufacturer, product). range_includes(manufacturer, organization).
+property(max_price). domain_includes(max_price, price_specification). range_data_includes(max_price, number).
+property(mechanism_of_action). domain_includes(mechanism_of_action, dietary_supplement).
+  domain_includes(mechanism_of_action, drug). range_data_includes(mechanism_of_action, text).
+property(merchant). domain_includes(merchant, order). range_includes(merchant, organization).
+  range_includes(merchant, person).
+property(merchant_return_link). domain_includes(merchant_return_link, merchant_return_policy).
+  range_data_includes(merchant_return_link, url).
+property(min_price). domain_includes(min_price, price_specification). range_data_includes(min_price, number).
+property(minimum_payment_due). domain_includes(minimum_payment_due, invoice).
+  range_includes(minimum_payment_due, monetary_amount). range_includes(minimum_payment_due, price_specification).
+property(mobile_url). domain_includes(mobile_url, offer). domain_includes(mobile_url, product).
+  range_data_includes(mobile_url, text).
+property(model). datatype_property(model). domain_includes(model, product). range_data_includes(model, text).
+  range_includes(model, product_model).
+property(monthly_minimum_repayment_amount). domain_includes(monthly_minimum_repayment_amount, payment_card).
+  range_data_includes(monthly_minimum_repayment_amount, number).
+  range_includes(monthly_minimum_repayment_amount, monetary_amount).
+property(mpn). domain_includes(mpn, demand). domain_includes(mpn, offer). domain_includes(mpn, product).
+  range_data_includes(mpn, text).
+property(non_proprietary_name). domain_includes(non_proprietary_name, dietary_supplement).
+  domain_includes(non_proprietary_name, drug). range_data_includes(non_proprietary_name, text).
+property(nsn). domain_includes(nsn, product). range_data_includes(nsn, text). sub_property(nsn, identifier).
+property(offer_count). domain_includes(offer_count, aggregate_offer). range_data_includes(offer_count, integer).
+property(offered_by). domain_includes(offered_by, offer). range_includes(offered_by, organization).
+  range_includes(offered_by, person).
+property(order_date). domain_includes(order_date, order). range_data_includes(order_date, date).
+  range_data_includes(order_date, date_time).
+property(order_number). domain_includes(order_number, order). range_data_includes(order_number, text).
+  sub_property(order_number, identifier).
+property(origin_address). domain_includes(origin_address, parcel_delivery). range_includes(origin_address, address).
+property(overdosage). domain_includes(overdosage, drug). range_data_includes(overdosage, text).
+property(parent_service). domain_includes(parent_service, broadcast_service).
+  range_includes(parent_service, broadcast_service).
+property(part_of_invoice). domain_includes(part_of_invoice, order). range_includes(part_of_invoice, invoice).
+property(part_of_order). domain_includes(part_of_order, parcel_delivery). range_includes(part_of_order, order).
+property(payment_accepted). domain_includes(payment_accepted, local_business).
+  range_data_includes(payment_accepted, text).
+property(payment_due_date). domain_includes(payment_due_date, invoice). domain_includes(payment_due_date, order).
+  range_data_includes(payment_due_date, date). range_data_includes(payment_due_date, date_time).
+property(payment_method_id). domain_includes(payment_method_id, invoice). domain_includes(payment_method_id, order).
+  range_data_includes(payment_method_id, text).
+property(payment_status). domain_includes(payment_status, invoice). range_data_includes(payment_status, text).
+  range_includes(payment_status, payment_status_type).
+property(payment_url). domain_includes(payment_url, order). range_data_includes(payment_url, url).
+property(predecessor_of). domain_includes(predecessor_of, product_model).
+  range_includes(predecessor_of, product_model).
+property(pregnancy_category). domain_includes(pregnancy_category, drug).
+  range_includes(pregnancy_category, drug_pregnancy_category).
+property(pregnancy_warning). domain_includes(pregnancy_warning, drug). range_data_includes(pregnancy_warning, text).
+property(prescribing_info). domain_includes(prescribing_info, drug). range_data_includes(prescribing_info, url).
+property(prescription_status). domain_includes(prescription_status, drug).
+  range_data_includes(prescription_status, text). range_includes(prescription_status, drug_prescription_status).
+property(price_component). domain_includes(price_component, compound_price_specification).
+  range_includes(price_component, price_specification).
+property(price_component_type). domain_includes(price_component_type, unit_price_specification).
+  range_includes(price_component_type, price_component_type_enumeration).
+property(price_range). domain_includes(price_range, local_business). range_data_includes(price_range, text).
+property(price_type). domain_includes(price_type, compound_price_specification).
+  domain_includes(price_type, unit_price_specification). range_data_includes(price_type, text).
+  range_includes(price_type, price_type_enumeration).
+property(price_valid_until). domain_includes(price_valid_until, offer). range_data_includes(price_valid_until, date).
+  sub_property(price_valid_until, end_date).
+property(product_group_id). domain_includes(product_group_id, product_group).
+  range_data_includes(product_group_id, text).
+property(product_id). domain_includes(product_id, product). range_data_includes(product_id, text).
+  sub_property(product_id, identifier).
+property(production_date). domain_includes(production_date, product). domain_includes(production_date, vehicle).
+  range_data_includes(production_date, date).
+property(proprietary_name). domain_includes(proprietary_name, dietary_supplement).
+  domain_includes(proprietary_name, drug). range_data_includes(proprietary_name, text).
+property(provider_mobility). domain_includes(provider_mobility, service).
+  range_data_includes(provider_mobility, text).
+property(purchase_date). domain_includes(purchase_date, product). domain_includes(purchase_date, vehicle).
+  range_data_includes(purchase_date, date).
+property(recommended_intake). domain_includes(recommended_intake, dietary_supplement).
+  range_includes(recommended_intake, recommended_dose_schedule).
+property(recourse_loan). domain_includes(recourse_loan, loan_or_credit). range_data_includes(recourse_loan, boolean).
+property(recycled_content_percentage). domain_includes(recycled_content_percentage, product).
+  range_data_includes(recycled_content_percentage, number).
+property(reference_quantity). domain_includes(reference_quantity, unit_price_specification).
+  range_includes(reference_quantity, quantitative_value).
+property(references_order). domain_includes(references_order, invoice). range_includes(references_order, order).
+property(related_drug). domain_includes(related_drug, drug). range_includes(related_drug, drug).
+property(release_date). domain_includes(release_date, product). range_data_includes(release_date, date).
+property(renegotiable_loan). domain_includes(renegotiable_loan, loan_or_credit).
+  range_data_includes(renegotiable_loan, boolean).
+property(required_collateral). domain_includes(required_collateral, loan_or_credit).
+  range_data_includes(required_collateral, text). range_includes(required_collateral, thing).
+property(return_label_source). domain_includes(return_label_source, merchant_return_policy).
+  range_includes(return_label_source, return_label_source_enumeration).
+property(return_policy_country). domain_includes(return_policy_country, merchant_return_policy).
+  range_data_includes(return_policy_country, text). range_includes(return_policy_country, country).
+property(return_policy_seasonal_override). domain_includes(return_policy_seasonal_override, merchant_return_policy).
+  range_includes(return_policy_seasonal_override, merchant_return_policy_seasonal_override).
+property(rxcui). domain_includes(rxcui, drug). range_data_includes(rxcui, text).
+property(safety_consideration). domain_includes(safety_consideration, dietary_supplement).
+  range_data_includes(safety_consideration, text).
+property(scheduled_payment_date). domain_includes(scheduled_payment_date, invoice).
+  range_data_includes(scheduled_payment_date, date).
+property(serial_number). datatype_property(serial_number). domain_includes(serial_number, demand).
+  domain_includes(serial_number, individual_product). domain_includes(serial_number, offer).
+  range_data_includes(serial_number, text). sub_property(serial_number, identifier).
+property(service_audience). domain_includes(service_audience, service). range_includes(service_audience, audience).
+property(service_operator). domain_includes(service_operator, government_service).
+  range_includes(service_operator, organization).
+property(service_output). domain_includes(service_output, service). range_includes(service_output, thing).
+property(service_type). domain_includes(service_type, service). range_data_includes(service_type, text).
+  range_includes(service_type, government_benefits_type).
+property(shipping_details). domain_includes(shipping_details, offer).
+  range_includes(shipping_details, offer_shipping_details).
+property(sku). domain_includes(sku, demand). domain_includes(sku, offer). domain_includes(sku, product).
+  range_data_includes(sku, text). sub_property(sku, identifier).
+property(specification). domain_includes(specification, product). range_includes(specification, property_value).
+property(star_rating). domain_includes(star_rating, food_establishment).
+  domain_includes(star_rating, lodging_business). range_includes(star_rating, rating).
+property(substance_of_concern). domain_includes(substance_of_concern, product).
+  range_data_includes(substance_of_concern, text). range_data_includes(substance_of_concern, url).
+  range_includes(substance_of_concern, chemical_substance). range_includes(substance_of_concern, defined_term).
+property(successor_of). domain_includes(successor_of, product_model). range_includes(successor_of, product_model).
+property(total_payment_due). domain_includes(total_payment_due, invoice).
+  range_includes(total_payment_due, monetary_amount). range_includes(total_payment_due, price_specification).
+property(tracking_number). domain_includes(tracking_number, parcel_delivery).
+  range_data_includes(tracking_number, text).
+property(tracking_url). domain_includes(tracking_url, parcel_delivery). range_data_includes(tracking_url, url).
+property(value_added_tax_included). domain_includes(value_added_tax_included, price_specification).
+  range_data_includes(value_added_tax_included, boolean).
+property(varies_by). domain_includes(varies_by, product_group). range_data_includes(varies_by, text).
+  range_includes(varies_by, defined_term). range_includes(varies_by, property_value).
+property(vendor). domain_includes(vendor, buy_action). range_includes(vendor, organization).
+  range_includes(vendor, person). sub_property(vendor, has_participant).
+property(warning). domain_includes(warning, drug). range_data_includes(warning, text).
+  range_data_includes(warning, url).
+property(warranty). domain_includes(warranty, demand). domain_includes(warranty, offer).
+  range_includes(warranty, warranty_promise).

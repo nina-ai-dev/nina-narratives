@@ -15,6 +15,7 @@ A request the bridges do not make a deed of (a step inside a procedure, a readin
 One question a beat: more wait in order.
 """
 import re
+import sys
 from pathlib import Path
 
 ANSWERS = ('go', 'held', 'weigh', 'doubt', 'because', 'turned_away', 'propose', 'suggest', 'alert', 'review_lasting')
@@ -25,16 +26,19 @@ class Marks:
 
     def __init__(self, root):
         o = Path(root) / 'ontology'
-        acts = (o / 'activity/facts.llp').read_text()
+        sys.path.insert(0, str(o))
+        import units  # where a unit of hers is (behavior/activity): ontology/units.py
+        unit = lambda n: o / units.at(str(o), n)
+        acts = (unit('activity') / 'facts.llp').read_text()
         classes = (o / 'classes/facts.llp').read_text()
-        agency = re.sub(r'%[^\n]*', '', (o / 'agency/facts.llp').read_text())
+        agency = re.sub(r'%[^\n]*', '', (unit('agency') / 'facts.llp').read_text())
         self.free = set(re.findall(r'\bfree\((\w+)\)', agency))
         self.may = set(re.findall(r'\bmay\((\w+),\s*(\w+)\)', agency))
         self.barred = set(re.findall(r'\bbarred\((\w+),\s*(\w+)\)', agency))
         self.mild = set(re.findall(r'\bmild\((\w+),\s*(\w+)\)', acts))
         self.lasting = set(re.findall(r'\blasting\((\w+),\s*(\w+)\)', acts))
         self.parent = {}
-        for c, p in re.findall(r'\bis_a\((\w+),\s*(\w+)\)', classes):
+        for c, p in re.findall(r'\b(?:sub_class|is_a)\((\w+),\s*(\w+)\)', classes):
             self.parent.setdefault(c, []).append(p)
 
     def permits(self, role, deed):

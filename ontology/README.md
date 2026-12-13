@@ -7,20 +7,37 @@ in the metis shell (metispy). Level 1 of it runs in the home director (`devices/
 | Domain | It knows | Needs |
 |---|---|---|
 | `classes` | what there is: one tree, and which classes are never the same thing. Its facts are derived (see below) | - |
-| `qualities` | what can be observed and changed about a place, in levels; how it travels between here, beside and outside | - |
-| `evidence` | which source is believed over which; what a disagreement means | - |
-| `activity` | what can be done to a class and which deeds are easily taken back; coming, going on, over, waiting; what follows what; what a part of the day is for; what is used up | classes |
-| `influence` | what an occurrence does to a quality and what it cannot bear: causes, clashes, warnings, doubts | classes, qualities, activity |
-| `remedy` | what would help, derived from what things do | classes, qualities, activity, influence |
-| `agency` | who may do what; what becomes of her own ideas | classes, activity |
-| `meaning` | how a concept from outside is tied to a class | classes |
+| `behavior/qualities` | what can be observed and changed about a place, in levels; how it travels between here, beside and outside | - |
+| `policy/evidence` | which source is believed over which; what a disagreement means | - |
+| `behavior/activity` | what can be done to a class and which deeds are easily taken back; coming, going on, over, waiting; what follows what; what a part of the day is for; what is used up | classes |
+| `behavior/influence` | what an occurrence does to a quality and what it cannot bear: causes, clashes, warnings, doubts | classes, qualities, activity |
+| `behavior/remedy` | what would help, derived from what things do | classes, qualities, activity, influence |
+| `behavior/agency` | who may do what; what becomes of her own ideas | classes, activity |
+| `behavior/meaning` | how a concept from outside is tied to a class | classes |
+
+## One tree
+
+Her ontology and the united vocabulary her classes are cut from are one folder (since 2026-12-14):
+
+| Where | What |
+|---|---|
+| `ontology.llp`, `classes/` | what her images compile: her units, and the class tree derived from the vocabulary (`sub_class`, `disjoint`; `above` is a class and everything above it) |
+| `behavior/` | her reasoning: qualities, activity, influence, remedy, agency, meaning, pursuit, attention, plan |
+| `policy/` | her trust and its grounds: `security` and `evidence` (her units), `privacy` and `rights` (modules of the vocabulary) |
+| `logic/`, `layers/`, `base/`, `domains/`, `cuts/`, `fixture/` | the united vocabulary (VOCABULARY.md): about 5,000 classes in modules by domain, the logic member, the cuts an image compiles |
+| `tools/`, `vocabulary.py`, `model.py` | the vocabulary's tools and its consistency check |
+
+A unit is found by its own `NAME/NAME.llp` at the root or one group down (`units.py`; her hosts the same: nina-live
+`core/units.go`, metis-runtime `ontolink`), so a unit may move between groups and nothing that reads it changes.
+A group holds modules of the vocabulary and units of hers side by side; a module is the one whose own file declares
+`types (class property value datatype).`
 
 ## The classes come from the united vocabulary
 
-`classes/facts.llp` is not written by hand any more: it is the cut `../ontology3/cuts/nina` of the united vocabulary
-(`../ontology3`), written in this unit's form by `ontology3/tools/cut.py`. A class of hers is added, renamed or
+`classes/facts.llp` is not written by hand any more: it is the cut `cuts/nina` of the united vocabulary, written in
+this unit's form by `tools/cut.py`. A class of hers is added, renamed or
 placed there (in the module of its domain, with the note of why), listed in `cuts/nina/cut`, and derived here;
-`ontology3/check.py` holds the cut to the whole vocabulary. Three names changed with it: `service` (a class) is
+`ontology/vocabulary.py` holds the cut to the whole vocabulary. Three names changed with it: `service` (a class) is
 `service_agent`, `gas` is `gas_hazard`, `collection` is `document_collection`; `object` is gone, and what stood
 under it stands under `physical_object` or `information`.
 
@@ -69,8 +86,8 @@ unchanged).
 
     ontology/check.py                                  # consistency; exit 1 on a flaw
     ontology/pysim.py [domain|all]                     # the traces, three seeds each
-    (cd ontology/influence/sim && metis world.llp)    # by hand: assert, run, state, events, why
-    (cd ontology/influence/sim && metis world.llp < 01-humid-cooking-here.repl)
+    (cd ontology/behavior/influence/sim && metis world.llp)    # by hand: assert, run, state, events, why
+    (cd ontology/behavior/influence/sim && metis world.llp < 01-humid-cooking-here.repl)
     ontology/check.py gate influence 'minds(sleep, humidity, high).'     # a candidate row
 
 A new trace: write the script (`assert` what the world gives, `run 40`, `retract` what the host would take back

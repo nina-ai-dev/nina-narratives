@@ -24,13 +24,13 @@ carrier's run, a phenomenon), `disruption` (a phenomenon), `ticket` (a record); 
 or a timetable's answer a `statement`. All five only read: none reserves. Two things the field needs that the
 ontology cannot say yet are listed there under `open`.
 
-Traces: `ontology/agency/sim/130` to `133`. Not on main: the composed images must be re-pinned by a certification
+Traces: `ontology/behavior/agency/sim/130` to `133`. Not on main: the composed images must be re-pinned by a certification
 run first.
 
 A disruption and a journey: `spoils(disruption, journey)` in influence (the maintainer, 2026-12-09). A disruption
 reported while a journey is coming, or a leg under way, gives `threatened(journey, disruption)`: a warning to the
 person, nothing done. Rain foretold threatens no journey; a disruption with nobody travelling is nothing. Traces
-`ontology/influence/sim/40` to `43`; a new flaw `flaw_spoil` (it spoils its own kind, or what never occurs).
+`ontology/behavior/influence/sim/40` to `43`; a new flaw `flaw_spoil` (it spoils its own kind, or what never occurs).
 
 ## 2. The provider (written): `nina-travel-plugin` 0.1.0
 

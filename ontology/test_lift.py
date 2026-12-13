@@ -21,7 +21,7 @@ UNIT = """catalog probe 1.
 types (class deed).
 bwd marks(deed, class).
 bwd marking(deed, class).
-marking(D, K) :- within(K, J), marks(D, J).
+marking(D, K) :- above(K, J), marks(D, J).
 pred cmd(deed) : probe.
 pred said(deed) : probe.
 stage act {

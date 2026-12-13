@@ -10,11 +10,13 @@ allows a weighted choice records its permitted states in <name>.out, separated b
     ontology/pysim.py influence       one domain (or `all` for ontology/sim)
     ontology/pysim.py plugins/kitchen/sim       any folder with a world.llp and traces (a plugin's)
     ontology/pysim.py --update ...    record what the traces give now (review the diff before committing it)
-    metis ontology/influence/sim/world.llp < ontology/influence/sim/01-....repl      by hand
+    metis ontology/behavior/influence/sim/world.llp < ontology/behavior/influence/sim/01-....repl      by hand
 
 METIS: the metis shell (default: metis-agent's, in the sibling perotheia-packages).
 """
 import glob, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import units  # noqa: E402  (where a unit is: ontology/units.py)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ORDER = "classes qualities evidence activity influence remedy agency meaning security pursuit attention".split()
@@ -114,7 +116,7 @@ def main():
     which = args or ORDER + ["all"]
     total = failed = 0
     for d in which:
-        folder = os.path.join(HERE, "sim") if d == "all" else d if os.path.exists(os.path.join(d, "world.llp")) else os.path.join(HERE, d, "sim")
+        folder = os.path.join(HERE, "sim") if d == "all" else d if os.path.exists(os.path.join(d, "world.llp")) else units.path(HERE, d, "sim")
         print(f"{d}:")
         n, bad = run(folder, update)
         if not n:

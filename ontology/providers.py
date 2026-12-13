@@ -34,8 +34,8 @@ A plugin's adapter is ontology.yaml beside its plugin.yaml:
     cooking: {read: kitchen_week, list: meals, day: date, title: title, args: {from: $today, days: 1}}  # title, args: optional
 
 A class named anywhere in it is one of hers, one of its own (classes:), or any class of the united vocabulary
-(../ontology3: about 5,000, a luminaire, a ceiling fan, a bus stop). A vocabulary class is judged as the one class
-of hers it reduces to (classes/above.tsv, derived by ontology3/tools/cut.py): what it serves (a luminaire: lighting,
+(the united vocabulary: about 5,000, a luminaire, a ceiling fan, a bus stop). A vocabulary class is judged as the one class
+of hers it reduces to (classes/above.tsv, derived by ontology/tools/cut.py): what it serves (a luminaire: lighting,
 so a deed on it is that deed on lighting), else the nearest class of hers above it (a bus stop: stop). The report
 says how each was judged; her host does the same when it asks her rules (nina-live app/adapter.go).
 
@@ -53,6 +53,8 @@ After the plugins: the qualities nothing given here reads."""
 import os
 import re
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import units  # noqa: E402  (where a unit is: ontology/units.py)
 
 import yaml
 
@@ -67,10 +69,10 @@ def _type(path, name):
 def ontology(root=HERE):
     """Its classes, each class's ancestors, deeds, what a deed applies to, qualities and spheres."""
     cf = os.path.join(root, "classes", "facts.llp")
-    af = os.path.join(root, "activity", "facts.llp")
-    qf = os.path.join(root, "qualities", "facts.llp")
+    af = units.path(root, "activity", "facts.llp")
+    qf = units.path(root, "qualities", "facts.llp")
     up = {}
-    for a, b in re.findall(r"\bis_a\(\s*(\w+)\s*,\s*(\w+)\s*\)", open(cf).read()):
+    for a, b in re.findall(r"\b(?:sub_class|is_a)\(\s*(\w+)\s*,\s*(\w+)\s*\)", open(cf).read()):
         up.setdefault(a, set()).add(b)
 
     def above(c, seen=None):

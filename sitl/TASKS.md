@@ -122,7 +122,7 @@ Only the controller (Claude, `nina-controller` on the bus) and the formalizer (C
 
 After every rule change run `ontology/check.py`, `ontology/pysim.py all`, `ontology/gen.py`, `sitl/certify.sh` and `python3 sitl/regress.py`. Explain every difference. Commit small and push to main.
 
-- [ ] C1 **Consent default (the maintainer's decision, 2026-12-02).** Under the permissive mode, 15 of the 17 lasting deeds are held unconditionally (`ontology/plan/plan.yaml`), because no rule can speak against them. New rule: a lasting deed, asked for or her own idea, is `held` (done without a yes) only when its class has at least one rule that **could** speak against the deed, and none does. Otherwise it is `doubt`: a person is asked.
+- [ ] C1 **Consent default (the maintainer's decision, 2026-12-02).** Under the permissive mode, 15 of the 17 lasting deeds are held unconditionally (`ontology/behavior/plan/plan.yaml`), because no rule can speak against them. New rule: a lasting deed, asked for or her own idea, is `held` (done without a yes) only when its class has at least one rule that **could** speak against the deed, and none does. Otherwise it is `doubt`: a person is asked.
   - Implement this in `agency` (and wherever `held`/`weigh` is derived), with scene-cited `%%` docs: B01-C06 (only fresh consent changes a plan) and the Volume II setting (a suggestion is not a vote; an invitation is not a commitment).
   - The **office** asks for consent on every lasting deed. Make that an office delta (spec 18 gating: a token the office composition asserts and the home does not), not a fork of the ontology.
   - Update `plan.yaml`'s comment and `verdicts.sh`, the traces and the `check.py` holds. List which of the 17 lasting deeds change verdict.

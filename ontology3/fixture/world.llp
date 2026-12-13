@@ -1,8 +1,0 @@
-% ontology3/fixture with the logic member: what metispy's solver, metisc's grounding and the least model must all
-% answer alike.
-catalog o3_fixture_sim 1.
-layers (dyn).
-stages (act).
-include "terms.llp".
-include "../logic/logic.llp".
-include "facts.llp".

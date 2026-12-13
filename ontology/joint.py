@@ -31,6 +31,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import units  # noqa: E402  (where a unit of hers is: units.py)
+sys.path.insert(0, str(HERE))
 import bridges  # noqa: E402
 from weights import sample  # noqa: E402
 
@@ -107,11 +109,11 @@ def name(atom):
 def left(atom):
     """An edge about a quality that is left to a domain of the home: no rule takes it, on purpose. Nothing else is let
     through, and not a word or a level she does not know."""
-    facts = re.sub(r'%.*', '', (HERE / 'qualities' / 'facts.llp').read_text())
+    facts = re.sub(r'%.*', '', (HERE / units.at(str(HERE), 'qualities') / 'facts.llp').read_text())
     m = re.fullmatch(r'became\((\w+),(\w+),(\w+)\)', atom)
     if not m or m.group(1) not in re.findall(r'left_to_domain\((\w+)\)\.', facts):
         return False
-    src = '\n'.join(re.sub(r'%.*', '', p.read_text()) for p in HERE.glob('*/*.llp'))
+    src = '\n'.join(re.sub(r'%.*', '', p.read_text()) for p in map(Path, units.files(str(HERE))))
     return m.group(2) in bridges.names(src, 'sphere') and m.group(3) in bridges.names(src, 'level')
 
 

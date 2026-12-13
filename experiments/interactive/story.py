@@ -30,6 +30,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / 'ontology'))
+import units  # noqa: E402  (her units' files: ontology/units.py)
 STORY_LINKS = ('to_act', 'to_talk', 'next_round')
 SHOWN = ('notice', 'local', 'far', 'clash', 'clash_back', 'own', 'own_lasting', 'own_doubted',
          'own_barred', 'risk', 'risk_why', 'warn', 'agree', 'refuse', 'consent_default', 'consider_task_removal')
@@ -42,7 +44,7 @@ CONSEQUENCES = ('airing_on', 'cooling_on', 'music_lower', 'music_pause', 'cookin
 def docs(program, extra=()):
     """rule name -> its %% sentence, from the program and the ontology."""
     out = {}
-    for f in [HERE / program, *extra] + sorted((ROOT / 'ontology').glob('*/*.llp')):
+    for f in [HERE / program, *extra] + [Path(p) for p in units.files(str(ROOT / 'ontology'))]:
         lines = f.read_text().splitlines()
         for i, line in enumerate(lines):
             m = re.match(r'\s*(?:qui\s+)?([a-z_][a-z0-9_]*)\s*\[', line)
@@ -262,7 +264,7 @@ def context_lines(context):
 
 
 def tell_plan(r, person, a, converse=None):
-    sentences = docs('plan_together.llp', (ROOT / 'ontology/plan/plan.llp',))
+    sentences = docs('plan_together.llp', (ROOT / 'ontology/behavior/plan/plan.llp',))
     opening = 'The printer repair ran long. Elena is coming for dinner, and the original menu would take too long.'
     story, choices = [dict(kind='event', round=0, text=opening)], []
     endings = {'plan_ready': 'The dinner plan is ready. The cooking is still ahead of them.',

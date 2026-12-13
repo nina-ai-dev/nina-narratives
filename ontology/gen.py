@@ -11,6 +11,8 @@ import itertools, os, re, subprocess, sys, tempfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import units  # noqa: E402  (where a unit is: ontology/units.py)
 
 from weights import sample
 
@@ -21,7 +23,7 @@ SEEDS = 4
 TMP = tempfile.mkdtemp(prefix="onto-gen-")
 
 # ── the knowledge ──
-TEXT = {d: re.sub(r"%.*", "", open(os.path.join(HERE, d, "facts.llp")).read()) for d in DOMAINS}
+TEXT = {d: re.sub(r"%.*", "", open(units.path(HERE, d, "facts.llp")).read()) for d in DOMAINS}
 ALL = "\n".join(TEXT.values())
 F = {}
 for name, args in re.findall(r"(?:^|[\s.])(\w+)\(([\w, ]+)\)\.", ALL):
@@ -32,7 +34,7 @@ f = lambda n: F.get(n, set())
 
 UP = {k: {k} for k in K}
 for _ in K:
-    for a, b in f("is_a"):
+    for a, b in f("sub_class"):
         for k in K:
             if a in UP[k]:
                 UP[k].add(b)
@@ -52,7 +54,7 @@ def run(world, atoms):
     """The final state (without the inputs kept by a read) for each seed."""
     # every world compiled once (metispy, kept), each case a run of it: metisc --run compiled the whole ontology per
     # case (4 s by 2026-12-04), and the agency world's thousand cases outran CI's 30 minutes
-    world_llp = Path(HERE) / ("sim" if world == "all" else os.path.join(world, "sim")) / "world.llp"
+    world_llp = Path(HERE) / ("sim" if world == "all" else os.path.join(units.at(HERE, world), "sim")) / "world.llp"
     if world == "all" or not os.environ.get("GEN_METISC"):
         return [sample(world_llp, Counter(atoms), seed=seed)[1] for seed in range(1, SEEDS + 1)]
     fd, path = tempfile.mkstemp(suffix=".llp", dir=TMP)
@@ -60,7 +62,7 @@ def run(world, atoms):
         h.write('catalog gen 1.\nprovenance text "generated" "2026-12-01".\ninclude "world.llp".\n')
         h.write("".join("#init %s %d\n" % (a, n) for a, n in Counter(atoms).items()))
         h.write("#steps 60\n#seeds %d\n" % SEEDS)
-    cwd = os.path.join(HERE, world, "sim")
+    cwd = os.path.join(HERE, units.at(HERE, world), "sim")
     r = subprocess.run([METISC, "--run", path], capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=120,
                        env={**os.environ, "METIS_CATALOG": cwd})
     os.remove(path)

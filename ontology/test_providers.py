@@ -54,7 +54,7 @@ def test_tied_and_each_way_of_being_untied():
 
 
 def test_a_class_of_the_united_vocabulary_is_judged_as_one_of_hers():
-    """Any class of ontology3 may be named: it is judged as what it serves (a luminaire: lighting), else as the nearest
+    """Any class of the united vocabulary may be named: it is judged as what it serves (a luminaire: lighting), else as the nearest
     class of hers above it (a bus stop: stop; a thermostat: device). The deed must apply to what it is judged as."""
     o = providers.ontology()
     assert (o["judged"]["luminaire"], o["judged"]["ceiling_fan"], o["judged"]["bus_stop"], o["judged"]["thermostat"]) == \

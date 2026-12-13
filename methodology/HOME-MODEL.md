@@ -115,7 +115,7 @@ with its light) is as many of her devices, the second named by its entity's own 
 **capability** is what a device can be asked to do, read from the entity's supported features; an **act** is the
 asking.
 
-| capability | Home Assistant | acts | the deed (ontology/meaning/BRIDGES.md) |
+| capability | Home Assistant | acts | the deed (ontology/behavior/meaning/BRIDGES.md) |
 |---|---|---|---|
 | `power` | `turn_on`, `turn_off` | `turn_on`, `turn_off` | begin, end |
 | `level` | a number the domain sets: brightness, target temperature, target humidity, position, percentage, volume | `set` | set (a value: the payload) |
@@ -350,7 +350,7 @@ The same cause is in other members, in three forms. Each has a known cure in the
 | **Before and after in one rule.** A change from one member to another grounds the square of the type. | music `mood_switch` and glow `mood_glow_change`: 11,664 each = old mood × new mood × genre 18 × genre 18; `something_else`, `switch`, `reglow`: genre 18² | type² (× type²) | two rules through one neutral fact: end what plays, whatever it is (18), then begin what is wanted (18 × the moods that pick it) | 11,664 → a few hundred |
 
 The rules named in this table are about 141,000 of the home image's 221,604 events. The live image (68,284) has the
-same lights, glow and music members; the planner's image (`ontology/plan`, 168,298) is not broken down here. The audit
+same lights, glow and music members; the planner's image (`ontology/behavior/plan`, 168,298) is not broken down here. The audit
 is by ground event names in each member's
 `sidecar.json`; the cures are proposals, to be measured one by one, each a change to rules that goes through this
 repository's loop.

@@ -1,0 +1,18 @@
+% ontology/domains/health alone: the declarations of the other modules' terms that it names (their own modules
+% make them when all are loaded together). DERIVED by tools/terms.py: do not edit.
+catalog o3_health_named 1.
+class(administrative_area). class(audience). class(category_code). class(cdcpmd_record). class(creative_work).
+class(dataset). class(defined_term). class(drug). class(emergency_service). class(enumeration).
+class(health_plan_formulary). class(health_plan_network). class(image). class(intangible). class(local_business).
+class(organization). class(people_audience). class(person). class(property_value). class(qualitative_value).
+class(quantitative_value). class(role). class(specialty). class(thing). datatype(boolean). datatype(date).
+datatype(number). datatype(text). datatype(url). property(active_ingredient). property(activity_duration).
+property(activity_frequency). property(additional_variable). property(category). property(code_value).
+property(diet_features). property(drug_unit). property(endorsers). property(exercise_related_diet).
+property(exercise_type). property(expert_considerations). property(funded_item). property(funding).
+property(has_contact_point). property(has_defined_term). property(has_diet). property(has_dose_schedule).
+property(has_exercise_plan). property(has_frequency). property(has_medical_audience). property(has_status).
+property(health_condition). property(health_plan_drug_tier). property(health_plan_network_id). property(identifier).
+property(intensity). property(legal_status). property(maximum_intake). property(occupational_category).
+property(physiological_benefits). property(repetitions). property(rest_periods). property(risks). property(sponsor).
+property(superseded_by). property(target_population). property(workload).

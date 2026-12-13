@@ -1,5 +1,5 @@
-% ontology/classes, the knowledge: the classes her rules reason with, which is under which, and which are
-% never the same thing. DERIVED by ontology3/tools/cut.py from ontology3 (the list cuts/nina/cut, the
+% ../classes, the knowledge: the classes her rules reason with, which is under which, and which are
+% never the same thing. DERIVED by ontology/tools/cut.py from ontology3 (the list cuts/nina/cut, the
 % vocabulary's statements): do not edit. A class, and why it is so, is kept in ontology3's modules.
 catalog onto_classes_facts 2.
 type class { thing agent person group service_agent place device opening window door lock supply food cleaner tool
@@ -8,95 +8,97 @@ type class { thing agent person group service_agent place device opening window 
   dehumidifying lighting shading timer scene mood climate weather rain sunshine frost heatwave storm hazard smoke leak
   gas_hazard overheating arrival lingering coming_back work journey leg stop departure disruption ticket order parcel
   delivery recipe calendar document document_collection feed physical_object information unnamed_a unnamed_b unnamed_c}.
-is_a(agent, thing). disjoint(agent, information). disjoint(agent, occurrence). disjoint(agent, physical_object).
+sub_class(agent, thing). disjoint(agent, information). disjoint(agent, occurrence). disjoint(agent, physical_object).
   disjoint(agent, place).
-is_a(person, agent). disjoint(person, service_agent).
-is_a(group, agent). disjoint(group, person).
-is_a(service_agent, agent).
-is_a(place, thing).
-is_a(device, physical_object). disjoint(device, parcel). disjoint(device, supply).
-is_a(opening, physical_object). disjoint(opening, parcel).
-is_a(window, opening).
-is_a(door, physical_object). disjoint(door, lock). disjoint(door, opening). disjoint(door, parcel).
-is_a(lock, physical_object). disjoint(lock, opening). disjoint(lock, parcel).
-is_a(supply, physical_object).
-is_a(food, supply).
-is_a(cleaner, supply).
-is_a(tool, physical_object).
-is_a(record, information).
-is_a(plan, record). disjoint(plan, recipe). disjoint(plan, ticket).
-is_a(appointment, plan).
-is_a(entry, record). disjoint(entry, feed). disjoint(entry, order). disjoint(entry, recipe). disjoint(entry, ticket).
-is_a(automation_definition, plan).
-is_a(statement, record). disjoint(statement, ticket).
-is_a(occurrence, thing). disjoint(occurrence, physical_object). disjoint(occurrence, place).
-is_a(activity, occurrence). disjoint(activity, function). disjoint(activity, phenomenon).
-is_a(function, occurrence). disjoint(function, phenomenon).
-is_a(phenomenon, occurrence).
-is_a(procedure, activity). disjoint(procedure, rest).
-is_a(cooking, procedure).
-is_a(washing, procedure).
-is_a(cleaning, procedure).
-is_a(gathering, activity). disjoint(gathering, journey). disjoint(gathering, rest).
-is_a(meeting, gathering).
-is_a(meal, gathering).
-is_a(rest, activity).
-is_a(sleep, rest).
-is_a(play, activity). disjoint(play, rest).
-is_a(music, play).
-is_a(viewing, play).
-is_a(bathing, activity).
-is_a(task, activity).
-is_a(airing, function).
-is_a(heating, function).
-is_a(cooling, function).
-is_a(dehumidifying, function).
-is_a(lighting, function).
-is_a(shading, function).
-is_a(timer, function).
-is_a(scene, function).
-is_a(mood, function). disjoint(mood, scene).
-is_a(climate, function). disjoint(climate, mood). disjoint(climate, scene).
-is_a(weather, phenomenon).
-is_a(rain, weather).
-is_a(sunshine, weather).
-is_a(frost, weather).
-is_a(heatwave, weather).
-is_a(storm, weather).
-is_a(hazard, phenomenon). disjoint(hazard, weather).
-is_a(smoke, hazard).
-is_a(leak, hazard).
-is_a(gas_hazard, hazard).
-is_a(overheating, hazard).
-is_a(arrival, activity).
-is_a(lingering, activity).
-is_a(coming_back, arrival).
-is_a(work, activity).
-is_a(journey, activity). disjoint(journey, procedure). disjoint(journey, rest).
-is_a(leg, journey).
-is_a(stop, place).
-is_a(departure, phenomenon). disjoint(departure, disruption). disjoint(departure, hazard).
+sub_class(person, agent). disjoint(person, service_agent).
+sub_class(group, agent). disjoint(group, person).
+sub_class(service_agent, agent).
+sub_class(place, thing).
+sub_class(device, physical_object). disjoint(device, parcel). disjoint(device, supply).
+sub_class(opening, physical_object). disjoint(opening, parcel).
+sub_class(window, opening).
+sub_class(door, physical_object). disjoint(door, lock). disjoint(door, opening). disjoint(door, parcel).
+sub_class(lock, physical_object). disjoint(lock, opening). disjoint(lock, parcel).
+sub_class(supply, physical_object).
+sub_class(food, supply).
+sub_class(cleaner, supply).
+sub_class(tool, physical_object).
+sub_class(record, information).
+sub_class(plan, record). disjoint(plan, recipe). disjoint(plan, ticket).
+sub_class(appointment, plan).
+sub_class(entry, record). disjoint(entry, feed). disjoint(entry, order). disjoint(entry, recipe).
+  disjoint(entry, ticket).
+sub_class(automation_definition, plan).
+sub_class(statement, record). disjoint(statement, ticket).
+sub_class(occurrence, thing). disjoint(occurrence, physical_object). disjoint(occurrence, place).
+sub_class(activity, occurrence). disjoint(activity, function). disjoint(activity, phenomenon).
+sub_class(function, occurrence). disjoint(function, phenomenon).
+sub_class(phenomenon, occurrence).
+sub_class(procedure, activity). disjoint(procedure, rest).
+sub_class(cooking, procedure).
+sub_class(washing, procedure).
+sub_class(cleaning, procedure).
+sub_class(gathering, activity). disjoint(gathering, journey). disjoint(gathering, rest).
+sub_class(meeting, gathering).
+sub_class(meal, gathering).
+sub_class(rest, activity).
+sub_class(sleep, rest).
+sub_class(play, activity). disjoint(play, rest).
+sub_class(music, play).
+sub_class(viewing, play).
+sub_class(bathing, activity).
+sub_class(task, activity).
+sub_class(airing, function).
+sub_class(heating, function).
+sub_class(cooling, function).
+sub_class(dehumidifying, function).
+sub_class(lighting, function).
+sub_class(shading, function).
+sub_class(timer, function).
+sub_class(scene, function).
+sub_class(mood, function). disjoint(mood, scene).
+sub_class(climate, function). disjoint(climate, mood). disjoint(climate, scene).
+sub_class(weather, phenomenon).
+sub_class(rain, weather).
+sub_class(sunshine, weather).
+sub_class(frost, weather).
+sub_class(heatwave, weather).
+sub_class(storm, weather).
+sub_class(hazard, phenomenon). disjoint(hazard, weather).
+sub_class(smoke, hazard).
+sub_class(leak, hazard).
+sub_class(gas_hazard, hazard).
+sub_class(overheating, hazard).
+sub_class(arrival, activity).
+sub_class(lingering, activity).
+sub_class(coming_back, arrival).
+sub_class(work, activity).
+sub_class(journey, activity). disjoint(journey, procedure). disjoint(journey, rest).
+sub_class(leg, journey).
+sub_class(stop, place).
+sub_class(departure, phenomenon). disjoint(departure, disruption). disjoint(departure, hazard).
   disjoint(departure, weather).
-is_a(disruption, phenomenon). disjoint(disruption, hazard). disjoint(disruption, weather).
-is_a(ticket, record).
-is_a(order, record). disjoint(order, plan). disjoint(order, recipe). disjoint(order, statement).
+sub_class(disruption, phenomenon). disjoint(disruption, hazard). disjoint(disruption, weather).
+sub_class(ticket, record).
+sub_class(order, record). disjoint(order, plan). disjoint(order, recipe). disjoint(order, statement).
   disjoint(order, ticket).
-is_a(parcel, physical_object). disjoint(parcel, tool).
-is_a(delivery, phenomenon). disjoint(delivery, departure). disjoint(delivery, disruption). disjoint(delivery, hazard).
-  disjoint(delivery, weather).
-is_a(recipe, record). disjoint(recipe, statement). disjoint(recipe, ticket).
-is_a(calendar, record). disjoint(calendar, document). disjoint(calendar, document_collection).
+sub_class(parcel, physical_object). disjoint(parcel, tool).
+sub_class(delivery, phenomenon). disjoint(delivery, departure). disjoint(delivery, disruption).
+  disjoint(delivery, hazard). disjoint(delivery, weather).
+sub_class(recipe, record). disjoint(recipe, statement). disjoint(recipe, ticket).
+sub_class(calendar, record). disjoint(calendar, document). disjoint(calendar, document_collection).
   disjoint(calendar, entry). disjoint(calendar, feed). disjoint(calendar, order). disjoint(calendar, plan).
   disjoint(calendar, recipe). disjoint(calendar, statement). disjoint(calendar, ticket).
-is_a(document, record). disjoint(document, document_collection). disjoint(document, entry). disjoint(document, feed).
-  disjoint(document, order). disjoint(document, plan). disjoint(document, statement). disjoint(document, ticket).
-is_a(document_collection, record). disjoint(document_collection, entry). disjoint(document_collection, feed).
+sub_class(document, record). disjoint(document, document_collection). disjoint(document, entry).
+  disjoint(document, feed). disjoint(document, order). disjoint(document, plan). disjoint(document, statement).
+  disjoint(document, ticket).
+sub_class(document_collection, record). disjoint(document_collection, entry). disjoint(document_collection, feed).
   disjoint(document_collection, order). disjoint(document_collection, plan). disjoint(document_collection, recipe).
   disjoint(document_collection, statement). disjoint(document_collection, ticket).
-is_a(feed, record). disjoint(feed, order). disjoint(feed, plan). disjoint(feed, recipe). disjoint(feed, statement).
-  disjoint(feed, ticket).
-is_a(physical_object, thing). disjoint(physical_object, place).
-is_a(information, thing). disjoint(information, occurrence). disjoint(information, physical_object).
+sub_class(feed, record). disjoint(feed, order). disjoint(feed, plan). disjoint(feed, recipe).
+  disjoint(feed, statement). disjoint(feed, ticket).
+sub_class(physical_object, thing). disjoint(physical_object, place).
+sub_class(information, thing). disjoint(information, occurrence). disjoint(information, physical_object).
   disjoint(information, place).
 % free names: a closed type cannot take a new name, but it holds a few free ones
-is_a(unnamed_a, occurrence). is_a(unnamed_b, occurrence). is_a(unnamed_c, occurrence).
+sub_class(unnamed_a, occurrence). sub_class(unnamed_b, occurrence). sub_class(unnamed_c, occurrence).

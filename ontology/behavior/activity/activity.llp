@@ -1,0 +1,106 @@
+% ontology/behavior/activity: what can be done to a class; an occurrence coming, going on, over and waiting; what usually
+% follows what; what a part of the day is for; what an occurrence uses up.
+% Sources merged: schema.org Action (potentialAction; the stages potential, active, completed), HowToSupply
+% ("consumed") and schedules; PROV-O (an activity started or ended by a trigger); SAREF (commands, as deeds on a
+% function, not on a device; a thing consumes a commodity); OWL-Time (before, transitive; of Allen's thirteen
+% relations the rules keep three: coming, going on, over). No clock: the semantic world compares times.
+% needs: classes
+catalog onto_activity 2.
+types (class deed daypart).
+% deeds
+bwd applies(deed, class).         % the deed makes sense on the class
+bwd applying(deed, class).
+bwd drives(deed).                 % a deed that sets its class going, and so brings what the class does
+bwd undoes(deed, deed).           % stated once
+bwd undoing(deed, deed).          % either way round: what takes the first back
+bwd settles(deed).                % done again, nothing more happens (wot: idempotent): it may be asked twice
+bwd piles(deed).                  % done again, it does more: never twice on a guess
+bwd restores(deed).               % no deed takes it back: it is put back to what the world had before it
+bwd final(deed).                  % nothing takes it back
+bwd mild(deed, class).            % marked: easily taken back
+bwd lasting(deed, class).         % marked: not taken back; such a deed waits for a second look
+bwd milding(deed, class).
+bwd lastingly(deed, class).
+% order, habit, supplies
+bwd precedes(class, class).       % one step: usually the first, then the second
+bwd ahead_of(class, class).
+bwd expects(daypart, class).      % in that part of the day, take such an occurrence to be going on
+bwd without(class, class).        % while an occurrence of the first goes on, one of the second is not expected to
+bwd uses_up(class, class).        % an occurrence of the first class consumes a supply of the second
+bwd using(class, class).
+bwd flaw_mark(deed, class).       % marked both ways
+bwd flaw_undo(deed).              % a deed that undoes itself
+bwd flaw_again(deed).             % it settles and piles
+bwd flaw_back(deed).              % taken back in two ways, or taken back and final
+bwd flaw_without(class, class).   % what is not expected is of a class that is never an occurrence, or is the occasion itself
+bwd flaw_order(class).            % a class that comes before itself
+bwd flaw_supply(class, class).    % what is used up is of a class that is never a supply
+bwd flaw_user(class, class).      % what uses it up is of a class that is never an occurrence
+
+applying(D, K) :- above(K, J), applies(D, J).
+milding(D, K) :- above(K, J), mild(D, J).
+lastingly(D, K) :- above(K, J), lasting(D, J).
+ahead_of(X, Y) :- precedes(X, Y).
+ahead_of(X, Z) :- precedes(X, Y), ahead_of(Y, Z).
+using(K, S) :- above(K, J), uses_up(J, S).
+flaw_mark(D, K) :- milding(D, K), lastingly(D, K).
+flaw_undo(D) :- undoes(D, D).
+undoing(D, E) :- undoes(D, E).
+undoing(D, E) :- undoes(E, D).
+flaw_again(D) :- settles(D), piles(D).
+flaw_back(D) :- undoing(D, E), restores(D).
+flaw_back(D) :- undoing(D, E), final(D).
+flaw_back(D) :- restores(D), final(D).
+flaw_without(J, K) :- without(J, K), never(K, occurrence).
+flaw_without(J, K) :- without(J, K), above(K, J).
+flaw_order(K) :- ahead_of(K, K).
+flaw_supply(K, S) :- uses_up(K, S), never(S, supply).
+flaw_user(K, S) :- uses_up(K, S), never(K, occurrence).
+
+namespace activity produce (dyn).
+pred noted(deed, class) : activity.    % an edge: it was done (only what happened is noted)
+pred going(class) : activity.          % one token for each occurrence begun and not ended
+pred over(class) : activity.           % inside a beat: one is over
+pred next_up(class) : activity.        % a hint: this usually follows what just ended
+pred coming(class) : activity.         % a reading: such an occurrence is planned or foretold, soon
+pred part(daypart) : activity.         % a reading: the part of the day now
+pred over_for(class) : activity.       % an edge: what an occurrence of K waited on is over. WHICH occurrence waits
+                                       % on what is the host's (the frame): it gives this only for a wait that is
+                                       % still that occurrence's. A count here would outlive its occurrence.
+pred short(class) : activity.          % an edge: a supply runs low
+pred wanted_for(class, class) : activity.   % why more of it is wanted
+pred restocked(class) : activity.      % an edge: a supply that ran low is there again (bought, delivered, found)
+pred back(class) : activity.           % why an entry is no longer wanted: its supply is there again
+pred check(class) : activity.          % an edge: an occurrence of K is still going; is that as expected now? (the host
+                                       % asks it of each, at an occasion: a rest begun, the part of the day turned)
+pred out_of_place(class, class) : activity.   % a K going on while a J goes on or is expected: the hunch's reason
+pred repeated(deed, class) : activity. % an edge: the person keeps asking this at a like moment (the habits' word)
+pred of_habit(deed, class) : activity. % which habit a routine is suggested from
+pred idea(deed, class) : activity.     % something worth doing; who may do it is another matter
+pred weigh(deed, class) : activity.    % a question: is there anything against this deed now?
+pred doubt(deed, class) : activity.    % yes
+
+stage act {
+  %% A {K} has begun.
+  see_begin [dyn] : noted(begin, K) * above(K, occurrence) -o going(K).
+  %% A {K} is over.
+  see_end [dyn] : noted(end, K) * going(K) -o over(K).
+  %% The {K} is over; a {N} usually follows.
+  follow_on [dyn] : over(K) * precedes(K, N) -o next_up(N).
+  %% What the {K} waited on is over: it can go on.
+  wait_over [dyn] : over_for(K) * $going(K) * applying(resume, K) -o idea(resume, K).
+  % ── an expectation unmet (the hunch): what goes on although the occasion goes without it ──
+  %% The {K} is still on while a {R} goes on: it could end.
+  unmet [dyn] : check(K) * $going(R) * above(R, J) * without(J, I) * above(K, I) * applying(end, K) -o idea(end, K) * out_of_place(K, J).
+  %% The {K} is still on, and at this hour a {J} is expected: it could end.
+  unmet_hour [dyn] : check(K) * $part(P) * expects(P, J) * without(J, I) * above(K, I) * applying(end, K) -o idea(end, K) * out_of_place(K, J).
+  %% To {D} a {K} keeps being asked at such a moment: it could be a routine.
+  habit [dyn] : repeated(D, K) * applying(D, K) * applying(install, automation_definition) -o idea(install, automation_definition) * of_habit(D, K).
+  %% A {C} is coming and the {S} is short: an entry for it is wanted on a list (which list, and the item, are the frame's).
+  restock [dyn] : short(S) * $coming(C) * using(C, S) * applying(add, entry) -o idea(add, entry) * wanted_for(S, C).
+  %% The {S} is there again: the entry wanted for the {C} could come off the list.
+  % only an entry SHE wanted (wanted_for): what a person put on a list is theirs, and no supply takes it off
+  % using(C, S): restock is the only rule that wants an entry, and only for a supply the occurrence uses up; without
+  % it the rule grounded over every class twice (6,724 pairs where 3 can be: HOME-MODEL.md §8)
+  unwant [dyn] : restocked(S) * wanted_for(S, C) * using(C, S) * applying(remove, entry) -o idea(remove, entry) * back(S).
+}

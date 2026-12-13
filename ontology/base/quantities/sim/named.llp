@@ -1,0 +1,8 @@
+% ontology/base/quantities alone: the declarations of the other modules' terms that it names (their own modules
+% make them when all are loaded together). DERIVED by tools/terms.py: do not edit.
+catalog o3_quantities_named 1.
+class(enumeration). class(information). class(intangible). class(measurable). class(observable_property).
+class(structured_value). datatype(any_uri). datatype(boolean). datatype(decimal). datatype(double). datatype(float).
+datatype(integer). datatype(non_negative_integer). datatype(string). property(broader). property(close_match).
+property(exact_match). property(has_height). property(has_quantity_kind). property(has_width). property(image_url).
+property(notation). property(specialization_of). property(was_derived_from).

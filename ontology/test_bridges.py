@@ -4,6 +4,8 @@ import glob
 import os
 import re
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import units  # noqa: E402  (where a unit is: ontology/units.py)
 
 import pytest
 
@@ -19,7 +21,7 @@ LIGHTS = os.path.join(HERE, 'testdata', 'lights', 'lights')   # the retired ligh
 def tables():
     bwd, pred = C.schema(HERE)
     got, _ = C.extents(HERE, C.ORDER, ['applying', 'milding', 'lastingly', 'binds', 'hints'], bwd)
-    src = '\n'.join(open(p).read() for d in C.ORDER for p in sorted(glob.glob(os.path.join(HERE, d, '*.llp'))))
+    src = '\n'.join(open(p).read() for d in C.ORDER for p in sorted(glob.glob(units.path(HERE, d, '*.llp'))))
     speaks = ' '.join(re.search(r'catalog (\w+) (\d+)\.', open(os.path.join(HERE, 'ontology.llp')).read()).groups())
     return got, bridges.names(src, 'class'), set(pred), bridges.names(src, 'quality'), bridges.names(src, 'sphere'), speaks
 

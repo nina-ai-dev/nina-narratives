@@ -6,7 +6,7 @@ a polite switchboard), rebuilt so that she does what is hers to do. It is NOT va
 the real rules and the first cases passed on a localhost voice; nothing was measured on live turns. The rules of
 this folder were not changed for it; one table was (`provides.yaml`: `advice:`, `occurrences:`).
 
-Since the afternoon of the same day the recursion is her rules' own (`ontology/pursuit`, composed) and its body is
+Since the afternoon of the same day the recursion is her rules' own (`ontology/behavior/pursuit`, composed) and its body is
 her agent loop; relative words, nameless members and her model's graded suppositions widen the port. See the two
 sections "The recursion: a pursuit" and "Open words, closed ports": accepted design, built, not validated live.
 
@@ -170,7 +170,7 @@ model to act on, a routing table beside her link's. Those four are gone or reduc
 and they are not caution: the model decides whether to lift at all (there is one interpreter of language, and it
 is the model; the measure is coverage, below), and the model still reads raw lines beside her rules' readings.
 
-## The recursion: a pursuit (`ontology/pursuit`)
+## The recursion: a pursuit (`ontology/behavior/pursuit`)
 
 Status (2026-12-11, afternoon): the design is accepted by the maintainer and built in one pass. The rules are
 composed into `ontology.llp` (metispy 0.2.0 at 9380255: `ontology/pysim.py pursuit`, 15 traces, 3 seeds each;

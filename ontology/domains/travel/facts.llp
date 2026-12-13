@@ -1,0 +1,256 @@
+% ontology/domains/travel: trips, reservations, tickets, lodging. Each term it declares, and what is stated of it.
+catalog o3_travel_facts 1.
+
+% ── classes, each under its parent ──
+class(airline). sub_class(airline, organization).
+class(airport). sub_class(airport, civic_structure). sub_class(airport, stop).
+class(lodging_business). domain_includes(amenity_feature, lodging_business).
+  domain_includes(available_language, lodging_business). domain_includes(has_audience, lodging_business).
+  domain_includes(number_of_rooms, lodging_business). domain_includes(pets_allowed, lodging_business).
+  sub_class(lodging_business, local_business).
+class(bed_and_breakfast). sub_class(bed_and_breakfast, lodging_business).
+class(hostel). sub_class(hostel, lodging_business).
+class(hotel). sub_class(hotel, lodging_business).
+class(motel). sub_class(motel, lodging_business).
+class(resort). sub_class(resort, lodging_business).
+class(ski_resort). sub_class(ski_resort, resort). sub_class(ski_resort, sports_activity_location).
+class(vacation_rental). sub_class(vacation_rental, lodging_business).
+class(reservation). domain_includes(broker, reservation). domain_includes(price_currency, reservation).
+  domain_includes(provider, reservation). sub_class(reservation, intangible).
+class(boat_reservation). sub_class(boat_reservation, reservation).
+class(bus_reservation). sub_class(bus_reservation, reservation).
+class(event_reservation). sub_class(event_reservation, reservation).
+class(flight_reservation). sub_class(flight_reservation, reservation).
+class(food_establishment_reservation). domain_includes(end_time, food_establishment_reservation).
+  domain_includes(start_time, food_establishment_reservation). sub_class(food_establishment_reservation, reservation).
+class(lodging_reservation). sub_class(lodging_reservation, reservation).
+class(rental_car_reservation). sub_class(rental_car_reservation, reservation).
+class(reservation_package). sub_class(reservation_package, reservation).
+class(taxi_reservation). sub_class(taxi_reservation, reservation).
+class(train_reservation). sub_class(train_reservation, reservation).
+class(seat). sub_class(seat, intangible).
+class(ticket). disjoint(calendar, ticket). disjoint(document, ticket). disjoint(document_collection, ticket).
+  disjoint(feed, ticket). disjoint(ticket, entry). disjoint(ticket, plan). disjoint(ticket, statement).
+  domain_includes(issued_by, ticket). domain_includes(price_currency, ticket). sub_class(ticket, record).
+class(tourist_attraction). domain_includes(available_language, tourist_attraction).
+  sub_class(tourist_attraction, place).
+class(tourist_destination). sub_class(tourist_destination, place).
+% travel (methodology/ONTOLOGY-FIRST.md, the first field written before its provider): somebody goes from one place
+% to another, by any means. A connection found in a timetable is a statement of its carrier; a ticket is a record.
+class(journey). disjoint(journey, gathering). disjoint(journey, procedure). disjoint(journey, rest).
+  domain_includes(has_distance, journey). sub_class(journey, activity).
+  sub_class(journey, intransitive_activity_action). sub_class(journey, move_action).
+% Its notions, from the travel providers read on 2026-12-09 (ontology/fields/travel.yaml: who names what). A journey is
+% made of legs, each one ride or walk between two stops; a leg is a journey in small, so what holds for a journey
+% holds for it. A stop is where one boards or leaves (a station, an airport, a bus stop), with its platform or gate.
+% A departure is a carrier's run leaving a stop at its time: it happens whether or not anybody rides. A disruption
+% is what a carrier reports against its runs (a delay, a cancellation, a closure). A ticket is the record of a place
+% reserved. The carrier is a service; a price or a timetable's answer is a statement of that service.
+class(leg). sub_class(leg, journey).
+class(travel_agency). sub_class(travel_agency, local_business).
+class(trip). domain_includes(offers, trip). domain_includes(provider, trip). sub_class(trip, intangible).
+class(boat_trip). sub_class(boat_trip, trip).
+class(bus_trip). sub_class(bus_trip, trip).
+class(flight). domain_includes(carrier, flight). domain_includes(seller, flight). sub_class(flight, trip).
+class(tourist_trip). sub_class(tourist_trip, trip).
+class(train_trip). sub_class(train_trip, trip).
+class(vehicle). domain_includes(call_sign, vehicle). domain_includes(fuel_type, vehicle). sub_class(vehicle, product).
+class(bus_or_coach). sub_class(bus_or_coach, vehicle).
+class(car). sub_class(car, vehicle).
+class(motorcycle). sub_class(motorcycle, vehicle).
+class(motorized_bicycle). sub_class(motorized_bicycle, vehicle).
+class(departure). disjoint(delivery, departure). disjoint(departure, disruption). disjoint(departure, hazard).
+  disjoint(departure, weather). sub_class(departure, phenomenon).
+class(disruption). disjoint(delivery, disruption). disjoint(disruption, hazard). disjoint(disruption, weather).
+  sub_class(disruption, phenomenon).
+
+% ── properties ──
+property(acceleration_time). domain_includes(acceleration_time, vehicle).
+  range_includes(acceleration_time, quantitative_value).
+property(acriss_code). domain_includes(acriss_code, bus_or_coach). domain_includes(acriss_code, car).
+  range_data_includes(acriss_code, text).
+property(aircraft). domain_includes(aircraft, flight). range_data_includes(aircraft, text).
+  range_includes(aircraft, vehicle).
+property(arrival_airport). domain_includes(arrival_airport, flight). range_includes(arrival_airport, airport).
+property(arrival_boat_terminal). domain_includes(arrival_boat_terminal, boat_trip).
+  range_includes(arrival_boat_terminal, boat_terminal).
+property(arrival_bus_stop). domain_includes(arrival_bus_stop, bus_trip).
+  range_includes(arrival_bus_stop, bus_station). range_includes(arrival_bus_stop, bus_stop).
+property(arrival_gate). domain_includes(arrival_gate, flight). range_data_includes(arrival_gate, text).
+property(arrival_platform). domain_includes(arrival_platform, train_trip).
+  range_data_includes(arrival_platform, text).
+property(arrival_station). domain_includes(arrival_station, train_trip).
+  range_includes(arrival_station, train_station).
+property(arrival_terminal). domain_includes(arrival_terminal, flight). range_data_includes(arrival_terminal, text).
+property(arrival_time). domain_includes(arrival_time, trip). range_data_includes(arrival_time, date_time).
+  range_data_includes(arrival_time, time_of_day).
+property(boarding_group). domain_includes(boarding_group, flight_reservation).
+  range_data_includes(boarding_group, text).
+property(boarding_policy). domain_includes(boarding_policy, airline). domain_includes(boarding_policy, flight).
+  range_includes(boarding_policy, boarding_policy_type).
+property(body_type). domain_includes(body_type, vehicle). range_data_includes(body_type, text).
+  range_data_includes(body_type, url). range_includes(body_type, qualitative_value).
+property(booking_agent). domain_includes(booking_agent, reservation). range_includes(booking_agent, organization).
+  range_includes(booking_agent, person).
+property(booking_time). domain_includes(booking_time, reservation). range_data_includes(booking_time, date_time).
+property(bus_name). domain_includes(bus_name, bus_trip). range_data_includes(bus_name, text).
+property(bus_number). domain_includes(bus_number, bus_trip). range_data_includes(bus_number, text).
+property(cargo_volume). domain_includes(cargo_volume, vehicle). range_includes(cargo_volume, quantitative_value).
+property(checkin_time). domain_includes(checkin_time, lodging_business).
+  domain_includes(checkin_time, lodging_reservation). range_data_includes(checkin_time, date_time).
+  range_data_includes(checkin_time, time_of_day).
+property(checkout_time). domain_includes(checkout_time, lodging_business).
+  domain_includes(checkout_time, lodging_reservation). range_data_includes(checkout_time, date_time).
+  range_data_includes(checkout_time, time_of_day).
+property(date_issued). domain_includes(date_issued, ticket). range_data_includes(date_issued, date).
+  range_data_includes(date_issued, date_time).
+property(date_vehicle_first_registered). domain_includes(date_vehicle_first_registered, vehicle).
+  range_data_includes(date_vehicle_first_registered, date).
+property(departure_airport). domain_includes(departure_airport, flight). range_includes(departure_airport, airport).
+property(departure_boat_terminal). domain_includes(departure_boat_terminal, boat_trip).
+  range_includes(departure_boat_terminal, boat_terminal).
+property(departure_bus_stop). domain_includes(departure_bus_stop, bus_trip).
+  range_includes(departure_bus_stop, bus_station). range_includes(departure_bus_stop, bus_stop).
+property(departure_gate). domain_includes(departure_gate, flight). range_data_includes(departure_gate, text).
+property(departure_platform). domain_includes(departure_platform, train_trip).
+  range_data_includes(departure_platform, text).
+property(departure_station). domain_includes(departure_station, train_trip).
+  range_includes(departure_station, train_station).
+property(departure_terminal). domain_includes(departure_terminal, flight).
+  range_data_includes(departure_terminal, text).
+property(departure_time). domain_includes(departure_time, trip). range_data_includes(departure_time, date_time).
+  range_data_includes(departure_time, time_of_day).
+property(drive_wheel_configuration). domain_includes(drive_wheel_configuration, vehicle).
+  range_data_includes(drive_wheel_configuration, text).
+  range_includes(drive_wheel_configuration, drive_wheel_configuration_value).
+property(dropoff_location). domain_includes(dropoff_location, rental_car_reservation).
+  range_includes(dropoff_location, place).
+property(dropoff_time). domain_includes(dropoff_time, rental_car_reservation).
+  range_data_includes(dropoff_time, date_time).
+property(emissions_co2). domain_includes(emissions_co2, vehicle). range_data_includes(emissions_co2, number).
+property(estimated_flight_duration). domain_includes(estimated_flight_duration, flight).
+  range_data_includes(estimated_flight_duration, iso_duration). range_data_includes(estimated_flight_duration, text).
+property(flight_distance). domain_includes(flight_distance, flight).
+  range_data_includes(flight_distance, distance_magnitude). range_data_includes(flight_distance, text).
+property(flight_number). domain_includes(flight_number, flight). range_data_includes(flight_number, text).
+  sub_property(flight_number, identifier).
+property(fuel_capacity). domain_includes(fuel_capacity, vehicle). range_includes(fuel_capacity, quantitative_value).
+property(fuel_consumption). domain_includes(fuel_consumption, vehicle).
+  range_includes(fuel_consumption, quantitative_value).
+property(fuel_efficiency). domain_includes(fuel_efficiency, vehicle).
+  range_includes(fuel_efficiency, quantitative_value).
+property(has_speed). domain_includes(has_speed, vehicle). range_includes(has_speed, quantitative_value).
+property(iata_code). domain_includes(iata_code, airline). domain_includes(iata_code, airport).
+  range_data_includes(iata_code, text).
+property(icao_code). domain_includes(icao_code, airport). range_data_includes(icao_code, text).
+property(includes_attraction). domain_includes(includes_attraction, tourist_destination).
+  range_includes(includes_attraction, tourist_attraction).
+property(itinerary). domain_includes(itinerary, trip). range_includes(itinerary, item_list).
+  range_includes(itinerary, place).
+property(known_vehicle_damages). domain_includes(known_vehicle_damages, vehicle).
+  range_data_includes(known_vehicle_damages, text).
+property(lodging_unit_description). domain_includes(lodging_unit_description, lodging_reservation).
+  range_data_includes(lodging_unit_description, text).
+property(lodging_unit_type). domain_includes(lodging_unit_type, lodging_reservation).
+  range_data_includes(lodging_unit_type, text). range_includes(lodging_unit_type, qualitative_value).
+property(meal_service). domain_includes(meal_service, flight). range_data_includes(meal_service, text).
+property(meets_emission_standard). domain_includes(meets_emission_standard, vehicle).
+  range_data_includes(meets_emission_standard, text). range_data_includes(meets_emission_standard, url).
+  range_includes(meets_emission_standard, qualitative_value).
+property(mileage_from_odometer). domain_includes(mileage_from_odometer, vehicle).
+  range_includes(mileage_from_odometer, quantitative_value).
+property(model_date). domain_includes(model_date, vehicle). range_data_includes(model_date, date).
+property(modified_time). domain_includes(modified_time, reservation). range_data_includes(modified_time, date_time).
+property(num_adults). domain_includes(num_adults, lodging_reservation). range_data_includes(num_adults, integer).
+  range_includes(num_adults, quantitative_value).
+property(num_children). domain_includes(num_children, lodging_reservation).
+  range_data_includes(num_children, integer). range_includes(num_children, quantitative_value).
+property(number_of_airbags). domain_includes(number_of_airbags, vehicle).
+  range_data_includes(number_of_airbags, number). range_data_includes(number_of_airbags, text).
+property(number_of_axles). domain_includes(number_of_axles, vehicle). range_data_includes(number_of_axles, number).
+  range_includes(number_of_axles, quantitative_value).
+property(number_of_doors). domain_includes(number_of_doors, vehicle). range_data_includes(number_of_doors, number).
+  range_includes(number_of_doors, quantitative_value).
+property(number_of_forward_gears). domain_includes(number_of_forward_gears, vehicle).
+  range_data_includes(number_of_forward_gears, number). range_includes(number_of_forward_gears, quantitative_value).
+property(number_of_previous_owners). domain_includes(number_of_previous_owners, vehicle).
+  range_data_includes(number_of_previous_owners, number).
+  range_includes(number_of_previous_owners, quantitative_value).
+property(part_of_trip). domain_includes(part_of_trip, trip). range_includes(part_of_trip, trip).
+property(party_size). domain_includes(party_size, food_establishment_reservation).
+  domain_includes(party_size, taxi_reservation). range_data_includes(party_size, integer).
+  range_includes(party_size, quantitative_value).
+property(passenger_priority_status). domain_includes(passenger_priority_status, flight_reservation).
+  range_data_includes(passenger_priority_status, text). range_includes(passenger_priority_status, qualitative_value).
+property(passenger_sequence_number). domain_includes(passenger_sequence_number, flight_reservation).
+  range_data_includes(passenger_sequence_number, text).
+property(payload). domain_includes(payload, vehicle). range_includes(payload, quantitative_value).
+property(pickup_location). domain_includes(pickup_location, rental_car_reservation).
+  domain_includes(pickup_location, taxi_reservation). range_includes(pickup_location, place).
+property(pickup_time). domain_includes(pickup_time, rental_car_reservation).
+  domain_includes(pickup_time, taxi_reservation). range_data_includes(pickup_time, date_time).
+property(program_membership_used). domain_includes(program_membership_used, reservation).
+  range_includes(program_membership_used, program_membership).
+property(reservation_for). domain_includes(reservation_for, reservation). range_includes(reservation_for, thing).
+property(reservation_id). domain_includes(reservation_id, reservation). range_data_includes(reservation_id, text).
+property(reservation_status). domain_includes(reservation_status, reservation).
+  range_includes(reservation_status, reservation_status_type).
+property(reserved_ticket). domain_includes(reserved_ticket, reservation). range_includes(reserved_ticket, ticket).
+property(roof_load). domain_includes(roof_load, bus_or_coach). domain_includes(roof_load, car).
+  range_includes(roof_load, quantitative_value).
+property(seat_number). domain_includes(seat_number, seat). range_data_includes(seat_number, text).
+property(seat_row). domain_includes(seat_row, seat). range_data_includes(seat_row, text).
+property(seat_section). domain_includes(seat_section, seat). range_data_includes(seat_section, text).
+property(seating_capacity). datatype_property(seating_capacity). domain_includes(seating_capacity, vehicle).
+  range_data_includes(seating_capacity, number). range_includes(seating_capacity, quantitative_value).
+property(seating_type). domain_includes(seating_type, seat). range_data_includes(seating_type, text).
+  range_includes(seating_type, qualitative_value).
+property(security_screening). domain_includes(security_screening, flight_reservation).
+  range_data_includes(security_screening, text).
+property(steering_position). domain_includes(steering_position, vehicle).
+  range_includes(steering_position, steering_position_value).
+property(sub_reservation). domain_includes(sub_reservation, reservation_package).
+  range_includes(sub_reservation, reservation).
+property(sub_trip). domain_includes(sub_trip, trip). range_includes(sub_trip, trip).
+property(ticket_number). domain_includes(ticket_number, ticket). range_data_includes(ticket_number, text).
+property(ticket_token). domain_includes(ticket_token, ticket). range_data_includes(ticket_token, text).
+  range_data_includes(ticket_token, url).
+property(ticketed_seat). domain_includes(ticketed_seat, ticket). range_includes(ticketed_seat, seat).
+property(tongue_weight). domain_includes(tongue_weight, vehicle). range_includes(tongue_weight, quantitative_value).
+property(total_price). domain_includes(total_price, reservation). domain_includes(total_price, ticket).
+  range_data_includes(total_price, number). range_data_includes(total_price, text).
+  range_includes(total_price, price_specification).
+property(tourist_type). domain_includes(tourist_type, tourist_attraction).
+  domain_includes(tourist_type, tourist_destination). domain_includes(tourist_type, tourist_trip).
+  range_data_includes(tourist_type, text). range_includes(tourist_type, audience).
+property(trailer_weight). domain_includes(trailer_weight, vehicle).
+  range_includes(trailer_weight, quantitative_value).
+property(train_name). domain_includes(train_name, train_trip). range_data_includes(train_name, text).
+property(train_number). domain_includes(train_number, train_trip). range_data_includes(train_number, text).
+property(trip_origin). domain_includes(trip_origin, trip). range_includes(trip_origin, place).
+property(under_name). domain_includes(under_name, reservation). domain_includes(under_name, ticket).
+  range_includes(under_name, organization). range_includes(under_name, person).
+property(vehicle_configuration). domain_includes(vehicle_configuration, vehicle).
+  range_data_includes(vehicle_configuration, text).
+property(vehicle_engine). domain_includes(vehicle_engine, vehicle).
+  range_includes(vehicle_engine, engine_specification).
+property(vehicle_identification_number). domain_includes(vehicle_identification_number, vehicle).
+  range_data_includes(vehicle_identification_number, text).
+  sub_property(vehicle_identification_number, serial_number).
+property(vehicle_interior_color). domain_includes(vehicle_interior_color, vehicle).
+  range_data_includes(vehicle_interior_color, text).
+property(vehicle_interior_type). domain_includes(vehicle_interior_type, vehicle).
+  range_data_includes(vehicle_interior_type, text).
+property(vehicle_model_date). domain_includes(vehicle_model_date, vehicle).
+  range_data_includes(vehicle_model_date, date).
+property(vehicle_seating_capacity). domain_includes(vehicle_seating_capacity, vehicle).
+  range_data_includes(vehicle_seating_capacity, number). range_includes(vehicle_seating_capacity, quantitative_value).
+property(vehicle_special_usage). domain_includes(vehicle_special_usage, vehicle).
+  range_data_includes(vehicle_special_usage, text). range_includes(vehicle_special_usage, car_usage_type).
+property(vehicle_transmission). domain_includes(vehicle_transmission, vehicle).
+  range_data_includes(vehicle_transmission, text). range_data_includes(vehicle_transmission, url).
+  range_includes(vehicle_transmission, qualitative_value).
+property(web_checkin_time). domain_includes(web_checkin_time, flight).
+  range_data_includes(web_checkin_time, date_time).
+property(weight_total). domain_includes(weight_total, vehicle). range_includes(weight_total, quantitative_value).
+property(wheelbase). domain_includes(wheelbase, vehicle). range_includes(wheelbase, quantitative_value).

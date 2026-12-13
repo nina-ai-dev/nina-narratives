@@ -6,7 +6,7 @@ catalog nina_plan_together 1.
 layers (dyn).
 stages (prepare act remedies price_remedies plan_choice plan_consent record_plan).
 include "../../ontology/ontology.llp".
-include "../../ontology/plan/plan.llp".
+include "../../ontology/behavior/plan/plan.llp".
 #plugin ../../ontology/weights.py:make
 
 type dinner_step { simplify delay restore ingredient timer music cook }.

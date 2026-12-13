@@ -103,7 +103,7 @@ def cone(events, wanted):
 
 
 def traces(which):
-    sims = [ONT / 'sim'] if which == 'composed' else [ONT / 'sim'] + sorted(p for p in ONT.glob('*/sim') if p.is_dir())
+    sims = [ONT / 'sim'] if which == 'composed' else [ONT / 'sim'] + sorted(p for p in [*ONT.glob('*/sim'), *ONT.glob('*/*/sim')] if p.is_dir())   # a unit at the root or in a group (behavior/agency)
     for sim in sims:
         world = sim / 'world.llp'
         if world.exists():

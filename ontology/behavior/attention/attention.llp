@@ -1,0 +1,86 @@
+% ontology/behavior/attention: what a person and she have before them now, and so what a touch, or words that name no thing,
+% are about (the maintainer, 2026-12-13: "we need attention and context for actions"; nina-live
+% docs/design/card-gestures.md). Attention is drawn to a thing in one of a few ways: it calls by itself (a timer
+% rings), a person touches it on a card or names it, she tells about it or shows it. One thing is before them at a
+% time. Which one is a weighted choice, not an order (the maintainer, 2026-12-13: "generic rules with a weight and a
+% weighted port from the plugin, which form the choice in preferences; the probability assigned to the most important
+% events"): when something is drawn while another is before them, the two contend and w_attend(class, draw) prices
+% each: its plugin's weight for what it is and how it came, as the person's preferences set it. The one not taken waits
+% beside it, and the world brings it back when what was before them is over.
+% Two things follow from it. A thing touched that has a level to tell (a place and its readings, something going on
+% that moves a quality) is told of, once, and she asks whether that is right: agency says whether now or later.
+% Anything else touched is only before them, in silence. And a request whose words name a deed and no thing ("send
+% the message", "stop") is about what is before them, when the deed makes sense on it and nothing else of its kind
+% stands beside it. Drawn a moment ago (lately: two minutes) it is meant; drawn a while ago (long_ago: up to ten minutes,
+% then the world lets it go) she asks whether they mean it; with a rival she asks which; with nothing it could be she
+% says so (the maintainer, 2026-12-13: "two minutes, then escalate and ask again; drop the line after ten").
+% No individuals: which person, which room, which timer rides beside the atom, in the semantic world. The world also
+% says what LLP cannot test: that nothing is before them, that the thing stands alone, how long ago it was drawn,
+% that it was not told of a moment ago.
+% needs: classes qualities activity influence agency
+catalog onto_attention 2.
+types (class deed draw urgency).
+bwd drawing(draw).                 % a way attention is drawn
+bwd speaks(class).                 % a thing that has levels of its own to tell (stated)
+bwd levelled(class).               % touched, there is something to tell of it: how it is
+
+levelled(K) :- speaks(K).
+levelled(K) :- pushing(K, Q, L).
+bwd reaches(deed, class).          % the deed, done on something else, has a K as its party (a record shared with a person)
+bwd fits(deed, class).             % words that name the deed can be about a K: it is done on a K, or reaches one
+fits(D, K) :- applying(D, K).
+fits(D, K) :- reaches(D, K).
+
+% How much a thing deserves to be before them, by what it is and how it was drawn: its plugin's weight, as the
+% person's preferences set it (her host binds it; the SITL's weights.py gives the base).
+weight w_attend(class, draw).
+
+namespace attention produce (dyn).
+pred drawn(class, draw) : attention.      % an edge: attention is drawn to a K, that way
+pred attending(class) : attention.        % a reading: what is before them now (the world keeps one)
+pred held_by(draw) : attention.           % a reading, with it: how it was drawn
+pred unattended : attention.              % a reading: nothing is before them
+pred lately : attention.                   % a reading, with attending: drawn less than two minutes ago
+pred long_ago : attention.                   % a reading, with attending: drawn longer ago (the world lets it go at ten)
+pred single : attention.                  % a reading, with attending: nothing else of its class stands beside it
+pred rivalled : attention.                % a reading, with attending: another of its class stands beside it
+pred anew(class) : attention.             % a reading, with a touch: she has not told of it a moment ago
+pred bare(deed) : attention.              % an edge: a request whose words name a deed and no thing
+pred contender(class, draw) : attention.  % one of two that contend for attention
+pred contest : attention.                 % the contenders are pooled: one is taken
+pred settled : attention.                 % one was taken
+pred attend(class, draw) : attention.     % it is before them now (the world keeps it)
+pred beside(class, draw) : attention.     % it waits beside what is before them
+pred tell_of(class) : attention.          % she tells how it is, and asks whether that is right
+pred meant(deed, class) : attention.      % the thing the words did not name
+pred ask_meant(deed, class) : attention.  % it could be the thing before them, drawn a while ago: she asks whether
+pred which(deed, class) : attention.      % two of a kind it could be: she asks which
+pred no_thing(deed) : attention.          % nothing before them it could be done to: she says so
+
+stage act {
+  % ── where attention goes ──
+  %% The {K} is before us now.
+  turn_to [dyn] : drawn(K, S) * $unattended -o attend(K, S).
+  %% The {K} calls for attention while the {J} is before us: one of them is.
+  contend [dyn] : drawn(K, S) * $attending(J) * $held_by(T) -o contender(K, S) * contender(J, T) * contest.
+  %% The {K} is before us.
+  take [dyn] : contender(K, S) * contest -o attend(K, S) * settled @w w_attend(K, S).
+  %% I keep the {K} in mind, beside what is before us.
+  pass_over [dyn] : contender(K, S) * $settled -o beside(K, S).
+  % ── a thing touched that has something to tell: once, and agency says when ──
+  %% You are looking at the {K}: I tell you how it is, and ask whether that is right for you.
+  tell [dyn] : $attend(K, touched) * levelled(K) * anew(K) -o tell_of(K) * telling(plain, K).
+  % ── words that name a deed and no thing are about what is before them ──
+  %% You mean the {K}.
+  it [dyn] : bare(D) * $attending(K) * $single * $lately * fits(D, K) -o meant(D, K).
+  %% The {K} was before us a while ago: do you mean it?
+  it_then [dyn] : bare(D) * $attending(K) * $single * $long_ago * fits(D, K) -o ask_meant(D, K).
+  %% Two of them it could be: which {K} do you mean?
+  it_which [dyn] : bare(D) * $attending(K) * $rivalled * fits(D, K) -o which(D, K).
+}
+% What is left of the words when nothing before them took them.
+%% I do not know what to {D}: tell me which.
+qui it_nothing [dyn] : act * bare(D) -o act * no_thing(D).
+% A contest nobody priced (every weight zero): what was before them stays, the new one waits beside it.
+%% I keep what is before us.
+qui unpriced [dyn] : act * contest -o act * settled.

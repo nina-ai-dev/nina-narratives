@@ -1,0 +1,17 @@
+% The security domain alone, with only what it needs. Load it with `metis ontology/policy/security/sim/world.llp`, or run
+% the trace scripts beside it (ontology/pysim.py).
+catalog onto_security_sim 1.
+layers (dyn).
+stages (act).
+include "../../../classes/classes.llp".
+include "../../../classes/facts.llp".
+include "../../../behavior/qualities/qualities.llp".
+include "../../../behavior/qualities/facts.llp".
+include "../../../behavior/activity/activity.llp".
+include "../../../behavior/activity/facts.llp".
+include "../../../behavior/influence/influence.llp".
+include "../../../behavior/influence/facts.llp".
+include "../../../behavior/agency/agency.llp".
+include "../../../behavior/agency/facts.llp".
+include "../security.llp".
+include "../facts.llp".

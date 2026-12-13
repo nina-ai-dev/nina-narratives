@@ -1,6 +1,6 @@
 # Nina's trust model
 
-Status (2026-12-11): the rules of `ontology/security` are written, composed into `ontology.llp` and checked with
+Status (2026-12-11): the rules of `ontology/policy/security` are written, composed into `ontology.llp` and checked with
 the rest (`ontology/check.py`; `ontology/pysim.py security`: 14 traces; `ontology/gen.py security`: 236 generated
 cases). Her binding (nina-live) does not use them yet. Authority and safety are deliberate stubs. Where a turn comes
 from is the type `via` (the office has its own `channel`: its rooms and threads).
@@ -30,7 +30,7 @@ asked.
         └────────────────┼────────────────┘
                          ▼
                   METIS SECURITY
-            (ontology/security, with agency
+            (ontology/policy/security, with agency
                   and activity)
           consent transitions · linear yes
         prohibitions · confirmation duties

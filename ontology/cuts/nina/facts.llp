@@ -1,0 +1,100 @@
+% ontology/cuts/nina: what the whole vocabulary says among the classes of the cut: the nearest of them above
+% each, and which are never the same thing. DERIVED by tools/cut.py: do not edit.
+catalog o3_cut_nina_facts 1.
+class(thing).
+class(agent). sub_class(agent, thing). disjoint(agent, information). disjoint(agent, occurrence).
+  disjoint(agent, physical_object). disjoint(agent, place).
+class(person). sub_class(person, agent). disjoint(person, service_agent).
+class(group). sub_class(group, agent). disjoint(group, person).
+class(service_agent). sub_class(service_agent, agent).
+class(place). sub_class(place, thing).
+class(device). sub_class(device, physical_object). disjoint(device, parcel). disjoint(device, supply).
+class(opening). sub_class(opening, physical_object). disjoint(opening, parcel).
+class(window). sub_class(window, opening).
+class(door). sub_class(door, physical_object). disjoint(door, lock). disjoint(door, opening). disjoint(door, parcel).
+class(lock). sub_class(lock, physical_object). disjoint(lock, opening). disjoint(lock, parcel).
+class(supply). sub_class(supply, physical_object).
+class(food). sub_class(food, supply).
+class(cleaner). sub_class(cleaner, supply).
+class(tool). sub_class(tool, physical_object).
+class(record). sub_class(record, information).
+class(plan). sub_class(plan, record). disjoint(plan, recipe). disjoint(plan, ticket).
+class(appointment). sub_class(appointment, plan).
+class(entry). sub_class(entry, record). disjoint(entry, feed). disjoint(entry, order). disjoint(entry, recipe).
+  disjoint(entry, ticket).
+class(automation_definition). sub_class(automation_definition, plan).
+class(statement). sub_class(statement, record). disjoint(statement, ticket).
+class(occurrence). sub_class(occurrence, thing). disjoint(occurrence, physical_object). disjoint(occurrence, place).
+class(activity). sub_class(activity, occurrence). disjoint(activity, function). disjoint(activity, phenomenon).
+class(function). sub_class(function, occurrence). disjoint(function, phenomenon).
+class(phenomenon). sub_class(phenomenon, occurrence).
+class(procedure). sub_class(procedure, activity). disjoint(procedure, rest).
+class(cooking). sub_class(cooking, procedure).
+class(washing). sub_class(washing, procedure).
+class(cleaning). sub_class(cleaning, procedure).
+class(gathering). sub_class(gathering, activity). disjoint(gathering, journey). disjoint(gathering, rest).
+class(meeting). sub_class(meeting, gathering).
+class(meal). sub_class(meal, gathering).
+class(rest). sub_class(rest, activity).
+class(sleep). sub_class(sleep, rest).
+class(play). sub_class(play, activity). disjoint(play, rest).
+class(music). sub_class(music, play).
+class(viewing). sub_class(viewing, play).
+class(bathing). sub_class(bathing, activity).
+class(task). sub_class(task, activity).
+class(airing). sub_class(airing, function).
+class(heating). sub_class(heating, function).
+class(cooling). sub_class(cooling, function).
+class(dehumidifying). sub_class(dehumidifying, function).
+class(lighting). sub_class(lighting, function).
+class(shading). sub_class(shading, function).
+class(timer). sub_class(timer, function).
+class(scene). sub_class(scene, function).
+class(mood). sub_class(mood, function). disjoint(mood, scene).
+class(climate). sub_class(climate, function). disjoint(climate, mood). disjoint(climate, scene).
+class(weather). sub_class(weather, phenomenon).
+class(rain). sub_class(rain, weather).
+class(sunshine). sub_class(sunshine, weather).
+class(frost). sub_class(frost, weather).
+class(heatwave). sub_class(heatwave, weather).
+class(storm). sub_class(storm, weather).
+class(hazard). sub_class(hazard, phenomenon). disjoint(hazard, weather).
+class(smoke). sub_class(smoke, hazard).
+class(leak). sub_class(leak, hazard).
+class(gas_hazard). sub_class(gas_hazard, hazard).
+class(overheating). sub_class(overheating, hazard).
+class(arrival). sub_class(arrival, activity).
+class(lingering). sub_class(lingering, activity).
+class(coming_back). sub_class(coming_back, arrival).
+class(work). sub_class(work, activity).
+class(journey). sub_class(journey, activity). disjoint(journey, procedure). disjoint(journey, rest).
+class(leg). sub_class(leg, journey).
+class(stop). sub_class(stop, place).
+class(departure). sub_class(departure, phenomenon). disjoint(departure, disruption). disjoint(departure, hazard).
+  disjoint(departure, weather).
+class(disruption). sub_class(disruption, phenomenon). disjoint(disruption, hazard). disjoint(disruption, weather).
+class(ticket). sub_class(ticket, record).
+class(order). sub_class(order, record). disjoint(order, plan). disjoint(order, recipe). disjoint(order, statement).
+  disjoint(order, ticket).
+class(parcel). sub_class(parcel, physical_object). disjoint(parcel, tool).
+class(delivery). sub_class(delivery, phenomenon). disjoint(delivery, departure). disjoint(delivery, disruption).
+  disjoint(delivery, hazard). disjoint(delivery, weather).
+class(recipe). sub_class(recipe, record). disjoint(recipe, statement). disjoint(recipe, ticket).
+class(calendar). sub_class(calendar, record). disjoint(calendar, document). disjoint(calendar, document_collection).
+  disjoint(calendar, entry). disjoint(calendar, feed). disjoint(calendar, order). disjoint(calendar, plan).
+  disjoint(calendar, recipe). disjoint(calendar, statement). disjoint(calendar, ticket).
+class(document). sub_class(document, record). disjoint(document, document_collection). disjoint(document, entry).
+  disjoint(document, feed). disjoint(document, order). disjoint(document, plan). disjoint(document, statement).
+  disjoint(document, ticket).
+class(document_collection). sub_class(document_collection, record). disjoint(document_collection, entry).
+  disjoint(document_collection, feed). disjoint(document_collection, order). disjoint(document_collection, plan).
+  disjoint(document_collection, recipe). disjoint(document_collection, statement).
+  disjoint(document_collection, ticket).
+class(feed). sub_class(feed, record). disjoint(feed, order). disjoint(feed, plan). disjoint(feed, recipe).
+  disjoint(feed, statement). disjoint(feed, ticket).
+class(physical_object). sub_class(physical_object, thing). disjoint(physical_object, place).
+class(information). sub_class(information, thing). disjoint(information, occurrence).
+  disjoint(information, physical_object). disjoint(information, place).
+class(unnamed_a). sub_class(unnamed_a, occurrence).
+class(unnamed_b). sub_class(unnamed_b, occurrence).
+class(unnamed_c). sub_class(unnamed_c, occurrence).

@@ -15,6 +15,8 @@
 The traces themselves are ontology/pysim.py. METISC: the compiler (default: the sibling perotheia-packages).
 """
 import glob, os, re, shutil, subprocess, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import units  # noqa: E402  (where a unit is: ontology/units.py)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = HERE
@@ -41,14 +43,14 @@ def sh(*a):
 
 
 def needs(root, d):
-    m = re.search(r"^% needs: (.*)$", open(os.path.join(root, d, d + ".llp")).read(), re.M)
+    m = re.search(r"^% needs: (.*)$", open(units.path(root, d, d + ".llp")).read(), re.M)
     return [x for x in m.group(1).split() if x != "-"]
 
 
 def type_terms(root):
     types = {}
     for domain in ORDER:
-        with open(os.path.join(root, domain, "facts.llp")) as facts:
+        with open(units.path(root, domain, "facts.llp")) as facts:
             for name, body in re.findall(r"^type (\w+) \{([^}]*)\}", facts.read(), re.M):
                 types[name] = re.sub(r"%[^\n]*", "", body).split()
     return types
@@ -61,7 +63,7 @@ def check_alignment(root):
 
     terms = type_terms(root)
     terms["relation"] = ("ahead", "coming", "over_for", "noted", "wanted", "settles", "piles", "undoes", "consented", "lapsed", "revoked", "may", "barred", "owed")
-    path = Path(root) / "meaning" / "align.yaml"
+    path = Path(units.path(str(root), "meaning", "align.yaml"))
     try:
         table = yaml.safe_load(path.read_text())
     except (OSError, yaml.YAMLError) as exc:
@@ -110,7 +112,7 @@ def program(root, domains, extra=""):
     """A program of these domains, in the fixed order: schema, then knowledge, for each."""
     ds = [d for d in ORDER if d in domains]
     header = HEAD.replace("stages (act).", "stages (act remedies price_remedies).") if "remedy" in ds else HEAD
-    return header + "".join(f'include "{d}/{d}.llp".\ninclude "{d}/facts.llp".\n' for d in ds) + extra
+    return header + "".join(f'include "{units.at(root, d)}/{d}.llp".\ninclude "{units.at(root, d)}/facts.llp".\n' for d in ds) + extra
 
 
 def write(root, name, text):
@@ -123,7 +125,7 @@ def schema(root):
     """Every bwd relation and every pred, with its argument types and the domain that declares it."""
     bwd, pred = {}, {}
     for d in ORDER:
-        s = open(os.path.join(root, d, d + ".llp")).read()
+        s = open(units.path(root, d, d + ".llp")).read()
         for n, a in re.findall(r"^bwd (\w+)\(([^)]*)\)", s, re.M):
             bwd[n] = ([x.strip() for x in a.split(",")], d)
         for n, a in re.findall(r"^pred (\w+)(?:\(([^)]*)\))? :", s, re.M):
@@ -151,7 +153,7 @@ def extents(root, domains, names, bwd):
 
 
 BAD = [  # (the flaw, the domain whose knowledge gets the row, the row)
-    ("flaw_cycle", "classes", "is_a(thing, cooking)."), ("flaw_class", "classes", "is_a(service_agent, device)."),
+    ("flaw_cycle", "classes", "sub_class(thing, cooking)."), ("flaw_class", "classes", "sub_class(service_agent, device)."),
     ("flaw_level", "qualities", "opposite(fair, fair)."), ("flaw_carry", "qualities", "carries(noise, here, here)."),
     ("flaw_rank", "evidence", "outranks(assumed, sensed)."), ("flaw_peer", "evidence", "peer(sensed, forecast)."),
     ("flaw_mark", "activity", "lasting(pause, cooking)."), ("flaw_undo", "activity", "undoes(set, set)."), ("flaw_again", "activity", "piles(begin)."), ("flaw_back", "activity", "final(begin)."),
@@ -177,7 +179,7 @@ def answered(root):
     they started: her answers may not depend on it. If a rule here must use going(..), that has to change first."""
     has = {"asked", "asker", "going"}
     for d in ORDER:
-        has |= set(re.findall(r"^pred (\w+)[^%\n]*% a reading\b", open(os.path.join(root, d, d + ".llp")).read(), re.M))
+        has |= set(re.findall(r"^pred (\w+)[^%\n]*% a reading\b", open(units.path(root, d, d + ".llp")).read(), re.M))
     rules = {}  # each ground event: the predicates it needs, and those it makes
     for line in sh(METISC, "--wire", os.path.join(root, "sim", "world.llp")).splitlines():
         if not line.startswith(("E ", "L ")):
@@ -211,7 +213,7 @@ GOING = [  # (what it tries, the rule added to activity, is it caught?)
 def with_row(tmp, name, domain, row):
     root = os.path.join(tmp, name)
     shutil.copytree(SRC, root)
-    open(os.path.join(root, domain, "facts.llp"), "a").write(row + "\n")
+    open(units.path(root, domain, "facts.llp"), "a").write(row + "\n")
     return root
 
 
@@ -235,7 +237,7 @@ def gate(domain, row):
             return False, "turned back, inconsistent: " + "; ".join(f"{n}{v[0]}" for n, v in found.items())
         changed = []
         for d in ORDER + ["all"]:
-            folder = os.path.join(root, "sim") if d == "all" else os.path.join(root, d, "sim")
+            folder = os.path.join(root, "sim") if d == "all" else units.path(root, d, "sim")
             for script in sorted(f for f in os.listdir(folder) if f.endswith(".repl")):
                 got, _ = pysim.final_state(os.path.join(folder, "world.llp"), os.path.join(folder, script), 1)
                 want = open(os.path.join(folder, script[:-5] + ".out")).read().split("---\n")
@@ -265,9 +267,9 @@ def main():
         err = [l for l in sh(METISC, "--diagnostics", p).splitlines() if l.startswith("error")]
         n = sum(l.startswith("E ") for l in sh(METISC, "--wire", p).splitlines())
         os.remove(p)
-        s = open(os.path.join(root, d, d + ".llp")).read()
+        s = open(units.path(root, d, d + ".llp")).read()
         n_rel, n_rule = len(re.findall(r"^bwd ", s, re.M)), len(re.findall(r"^  \w+ \[dyn\]", s, re.M))
-        n_row = len(re.findall(r"\w+\([^()]*\)\.", re.sub(r"%.*", "", open(os.path.join(root, d, "facts.llp")).read())))
+        n_row = len(re.findall(r"\w+\([^()]*\)\.", re.sub(r"%.*", "", open(units.path(root, d, "facts.llp")).read())))
         bad |= bool(err)
         print(f"  {d:10} needs {', '.join(needs(root, d)) or '-':38} relations {n_rel:2}  rules {n_rule:2}  rows {n_row:3}  ground events {n:4}  {'compiles' if not err else 'ERROR ' + err[0][:80]}")
     n_all = sum(l.startswith("E ") for l in sh(METISC, "--wire", os.path.join(root, "sim", "world.llp")).splitlines())
@@ -287,9 +289,9 @@ def main():
     print("  flaws with no bad row tried:", sorted(set(names) - {f for f, _, _ in BAD}) or "none")
 
     print("\n== 3. what is left open")
-    got, _ = extents(root, ORDER, ["applying", "milding", "lastingly", "allowed", "barred", "beats", "peers", "within", "can_object"], bwd)
+    got, _ = extents(root, ORDER, ["applying", "milding", "lastingly", "allowed", "barred", "beats", "peers", "above", "can_object"], bwd)
     types = type_terms(root)
-    leaf = [k for k in types["class"] if not any(a != k and b == k for a, b in got["within"])]
+    leaf = [k for k in types["class"] if not any(a != k and b == k for a, b in got["above"])]
     un = sorted((d, k) for d, k in got["applying"] if k in leaf and (d, k) not in got["milding"] | got["lastingly"])
     print(f"  classes {len(types['class'])} ({len(leaf)} with nothing under them), deeds {len(types['deed'])}, qualities {len(types['quality'])}")
     print(f"  deeds that apply to a lowest class and are not marked mild or lasting (so not carried out): {len(un)}: " + ", ".join(f"{d} {k}" for d, k in un))
@@ -306,7 +308,7 @@ def main():
     print(f"  pairs of sources with no order between them, or two: {len(und)} of {len(pairs)} {und or ''}")
     uses = {}
     for d in ORDER:
-        s = open(os.path.join(root, d, d + ".llp")).read()
+        s = open(units.path(root, d, d + ".llp")).read()
         for rule, lhs in re.findall(r"^  (\w+) \[dyn\] : (.*?)-o", s, re.M | re.S):
             for dollar, name in re.findall(r"(\$?)\b(\w+)(?:\(|\s|\*)", lhs):
                 if name in pred:
@@ -322,7 +324,7 @@ def main():
     for i, (what, rule, want) in enumerate(GOING):
         r = os.path.join(tmp, f"going{i}")
         shutil.copytree(SRC, r)
-        p = os.path.join(r, "activity", "activity.llp")
+        p = units.path(r, "activity", "activity.llp")
         t = open(p).read()
         open(p, "w").write(t.replace("stage act {\n", f"stage act {{\n  %% .\n  tried [dyn] : {rule}.\n", 1))
         err = [l for l in sh(METISC, "--diagnostics", os.path.join(r, "sim", "world.llp")).splitlines() if l.startswith("error")]
@@ -366,7 +368,7 @@ def main():
           f"{sum(len(po['provides'].get(k) or []) for k in ('carriers', 'stocks', 'plans', 'occurrences', 'advice'))} port rows, each a skill's; "
           f"{len(po['judged'])} vocabulary classes judged as one of her {len(po['hers'])}" + (("; WRONG: " + "; ".join(tf)) if tf else ""))
 
-    src = "\n".join(open(p).read() for d in ORDER for p in sorted(glob.glob(os.path.join(HERE, d, "*.llp"))))
+    src = "\n".join(open(p).read() for d in ORDER for p in sorted(glob.glob(units.path(HERE, d, "*.llp"))))
     speaks = " ".join(re.search(r"catalog (\w+) (\d+)\.", open(os.path.join(HERE, "ontology.llp")).read()).groups())
     match, _ = extents(HERE, ORDER, ["binds", "hints"], schema(HERE)[0])
     for dom, b in bridges.of().items():
@@ -386,7 +388,7 @@ def main():
         p = os.path.join(r, "classes", "facts.llp")
         s = open(p).read()
         more = [f"more{i}" for i in range(extra)]
-        open(p, "w").write(s.replace("weather rain", " ".join(more) + " weather rain") + "".join(f"is_a({n}, procedure).\n" for n in more))
+        open(p, "w").write(s.replace("weather rain", " ".join(more) + " weather rain") + "".join(f"sub_class({n}, procedure).\n" for n in more))
         print(f"  {len(types['class']) + extra:3} classes: {sum(l.startswith('E ') for l in sh(METISC, '--wire', os.path.join(r, 'sim', 'world.llp')).splitlines())} ground events")
     shutil.rmtree(tmp)
     print("\n" + ("INCONSISTENT" if bad else "CONSISTENT"))

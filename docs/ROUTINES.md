@@ -169,7 +169,7 @@ consent from the user." So a routine has no policy of its own:
 - **Keeping one, turning it off, running it now** are mild (`arm`, `disarm`, `begin` on
   `automation_definition`): each is taken back at a word. **Forgetting one** is lasting (`retire`).
   A guest, a service, her own idea and a routine's step may none of them.
-- **A step asks as itself**: role `standing` (ontology/agency/facts.llp), never as the owner. It may what
+- **A step asks as itself**: role `standing` (ontology/behavior/agency/facts.llp), never as the owner. It may what
   her own ideas may. A mild deed goes. A lasting deed goes only when the world says the person consented
   (`consented(D, K)`, agency.llp `weigh_standing`), and is still weighed: an objection stops it.
 - **Where the consent comes from**: when a routine is read back, the deeds of its steps that are lasting

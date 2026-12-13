@@ -1,6 +1,0 @@
-% ontology3/fixture: invented terms for the rules' own test (check.py): an instance that completes the logic's types.
-catalog o3_fixture_terms 1.
-type class {a b c d e f g h}.
-type property {p q r s t u v w}.
-type value {i1 i2 i3 i4 x y z k1}.
-type datatype {text}.

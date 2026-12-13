@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""lift.py: what could be said once, higher up the class tree (step 5 of the merge with ontology3: the lifting audit).
+"""lift.py: what could be said once, higher up the class tree (step 5 of the merge with the united vocabulary: the lifting audit).
 
-    ontology/lift.py                 the audit of her units (ontology/*): a report; exit 0
+    ontology/lift.py                 the audit of her units (ontology/: the vocabulary's modules are not hers): a report; exit 0
     ontology/lift.py DIR...          the same, over the rules and facts of other units too (a plugin's domains)
 
-A relation her rules read through the tree (`applying(D, K) :- within(K, J), applies(D, J).`) holds of a class and
+A relation her rules read through the tree (`applying(D, K) :- above(K, J), applies(D, J).`) holds of a class and
 of every class below it. So, at such a position:
 
   redundant  a row on a class when the same row stands on a class above it: it says nothing more. Taking it out
@@ -29,6 +29,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import units as units_  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ATOM = re.compile(r"\$?(\w+)\(([^()]*)\)")
 FACT = re.compile(r"^(\w+)\(([^()]*)\)\.$")
@@ -39,7 +42,7 @@ def strip(line):
 
 
 FACTS = re.compile(r"^(?:\w+\([^()]*\)\.\s*)+$")
-TREE = {"is_a", "disjoint", "within", "apart", "never"}   # the tree itself: what the lifts are read against
+TREE = {"is_a", "sub_class", "disjoint", "within", "above", "apart", "never"}   # the tree itself: what the lifts are read against
 
 
 def statements(path):
@@ -61,12 +64,12 @@ def statements(path):
 
 
 def tree(root):
-    """→ her classes, {class: its parents}, {class: its children} (classes/facts.llp: is_a)."""
+    """→ her classes, {class: its parents}, {class: its children} (classes/facts.llp: sub_class)."""
     text = open(os.path.join(root, "classes", "facts.llp")).read()
     m = re.search(r"type\s+class\s*\{([^}]*)\}", text)
     classes = set(m.group(1).split())
     up, down = collections.defaultdict(set), collections.defaultdict(set)
-    for a, b in re.findall(r"\bis_a\(\s*(\w+)\s*,\s*(\w+)\s*\)", text):
+    for a, b in re.findall(r"\b(?:sub_class|is_a)\(\s*(\w+)\s*,\s*(\w+)\s*\)", text):
         up[a].add(b)
         down[b].add(a)
     return classes, up, down
@@ -87,14 +90,8 @@ def args(s):
 
 
 def units(dirs):
-    """→ [(unit, path)] of every .llp under the directories, sims and tests left out."""
-    out = []
-    for d in dirs:
-        for p in sorted(glob.glob(os.path.join(d, "**", "*.llp"), recursive=True)):
-            if "/sim/" in p or "/build/" in p or "/fixture" in p:
-                continue
-            out.append(p)
-    return out
+    """→ the paths of every .llp of her units under the directories (units.py: the vocabulary's modules left out)."""
+    return [p for d in dirs for p in units_.files(d)]
 
 
 def read(dirs, classes):
@@ -114,7 +111,7 @@ def read(dirs, classes):
             if ":-" in s:                               # a backward rule: which relation it reads through the tree
                 head, body = s.split(":-", 1)
                 atoms = [(n, args(a)) for n, a in ATOM.findall(body)]
-                lifted = {b[1] for n, b in atoms if n == "within" and len(b) == 2 and b[1][:1].isupper()}
+                lifted = {b[1] for n, b in atoms if n in ("above", "within") and len(b) == 2 and b[1][:1].isupper()}
                 for n, a in atoms:
                     if n in TREE:
                         continue

@@ -3,7 +3,7 @@
     source ~/.cache/nina-sitl/pinned/env.sh
     python3 sitl/notch.py [--episodes 30] [--prefer airing=0.8,cooling=0.2] [--delta 0.01]
 
-The choice point is ontology/remedy's `choose_remedy`: for one cause, one of the options becomes her idea, weighted
+The choice point is ontology/behavior/remedy's `choose_remedy`: for one cause, one of the options becomes her idea, weighted
 by `w_remedy(deed, class)` (bound by ontology/weights.py: the base, or the overlay in NINA_NOTCH). The experiment runs
 the real ontology in the metis shell (its sim world, with the plugin), on one situation: the evening is hot from the
 cooking, it is cool outside; cooling (oppose) and airing (draw the outside in) are both ways.
