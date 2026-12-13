@@ -33,11 +33,11 @@ def test_tied_and_each_way_of_being_untied():
     own = dict(by, deeds={"on": "begin", "timer": {"deed": "begin", "class": "timer"}})    # a value on its own class
     assert run(dict(GOOD, tools={"lamp_list": "read", "lamp_set": own})) == []
     assert run(dict(GOOD, tools={"lamp_list": "read", "lamp_set": dict(by, deeds={"t": {"deed": "pause", "class": "timer"}})})) == ["tool lamp_set"]
-    assert run(dict(GOOD, readings={"speed": {"of": "fan"}})) == ["reading speed"]
+    assert run(dict(GOOD, readings={"speed": {"of": "rotor"}})) == ["reading speed"]         # no class anywhere
     cases = {
         "tool lamp_set": dict(GOOD, tools={"lamp_list": "read"}),                                     # not named
         "tool lamp_set ": dict(GOOD, tools={"lamp_list": "read", "lamp_set": {"deed": "open", "class": "lighting"}}),  # open a light
-        "tool lamp_set  ": dict(GOOD, tools={"lamp_list": "read", "lamp_set": {"deed": "set", "class": "lamp"}}),      # no such class
+        "tool lamp_set  ": dict(GOOD, tools={"lamp_list": "read", "lamp_set": {"deed": "set", "class": "lampion"}}),   # no such class
         "tool ghost": dict(GOOD, tools=dict(GOOD["tools"], ghost="read")),                            # not the module's
         "reading battery": dict(GOOD, readings={"battery": {"quality": "battery", "sphere": "here"}}),  # no such quality
         "readings": dict(GOOD, readings={}),
@@ -51,6 +51,39 @@ def test_tied_and_each_way_of_being_untied():
     MAN = keep
     for want, adapter in cases.items():
         assert run(adapter) == [want.strip()], (want, run(adapter))
+
+
+def test_a_class_of_the_united_vocabulary_is_judged_as_one_of_hers():
+    """Any class of ontology3 may be named: it is judged as what it serves (a luminaire: lighting), else as the nearest
+    class of hers above it (a bus stop: stop; a thermostat: device). The deed must apply to what it is judged as."""
+    o = providers.ontology()
+    assert (o["judged"]["luminaire"], o["judged"]["ceiling_fan"], o["judged"]["bus_stop"], o["judged"]["thermostat"]) == \
+        ("lighting", "airing", "stop", "device")
+    lum = dict(GOOD, tools={"lamp_list": {"read": "luminaire"}, "lamp_set": {"deed": "set", "class": "luminaire"}},
+               entities={"bulb": {"class": "luminaire"}}, readings={"speed": {"of": "ceiling_fan"}}, provides={"home": ["luminaire"]})
+    assert run(lum) == []
+    assert run(dict(lum, tools=dict(lum["tools"], lamp_set={"deed": "open", "class": "luminaire"}))) == ["tool lamp_set"]   # CONTROL: open a light
+    assert run(dict(lum, tools=dict(lum["tools"], lamp_set={"deed": "set", "class": "thermostat"}))) == ["tool lamp_set"]   # CONTROL: a device as such takes no deed
+    assert run(dict(lum, provides={"home": ["bus_stop"]})) == ["provides home"]                # CONTROL: judged as stop, not the home's
+    assert run(dict(lum, classes={"luminaire": "lighting"})) == ["class luminaire"]             # CONTROL: the vocabulary's name is not taken again
+    assert run(dict(lum, classes={"strip": "luminaire"},                                        # its own kind under a vocabulary class
+                    tools=dict(lum["tools"], lamp_set={"deed": "set", "class": "strip"}))) == []
+    with tempfile.TemporaryDirectory() as d:
+        yaml.safe_dump(MAN, open(os.path.join(d, "plugin.yaml"), "w"))
+        yaml.safe_dump(lum, open(os.path.join(d, "ontology.yaml"), "w"))
+        assert providers.judged_as(d, o) == [("ceiling_fan", "airing"), ("luminaire", "lighting")]
+
+
+def test_her_skills_table_is_whole_and_a_skill_reads_as_an_interface():
+    o = providers.ontology()
+    assert providers.table_flaws(o) == []
+    home = providers.interface(o, "home")
+    assert any(l.startswith("  class     lighting") and "begin" in l and "vocabulary classes" in l for l in home)
+    assert any(l.startswith("  reads in  temperature here") for l in home)
+    assert not any("food" in l for l in home) and any("reads in  food" in l for l in providers.interface(o, "provisioning"))
+    bad = dict(o, provides=dict(o["provides"], carriers=[{"quality": "temperature", "sphere": "here"}]),      # CONTROL: a row of no skill
+               skills=dict(o["skills"], home=dict(o["skills"]["home"], classes=["luminaire"], deeds=[["open", "lighting"]])))
+    assert len(providers.table_flaws(bad)) == 3
 
 
 def test_a_plugins_own_class_is_under_one_of_hers():
@@ -100,7 +133,7 @@ def test_a_read_may_name_its_class():
     """{read: CLASS}: a read tool that says what it reads (what her tasks can read, told her voice); bare read stays."""
     assert run(dict(GOOD, tools={"lamp_list": {"read": "lighting"}, "lamp_set": GOOD["tools"]["lamp_set"]})) == []
     assert run(GOOD) == []                                                                       # CONTROL: bare read
-    for bad in ({"read": "lamp"}, {"read": "lighting", "deed": "set"}, {"read": None}):
+    for bad in ({"read": "lampion"}, {"read": "lighting", "deed": "set"}, {"read": None}):
         assert run(dict(GOOD, tools={"lamp_list": bad, "lamp_set": GOOD["tools"]["lamp_set"]})) == ["tool lamp_list"], bad
     held = {"journey": dict(WATCH)}
     w = run(dict(GOOD, tools={"lamp_list": {"read": "lighting"}, "lamp_set": GOOD["tools"]["lamp_set"]}, watch=held))

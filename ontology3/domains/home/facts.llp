@@ -40,3 +40,14 @@ class(arrival). sub_class(arrival, activity). sub_class(arrival, arrive_action).
 class(coming_back). sub_class(coming_back, arrival).
 % somebody who came in is still there a while later and nobody has spoken: the occasion for small talk
 class(lingering). sub_class(lingering, activity).
+
+% ── properties ──
+% what goes on when a thing of this kind runs: a light fixture serves lighting, a fan airing, a player play. Stated of
+% kinds (kinds_hold), and it holds of every kind below. By it a deed on a device is judged as the deed on what it
+% serves: to turn a lamp on is to begin lighting (tools/cut.py, the table above.tsv)
+property(serves). domain(serves, physical_object). kinds_hold(serves, air_handling_unit, airing).
+  kinds_hold(serves, audio_visual_equipment, play). kinds_hold(serves, boiler, heating).
+  kinds_hold(serves, fan, airing). kinds_hold(serves, lamp, lighting). kinds_hold(serves, light_fixture, lighting).
+  kinds_hold(serves, radiator, heating). kinds_hold(serves, shading_equipment, shading).
+  kinds_hold(serves, space_heater, heating). kinds_hold(serves, unit_heater, heating).
+  kinds_hold(serves, wall_air_conditioner, cooling). object_property(serves). range(serves, occurrence).

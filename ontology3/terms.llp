@@ -1353,7 +1353,7 @@ type property {abbreviation about abridged abstract acceleration_time accepted_a
   sd_date_published sd_license sd_publisher season_number seasonal_override seasons seat_number seat_row seat_section
   seating_capacity seating_type second secondary_prevention seconds security_clearance_requirement security_screening
   seeks seller semantic_relation sender sensory_requirement sensory_unit serial_number serious_adverse_outcome
-  server_status serves_cuisine serves_dataset service_area service_audience service_location service_operator
+  server_status serves serves_cuisine serves_dataset service_area service_audience service_location service_operator
   service_output service_phone service_postal_address service_sms_number service_type service_url serviced_by
   serving_size sha1 sha256 shared_content shares_definition_with shipping_destination shipping_details shipping_label
   shipping_origin shipping_rate shipping_settings_link si_exact_match si_units_expression sibling siblings

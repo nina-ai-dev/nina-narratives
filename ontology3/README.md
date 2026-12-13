@@ -240,11 +240,26 @@ her units by their directory under `../ontology`: so her units have not moved in
 relations keep their names (`is_a`, `within`, `never`). With the cut her whole ontology is 211,833 ground rules
 (207,586 before: one class more).
 
-What the table does, and does not yet: 4,941 other classes reduce to the cut, most to an upper class (1,135 to
-`information`, 319 to `device`, 296 to `occurrence`, 245 to `agent`, 210 to `place`; 2,658 only to `thing`: what
-is intangible, substances, systems, anatomy). A luminaire reduces to `device`, not to her `lighting`, because
-`lighting` is what goes on and a luminaire is a thing: what a kind of device serves is a relation between classes,
-not a place in the tree, and nothing states it yet.
+**What the table says** (`above.tsv`: a class, the nearest classes of the cut above it, the classes of the cut it
+serves). 4,941 other classes reduce to the cut, most to an upper class (1,135 to `information`, 319 to `device`,
+296 to `occurrence`, 245 to `agent`, 210 to `place`; 2,658 only to `thing`: what is intangible, substances,
+systems, anatomy).
+
+**What a kind of device serves.** A luminaire is under `device`, not under her `lighting`: `lighting` is what goes
+on, a luminaire is a thing. What a kind serves is a relation between classes, not a place in the tree: the property
+`serves` (`domains/home`), stated of kinds (`kinds_hold(serves, light_fixture, lighting).`) and holding of every
+kind below (a luminaire, a ceiling fan under `fan`). Eleven statements today: light fixtures and lamps serve
+lighting; fans and air handling units airing; space and unit heaters, radiators and boilers heating; a wall air
+conditioner cooling; shading equipment shading; audio-visual equipment play. 46 classes serve a class of her cut by
+them. A thermostat serves none: her `climate` is a goal for a place's air, not a device's function.
+
+**Judged as.** A class her rules do not compile is judged as one class they do: what it serves, else the nearest
+class above it (`tools/cut.py`, `judged`). A deed on a luminaire is that deed on lighting; a bus stop is a stop; a
+thermostat is a device, and a device as such takes no deed. Every one of the 4,941 is judged as exactly one class
+today; a class with two would have to be told apart by whoever names it. The table is written a second time beside
+her tree (`../ontology/classes/above.tsv`), where the adapters' checker (`../ontology/providers.py`) and her host
+(nina-live `core/judged.go`) read it: a plugin may name any class of this vocabulary, and her rules are asked with
+the class of hers it is judged as.
 
 ## Keeping it
 

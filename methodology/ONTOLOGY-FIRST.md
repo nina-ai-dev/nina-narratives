@@ -109,6 +109,16 @@ Mealie's meal plan, as a cooking. What her rules conclude from it she says: her 
 becomes a note to her voice at her ordinary level, and she offers to put what is short on the list; she adds
 nothing before a yes.
 
+The united vocabulary (2026-12-13). Her classes are now a cut of one vocabulary of about 5,000 classes
+(`ontology3/`), and an adapter may name any of them: an entity's class, a tool's, a reading's, a skill's. Each is
+judged as one class of hers (`ontology/classes/above.tsv`: what it serves, else what is above it), by
+`providers.py` when the plugin is checked and by her host when her rules are asked (nina-live `core/judged.go`).
+So a provider with kinds she has no word for (a luminaire, a ceiling fan, a radiator) names them as they are, and
+needs a class of its own (`classes:`) only for what the vocabulary lacks too (a dehumidifier, a television). The
+skills in `provides.yaml` are interfaces: each one's classes, deeds and port rows (`providers.py --interface`).
+Three tiers follow: a plugin whose rules are linked into her image (an interface unit of ours: a release); a plugin
+with an adapter only, judged by her rules through the classes it names; a plugin with no adapter, hidden.
+
 Open: the marketplace's check requiring an adapter (`providers.py --strict` in nina-plugins CI).
 
 ## Agent-loop plugins: a first selection

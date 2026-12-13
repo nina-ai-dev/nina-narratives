@@ -358,6 +358,13 @@ def main():
         bad |= bool(wrong)
         print(f"  {dom:12} {len(m):2} verbs" + (f"; held for a second look: {', '.join(held)}" if held else "") + (("; WRONG: " + "; ".join(wrong)) if wrong else ""))
     print(f"  {n_verbs} verbs are deeds on classes; {n_held} of them are lasting")
+    import providers   # her skills as interfaces (provides.yaml): each one's classes and deeds hers, each port row a skill's
+    po = providers.ontology()
+    tf = providers.table_flaws(po)
+    bad |= bool(tf)
+    print(f"  {len(po['skills'])} skills as interfaces (provides.yaml; providers.py --interface): "
+          f"{sum(len(po['provides'].get(k) or []) for k in ('carriers', 'stocks', 'plans', 'occurrences', 'advice'))} port rows, each a skill's; "
+          f"{len(po['judged'])} vocabulary classes judged as one of her {len(po['hers'])}" + (("; WRONG: " + "; ".join(tf)) if tf else ""))
 
     src = "\n".join(open(p).read() for d in ORDER for p in sorted(glob.glob(os.path.join(HERE, d, "*.llp"))))
     speaks = " ".join(re.search(r"catalog (\w+) (\d+)\.", open(os.path.join(HERE, "ontology.llp")).read()).groups())

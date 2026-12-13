@@ -3,6 +3,7 @@
 
   ontology/providers.py PLUGIN_DIR...            # a report; exit 0
   ontology/providers.py --strict PLUGIN_DIR...   # exit 1 when anything is untied or wrong
+  ontology/providers.py --interface [SKILL...]   # her skills as interfaces: what a provider of each bridges
 
 A plugin's adapter is ontology.yaml beside its plugin.yaml:
 
@@ -31,6 +32,12 @@ A plugin's adapter is ontology.yaml beside its plugin.yaml:
     food: {read: kitchen_stock, short: short}         # the answer's list of what runs low
   coming:                                             # what is planned, so coming today (nina-live core/stock.go)
     cooking: {read: kitchen_week, list: meals, day: date, title: title, args: {from: $today, days: 1}}  # title, args: optional
+
+A class named anywhere in it is one of hers, one of its own (classes:), or any class of the united vocabulary
+(../ontology3: about 5,000, a luminaire, a ceiling fan, a bus stop). A vocabulary class is judged as the one class
+of hers it reduces to (classes/above.tsv, derived by ontology3/tools/cut.py): what it serves (a luminaire: lighting,
+so a deed on it is that deed on lighting), else the nearest class of hers above it (a bus stop: stop). The report
+says how each was judged; her host does the same when it asks her rules (nina-live app/adapter.go).
 
 Checked against ontology/: a class, a deed and a quality exist; the deed applies to the class or one above it; every
 tool of plugin.yaml's module is named (host: only a tool its package's bridge names, readings: or told:); a skill it provides is one of hers (provides.yaml) and its classes are that
@@ -76,13 +83,27 @@ def ontology(root=HERE):
 
     classes = _type(cf, "class")
     table = yaml.safe_load(open(os.path.join(root, "provides.yaml"))) or {}
+    ups = {c: above(c) for c in classes}
+    judged = {}   # a class of the united vocabulary → the class of hers it is judged as (what it serves, else above it)
+    tsv = os.path.join(root, "classes", "above.tsv")
+    for line in open(tsv).read().splitlines() if os.path.exists(tsv) else ():
+        c, up_, sv = (line.split("\t") + ["", ""])[:3]
+        for row in (sv.split(), up_.split()):
+            if row:
+                if len(row) == 1 and row[0] in classes:
+                    judged[c] = row[0]
+                    ups[c] = set(up_.split()) | {row[0]} | set().union(*(ups.get(x, set()) for x in up_.split() + row))
+                break
     return {
+        "judged": judged,
+        "provides": table,
         "skills": table.get("skills") or {},
         "carriers": {(c["quality"], c["sphere"]) for c in table.get("carriers") or []},
         "supplies": {s["supply"] for s in table.get("stocks") or []},
         "planned": {p["class"] for p in table.get("plans") or []},
-        "classes": classes,
-        "above": {c: above(c) for c in classes},
+        "classes": classes | set(judged),
+        "hers": classes,
+        "above": ups,
         "deeds": _type(af, "deed"),
         "applies": set(re.findall(r"\bapplies\(\s*(\w+)\s*,\s*(\w+)\s*\)", open(af).read())),
         "qualities": _type(qf, "quality"),
@@ -132,11 +153,12 @@ def with_own_classes(o, classes):
     out, mine = [], {}
     for c, parent in classes.items():
         if c in o["classes"]:
-            out.append((c, "is a class of hers already: name its deeds on it, not a class of its own"))
+            out.append((c, "is a class of hers already: name its deeds on it, not a class of its own" if c in o.get("hers", o["classes"])
+                        else "is a class of the vocabulary already (judged as %s): name it, not a class of its own" % o["judged"][c]))
         elif not re.fullmatch(r"[a-z][a-z0-9_]*", str(c)):
             out.append((c, "a name of lower-case letters, digits and _"))
         elif parent not in o["classes"]:
-            out.append((c, "its parent %s is not in the ontology" % (parent,)))
+            out.append((c, "its parent %s is not in the ontology nor in the vocabulary" % (parent,)))
         else:
             mine[c] = parent
     if not mine:
@@ -145,6 +167,79 @@ def with_own_classes(o, classes):
     for c, parent in mine.items():
         above[c] = {parent} | o["above"].get(parent, set())
     return dict(o, classes=o["classes"] | set(mine), above=above), out
+
+
+def named_classes(ad):
+    """Every class an adapter names, wherever it names one."""
+    out = set((ad.get("classes") or {}).values()) if isinstance(ad.get("classes"), dict) else set()
+    out |= {(v or {}).get("class") for v in (ad.get("entities") or {}).values()}
+    for v in (ad.get("tools") or {}).values():
+        if isinstance(v, dict):
+            out |= {v.get("read"), v.get("class")}
+            out |= {d.get("class") for d in (v.get("deeds") or {}).values() if isinstance(d, dict)}
+    out |= {v.get("of") for v in (ad.get("readings") or {}).values() if isinstance(v, dict)}
+    for cs in (ad.get("provides") or {}).values():
+        out |= set(cs or [])
+    for k in ("watch", "stock", "coming"):
+        if isinstance(ad.get(k), dict):
+            out |= set(ad[k])
+    out |= {w.get("going") for w in (ad.get("watch") or {}).values() if isinstance(w, dict)}
+    return {c for c in out if isinstance(c, str)}
+
+
+def judged_as(plugin_dir, o):
+    """The vocabulary classes its adapter names, each with the class of hers it is judged as."""
+    path = os.path.join(plugin_dir, "ontology.yaml")
+    if not os.path.exists(path):
+        return []
+    return sorted((c, o["judged"][c]) for c in named_classes(yaml.safe_load(open(path)) or {}) if c in o["judged"])
+
+
+def interface(o, skill):
+    """A skill of hers as an interface: what a provider bridges, all of it read from the ontology's own tables.
+    -> lines."""
+    sk = o["skills"][skill]
+    out = ["%s" % skill, "  port      %s" % sk.get("port", "-")]
+    for c in sk.get("classes") or []:
+        deeds = sorted(d for d in o["deeds"] if applies(o, d, c))
+        n = sum(1 for v, j in o["judged"].items() if j == c or c in o["above"].get(j, set()))
+        out.append("  class     %-22s deeds that apply: %s%s" % (c, ", ".join(deeds) or "none (read only)",
+                                                               "; %d vocabulary classes are judged as it or one below" % n if n else ""))
+    for d, c in sk.get("deeds") or []:
+        out.append("  carries   %s %s" % (d, c))
+    t = o["provides"]
+    rows = lambda kind: [r for r in t.get(kind) or [] if r.get("skill") == skill]
+    for r in rows("carriers"):
+        out.append("  reads in  %s %s: a device of the home's map (%s), observed by %s" % (r["quality"], r["sphere"], r["map"], r["observed_by"]))
+    for r in rows("occurrences"):
+        out.append("  reads in  at(%s, %s): from the member %s" % (r["class"], r["sphere"], r["reads"]["member"]))
+    for r in rows("stocks"):
+        out.append("  reads in  %s: a provider's stock: entry (edges %s)" % (r["supply"], ", ".join(r["edges"].values())))
+    for r in rows("plans"):
+        out.append("  reads in  %s(%s): a provider's coming: entry" % (r["reading"], r["class"]))
+    for r in rows("advice"):
+        out.append("  idea      %s %s, from the member %s's rule %s" % (r["deed"], r["class"], r["member"], r["rule"]))
+    return out
+
+
+def table_flaws(o):
+    """What is wrong in her own skills table (provides.yaml): a skill's class or deed that is not hers, a deed it
+    carries that does not apply, a port row (carriers, stocks, plans, occurrences, advice) of no skill."""
+    out = []
+    for name, sk in o["skills"].items():
+        for c in sk.get("classes") or []:
+            if c not in o["hers"]:
+                out.append("skill %s: class %s is not hers" % (name, c))
+        for d, c in sk.get("deeds") or []:
+            if d not in o["deeds"] or c not in o["hers"]:
+                out.append("skill %s: %s %s is no deed on a class of hers" % (name, d, c))
+            elif not applies(o, d, c):
+                out.append("skill %s: %s does not apply to %s" % (name, d, c))
+    for kind in ("carriers", "stocks", "plans", "occurrences", "advice"):
+        for r in o["provides"].get(kind) or []:
+            if r.get("skill") not in o["skills"]:
+                out.append("%s: a row of no skill of hers: %r" % (kind, r.get("skill")))
+    return out
 
 
 def check(plugin_dir, o):
@@ -344,6 +439,15 @@ def read_by(plugin_dir):
 def main(argv):
     strict = "--strict" in argv
     dirs = [a for a in argv if not a.startswith("--")]
+    if "--interface" in argv:
+        o = ontology()
+        unknown = [s for s in dirs if s not in o["skills"]]
+        if unknown:
+            print("not a skill of hers: %s (%s)" % (", ".join(unknown), ", ".join(sorted(o["skills"]))))
+            return 2
+        for s in dirs or sorted(o["skills"]):
+            print("\n".join(interface(o, s)))
+        return 0
     if not dirs:
         print(__doc__)
         return 2
@@ -353,6 +457,8 @@ def main(argv):
         print("%-4s %-18s %s" % ("tied" if not out else "OPEN", name, kind))
         for what, why in out:
             print("       %-28s %s" % (what, why))
+        for c, j in judged_as(d, o):
+            print("       %-28s judged as %s" % ("class " + c, j))
         untied += len(out)
         read |= read_by(d)
     print("%d plugins, %d untied" % (len(dirs), untied))

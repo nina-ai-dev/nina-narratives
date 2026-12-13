@@ -24,6 +24,23 @@ placed there (in the module of its domain, with the note of why), listed in `cut
 `service_agent`, `gas` is `gas_hazard`, `collection` is `document_collection`; `object` is gone, and what stood
 under it stands under `physical_object` or `information`.
 
+## A skill is an interface, and a plugin may name any class of the vocabulary
+
+`provides.yaml` holds her skills. Each is an interface: what a provider of it bridges, and nothing of a provider.
+
+- **Its classes** are hers (the cut her rules compile). A provider names one of them, or any class of the united
+  vocabulary that is judged as one: `classes/above.tsv` (derived with the class tree) says for each of about 5,000
+  classes the one class of hers it is judged as: what it serves (a luminaire: lighting), else the nearest class of
+  hers above it (a bus stop: stop).
+- **What goes out** is a deed on a class: the deeds that apply to its classes, and those the skill carries itself.
+- **What comes in** are the port rows that name the skill (`skill:` on each row of `carriers`, `stocks`, `plans`,
+  `occurrences`, `advice`).
+
+`ontology/providers.py --interface [SKILL]` prints each interface whole, from the tables; `check.py` (section 4)
+and `test_providers.py` hold the table to the ontology. A plugin with an adapter and no interface of its own is
+still judged: its tools are deeds on classes, asked of her rules as the class each is judged as (nina-live
+`core/judged.go`). Rules of its own need a unit linked into her image, which is a release of hers, never an install.
+
 ## Layout
 
     ontology.llp              all eight, in the order of what needs what (include it after your layers and stages)

@@ -2,6 +2,11 @@
 # (methodology/ONTOLOGY-FIRST.md, steps 2 and 5). A skill is hers: the classes it is about, the deeds it may carry
 # out on them, and her port for it. A plugin's `provides:` (plugin.yaml, ontology.yaml) names one of these and
 # classes of it; ontology/providers.py checks both. A skill is added here before any plugin provides it.
+# A skill is an INTERFACE: what a provider of it bridges, and nothing of the provider. Its classes are hers (the
+# cut her rules compile); a provider may name any class of the united vocabulary that is judged as one of them
+# (classes/above.tsv: a luminaire for lighting). What goes out is a deed on a class (the deeds that apply, and those
+# the skill carries itself); what comes in are the rows below that name the skill (carriers, stocks, plans,
+# occurrences, advice: each `skill:`). `ontology/providers.py --interface [SKILL]` prints each one whole.
 skills:
   home:
     classes: [lighting, airing, heating, cooling, dehumidifying, shading, viewing, scene, mood, climate]
@@ -55,13 +60,13 @@ skills:
 # Humidity has no low (nothing reads dry air as amiss); outside has no high (nothing reads a hot day); presence
 # has no fair: somebody is here (high) or nobody is (low).
 carriers:
-  - {quality: temperature, sphere: here, map: "thermometer.temperature", observed_by: "comfort (cold, warm)",
+  - {skill: home, quality: temperature, sphere: here, map: "thermometer.temperature", observed_by: "comfort (cold, warm)",
      reads: {member: comfort, high: {heat: warm}, low: {chill: cold}, fair: {heat: not_warm, chill: not_cold}}}
-  - {quality: humidity, sphere: here, map: "thermometer.humidity", observed_by: "comfort (humid)",
+  - {skill: home, quality: humidity, sphere: here, map: "thermometer.humidity", observed_by: "comfort (humid)",
      reads: {member: comfort, high: {damp: humid}, fair: {damp: dry}}}
-  - {quality: temperature, sphere: outside, map: "unit.outside", observed_by: "air (out_cold)",
+  - {skill: home, quality: temperature, sphere: outside, map: "unit.outside", observed_by: "air (out_cold)",
      reads: {member: air, low: {outside: cold_out}, fair: {outside: mild_out}}}
-  - {quality: presence, sphere: here, map: "presence", observed_by: "comfort (present)",
+  - {skill: home, quality: presence, sphere: here, map: "presence", observed_by: "comfort (present)",
      reads: {member: comfort, high: {presence: someone}, low: {presence: nobody}}}
 
 # A supply's stock: no member of her home reads a pantry; a provider's read tool does (the kitchen's Grocy). A plugin
@@ -80,7 +85,7 @@ carriers:
 # The names of what is missing are the provider's words, kept for what she says, never an atom.
 # A stock nobody reads is not known: neither short nor there. Two providers of one supply: short if either says so.
 stocks:
-  - {supply: food, edges: {low: short, back: restocked}, plan: {low: short, there: have},
+  - {skill: provisioning, supply: food, edges: {low: short, back: restocked}, plan: {low: short, there: have},
      observed_by: "activity (short, restocked: restock, unwant), plan (buy, make)"}
 
 # What is planned and so coming: a week's plan is a provider's (the kitchen's Mealie). A plugin names its read tool,
@@ -102,7 +107,7 @@ stocks:
 # for a supply becoming short for what is coming, never again at each look; nobody there: it waits for somebody.
 # A plan's entry may name each thing planned (title: a field of the list's entries), for her words only.
 plans:
-  - {class: cooking, reading: coming, plan: coming, observed_by: "activity (coming: restock), plan (coming)"}
+  - {skill: provisioning, class: cooking, reading: coming, plan: coming, observed_by: "activity (coming: restock), plan (coming)"}
 
 # A domain's own advice is an idea of hers (LOOP.md). A member's rule that advises a deed fires as it always did; her
 # host then tells her director idea(D,K) instead of letting the domain say it, and her agency says what becomes of it.
@@ -114,7 +119,7 @@ plans:
 # device: U, the unit cold_advice fired for) and that verb's name for her words (verb)
 # (nina-live core/loop.go, loopAdvice).
 advice:
-  - {member: air, rule: cold_advice, deed: set, class: airing, where: {winter: "on"}, slots: {device: U}, verb: WINTER_ON}
+  - {skill: home, member: air, rule: cold_advice, deed: set, class: airing, where: {winter: "on"}, slots: {device: U}, verb: WINTER_ON}
 
 # What goes on, read from a member's levels as a quality's level is (carriers): a level atom of the member's that
 # holds means the occurrence goes on in that sphere. Her host gives it as the reading at(C,S) with every question,
@@ -122,4 +127,4 @@ advice:
 # another (nina-live core/loop.go, loopGoingRead). Only a member with a level for its own state can say it: today
 # the air (a unit that runs); the music and the lights have none yet.
 occurrences:
-  - {class: airing, sphere: here, reads: {member: air, holds: {power: "on"}}}
+  - {skill: home, class: airing, sphere: here, reads: {member: air, holds: {power: "on"}}}

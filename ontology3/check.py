@@ -269,6 +269,16 @@ def main():
             print(f"  {'ok ' if ok else 'BAD'} {name}: {len(k)} classes; it compiles, no lint finding, no flaw; under ({len(under_cut)} pairs) and "
                   f"never both ({len(never_cut)}) as the whole says; {r['others']} other classes reduce to it, "
                   f"{len(r['only_top'])} only to `thing`")
+            many = sorted(c for c, v in r["serving"].items() if len(v) > 1)
+            stated = {(c, d) for p, c, d in whole.rows("kinds_hold") if p == "serves"}
+            over = collections.defaultdict(set)
+            for c, d in whole.rows("above"):
+                over[c].add(d)
+            unstated = sorted((c, d) for c, v in r["serving"].items() for d in v if not any((a, d) in stated for a in over[c]))
+            print(f"  {'ok ' if not unstated else 'BAD'} {name}: {len(r['serving'])} other classes serve one of its classes, each by a kind above it "
+                  f"that is stated to (the whole's own `above`); {len(many)} serve more than one{': ' + ' '.join(many[:6]) if many else ''}; "
+                  f"served classes outside the cut: {' '.join(r['serves_out']) or 'none'}")
+            bad |= bool(unstated)
             if not ok:
                 print(f"      compile {err[:1]}, lint {lint[:80]!r}, flaws {fl[:2]}, under differs {sorted(under_cut ^ under_all)[:4]}, "
                       f"never differs {sorted(never_cut ^ never_all)[:4]}")

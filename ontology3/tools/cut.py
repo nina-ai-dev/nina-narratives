@@ -9,12 +9,15 @@ composition it is the capacity's instance, the one place a type gets its members
     cuts/<name>/facts.llp     what the whole vocabulary says among them: which is under which (the nearest one of
                               the cut above each), and which are never the same thing (stated as far up as it holds)
     cuts/<name>/world.llp     the cut with the logic member, to load
-    cuts/<name>/above.tsv     every other class, and the nearest classes of the cut above it: the table by which
-                              a thing of any class (a plugin's, a provider's) is judged as a class the rules know
+    cuts/<name>/above.tsv     every other class, the nearest classes of the cut above it, and the classes of the cut
+                              it serves (what goes on when a thing of the kind runs: `serves`, stated of kinds and
+                              holding below them): the table by which a thing of any class (a plugin's, a
+                              provider's) is judged as a class the rules know, and a deed on it as a deed on what
+                              it serves (`judged`, below)
 
 The list may also say `@free CLASS NAME…` (names of no class: a closed type's free ones, under a class of the cut)
 and `@tree PATH` (write the cut once more as a tree unit's facts: `type class`, one `is_a` each, `disjoint`; her own
-rules and their hosts read ../ontology/classes/facts.llp in that form).
+rules and their hosts read ../ontology/classes/facts.llp in that form; the table goes beside it, above.tsv).
 
     ontology3/tools/cut.py            write
     ontology3/tools/cut.py --check    say whether the written files are current
@@ -41,8 +44,13 @@ def cuts(root=O3):
 
 def whole(root=O3):
     """→ the classes, {class: every class above it, itself included}, the stated disjoint pairs."""
+    return whole_serves(root)[:3]
+
+
+def whole_serves(root=O3):
+    """→ the same, and {kind: what it is stated to serve}."""
     at, _ = terms.where(root)
-    classes, up, dis = set(), collections.defaultdict(set), set()
+    classes, up, dis, serves = set(), collections.defaultdict(set), set(), collections.defaultdict(set)
     for m in at:
         f = model.facts_of(os.path.join(root, at[m], "facts.llp"))
         classes |= {c for (c,) in f.get("class", ())}
@@ -52,6 +60,9 @@ def whole(root=O3):
         for c, d in f.get("union_of", ()):
             up[d].add(c)
         dis |= {tuple(r) for r in f.get("disjoint", ())}
+        for p, c, d in f.get("kinds_hold", ()):
+            if p == "serves":
+                serves[c].add(d)
     above = {}
     for c in classes:
         seen, todo = {c}, [c]
@@ -61,7 +72,32 @@ def whole(root=O3):
                     seen.add(p)
                     todo.append(p)
         above[c] = seen
-    return classes, above, dis
+    return classes, above, dis, serves
+
+
+def served(c, cut, above, serves):
+    """The classes of the cut a c serves: what the nearest kinds above it (itself first) are stated to serve."""
+    stating = [a for a in above[c] if serves.get(a)]
+    near = [a for a in stating if not any(q != a and a in above[q] for q in stating)]
+    return sorted({d for a in near for d in serves[a]} & cut)
+
+
+def judged(above_row, serves_row):
+    """The one class of the cut a deed on a class is judged as: what it serves, else the nearest class above it;
+    None when that is not one class (the one who names the class must say which)."""
+    for row in (serves_row, above_row):
+        if row:
+            return row[0] if len(row) == 1 else None
+    return None
+
+
+def table(text):
+    """above.tsv → {class: (the nearest classes of the cut above it, the classes of the cut it serves)}."""
+    out = {}
+    for line in text.splitlines():
+        c, up, sv = (line.split("\t") + ["", ""])[:3]
+        out[c] = (up.split(), sv.split())
+    return out
 
 
 def nearest(c, cut, above):
@@ -82,7 +118,7 @@ def wrap(parts, first="", then=""):
 
 
 def files(root=O3):
-    classes, above, dis = whole(root)
+    classes, above, dis, serves = whole_serves(root)
     out, problems, report, exports = {}, [], {}, {}
     for name in cuts(root):
         text = open(os.path.join(root, "cuts", name, "cut")).read()
@@ -149,9 +185,13 @@ def files(root=O3):
             lines += wrap([f"is_a({x}, {parent})." for x, parent in free])
             exports[os.path.normpath(os.path.join("cuts", name, tree))] = "\n".join(lines) + "\n"
         rows = [(c, nearest(c, cut, above)) for c in sorted(classes - cut)]
-        out[f"{d}/above.tsv"] = "".join(f"{c}\t{' '.join(ps)}\n" for c, ps in rows)
+        sv = {c: served(c, cut, above, serves) for c, _ in rows}
+        out[f"{d}/above.tsv"] = "".join(f"{c}\t{' '.join(ps)}\t{' '.join(sv[c])}\n" for c, ps in rows)
+        if tree:   # beside the tree unit's facts, for the hosts that read the tree there
+            exports[os.path.normpath(os.path.join("cuts", name, os.path.dirname(tree), "above.tsv"))] = out[f"{d}/above.tsv"]
         report[name] = {"classes": len(cut), "under": sum(len(over[a]) for a in cut), "never": len(never), "stated": len(said),
                         "others": len(rows), "only_top": sorted(c for c, ps in rows if ps in ([], ["thing"])), "cut": cut,
+                        "serving": {c: v for c, v in sv.items() if v}, "serves_out": sorted({d for v in serves.values() for d in v} - cut),
                         "never_pairs": never}
     out.update(exports)   # paths that lead out of ontology3 (`..`): the same files, for those who read them there
     return out, problems, report
@@ -172,7 +212,8 @@ def main():
         open(os.path.join(O3, k), "w").write(out[k])
     for name, r in report.items():
         print(f"cuts/{name}: {r['classes']} classes, {r['under']} under-pairs, {r['never']} never-pairs ({r['stated']} stated); "
-              f"{r['others']} other classes reduce to it, {len(r['only_top'])} of them only to `thing`; {len(stale)} files written")
+              f"{r['others']} other classes reduce to it, {len(r['only_top'])} of them only to `thing`, {len(r['serving'])} serve "
+              f"one of its classes; {len(stale)} files written")
     return 0
 
 
