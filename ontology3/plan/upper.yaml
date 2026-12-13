@@ -1,0 +1,185 @@
+# ontology3, step 1: the top of the one tree. Every class of every vocabulary ends under `thing` through one of
+# these. `upper` names the upper classes (a few are new names: no vocabulary has a class for them); `attach` gives
+# a parent to each class that had none in its vocabulary; `detach` removes a parent a vocabulary gave where the
+# united meaning is wider; `disjoint` is what the tree can then state.
+top: thing
+upper:
+  thing: {says: "anything"}
+  agent: {under: thing, says: "who can act and answer for it: a person, a group, an organization, software"}
+  place: {under: thing, says: "where things are: a site, a building, a room, a region"}
+  physical_object: {under: thing, says: "what is there and can be touched: a device, a product, a part of a building, a substance"}
+  occurrence: {under: thing, says: "what happens or is done, in time: an action, an event, an observation"}
+  temporal_entity: {under: thing, says: "time itself: an instant, an interval"}
+  information: {under: thing, says: "what is recorded or said about things: a document, a dataset, a message, an address, a data point"}
+  intangible: {under: thing, says: "what exists by convention or description: a role, a service, a rule, a purpose, a status, a quality, a value"}
+  # aspects: what a thing of any of the above can also be
+  feature_of_interest: {under: thing, aspect: true, says: "aspect: whatever is observed or acted on"}
+  measurable: {under: thing, aspect: true, says: "aspect: whatever has a measure (a quantity, a substance)"}
+  collection: {under: thing, aspect: true, says: "aspect: whatever has members (a system of devices, a campus, a list)"}
+  influence: {under: thing, aspect: true, says: "aspect: a relation between things told as a thing of its own (PROV's qualified relations)"}
+  result: {under: thing, aspect: true, says: "aspect: whatever came out of an observation, an actuation or a sampling"}
+  platform: {under: thing, aspect: true, says: "aspect: whatever carries sensors and actuators"}
+  medical_entity: {under: thing, aspect: true, says: "aspect: schema.org's medical branch (conditions, procedures, anatomy, drugs)"}
+  bio_chem_entity: {under: thing, aspect: true, says: "aspect: schema.org's biochemical branch"}
+  taxon: {under: thing, aspect: true, says: "aspect: a group of organisms"}
+  web_thing: {under: thing, aspect: true, says: "aspect: whatever a WoT description describes, physical or virtual"}
+
+attach:
+  # agents
+  application: agent
+  service_agent: agent
+  # physical
+  asset: physical_object
+  building_element: physical_object
+  product: physical_object
+  # what happens
+  action: occurrence
+  event: occurrence
+  processing: action
+  procedure_execution: occurrence
+  sampling: occurrence
+  stimulus: occurrence
+  deployment: occurrence
+  instantaneous_event: occurrence
+  # information
+  creative_work: information
+  point: information
+  data: information
+  plan: information
+  bundle: information
+  procedure: information
+  input: information
+  output: information
+  note: information
+  profile: information
+  tombstone: information
+  link: information
+  contractual_clause: information
+  selector: information
+  resource_state: information
+  resource_selection: information
+  style: information
+  textual_body: information
+  annotation: information
+  choice: information
+  catalogued_resource: information
+  catalog_record: information
+  distribution: information
+  concept_scheme: information
+  ordered_items: information
+  external_reference: information
+  ifc_project: information
+  personal_name: information
+  v_card: information
+  notice_icon: information
+  notice_layer: information
+  public_register_of_entities: information
+  law: information
+  # by convention or description
+  context: intangible
+  technical_organisational_measure: intangible
+  purpose: intangible
+  legal_basis: intangible
+  process: intangible
+  observable_property: intangible
+  related_type: intangible
+  telephone_type: intangible
+  home: intangible
+  work: intangible
+  motivation: intangible
+  left_operand: intangible
+  right_operand: intangible
+  operator: intangible
+  conflict_term: intangible
+  constraint: intangible
+  logical_constraint: intangible
+  rule: intangible
+  policy: intangible
+  location_fixture: intangible
+  risk_concept: intangible
+  likelihood: intangible
+  severity: intangible
+  risk_level: intangible
+  right: intangible
+  sector: intangible
+  technology: intangible
+  expectation_status: intangible
+  temporal_position: intangible
+  time_zone: intangible
+  trs: intangible
+  interaction_affordance: intangible
+  operation_type: intangible
+  online_account: intangible
+  feature_kind: intangible
+  command: intangible
+  command_of_interest: intangible
+  function: intangible
+  function_of_interest: intangible
+  operation: intangible
+  state: intangible
+  state_of_interest: intangible
+  state_value: intangible
+  property_of_interest: intangible
+  task: intangible
+  commodity: intangible
+  device_service: intangible
+  usage_profile: intangible
+  unit_of_measure: intangible
+  membership: intangible
+  post: intangible
+  relationship: intangible
+  tag: intangible
+  zone_interface: intangible
+  temporal_duration: intangible
+  text_direction: intangible
+  structured_value: information     # a value with parts (an address, coordinates, an amount) is a description: REC files them so
+  # lists
+  series: collection
+  item_list: collection
+  list_item: information
+
+detach:
+  # A business or an institution is an organization: it is at a place, it is not one. A structure is a place.
+  local_business: place
+  educational_organization: civic_structure
+  hospital: civic_structure
+  campground: lodging_business
+  fire_station: emergency_service
+  police_station: emergency_service
+  movie_theater: entertainment_business
+  stadium_or_arena: sports_activity_location
+  # one parent where a vocabulary gave two of different upper classes
+  patient: medical_audience          # a patient is a person; the audience "patients" is another thing
+  defined_region: structured_value   # a region is a place
+  processing_location: place         # a condition on where processing happens, not the place
+  structured_value: intangible
+  statistical_observation: intangible
+  series: intangible
+  item_list: intangible
+  list_item: intangible
+  collection: creative_work          # a collection is anything with members; schema.org's is a collection of works
+  instantaneous_event: structured_value
+  substance: medical_entity          # any matter; schema.org files it under medicine
+
+disjoint:
+  - [agent, place]
+  - [agent, physical_object]
+  - [agent, occurrence]
+  - [agent, temporal_entity]
+  - [agent, information]
+  - [agent, intangible]
+  - [place, physical_object]
+  - [place, occurrence]
+  - [place, temporal_entity]
+  - [place, information]
+  - [place, intangible]
+  - [physical_object, occurrence]
+  - [physical_object, temporal_entity]
+  - [physical_object, information]
+  - [physical_object, intangible]
+  - [occurrence, temporal_entity]
+  - [occurrence, information]
+  - [occurrence, intangible]
+  - [temporal_entity, information]
+  - [temporal_entity, intangible]
+  - [information, intangible]

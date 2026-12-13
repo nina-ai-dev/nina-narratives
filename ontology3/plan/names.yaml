@@ -1,0 +1,125 @@
+# ontology3, step 1: one name, one meaning. How the names of ontology2's vocabularies become the united vocabulary.
+# A name is the term's local name in snake case, with no prefix. Left alone, the same name from several vocabularies
+# is one term with every statement pooled. This file holds only the exceptions, as decisions:
+#   conventions  a whole family renamed by one rule
+#   rename       one term of one vocabulary takes another name: a split (same name, another meaning) or a merge
+#                (another name, the same meaning)
+#   drop         a term that is left out, and why
+# The keys are ontology2's atoms (vocabulary_name): they say exactly which term is meant. They are the bootstrap's
+# only: ontology3 itself keeps no trace of where a term came from.
+
+conventions:
+  # A kind of action is a class named <verb>_action (schema.org's own convention): it never meets the noun of the
+  # same spelling (store, filter, offer, order, record, play).
+  - {family: as_activity, below: true, suffix: _action, why: "Activity Streams' Delete, Move, Offer: kinds of action"}
+  - {family: dpv_processing, below: true, suffix: _action, why: "DPV's Store, Use, Transfer: kinds of action on data"}
+  - {family: odrl_action, members: true, suffix: _action, as_class: true, why: "ODRL's play, use: kinds of action; classes, as DPV's and AS2's of the same names are"}
+  # Brick's points are data points, and their names say so: Temperature_Sensor is a reading, not the device
+  - {family: brick_point, below: true, suffix: _point, unless: [setpoint], why: "Brick's points: a sensor point, a command point, an alarm point; a setpoint keeps its name"}
+  # ODRL's operands and WoT's operation types are values whose names are other things' (event, language, purpose)
+  - {family: odrl_left_operand, members: true, suffix: _operand, why: "what a constraint compares: not the event or the language itself"}
+  - {family: td_operation_type, members: true, suffix: _operation, why: "WoT's form operations (readproperty, cancelaction)"}
+  - {prefix: tag_, suffix: _tag, why: "Brick's tags (Air, Temperature, Sensor): marks a class carries, not the things themselves"}
+  # vCard's kinds of relation between people, and kinds of telephone
+  - {family: vcard_related_type, below: true, suffix: _relation, why: "parent, child, date, agent: how one person is related to another"}
+  - {family: vcard_telephone_type, below: true, suffix: _telephone, why: "text, video, voice, cell: kinds of telephone number"}
+
+# Terms of vocabularies that are not among the 18 but come inside one of their files. Kept: those the file itself
+# describes (RealEstateCore's classes and properties inside Brick's file; Brick's own tags and references). Everything
+# else from outside (QUDT units, SNOMED codes, UN/CEFACT, GS1, Dublin Core, SHACL shapes) is only named, never
+# described: left out. The xsd datatypes are kept.
+foreign:
+  keep:
+    "https://w3id.org/rec#": "RealEstateCore, as Brick 1.5 carries it"
+    "https://brickschema.org/schema/BrickTag#": "Brick's tags"
+    "https://brickschema.org/schema/Brick/ref#": "Brick's references to BACnet, IFC and timeseries"
+
+rename:
+  # ── the same name, another meaning: split ──
+  brick_interface: control_interface    # a switch or a touch panel; BOT's interface is where two zones meet
+  bot_interface: zone_interface
+  oa_state: resource_state              # the state of a web resource at a time
+  schema_state: state_area              # a state or province of a country; SAREF's state is a device's
+  as_service: service_agent             # an actor that is a service; schema.org's and DPV's service is what is provided
+  saref_service: device_service         # a device's function offered on a network
+  saref_profile: usage_profile          # how a device's use of energy or water is to be optimised
+  odrl_offer: offer_policy              # a policy that offers; schema.org's offer is what is offered for sale
+  odrl_ticket: ticket_policy
+  odrl_play: playback_action            # to render media; schema.org's play_action is recreation
+  dpv_policy: organisational_policy     # a guidance document; ODRL's policy is a set of rules
+  dpv_certification: certification_measure
+  schema_recommendation: recommendation_review
+  schema_quantity: magnitude            # schema.org's datatype for an amount; Brick's quantity is what is measured
+  prov_quotation: quotation_derivation
+  schema_collection_page: collection_web_page
+  oa_direction: text_direction
+  td_thing: web_thing                   # WoT's Thing is a device with a description; thing is everything
+  vcard_name: personal_name
+  as_question: question_action
+  vcard_agent: agent_relation
+  rec_point: geometry_point            # a point of a geometry; Brick's point is a data point of a device
+  schema_observation: statistical_observation   # a figure about a population; SOSA's observation is the act of observing
+  dpv_duration: duration_bound          # how long processing may last (endless, until an event); duration is a length of time
+  dpv_temporal_duration: temporal_duration_bound
+  dcat_resource: catalogued_resource    # what a catalog lists; a resource is anything
+  schema_duration: iso_duration         # the datatype (ISO 8601 text); duration is OWL-Time's class
+  xsd_duration: iso_duration
+  xsd_language: language_tag            # the datatype; language is a natural language
+  schema_table: table_element           # a table in a web page; a table is furniture
+  rec_hospital: hospital_building       # REC's kinds of building and room; the hospital, the school, the library are organizations
+  rec_school: school_building
+  rec_library: library_room
+  # ── another name, the same meaning: merge ──
+  bot_zone: place                       # BOT's zone is any part of the world with an extent; a zone is Brick's and REC's (an HVAC zone)
+  rec_space: place
+  rec_level: storey
+  brick_floor: storey
+  bot_element: building_element
+  odrl_asset: thing                     # ODRL's asset is anything a rule is about
+  odrl_party: agent
+  as_activity: action
+  prov_activity: action
+  as_object: thing
+  prov_entity: thing
+  brick_entity: thing
+  dpv_entity: agent                     # DPV's entity is who can act or be held to account
+  dpv_natural_person: person
+  vcard_individual: person
+  brick_equipment: device
+  brick_location: place
+  dpv_location: place
+  prov_location: place
+  vcard_location: place
+  schema_postal_address: address
+  rec_postal_address: address
+  schema_audio_object: audio
+  schema_image_object: image
+  schema_video_object: video
+  schema_web_page: page
+  schema_data_catalog: catalog
+  schema_gender_type: gender
+  saref_property: observable_property
+  ssn_property: observable_property
+  dpv_obligation: duty
+  dpv_organisation: organization
+
+# A class of one vocabulary that is a value of an enumeration in the united one.
+values:
+  vcard_female: {name: female, of: schema_gender_type}    # vCard's gender classes are schema.org's gender values
+  vcard_male: {name: male, of: schema_gender_type}
+
+# Classes of one vocabulary that are datatypes in the united one: schema.org's DataType and everything under it
+# (Text, Number, Date, URL, Quantity and its Distance, Mass, Energy).
+datatypes:
+  - {family: schema_data_type, why: "schema.org's data types: datatype(T) says it"}
+
+drop:
+  schema_data_type: "schema.org's term for a datatype: the relation datatype(T) says it"
+  foaf_label_property: "FOAF's bookkeeping for labels"
+  brick_class: "Brick's root for its own classes: a bookkeeping term, no kind of thing"
+  schema_class: "schema.org's term for a class: the relation class(T) says it"
+  schema_property: "schema.org's term for a property: the relation property(T) says it"
+  vcard_kind: "the kind of a contact card's object: its four kinds are person, group, organization, place themselves"
+  vcard_type: "vCard's own bookkeeping"
+  sh_node_shape: "SHACL's shape: not encoded"
+  skos_concept: "a concept with a broader one is a class here"
