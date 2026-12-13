@@ -49,24 +49,25 @@ class(deterrence). sub_class(deterrence, unacceptable_rule).
 property(and). object_property(and). sub_property(and, operand).
 property(and_sequence). object_property(and_sequence). sub_property(and_sequence, operand).
 property(assignee). domain_union(assignee, policy). domain_union(assignee, rule). object_property(assignee).
-  range(assignee, agent). sub_property(assignee, has_function).
+  range(assignee, agent). sub_property(assignee, party_function).
 property(assigner). domain_union(assigner, policy). domain_union(assigner, rule). object_property(assigner).
-  range(assigner, agent). sub_property(assigner, has_function).
-property(attributed_party). object_property(attributed_party). sub_property(attributed_party, has_function).
-property(attributing_party). object_property(attributing_party). sub_property(attributing_party, has_function).
-property(compensated_party). object_property(compensated_party). sub_property(compensated_party, has_function).
-property(compensating_party). object_property(compensating_party). sub_property(compensating_party, has_function).
+  range(assigner, agent). sub_property(assigner, party_function).
+property(attributed_party). object_property(attributed_party). sub_property(attributed_party, party_function).
+property(attributing_party). object_property(attributing_party). sub_property(attributing_party, party_function).
+property(compensated_party). object_property(compensated_party). sub_property(compensated_party, party_function).
+property(compensating_party). object_property(compensating_party). sub_property(compensating_party, party_function).
 property(conflict). domain(conflict, policy). object_property(conflict). range(conflict, conflict_term).
-property(consented_party). object_property(consented_party). sub_property(consented_party, has_function).
-property(consenting_party). object_property(consenting_party). sub_property(consenting_party, has_function).
-property(contracted_party). object_property(contracted_party). sub_property(contracted_party, has_function).
-property(contracting_party). object_property(contracting_party). sub_property(contracting_party, has_function).
+property(consented_party). object_property(consented_party). sub_property(consented_party, party_function).
+property(consenting_party). object_property(consenting_party). sub_property(consenting_party, party_function).
+property(consequence_duty). domain(consequence_duty, duty). object_property(consequence_duty).
+  range(consequence_duty, duty). sub_property(consequence_duty, failure).
+property(constraint_status). domain(constraint_status, constraint).
+property(contracted_party). object_property(contracted_party). sub_property(contracted_party, party_function).
+property(contracting_party). object_property(contracting_party). sub_property(contracting_party, party_function).
 property(data_type). domain(data_type, constraint).
 property(failure). domain(failure, rule). object_property(failure). range(failure, rule).
 property(has_action). domain_union(has_action, policy). domain_union(has_action, rule). object_property(has_action).
   range(has_action, action).
-property(has_consequence). domain(has_consequence, duty). object_property(has_consequence).
-  range(has_consequence, duty). range_includes(has_consequence, consequence). sub_property(has_consequence, failure).
 property(has_constraint). domain_union(has_constraint, policy). domain_union(has_constraint, rule).
   object_property(has_constraint). range_union(has_constraint, constraint).
   range_union(has_constraint, logical_constraint).
@@ -76,21 +77,24 @@ property(has_operator). domain(has_operator, constraint). object_property(has_op
   range(has_operator, operator).
 property(has_right_operand). datatype_property(has_right_operand). domain(has_right_operand, constraint).
   range_data_union(has_right_operand, any_uri). range_union(has_right_operand, right_operand).
-property(has_unit). asymmetric(has_unit). domain(has_unit, constraint). irreflexive(has_unit).
-  object_property(has_unit). range(has_unit, unit).
-property(informed_party). object_property(informed_party). sub_property(informed_party, has_function).
-property(informing_party). object_property(informing_party). sub_property(informing_party, has_function).
+property(has_unit). asymmetric(has_unit). domain_includes(has_unit, constraint). irreflexive(has_unit).
+  object_property(has_unit). range_includes(has_unit, unit).
+property(informed_party). object_property(informed_party). sub_property(informed_party, party_function).
+property(informing_party). object_property(informing_party). sub_property(informing_party, party_function).
 property(inherit_from). domain(inherit_from, policy). object_property(inherit_from). range(inherit_from, policy).
 property(obligation). domain(obligation, policy). object_property(obligation). range(obligation, duty).
 property(operand). domain(operand, logical_constraint). object_property(operand).
 property(or). object_property(or). sub_property(or, operand).
+property(party_function). domain_union(party_function, policy). domain_union(party_function, rule).
+  object_property(party_function). range(party_function, agent).
+property(policy_profile). domain(policy_profile, policy).
 property(relation). domain_union(relation, policy). domain_union(relation, rule). object_property(relation).
   range(relation, thing).
 property(remedy). domain(remedy, prohibition). object_property(remedy). range(remedy, duty).
   sub_property(remedy, failure).
 property(right_operand_reference). domain(right_operand_reference, constraint).
-property(tracked_party). object_property(tracked_party). sub_property(tracked_party, has_function).
-property(tracking_party). object_property(tracking_party). sub_property(tracking_party, has_function).
+property(tracked_party). object_property(tracked_party). sub_property(tracked_party, party_function).
+property(tracking_party). object_property(tracking_party). sub_property(tracking_party, party_function).
 property(xone). object_property(xone). sub_property(xone, operand).
 
 % ── values ──

@@ -3,7 +3,7 @@ catalog o3_records_facts 1.
 
 % ── classes, each under its parent ──
 class(information). disjoint(information, intangible). sub_class(information, thing).
-class(bundle). sub_class(bundle, information).
+class(bundle). sub_class(bundle, entity). sub_class(bundle, information).
 class(catalog_record). card(catalog_record, primary_topic, exactly_1).
   only(catalog_record, primary_topic, catalogued_resource). sub_class(catalog_record, information).
 class(catalogued_resource). sub_class(catalogued_resource, information).
@@ -16,7 +16,7 @@ class(concept_scheme). sub_class(concept_scheme, information).
 class(creative_work). sub_class(creative_work, information).
 class(amp_story). sub_class(amp_story, creative_work). sub_class(amp_story, media_object).
 class(archive_component). sub_class(archive_component, creative_work).
-class(article). sub_class(article, creative_work).
+class(article). sub_class(article, creative_work). sub_class(article, object).
 class(advertiser_content_article). sub_class(advertiser_content_article, article).
 class(news_article). sub_class(news_article, article).
 class(analysis_news_article). sub_class(analysis_news_article, news_article).
@@ -113,7 +113,7 @@ class(music_playlist). sub_class(music_playlist, creative_work).
 class(music_album). sub_class(music_album, music_playlist).
 class(music_release). sub_class(music_release, music_playlist).
 class(music_recording). sub_class(music_recording, creative_work).
-class(page). sub_class(page, creative_work).
+class(page). sub_class(page, creative_work). sub_class(page, object).
 class(about_page). sub_class(about_page, page).
 class(checkout_page). sub_class(checkout_page, page).
 class(collection_web_page). sub_class(collection_web_page, page).
@@ -174,6 +174,7 @@ class(wp_side_bar). sub_class(wp_side_bar, web_page_element).
 class(web_site). sub_class(web_site, creative_work).
 class(distribution). sub_class(distribution, information). sub_class(distribution, media_object).
 class(document). disjoint(document, organization). disjoint(document, project). sub_class(document, information).
+  sub_class(document, object).
 class(audio). sub_class(audio, document). sub_class(audio, media_object).
 class(audio_object_snapshot). sub_class(audio_object_snapshot, audio).
 class(audiobook). sub_class(audiobook, audio). sub_class(audiobook, book).
@@ -462,8 +463,9 @@ property(does_not_ship). domain_includes(does_not_ship, offer_shipping_details).
   range_data_includes(does_not_ship, boolean).
 property(down_payment). domain_includes(down_payment, repayment_specification).
   range_data_includes(down_payment, number). range_includes(down_payment, monetary_amount).
-property(download_url). domain(download_url, distribution). domain_includes(download_url, software_application).
-  object_property(download_url). range_data_includes(download_url, url).
+property(download_url). domain_includes(download_url, distribution).
+  domain_includes(download_url, software_application). object_property(download_url).
+  range_data_includes(download_url, url).
 property(during_media). domain_includes(during_media, how_to_direction). range_data_includes(during_media, url).
   range_includes(during_media, media_object).
 property(early_prepayment_penalty). domain_includes(early_prepayment_penalty, repayment_specification).
@@ -548,16 +550,15 @@ property(government_benefits_info). domain_includes(government_benefits_info, sp
   range_includes(government_benefits_info, government_service).
 property(handling_time). domain_includes(handling_time, shipping_delivery_time).
   domain_includes(handling_time, shipping_service). range_includes(handling_time, quantitative_value).
-  range_includes(handling_time, service_period). sub_property(handling_time, has_duration).
+  range_includes(handling_time, service_period). sub_property(handling_time, has_duration_value).
 property(has_album_release). domain_includes(has_album_release, music_album).
   range_includes(has_album_release, music_release).
 property(has_appearance). domain_includes(has_appearance, claim). range_includes(has_appearance, creative_work).
   sub_property(has_appearance, work_example).
 property(has_audio). domain_includes(has_audio, creative_work). range_includes(has_audio, audio).
   range_includes(has_audio, clip). range_includes(has_audio, music_recording).
-property(has_catalog). domain(has_catalog, catalog). domain_includes(has_catalog, dataset).
-  object_property(has_catalog). range(has_catalog, catalog). range_includes(has_catalog, catalog).
-  sub_property(has_catalog, resource).
+property(has_catalog). domain_includes(has_catalog, catalog). domain_includes(has_catalog, dataset).
+  object_property(has_catalog). range_includes(has_catalog, catalog). sub_property(has_catalog, resource).
 property(has_category_code). domain_includes(has_category_code, category_code_set).
   range_includes(has_category_code, category_code). sub_property(has_category_code, has_defined_term).
 property(has_citation). domain_includes(has_citation, creative_work). range_data_includes(has_citation, text).
@@ -565,14 +566,12 @@ property(has_citation). domain_includes(has_citation, creative_work). range_data
 property(has_course_instance). domain_includes(has_course_instance, course).
   range_includes(has_course_instance, course_instance).
 property(has_current_version). object_property(has_current_version).
-property(has_dataset). domain(has_dataset, catalog). domain_includes(has_dataset, catalog).
-  object_property(has_dataset). range(has_dataset, dataset). range_includes(has_dataset, dataset).
-  sub_property(has_dataset, resource).
+property(has_dataset). domain_includes(has_dataset, catalog). object_property(has_dataset).
+  range_includes(has_dataset, dataset). sub_property(has_dataset, resource).
 property(has_device). domain_includes(has_device, software_application). range_data_includes(has_device, text).
 property(has_digital_document_permission). domain_includes(has_digital_document_permission, digital_document).
   range_includes(has_digital_document_permission, digital_document_permission).
-property(has_distribution). domain(has_distribution, dataset). domain_includes(has_distribution, dataset).
-  object_property(has_distribution). range(has_distribution, distribution).
+property(has_distribution). domain_includes(has_distribution, dataset). object_property(has_distribution).
   range_includes(has_distribution, distribution).
 property(has_episode). domain_includes(has_episode, creative_work_season). domain_includes(has_episode, radio_series).
   domain_includes(has_episode, tv_series). domain_includes(has_episode, video_game_series).
@@ -600,8 +599,9 @@ property(has_runtime_platform). domain_includes(has_runtime_platform, software_a
 property(has_season). domain_includes(has_season, radio_series). domain_includes(has_season, tv_series).
   domain_includes(has_season, video_game_series). range_data_includes(has_season, url).
   range_includes(has_season, creative_work_season). sub_property(has_season, has_has_part).
-property(has_service). domain(has_service, catalog). object_property(has_service). range(has_service, data_service).
-  range_includes(has_service, service). sub_property(has_service, resource).
+property(has_service). domain_includes(has_service, catalog). object_property(has_service).
+  range_includes(has_service, data_service). range_includes(has_service, service).
+  sub_property(has_service, resource).
 property(has_shipping_conditions). domain_includes(has_shipping_conditions, shipping_service).
   range_includes(has_shipping_conditions, shipping_conditions).
 property(has_specialty). domain_includes(has_specialty, page). range_includes(has_specialty, specialty).
@@ -610,6 +610,7 @@ property(has_top_concept). annotation_property(has_top_concept). domain(has_top_
   inverse(has_top_concept, top_concept_of). object_property(has_top_concept).
 property(has_torque). domain_includes(has_torque, engine_specification).
   range_includes(has_torque, quantitative_value).
+property(has_version). object_property(has_version).
 property(has_video). domain_includes(has_video, creative_work). range_includes(has_video, clip).
   range_includes(has_video, video).
 property(headline). domain_includes(headline, creative_work). range_data_includes(headline, text).
@@ -738,6 +739,7 @@ property(media_authenticity_category). domain_includes(media_authenticity_catego
   range_includes(media_authenticity_category, media_manipulation_rating_enumeration).
 property(media_item_appearance). domain_includes(media_item_appearance, media_review_item).
   range_includes(media_item_appearance, media_object).
+property(media_type). domain(media_type, distribution). object_property(media_type).
 property(median). domain_includes(median, quantitative_value_distribution). range_data_includes(median, number).
 property(memory_requirements). domain_includes(memory_requirements, software_application).
   range_data_includes(memory_requirements, text). range_data_includes(memory_requirements, url).
@@ -874,7 +876,8 @@ property(quarantine_guidelines). domain_includes(quarantine_guidelines, special_
   range_data_includes(quarantine_guidelines, url). range_includes(quarantine_guidelines, web_content).
 property(quest). domain_includes(quest, game). domain_includes(quest, video_game_series).
   range_includes(quest, thing).
-property(read_by). domain_includes(read_by, audiobook). range_includes(read_by, person). sub_property(read_by, actor).
+property(read_by). domain_includes(read_by, audiobook). range_includes(read_by, person).
+  sub_property(read_by, cast_actor).
 property(recognized_by). domain_includes(recognized_by, credential). range_includes(recognized_by, organization).
 property(record). domain(record, catalog). object_property(record). range(record, catalog_record).
 property(record_label). domain_includes(record_label, music_release). range_includes(record_label, organization).
@@ -995,8 +998,8 @@ property(temporal_coverage). domain_includes(temporal_coverage, creative_work).
 property(temporal_resolution). datatype_property(temporal_resolution). range_data(temporal_resolution, iso_duration).
 property(theme_taxonomy). domain(theme_taxonomy, catalog). object_property(theme_taxonomy).
   range_includes(theme_taxonomy, collection). range_includes(theme_taxonomy, concept_scheme).
-property(thumbnail). domain(thumbnail, image). domain_includes(thumbnail, creative_work). object_property(thumbnail).
-  range(thumbnail, image). range_includes(thumbnail, image).
+property(thumbnail). domain_includes(thumbnail, creative_work). domain_includes(thumbnail, image).
+  object_property(thumbnail). range_includes(thumbnail, image).
 property(thumbnail_url). domain_includes(thumbnail_url, creative_work). range_data_includes(thumbnail_url, url).
 property(time_required). domain_includes(time_required, creative_work).
   range_data_includes(time_required, iso_duration).
@@ -1050,7 +1053,7 @@ property(variable_measured). domain_includes(variable_measured, dataset).
   range_includes(variable_measured, property_value). range_includes(variable_measured, statistical_variable).
 property(variant_cover). domain_includes(variant_cover, comic_issue). range_data_includes(variant_cover, text).
 property(version). datatype_property(version). domain_includes(version, creative_work).
-  range_data_includes(version, number). range_data_includes(version, text).
+  range_data_includes(version, number). range_data_includes(version, string). range_data_includes(version, text).
 property(video_frame_size). domain_includes(video_frame_size, video). range_data_includes(video_frame_size, text).
 property(video_quality). domain_includes(video_quality, video). range_data_includes(video_quality, text).
 property(volume_number). domain_includes(volume_number, publication_volume).

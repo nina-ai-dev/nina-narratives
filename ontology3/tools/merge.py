@@ -18,7 +18,7 @@ sys.path.insert(0, HERE)
 import plan  # noqa: E402
 
 WIDTH = 118
-CONSUMED = {"skos_broader", "skos_narrower", "odrl_included_in"}   # they are the class tree now
+CONSUMED = {"skos_broader", "skos_narrower"}   # they are the class tree now, with names.yaml's kinds_of
 UNARY = ["object_property", "datatype_property", "annotation_property", "functional", "inverse_functional",
          "transitive", "symmetric", "asymmetric", "reflexive", "irreflexive"]
 
@@ -27,7 +27,7 @@ def main():
     p = plan.Plan()
     if p.problems:
         sys.exit("\n".join(p.problems))
-    consumed = CONSUMED | set(p.names.get("aliases", []))
+    consumed = CONSUMED | set(p.names.get("aliases", [])) | set(p.names.get("kinds_of", []))
     F = p.F
     left = collections.Counter()
     problems = []
@@ -78,12 +78,47 @@ def main():
     each("sub_property", {"PP": "sub_property"})
     each("inverse", {"PP": "inverse"}, same_ok=True)
     each("property_disjoint", {"PP": "property_disjoint"}, same_ok=True)
-    each("domain", {"PC": "domain"})
-    each("range", {"PC": "range", "PD": "range_data"})
-    each("domain_union", {"PC": "domain_union"})
-    each("range_union", {"PC": "range_union", "PD": "range_data_union"})
-    each("domain_includes", {"PC": "domain_includes"})
-    each("range_includes", {"PC": "range_includes", "PD": "range_data_includes"})
+    # A property united from several is whatever any of them was: its domain is the union of theirs. Stated alike by
+    # all, a domain stays; stated by each but differently, the domains are alternatives (…_union); stated by only
+    # some, it is what the property is meant for and no more (…_includes).
+    by_name = collections.defaultdict(set)
+    for a in p.props:
+        by_name[n(a)].add(a)
+    widened = collections.defaultdict(set)
+
+    def unite(hard, union, soft, out):
+        """out: kind of the class argument → (hard, union, soft) relation names of the united vocabulary."""
+        H, U = collections.defaultdict(set), collections.defaultdict(set)
+        for rel, into in ((hard, H), (union, U)):
+            for a, c in F[rel]:
+                if kind(a) == "P" and kind(c) in out:
+                    into[a].add((kind(c), n(c)))
+                elif kind(a) == "P" or kind(c) != "-":
+                    left["names a term that is left out"] += 1
+        for q, atoms in by_name.items():
+            stated = {a: (frozenset(H[a]), frozenset(U[a])) for a in atoms}
+            if len(set(stated.values())) == 1:
+                level = None
+            elif all(h or u for h, u in stated.values()):
+                level = 1
+            else:
+                level = 2
+            if level:
+                widened[(hard, level)].add(q)
+            for a in atoms:
+                for k, c in H[a]:
+                    say(out[k][level or 0], q, c)
+                for k, c in U[a]:
+                    say(out[k][max(level or 1, 1)], q, c)
+        for a, c in F[soft]:
+            if kind(a) == "P" and kind(c) in out:
+                say(out[kind(c)][2], n(a), n(c))
+            else:
+                left["names a term that is left out" if "-" in kind(a) + kind(c) else f"{soft} of {kind(a) + kind(c)}: not a statement the united vocabulary has"] += 1
+
+    unite("domain", "domain_union", "domain_includes", {"C": ("domain", "domain_union", "domain_includes")})
+    unite("range", "range_union", "range_includes", {"C": ("range", "range_union", "range_includes"),
+                                                     "D": ("range_data", "range_data_union", "range_data_includes")})
     each("only", {"CPC": "only", "CPD": "only_data"})
     each("iff_only", {"CPC": "iff_only"})
     each("has_value", {"CPV": "has_value"})
@@ -116,6 +151,13 @@ def main():
         for a, b in F[rel]:
             if kind(a) != "-" and kind(b) != "-" and n(a) != n(b):
                 problems.append(f"{rel}({a}, {b}): two names for one term: merge them in names.yaml")
+    for u in p.names.get("unsay", []):
+        rel, a = re.match(r"(\w+)\(([^)]*)\)$", u["fact"]).groups()
+        row = (rel, tuple(x.strip() for x in a.split(",")))
+        if row not in facts:
+            problems.append(f"names.yaml unsays what nothing says: {u['fact']}")
+        facts.discard(row)
+        left["left out by decision (names.yaml, unsay)"] += 1
     if problems:
         sys.exit("\n".join(problems))
 
@@ -205,6 +247,11 @@ def main():
         f.write("\nStatements of ontology2 that did not become statements here, by why:\n\n| why | statements |\n|---|---:|\n")
         for k, c in left.most_common():
             f.write(f"| {k} | {c} |\n")
+        f.write("\nA property united from several is whatever any of them was, so its domain and range are the union of "
+                "theirs. Where the united properties stated them differently:\n\n")
+        for (rel, level), names in sorted(widened.items()):
+            f.write(f"- {rel}, {'stated by each, differently: alternatives (…_union)' if level == 1 else 'stated by only some: kept as what it is meant for (…_includes)'}: "
+                    f"{len(names)}: {', '.join(f'`{x}`' for x in sorted(names))}\n")
     for mod in order:
         print(f"{mod:14} classes {sizes[mod][0]:5}  properties {sizes[mod][1]:5}  values {sizes[mod][2]:5}  statements {sizes[mod][4]:6}")
     print("left out:", sum(left.values()))

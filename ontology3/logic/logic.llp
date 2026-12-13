@@ -108,7 +108,7 @@ bwd flaw_sorts(property).                % P is both an object and a datatype pr
 bwd flaw_range_sorts(property, class, datatype). % P leads to things of a class and to data
 bwd flaw_domain(property, class, class). % P is on A and on B, and A and B are disjoint: nothing can have P
 bwd flaw_range(property, class, class).  % P leads to A and to B, and A and B are disjoint: P can have no value
-bwd flaw_misplaced(property, class, class). % a class itself has something by P, and it is disjoint with P's domain D
+bwd flaw_misplaced(property, class, class). % a class itself stands where P's domain or range asks a class disjoint with it
 bwd flaw_asymmetric(property, value, value).
 bwd flaw_irreflexive(property, value).
 bwd flaw_property_disjoint(property, property, value, value).
@@ -123,6 +123,10 @@ flaw_misplaced(P, C, D) :- kind_holds(P, C, O), domain(P, D), above(C, A), above
 flaw_misplaced(P, C, D) :- kind_holds(P, C, O), domain(P, D), above(C, A), above(D, B), disjoint(B, A).
 flaw_misplaced(P, C, D) :- kinds_hold(P, C, K), domain(P, D), above(C, A), above(D, B), disjoint(A, B).
 flaw_misplaced(P, C, D) :- kinds_hold(P, C, K), domain(P, D), above(C, A), above(D, B), disjoint(B, A).
+flaw_misplaced(P, C, D) :- holds_kind(P, S, C), range(P, D), above(C, A), above(D, B), disjoint(A, B).
+flaw_misplaced(P, C, D) :- holds_kind(P, S, C), range(P, D), above(C, A), above(D, B), disjoint(B, A).
+flaw_misplaced(P, C, D) :- kinds_hold(P, K, C), range(P, D), above(C, A), above(D, B), disjoint(A, B).
+flaw_misplaced(P, C, D) :- kinds_hold(P, K, C), range(P, D), above(C, A), above(D, B), disjoint(B, A).
 flaw_asymmetric(P, S, O) :- asymmetric(P), entails(P, S, O), entails(P, O, S).
 flaw_irreflexive(P, S) :- irreflexive(P), entails(P, S, S).
 flaw_property_disjoint(P, Q, S, O) :- property_disjoint(P, Q), entails(P, S, O), entails(Q, S, O).

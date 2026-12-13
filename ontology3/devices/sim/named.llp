@@ -1,0 +1,52 @@
+% ontology3/devices alone: the declarations of the other modules' terms that it names (their own modules
+% make them when all are loaded together). DERIVED by tools/terms.py: do not edit.
+catalog o3_devices_named 1.
+class(absolute_humidity). class(active_power). class(actuatable_property). class(actuation). class(air).
+class(air_quality). class(alternating_current_frequency). class(ammonia). class(ammonia_concentration). class(angle).
+class(apparent_energy). class(apparent_power). class(blowdown_water). class(brine). class(building_air).
+class(building_hot_water). class(bypass_air). class(bypass_water). class(capacity). class(chilled_water).
+class(cloudage). class(co). class(co2). class(co2_concentration). class(co_concentration). class(collection).
+class(collection_basin_water). class(condensate). class(condenser_water). class(conductivity). class(current_angle).
+class(current_total_harmonic_distortion). class(deionized_water). class(deployment). class(dew_point_temperature).
+class(differential_co2_concentration). class(differential_co_concentration). class(differential_dry_bulb_temperature).
+class(differential_dynamic_pressure). class(differential_pressure). class(differential_static_pressure).
+class(differential_temperature). class(dimensionless). class(dimensionless_ratio). class(direction).
+class(discharge_air). class(district_hot_water). class(domestic_hot_water). class(domestic_water).
+class(dry_bulb_temperature). class(dynamic_pressure). class(electric_current). class(electric_current_imbalance).
+class(electric_energy). class(electric_power). class(electric_vehicle_charging_hub). class(energy).
+class(entering_building_hot_water). class(entering_chilled_water). class(entering_condenser_water).
+class(entering_district_hot_water). class(entering_domestic_hot_water). class(entering_heating_hot_water).
+class(entering_high_temperature_hot_water). class(entering_hot_water). class(entering_medium_temperature_hot_water).
+class(entering_water). class(enthalpy). class(exhaust_air). class(feature_of_interest). class(fluid).
+class(formaldehyde). class(formaldehyde_concentration). class(frequency). class(frost). class(fuel_oil). class(gas).
+class(gasoline). class(gauge_pressure). class(glycol). class(hail). class(heating_hot_water).
+class(high_temperature_hot_water). class(hot_water). class(ice). class(illuminance). class(information).
+class(intangible). class(leaving_building_hot_water). class(leaving_chilled_water). class(leaving_condenser_water).
+class(leaving_district_hot_water). class(leaving_domestic_hot_water). class(leaving_heating_hot_water).
+class(leaving_high_temperature_hot_water). class(leaving_hot_water). class(leaving_medium_temperature_hot_water).
+class(leaving_water). class(linear_speed). class(liquid). class(liquid_co2). class(liquid_level). class(luminance).
+class(makeup_water). class(measurable). class(medium_temperature_hot_water). class(methane).
+class(methane_concentration). class(mixed_air). class(natural_gas). class(no2). class(no2_concentration).
+class(observable_property). class(observation). class(occupancy). class(occupancy_count). class(occupancy_percentage).
+class(oil). class(operative_temperature). class(outside_air). class(ozone). class(ozone_concentration).
+class(particulate_matter). class(phasor_angle). class(phasor_magnitude). class(physical_object). class(platform).
+class(pm1). class(pm10). class(pm10_concentration). class(pm1_concentration). class(pm2_5).
+class(pm2_5_concentration). class(position). class(potable_water). class(power). class(power_factor).
+class(precipitation). class(pressure). class(pressure_ratio). class(procedure). class(property_value).
+class(radiant_temperature). class(radon). class(radon_concentration). class(reactive_energy). class(reactive_power).
+class(refrigerant). class(relative_humidity). class(return_air). class(return_building_hot_water).
+class(return_chilled_water). class(return_district_hot_water). class(return_heating_hot_water).
+class(return_hot_water). class(return_water). class(room_air). class(rotational_speed). class(sampling). class(soil).
+class(solar_irradiance). class(solar_radiance). class(solid). class(specific_humidity). class(speed).
+class(static_pressure). class(steam). class(stimulus). class(supply_air). class(supply_building_hot_water).
+class(supply_chilled_water). class(supply_district_hot_water). class(supply_heating_hot_water).
+class(supply_hot_water). class(supply_water). class(temperature). class(temporal_entity). class(temporal_position).
+class(thermal_energy). class(thermal_power). class(thing). class(time). class(torque). class(transmittance).
+class(tvoc). class(tvoc_concentration). class(unit). class(voltage). class(voltage_angle). class(voltage_imbalance).
+class(volume). class(volume_flow_rate). class(water). class(wet_bulb_temperature). class(wind_direction).
+class(zenith_angle). class(zone_air). datatype(any_uri). datatype(string). property(broader). property(controls).
+property(detects). property(for_property). property(has_area). property(has_deployment). property(has_feature_kind).
+property(has_function). property(has_point). property(has_property_of_interest). property(has_quantity_kind).
+property(has_state). property(has_state_of_interest). property(has_sub_system). property(has_substance).
+property(implements). property(is_fed_by). property(is_hosted_by). property(is_target_of). property(made_by_actuator).
+property(made_by_sampler). property(made_by_sensor). property(narrower). property(observes). value(light).

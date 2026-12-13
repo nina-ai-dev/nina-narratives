@@ -910,7 +910,7 @@ class(wireless_security_protocols). sub_class(wireless_security_protocols, secur
 class(technology). sub_class(technology, intangible).
 
 % ── properties ──
-property(has_active_entity). range_includes(has_active_entity, agent). sub_property(has_active_entity, has_entity).
+property(has_active_entity). range_includes(has_active_entity, agent). sub_property(has_active_entity, has_agent).
 property(has_activity_status). range_includes(has_activity_status, activity_status).
   sub_property(has_activity_status, has_status).
 property(has_algorithmic_logic). range_includes(has_algorithmic_logic, algorithmic_logic).
@@ -927,7 +927,9 @@ property(has_compliance_status). range_includes(has_compliance_status, complianc
 property(has_conformance_status). range_includes(has_conformance_status, conformance_status).
 property(has_consent_control). range_includes(has_consent_control, consent_control).
 property(has_consent_status). range_includes(has_consent_status, consent_status).
+property(has_consequence). range_includes(has_consequence, consequence).
 property(has_consequence_on). domain_includes(has_consequence_on, consequence).
+property(has_context). range_includes(has_context, context).
 property(has_contract_control). domain_includes(has_contract_control, contract).
   range_includes(has_contract_control, contract_control).
 property(has_contract_status). domain_includes(has_contract_status, contract).
@@ -940,9 +942,9 @@ property(has_contractual_fulfilment_status). domain_includes(has_contractual_ful
   range_includes(has_contractual_fulfilment_status, contract_status).
   sub_property(has_contractual_fulfilment_status, has_contract_status).
 property(has_data_controller). range_includes(has_data_controller, data_controller).
-  sub_property(has_data_controller, has_entity).
+  sub_property(has_data_controller, has_agent).
 property(has_data_exporter). range_includes(has_data_exporter, data_exporter).
-  sub_property(has_data_exporter, has_entity).
+  sub_property(has_data_exporter, has_agent).
 property(has_data_importer). range_includes(has_data_importer, data_importer).
   sub_property(has_data_importer, has_recipient).
 property(has_data_processor). range_includes(has_data_processor, data_processor).
@@ -957,7 +959,7 @@ property(has_data_subject_scale). range_includes(has_data_subject_scale, data_su
 property(has_data_volume). range_includes(has_data_volume, data_volume). sub_property(has_data_volume, has_scale).
 property(has_deterrence). domain_includes(has_deterrence, context). range_includes(has_deterrence, deterrence).
   sub_property(has_deterrence, has_rule).
-property(has_entity). range_includes(has_entity, agent).
+property(has_duration_bound). range_includes(has_duration_bound, duration_bound).
 property(has_entity_control). range_includes(has_entity_control, entity_involvement).
   sub_property(has_entity_control, has_technical_organisational_measure).
 property(has_entity_involvement). range_includes(has_entity_involvement, entity_involvement).
@@ -970,7 +972,7 @@ property(has_geographic_coverage). range_includes(has_geographic_coverage, geogr
   sub_property(has_geographic_coverage, has_scale).
 property(has_human_involvement). range_includes(has_human_involvement, human_involvement).
 property(has_human_subject). range_includes(has_human_subject, human_subject).
-  sub_property(has_human_subject, has_entity).
+  sub_property(has_human_subject, has_agent).
 property(has_impact). range_includes(has_impact, impact). sub_property(has_impact, has_consequence).
 property(has_impact_assessment). range_includes(has_impact_assessment, impact_assessment).
   sub_property(has_impact_assessment, has_assessment).
@@ -995,7 +997,7 @@ property(has_likelihood). range_includes(has_likelihood, likelihood).
 property(has_location). range_includes(has_location, place).
 property(has_necessity). range_includes(has_necessity, necessity).
 property(has_non_involved_entity). range_includes(has_non_involved_entity, agent).
-  sub_property(has_non_involved_entity, has_entity).
+  sub_property(has_non_involved_entity, has_agent).
 property(has_non_personal_data_process). range_includes(has_non_personal_data_process, non_personal_data_process).
 property(has_notice). range_includes(has_notice, notice). sub_property(has_notice, has_organisational_measure).
 property(has_notice_icon). range_includes(has_notice_icon, notice_icon).
@@ -1008,11 +1010,13 @@ property(has_obligation). domain_includes(has_obligation, context). range_includ
   sub_property(has_obligation, has_rule).
 property(has_organisational_measure). range_includes(has_organisational_measure, organisational_measure).
   sub_property(has_organisational_measure, has_technical_organisational_measure).
+property(has_organisational_policy). range_includes(has_organisational_policy, organisational_policy).
+  sub_property(has_organisational_policy, has_technical_organisational_measure).
 property(has_outcome).
 property(has_page). domain_includes(has_page, right_exercise_activity). inverse(has_page, topic).
   object_property(has_page). range(has_page, document).
 property(has_party). domain_includes(has_party, contract). range_includes(has_party, legal_entity).
-property(has_passive_entity). range_includes(has_passive_entity, agent). sub_property(has_passive_entity, has_entity).
+property(has_passive_entity). range_includes(has_passive_entity, agent). sub_property(has_passive_entity, has_agent).
 property(has_personal_data). range_includes(has_personal_data, personal_data).
   sub_property(has_personal_data, has_data).
 property(has_personal_data_handling). range_includes(has_personal_data_handling, personal_data_handling).
@@ -1024,6 +1028,7 @@ property(has_processing). range_includes(has_processing, processing).
 property(has_processing_condition). range_includes(has_processing_condition, processing_condition).
 property(has_processing_scale). range_includes(has_processing_scale, processing_scale).
   sub_property(has_processing_scale, has_scale).
+property(has_purpose). range_includes(has_purpose, purpose).
 property(has_recipient_data_controller). range_includes(has_recipient_data_controller, data_controller).
   sub_property(has_recipient_data_controller, has_recipient).
 property(has_recipient_third_party). range_includes(has_recipient_third_party, third_party).
@@ -1036,7 +1041,7 @@ property(has_request_status). range_includes(has_request_status, request_status)
 property(has_residual_risk). domain_includes(has_residual_risk, risk).
   range_includes(has_residual_risk, residual_risk).
 property(has_responsible_entity). range_includes(has_responsible_entity, agent).
-  sub_property(has_responsible_entity, has_entity).
+  sub_property(has_responsible_entity, has_agent).
 property(has_reuse_compatibility). range_includes(has_reuse_compatibility, reuse_compatibility).
   sub_property(has_reuse_compatibility, has_status).
 property(has_right). range_includes(has_right, right).
@@ -1044,9 +1049,9 @@ property(has_risk). range_includes(has_risk, risk).
 property(has_risk_assessment). range_includes(has_risk_assessment, risk_assessment).
   sub_property(has_risk_assessment, has_assessment).
 property(has_risk_level). domain_includes(has_risk_level, risk). range_includes(has_risk_level, risk_level).
-property(has_rule). domain_includes(has_rule, context). object_property(has_rule). range(has_rule, quantity_rule).
-  range_includes(has_rule, rule).
+property(has_rule). domain_includes(has_rule, context). range_includes(has_rule, rule).
 property(has_scale). range_includes(has_scale, processing_scale).
+property(has_scope). range_includes(has_scope, scope).
 property(has_sector). range_includes(has_sector, sector).
 property(has_sensitivity_level). range_includes(has_sensitivity_level, sensitivity_level).
 property(has_storage_condition). range_includes(has_storage_condition, storage_condition).
@@ -1057,7 +1062,7 @@ property(has_technical_organisational_measure).
   range_includes(has_technical_organisational_measure, technical_organisational_measure).
 property(has_third_country). range_includes(has_third_country, third_country).
   sub_property(has_third_country, has_country).
-property(has_third_party). range_includes(has_third_party, third_party). sub_property(has_third_party, has_entity).
+property(has_third_party). range_includes(has_third_party, third_party). sub_property(has_third_party, has_agent).
 property(has_uncategorised_data). range_includes(has_uncategorised_data, uncategorised_data).
   sub_property(has_uncategorised_data, has_data).
 property(has_unstructured_data). range_includes(has_unstructured_data, unstructured_data).
@@ -1068,7 +1073,7 @@ property(is_applicable_for). range_includes(is_applicable_for, scope).
 property(is_before). domain_includes(is_before, right_exercise_activity).
   range_includes(is_before, right_exercise_activity).
 property(is_determined_by_entity). range_includes(is_determined_by_entity, agent).
-  sub_property(is_determined_by_entity, has_entity).
+  sub_property(is_determined_by_entity, has_agent).
 property(is_during).
 property(is_exercised_at). domain_includes(is_exercised_at, active_right).
   range_includes(is_exercised_at, right_exercise_notice).
@@ -1085,7 +1090,7 @@ property(is_outside_of_location). range_includes(is_outside_of_location, place).
   sub_property(is_outside_of_location, has_location).
 property(is_policy_for). domain_includes(is_policy_for, organisational_policy).
 property(is_representative_for). domain_includes(is_representative_for, representative).
-  range_includes(is_representative_for, agent). sub_property(is_representative_for, has_entity).
+  range_includes(is_representative_for, agent). sub_property(is_representative_for, has_agent).
 property(is_residual_risk_of). domain_includes(is_residual_risk_of, residual_risk).
   range_includes(is_residual_risk_of, risk).
 property(mitigates_risk). domain_includes(mitigates_risk, risk_mitigation_measure).

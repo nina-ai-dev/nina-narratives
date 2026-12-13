@@ -1,4 +1,4 @@
-# ontology3: one vocabulary, in modules by domain (experimental, step 2 of 4)
+# ontology3: one vocabulary, in modules by domain (experimental, step 3 of 4)
 
 The maintainer, 2026-12-13: rewrite ontology2 into a united vocabulary, without bridges and without provenance
 ("we will never keep them backward compatible and consistent"), split into modules by domain, and verify
@@ -12,12 +12,24 @@ rule of hers reads it.
 
 ## Where it stands
 
-Step 2 is done: the merge. 11,943 terms (4,960 classes, 2,493 properties, 4,456 values, 34 datatypes) and 79,506
-statements, in 16 modules. Every term is declared once; every statement names declared terms of the right type; every
-module compiles alone and all compile together.
+Step 3 is done: the vocabulary is consistent. 11,976 terms (4,962 classes, 2,524 properties, 4,456 values, 34
+datatypes) and 78,408 statements, in 16 modules. Every term is declared once; every statement names declared terms
+of the right type; every module compiles alone and all compile together; and no flaw holds in any module alone nor
+in all together (`check.py`, exit 0).
 
-**It is not consistent yet**, and `check.py` says so (exit 1): the least model of all holds 340 flaws, from a
-handful of causes. Removing them, one decision each, is step 3.
+The merge first held 340 flaws. Each cause took one decision, kept with its reason in `plan/names.yaml` and
+`plan/upper.yaml`:
+
+- PROV's entity and Activity Streams' object are not `thing`: PROV states entity disjoint with activity, Activity
+  Streams states object disjoint with link. They are classes of their own (`entity`, `object`).
+- 45 property names had two meanings and were split (`has_member` of a group, `membership_member`,
+  `collection_member`; `has_end` an instant, `end_position` in a text; `offers` for sale, `offers_device_service`),
+  and 12 differently named ones were one (`has_agent` is Activity Streams' actor, schema.org's and PROV's agent).
+- A property united from several is whatever any of them was, so its domain and range are the union of theirs: stated
+  alike by all, a domain stays; stated by each but differently, they are alternatives; stated by only some, it is
+  what the property is meant for and no more. `MERGE.md` lists the 70 properties this touched; each was read for a
+  second meaning.
+- One statement was left out: vCard's `org` (things) is stated equivalent to its `organization-name` (text).
 
 | module | holds |
 |---|---|
@@ -53,7 +65,7 @@ members are given by an **instance**, a file that completes the types for one us
 | instance | completes the types with |
 |---|---|
 | `terms.llp` (with `world.llp`) | every term of every module |
-| `<module>/sim/terms.llp` (with `sim/world.llp`) | the module's own terms and those of other modules that it names |
+| `<module>/sim/terms.llp` (with `sim/named.llp`, `sim/world.llp`) | the module's own terms and those of other modules that it names (`named.llp` declares the others') |
 | `fixture/terms.llp` | a few invented terms, for the rules' own test |
 
 So the same rules read the whole vocabulary, one module, or a small image that takes only the classes it needs:
@@ -75,13 +87,14 @@ class itself (`kind_holds(applicable_unit, temperature, deg_c_unit)`) is told ap
    compiler refuses a statement naming a term its instance does not hold;
 3. the rules read alike: on `fixture/`, metispy's tabled SLD solver, metisc's grounding and the least model
    (`model.py`) give every derived relation the same members, and every flaw fires;
-4. no flaw in any module alone, nor in all together (the least model). Nothing is accepted: a flaw fails the check;
+4. no flaw in any module alone, nor in all together (the least model). Nothing is accepted: a flaw fails the
+   check. And the check can see: one wrong statement added to a real module raises its flaw;
 5. size.
 
 The flaws: a circle of classes, a class under two disjoint ones, a value of two disjoint classes, a property of
 both sorts or with a class and a datatype for range, a property whose domains (or ranges) are disjoint, a class
-that itself has something by a property of a disjoint domain, and the asymmetric, irreflexive and disjoint
-properties. The domain and range flaws are new here: they are how two properties of different meaning that were
+that itself stands where a property's domain or range asks a class disjoint with it, and the asymmetric,
+irreflexive and disjoint properties. The domain and range flaws are new here: they are how two properties of different meaning that were
 merged under one name show.
 
 ## The bootstrap, and what is kept
@@ -96,7 +109,15 @@ with ontology2, and ontology3 is plain text kept by hand, with no trace of where
     python -I ontology3/tools/merge.py           # the modules' facts.llp and headers, MERGE.md
     ontology3/tools/terms.py                     # the instances
 
+## What the check does not say
+
+No flaw means the stated disjointness, domains, ranges and sorts do not contradict each other. It does not mean
+every merge by name is right: two classes of one name whose vocabularies state nothing that disagrees are one
+class here (the names shared across vocabularies were read by hand: `plan/REPORT.md` counts them). And where the
+vocabularies state little disjointness (schema.org, SAREF, SOSA, DPV state almost none), the seven upper classes
+carry it.
+
 ## Next
 
-3. contradiction rounds: one decision for each cause, until the check finds no flaw;
-4. the final check, and the bootstrap's removal when the result is accepted.
+4. the final reading by the maintainer; when the result is accepted, the bootstrap (`plan/`, `tools/plan.py`,
+   `tools/merge.py`, `MERGE.md`) and ontology2 are removed, and ontology3 is kept by hand.

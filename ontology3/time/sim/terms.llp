@@ -6,7 +6,7 @@ type class {date_time_description date_time_interval day_of_week duration durati
   opening_hours_specification proper_interval schedule structured_value temporal_duration temporal_entity
   temporal_position temporal_unit thing time_position time_zone trs}.
 type property {after before by_day by_month by_month_day by_month_week closes day day_of_year days except_date
-  has_beginning has_date_time_description has_day_of_week has_duration_description has_end has_frequency
+  has_beginning has_date_time_description has_day_of_week has_duration has_duration_description has_end has_frequency
   has_month_of_year has_temporal_duration has_time has_time_zone has_trs has_xsd_duration hour hours in_date_time
   in_temporal_position in_time_position in_xs_dg_year in_xs_dg_year_month in_xsd_date in_xsd_date_time_stamp inside
   interval_after interval_before interval_contains interval_disjoint interval_during interval_equals

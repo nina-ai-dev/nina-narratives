@@ -1,0 +1,82 @@
+% ontology3/core alone: the declarations of the other modules' terms that it names (their own modules
+% make them when all are loaded together). DERIVED by tools/terms.py: do not edit.
+catalog o3_core_named 1.
+class(absolute_position_operand). class(absolute_spatial_position_operand). class(absolute_temporal_position_operand).
+class(accept_tracking_action). class(accommodation). class(action). class(actuation). class(actuator). class(address).
+class(administrative_area). class(agent). class(aggregate_action). class(aggregate_offer). class(agreement).
+class(annotate_action). class(anonymize_action). class(apartment_complex). class(archive_action). class(assertion).
+class(association). class(attribute_action). class(attribution). class(audience). class(audiobook).
+class(authorize_action). class(bio_chem_entity). class(brand). class(broadcast_event). class(broadcast_service).
+class(buy_action). class(cable_or_satellite_service). class(catalog). class(category_code_set). class(cdcpmd_record).
+class(certification). class(civic_structure). class(clip). class(command). class(command_of_interest). class(comment).
+class(commodity). class(communicate_action). class(compensate_action). class(concept_scheme).
+class(concurrent_use_action). class(conflict_term). class(constraint). class(consume_action). class(contact_point).
+class(context). class(country). class(course). class(creative_work). class(creative_work_season).
+class(creative_work_series). class(credential). class(credit_card). class(dataset). class(dated_money_specification).
+class(day_of_week). class(defined_region). class(defined_term_set). class(delete_action).
+class(delivery_charge_specification). class(delivery_event). class(demand). class(derivation). class(derive_action).
+class(device). class(device_kind). class(dietary_supplement). class(digitize_action). class(display_action).
+class(distribute_action). class(distribution). class(donate_action). class(dose_schedule). class(drug).
+class(drug_cost). class(drug_legal_status). class(drug_strength). class(duty). class(education_event).
+class(educational_occupational_credential). class(employee_role). class(engine_specification).
+class(ensure_exclusivity_action). class(enumerated_value). class(episode). class(event).
+class(exchange_rate_specification). class(execute_action). class(exercise_action). class(exercise_plan).
+class(extract_action). class(feature_kind). class(feature_of_interest). class(flight). class(floor_plan).
+class(food_establishment_reservation). class(function). class(function_of_interest). class(gender).
+class(general_date_time_description). class(generation). class(geo_coordinates). class(geo_shape). class(give_action).
+class(government_service). class(grant_use_action). class(group). class(guide). class(health_insurance_plan).
+class(house). class(hyper_toc_entry). class(image). class(include_action). class(index_action). class(influence).
+class(inform_action). class(information). class(install_action). class(instantaneous_event).
+class(interaction_affordance). class(interaction_counter). class(invalidation). class(investment_or_deposit).
+class(invite_action). class(invoice). class(join_action). class(learning_resource). class(leave_action).
+class(left_operand). class(legislation). class(link). class(link_role). class(list_item). class(loan_or_credit).
+class(local_business). class(location_feature_specification). class(lodging_business). class(logical_constraint).
+class(maximum_dose_schedule). class(media_object). class(medical_code). class(medical_condition).
+class(medical_entity). class(medical_enumeration). class(medical_organization). class(medical_procedure).
+class(medical_study). class(medical_study_status). class(menu_item). class(merchant_return_policy). class(message).
+class(modify_action). class(monetary_amount). class(monetary_amount_distribution). class(money_transfer).
+class(move_action). class(movie). class(movie_series). class(music_composition). class(music_group).
+class(music_playlist). class(music_recording). class(music_release). class(next_policy_action).
+class(observable_property). class(observation). class(obtain_consent_action). class(occupation). class(occurrence).
+class(offer). class(offer_policy). class(offer_shipping_details). class(opening_hours_specification).
+class(operation). class(operator). class(order). class(order_action). class(order_item). class(organization).
+class(parcel_delivery). class(party_collection). class(patient). class(pay_action). class(payment_method).
+class(people_audience). class(performing_group). class(permission). class(person). class(physical_activity).
+class(physician). class(place). class(platform). class(play_action). class(playback_action). class(podcast_series).
+class(policy). class(present_action). class(price_specification). class(primary_source). class(print_action).
+class(privacy). class(procedure_execution). class(product). class(prohibition). class(property_of_interest).
+class(property_value). class(quantitative_value). class(quantitative_value_distribution). class(quantity_kind).
+class(question). class(quotation_derivation). class(radio_series). class(read_action). class(real_estate_listing).
+class(receive_action). class(recipient). class(recommendation_review). class(relationship).
+class(relative_position_operand). class(relative_spatial_position_operand). class(relative_temporal_position_operand).
+class(reproduce_action). class(request). class(reservation). class(residence). class(return_action). class(review).
+class(review_policy_action). class(revision). class(right_exercise_activity). class(right_operand). class(role).
+class(rsvp_action). class(rule). class(sampler). class(schedule). class(screening_event). class(seek_to_action).
+class(sell_action). class(send_action). class(sensor). class(service). class(service_period). class(set).
+class(severity). class(shipping_conditions). class(shipping_service). class(single_family_residence).
+class(software_application). class(solve_math_action). class(spatial_coordinates_operand). class(spatial_operand).
+class(special_announcement). class(sports_event). class(sports_organization). class(state). class(state_of_interest).
+class(state_value). class(statistical_observation). class(status). class(stream_action). class(structured_value).
+class(substance). class(suite). class(synchronize_action). class(taxon). class(temporal_entity). class(text_object).
+class(text_to_speech_action). class(therapeutic_procedure). class(ticket). class(ticket_policy). class(tip_action).
+class(tourist_attraction). class(track_action). class(trade_action). class(transfer_action). class(transform_action).
+class(translate_action). class(trip). class(tv_episode). class(tv_season). class(tv_series).
+class(type_and_quantity_node). class(uninstall_action). class(unit). class(unit_price_specification).
+class(usage_profile). class(use_action). class(user_comments). class(vehicle). class(video). class(video_game).
+class(video_game_series). class(visual_artwork). class(watermark_action). class(web_content). class(web_page_element).
+class(web_thing). class(write_action). property(abbreviation). property(default). property(element). property(feeds).
+property(for_property). property(has_agent). property(has_associated_tag). property(has_is_part_of).
+property(has_location). property(has_participant). property(has_rule). property(has_top_concept). property(hosts).
+property(instrument). property(is_consumed_by). property(is_controlled_by). property(is_function_of).
+property(is_observed_by). property(is_point_of). property(is_produced_by). property(is_property_of).
+property(is_state_of). property(is_stored_by). property(is_tag_of). property(member_of). property(relation).
+value(absolute_size_operand). value(charging_tag). value(collection_tag). value(count_operand).
+value(date_time_operand). value(delay_period_operand). value(delivery_channel_operand). value(elapsed_time_operand).
+value(electric_tag). value(eq). value(event_operand). value(file_format_operand). value(gt). value(gteq).
+value(has_part). value(hub_tag). value(industry_operand). value(invalid). value(is_a). value(is_all_of).
+value(is_any_of). value(is_none_of). value(is_part_of). value(language_operand). value(lt). value(lteq).
+value(media_operand). value(metered_time_operand). value(neq). value(pay_amount_operand). value(percentage_operand).
+value(perm). value(policy_usage). value(product_operand). value(prohibit). value(purpose_operand).
+value(recipient_operand). value(relative_size_operand). value(resolution_operand). value(system_device_operand).
+value(time_interval_operand). value(unit_of_count_operand). value(vehicle_tag). value(version_operand).
+value(virtual_location_operand).

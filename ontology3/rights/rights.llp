@@ -1,6 +1,6 @@
 % ontology3/rights: policies, permissions, prohibitions, duties, constraints.
 % Its terms and what is stated of them are in facts.llp; the rules that read them are the logic member's, over
 % the four abstract types an instance completes (sim/world.llp: this module alone).
-% needs: logic privacy quantities agents actions core
+% needs: logic quantities agents actions core
 catalog o3_rights 1.
 types (class property value datatype).

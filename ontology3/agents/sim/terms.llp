@@ -13,14 +13,14 @@ type class {about_page academic_scientific_organisation acquaintance_relation ad
   governmental_organisation group healthcare_organisation high_school home_contact image industry_consortium
   information instantaneous_event intangible interaction_counter international_organisation judicial_organisation
   kin_relation language law_enforcement_organisation legal_entity library_system link link_role me_relation
-  member_program member_program_tier membership met_relation middle_school monetary_amount motivation muse_relation
-  music_album music_group national_authority neighbor_relation news_media_organization ngo
-  non_governmental_organisation non_profit_organisation nonprofit_type occupation occurrence offer online_account
-  online_business online_chat_account online_ecommerce_account online_gaming_account online_marketplace online_store
+  member_program member_program_tier membership met_relation middle_school monetary_amount muse_relation music_album
+  music_group national_authority neighbor_relation news_media_organization ngo non_governmental_organisation
+  non_profit_organisation nonprofit_type object occupation occurrence offer online_account online_business
+  online_chat_account online_ecommerce_account online_gaming_account online_marketplace online_store
   organisational_unit organization organization_role organizational_collaboration organizational_unit pager_telephone
   parent_audience parent_legal_entity parent_relation party_collection people_audience performance_role
   performing_group person personal_name physical_object place policy political_party post preschool
-  price_specification product program_membership project purpose quantitative_value regional_authority related_type
+  price_specification product program_membership project quantitative_value regional_authority related_type
   relationship religious_associations representative research_organization research_project researcher role school
   search_rescue_organization service_agent sibling_relation site software_agent sports_organization sports_team
   spouse_relation structured_value subsidiary_legal_entity supra_national_authority sweetheart_relation telephone_type
@@ -33,30 +33,30 @@ type property {account account_name account_service_homepage acted_on_behalf_of 
   colleagues company_registration contact_option contact_points contact_type corrections_policy country_name
   current_project death_date death_place depiction depicts dissolution_date diversity_policy diversity_staffing_report
   dna_checksum duns educational_role email employees ethics_policy extended_address family_name first_name fn focus
-  follows founder founders founding_date founding_location funded_by geekcode geographic_area given_name givenname
-  has_additional_name has_calendar_busy has_calendar_link has_calendar_request has_category has_contact
-  has_country_name has_credential has_department has_email has_employee has_entity has_family_name has_fn has_gender
+  follows founder founders founding_date founding_location funded_by geekcode gender_text geographic_area given_name
+  givenname has_additional_name has_agent has_calendar_busy has_calendar_link has_calendar_request has_category
+  has_contact has_country_name has_credential has_department has_email has_employee has_family_name has_fn has_gender
   has_geo has_given_name has_honorific_prefix has_honorific_suffix has_instant_message has_key has_locality has_logo
-  has_member has_member_program has_membership has_name has_nickname has_occupation has_organisational_unit
+  has_member has_member_program has_membership has_name has_nickname has_note has_occupation has_organisational_unit
   has_organization has_organization_name has_organization_unit has_organizational_unit has_page has_photo has_plan
-  has_pos has_post has_postal_code has_primary_site has_purpose has_registered_site has_related
-  has_relation_with_data_subject has_relationship has_representative has_role has_site has_sound has_store
-  has_street_address has_sub_organization has_subsidiary has_telephone has_title has_uid has_url head_of held_by holds
-  holds_account home_location homepage honorific_prefix honorific_suffix icq_chat_id identifier img interest
+  has_pos has_post has_postal_code has_primary_site has_region has_registered_site has_related
+  has_relation_with_data_subject has_relationship has_representative has_resource_value has_role has_site has_sound
+  has_store has_street_address has_sub_organization has_subsidiary has_telephone has_title has_uid head_of held_by
+  holds holds_account home_location homepage honorific_prefix honorific_suffix icq_chat_id identifier img interest
   is_authority_for is_organisational_unit_of is_primary_topic_of is_store_on is_subsidiary_of iso6523_code jabber_id
-  job_title knows knows_about knows_language last_name legal_address legal_name legal_representative lei_code
-  life_event link_relationship linked_to locality location made maker makes_offer masthead mbox mbox_sha1sum
-  member_during member_of membership_class mission_coverage_priorities_policy msn_chat_id music_group_member
-  myers_briggs naics named_position nationality net_worth nick nickname no_bylines_policy nonprofit_status
-  number_of_employees numbered_position occupation_location openid organization_name organization_unit
-  original_organization ownership_funding_info owns parent parent_organization parents past_project performer_in phone
-  post_in post_office_box_number primary_topic prodid product_supported pronouns publications publishing_principles
-  qualified_delegation qualified_influence related_to remuneration reports_to required_gender required_max_age
-  required_min_age resulted_from resulting_organization rev role_name role_property school_homepage seeks sibling
-  siblings site_of skype_id sort_string spouse street_address sub_organization sub_organization_of subject
-  suggested_max_age suggested_min_age surname tax_id ticker_symbol tipjar topic_interest
-  transitive_sub_organization_of tz unit_of unnamed_sources_policy vat_id verification_fact_checking_policy
-  was_generated_by was_influenced_by weblog work_info_homepage work_location workplace_homepage works_for
-  yahoo_chat_id yearly_revenue years_in_operation}.
+  job_title knows knows_about knows_language language_text last_name legal_address legal_name legal_representative
+  lei_code life_event link_relationship linked_to locality location location_text made maker makes_offer masthead mbox
+  mbox_sha1sum member_during member_of membership_class membership_member mission_coverage_priorities_policy
+  msn_chat_id music_group_member myers_briggs naics named_position nationality net_worth nick nickname
+  no_bylines_policy nonprofit_status number_of_employees numbered_position occupation_location openid
+  organization_name organization_purpose organization_unit original_organization ownership_funding_info owns parent
+  parent_organization parents past_project performer_in phone post_in post_office_box_number primary_topic prodid
+  product_supported pronouns publications publishing_principles qualified_delegation qualified_influence related_to
+  remuneration reports_to required_gender required_max_age required_min_age resulted_from resulting_organization rev
+  role_name role_property role_text school_homepage seeks sibling siblings site_of skype_id sort_string spouse
+  status_text street_address sub_organization sub_organization_of subject suggested_max_age suggested_min_age surname
+  tax_id ticker_symbol tipjar topic_interest transitive_sub_organization_of tz unit_of unnamed_sources_policy
+  url_value vat_id verification_fact_checking_policy was_generated_by was_influenced_by weblog work_info_homepage
+  work_location workplace_homepage works_for yahoo_chat_id yearly_revenue years_in_operation}.
 type value {female male no_gender other_gender unknown_gender}.
 type datatype {any_uri date date_time date_time_stamp g_year integer number string text url}.

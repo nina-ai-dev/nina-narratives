@@ -6,13 +6,14 @@ class(agent). disjoint(agent, information). disjoint(agent, instantaneous_event)
   disjoint(agent, occurrence). disjoint(agent, physical_object). disjoint(agent, place).
   disjoint(agent, temporal_entity). sub_class(agent, thing). sub_union(agent, agent_relation).
   sub_union(agent, organization). sub_union(agent, person).
-class(application). sub_class(application, agent).
+class(application). sub_class(application, agent). sub_class(application, object).
 class(group). disjoint(group, organization). disjoint(group, person). disjoint(group, place). sub_class(group, agent).
+  sub_class(group, object).
 class(organisational_unit). sub_class(organisational_unit, agent).
-class(organization). card(organization, has_url, min_0). disjoint(organization, change_event).
+class(organization). card(organization, url_value, min_0). disjoint(organization, change_event).
   disjoint(organization, document). disjoint(organization, membership). disjoint(organization, person).
-  disjoint(organization, role). disjoint(organization, site). only_data(organization, has_url, any_uri).
-  sub_class(organization, agent). sub_class(organization, legal_entity).
+  disjoint(organization, role). disjoint(organization, site). only_data(organization, url_value, any_uri).
+  sub_class(organization, agent). sub_class(organization, legal_entity). sub_class(organization, object).
 class(academic_scientific_organisation). sub_class(academic_scientific_organisation, organization).
 class(clinic). sub_class(clinic, organization).
 class(company). sub_class(company, organization).
@@ -77,8 +78,8 @@ class(subsidiary_legal_entity). sub_class(subsidiary_legal_entity, organization)
 class(workers_union). sub_class(workers_union, organization).
 class(party_collection). sub_class(party_collection, agent).
 class(person). disjoint(person, organization). disjoint(person, place). disjoint(person, project).
-  sub_class(person, agent).
-class(service_agent). sub_class(service_agent, agent).
+  sub_class(person, agent). sub_class(person, object).
+class(service_agent). sub_class(service_agent, agent). sub_class(service_agent, object).
 class(software_agent). sub_class(software_agent, agent).
 class(audience). sub_class(audience, intangible).
 class(business_audience). sub_class(business_audience, audience).
@@ -119,7 +120,7 @@ class(parent_relation). sub_class(parent_relation, related_type).
 class(sibling_relation). sub_class(sibling_relation, related_type).
 class(spouse_relation). sub_class(spouse_relation, related_type).
 class(sweetheart_relation). sub_class(sweetheart_relation, related_type).
-class(relationship). sub_class(relationship, intangible).
+class(relationship). sub_class(relationship, intangible). sub_class(relationship, object).
 class(role). disjoint(role, change_event). disjoint(role, membership). disjoint(role, site).
   sub_class(role, intangible).
 class(link_role). sub_class(link_role, role).
@@ -148,7 +149,7 @@ property(actionable_feedback_policy). domain_includes(actionable_feedback_policy
   range_includes(actionable_feedback_policy, creative_work).
   sub_property(actionable_feedback_policy, publishing_principles).
 property(additional_name). datatype_property(additional_name). domain_includes(additional_name, person).
-  range_data(additional_name, string). range_data_includes(additional_name, text).
+  range_data_includes(additional_name, string). range_data_includes(additional_name, text).
   sub_property(additional_name, alternate_name).
 property(address_locality). domain_includes(address_locality, address). range_data_includes(address_locality, text).
 property(affiliation). domain_includes(affiliation, person). range_includes(affiliation, organization).
@@ -225,8 +226,8 @@ property(ethics_policy). domain_includes(ethics_policy, news_media_organization)
   domain_includes(ethics_policy, organization). range_data_includes(ethics_policy, url).
   range_includes(ethics_policy, creative_work).
 property(extended_address). domain_includes(extended_address, address). range_data_includes(extended_address, text).
-property(family_name). datatype_property(family_name). domain(family_name, person).
-  domain_includes(family_name, person). range_data(family_name, string). range_data_includes(family_name, text).
+property(family_name). datatype_property(family_name). domain_includes(family_name, person).
+  range_data_includes(family_name, string). range_data_includes(family_name, text).
 property(first_name). datatype_property(first_name). domain(first_name, person).
 property(fn). annotation_property(fn). datatype_property(fn). range_data(fn, string).
 property(focus). object_property(focus).
@@ -239,10 +240,11 @@ property(founding_location). domain_includes(founding_location, organization).
   range_includes(founding_location, place).
 property(funded_by). object_property(funded_by).
 property(geekcode). datatype_property(geekcode). domain(geekcode, person).
+property(gender_text). datatype_property(gender_text). domain_includes(gender_text, agent). functional(gender_text).
 property(geographic_area). domain_includes(geographic_area, audience).
   range_includes(geographic_area, administrative_area).
 property(given_name). datatype_property(given_name). domain_includes(given_name, person).
-  range_data(given_name, string). range_data_includes(given_name, text).
+  range_data_includes(given_name, string). range_data_includes(given_name, text).
 property(givenname). datatype_property(givenname).
 property(has_additional_name). object_property(has_additional_name).
 property(has_calendar_busy). object_property(has_calendar_busy).
@@ -258,9 +260,8 @@ property(has_email). object_property(has_email).
 property(has_employee). domain_includes(has_employee, organization). range_includes(has_employee, person).
 property(has_family_name). object_property(has_family_name).
 property(has_fn). object_property(has_fn).
-property(has_gender). datatype_property(has_gender). domain(has_gender, agent). domain_includes(has_gender, person).
-  domain_includes(has_gender, sports_team). functional(has_gender). object_property(has_gender).
-  range_data_includes(has_gender, text). range_includes(has_gender, gender).
+property(has_gender). domain_includes(has_gender, person). domain_includes(has_gender, sports_team).
+  object_property(has_gender). range_data_includes(has_gender, text). range_includes(has_gender, gender).
 property(has_geo). object_property(has_geo).
 property(has_given_name). object_property(has_given_name).
 property(has_honorific_prefix). object_property(has_honorific_prefix).
@@ -271,13 +272,14 @@ property(has_locality). object_property(has_locality).
 property(has_logo). object_property(has_logo).
 property(has_member_program). domain_includes(has_member_program, organization).
   range_includes(has_member_program, member_program).
-property(has_membership). domain(has_membership, agent). inverse(has_membership, has_member).
+property(has_membership). domain(has_membership, agent). inverse(has_membership, membership_member).
   object_property(has_membership). range(has_membership, membership).
-property(has_name). domain_includes(has_name, agent). object_property(has_name). range(has_name, personal_name).
+property(has_name). object_property(has_name). range_includes(has_name, personal_name).
 property(has_nickname). object_property(has_nickname).
+property(has_note). object_property(has_note).
 property(has_occupation). domain_includes(has_occupation, person). range_includes(has_occupation, occupation).
 property(has_organisational_unit). domain_includes(has_organisational_unit, agent).
-  range_includes(has_organisational_unit, organisational_unit). sub_property(has_organisational_unit, has_entity).
+  range_includes(has_organisational_unit, organisational_unit). sub_property(has_organisational_unit, has_agent).
 property(has_organization). domain(has_organization, membership). functional(has_organization).
   object_property(has_organization). range(has_organization, organization).
 property(has_organization_name). object_property(has_organization_name).
@@ -293,18 +295,18 @@ property(has_post). domain(has_post, organization). object_property(has_post). r
 property(has_postal_code). object_property(has_postal_code).
 property(has_primary_site). domain(has_primary_site, organization). object_property(has_primary_site).
   range(has_primary_site, site). sub_property(has_primary_site, has_site).
-property(has_purpose). domain(has_purpose, organization). range(has_purpose, motivation).
-  range_includes(has_purpose, purpose).
+property(has_region). object_property(has_region).
 property(has_registered_site). domain(has_registered_site, formal_organization). object_property(has_registered_site).
   range(has_registered_site, site). sub_property(has_registered_site, has_primary_site).
 property(has_related). object_property(has_related).
 property(has_relation_with_data_subject). domain_includes(has_relation_with_data_subject, agent).
-  sub_property(has_relation_with_data_subject, has_entity).
+  sub_property(has_relation_with_data_subject, has_agent).
 property(has_relationship). domain(has_relationship, relationship). object_property(has_relationship).
 property(has_representative). domain_includes(has_representative, agent).
-  range_includes(has_representative, representative). sub_property(has_representative, has_entity).
-property(has_role). datatype_property(has_role). domain_union(has_role, membership). domain_union(has_role, post).
-  object_property(has_role). range(has_role, role). range_data(has_role, string).
+  range_includes(has_representative, representative). sub_property(has_representative, has_agent).
+property(has_resource_value). object_property(has_resource_value).
+property(has_role). domain_includes(has_role, membership). domain_includes(has_role, post). object_property(has_role).
+  range_includes(has_role, role).
 property(has_site). domain(has_site, organization). inverse(has_site, site_of). object_property(has_site).
   range(has_site, site).
 property(has_sound). object_property(has_sound).
@@ -314,7 +316,7 @@ property(has_sub_organization). domain(has_sub_organization, organization).
   inverse(has_sub_organization, sub_organization_of). object_property(has_sub_organization).
   range(has_sub_organization, organization).
 property(has_subsidiary). domain_includes(has_subsidiary, organization). range_includes(has_subsidiary, organization).
-  sub_property(has_subsidiary, has_entity).
+  sub_property(has_subsidiary, has_agent).
 property(has_telephone). object_property(has_telephone).
 property(has_title). object_property(has_title).
 property(has_uid). object_property(has_uid).
@@ -329,31 +331,31 @@ property(home_location). domain_includes(home_location, person). range_includes(
 property(homepage). inverse_functional(homepage). object_property(homepage). range(homepage, document).
   sub_property(homepage, has_page). sub_property(homepage, is_primary_topic_of).
 property(honorific_prefix). datatype_property(honorific_prefix). domain_includes(honorific_prefix, person).
-  range_data(honorific_prefix, string). range_data_includes(honorific_prefix, text).
+  range_data_includes(honorific_prefix, string). range_data_includes(honorific_prefix, text).
 property(honorific_suffix). datatype_property(honorific_suffix). domain_includes(honorific_suffix, person).
-  range_data(honorific_suffix, string). range_data_includes(honorific_suffix, text).
+  range_data_includes(honorific_suffix, string). range_data_includes(honorific_suffix, text).
 property(icq_chat_id). datatype_property(icq_chat_id). domain(icq_chat_id, agent). inverse_functional(icq_chat_id).
   sub_property(icq_chat_id, nick).
 property(img). domain(img, person). object_property(img). range(img, image). sub_property(img, depiction).
 property(interest). domain(interest, agent). object_property(interest). range(interest, document).
 property(is_authority_for). domain_includes(is_authority_for, authority).
 property(is_organisational_unit_of). domain_includes(is_organisational_unit_of, organisational_unit).
-  range_includes(is_organisational_unit_of, agent). sub_property(is_organisational_unit_of, has_entity).
+  range_includes(is_organisational_unit_of, agent). sub_property(is_organisational_unit_of, has_agent).
 property(is_primary_topic_of). inverse(is_primary_topic_of, primary_topic). inverse_functional(is_primary_topic_of).
   range(is_primary_topic_of, document). sub_property(is_primary_topic_of, has_page).
 property(is_store_on). domain_includes(is_store_on, online_store). range_includes(is_store_on, online_marketplace).
 property(is_subsidiary_of). domain_includes(is_subsidiary_of, organization).
-  range_includes(is_subsidiary_of, organization). sub_property(is_subsidiary_of, has_entity).
+  range_includes(is_subsidiary_of, organization). sub_property(is_subsidiary_of, has_agent).
 property(iso6523_code). domain_includes(iso6523_code, organization). range_data_includes(iso6523_code, text).
 property(jabber_id). datatype_property(jabber_id). domain(jabber_id, agent). inverse_functional(jabber_id).
 property(job_title). domain_includes(job_title, person). range_data_includes(job_title, text).
   range_includes(job_title, defined_term).
-property(knows). domain(knows, person). domain_includes(knows, person). object_property(knows). range(knows, person).
-  range_includes(knows, person).
+property(knows). domain_includes(knows, person). object_property(knows). range_includes(knows, person).
 property(knows_about). domain_includes(knows_about, organization). domain_includes(knows_about, person).
   range_data_includes(knows_about, text). range_data_includes(knows_about, url). range_includes(knows_about, thing).
 property(knows_language). domain_includes(knows_language, organization). domain_includes(knows_language, person).
   range_data_includes(knows_language, text). range_includes(knows_language, language).
+property(language_text). datatype_property(language_text).
 property(last_name). datatype_property(last_name). domain(last_name, person).
 property(legal_address). domain_includes(legal_address, organization). range_includes(legal_address, address).
 property(legal_name). domain_includes(legal_name, organization). range_data_includes(legal_name, text).
@@ -366,6 +368,8 @@ property(link_relationship). domain_includes(link_relationship, link_role).
   range_data_includes(link_relationship, text).
 property(linked_to). domain(linked_to, organization). object_property(linked_to). range(linked_to, organization).
 property(locality). datatype_property(locality). range_data(locality, string).
+property(location_text). datatype_property(location_text). domain(location_text, person).
+  range_data(location_text, string).
 property(made). domain(made, agent). inverse(made, maker). object_property(made).
 property(maker). inverse(maker, made). object_property(maker). range(maker, agent).
 property(makes_offer). domain_includes(makes_offer, organization). domain_includes(makes_offer, person).
@@ -376,11 +380,13 @@ property(mbox). domain(mbox, agent). inverse_functional(mbox). object_property(m
 property(mbox_sha1sum). datatype_property(mbox_sha1sum). domain(mbox_sha1sum, agent).
   inverse_functional(mbox_sha1sum).
 property(member_during). domain(member_during, membership). object_property(member_during).
-property(member_of). domain(member_of, agent). domain_includes(member_of, organization).
+property(member_of). domain_includes(member_of, agent). domain_includes(member_of, organization).
   domain_includes(member_of, person). inverse(member_of, has_member). object_property(member_of).
-  range(member_of, organization). range_includes(member_of, member_program_tier).
-  range_includes(member_of, organization). range_includes(member_of, program_membership).
+  range_includes(member_of, member_program_tier). range_includes(member_of, organization).
+  range_includes(member_of, program_membership).
 property(membership_class). annotation_property(membership_class).
+property(membership_member). domain(membership_member, membership). functional(membership_member).
+  inverse(membership_member, has_membership). object_property(membership_member). range(membership_member, agent).
 property(mission_coverage_priorities_policy).
   domain_includes(mission_coverage_priorities_policy, news_media_organization).
   range_data_includes(mission_coverage_priorities_policy, url).
@@ -413,8 +419,8 @@ property(occupation_location). domain_includes(occupation_location, occupation).
   range_includes(occupation_location, administrative_area).
 property(openid). domain(openid, agent). inverse_functional(openid). object_property(openid). range(openid, document).
   sub_property(openid, is_primary_topic_of).
-property(organization_name). datatype_property(organization_name). object_property(organization_name).
-  range_data(organization_name, string).
+property(organization_name). datatype_property(organization_name). range_data_includes(organization_name, string).
+property(organization_purpose). domain(organization_purpose, organization).
 property(organization_unit). datatype_property(organization_unit). range_data(organization_unit, string).
   sub_property(organization_unit, organization_name).
 property(ownership_funding_info). domain_includes(ownership_funding_info, news_media_organization).
@@ -459,6 +465,7 @@ property(rev). datatype_property(rev). range_data(rev, date_time).
 property(role_name). domain_includes(role_name, role). range_data_includes(role_name, text).
   range_data_includes(role_name, url).
 property(role_property). annotation_property(role_property). domain(role_property, role).
+property(role_text). datatype_property(role_text). range_data(role_text, string).
 property(school_homepage). domain(school_homepage, person). object_property(school_homepage).
   range(school_homepage, document).
 property(seeks). domain_includes(seeks, organization). domain_includes(seeks, person). range_includes(seeks, demand).
@@ -467,15 +474,16 @@ property(siblings). domain_includes(siblings, person). range_includes(siblings, 
 property(skype_id). datatype_property(skype_id). domain(skype_id, agent). sub_property(skype_id, nick).
 property(sort_string). datatype_property(sort_string). range_data(sort_string, string).
 property(spouse). domain_includes(spouse, person). range_includes(spouse, person).
+property(status_text). datatype_property(status_text). domain(status_text, agent).
 property(street_address). datatype_property(street_address). domain_includes(street_address, address).
-  range_data(street_address, string). range_data_includes(street_address, text).
+  range_data_includes(street_address, string). range_data_includes(street_address, text).
 property(sub_organization). domain_includes(sub_organization, organization).
   range_includes(sub_organization, organization).
 property(sub_organization_of). domain(sub_organization_of, organization).
   inverse(sub_organization_of, has_sub_organization). object_property(sub_organization_of).
   range(sub_organization_of, organization). sub_property(sub_organization_of, transitive_sub_organization_of).
 property(subject). domain(subject, relationship). functional(subject). object_property(subject).
-  range_union(subject, link). range_union(subject, thing).
+  range_union(subject, link). range_union(subject, object).
 property(suggested_max_age). domain_includes(suggested_max_age, people_audience).
   range_data_includes(suggested_max_age, number).
 property(suggested_min_age). domain_includes(suggested_min_age, people_audience).

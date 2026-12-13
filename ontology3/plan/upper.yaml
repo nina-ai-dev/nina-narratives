@@ -16,6 +16,8 @@ upper:
   feature_of_interest: {under: thing, aspect: true, says: "aspect: whatever is observed or acted on"}
   measurable: {under: thing, aspect: true, says: "aspect: whatever has a measure (a quantity, a substance)"}
   collection: {under: thing, aspect: true, says: "aspect: whatever has members (a system of devices, a campus, a list)"}
+  entity: {under: thing, aspect: true, says: "aspect: PROV's entity, whatever has a fixed form and is no activity"}
+  object: {under: thing, aspect: true, says: "aspect: Activity Streams' object, whatever a stream speaks of that is no link"}
   influence: {under: thing, aspect: true, says: "aspect: a relation between things told as a thing of its own (PROV's qualified relations)"}
   result: {under: thing, aspect: true, says: "aspect: whatever came out of an observation, an actuation or a sampling"}
   platform: {under: thing, aspect: true, says: "aspect: whatever carries sensors and actuators"}

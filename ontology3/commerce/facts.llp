@@ -269,7 +269,7 @@ property(domiciled_mortgage). domain_includes(domiciled_mortgage, mortgage_loan)
   range_data_includes(domiciled_mortgage, boolean).
 property(dosage_form). domain_includes(dosage_form, drug). range_data_includes(dosage_form, text).
 property(duration_of_warranty). domain_includes(duration_of_warranty, warranty_promise).
-  range_includes(duration_of_warranty, quantitative_value). sub_property(duration_of_warranty, has_duration).
+  range_includes(duration_of_warranty, quantitative_value). sub_property(duration_of_warranty, has_duration_value).
 property(eligible_customer_type). domain_includes(eligible_customer_type, demand).
   domain_includes(eligible_customer_type, offer). range_includes(eligible_customer_type, business_entity_type).
 property(eligible_duration). domain_includes(eligible_duration, demand). domain_includes(eligible_duration, offer).
@@ -329,9 +329,9 @@ property(has_payment_method_type). domain_includes(has_payment_method_type, paym
 property(has_real_estate_agent). domain_includes(has_real_estate_agent, rent_action).
   range_includes(has_real_estate_agent, real_estate_agent). sub_property(has_real_estate_agent, has_participant).
 property(has_service_consumer). domain_includes(has_service_consumer, service).
-  range_includes(has_service_consumer, service_consumer). sub_property(has_service_consumer, has_entity).
+  range_includes(has_service_consumer, service_consumer). sub_property(has_service_consumer, has_agent).
 property(has_service_provider). domain_includes(has_service_provider, service).
-  range_includes(has_service_provider, service_provider). sub_property(has_service_provider, has_entity).
+  range_includes(has_service_provider, service_provider). sub_property(has_service_provider, has_agent).
 property(has_terms_of_service). domain_includes(has_terms_of_service, service).
   range_data_includes(has_terms_of_service, text). range_data_includes(has_terms_of_service, url).
 property(has_variant). domain_includes(has_variant, product_group). range_includes(has_variant, product).
@@ -398,7 +398,7 @@ property(loan_mortgage_mandate_amount). domain_includes(loan_mortgage_mandate_am
 property(loan_repayment_form). domain_includes(loan_repayment_form, loan_or_credit).
   range_includes(loan_repayment_form, repayment_specification).
 property(loan_term). domain_includes(loan_term, loan_or_credit). range_includes(loan_term, quantitative_value).
-  sub_property(loan_term, has_duration).
+  sub_property(loan_term, has_duration_value).
 property(loan_type). domain_includes(loan_type, loan_or_credit). range_data_includes(loan_type, text).
   range_data_includes(loan_type, url).
 property(low_price). domain_includes(low_price, aggregate_offer). range_data_includes(low_price, number).

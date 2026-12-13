@@ -5,7 +5,8 @@ A module declares each of its terms once (class(C). property(P). value(V). datat
 `type class {…}` may stand once in a unit, and the modules are many. This writes the instances:
 
     terms.llp, world.llp                     every module's terms, and all the modules with the logic member
-    <module>/sim/terms.llp, sim/world.llp    the module alone: its own terms and those of others that it names
+    <module>/sim/terms.llp, named.llp,       the module alone: its own terms and those of others that it names, the
+    sim/world.llp                            declarations of those others, and the world that loads them
 
 and it refuses (exit 1, nothing written) when a term is declared twice, in two modules or as two types, when a
 statement names a term nobody declares or puts one where another type is asked, or when a module's `% needs:` is not
@@ -103,13 +104,25 @@ def files(root=O3):
                 for a, t in zip(row, sig.get(rel, [])):
                     if t in TYPES:
                         mine[t].add(a)
+        others = sorted((declared[a][0], a) for t in TYPES for a in mine[t] if declared[a][1] != m)
+        lines, cur = [], ""
+        for t, a in others:
+            x = f"{t}({a})."
+            if cur and len(cur) + 1 + len(x) > WIDTH:
+                lines.append(cur)
+                cur = x
+            else:
+                cur = (cur + " " + x) if cur else x
         out[f"{m}/sim/terms.llp"] = (f"% ontology3/{m} alone: its own terms and those of other modules that it names, by type.\n"
                                      "% DERIVED by tools/terms.py: do not edit.\n"
                                      f"catalog o3_{m}_terms 1.\n" + type_block(mine))
+        out[f"{m}/sim/named.llp"] = (f"% ontology3/{m} alone: the declarations of the other modules' terms that it names (their own modules\n"
+                                     "% make them when all are loaded together). DERIVED by tools/terms.py: do not edit.\n"
+                                     f"catalog o3_{m}_named 1.\n" + "\n".join(lines + ([cur] if cur else [])) + "\n")
         out[f"{m}/sim/world.llp"] = (f"% ontology3/{m} alone, with the logic member. Load it with metisc or metispy.\n"
                                      "% DERIVED by tools/terms.py: do not edit.\n"
                                      f"catalog o3_{m}_sim 1.\nlayers (dyn).\nstages (act).\n"
-                                     f'include "terms.llp".\ninclude "../../logic/logic.llp".\ninclude "../{m}.llp".\ninclude "../facts.llp".\n')
+                                     f'include "terms.llp".\ninclude "../../logic/logic.llp".\ninclude "named.llp".\ninclude "../{m}.llp".\ninclude "../facts.llp".\n')
     return out, problems, declared
 
 

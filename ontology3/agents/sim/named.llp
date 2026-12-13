@@ -1,0 +1,17 @@
+% ontology3/agents alone: the declarations of the other modules' terms that it names (their own modules
+% make them when all are loaded together). DERIVED by tools/terms.py: do not edit.
+catalog o3_agents_named 1.
+class(about_page). class(administrative_area). class(article). class(certification). class(change_event).
+class(contact_point_option). class(country). class(creative_work). class(credential). class(defined_term).
+class(delegation). class(demand). class(document). class(enumeration). class(event). class(image). class(information).
+class(instantaneous_event). class(intangible). class(interaction_counter). class(language). class(legal_entity).
+class(link). class(member_program). class(member_program_tier). class(monetary_amount). class(music_album).
+class(nonprofit_type). class(object). class(occurrence). class(offer). class(physical_object). class(place).
+class(policy). class(price_specification). class(product). class(program_membership). class(quantitative_value).
+class(representative). class(site). class(structured_value). class(temporal_entity). class(thing). datatype(any_uri).
+datatype(date). datatype(date_time). datatype(date_time_stamp). datatype(g_year). datatype(integer). datatype(number).
+datatype(string). datatype(text). datatype(url). property(alternate_name). property(depicts). property(has_agent).
+property(has_member). property(has_page). property(identifier). property(location). property(original_organization).
+property(primary_topic). property(publishing_principles). property(qualified_influence).
+property(resulting_organization). property(site_of). property(url_value). property(was_generated_by).
+property(was_influenced_by).

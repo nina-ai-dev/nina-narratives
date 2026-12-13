@@ -1,0 +1,13 @@
+% ontology3/sensing alone: the declarations of the other modules' terms that it names (their own modules
+% make them when all are loaded together). DERIVED by tools/terms.py: do not edit.
+catalog o3_sensing_named 1.
+class(actuator). class(command). class(command_of_interest). class(device). class(device_kind). class(feature_kind).
+class(information). class(intangible). class(occurrence). class(operation). class(place). class(property_of_interest).
+class(quantitative_value). class(sampler). class(sensor). class(state_of_interest). class(structured_value).
+class(system). class(temporal_entity). class(thing). datatype(date). datatype(date_time). datatype(text).
+datatype(url). property(broader). property(consists_of). property(consumes). property(controls).
+property(has_associated_tag). property(has_input). property(has_output). property(has_property). property(has_result).
+property(has_tag). property(has_value). property(is_hosted_by). property(is_measured_in).
+property(is_property_of_interest_of). property(is_state_of_interest_of). property(is_target_of).
+property(made_actuation). property(made_observation). property(made_sampling). property(narrower). property(observes).
+property(produces). property(stores). value(measurable_tag).

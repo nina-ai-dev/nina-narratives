@@ -43,6 +43,9 @@ foreign:
 # does not keep.
 provenance: [skos_in_scheme, skos_has_top_concept, skos_top_concept_of]
 
+# Statements that say one class is a kind of another: they are the class tree, beside subclass and SKOS's broader.
+kinds_of: [odrl_included_in, qudt_specialization_of]
+
 # A term stated an alias of another is that term: Brick's AHU is its Air_Handling_Unit, its discharge air its supply air.
 aliases: [brick_alias_of]
 
@@ -95,7 +98,58 @@ rename:
   schema_mass: mass_magnitude
   schema_time: time_of_day              # the datatype (hh:mm:ss); time is the quantity kind
   qudt_rule: quantity_rule              # QUDT's rule about quantities; a rule is ODRL's and DPV's
+  # ── properties: one name, several meanings (the check's domain, range and sort flaws showed each) ──
+  org_member: membership_member         # the agent a membership is about; has_member is a group's or an organization's member
+  skos_member: collection_member        # what a collection of concepts holds
+  foaf_status: status_text              # what a person says they are doing; has_status leads to a status
+  odrl_status: constraint_status
+  odrl_function: party_function         # the part a party takes in a rule (assigner, assignee); has_function is a device's
+  oa_has_state: has_resource_state
+  dpv_has_duration: has_duration_bound  # how long processing may last; has_duration leads to a length of time
+  as_duration: has_duration_value       # the length as ISO 8601 text or an amount
+  schema_duration_prop: has_duration_value
+  oa_end: end_position                  # where a selection of text ends, counted in characters; has_end leads to an instant
+  oa_start: start_position
+  oa_prefix: prefix_text                # the text before a selection; has_prefix leads to a unit prefix
+  oa_suffix: suffix_text
+  vcard_role: role_text                 # vCard's plain-text forms beside its has_… forms
+  vcard_language: language_text
+  vcard_note: note_text
+  skos_note: note_text
+  foaf_gender: gender_text
+  rec_gender: gender_text
+  org_location: location_text           # where a person is based, as text; location leads to a place
+  as_media_type: media_type_text        # the MIME type as text; media_type leads to a media type
+  qudt_image: image_url                 # the address of a picture, as data; has_image leads to an image
+  rec_image: image_url
+  rec_logo: logo_url
+  qudt_url: url_value
+  vcard_has_value: has_resource_value   # vCard's value of a property that has parameters; has_value is a reading's value
+  rec_coordinates: coordinates_text     # REC's plain numbers beside Brick's values with a unit
+  rec_gross_area: gross_area_number
+  rec_net_area: net_area_number
+  # (found by reading the properties whose merged sources stated different domains or ranges: MERGE.md lists them)
+  schema_actor: cast_actor              # who plays in a film or a series; the one who does an action is has_agent
+  odrl_consequence: consequence_duty    # the duty that follows an unfulfilled duty; has_consequence is a risk's
+  as_context: in_context                # where an object of a stream stands; has_context leads to a context of processing
+  dpv_has_policy: has_organisational_policy
+  odrl_profile: policy_profile          # the ODRL profile a policy follows
+  saref_has_profile: has_usage_profile
+  oa_has_purpose: has_body_purpose      # why a body of an annotation is there
+  org_purpose: organization_purpose
+  qudt_has_rule: has_quantity_rule
+  oa_has_scope: has_scope_resource      # the page a selection was seen in; has_scope leads to the scope of processing
+  saref_offers: offers_device_service   # a device offers a service on a network; offers leads to an offer for sale
   # ── another name, the same meaning: merge ──
+  as_actor: has_agent                   # who does it: Activity Streams' actor, schema.org's and PROV's agent
+  dpv_has_entity: has_agent             # DPV's entity is an agent
+  dpv_has_name: name
+  brick_has_quantity: has_quantity_kind # Brick's points have a kind of quantity
+  rec_end: end_time
+  rec_start: start_time
+  vcard_region: address_region
+  rec_region_prop: address_region
+  saref_has_version: version
   brick_quantity: quantity_kind         # Brick's Quantity is the class of quantity kinds; QUDT's quantity is one particular quantity
   qudt_quantity_value: quantitative_value
   saref_unit_of_measure: unit
@@ -122,8 +176,6 @@ rename:
   odrl_party: agent
   as_activity: action
   prov_activity: action
-  as_object: thing
-  prov_entity: thing
   brick_entity: thing
   dpv_entity: agent                     # DPV's entity is who can act or be held to account
   dpv_natural_person: person
@@ -159,6 +211,10 @@ values:
 datatypes:
   - {family: schema_data_type, why: "schema.org's data types: datatype(T) says it"}
 
+# Statements left out of the united vocabulary, each for its reason (written in the united names).
+unsay:
+  - {fact: "object_property(organization_name)", why: "vCard states org (things) and organization-name (text) equivalent: a name is text"}
+
 drop:
   qudt_concept: "QUDT's root for its own classes: a bookkeeping term"
   qudt_aspect_class: "QUDT's class of aspects: bookkeeping"
@@ -168,6 +224,8 @@ drop:
   qudt_symmetric_relation: "QUDT's term for a symmetric property: the relation symmetric(P) says it"
   schema_data_type: "schema.org's term for a datatype: the relation datatype(T) says it"
   foaf_label_property: "FOAF's bookkeeping for labels"
+  prov_order: "PROV's bookkeeping: the order of its terms in its own documents"
+  prov_category: "PROV's bookkeeping: which of its documents a term belongs to"
   brick_class: "Brick's root for its own classes: a bookkeeping term, no kind of thing"
   schema_class: "schema.org's term for a class: the relation class(T) says it"
   schema_property: "schema.org's term for a property: the relation property(T) says it"

@@ -67,7 +67,8 @@ class Plan:
         broader = {(s, o) for p, s, o in F["holds"] if p == "skos_broader"} | {(o, s) for p, s, o in F["holds"] if p == "skos_narrower"}
         as_class = {c["family"] for c in self.names["conventions"] if c.get("as_class")}
         made = {i for c, i in F["member"] if c in as_class}
-        included = {(s, o) for p, s, o in F["holds"] if p == "odrl_included_in"}
+        kinds_of = set(self.names.get("kinds_of", []))
+        included = {(s, o) for p, s, o in F["holds"] if p in kinds_of}
         cls = (one("class") | {x for pair in broader for x in pair} | made) - self.props - self.dtypes - gone
         cls = {c for c in cls if not c.startswith(NOT_A_CLASS)}
         # classes of one vocabulary that are datatypes here: a family's members and all below it

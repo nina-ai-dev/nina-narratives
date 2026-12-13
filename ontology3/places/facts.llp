@@ -65,7 +65,7 @@ class(geotransform). sub_class(geotransform, georeference).
 class(ifc_project). sub_class(ifc_project, information).
 class(place). disjoint(place, building_element). disjoint(place, information). disjoint(place, intangible).
   disjoint(place, occurrence). disjoint(place, organization). disjoint(place, physical_object).
-  disjoint(place, temporal_entity). disjoint(place, zone_interface). sub_class(place, thing).
+  disjoint(place, temporal_entity). disjoint(place, zone_interface). sub_class(place, object).
 class(accommodation). sub_class(accommodation, place).
 class(camping_pitch). sub_class(camping_pitch, accommodation).
 class(house). sub_class(house, accommodation).
@@ -332,6 +332,7 @@ property(contains_zone). domain(contains_zone, place). domain_includes(contains_
   transitive(contains_zone).
 property(coordinate_system). asymmetric(coordinate_system). irreflexive(coordinate_system).
   object_property(coordinate_system).
+property(coordinates_text). datatype_property(coordinates_text).
 property(created_by). asymmetric(created_by). irreflexive(created_by). object_property(created_by).
 property(created_time). datatype_property(created_time).
 property(current_level). datatype_property(current_level).
@@ -345,6 +346,7 @@ property(geo). domain_includes(geo, place). range_includes(geo, geo_coordinates)
 property(geo_midpoint). domain_includes(geo_midpoint, geo_circle). range_includes(geo_midpoint, geo_coordinates).
 property(geo_radius). domain_includes(geo_radius, geo_circle). range_data_includes(geo_radius, distance_magnitude).
   range_data_includes(geo_radius, number). range_data_includes(geo_radius, text).
+property(gross_area_number). datatype_property(gross_area_number).
 property(has3_d_model). domain_includes(has3_d_model, building_element). domain_includes(has3_d_model, place).
   object_property(has3_d_model).
 property(has_altitude). datatype_property(has_altitude). domain(has_altitude, place). functional(has_altitude).
@@ -403,8 +405,8 @@ property(ip_address). datatype_property(ip_address).
 property(is_member_of). asymmetric(is_member_of). irreflexive(is_member_of). object_property(is_member_of).
 property(is_plan_for_apartment). domain_includes(is_plan_for_apartment, floor_plan).
   range_includes(is_plan_for_apartment, accommodation).
-property(latitude). datatype_property(latitude). domain(latitude, place). domain_includes(latitude, geo_coordinates).
-  domain_includes(latitude, place). functional(latitude). range_data(latitude, float).
+property(latitude). datatype_property(latitude). domain_includes(latitude, geo_coordinates).
+  domain_includes(latitude, place). functional(latitude). range_data_includes(latitude, float).
   range_data_includes(latitude, number). range_data_includes(latitude, text).
 property(layout_image). domain_includes(layout_image, floor_plan). range_data_includes(layout_image, url).
   range_includes(layout_image, image). sub_property(layout_image, has_image).
@@ -413,9 +415,10 @@ property(leasee). asymmetric(leasee). irreflexive(leasee). object_property(lease
 property(leasor). asymmetric(leasor). irreflexive(leasor). object_property(leasor).
 property(level_number). datatype_property(level_number).
 property(line). domain_includes(line, geo_shape). range_data_includes(line, text).
-property(longitude). datatype_property(longitude). domain(longitude, place).
-  domain_includes(longitude, geo_coordinates). domain_includes(longitude, place). functional(longitude).
-  range_data(longitude, float). range_data_includes(longitude, number). range_data_includes(longitude, text).
+property(logo_url). datatype_property(logo_url).
+property(longitude). datatype_property(longitude). domain_includes(longitude, geo_coordinates).
+  domain_includes(longitude, place). functional(longitude). range_data_includes(longitude, float).
+  range_data_includes(longitude, number). range_data_includes(longitude, text).
 property(mac_address). datatype_property(mac_address).
 property(maintenance_interval). datatype_property(maintenance_interval).
 property(manufactured_by). asymmetric(manufactured_by). irreflexive(manufactured_by).
@@ -424,6 +427,7 @@ property(maps). domain_includes(maps, place). range_data_includes(maps, url).
 property(max_occupancy). datatype_property(max_occupancy).
 property(model_number). datatype_property(model_number).
 property(mounted_on). asymmetric(mounted_on). irreflexive(mounted_on). object_property(mounted_on).
+property(net_area_number). datatype_property(net_area_number).
 property(number_of_accommodation_units). domain_includes(number_of_accommodation_units, apartment_complex).
   domain_includes(number_of_accommodation_units, floor_plan).
   range_includes(number_of_accommodation_units, quantitative_value).

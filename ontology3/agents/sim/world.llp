@@ -5,5 +5,6 @@ layers (dyn).
 stages (act).
 include "terms.llp".
 include "../../logic/logic.llp".
+include "named.llp".
 include "../agents.llp".
 include "../facts.llp".

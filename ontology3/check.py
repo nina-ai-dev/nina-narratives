@@ -10,7 +10,8 @@
   3. the rules read alike: on the fixture, metispy's tabled SLD solver, metisc's grounding and the least model
      (model.py) give every derived relation the same members; every flaw fires there, and a circle is caught
   4. no flaw: in the least model of each module alone and of all together, no flaw relation has a member. Unlike
-     ontology2, nothing is accepted: a flaw fails the check
+     ontology2, nothing is accepted: a flaw fails the check. And the check can see: with one wrong statement added
+     to a real module, its flaw is raised
   5. size
 
     ontology3/check.py            exit 1 on any of the above
@@ -146,7 +147,13 @@ def main():
         print("== 4. no flaw, in each module alone and in all together (the least model)")
         found = collections.defaultdict(set)
         for m in mods + ["all"]:
-            lm = model.load(root, mods if m == "all" else [m])
+            if m == "all":
+                lm = model.load(root, mods)
+            else:   # the module alone: its statements, and the declarations of the others' terms it names
+                facts = model.facts_of(os.path.join(root, m, "facts.llp"))
+                for rel, rows in model.facts_of(os.path.join(root, m, "sim", "named.llp")).items():
+                    facts[rel] |= rows
+                lm = model.Model(model.rules_of(os.path.join(root, "logic", "logic.llp")), facts)
             for n in flaws:
                 for row in lm.rows(n):
                     found[m].add((n, row))
@@ -154,6 +161,27 @@ def main():
             print(f"  {'ok ' if not found[m] else 'BAD'} {m:14} {counts or 'none'}")
             if m == "all":
                 whole = lm
+        # the check can see: one wrong statement added to a real module, and its flaw is raised
+        rules = model.rules_of(os.path.join(root, "logic", "logic.llp"))
+        probe_in = next((m for m in mods if len(model.facts_of(os.path.join(root, m, "facts.llp")).get("disjoint", ())) > 2
+                         and model.facts_of(os.path.join(root, m, "facts.llp")).get("value")), None)
+        if probe_in:
+            base = model.facts_of(os.path.join(root, probe_in, "facts.llp"))
+            for rel, rows in model.facts_of(os.path.join(root, probe_in, "sim", "named.llp")).items():
+                base[rel] |= rows
+            a, b = sorted(base["disjoint"])[0]
+            v = sorted(base["value"])[0][0]
+            q = sorted(base["property"])[0][0]
+            for flaw, rows in (("flaw_unsatisfiable", [("sub_class", (a, b))]),
+                               ("flaw_clash", [("member", (a, v)), ("member", (b, v))]),
+                               ("flaw_domain", [("domain", (q, a)), ("domain", (q, b))])):
+                facts = collections.defaultdict(set, {k: set(r) for k, r in base.items()})
+                for rel, row in rows:
+                    facts[rel].add(row)
+                ok = bool(model.Model(rules, facts).rows(flaw))
+                said = " ".join(f"{rel}({', '.join(row)})." for rel, row in rows)
+                print(f"  {'caught' if ok else 'MISSED'} in {probe_in}, with {said[:90]} added: {flaw}")
+                bad |= not ok
         if "--flaws" in sys.argv:
             for m in mods + ["all"]:
                 for n, row in sorted(found[m]):

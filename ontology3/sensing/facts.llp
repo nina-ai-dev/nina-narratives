@@ -253,9 +253,9 @@ property(is_observed_by). domain_includes(is_observed_by, observable_property). 
 property(is_produced_by). domain(is_produced_by, commodity). inverse(is_produced_by, produces).
   object_property(is_produced_by). range_union(is_produced_by, device). range_union(is_produced_by, device_kind).
   range_union(is_produced_by, feature_kind). range_union(is_produced_by, feature_of_interest).
-property(is_property_of). domain(is_property_of, observable_property). inverse(is_property_of, has_property).
-  object_property(is_property_of). range_union(is_property_of, feature_kind).
-  range_union(is_property_of, feature_of_interest).
+property(is_property_of). domain_includes(is_property_of, observable_property). inverse(is_property_of, has_property).
+  object_property(is_property_of). range_includes(is_property_of, feature_kind).
+  range_includes(is_property_of, feature_of_interest).
 property(is_proxy_for). object_property(is_proxy_for).
 property(is_result_of). domain_includes(is_result_of, result). domain_includes(is_result_of, sample).
   inverse(is_result_of, has_result). object_property(is_result_of). range_includes(is_result_of, actuation).

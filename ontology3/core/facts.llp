@@ -2,9 +2,10 @@
 catalog o3_core_facts 1.
 
 % ── classes, each under its parent ──
-class(thing). disjoint(thing, instantaneous_event).
+class(thing).
 class(asset_collection). sub_class(asset_collection, thing).
-class(collection). disjoint(collection, concept_scheme). sub_class(collection, thing).
+class(entity). disjoint(entity, instantaneous_event). sub_class(entity, thing).
+class(collection). disjoint(collection, concept_scheme). sub_class(collection, entity). sub_class(collection, object).
 class(apartment). sub_class(apartment, accommodation). sub_class(apartment, collection).
 class(automation_collection). sub_class(automation_collection, collection).
 class(campus). sub_class(campus, collection).
@@ -164,6 +165,7 @@ class(speakable_specification). sub_class(speakable_specification, intangible).
 class(statistical_population). sub_class(statistical_population, intangible).
 class(text_direction). sub_class(text_direction, intangible).
 class(virtual_location). sub_class(virtual_location, intangible).
+class(object). sub_class(object, thing).
 class(physical_object). disjoint(physical_object, information). disjoint(physical_object, intangible).
   disjoint(physical_object, occurrence). disjoint(physical_object, temporal_entity).
   sub_class(physical_object, thing).
@@ -183,13 +185,6 @@ property(action_platform). domain_includes(action_platform, entry_point). range_
 property(active_ingredient). domain_includes(active_ingredient, dietary_supplement).
   domain_includes(active_ingredient, drug). domain_includes(active_ingredient, drug_strength).
   domain_includes(active_ingredient, substance). range_data_includes(active_ingredient, text).
-property(actor). domain(actor, action). domain_includes(actor, clip). domain_includes(actor, creative_work_season).
-  domain_includes(actor, episode). domain_includes(actor, event). domain_includes(actor, movie).
-  domain_includes(actor, movie_series). domain_includes(actor, podcast_series). domain_includes(actor, radio_series).
-  domain_includes(actor, tv_series). domain_includes(actor, video). domain_includes(actor, video_game).
-  domain_includes(actor, video_game_series). object_property(actor). range_includes(actor, performing_group).
-  range_includes(actor, person). range_union(actor, link). range_union(actor, thing).
-  sub_property(actor, attributed_to).
 property(additional_property). domain_includes(additional_property, merchant_return_policy).
   domain_includes(additional_property, offer). domain_includes(additional_property, place).
   domain_includes(additional_property, product). domain_includes(additional_property, qualitative_value).
@@ -200,14 +195,15 @@ property(address_country). domain_includes(address_country, address).
   domain_includes(address_country, defined_region). domain_includes(address_country, geo_coordinates).
   domain_includes(address_country, geo_shape). range_data_includes(address_country, text).
   range_includes(address_country, country).
-property(address_region). domain_includes(address_region, address). domain_includes(address_region, defined_region).
+property(address_region). datatype_property(address_region). domain_includes(address_region, address).
+  domain_includes(address_region, defined_region). range_data_includes(address_region, string).
   range_data_includes(address_region, text). range_includes(address_region, administrative_area).
 property(aggregate_element). domain_includes(aggregate_element, item_list). range_includes(aggregate_element, thing).
 property(alignment_type). domain_includes(alignment_type, alignment_object).
   range_data_includes(alignment_type, text).
 property(alt_label). annotation_property(alt_label).
 property(alternate_name). domain_includes(alternate_name, thing). range_data_includes(alternate_name, text).
-property(alternate_of). domain(alternate_of, thing). object_property(alternate_of). range(alternate_of, thing).
+property(alternate_of). domain(alternate_of, entity). object_property(alternate_of). range(alternate_of, entity).
 property(amenity_feature). domain_includes(amenity_feature, accommodation).
   domain_includes(amenity_feature, floor_plan). domain_includes(amenity_feature, lodging_business).
   domain_includes(amenity_feature, place). range_includes(amenity_feature, location_feature_specification).
@@ -233,12 +229,12 @@ property(assesses). domain_includes(assesses, creative_work). domain_includes(as
   domain_includes(assesses, learning_resource). range_data_includes(assesses, text).
   range_includes(assesses, defined_term).
 property(at_location). domain_union(at_location, action). domain_union(at_location, agent).
-  domain_union(at_location, instantaneous_event). domain_union(at_location, thing). object_property(at_location).
+  domain_union(at_location, entity). domain_union(at_location, instantaneous_event). object_property(at_location).
   range(at_location, place).
-property(attachment). domain(attachment, thing). object_property(attachment). range_union(attachment, link).
-  range_union(attachment, thing).
-property(attributed_to). domain_union(attributed_to, link). domain_union(attributed_to, thing).
-  object_property(attributed_to). range_union(attributed_to, link). range_union(attributed_to, thing).
+property(attachment). domain(attachment, object). object_property(attachment). range_union(attachment, link).
+  range_union(attachment, object).
+property(attributed_to). domain_union(attributed_to, link). domain_union(attributed_to, object).
+  object_property(attributed_to). range_union(attributed_to, link). range_union(attributed_to, object).
 property(authenticator). domain_includes(authenticator, media_subscription).
   range_includes(authenticator, organization).
 property(author). domain_includes(author, creative_work). domain_includes(author, rating).
@@ -266,7 +262,7 @@ property(awards). domain_includes(awards, creative_work). domain_includes(awards
 property(base_salary). domain_includes(base_salary, employee_role). domain_includes(base_salary, job_posting).
   range_data_includes(base_salary, number). range_includes(base_salary, monetary_amount).
   range_includes(base_salary, price_specification).
-property(bcc). domain(bcc, thing). object_property(bcc). range_union(bcc, link). range_union(bcc, thing).
+property(bcc). domain(bcc, object). object_property(bcc). range_union(bcc, link). range_union(bcc, object).
 property(benefits). domain_includes(benefits, job_posting). range_data_includes(benefits, text).
 property(best_rating). domain_includes(best_rating, rating). range_data_includes(best_rating, number).
   range_data_includes(best_rating, text).
@@ -295,24 +291,33 @@ property(broader_transitive). inverse(broader_transitive, narrower_transitive). 
 property(broker). domain_includes(broker, invoice). domain_includes(broker, order).
   domain_includes(broker, reservation). domain_includes(broker, service). range_includes(broker, organization).
   range_includes(broker, person).
-property(bto). domain(bto, thing). object_property(bto). range_union(bto, link). range_union(bto, thing).
+property(bto). domain(bto, object). object_property(bto). range_union(bto, link). range_union(bto, object).
 property(call_sign). domain_includes(call_sign, broadcast_service). domain_includes(call_sign, person).
   domain_includes(call_sign, vehicle). range_data_includes(call_sign, text). sub_property(call_sign, identifier).
 property(carrier). domain_includes(carrier, flight). domain_includes(carrier, parcel_delivery).
   range_includes(carrier, organization).
-property(category). annotation_property(category). datatype_property(category).
-  domain_includes(category, action_access_specification). domain_includes(category, guide).
-  domain_includes(category, invoice). domain_includes(category, offer). domain_includes(category, physical_activity).
-  domain_includes(category, product). domain_includes(category, recommendation_review).
-  domain_includes(category, service). domain_includes(category, special_announcement). range_data(category, string).
+property(cast_actor). domain_includes(cast_actor, clip). domain_includes(cast_actor, creative_work_season).
+  domain_includes(cast_actor, episode). domain_includes(cast_actor, event). domain_includes(cast_actor, movie).
+  domain_includes(cast_actor, movie_series). domain_includes(cast_actor, podcast_series).
+  domain_includes(cast_actor, radio_series). domain_includes(cast_actor, tv_series).
+  domain_includes(cast_actor, video). domain_includes(cast_actor, video_game).
+  domain_includes(cast_actor, video_game_series). range_includes(cast_actor, performing_group).
+  range_includes(cast_actor, person).
+property(category). datatype_property(category). domain_includes(category, action_access_specification).
+  domain_includes(category, guide). domain_includes(category, invoice). domain_includes(category, offer).
+  domain_includes(category, physical_activity). domain_includes(category, product).
+  domain_includes(category, recommendation_review). domain_includes(category, service).
+  domain_includes(category, special_announcement). range_data_includes(category, string).
   range_data_includes(category, text). range_data_includes(category, url). range_includes(category, category_code).
   range_includes(category, physical_activity_category). range_includes(category, thing).
-property(cc). domain(cc, thing). object_property(cc). range_union(cc, link). range_union(cc, thing).
-property(change_note). annotation_property(change_note). sub_property(change_note, has_note).
+property(cc). domain(cc, object). object_property(cc). range_union(cc, link). range_union(cc, object).
+property(change_note). annotation_property(change_note). sub_property(change_note, note_text).
 property(close_match). object_property(close_match). sub_property(close_match, mapping_relation).
   symmetric(close_match).
 property(code_value). domain_includes(code_value, category_code). domain_includes(code_value, medical_code).
   range_data_includes(code_value, text). sub_property(code_value, term_code).
+property(collection_member). annotation_property(collection_member). domain(collection_member, collection).
+  object_property(collection_member). range_union(collection_member, collection).
 property(collection_size). domain_includes(collection_size, collection).
   range_data_includes(collection_size, integer).
 property(composer). domain_includes(composer, event). domain_includes(composer, music_composition).
@@ -322,16 +327,16 @@ property(constraint_property). domain_includes(constraint_property, constraint_n
 property(consumes). domain_union(consumes, device). domain_union(consumes, device_kind).
   domain_union(consumes, feature_kind). domain_union(consumes, feature_of_interest).
   inverse(consumes, is_consumed_by). object_property(consumes). range(consumes, commodity).
-property(content). datatype_property(content). domain(content, thing). range_data_union(content, lang_string).
+property(content). datatype_property(content). domain(content, object). range_data_union(content, lang_string).
   range_data_union(content, string).
 property(content_type). domain_includes(content_type, entry_point). range_data_includes(content_type, text).
 property(contributor). domain_includes(contributor, creative_work). domain_includes(contributor, event).
   range_includes(contributor, organization). range_includes(contributor, person).
-property(controls). asymmetric(controls). domain_union(controls, actuation). domain_union(controls, actuator).
-  domain_union(controls, command). domain_union(controls, command_of_interest). domain_union(controls, device_kind).
-  domain_union(controls, function). domain_union(controls, function_of_interest). inverse(controls, is_controlled_by).
-  irreflexive(controls). object_property(controls). sub_property(controls, targets).
-property(coordinates). datatype_property(coordinates). object_property(coordinates).
+property(controls). asymmetric(controls). domain_includes(controls, actuation). domain_includes(controls, actuator).
+  domain_includes(controls, command). domain_includes(controls, command_of_interest).
+  domain_includes(controls, device_kind). domain_includes(controls, function).
+  domain_includes(controls, function_of_interest). inverse(controls, is_controlled_by). irreflexive(controls).
+  object_property(controls). sub_property(controls, targets).
 property(country_of_origin). domain_includes(country_of_origin, creative_work).
   domain_includes(country_of_origin, movie). domain_includes(country_of_origin, product).
   domain_includes(country_of_origin, tv_episode). domain_includes(country_of_origin, tv_season).
@@ -352,9 +357,10 @@ property(date_posted). domain_includes(date_posted, cdcpmd_record). domain_inclu
   range_data_includes(date_posted, date). range_data_includes(date_posted, date_time).
 property(default_value). domain_includes(default_value, property_value_specification).
   range_data_includes(default_value, text). range_includes(default_value, thing).
-property(definition). annotation_property(definition). sub_property(definition, has_note).
+property(definition). annotation_property(definition). sub_property(definition, note_text).
 property(deprecated_in_version). asymmetric(deprecated_in_version). datatype_property(deprecated_in_version).
-  functional(deprecated_in_version). irreflexive(deprecated_in_version). range_data(deprecated_in_version, string).
+  functional(deprecated_in_version). irreflexive(deprecated_in_version).
+  range_data_includes(deprecated_in_version, string).
 property(description). datatype_property(description). domain_includes(description, interaction_affordance).
   domain_includes(description, thing). domain_includes(description, web_thing).
   range_data_includes(description, text). range_includes(description, text_object).
@@ -371,7 +377,7 @@ property(display_location). domain_includes(display_location, creative_work).
 property(domain_includes). annotation_property(domain_includes).
 property(drug_unit). domain_includes(drug_unit, drug). domain_includes(drug_unit, drug_cost).
   range_data_includes(drug_unit, text).
-property(editorial_note). annotation_property(editorial_note). sub_property(editorial_note, has_note).
+property(editorial_note). annotation_property(editorial_note). sub_property(editorial_note, note_text).
 property(edu_question_type). domain_includes(edu_question_type, question).
   domain_includes(edu_question_type, solve_math_action). range_data_includes(edu_question_type, text).
 property(education_requirements). domain_includes(education_requirements, job_posting).
@@ -410,11 +416,10 @@ property(end_date). datatype_property(end_date). domain_includes(end_date, creat
   domain_includes(end_date, educational_occupational_program). domain_includes(end_date, event).
   domain_includes(end_date, merchant_return_policy_seasonal_override). domain_includes(end_date, role).
   domain_includes(end_date, schedule). range_data_includes(end_date, date). range_data_includes(end_date, date_time).
-property(end_time). datatype_property(end_time). domain(end_time, thing). domain_includes(end_time, action).
+property(end_time). datatype_property(end_time). domain_includes(end_time, action).
   domain_includes(end_time, food_establishment_reservation). domain_includes(end_time, interaction_counter).
-  domain_includes(end_time, media_object). domain_includes(end_time, schedule). functional(end_time).
-  range_data(end_time, date_time). range_data_includes(end_time, date_time).
-  range_data_includes(end_time, time_of_day).
+  domain_includes(end_time, media_object). domain_includes(end_time, object). domain_includes(end_time, schedule).
+  functional(end_time). range_data_includes(end_time, date_time). range_data_includes(end_time, time_of_day).
 property(energy_efficiency_scale_max). domain_includes(energy_efficiency_scale_max, energy_consumption_details).
   range_includes(energy_efficiency_scale_max, eu_energy_efficiency_enumeration).
 property(energy_efficiency_scale_min). domain_includes(energy_efficiency_scale_min, energy_consumption_details).
@@ -427,7 +432,7 @@ property(events). domain_includes(events, organization). domain_includes(events,
   range_includes(events, event).
 property(exact_match). object_property(exact_match). sub_property(exact_match, close_match). symmetric(exact_match).
   transitive(exact_match).
-property(example). annotation_property(example). sub_property(example, has_note).
+property(example). annotation_property(example). sub_property(example, note_text).
 property(exercise_type). domain_includes(exercise_type, exercise_action).
   domain_includes(exercise_type, exercise_plan). range_data_includes(exercise_type, text).
 property(expects_acceptance_of). domain_includes(expects_acceptance_of, action_access_specification).
@@ -443,8 +448,8 @@ property(fax_number). domain_includes(fax_number, contact_point). domain_include
 property(financial_aid_eligible). domain_includes(financial_aid_eligible, course).
   domain_includes(financial_aid_eligible, educational_occupational_program).
   range_data_includes(financial_aid_eligible, text). range_includes(financial_aid_eligible, defined_term).
-property(first). domain(first, collection). functional(first). object_property(first).
-  range_union(first, collection_page). range_union(first, link).
+property(first). domain_includes(first, collection). functional(first). object_property(first).
+  range_includes(first, collection_page). range_includes(first, link).
 property(floor_level). domain_includes(floor_level, accommodation). domain_includes(floor_level, local_business).
   domain_includes(floor_level, residence). range_data_includes(floor_level, text).
 property(fuel_type). domain_includes(fuel_type, engine_specification). domain_includes(fuel_type, vehicle).
@@ -461,10 +466,10 @@ property(funder). domain_includes(funder, creative_work). domain_includes(funder
 property(funding). domain_includes(funding, bio_chem_entity). domain_includes(funding, creative_work).
   domain_includes(funding, event). domain_includes(funding, medical_entity). domain_includes(funding, organization).
   domain_includes(funding, person). domain_includes(funding, product). range_includes(funding, grant).
-property(generated_at_time). datatype_property(generated_at_time). domain(generated_at_time, thing).
+property(generated_at_time). datatype_property(generated_at_time). domain(generated_at_time, entity).
   range_data(generated_at_time, date_time).
-property(generator). domain(generator, thing). object_property(generator). range_union(generator, link).
-  range_union(generator, thing).
+property(generator). domain(generator, object). object_property(generator). range_union(generator, link).
+  range_union(generator, object).
 property(genre). domain_includes(genre, broadcast_channel). domain_includes(genre, creative_work).
   domain_includes(genre, music_group). range_data_includes(genre, text). range_data_includes(genre, url).
   range_includes(genre, defined_term).
@@ -498,19 +503,18 @@ property(grantee). domain_includes(grantee, digital_document_permission). range_
 property(greater). domain_includes(greater, qualitative_value). range_includes(greater, qualitative_value).
 property(greater_or_equal). domain_includes(greater_or_equal, qualitative_value).
   range_includes(greater_or_equal, qualitative_value).
-property(gross_area). datatype_property(gross_area). object_property(gross_area). sub_property(gross_area, has_area).
-property(had_member). domain(had_member, collection). object_property(had_member). range(had_member, thing).
+property(had_member). domain(had_member, collection). object_property(had_member). range(had_member, entity).
   sub_property(had_member, was_influenced_by).
-property(had_primary_source). domain(had_primary_source, thing). object_property(had_primary_source).
-  range(had_primary_source, thing). sub_property(had_primary_source, was_derived_from).
-property(had_role). domain(had_role, influence). domain_union(had_role, association).
-  domain_union(had_role, attribution). domain_union(had_role, instantaneous_event).
+property(had_primary_source). domain(had_primary_source, entity). object_property(had_primary_source).
+  range(had_primary_source, entity). sub_property(had_primary_source, was_derived_from).
+property(had_role). domain_union(had_role, association). domain_union(had_role, attribution).
+  domain_union(had_role, influence). domain_union(had_role, instantaneous_event).
   domain_union(had_role, relationship). object_property(had_role). range(had_role, role).
 property(has_address). asymmetric(has_address). domain_includes(has_address, agent).
   domain_includes(has_address, geo_coordinates). domain_includes(has_address, geo_shape).
   domain_includes(has_address, organization). domain_includes(has_address, person).
   domain_includes(has_address, place). irreflexive(has_address). object_property(has_address).
-  range(has_address, address). range_data_includes(has_address, text). range_includes(has_address, address).
+  range_data_includes(has_address, text). range_includes(has_address, address).
 property(has_aggregate_rating). domain_includes(has_aggregate_rating, brand).
   domain_includes(has_aggregate_rating, creative_work). domain_includes(has_aggregate_rating, event).
   domain_includes(has_aggregate_rating, offer). domain_includes(has_aggregate_rating, organization).
@@ -518,11 +522,11 @@ property(has_aggregate_rating). domain_includes(has_aggregate_rating, brand).
   domain_includes(has_aggregate_rating, service). range_includes(has_aggregate_rating, aggregate_rating).
 property(has_application). domain_includes(has_application, entry_point).
   range_includes(has_application, software_application).
-property(has_audience). domain(has_audience, thing). domain_includes(has_audience, creative_work).
-  domain_includes(has_audience, event). domain_includes(has_audience, lodging_business).
+property(has_audience). domain_includes(has_audience, creative_work). domain_includes(has_audience, event).
+  domain_includes(has_audience, lodging_business). domain_includes(has_audience, object).
   domain_includes(has_audience, play_action). domain_includes(has_audience, product).
   domain_includes(has_audience, service). object_property(has_audience). range_includes(has_audience, audience).
-  range_union(has_audience, link). range_union(has_audience, thing).
+  range_includes(has_audience, link). range_includes(has_audience, object).
 property(has_brand). domain_includes(has_brand, organization). domain_includes(has_brand, person).
   domain_includes(has_brand, product). domain_includes(has_brand, service). range_includes(has_brand, brand).
   range_includes(has_brand, organization).
@@ -538,8 +542,6 @@ property(has_comment). domain_includes(has_comment, creative_work). domain_inclu
 property(has_contact_point). domain_includes(has_contact_point, health_insurance_plan).
   domain_includes(has_contact_point, organization). domain_includes(has_contact_point, person).
   object_property(has_contact_point). range_includes(has_contact_point, contact_point).
-property(has_context). domain(has_context, thing). object_property(has_context). range_includes(has_context, context).
-  range_union(has_context, link). range_union(has_context, thing).
 property(has_country). datatype_property(has_country). range_includes(has_country, country).
   sub_property(has_country, has_location).
 property(has_course). domain_includes(has_course, educational_occupational_program).
@@ -551,10 +553,10 @@ property(has_currency). domain_includes(has_currency, dated_money_specification)
   domain_includes(has_currency, exchange_rate_specification). domain_includes(has_currency, loan_or_credit).
   domain_includes(has_currency, monetary_amount). domain_includes(has_currency, monetary_amount_distribution).
   range_data_includes(has_currency, text).
-property(has_day_of_week). domain(has_day_of_week, general_date_time_description).
-  domain_includes(has_day_of_week, educational_occupational_program).
+property(has_day_of_week). domain_includes(has_day_of_week, educational_occupational_program).
+  domain_includes(has_day_of_week, general_date_time_description).
   domain_includes(has_day_of_week, opening_hours_specification). object_property(has_day_of_week).
-  range(has_day_of_week, day_of_week). range_includes(has_day_of_week, day_of_week).
+  range_includes(has_day_of_week, day_of_week).
 property(has_defined_term). domain_includes(has_defined_term, defined_term_set).
   domain_includes(has_defined_term, taxon). range_includes(has_defined_term, defined_term).
 property(has_delivery_method). domain_includes(has_delivery_method, delivery_event).
@@ -567,15 +569,14 @@ property(has_depth). domain_includes(has_depth, offer_shipping_details). domain_
   range_data_includes(has_depth, distance_magnitude). range_includes(has_depth, quantitative_value).
 property(has_dose_schedule). domain_includes(has_dose_schedule, drug).
   domain_includes(has_dose_schedule, therapeutic_procedure). range_includes(has_dose_schedule, dose_schedule).
-property(has_duration). datatype_property(has_duration). domain(has_duration, thing).
-  domain_includes(has_duration, audiobook). domain_includes(has_duration, episode).
-  domain_includes(has_duration, event). domain_includes(has_duration, media_object).
-  domain_includes(has_duration, movie). domain_includes(has_duration, music_recording).
-  domain_includes(has_duration, music_release). domain_includes(has_duration, quantitative_value_distribution).
-  domain_includes(has_duration, schedule). domain_includes(has_duration, service_period). functional(has_duration).
-  object_property(has_duration). range(has_duration, duration). range_data(has_duration, iso_duration).
-  range_data_includes(has_duration, iso_duration). range_includes(has_duration, duration_bound).
-  range_includes(has_duration, quantitative_value). sub_property(has_duration, has_temporal_duration).
+property(has_duration_value). datatype_property(has_duration_value). domain_includes(has_duration_value, audiobook).
+  domain_includes(has_duration_value, episode). domain_includes(has_duration_value, event).
+  domain_includes(has_duration_value, media_object). domain_includes(has_duration_value, movie).
+  domain_includes(has_duration_value, music_recording). domain_includes(has_duration_value, music_release).
+  domain_includes(has_duration_value, object). domain_includes(has_duration_value, quantitative_value_distribution).
+  domain_includes(has_duration_value, schedule). domain_includes(has_duration_value, service_period).
+  functional(has_duration_value). range_data_includes(has_duration_value, iso_duration).
+  range_includes(has_duration_value, quantitative_value).
 property(has_energy_efficiency_category). domain_includes(has_energy_efficiency_category, energy_consumption_details).
   range_includes(has_energy_efficiency_category, energy_efficiency_enumeration).
 property(has_event). domain_includes(has_event, inform_action). domain_includes(has_event, invite_action).
@@ -583,30 +584,29 @@ property(has_event). domain_includes(has_event, inform_action). domain_includes(
   domain_includes(has_event, organization). domain_includes(has_event, place).
   domain_includes(has_event, play_action). range_includes(has_event, event).
 property(has_function). domain_union(has_function, feature_kind). domain_union(has_function, feature_of_interest).
-  domain_union(has_function, policy). domain_union(has_function, rule). inverse(has_function, is_function_of).
-  object_property(has_function). range(has_function, agent). range(has_function, function).
+  inverse(has_function, is_function_of). object_property(has_function). range(has_function, function).
 property(has_game). domain_includes(has_game, game_server). range_includes(has_game, video_game).
 property(has_gs1_digital_link). domain_includes(has_gs1_digital_link, offer).
   domain_includes(has_gs1_digital_link, organization). domain_includes(has_gs1_digital_link, place).
   domain_includes(has_gs1_digital_link, product). range_data_includes(has_gs1_digital_link, url).
   sub_property(has_gs1_digital_link, identifier).
-property(has_height). datatype_property(has_height). domain(has_height, link).
+property(has_height). datatype_property(has_height). domain_includes(has_height, link).
   domain_includes(has_height, media_object). domain_includes(has_height, offer_shipping_details).
   domain_includes(has_height, person). domain_includes(has_height, product).
   domain_includes(has_height, shipping_conditions). domain_includes(has_height, visual_artwork).
-  functional(has_height). range_data(has_height, non_negative_integer). range_data(has_height, string).
-  range_data_includes(has_height, distance_magnitude). range_includes(has_height, quantitative_value).
+  functional(has_height). range_data_includes(has_height, distance_magnitude).
+  range_data_includes(has_height, non_negative_integer). range_data_includes(has_height, string).
+  range_includes(has_height, quantitative_value).
 property(has_identifier). datatype_property(has_identifier).
-property(has_image). datatype_property(has_image). domain(has_image, thing). domain_includes(has_image, thing).
-  functional(has_image). object_property(has_image). range_data(has_image, any_uri).
-  range_data_includes(has_image, url). range_includes(has_image, image). range_union(has_image, image).
-  range_union(has_image, link).
+property(has_image). domain_includes(has_image, object). domain_includes(has_image, thing).
+  object_property(has_image). range_data_includes(has_image, url). range_includes(has_image, image).
+  range_includes(has_image, link).
 property(has_incentive_status). domain_includes(has_incentive_status, financial_incentive).
   range_includes(has_incentive_status, incentive_status).
 property(has_incentive_type). domain_includes(has_incentive_type, financial_incentive).
   range_includes(has_incentive_type, incentive_type).
-property(has_input). domain_union(has_input, command). domain_union(has_input, command_of_interest).
-  domain_union(has_input, operation). domain_union(has_input, procedure_execution). object_property(has_input).
+property(has_input). domain_includes(has_input, command). domain_includes(has_input, command_of_interest).
+  domain_includes(has_input, operation). domain_includes(has_input, procedure_execution). object_property(has_input).
 property(has_jurisdiction). domain_includes(has_jurisdiction, government_service).
   domain_includes(has_jurisdiction, legislation). range_data_includes(has_jurisdiction, text).
   range_includes(has_jurisdiction, administrative_area). range_includes(has_jurisdiction, place).
@@ -615,35 +615,29 @@ property(has_manufacturer). datatype_property(has_manufacturer). domain_union(ha
 property(has_measurement). domain_includes(has_measurement, certification). domain_includes(has_measurement, offer).
   domain_includes(has_measurement, product). domain_includes(has_measurement, size_specification).
   range_includes(has_measurement, quantitative_value).
-property(has_member). annotation_property(has_member). asymmetric(has_member). domain(has_member, collection).
-  domain(has_member, group). domain(has_member, membership). domain(has_member, organization).
-  domain_includes(has_member, organization). domain_includes(has_member, program_membership). functional(has_member).
-  inverse(has_member, has_membership). inverse(has_member, member_of). irreflexive(has_member).
-  object_property(has_member). range(has_member, agent). range_includes(has_member, organization).
-  range_includes(has_member, person). range_union(has_member, collection).
+property(has_member). asymmetric(has_member). domain_includes(has_member, group).
+  domain_includes(has_member, organization). domain_includes(has_member, program_membership).
+  inverse(has_member, member_of). irreflexive(has_member). object_property(has_member).
+  range_includes(has_member, agent). range_includes(has_member, organization). range_includes(has_member, person).
 property(has_merchant_return_policy). domain_includes(has_merchant_return_policy, offer).
   domain_includes(has_merchant_return_policy, organization). domain_includes(has_merchant_return_policy, product).
   range_includes(has_merchant_return_policy, merchant_return_policy).
 property(has_model). datatype_property(has_model). domain_union(has_model, feature_kind).
   domain_union(has_model, feature_of_interest).
-property(has_note). annotation_property(has_note). datatype_property(has_note). object_property(has_note).
-  range_data(has_note, string).
+property(has_object). domain_includes(has_object, action). domain_includes(has_object, relationship).
+  object_property(has_object). range_includes(has_object, link). range_includes(has_object, object).
+  range_includes(has_object, thing).
 property(has_offer_catalog). domain_includes(has_offer_catalog, organization).
   domain_includes(has_offer_catalog, person). domain_includes(has_offer_catalog, service).
   range_includes(has_offer_catalog, offer_catalog).
-property(has_order). annotation_property(has_order). datatype_property(has_order). functional(has_order).
-  range_data(has_order, non_negative_integer).
-property(has_output). domain(has_output, rule). domain_union(has_output, command).
-  domain_union(has_output, command_of_interest). domain_union(has_output, operation). object_property(has_output).
-  range(has_output, thing). sub_property(has_output, relation).
-property(has_permission). domain(has_permission, policy). domain_includes(has_permission, context).
-  object_property(has_permission). range(has_permission, permission). range_includes(has_permission, permission).
-  sub_property(has_permission, has_rule).
+property(has_output). domain_includes(has_output, command). domain_includes(has_output, command_of_interest).
+  domain_includes(has_output, operation). domain_includes(has_output, rule). object_property(has_output).
+  range_includes(has_output, thing). sub_property(has_output, relation).
+property(has_permission). domain_includes(has_permission, context). domain_includes(has_permission, policy).
+  object_property(has_permission). range_includes(has_permission, permission). sub_property(has_permission, has_rule).
 property(has_point). asymmetric(has_point). inverse(has_point, is_point_of). irreflexive(has_point).
   object_property(has_point).
 property(has_policy). domain(has_policy, thing). object_property(has_policy). range(has_policy, policy).
-  range_includes(has_policy, organisational_policy). sub_property(has_policy, has_technical_organisational_measure).
-property(has_prefix). object_property(has_prefix). range(has_prefix, prefix). range_data(has_prefix, string).
 property(has_price_specification). domain_includes(has_price_specification, demand).
   domain_includes(has_price_specification, donate_action). domain_includes(has_price_specification, offer).
   domain_includes(has_price_specification, trade_action).
@@ -651,22 +645,19 @@ property(has_price_specification). domain_includes(has_price_specification, dema
 property(has_product_return_policy). domain_includes(has_product_return_policy, organization).
   domain_includes(has_product_return_policy, product).
   range_includes(has_product_return_policy, product_return_policy).
-property(has_profile). domain(has_profile, policy). domain_union(has_profile, device).
-  domain_union(has_profile, device_kind). inverse(has_profile, is_profile_of). object_property(has_profile).
-  range(has_profile, usage_profile).
-property(has_prohibition). domain(has_prohibition, policy). domain_includes(has_prohibition, context).
-  object_property(has_prohibition). range(has_prohibition, prohibition). range_includes(has_prohibition, prohibition).
+property(has_prohibition). domain_includes(has_prohibition, context). domain_includes(has_prohibition, policy).
+  object_property(has_prohibition). range_includes(has_prohibition, prohibition).
   sub_property(has_prohibition, has_rule).
-property(has_property). domain_union(has_property, feature_kind). domain_union(has_property, feature_of_interest).
-  inverse(has_property, is_property_of). object_property(has_property). range(has_property, observable_property).
+property(has_property). domain_includes(has_property, feature_kind).
+  domain_includes(has_property, feature_of_interest). inverse(has_property, is_property_of).
+  object_property(has_property). range_includes(has_property, observable_property).
 property(has_property_value). domain_union(has_property_value, feature_kind).
   domain_union(has_property_value, feature_of_interest). domain_union(has_property_value, property_of_interest).
   object_property(has_property_value). range(has_property_value, property_value).
 property(has_purchase_type). domain_includes(has_purchase_type, financial_incentive).
   range_includes(has_purchase_type, purchase_type).
-property(has_quantity). annotation_property(has_quantity). asymmetric(has_quantity). functional(has_quantity).
-  irreflexive(has_quantity). object_property(has_quantity). range(has_quantity, quantity).
-  sub_property(has_quantity, has_quantity_kind).
+property(has_quantity_kind). asymmetric(has_quantity_kind). irreflexive(has_quantity_kind).
+  object_property(has_quantity_kind). range_includes(has_quantity_kind, quantity_kind).
 property(has_recipient). domain_includes(has_recipient, authorize_action).
   domain_includes(has_recipient, communicate_action). domain_includes(has_recipient, donate_action).
   domain_includes(has_recipient, give_action). domain_includes(has_recipient, message).
@@ -675,8 +666,7 @@ property(has_recipient). domain_includes(has_recipient, authorize_action).
   domain_includes(has_recipient, tip_action). range_includes(has_recipient, audience).
   range_includes(has_recipient, contact_point). range_includes(has_recipient, organization).
   range_includes(has_recipient, person). range_includes(has_recipient, recipient).
-  sub_property(has_recipient, has_entity). sub_property(has_recipient, has_participant).
-property(has_region). datatype_property(has_region). object_property(has_region). range_data(has_region, string).
+  sub_property(has_recipient, has_agent). sub_property(has_recipient, has_participant).
 property(has_review). domain_includes(has_review, brand). domain_includes(has_review, creative_work).
   domain_includes(has_review, event). domain_includes(has_review, offer). domain_includes(has_review, organization).
   domain_includes(has_review, place). domain_includes(has_review, product). domain_includes(has_review, service).
@@ -684,23 +674,21 @@ property(has_review). domain_includes(has_review, brand). domain_includes(has_re
 property(has_severity). datatype_property(has_severity). range_includes(has_severity, severity).
 property(has_shipping_service). domain_includes(has_shipping_service, offer_shipping_details).
   domain_includes(has_shipping_service, organization). range_includes(has_shipping_service, shipping_service).
-property(has_start). datatype_property(has_start). range_data(has_start, non_negative_integer).
-property(has_state). domain(has_state, resource_selection). domain_union(has_state, feature_kind).
-  domain_union(has_state, feature_of_interest). domain_union(has_state, state_of_interest).
-  inverse(has_state, is_state_of). object_property(has_state). range(has_state, resource_state).
+property(has_state). domain_union(has_state, feature_kind). domain_union(has_state, feature_of_interest).
+  domain_union(has_state, state_of_interest). inverse(has_state, is_state_of). object_property(has_state).
   range(has_state, state).
 property(has_state_value). domain_union(has_state_value, feature_kind).
   domain_union(has_state_value, feature_of_interest). domain_union(has_state_value, state_of_interest).
   object_property(has_state_value). range(has_state_value, state_value).
-property(has_status). datatype_property(has_status). domain(has_status, agent). domain(has_status, constraint).
-  domain_includes(has_status, medical_condition). domain_includes(has_status, medical_procedure).
-  domain_includes(has_status, medical_study). domain_includes(has_status, right_exercise_activity).
-  range_data_includes(has_status, text). range_includes(has_status, event_status_type).
-  range_includes(has_status, medical_study_status). range_includes(has_status, status).
+property(has_status). datatype_property(has_status). domain_includes(has_status, medical_condition).
+  domain_includes(has_status, medical_procedure). domain_includes(has_status, medical_study).
+  domain_includes(has_status, right_exercise_activity). range_data_includes(has_status, text).
+  range_includes(has_status, event_status_type). range_includes(has_status, medical_study_status).
+  range_includes(has_status, status).
 property(has_substance). annotation_property(has_substance). asymmetric(has_substance). irreflexive(has_substance).
   object_property(has_substance).
-property(has_tag). asymmetric(has_tag). domain(has_tag, thing). inverse(has_tag, is_tag_of). irreflexive(has_tag).
-  object_property(has_tag). range_union(has_tag, link). range_union(has_tag, thing).
+property(has_tag). asymmetric(has_tag). domain_includes(has_tag, object). inverse(has_tag, is_tag_of).
+  irreflexive(has_tag). object_property(has_tag). range_includes(has_tag, link). range_includes(has_tag, object).
 property(has_tier_benefit). domain_includes(has_tier_benefit, member_program_tier).
   range_includes(has_tier_benefit, tier_benefit_enumeration).
 property(has_tier_requirement). domain_includes(has_tier_requirement, member_program_tier).
@@ -712,20 +700,18 @@ property(has_time_of_day). domain_includes(has_time_of_day, educational_occupati
   range_data_includes(has_time_of_day, text).
 property(has_timestamp). datatype_property(has_timestamp). domain_union(has_timestamp, procedure_execution).
   domain_union(has_timestamp, usage_profile). range_data(has_timestamp, date_time).
-property(has_url). asymmetric(has_url). datatype_property(has_url). domain(has_url, thing).
-  domain_includes(has_url, thing). irreflexive(has_url). object_property(has_url). range_data(has_url, any_uri).
-  range_data_includes(has_url, url). range_union(has_url, link).
-property(has_value). datatype_property(has_value). object_property(has_value).
-property(has_version). datatype_property(has_version). object_property(has_version). range_data(has_version, string).
+property(has_url). asymmetric(has_url). domain_includes(has_url, object). domain_includes(has_url, thing).
+  irreflexive(has_url). object_property(has_url). range_data_includes(has_url, url). range_includes(has_url, link).
 property(has_weight). datatype_property(has_weight). domain_includes(has_weight, offer_shipping_details).
   domain_includes(has_weight, person). domain_includes(has_weight, product).
   domain_includes(has_weight, shipping_conditions). domain_includes(has_weight, visual_artwork).
   range_data_includes(has_weight, mass_magnitude). range_includes(has_weight, quantitative_value).
-property(has_width). datatype_property(has_width). domain(has_width, link). domain_includes(has_width, media_object).
-  domain_includes(has_width, offer_shipping_details). domain_includes(has_width, product).
-  domain_includes(has_width, shipping_conditions). domain_includes(has_width, visual_artwork). functional(has_width).
-  range_data(has_width, non_negative_integer). range_data(has_width, string).
-  range_data_includes(has_width, distance_magnitude). range_includes(has_width, quantitative_value).
+property(has_width). datatype_property(has_width). domain_includes(has_width, link).
+  domain_includes(has_width, media_object). domain_includes(has_width, offer_shipping_details).
+  domain_includes(has_width, product). domain_includes(has_width, shipping_conditions).
+  domain_includes(has_width, visual_artwork). functional(has_width).
+  range_data_includes(has_width, distance_magnitude). range_data_includes(has_width, non_negative_integer).
+  range_data_includes(has_width, string). range_includes(has_width, quantitative_value).
 property(health_condition). domain_includes(health_condition, medical_study).
   domain_includes(health_condition, patient). domain_includes(health_condition, people_audience).
   range_includes(health_condition, medical_condition).
@@ -755,21 +741,24 @@ property(health_plan_pharmacy_category).
 property(hidden_label). annotation_property(hidden_label).
 property(hiring_organization). domain_includes(hiring_organization, job_posting).
   range_includes(hiring_organization, organization). range_includes(hiring_organization, person).
-property(history_note). annotation_property(history_note). sub_property(history_note, has_note).
+property(history_note). annotation_property(history_note). sub_property(history_note, note_text).
 property(hosting_organization). domain_includes(hosting_organization, member_program).
   domain_includes(hosting_organization, program_membership). range_includes(hosting_organization, organization).
 property(hours_available). domain_includes(hours_available, contact_point).
   domain_includes(hours_available, location_feature_specification). domain_includes(hours_available, service).
   range_includes(hours_available, opening_hours_specification).
 property(http_method). domain_includes(http_method, entry_point). range_data_includes(http_method, text).
-property(icon). domain(icon, thing). object_property(icon). range_union(icon, image). range_union(icon, link).
-property(identifier). datatype_property(identifier). domain(identifier, organization).
+property(icon). domain(icon, object). object_property(icon). range_union(icon, image). range_union(icon, link).
+property(identifier). datatype_property(identifier). domain_includes(identifier, organization).
   domain_includes(identifier, thing). range_data_includes(identifier, text). range_data_includes(identifier, url).
   range_includes(identifier, property_value). sub_property(identifier, notation).
+property(image_url). datatype_property(image_url). functional(image_url). range_data_includes(image_url, any_uri).
 property(in_broadcast_lineup). domain_includes(in_broadcast_lineup, broadcast_channel).
   range_includes(in_broadcast_lineup, cable_or_satellite_service).
 property(in_code_set). domain_includes(in_code_set, category_code). range_data_includes(in_code_set, url).
   range_includes(in_code_set, category_code_set). sub_property(in_code_set, in_defined_term_set).
+property(in_context). domain(in_context, object). object_property(in_context). range_union(in_context, link).
+  range_union(in_context, object).
 property(in_defined_term_set). domain_includes(in_defined_term_set, defined_term).
   range_data_includes(in_defined_term_set, url). range_includes(in_defined_term_set, defined_term_set).
   sub_property(in_defined_term_set, has_is_part_of).
@@ -778,8 +767,8 @@ property(in_language). domain_includes(in_language, broadcast_service).
   domain_includes(in_language, event). domain_includes(in_language, link_role).
   domain_includes(in_language, write_action). range_data_includes(in_language, text).
   range_includes(in_language, language).
-property(in_reply_to). domain(in_reply_to, thing). object_property(in_reply_to). range_union(in_reply_to, link).
-  range_union(in_reply_to, thing).
+property(in_reply_to). domain(in_reply_to, object). object_property(in_reply_to). range_union(in_reply_to, link).
+  range_union(in_reply_to, object).
 property(in_scheme). object_property(in_scheme). range(in_scheme, concept_scheme).
 property(incentive_amount). domain_includes(incentive_amount, financial_incentive).
   range_includes(incentive_amount, loan_or_credit). range_includes(incentive_amount, quantitative_value).
@@ -802,7 +791,7 @@ property(interaction_count).
 property(interaction_statistic). domain_includes(interaction_statistic, creative_work).
   domain_includes(interaction_statistic, organization). domain_includes(interaction_statistic, person).
   range_includes(interaction_statistic, interaction_counter).
-property(invalidated_at_time). datatype_property(invalidated_at_time). domain(invalidated_at_time, thing).
+property(invalidated_at_time). datatype_property(invalidated_at_time). domain(invalidated_at_time, entity).
   range_data(invalidated_at_time, date_time).
 property(inverse_of).
 property(is_accessible_for_free). domain_includes(is_accessible_for_free, creative_work).
@@ -853,8 +842,8 @@ property(job_start_date). domain_includes(job_start_date, job_posting). range_da
 property(keywords). domain_includes(keywords, creative_work). domain_includes(keywords, event).
   domain_includes(keywords, organization). domain_includes(keywords, place). domain_includes(keywords, product).
   range_data_includes(keywords, text). range_data_includes(keywords, url). range_includes(keywords, defined_term).
-property(last). domain(last, collection). functional(last). object_property(last). range_union(last, collection_page).
-  range_union(last, link).
+property(last). domain_includes(last, collection). functional(last). object_property(last).
+  range_includes(last, collection_page). range_includes(last, link).
 property(lease_length). domain_includes(lease_length, accommodation). domain_includes(lease_length, offer).
   domain_includes(lease_length, real_estate_listing). range_data_includes(lease_length, iso_duration).
   range_includes(lease_length, quantitative_value).
@@ -866,12 +855,12 @@ property(lesser_or_equal). domain_includes(lesser_or_equal, qualitative_value).
   range_includes(lesser_or_equal, qualitative_value).
 property(located_in). asymmetric(located_in). inverse(located_in, is_location_of). irreflexive(located_in).
   object_property(located_in).
-property(location). datatype_property(location). domain(location, person). domain(location, thing).
-  domain_includes(location, action). domain_includes(location, event). domain_includes(location, interaction_counter).
-  domain_includes(location, organization). object_property(location). range_data(location, string).
-  range_data_includes(location, text). range_includes(location, address). range_includes(location, place).
-  range_includes(location, virtual_location). range_union(location, link). range_union(location, thing).
-property(logo). datatype_property(logo). domain_includes(logo, brand). domain_includes(logo, certification).
+property(location). domain_includes(location, action). domain_includes(location, event).
+  domain_includes(location, interaction_counter). domain_includes(location, object).
+  domain_includes(location, organization). object_property(location). range_data_includes(location, text).
+  range_includes(location, address). range_includes(location, link). range_includes(location, object).
+  range_includes(location, place). range_includes(location, virtual_location).
+property(logo). domain_includes(logo, brand). domain_includes(logo, certification).
   domain_includes(logo, organization). domain_includes(logo, place). domain_includes(logo, product).
   domain_includes(logo, service). inverse_functional(logo). object_property(logo). range_data_includes(logo, url).
   range_includes(logo, image). sub_property(logo, has_image).
@@ -911,9 +900,8 @@ property(measurement_technique). domain_includes(measurement_technique, catalog)
   domain_includes(measurement_technique, statistical_variable). range_data_includes(measurement_technique, text).
   range_data_includes(measurement_technique, url). range_includes(measurement_technique, defined_term).
   range_includes(measurement_technique, measurement_method_enum).
-property(media_type). datatype_property(media_type). domain(media_type, distribution). domain_union(media_type, link).
-  domain_union(media_type, thing). functional(media_type). object_property(media_type).
-  range_data(media_type, string).
+property(media_type_text). datatype_property(media_type_text). domain_union(media_type_text, link).
+  domain_union(media_type_text, object). functional(media_type_text). range_data(media_type_text, string).
 property(member_list). domain(member_list, ordered_collection). functional(member_list). object_property(member_list).
 property(members). domain_includes(members, organization). domain_includes(members, program_membership).
   range_includes(members, organization). range_includes(members, person).
@@ -934,9 +922,10 @@ property(months_of_experience). domain_includes(months_of_experience, occupation
   range_data_includes(months_of_experience, number).
 property(multiple_values). domain_includes(multiple_values, property_value_specification).
   range_data_includes(multiple_values, boolean).
-property(name). annotation_property(name). datatype_property(name). domain_includes(name, interaction_affordance).
-  domain_includes(name, thing). domain_union(name, link). domain_union(name, thing). range_data_includes(name, text).
-  range_data_union(name, lang_string). range_data_union(name, string).
+property(name). annotation_property(name). datatype_property(name). domain_includes(name, agent).
+  domain_includes(name, interaction_affordance). domain_includes(name, link). domain_includes(name, object).
+  domain_includes(name, thing). range_data_includes(name, lang_string). range_data_includes(name, string).
+  range_data_includes(name, text).
 property(narrow_match). inverse(narrow_match, broad_match). object_property(narrow_match).
   sub_property(narrow_match, mapping_relation). sub_property(narrow_match, narrower).
 property(narrower). inverse(narrower, broader). object_property(narrower).
@@ -946,11 +935,12 @@ property(narrower_transitive). inverse(narrower_transitive, broader_transitive).
 property(negative_notes). domain_includes(negative_notes, product). domain_includes(negative_notes, review).
   range_data_includes(negative_notes, text). range_includes(negative_notes, item_list).
   range_includes(negative_notes, list_item). range_includes(negative_notes, web_content).
-property(net_area). datatype_property(net_area). object_property(net_area). sub_property(net_area, has_area).
 property(next). domain(next, collection_page). functional(next). object_property(next).
   range_union(next, collection_page). range_union(next, link).
 property(non_equal). domain_includes(non_equal, qualitative_value). range_includes(non_equal, qualitative_value).
 property(notation). datatype_property(notation).
+property(note_text). annotation_property(note_text). datatype_property(note_text).
+  range_data_includes(note_text, string).
 property(num_constraints). domain_includes(num_constraints, constraint_node).
   range_data_includes(num_constraints, integer).
 property(number_of_beds). domain_includes(number_of_beds, bed_details). range_data_includes(number_of_beds, number).
@@ -963,13 +953,12 @@ property(number_of_rooms). domain_includes(number_of_rooms, accommodation).
   domain_includes(number_of_rooms, house). domain_includes(number_of_rooms, lodging_business).
   domain_includes(number_of_rooms, single_family_residence). domain_includes(number_of_rooms, suite).
   range_data_includes(number_of_rooms, number). range_includes(number_of_rooms, quantitative_value).
-property(object). domain_includes(object, action). domain_union(object, action). domain_union(object, relationship).
-  object_property(object). range_includes(object, thing). range_union(object, link). range_union(object, thing).
-property(observes). domain_includes(observes, sensor). domain_union(observes, command).
-  domain_union(observes, command_of_interest). domain_union(observes, device_kind). domain_union(observes, function).
-  domain_union(observes, function_of_interest). domain_union(observes, observation). domain_union(observes, sensor).
-  inverse(observes, is_observed_by). object_property(observes). range_includes(observes, observable_property).
-  sub_property(observes, for_property). sub_property(observes, targets).
+property(observes). domain_includes(observes, command). domain_includes(observes, command_of_interest).
+  domain_includes(observes, device_kind). domain_includes(observes, function).
+  domain_includes(observes, function_of_interest). domain_includes(observes, observation).
+  domain_includes(observes, sensor). inverse(observes, is_observed_by). object_property(observes).
+  range_includes(observes, observable_property). sub_property(observes, for_property).
+  sub_property(observes, targets).
 property(occupational_category). domain_includes(occupational_category, educational_occupational_program).
   domain_includes(occupational_category, job_posting). domain_includes(occupational_category, occupation).
   domain_includes(occupational_category, physician). domain_includes(occupational_category, work_based_program).
@@ -979,12 +968,10 @@ property(occupational_credential_awarded). domain_includes(occupational_credenti
   range_data_includes(occupational_credential_awarded, text).
   range_data_includes(occupational_credential_awarded, url).
   range_includes(occupational_credential_awarded, educational_occupational_credential).
-property(offers). domain(offers, device). domain_includes(offers, aggregate_offer).
-  domain_includes(offers, creative_work). domain_includes(offers, educational_occupational_program).
-  domain_includes(offers, event). domain_includes(offers, menu_item). domain_includes(offers, product).
-  domain_includes(offers, service). domain_includes(offers, trip). inverse(offers, is_offered_by).
-  object_property(offers). range(offers, device_service). range_includes(offers, demand).
-  range_includes(offers, offer).
+property(offers). domain_includes(offers, aggregate_offer). domain_includes(offers, creative_work).
+  domain_includes(offers, educational_occupational_program). domain_includes(offers, event).
+  domain_includes(offers, menu_item). domain_includes(offers, product). domain_includes(offers, service).
+  domain_includes(offers, trip). range_includes(offers, demand). range_includes(offers, offer).
 property(offers_prescription_by_mail). domain_includes(offers_prescription_by_mail, health_plan_formulary).
   range_data_includes(offers_prescription_by_mail, boolean).
 property(opening_hours). domain_includes(opening_hours, civic_structure).
@@ -995,7 +982,7 @@ property(ordered_item). domain_includes(ordered_item, order). domain_includes(or
   range_includes(ordered_item, order_item). range_includes(ordered_item, product).
   range_includes(ordered_item, service).
 property(owner). domain_includes(owner, thing). range_includes(owner, organization). range_includes(owner, person).
-property(part_of). domain(part_of, collection_page). domain_union(part_of, agent). domain_union(part_of, thing).
+property(part_of). domain_union(part_of, agent). domain_union(part_of, collection_page). domain_union(part_of, thing).
   functional(part_of). object_property(part_of). range_union(part_of, asset_collection).
   range_union(part_of, collection). range_union(part_of, link). range_union(part_of, party_collection).
 property(pattern). domain_includes(pattern, creative_work). domain_includes(pattern, product).
@@ -1019,13 +1006,14 @@ property(positive_notes). domain_includes(positive_notes, product). domain_inclu
   range_includes(positive_notes, list_item). range_includes(positive_notes, web_content).
 property(postal_code). datatype_property(postal_code). domain_includes(postal_code, address).
   domain_includes(postal_code, defined_region). domain_includes(postal_code, geo_coordinates).
-  domain_includes(postal_code, geo_shape). range_data(postal_code, string). range_data_includes(postal_code, text).
+  domain_includes(postal_code, geo_shape). range_data_includes(postal_code, string).
+  range_data_includes(postal_code, text).
 property(potential_action). domain_includes(potential_action, thing). range_includes(potential_action, action).
 property(pref_label). annotation_property(pref_label).
-property(prev). domain(prev, collection_page). functional(prev). object_property(prev).
-  range_union(prev, collection_page). range_union(prev, link).
-property(preview). domain_union(preview, link). domain_union(preview, thing). object_property(preview).
-  range_union(preview, link). range_union(preview, thing).
+property(prev). domain_includes(prev, collection_page). functional(prev). object_property(prev).
+  range_includes(prev, collection_page). range_includes(prev, link).
+property(preview). domain_union(preview, link). domain_union(preview, object). object_property(preview).
+  range_union(preview, link). range_union(preview, object).
 property(price). domain_includes(price, donate_action). domain_includes(price, offer).
   domain_includes(price, price_specification). domain_includes(price, trade_action).
   range_data_includes(price, number). range_data_includes(price, text).
@@ -1035,10 +1023,10 @@ property(price_currency). domain_includes(price_currency, donate_action). domain
   range_data_includes(price_currency, text).
 property(processing_time). domain_includes(processing_time, service_channel).
   range_data_includes(processing_time, iso_duration).
-property(produces). domain_includes(produces, service). domain_union(produces, device).
-  domain_union(produces, device_kind). domain_union(produces, feature_kind).
-  domain_union(produces, feature_of_interest). inverse(produces, is_produced_by). object_property(produces).
-  range(produces, commodity). range_includes(produces, thing).
+property(produces). domain_includes(produces, device). domain_includes(produces, device_kind).
+  domain_includes(produces, feature_kind). domain_includes(produces, feature_of_interest).
+  domain_includes(produces, service). inverse(produces, is_produced_by). object_property(produces).
+  range_includes(produces, commodity). range_includes(produces, thing).
 property(product_return_days). domain_includes(product_return_days, product_return_policy).
   range_data_includes(product_return_days, integer).
 property(product_return_link). domain_includes(product_return_link, product_return_policy).
@@ -1061,7 +1049,7 @@ property(provides_broadcast_service). domain_includes(provides_broadcast_service
   range_includes(provides_broadcast_service, broadcast_service).
 property(provides_service). domain_includes(provides_service, service_channel).
   range_includes(provides_service, service).
-property(published). datatype_property(published). domain(published, thing). functional(published).
+property(published). datatype_property(published). domain(published, object). functional(published).
   range_data(published, date_time).
 property(publisher). domain_includes(publisher, creative_work). domain_includes(publisher, financial_incentive).
   range_includes(publisher, organization). range_includes(publisher, person).
@@ -1072,25 +1060,25 @@ property(purchase_price_limit). domain_includes(purchase_price_limit, financial_
   range_includes(purchase_price_limit, monetary_amount).
 property(qualifications). domain_includes(qualifications, job_posting). domain_includes(qualifications, occupation).
   range_data_includes(qualifications, text). range_includes(qualifications, credential).
-property(qualified_attribution). domain(qualified_attribution, thing). object_property(qualified_attribution).
+property(qualified_attribution). domain(qualified_attribution, entity). object_property(qualified_attribution).
   range(qualified_attribution, attribution). sub_property(qualified_attribution, qualified_influence).
-property(qualified_derivation). domain(qualified_derivation, thing). object_property(qualified_derivation).
+property(qualified_derivation). domain(qualified_derivation, entity). object_property(qualified_derivation).
   range(qualified_derivation, derivation). sub_property(qualified_derivation, qualified_influence).
 property(qualified_expense). domain_includes(qualified_expense, financial_incentive).
   range_includes(qualified_expense, incentive_qualified_expense_type).
-property(qualified_generation). domain(qualified_generation, thing). object_property(qualified_generation).
+property(qualified_generation). domain(qualified_generation, entity). object_property(qualified_generation).
   range(qualified_generation, generation). sub_property(qualified_generation, qualified_influence).
 property(qualified_influence). domain_union(qualified_influence, action). domain_union(qualified_influence, agent).
-  domain_union(qualified_influence, thing). object_property(qualified_influence).
+  domain_union(qualified_influence, entity). object_property(qualified_influence).
   range(qualified_influence, influence).
-property(qualified_invalidation). domain(qualified_invalidation, thing). object_property(qualified_invalidation).
+property(qualified_invalidation). domain(qualified_invalidation, entity). object_property(qualified_invalidation).
   range(qualified_invalidation, invalidation). sub_property(qualified_invalidation, qualified_influence).
-property(qualified_primary_source). domain(qualified_primary_source, thing).
+property(qualified_primary_source). domain(qualified_primary_source, entity).
   object_property(qualified_primary_source). range(qualified_primary_source, primary_source).
   sub_property(qualified_primary_source, qualified_influence).
-property(qualified_quotation). domain(qualified_quotation, thing). object_property(qualified_quotation).
+property(qualified_quotation). domain(qualified_quotation, entity). object_property(qualified_quotation).
   range(qualified_quotation, quotation_derivation). sub_property(qualified_quotation, qualified_influence).
-property(qualified_revision). domain(qualified_revision, thing). object_property(qualified_revision).
+property(qualified_revision). domain(qualified_revision, entity). object_property(qualified_revision).
   range(qualified_revision, revision). sub_property(qualified_revision, qualified_influence).
 property(range_includes). annotation_property(range_includes).
 property(rating_count). domain_includes(rating_count, aggregate_rating). range_data_includes(rating_count, integer).
@@ -1111,7 +1099,7 @@ property(related_match). object_property(related_match). sub_property(related_ma
   sub_property(related_match, related). symmetric(related_match).
 property(relevant_occupation). domain_includes(relevant_occupation, job_posting).
   range_includes(relevant_occupation, occupation).
-property(replies). domain(replies, thing). object_property(replies). range(replies, collection).
+property(replies). domain(replies, object). object_property(replies). range(replies, collection).
 property(requires_subscription). domain_includes(requires_subscription, action_access_specification).
   domain_includes(requires_subscription, media_object). range_data_includes(requires_subscription, boolean).
   range_includes(requires_subscription, media_subscription).
@@ -1144,7 +1132,7 @@ property(salary_currency). domain_includes(salary_currency, employee_role).
 property(salary_upon_completion). domain_includes(salary_upon_completion, educational_occupational_program).
   range_includes(salary_upon_completion, monetary_amount_distribution).
 property(same_as). domain_includes(same_as, thing). range_data_includes(same_as, url).
-property(scope_note). annotation_property(scope_note). sub_property(scope_note, has_note).
+property(scope_note). annotation_property(scope_note). sub_property(scope_note, note_text).
 property(security_clearance_requirement). domain_includes(security_clearance_requirement, job_posting).
   range_data_includes(security_clearance_requirement, text). range_data_includes(security_clearance_requirement, url).
 property(seller). domain_includes(seller, buy_action). domain_includes(seller, demand).
@@ -1184,13 +1172,14 @@ property(skills). domain_includes(skills, job_posting). domain_includes(skills, 
 property(slogan). domain_includes(slogan, brand). domain_includes(slogan, organization).
   domain_includes(slogan, place). domain_includes(slogan, product). domain_includes(slogan, service).
   range_data_includes(slogan, text).
-property(source). domain_includes(source, instantaneous_event). domain_union(source, asset_collection).
-  domain_union(source, party_collection). range_includes(source, thing).
+property(source). domain_includes(source, asset_collection). domain_includes(source, instantaneous_event).
+  domain_includes(source, party_collection). range_includes(source, thing).
 property(special_commitments). domain_includes(special_commitments, job_posting).
   range_data_includes(special_commitments, text).
-property(specialization_of). annotation_property(specialization_of). domain(specialization_of, thing).
-  object_property(specialization_of). range(specialization_of, quantity_kind). range(specialization_of, thing).
-  sub_property(specialization_of, alternate_of). sub_property(specialization_of, broader).
+property(specialization_of). annotation_property(specialization_of). domain_includes(specialization_of, entity).
+  object_property(specialization_of). range_union(specialization_of, entity).
+  range_union(specialization_of, quantity_kind). sub_property(specialization_of, alternate_of).
+  sub_property(specialization_of, broader).
 property(speech_to_text_markup). range_data_includes(speech_to_text_markup, text).
 property(sponsor). domain_includes(sponsor, creative_work). domain_includes(sponsor, event).
   domain_includes(sponsor, grant). domain_includes(sponsor, medical_study). domain_includes(sponsor, organization).
@@ -1207,10 +1196,10 @@ property(start_index). datatype_property(start_index). domain(start_index, order
   functional(start_index). range_data(start_index, non_negative_integer).
 property(start_offset). domain_includes(start_offset, clip). domain_includes(start_offset, seek_to_action).
   range_data_includes(start_offset, number). range_includes(start_offset, hyper_toc_entry).
-property(start_time). datatype_property(start_time). domain(start_time, thing). domain_includes(start_time, action).
+property(start_time). datatype_property(start_time). domain_includes(start_time, action).
   domain_includes(start_time, food_establishment_reservation). domain_includes(start_time, interaction_counter).
-  domain_includes(start_time, media_object). domain_includes(start_time, schedule). functional(start_time).
-  range_data(start_time, date_time). range_data_includes(start_time, date_time).
+  domain_includes(start_time, media_object). domain_includes(start_time, object).
+  domain_includes(start_time, schedule). functional(start_time). range_data_includes(start_time, date_time).
   range_data_includes(start_time, time_of_day).
 property(stat_type). domain_includes(stat_type, statistical_variable). range_data_includes(stat_type, text).
   range_data_includes(stat_type, url).
@@ -1233,12 +1222,12 @@ property(suggested_gender). domain_includes(suggested_gender, people_audience).
 property(suggested_measurement). domain_includes(suggested_measurement, people_audience).
   domain_includes(suggested_measurement, size_specification).
   range_includes(suggested_measurement, quantitative_value).
-property(summary). datatype_property(summary). domain(summary, thing). range_data_union(summary, lang_string).
+property(summary). datatype_property(summary). domain(summary, object). range_data_union(summary, lang_string).
   range_data_union(summary, string).
 property(superseded_by). domain_includes(superseded_by, enumeration). range_includes(superseded_by, enumeration).
-property(target). domain(target, action). domain_includes(target, action). domain_union(target, policy).
-  domain_union(target, rule). object_property(target). range(target, thing). range_data_includes(target, url).
-  range_includes(target, entry_point). range_union(target, link). range_union(target, thing).
+property(target). domain_includes(target, action). domain_includes(target, policy). domain_includes(target, rule).
+  object_property(target). range_data_includes(target, url). range_includes(target, entry_point).
+  range_includes(target, link). range_includes(target, object). range_includes(target, thing).
   sub_property(target, relation).
 property(target_description). domain_includes(target_description, alignment_object).
   range_data_includes(target_description, text).
@@ -1268,9 +1257,9 @@ property(time_to_complete). domain_includes(time_to_complete, educational_occupa
   range_data_includes(time_to_complete, iso_duration).
 property(timestamp). datatype_property(timestamp).
 property(title). datatype_property(title). domain_includes(title, interaction_affordance).
-  domain_includes(title, job_posting). domain_includes(title, web_thing). range_data(title, string).
+  domain_includes(title, job_posting). domain_includes(title, web_thing). range_data_includes(title, string).
   range_data_includes(title, text).
-property(to). domain(to, thing). object_property(to). range_union(to, link). range_union(to, thing).
+property(to). domain(to, object). object_property(to). range_union(to, link). range_union(to, object).
 property(top_concept_of). inverse(top_concept_of, has_top_concept). object_property(top_concept_of).
   range(top_concept_of, concept_scheme). sub_property(top_concept_of, in_scheme).
 property(total_items). datatype_property(total_items). domain(total_items, collection). functional(total_items).
@@ -1293,7 +1282,7 @@ property(typical_credits_per_term). domain_includes(typical_credits_per_term, ed
   range_data_includes(typical_credits_per_term, integer). range_includes(typical_credits_per_term, structured_value).
 property(uid). domain_union(uid, agent). domain_union(uid, constraint). domain_union(uid, logical_constraint).
   domain_union(uid, policy). domain_union(uid, rule). domain_union(uid, thing).
-property(updated). datatype_property(updated). domain(updated, thing). functional(updated).
+property(updated). datatype_property(updated). domain(updated, object). functional(updated).
   range_data(updated, date_time).
 property(url_template). domain_includes(url_template, entry_point). range_data_includes(url_template, text).
 property(valid_for). domain_includes(valid_for, credential). domain_includes(valid_for, permit).
@@ -1317,7 +1306,7 @@ property(valid_through). domain_includes(valid_through, demand). domain_includes
   domain_includes(valid_through, opening_hours_specification). domain_includes(valid_through, price_specification).
   range_data_includes(valid_through, date). range_data_includes(valid_through, date_time).
 property(valid_until). domain_includes(valid_until, permit). range_data_includes(valid_until, date).
-property(value). datatype_property(value). domain(value, thing). domain_includes(value, monetary_amount).
+property(value). datatype_property(value). domain_includes(value, entity). domain_includes(value, monetary_amount).
   domain_includes(value, property_value). domain_includes(value, quantitative_value).
   range_data_includes(value, boolean). range_data_includes(value, number). range_data_includes(value, text).
   range_includes(value, qualitative_value). range_includes(value, structured_value).
@@ -1340,22 +1329,22 @@ property(value_required). domain_includes(value_required, property_value_specifi
 property(video_format). domain_includes(video_format, broadcast_event).
   domain_includes(video_format, broadcast_service). domain_includes(video_format, screening_event).
   range_data_includes(video_format, text).
-property(was_attributed_to). domain(was_attributed_to, thing). object_property(was_attributed_to).
+property(was_attributed_to). domain(was_attributed_to, entity). object_property(was_attributed_to).
   range(was_attributed_to, agent). sub_property(was_attributed_to, was_influenced_by).
-property(was_derived_from). annotation_property(was_derived_from). domain(was_derived_from, thing).
-  object_property(was_derived_from). range(was_derived_from, thing).
+property(was_derived_from). annotation_property(was_derived_from). domain(was_derived_from, entity).
+  object_property(was_derived_from). range(was_derived_from, entity).
   sub_property(was_derived_from, was_influenced_by).
-property(was_generated_by). domain(was_generated_by, thing). object_property(was_generated_by).
+property(was_generated_by). domain(was_generated_by, entity). object_property(was_generated_by).
   range(was_generated_by, action). sub_property(was_generated_by, was_influenced_by).
 property(was_influenced_by). domain_union(was_influenced_by, action). domain_union(was_influenced_by, agent).
-  domain_union(was_influenced_by, thing). object_property(was_influenced_by). range_union(was_influenced_by, action).
-  range_union(was_influenced_by, agent). range_union(was_influenced_by, thing).
-property(was_invalidated_by). domain(was_invalidated_by, thing). object_property(was_invalidated_by).
+  domain_union(was_influenced_by, entity). object_property(was_influenced_by). range_union(was_influenced_by, action).
+  range_union(was_influenced_by, agent). range_union(was_influenced_by, entity).
+property(was_invalidated_by). domain(was_invalidated_by, entity). object_property(was_invalidated_by).
   range(was_invalidated_by, action). sub_property(was_invalidated_by, was_influenced_by).
-property(was_quoted_from). domain(was_quoted_from, thing). object_property(was_quoted_from).
-  range(was_quoted_from, thing). sub_property(was_quoted_from, was_derived_from).
-property(was_revision_of). annotation_property(was_revision_of). domain(was_revision_of, thing).
-  object_property(was_revision_of). range(was_revision_of, thing). sub_property(was_revision_of, was_derived_from).
+property(was_quoted_from). domain(was_quoted_from, entity). object_property(was_quoted_from).
+  range(was_quoted_from, entity). sub_property(was_quoted_from, was_derived_from).
+property(was_revision_of). annotation_property(was_revision_of). domain(was_revision_of, entity).
+  object_property(was_revision_of). range(was_revision_of, entity). sub_property(was_revision_of, was_derived_from).
 property(work_hours). domain_includes(work_hours, job_posting). range_data_includes(work_hours, text).
 property(worst_rating). domain_includes(worst_rating, rating). range_data_includes(worst_rating, number).
   range_data_includes(worst_rating, text).
@@ -1363,34 +1352,49 @@ property(xpath). domain_includes(xpath, speakable_specification). domain_include
   range_data_includes(xpath, x_path_type).
 
 % ── values ──
-value(action_concepts). holds_kind(has_member, action_concepts, action). member(collection, action_concepts).
-value(actions). holds_kind(has_member, actions, transfer_action). holds_kind(has_member, actions, use_action).
-  member(collection, actions).
-value(actions_common). holds_kind(has_member, actions_common, accept_tracking_action).
-  holds_kind(has_member, actions_common, aggregate_action). holds_kind(has_member, actions_common, annotate_action).
-  holds_kind(has_member, actions_common, anonymize_action). holds_kind(has_member, actions_common, archive_action).
-  holds_kind(has_member, actions_common, attribute_action). holds_kind(has_member, actions_common, compensate_action).
-  holds_kind(has_member, actions_common, concurrent_use_action).
-  holds_kind(has_member, actions_common, delete_action). holds_kind(has_member, actions_common, derive_action).
-  holds_kind(has_member, actions_common, digitize_action). holds_kind(has_member, actions_common, display_action).
-  holds_kind(has_member, actions_common, distribute_action).
-  holds_kind(has_member, actions_common, ensure_exclusivity_action).
-  holds_kind(has_member, actions_common, execute_action). holds_kind(has_member, actions_common, extract_action).
-  holds_kind(has_member, actions_common, give_action). holds_kind(has_member, actions_common, grant_use_action).
-  holds_kind(has_member, actions_common, include_action). holds_kind(has_member, actions_common, index_action).
-  holds_kind(has_member, actions_common, inform_action). holds_kind(has_member, actions_common, install_action).
-  holds_kind(has_member, actions_common, modify_action). holds_kind(has_member, actions_common, move_action).
-  holds_kind(has_member, actions_common, next_policy_action).
-  holds_kind(has_member, actions_common, obtain_consent_action).
-  holds_kind(has_member, actions_common, playback_action). holds_kind(has_member, actions_common, present_action).
-  holds_kind(has_member, actions_common, print_action). holds_kind(has_member, actions_common, read_action).
-  holds_kind(has_member, actions_common, reproduce_action).
-  holds_kind(has_member, actions_common, review_policy_action). holds_kind(has_member, actions_common, sell_action).
-  holds_kind(has_member, actions_common, stream_action). holds_kind(has_member, actions_common, synchronize_action).
-  holds_kind(has_member, actions_common, text_to_speech_action).
-  holds_kind(has_member, actions_common, transform_action). holds_kind(has_member, actions_common, translate_action).
-  holds_kind(has_member, actions_common, uninstall_action). holds_kind(has_member, actions_common, watermark_action).
-  member(collection, actions_common).
+value(action_concepts). holds_kind(collection_member, action_concepts, action). member(collection, action_concepts).
+value(actions). holds_kind(collection_member, actions, transfer_action).
+  holds_kind(collection_member, actions, use_action). member(collection, actions).
+value(actions_common). holds_kind(collection_member, actions_common, accept_tracking_action).
+  holds_kind(collection_member, actions_common, aggregate_action).
+  holds_kind(collection_member, actions_common, annotate_action).
+  holds_kind(collection_member, actions_common, anonymize_action).
+  holds_kind(collection_member, actions_common, archive_action).
+  holds_kind(collection_member, actions_common, attribute_action).
+  holds_kind(collection_member, actions_common, compensate_action).
+  holds_kind(collection_member, actions_common, concurrent_use_action).
+  holds_kind(collection_member, actions_common, delete_action).
+  holds_kind(collection_member, actions_common, derive_action).
+  holds_kind(collection_member, actions_common, digitize_action).
+  holds_kind(collection_member, actions_common, display_action).
+  holds_kind(collection_member, actions_common, distribute_action).
+  holds_kind(collection_member, actions_common, ensure_exclusivity_action).
+  holds_kind(collection_member, actions_common, execute_action).
+  holds_kind(collection_member, actions_common, extract_action).
+  holds_kind(collection_member, actions_common, give_action).
+  holds_kind(collection_member, actions_common, grant_use_action).
+  holds_kind(collection_member, actions_common, include_action).
+  holds_kind(collection_member, actions_common, index_action).
+  holds_kind(collection_member, actions_common, inform_action).
+  holds_kind(collection_member, actions_common, install_action).
+  holds_kind(collection_member, actions_common, modify_action).
+  holds_kind(collection_member, actions_common, move_action).
+  holds_kind(collection_member, actions_common, next_policy_action).
+  holds_kind(collection_member, actions_common, obtain_consent_action).
+  holds_kind(collection_member, actions_common, playback_action).
+  holds_kind(collection_member, actions_common, present_action).
+  holds_kind(collection_member, actions_common, print_action).
+  holds_kind(collection_member, actions_common, read_action).
+  holds_kind(collection_member, actions_common, reproduce_action).
+  holds_kind(collection_member, actions_common, review_policy_action).
+  holds_kind(collection_member, actions_common, sell_action).
+  holds_kind(collection_member, actions_common, stream_action).
+  holds_kind(collection_member, actions_common, synchronize_action).
+  holds_kind(collection_member, actions_common, text_to_speech_action).
+  holds_kind(collection_member, actions_common, transform_action).
+  holds_kind(collection_member, actions_common, translate_action).
+  holds_kind(collection_member, actions_common, uninstall_action).
+  holds_kind(collection_member, actions_common, watermark_action). member(collection, actions_common).
 value(activation_fee). member(price_component_type_enumeration, activation_fee).
 value(active_action_status). member(action_status_type, active_action_status).
 value(aerobic_activity). member(physical_activity_category, aerobic_activity).
@@ -1403,8 +1407,8 @@ value(all_wheel_drive_configuration). member(drive_wheel_configuration_value, al
 value(allergies_health_aspect). member(health_aspect_enumeration, allergies_health_aspect).
 value(anaerobic_activity). member(physical_activity_category, anaerobic_activity).
 value(android_platform). member(digital_platform_enumeration, android_platform).
-value(asset_concepts). holds_kind(has_member, asset_concepts, asset_collection).
-  holds_kind(has_member, asset_concepts, thing). member(collection, asset_concepts).
+value(asset_concepts). holds_kind(collection_member, asset_concepts, asset_collection).
+  holds_kind(collection_member, asset_concepts, thing). member(collection, asset_concepts).
 value(asset_party). member(collection, asset_party).
 value(asset_relations). member(collection, asset_relations).
 value(asset_relations_common). member(collection, asset_relations_common).
@@ -1451,58 +1455,61 @@ value(composite_synthetic_digital_source).
   member(iptc_digital_source_enumeration, composite_synthetic_digital_source).
 value(composite_with_trained_algorithmic_media_digital_source).
   member(iptc_digital_source_enumeration, composite_with_trained_algorithmic_media_digital_source).
-value(conflict_concepts). holds(has_member, conflict_concepts, invalid). holds(has_member, conflict_concepts, perm).
-  holds(has_member, conflict_concepts, prohibit). holds_kind(has_member, conflict_concepts, conflict_term).
-  member(collection, conflict_concepts).
-value(constraint_left_operand_common). holds(has_member, constraint_left_operand_common, absolute_size_operand).
-  holds(has_member, constraint_left_operand_common, count_operand).
-  holds(has_member, constraint_left_operand_common, date_time_operand).
-  holds(has_member, constraint_left_operand_common, delay_period_operand).
-  holds(has_member, constraint_left_operand_common, delivery_channel_operand).
-  holds(has_member, constraint_left_operand_common, elapsed_time_operand).
-  holds(has_member, constraint_left_operand_common, event_operand).
-  holds(has_member, constraint_left_operand_common, file_format_operand).
-  holds(has_member, constraint_left_operand_common, industry_operand).
-  holds(has_member, constraint_left_operand_common, language_operand).
-  holds(has_member, constraint_left_operand_common, media_operand).
-  holds(has_member, constraint_left_operand_common, metered_time_operand).
-  holds(has_member, constraint_left_operand_common, pay_amount_operand).
-  holds(has_member, constraint_left_operand_common, percentage_operand).
-  holds(has_member, constraint_left_operand_common, product_operand).
-  holds(has_member, constraint_left_operand_common, purpose_operand).
-  holds(has_member, constraint_left_operand_common, recipient_operand).
-  holds(has_member, constraint_left_operand_common, relative_size_operand).
-  holds(has_member, constraint_left_operand_common, resolution_operand).
-  holds(has_member, constraint_left_operand_common, system_device_operand).
-  holds(has_member, constraint_left_operand_common, time_interval_operand).
-  holds(has_member, constraint_left_operand_common, unit_of_count_operand).
-  holds(has_member, constraint_left_operand_common, version_operand).
-  holds(has_member, constraint_left_operand_common, virtual_location_operand).
-  holds_kind(has_member, constraint_left_operand_common, absolute_position_operand).
-  holds_kind(has_member, constraint_left_operand_common, absolute_spatial_position_operand).
-  holds_kind(has_member, constraint_left_operand_common, absolute_temporal_position_operand).
-  holds_kind(has_member, constraint_left_operand_common, relative_position_operand).
-  holds_kind(has_member, constraint_left_operand_common, relative_spatial_position_operand).
-  holds_kind(has_member, constraint_left_operand_common, relative_temporal_position_operand).
-  holds_kind(has_member, constraint_left_operand_common, spatial_coordinates_operand).
-  holds_kind(has_member, constraint_left_operand_common, spatial_operand).
+value(conflict_concepts). holds(collection_member, conflict_concepts, invalid).
+  holds(collection_member, conflict_concepts, perm). holds(collection_member, conflict_concepts, prohibit).
+  holds_kind(collection_member, conflict_concepts, conflict_term). member(collection, conflict_concepts).
+value(constraint_left_operand_common).
+  holds(collection_member, constraint_left_operand_common, absolute_size_operand).
+  holds(collection_member, constraint_left_operand_common, count_operand).
+  holds(collection_member, constraint_left_operand_common, date_time_operand).
+  holds(collection_member, constraint_left_operand_common, delay_period_operand).
+  holds(collection_member, constraint_left_operand_common, delivery_channel_operand).
+  holds(collection_member, constraint_left_operand_common, elapsed_time_operand).
+  holds(collection_member, constraint_left_operand_common, event_operand).
+  holds(collection_member, constraint_left_operand_common, file_format_operand).
+  holds(collection_member, constraint_left_operand_common, industry_operand).
+  holds(collection_member, constraint_left_operand_common, language_operand).
+  holds(collection_member, constraint_left_operand_common, media_operand).
+  holds(collection_member, constraint_left_operand_common, metered_time_operand).
+  holds(collection_member, constraint_left_operand_common, pay_amount_operand).
+  holds(collection_member, constraint_left_operand_common, percentage_operand).
+  holds(collection_member, constraint_left_operand_common, product_operand).
+  holds(collection_member, constraint_left_operand_common, purpose_operand).
+  holds(collection_member, constraint_left_operand_common, recipient_operand).
+  holds(collection_member, constraint_left_operand_common, relative_size_operand).
+  holds(collection_member, constraint_left_operand_common, resolution_operand).
+  holds(collection_member, constraint_left_operand_common, system_device_operand).
+  holds(collection_member, constraint_left_operand_common, time_interval_operand).
+  holds(collection_member, constraint_left_operand_common, unit_of_count_operand).
+  holds(collection_member, constraint_left_operand_common, version_operand).
+  holds(collection_member, constraint_left_operand_common, virtual_location_operand).
+  holds_kind(collection_member, constraint_left_operand_common, absolute_position_operand).
+  holds_kind(collection_member, constraint_left_operand_common, absolute_spatial_position_operand).
+  holds_kind(collection_member, constraint_left_operand_common, absolute_temporal_position_operand).
+  holds_kind(collection_member, constraint_left_operand_common, relative_position_operand).
+  holds_kind(collection_member, constraint_left_operand_common, relative_spatial_position_operand).
+  holds_kind(collection_member, constraint_left_operand_common, relative_temporal_position_operand).
+  holds_kind(collection_member, constraint_left_operand_common, spatial_coordinates_operand).
+  holds_kind(collection_member, constraint_left_operand_common, spatial_operand).
   member(collection, constraint_left_operand_common).
 value(constraint_logical_operands). member(collection, constraint_logical_operands).
-value(constraint_relational_operators). holds(has_member, constraint_relational_operators, eq).
-  holds(has_member, constraint_relational_operators, gt). holds(has_member, constraint_relational_operators, gteq).
-  holds(has_member, constraint_relational_operators, has_part).
-  holds(has_member, constraint_relational_operators, is_a).
-  holds(has_member, constraint_relational_operators, is_all_of).
-  holds(has_member, constraint_relational_operators, is_any_of).
-  holds(has_member, constraint_relational_operators, is_none_of).
-  holds(has_member, constraint_relational_operators, is_part_of).
-  holds(has_member, constraint_relational_operators, lt). holds(has_member, constraint_relational_operators, lteq).
-  holds(has_member, constraint_relational_operators, neq). member(collection, constraint_relational_operators).
-value(constraint_right_op_common). holds(has_member, constraint_right_op_common, policy_usage).
+value(constraint_relational_operators). holds(collection_member, constraint_relational_operators, eq).
+  holds(collection_member, constraint_relational_operators, gt).
+  holds(collection_member, constraint_relational_operators, gteq).
+  holds(collection_member, constraint_relational_operators, has_part).
+  holds(collection_member, constraint_relational_operators, is_a).
+  holds(collection_member, constraint_relational_operators, is_all_of).
+  holds(collection_member, constraint_relational_operators, is_any_of).
+  holds(collection_member, constraint_relational_operators, is_none_of).
+  holds(collection_member, constraint_relational_operators, is_part_of).
+  holds(collection_member, constraint_relational_operators, lt).
+  holds(collection_member, constraint_relational_operators, lteq).
+  holds(collection_member, constraint_relational_operators, neq). member(collection, constraint_relational_operators).
+value(constraint_right_op_common). holds(collection_member, constraint_right_op_common, policy_usage).
   member(collection, constraint_right_op_common).
-value(constraints). holds_kind(has_member, constraints, constraint).
-  holds_kind(has_member, constraints, left_operand). holds_kind(has_member, constraints, operator).
-  holds_kind(has_member, constraints, right_operand). member(collection, constraints).
+value(constraints). holds_kind(collection_member, constraints, constraint).
+  holds_kind(collection_member, constraints, left_operand). holds_kind(collection_member, constraints, operator).
+  holds_kind(collection_member, constraints, right_operand). member(collection, constraints).
 value(contagiousness_health_aspect). member(health_aspect_enumeration, contagiousness_health_aspect).
 value(damaged_condition). member(offer_item_condition, damaged_condition).
 value(dangerous_good_consideration). member(adult_oriented_enumeration, dangerous_good_consideration).
@@ -1531,7 +1538,7 @@ value(distance_fee). member(price_component_type_enumeration, distance_fee).
 value(dj_mix_album). member(music_album_production_type, dj_mix_album).
 value(downpayment). member(price_component_type_enumeration, downpayment).
 value(driving_school_vehicle_usage). member(car_usage_type, driving_school_vehicle_usage).
-value(duties). holds_kind(has_member, duties, duty). member(collection, duties).
+value(duties). holds_kind(collection_member, duties, duty). member(collection, duties).
 value(dvd_format). member(music_release_format_type, dvd_format).
 value(e_book). member(book_format_type, e_book).
 value(edited_or_cropped_content). member(media_manipulation_rating_enumeration, edited_or_cropped_content).
@@ -1633,7 +1640,7 @@ value(list_price). member(price_type_enumeration, list_price).
 value(live_album). member(music_album_production_type, live_album).
 value(living_with_health_aspect). member(health_aspect_enumeration, living_with_health_aspect).
 value(locker_delivery). member(delivery_method, locker_delivery).
-value(logical_constraints). holds_kind(has_member, logical_constraints, logical_constraint).
+value(logical_constraints). holds_kind(collection_member, logical_constraints, logical_constraint).
   member(collection, logical_constraints).
 value(ltr_direction). member(text_direction, ltr_direction).
 value(made_to_order). member(item_availability, made_to_order).
@@ -1726,8 +1733,8 @@ value(parcel_service). member(delivery_method, parcel_service).
 value(parental_support). member(government_benefits_type, parental_support).
 value(parking_map). member(map_category_type, parking_map).
 value(partially_in_force). member(legal_force_status, partially_in_force).
-value(party_concepts). holds_kind(has_member, party_concepts, agent).
-  holds_kind(has_member, party_concepts, party_collection). member(collection, party_concepts).
+value(party_concepts). holds_kind(collection_member, party_concepts, agent).
+  holds_kind(collection_member, party_concepts, party_collection). member(collection, party_concepts).
 value(party_roles). member(collection, party_roles).
 value(party_roles_common). member(collection, party_roles_common).
 value(patient_experience_health_aspect). member(health_aspect_enumeration, patient_experience_health_aspect).
@@ -1736,16 +1743,17 @@ value(payment_complete). member(payment_status_type, payment_complete).
 value(payment_declined). member(payment_status_type, payment_declined).
 value(payment_due). member(payment_status_type, payment_due).
 value(payment_past_due). member(payment_status_type, payment_past_due).
-value(permissions). holds_kind(has_member, permissions, permission). member(collection, permissions).
+value(permissions). holds_kind(collection_member, permissions, permission). member(collection, permissions).
 value(phone_carrier_payment). member(payment_method_type, phone_carrier_payment).
-value(policy_concepts). holds_kind(has_member, policy_concepts, policy). member(collection, policy_concepts).
-value(policy_sub_classes). holds_kind(has_member, policy_sub_classes, agreement).
-  holds_kind(has_member, policy_sub_classes, offer_policy). holds_kind(has_member, policy_sub_classes, set).
-  member(collection, policy_sub_classes).
-value(policy_sub_classes_common). holds_kind(has_member, policy_sub_classes_common, assertion).
-  holds_kind(has_member, policy_sub_classes_common, privacy).
-  holds_kind(has_member, policy_sub_classes_common, request).
-  holds_kind(has_member, policy_sub_classes_common, ticket_policy). member(collection, policy_sub_classes_common).
+value(policy_concepts). holds_kind(collection_member, policy_concepts, policy). member(collection, policy_concepts).
+value(policy_sub_classes). holds_kind(collection_member, policy_sub_classes, agreement).
+  holds_kind(collection_member, policy_sub_classes, offer_policy).
+  holds_kind(collection_member, policy_sub_classes, set). member(collection, policy_sub_classes).
+value(policy_sub_classes_common). holds_kind(collection_member, policy_sub_classes_common, assertion).
+  holds_kind(collection_member, policy_sub_classes_common, privacy).
+  holds_kind(collection_member, policy_sub_classes_common, request).
+  holds_kind(collection_member, policy_sub_classes_common, ticket_policy).
+  member(collection, policy_sub_classes_common).
 value(positive_film_digital_source). member(iptc_digital_source_enumeration, positive_film_digital_source).
 value(potential_action_status). member(action_status_type, potential_action_status).
 value(pre_order). member(item_availability, pre_order).
@@ -1765,7 +1773,7 @@ value(product_return_unlimited_window).
 value(product_return_unspecified). holds(superseded_by, product_return_unspecified, merchant_return_unspecified).
   member(product_return_enumeration, product_return_unspecified).
 value(prognosis_health_aspect). member(health_aspect_enumeration, prognosis_health_aspect).
-value(prohibitions). holds_kind(has_member, prohibitions, prohibition). member(collection, prohibitions).
+value(prohibitions). holds_kind(collection_member, prohibitions, prohibition). member(collection, prohibitions).
 value(purchase_type_lease). member(purchase_type, purchase_type_lease).
 value(purchase_type_new_purchase). member(purchase_type, purchase_type_new_purchase).
 value(purchase_type_trade_in). member(purchase_type, purchase_type_trade_in).
@@ -1800,7 +1808,7 @@ value(rsvp_response_maybe). member(rsvp_response_type, rsvp_response_maybe).
 value(rsvp_response_no). member(rsvp_response_type, rsvp_response_no).
 value(rsvp_response_yes). member(rsvp_response_type, rsvp_response_yes).
 value(rtl_direction). member(text_direction, rtl_direction).
-value(rule_concepts). holds_kind(has_member, rule_concepts, rule). member(collection, rule_concepts).
+value(rule_concepts). holds_kind(collection_member, rule_concepts, rule). member(collection, rule_concepts).
 value(safety_health_aspect). member(health_aspect_enumeration, safety_health_aspect).
 value(sale_price). member(price_type_enumeration, sale_price).
 value(satire_or_parody_content). member(media_manipulation_rating_enumeration, satire_or_parody_content).

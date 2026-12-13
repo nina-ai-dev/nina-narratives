@@ -2,15 +2,15 @@
 % DERIVED by tools/terms.py: do not edit.
 catalog o3_rights_terms 1.
 type class {absolute_position_operand absolute_spatial_position_operand absolute_temporal_position_operand
-  acceptable_rule action agent agreement assertion conflict_term consequence constraint deterrence duty intangible
-  left_operand logical_constraint offer_policy operator permission policy privacy prohibition recommendation
+  acceptable_rule action agent agreement assertion conflict_term constraint deterrence duty intangible left_operand
+  logical_constraint offer_policy operator permission policy privacy prohibition recommendation
   relative_position_operand relative_spatial_position_operand relative_temporal_position_operand request right_operand
   rule set spatial_coordinates_operand spatial_operand thing ticket_policy unacceptable_rule unit}.
 type property {and and_sequence assignee assigner attributed_party attributing_party compensated_party
-  compensating_party conflict consented_party consenting_party contracted_party contracting_party data_type failure
-  has_action has_consequence has_constraint has_duty has_function has_left_operand has_operator has_right_operand
-  has_unit informed_party informing_party inherit_from obligation operand or relation remedy right_operand_reference
-  tracked_party tracking_party xone}.
+  compensating_party conflict consented_party consenting_party consequence_duty constraint_status contracted_party
+  contracting_party data_type failure has_action has_constraint has_duty has_left_operand has_operator
+  has_right_operand has_unit informed_party informing_party inherit_from obligation operand or party_function
+  policy_profile relation remedy right_operand_reference tracked_party tracking_party xone}.
 type value {absolute_size_operand count_operand date_time_operand delay_period_operand delivery_channel_operand
   elapsed_time_operand eq event_operand file_format_operand gt gteq has_part industry_operand invalid is_a is_all_of
   is_any_of is_none_of is_part_of language_operand lt lteq media_operand metered_time_operand neq pay_amount_operand

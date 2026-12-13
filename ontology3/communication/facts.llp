@@ -22,13 +22,13 @@ class(invite_action). sub_class(invite_action, communicate_action). sub_class(in
 class(reply_action). sub_class(reply_action, communicate_action).
 class(share_action). sub_class(share_action, communicate_action). sub_class(share_action, disclose_action).
 class(conversation). sub_class(conversation, creative_work).
-class(link). disjoint(link, thing). sub_class(link, information).
+class(link). disjoint(link, object). sub_class(link, information).
 class(mention). sub_class(mention, link).
 class(message). sub_class(message, creative_work).
 class(email_message). sub_class(email_message, message).
 class(motivation). sub_class(motivation, intangible).
-class(note). sub_class(note, information).
-class(profile). sub_class(profile, information).
+class(note). sub_class(note, information). sub_class(note, object).
+class(profile). sub_class(profile, information). sub_class(profile, object).
 class(resource_selection). sub_class(resource_selection, information).
 class(specific_resource). sub_class(specific_resource, resource_selection).
 class(resource_state). sub_class(resource_state, information).
@@ -46,7 +46,7 @@ class(x_path_selector). sub_class(x_path_selector, selector).
 class(style). sub_class(style, information).
 class(css_style). sub_class(css_style, style).
 class(textual_body). sub_class(textual_body, information).
-class(tombstone). sub_class(tombstone, information).
+class(tombstone). sub_class(tombstone, information). sub_class(tombstone, object).
 
 % ── properties ──
 property(accepted_answer). domain_includes(accepted_answer, question). range_includes(accepted_answer, answer).
@@ -73,18 +73,22 @@ property(date_sent). domain_includes(date_sent, message). range_data_includes(da
 property(deleted). datatype_property(deleted). domain(deleted, tombstone). functional(deleted).
   range_data(deleted, date_time).
 property(describes). domain(describes, profile). functional(describes). object_property(describes).
-  range(describes, thing).
+  range(describes, object).
 property(downvote_count). domain_includes(downvote_count, comment). range_data_includes(downvote_count, integer).
+property(end_position). range_data(end_position, non_negative_integer).
 property(exact). range_data(exact, string).
 property(former_type). domain(former_type, tombstone). functional(former_type). object_property(former_type).
-  range(former_type, thing).
+  range(former_type, object).
 property(has_body). domain(has_body, annotation).
+property(has_body_purpose). range(has_body_purpose, motivation).
 property(has_end_selector). domain(has_end_selector, range_selector). range(has_end_selector, selector).
 property(has_question). domain_includes(has_question, ask_action). range_includes(has_question, question).
-  sub_property(has_question, object).
-property(has_scope). domain(has_scope, specific_resource). range_includes(has_scope, scope).
+  sub_property(has_question, has_object).
+property(has_resource_state). domain(has_resource_state, resource_selection).
+  range(has_resource_state, resource_state).
+property(has_scope_resource). domain(has_scope_resource, specific_resource).
 property(has_selector). domain(has_selector, resource_selection). range(has_selector, selector).
-property(has_source). domain(has_source, resource_selection). object_property(has_source).
+property(has_source). domain_includes(has_source, resource_selection). object_property(has_source).
 property(has_start_selector). domain(has_start_selector, range_selector). range(has_start_selector, selector).
 property(has_target). domain(has_target, annotation).
 property(has_text_direction). range(has_text_direction, text_direction).
@@ -97,6 +101,7 @@ property(motivated_by). domain(motivated_by, annotation). range(motivated_by, mo
 property(parent_item). domain_includes(parent_item, answer). domain_includes(parent_item, comment).
   domain_includes(parent_item, question). range_includes(parent_item, comment).
   range_includes(parent_item, creative_work).
+property(prefix_text). range_data(prefix_text, string).
 property(processing_language). range_data(processing_language, string).
 property(refined_by).
 property(rel). datatype_property(rel). domain(rel, link). range_data(rel, string).
@@ -109,9 +114,10 @@ property(rsvp_response). domain_includes(rsvp_response, rsvp_action).
 property(source_date). domain(source_date, time_state). range_data(source_date, date_time).
 property(source_date_end). domain(source_date_end, time_state). range_data(source_date_end, date_time).
 property(source_date_start). domain(source_date_start, time_state). range_data(source_date_start, date_time).
+property(start_position). range_data(start_position, non_negative_integer).
 property(style_class). domain(style_class, specific_resource). range_data(style_class, string).
 property(styled_by). domain(styled_by, annotation). range(styled_by, style).
-property(suffix). range_data(suffix, string).
+property(suffix_text). range_data(suffix_text, string).
 property(suggested_answer). domain_includes(suggested_answer, question). range_includes(suggested_answer, answer).
   range_includes(suggested_answer, item_list).
 property(to_recipient). domain_includes(to_recipient, message). range_includes(to_recipient, audience).

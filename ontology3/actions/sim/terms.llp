@@ -19,7 +19,7 @@ type class {absolute_humidity absolute_humidity_observation acceleration acceler
   disclose_by_transmission_action discover_action dislike_action display_action disseminate_action distance
   distance_observation distribute_action donate_action double_value_observation download_action draw_action
   education_event electric_charge electric_charge_observation electric_current electric_current_observation
-  elevator_trip end endorse_action energy energy_observation ensure_exclusivity_action entertainment_business
+  elevator_trip end endorse_action energy energy_observation ensure_exclusivity_action entertainment_business entity
   entity_influence erase_action error event event_attendance_mode_enumeration event_series event_status_type
   exception_event execute_action exercise_action exercise_plan exhibition_event export_action extract_action festival
   film_action filter_action find_action flag_action follow_action force force_observation format_action frequency
@@ -32,7 +32,7 @@ type class {absolute_humidity absolute_humidity_observation acceleration acceler
   luminance_observation luminous_flux luminous_flux_observation luminous_intensity luminous_intensity_observation
   magnetic_flux magnetic_flux_observation make_available_action marry_action mass mass_flow_rate
   mass_flow_rate_observation mass_observation match_action modify_action money_transfer monitor_action move_action
-  movie music_event next_policy_action observation observation_event observe_action obtain_action
+  movie music_event next_policy_action object observation observation_event observe_action obtain_action
   obtain_consent_action occurrence offer offer_action on_demand_event organise_action organization organize_action
   paint_action perform_action performing_arts_event person photograph_action place plan plan_action play_action
   play_game_action playback_action point_event power power_observation prepend_action present_action pressure
@@ -54,22 +54,22 @@ type class {absolute_humidity absolute_humidity_observation acceleration acceler
   volume volume_flow_rate volume_flow_rate_observation volume_observation vote_action want_action watch_action
   watermark_action wear_action win_action write_action}.
 type property {access_code action_accessibility_requirement action_option action_process action_status any_of aq
-  at_time attendee attendees available_from available_through away_team beneficiary_bank borrower broadcast_of_event
-  candidate changed_by comment_text comment_time competitor component course_mode course_schedule course_workload
-  definition discusses dm door_time editors_definition ended_at_time endorsee entity error_code event_attendance_mode
-  event_schedule event_status exercise_course exercise_related_diet followee free from_location game_availability_type
-  generated had_activity had_generation had_plan had_usage has_activity has_agent has_collection has_constraints
-  has_data has_diet has_distance has_entertainment_business has_error has_exercise_plan has_language has_participant
-  has_participation_offer has_quantity_kind has_result has_sponsorship_offer has_sports_activity_location
-  has_sports_event has_sports_team home_team implies included_in influenced influencer instructor instrument
-  invalidated inverse is_live_broadcast is_result_of lender location loser maximum_physical_attendee_capacity
-  maximum_virtual_attendee_capacity n object one_of opponent option organizer origin original_organization performer
-  performers previous_start_date published_by published_on qualified_association qualified_communication qualified_end
-  qualified_form qualified_influence qualified_start qualified_usage query recorded_in referee
-  remaining_attendee_capacity replacee replacer reply_to_url result_review resulted_from resulting_organization
-  scheduled_time shares_definition_with started_at_time sub_event sub_events super_event superseded_by
-  target_collection to_location todo unqualified_form used was_associated_with was_ended_by was_generated_by
-  was_influenced_by was_informed_by was_invalidated_by was_started_by winner work_featured work_performed
-  work_presented}.
+  at_time attendee attendees attributed_to available_from available_through away_team beneficiary_bank borrower
+  broadcast_of_event candidate changed_by comment_text comment_time competitor component course_mode course_schedule
+  course_workload definition discusses dm door_time editors_definition ended_at_time endorsee error_code
+  event_attendance_mode event_schedule event_status exercise_course exercise_related_diet followee free from_location
+  game_availability_type generated had_activity had_generation had_plan had_usage has_activity has_agent
+  has_collection has_constraints has_data has_diet has_distance has_entertainment_business has_entity has_error
+  has_exercise_plan has_language has_object has_participant has_participation_offer has_quantity_kind has_result
+  has_sponsorship_offer has_sports_activity_location has_sports_event has_sports_team home_team implies included_in
+  influenced influencer instructor instrument invalidated inverse is_live_broadcast is_result_of lender location loser
+  maximum_physical_attendee_capacity maximum_virtual_attendee_capacity n one_of opponent option organizer origin
+  original_organization performer performers previous_start_date published_by published_on qualified_association
+  qualified_communication qualified_end qualified_form qualified_influence qualified_start qualified_usage query
+  recorded_in referee remaining_attendee_capacity replacee replacer reply_to_url result_review resulted_from
+  resulting_organization scheduled_time shares_definition_with started_at_time sub_event sub_events super_event
+  superseded_by target_collection to_location todo unqualified_form used was_associated_with was_ended_by
+  was_generated_by was_influenced_by was_informed_by was_invalidated_by was_started_by winner work_featured
+  work_performed work_presented}.
 type value {}.
 type datatype {boolean date date_time distance_magnitude integer text time_of_day url}.

@@ -24,3 +24,4 @@ transitive(t). holds(t, x, y). holds(t, y, z).
 range(u, g). range_data(u, text).
 domain(v, g). domain(v, h). range(v, g). range(v, h). disjoint(g, h).
 domain(w, h). kind_holds(w, g, k1).
+range(w, g). holds_kind(w, k1, h).

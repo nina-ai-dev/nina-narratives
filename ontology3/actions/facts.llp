@@ -22,7 +22,7 @@ class(start). sub_class(start, entity_influence). sub_class(start, instantaneous
 class(usage). sub_class(usage, entity_influence). sub_class(usage, instantaneous_event).
 class(occurrence). disjoint(occurrence, information). disjoint(occurrence, intangible).
   disjoint(occurrence, temporal_entity). sub_class(occurrence, thing).
-class(action). disjoint(action, thing). sub_class(action, occurrence).
+class(action). disjoint(action, entity). sub_class(action, object). sub_class(action, occurrence).
 class(accept_action). sub_class(accept_action, action). sub_class(accept_action, allocate_action).
 class(tentative_accept_action). sub_class(tentative_accept_action, accept_action).
 class(accept_tracking_action). sub_class(accept_tracking_action, action).
@@ -105,7 +105,7 @@ class(marry_action). sub_class(marry_action, interact_action).
 class(register_action). sub_class(register_action, interact_action).
 class(subscribe_action). sub_class(subscribe_action, interact_action).
 class(un_register_action). sub_class(un_register_action, interact_action).
-class(intransitive_activity_action). card(intransitive_activity_action, object, max_0).
+class(intransitive_activity_action). card(intransitive_activity_action, has_object, max_0).
   sub_class(intransitive_activity_action, action).
 class(arrive_action). sub_class(arrive_action, intransitive_activity_action). sub_class(arrive_action, move_action).
 class(question_action). sub_class(question_action, intransitive_activity_action).
@@ -214,7 +214,7 @@ class(tracking_by_third_party_action). sub_class(tracking_by_third_party_action,
 class(watermark_action). sub_class(watermark_action, use_action).
 class(wear_action). sub_class(wear_action, use_action).
 class(view_action). sub_class(view_action, action). sub_class(view_action, consume_action).
-class(event). sub_class(event, occurrence).
+class(event). sub_class(event, object). sub_class(event, occurrence).
 class(business_event). sub_class(business_event, event).
 class(childrens_event). sub_class(childrens_event, event).
 class(comedy_event). sub_class(comedy_event, event).
@@ -348,21 +348,20 @@ class(user_tweets). kinds_hold(superseded_by, user_tweets, interaction_counter).
 class(visual_arts_event). sub_class(visual_arts_event, event).
 class(instantaneous_event). sub_class(instantaneous_event, occurrence).
 class(error). sub_class(error, instantaneous_event).
-class(plan). sub_class(plan, information).
+class(plan). sub_class(plan, entity). sub_class(plan, information).
 
 % ── properties ──
 property(access_code). domain_includes(access_code, delivery_event). range_data_includes(access_code, text).
 property(action_accessibility_requirement). domain_includes(action_accessibility_requirement, consume_action).
   range_includes(action_accessibility_requirement, action_access_specification).
 property(action_option). domain_includes(action_option, choose_action). range_data_includes(action_option, text).
-  range_includes(action_option, thing). sub_property(action_option, object).
+  range_includes(action_option, thing). sub_property(action_option, has_object).
 property(action_process). domain_includes(action_process, action). range_includes(action_process, how_to).
 property(action_status). domain_includes(action_status, action). range_includes(action_status, action_status_type).
 property(any_of). domain(any_of, question_action). object_property(any_of). range_union(any_of, link).
-  range_union(any_of, thing).
+  range_union(any_of, object).
 property(aq). annotation_property(aq).
-property(at_time). datatype_property(at_time). domain(at_time, instantaneous_event).
-  domain_includes(at_time, instantaneous_event). range_data(at_time, date_time).
+property(at_time). datatype_property(at_time). domain_includes(at_time, instantaneous_event).
   range_data_includes(at_time, date_time).
 property(attendee). domain_includes(attendee, event). range_includes(attendee, organization).
   range_includes(attendee, person).
@@ -381,7 +380,7 @@ property(borrower). domain_includes(borrower, lend_action). range_includes(borro
 property(broadcast_of_event). domain_includes(broadcast_of_event, broadcast_event).
   range_includes(broadcast_of_event, event).
 property(candidate). domain_includes(candidate, vote_action). range_includes(candidate, person).
-  sub_property(candidate, object).
+  sub_property(candidate, has_object).
 property(comment_text). domain_includes(comment_text, user_comments). range_data_includes(comment_text, text).
 property(comment_time). domain_includes(comment_time, user_comments). range_data_includes(comment_time, date).
   range_data_includes(comment_time, date_time).
@@ -403,8 +402,6 @@ property(ended_at_time). datatype_property(ended_at_time). domain(ended_at_time,
   range_data(ended_at_time, date_time).
 property(endorsee). domain_includes(endorsee, endorse_action). range_includes(endorsee, organization).
   range_includes(endorsee, person). sub_property(endorsee, has_participant).
-property(entity). domain(entity, entity_influence). object_property(entity). range(entity, thing).
-  sub_property(entity, influencer).
 property(error_code). domain_includes(error_code, error). range_data_includes(error_code, integer).
   range_data_includes(error_code, text). range_includes(error_code, defined_term).
   range_includes(error_code, status_enumeration).
@@ -417,7 +414,7 @@ property(exercise_course). domain_includes(exercise_course, exercise_action). ra
 property(exercise_related_diet). domain_includes(exercise_related_diet, exercise_action).
   range_includes(exercise_related_diet, diet). sub_property(exercise_related_diet, instrument).
 property(followee). domain_includes(followee, follow_action). range_includes(followee, organization).
-  range_includes(followee, person). sub_property(followee, object).
+  range_includes(followee, person). sub_property(followee, has_object).
 property(free). domain_includes(free, publication_event). range_data_includes(free, boolean).
 property(from_location). domain_includes(from_location, exercise_action). domain_includes(from_location, move_action).
   domain_includes(from_location, transfer_action). range_includes(from_location, place).
@@ -426,7 +423,7 @@ property(game_availability_type). domain_includes(game_availability_type, play_g
   range_data_includes(game_availability_type, text).
   range_includes(game_availability_type, game_availability_enumeration).
 property(generated). domain(generated, action). inverse(generated, was_generated_by). object_property(generated).
-  range(generated, thing). sub_property(generated, influenced).
+  range(generated, entity). sub_property(generated, influenced).
 property(had_activity). domain(had_activity, influence). domain_union(had_activity, delegation).
   domain_union(had_activity, derivation). domain_union(had_activity, end). domain_union(had_activity, start).
   object_property(had_activity). range(had_activity, action).
@@ -436,11 +433,12 @@ property(had_plan). domain(had_plan, association). object_property(had_plan). ra
 property(had_usage). domain(had_usage, derivation). object_property(had_usage). range(had_usage, usage).
 property(has_activity). domain(has_activity, activity_influence). object_property(has_activity).
   range(has_activity, action). sub_property(has_activity, influencer).
-property(has_agent). domain(has_agent, agent_influence). domain_includes(has_agent, action).
-  object_property(has_agent). range(has_agent, agent). range_includes(has_agent, organization).
-  range_includes(has_agent, person). sub_property(has_agent, influencer).
+property(has_agent). domain_includes(has_agent, action). domain_includes(has_agent, agent_influence).
+  object_property(has_agent). range_includes(has_agent, agent). range_includes(has_agent, link).
+  range_includes(has_agent, object). range_includes(has_agent, organization). range_includes(has_agent, person).
+  sub_property(has_agent, attributed_to). sub_property(has_agent, influencer).
 property(has_collection). domain_includes(has_collection, update_action). range_includes(has_collection, thing).
-  sub_property(has_collection, object).
+  sub_property(has_collection, has_object).
 property(has_constraints). annotation_property(has_constraints).
 property(has_data). domain_includes(has_data, instantaneous_event). range_includes(has_data, data).
   range_includes(has_data, thing).
@@ -451,21 +449,23 @@ property(has_distance). domain_includes(has_distance, exercise_action). domain_i
 property(has_entertainment_business). domain_includes(has_entertainment_business, perform_action).
   range_includes(has_entertainment_business, entertainment_business).
   sub_property(has_entertainment_business, location).
+property(has_entity). domain(has_entity, entity_influence). object_property(has_entity). range(has_entity, entity).
+  sub_property(has_entity, influencer).
 property(has_error). domain_includes(has_error, action). range_includes(has_error, thing).
 property(has_exercise_plan). domain_includes(has_exercise_plan, exercise_action).
   range_includes(has_exercise_plan, exercise_plan). sub_property(has_exercise_plan, instrument).
-property(has_language). datatype_property(has_language). domain_includes(has_language, communicate_action).
+property(has_language). domain_includes(has_language, communicate_action).
   domain_includes(has_language, write_action). object_property(has_language). range_includes(has_language, language).
   sub_property(has_language, instrument).
 property(has_participant). domain_includes(has_participant, action). range_includes(has_participant, organization).
   range_includes(has_participant, person).
 property(has_participation_offer). domain_includes(has_participation_offer, event).
   range_includes(has_participation_offer, offer).
-property(has_result). domain(has_result, action). domain(has_result, procedure_execution).
-  domain_includes(has_result, action). domain_includes(has_result, actuation).
-  domain_includes(has_result, observation). domain_includes(has_result, sampling). inverse(has_result, is_result_of).
-  object_property(has_result). range_includes(has_result, result). range_includes(has_result, sample).
-  range_includes(has_result, thing). range_union(has_result, link). range_union(has_result, thing).
+property(has_result). domain_includes(has_result, action). domain_includes(has_result, actuation).
+  domain_includes(has_result, observation). domain_includes(has_result, procedure_execution).
+  domain_includes(has_result, sampling). inverse(has_result, is_result_of). object_property(has_result).
+  range_includes(has_result, link). range_includes(has_result, object). range_includes(has_result, result).
+  range_includes(has_result, sample). range_includes(has_result, thing).
 property(has_sponsorship_offer). domain_includes(has_sponsorship_offer, event).
   range_includes(has_sponsorship_offer, offer).
 property(has_sports_activity_location). domain_includes(has_sports_activity_location, exercise_action).
@@ -483,10 +483,10 @@ property(included_in). domain(included_in, action). object_property(included_in)
 property(influenced). inverse(influenced, was_influenced_by). object_property(influenced).
 property(influencer). domain(influencer, influence). object_property(influencer).
 property(instructor). domain_includes(instructor, course_instance). range_includes(instructor, person).
-property(instrument). domain(instrument, action). domain_includes(instrument, action). object_property(instrument).
-  range_includes(instrument, thing). range_union(instrument, link). range_union(instrument, thing).
+property(instrument). domain_includes(instrument, action). object_property(instrument).
+  range_includes(instrument, link). range_includes(instrument, object). range_includes(instrument, thing).
 property(invalidated). domain(invalidated, action). inverse(invalidated, was_invalidated_by).
-  object_property(invalidated). range(invalidated, thing). sub_property(invalidated, influenced).
+  object_property(invalidated). range(invalidated, entity). sub_property(invalidated, influenced).
 property(inverse). annotation_property(inverse).
 property(is_live_broadcast). domain_includes(is_live_broadcast, broadcast_event).
   range_data_includes(is_live_broadcast, boolean).
@@ -500,15 +500,15 @@ property(maximum_virtual_attendee_capacity). domain_includes(maximum_virtual_att
   range_data_includes(maximum_virtual_attendee_capacity, integer).
 property(n). annotation_property(n).
 property(one_of). domain(one_of, question_action). object_property(one_of). range_union(one_of, link).
-  range_union(one_of, thing).
+  range_union(one_of, object).
 property(opponent). domain_includes(opponent, exercise_action). range_includes(opponent, person).
   sub_property(opponent, has_participant).
 property(option). domain_includes(option, choose_action). range_data_includes(option, text).
-  range_includes(option, thing). sub_property(option, object).
+  range_includes(option, thing). sub_property(option, has_object).
 property(organizer). domain_includes(organizer, event). range_includes(organizer, organization).
   range_includes(organizer, person).
 property(origin). domain(origin, action). object_property(origin). range_union(origin, link).
-  range_union(origin, thing).
+  range_union(origin, object).
 property(original_organization). domain(original_organization, change_event).
   inverse(original_organization, changed_by). object_property(original_organization).
   range(original_organization, organization). sub_property(original_organization, used).
@@ -540,9 +540,9 @@ property(referee). domain_includes(referee, sports_event). range_includes(refere
 property(remaining_attendee_capacity). domain_includes(remaining_attendee_capacity, event).
   range_data_includes(remaining_attendee_capacity, integer).
 property(replacee). domain_includes(replacee, replace_action). range_includes(replacee, thing).
-  sub_property(replacee, object).
+  sub_property(replacee, has_object).
 property(replacer). domain_includes(replacer, replace_action). range_includes(replacer, thing).
-  sub_property(replacer, object).
+  sub_property(replacer, has_object).
 property(reply_to_url). domain_includes(reply_to_url, user_comments). range_data_includes(reply_to_url, url).
 property(result_review). domain_includes(result_review, review_action). range_includes(result_review, review).
   sub_property(result_review, has_result).
@@ -558,22 +558,22 @@ property(sub_event). domain_includes(sub_event, event). range_includes(sub_event
 property(sub_events). domain_includes(sub_events, event). range_includes(sub_events, event).
 property(super_event). domain_includes(super_event, event). range_includes(super_event, event).
 property(target_collection). domain_includes(target_collection, update_action).
-  range_includes(target_collection, thing). sub_property(target_collection, object).
+  range_includes(target_collection, thing). sub_property(target_collection, has_object).
 property(to_location). domain_includes(to_location, exercise_action). domain_includes(to_location, insert_action).
   domain_includes(to_location, move_action). domain_includes(to_location, transfer_action).
   range_includes(to_location, place). sub_property(to_location, location).
 property(todo). annotation_property(todo).
 property(unqualified_form). annotation_property(unqualified_form).
-property(used). domain(used, action). object_property(used). range(used, thing).
+property(used). domain(used, action). object_property(used). range(used, entity).
   sub_property(used, was_influenced_by).
 property(was_associated_with). domain(was_associated_with, action). object_property(was_associated_with).
   range(was_associated_with, agent). sub_property(was_associated_with, was_influenced_by).
-property(was_ended_by). domain(was_ended_by, action). object_property(was_ended_by). range(was_ended_by, thing).
+property(was_ended_by). domain(was_ended_by, action). object_property(was_ended_by). range(was_ended_by, entity).
   sub_property(was_ended_by, was_influenced_by).
 property(was_informed_by). domain(was_informed_by, action). object_property(was_informed_by).
   range(was_informed_by, action). sub_property(was_informed_by, was_influenced_by).
 property(was_started_by). domain(was_started_by, action). object_property(was_started_by).
-  range(was_started_by, thing). sub_property(was_started_by, was_influenced_by).
+  range(was_started_by, entity). sub_property(was_started_by, was_influenced_by).
 property(winner). domain_includes(winner, lose_action). range_includes(winner, person).
   sub_property(winner, has_participant).
 property(work_featured). domain_includes(work_featured, event). range_includes(work_featured, creative_work).

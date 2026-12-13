@@ -67,11 +67,13 @@ property(has_beginning). domain(has_beginning, temporal_entity). object_property
   range(has_beginning, instant). sub_property(has_beginning, has_time).
 property(has_date_time_description). domain(has_date_time_description, date_time_interval).
   object_property(has_date_time_description). range(has_date_time_description, general_date_time_description).
+property(has_duration). object_property(has_duration). range(has_duration, duration).
+  sub_property(has_duration, has_temporal_duration).
 property(has_duration_description). object_property(has_duration_description).
   range(has_duration_description, general_duration_description).
   sub_property(has_duration_description, has_temporal_duration).
-property(has_end). datatype_property(has_end). domain(has_end, temporal_entity). object_property(has_end).
-  range(has_end, instant). range_data(has_end, non_negative_integer). sub_property(has_end, has_time).
+property(has_end). domain(has_end, temporal_entity). object_property(has_end). range(has_end, instant).
+  sub_property(has_end, has_time).
 property(has_month_of_year). domain(has_month_of_year, general_date_time_description).
   object_property(has_month_of_year). range(has_month_of_year, month_of_year).
 property(has_temporal_duration). domain(has_temporal_duration, temporal_entity).
