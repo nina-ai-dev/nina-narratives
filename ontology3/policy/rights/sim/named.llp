@@ -1,0 +1,10 @@
+% ontology3/policy/rights alone: the declarations of the other modules' terms that it names (their own modules
+% make them when all are loaded together). DERIVED by tools/terms.py: do not edit.
+catalog o3_rights_named 1.
+class(action). class(agent). class(intangible). datatype(any_uri). property(assignee_of). property(assigner_of).
+property(collection_member). property(has_output). property(has_permission). property(has_policy).
+property(has_prohibition). property(has_rule). property(has_unit). property(refinement). property(relation).
+property(target). property(uid). value(conflict_concepts). value(constraint_left_operand_common).
+value(constraint_relational_operators). value(constraint_right_op_common). value(constraints). value(duties).
+value(logical_constraints). value(permissions). value(policy_concepts). value(policy_sub_classes).
+value(policy_sub_classes_common). value(prohibitions). value(rule_concepts).

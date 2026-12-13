@@ -1,0 +1,35 @@
+% ontology3/domains: base and domains, with the logic member: a group stands with only those
+% below it. DERIVED by tools/terms.py: do not edit.
+catalog o3_domains_world 1.
+layers (dyn).
+stages (act).
+include "terms.llp".
+include "../logic/logic.llp".
+include "../base/actions/actions.llp".
+include "../base/actions/facts.llp".
+include "../base/agents/agents.llp".
+include "../base/agents/facts.llp".
+include "../base/core/core.llp".
+include "../base/core/facts.llp".
+include "../base/observation/observation.llp".
+include "../base/observation/facts.llp".
+include "../base/places/places.llp".
+include "../base/places/facts.llp".
+include "../base/quantities/quantities.llp".
+include "../base/quantities/facts.llp".
+include "../base/records/records.llp".
+include "../base/records/facts.llp".
+include "../base/time/time.llp".
+include "../base/time/facts.llp".
+include "../domains/commerce/commerce.llp".
+include "../domains/commerce/facts.llp".
+include "../domains/communication/communication.llp".
+include "../domains/communication/facts.llp".
+include "../domains/devices/devices.llp".
+include "../domains/devices/facts.llp".
+include "../domains/food/food.llp".
+include "../domains/food/facts.llp".
+include "../domains/health/health.llp".
+include "../domains/health/facts.llp".
+include "../domains/travel/travel.llp".
+include "../domains/travel/facts.llp".

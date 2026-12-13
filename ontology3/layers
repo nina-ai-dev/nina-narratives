@@ -1,0 +1,5 @@
+# The groups of modules, lowest first. A group is a layer: a statement names no term of a group above its module's,
+# so each group stands with only those below it (tools/terms.py refuses a statement that points upward).
+base
+domains
+policy

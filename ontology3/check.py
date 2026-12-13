@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """ontology3's consistency: one vocabulary, in modules by domain, with no statements that cannot all hold.
 
-  1. declarations: every term is declared once, in one module, as one type; every statement names declared terms of
-     the type its place asks; each module's `% needs:` is the modules whose terms it names; the instances
-     (terms.llp, world.llp, each sim/) are current (tools/terms.py)
+  1. declarations and layers: every term is declared once, in one module, as one type; every statement names
+     declared terms of the type its place asks; no statement names a term of a group above its module's (the file
+     `layers`), and each group's classes, with those below, all stand under `thing`; each module's `% needs:` is the
+     modules whose terms it names; the instances (terms.llp, world.llp, each group's, each sim/) are current
+     (tools/terms.py)
   2. it compiles (metisc): the logic member alone is abstract and nothing else (four types an instance completes);
-     the fixture, each module alone and all together compile, and metisc's lint finds nothing in them; and the
-     compiler refuses a statement that names a term
-     its instance does not hold
+     the fixture, each module alone, each group with those below and all together compile, and metisc's lint finds
+     nothing in them; and the compiler refuses a statement that names a term its instance does not hold
   3. the rules read alike: on the fixture, metispy's tabled SLD solver, metisc's grounding and the least model
      (model.py) give every derived relation the same members; every flaw fires there, and a circle is caught
-  4. no flaw: in the least model of each module alone and of all together, no flaw relation has a member. Nothing
-     is accepted: a flaw fails the check. And the check can see: with one wrong statement added
-     to a real module, its flaw is raised
+  4. no flaw: in the least model of each module alone, of each group with those below and of all together, no flaw
+     relation has a member. Nothing is accepted: a flaw fails the check. And the check can see: with one wrong
+     statement added to a real module, its flaw is raised
   5. size
 
     ontology3/check.py            exit 1 on any of the above
@@ -98,8 +99,11 @@ def main():
         sig = terms.signatures(root)
         flaws = [n for n in sig if n.startswith("flaw_")]
         mods = terms.modules(root)
+        at, layer = terms.where(root)
+        gs = terms.groups(root)
+        cuts = [(g, [m for m in mods if layer[m] <= i]) for i, (g, _) in enumerate(gs[:-1])]   # a group with those below
 
-        print("== 1. declarations: each term once, every statement of declared terms of the right type, the instances current")
+        print("== 1. declarations and layers: each term once, every statement of declared terms of the right type and of no higher group")
         out, problems, declared = terms.files(root)
         stale = [k for k, v in out.items() if not os.path.exists(os.path.join(root, k)) or open(os.path.join(root, k)).read() != v]
         for p in problems[:20]:
@@ -110,9 +114,37 @@ def main():
         print(f"  {'ok ' if not problems and not stale else 'BAD'} {len(declared)} terms in {len(mods)} modules: " +
               ", ".join(f"{c[t]} {t}" for t in terms.TYPES))
         bad |= bool(problems or stale)
+        # a group stands with only those below it: no statement points upward (above), and its tree is whole
+        for i, (g, ms) in enumerate(gs):
+            cut = [m for m in mods if layer[m] <= i]
+            par = collections.defaultdict(set)
+            classes = set()
+            for m in cut:
+                f = model.facts_of(os.path.join(root, at[m], "facts.llp"))
+                classes |= {c for (c,) in f.get("class", ())}
+                for rel in ("sub_class", "iff_all"):
+                    for c, d in f.get(rel, ()):
+                        par[c].add(d)
+                for c, d in f.get("union_of", ()):
+                    par[d].add(c)
+            rooted, todo = {"thing"}, ["thing"]
+            kids = collections.defaultdict(set)
+            for c, ds in par.items():
+                for d in ds:
+                    kids[d].add(c)
+            while todo:
+                for c in kids[todo.pop()]:
+                    if c not in rooted:
+                        rooted.add(c)
+                        todo.append(c)
+            loose = sorted(classes - rooted)
+            print(f"  {'ok ' if not loose else 'BAD'} {g}: {' '.join(ms)}; with those below, {len(classes)} classes, each under `thing`" +
+                  (f" but {len(loose)}: {' '.join(loose[:6])}" if loose else ""))
+            bad |= bool(loose)
 
-        print("== 2. it compiles (metisc): the fixture, each module alone, all together")
-        cases = [("fixture", "fixture/world.llp")] + [(m, f"{m}/sim/world.llp") for m in mods] + [("all", "world.llp")]
+        print("== 2. it compiles (metisc): the fixture, each module alone, each group with those below, all together")
+        cases = ([("fixture", "fixture/world.llp")] + [(m, f"{at[m]}/sim/world.llp") for m in mods] +
+                 [(g, f"{g}/world.llp") for g, _ in cuts] + [("all", "world.llp")])
         failed = []
         alone = os.path.join(root, "logic_alone.llp")   # the logic with no instance: abstract, and nothing else wrong
         open(alone, "w").write('catalog o3_logic_alone 1.\nlayers (dyn).\nstages (act).\ninclude "logic/logic.llp".\n')
@@ -153,14 +185,17 @@ def main():
             print(f"  agree  on {len(DERIVED + flaws)} derived relations")
         bad |= bool(problems)
 
-        print("== 4. no flaw, in each module alone and in all together (the least model)")
+        print("== 4. no flaw, in each module alone, in each group with those below, and in all together (the least model)")
         found = collections.defaultdict(set)
-        for m in mods + ["all"]:
+        cut_of = dict(cuts)
+        for m in mods + [g for g, _ in cuts] + ["all"]:
             if m == "all":
-                lm = model.load(root, mods)
+                lm = model.load(root, [at[x] for x in mods])
+            elif m in cut_of:
+                lm = model.load(root, [at[x] for x in cut_of[m]])
             else:   # the module alone: its statements, and the declarations of the others' terms it names
-                facts = model.facts_of(os.path.join(root, m, "facts.llp"))
-                for rel, rows in model.facts_of(os.path.join(root, m, "sim", "named.llp")).items():
+                facts = model.facts_of(os.path.join(root, at[m], "facts.llp"))
+                for rel, rows in model.facts_of(os.path.join(root, at[m], "sim", "named.llp")).items():
                     facts[rel] |= rows
                 lm = model.Model(model.rules_of(os.path.join(root, "logic", "logic.llp")), facts)
             for n in flaws:
@@ -172,11 +207,11 @@ def main():
                 whole = lm
         # the check can see: one wrong statement added to a real module, and its flaw is raised
         rules = model.rules_of(os.path.join(root, "logic", "logic.llp"))
-        probe_in = next((m for m in mods if len(model.facts_of(os.path.join(root, m, "facts.llp")).get("disjoint", ())) > 2
-                         and model.facts_of(os.path.join(root, m, "facts.llp")).get("value")), None)
+        probe_in = next((m for m in sorted(mods) if len(model.facts_of(os.path.join(root, at[m], "facts.llp")).get("disjoint", ())) > 2
+                         and model.facts_of(os.path.join(root, at[m], "facts.llp")).get("value")), None)
         if probe_in:
-            base = model.facts_of(os.path.join(root, probe_in, "facts.llp"))
-            for rel, rows in model.facts_of(os.path.join(root, probe_in, "sim", "named.llp")).items():
+            base = model.facts_of(os.path.join(root, at[probe_in], "facts.llp"))
+            for rel, rows in model.facts_of(os.path.join(root, at[probe_in], "sim", "named.llp")).items():
                 base[rel] |= rows
             a, b = sorted(base["disjoint"])[0]
             v = sorted(base["value"])[0][0]
@@ -192,7 +227,7 @@ def main():
                 print(f"  {'caught' if ok else 'MISSED'} in {probe_in}, with {said[:90]} added: {flaw}")
                 bad |= not ok
         if "--flaws" in sys.argv:
-            for m in mods + ["all"]:
+            for m in mods + [g for g, _ in cuts] + ["all"]:
                 for n, row in sorted(found[m]):
                     print(f"  {m}\t{n}({', '.join(row)})")
         bad |= any(found.values())
@@ -200,10 +235,10 @@ def main():
         print("== 5. size")
         nfacts = 0
         for m in mods:
-            f = model.facts_of(os.path.join(root, m, "facts.llp"))
+            f = model.facts_of(os.path.join(root, at[m], "facts.llp"))
             n = sum(len(rows) for rows in f.values())
             nfacts += n
-            print(f"  {m:14} " + "  ".join(f"{len(f.get(t, ())):5} {t}" for t in terms.TYPES) + f"  {n:6} statements")
+            print(f"  {at[m]:22} " + "  ".join(f"{len(f.get(t, ())):5} {t}" for t in terms.TYPES) + f"  {n:6} statements")
         print(f"  {len(declared)} terms, {nfacts} statements; the least model of all: " +
               ", ".join(f"{n} {len(whole.rows(n))}" for n in DERIVED))
         print("NOT CONSISTENT" if bad else "CONSISTENT: one vocabulary, no flaw")

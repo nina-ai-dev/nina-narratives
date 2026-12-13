@@ -5,12 +5,13 @@ A module declares each of its terms once (class(C). property(P). value(V). datat
 `type class {…}` may stand once in a unit, and the modules are many. This writes the instances:
 
     terms.llp, world.llp                     every module's terms, and all the modules with the logic member
-    <module>/sim/terms.llp, named.llp,       the module alone: its own terms and those of others that it names, the
-    sim/world.llp                            declarations of those others, and the world that loads them
+    <group>/terms.llp, world.llp             a group with those below it (the file `layers` orders them)
+    <group>/<module>/sim/terms.llp,          the module alone: its own terms and those of others that it names, the
+    named.llp, world.llp                     declarations of those others, and the world that loads them
 
 and it refuses (exit 1, nothing written) when a term is declared twice, in two modules or as two types, when a
-statement names a term nobody declares or puts one where another type is asked, or when a module's `% needs:` is not
-the modules whose terms it names.
+statement names a term nobody declares or puts one where another type is asked, when a statement names a term of a
+group above its module's, or when a module's `% needs:` is not the modules whose terms it names.
 
     ontology3/tools/terms.py            write
     ontology3/tools/terms.py --check    say whether the written files are current
@@ -31,14 +32,28 @@ def signatures(root=O3):
     return {m.group(1): [a.strip() for a in m.group(2).split(",")] for m in re.finditer(r"^bwd (\w+)\(([^)]*)\)", text, re.M)}
 
 
+def groups(root=O3):
+    """→ [(group, [module])]: the groups of the file `layers`, lowest first, and the modules in each."""
+    names = [l.strip() for l in open(os.path.join(root, "layers")) if l.strip() and not l.startswith("#")]
+    return [(g, sorted(d for d in os.listdir(os.path.join(root, g)) if os.path.exists(os.path.join(root, g, d, d + ".llp"))))
+            for g in names]
+
+
 def modules(root=O3):
-    return sorted(d for d in os.listdir(root) if os.path.exists(os.path.join(root, d, d + ".llp")) and d != "logic")
+    return [m for _, ms in groups(root) for m in ms]
+
+
+def where(root=O3):
+    """→ {module: its directory under the root}, {module: the number of its layer}."""
+    gs = groups(root)
+    return {m: os.path.join(g, m) for g, ms in gs for m in ms}, {m: i for i, (_, ms) in enumerate(gs) for m in ms}
 
 
 def read(root=O3):
     """→ signatures, {module: facts}, {term: (type, module)}, problems."""
     sig = signatures(root)
-    facts = {m: model.facts_of(os.path.join(root, m, "facts.llp")) for m in modules(root)}
+    at, layer = where(root)
+    facts = {m: model.facts_of(os.path.join(root, at[m], "facts.llp")) for m in modules(root)}
     declared, problems = {}, []
     for m, f in facts.items():
         for t in TYPES:
@@ -59,7 +74,12 @@ def read(root=O3):
     for m, f in facts.items():
         named = {a for rel, rows in f.items() if rel in sig for row in rows for a, t in zip(row, sig[rel]) if t in TYPES and a in declared}
         needs = sorted({declared[a][1] for a in named} - {m})
-        line = re.search(r"^% needs: (.*)$", open(os.path.join(root, m, m + ".llp")).read(), re.M)
+        up = sorted(n for n in needs if layer[n] > layer[m])
+        if up:   # the layers: nothing below names what is above
+            rows = [f"{rel}({', '.join(row)})" for rel, rows in f.items() if rel in sig for row in rows
+                    if any(t in TYPES and a in declared and layer[declared[a][1]] > layer[m] for a, t in zip(row, sig[rel]))]
+            problems.append(f"{m}: {len(rows)} statements name a term of a group above its own ({' '.join(up)}): {'; '.join(rows[:3])}")
+        line = re.search(r"^% needs: (.*)$", open(os.path.join(root, at[m], m + ".llp")).read(), re.M)
         stated = sorted(set(line.group(1).split()) - {"logic"}) if line else None
         if stated != needs:
             problems.append(f"{m}: `% needs:` says {stated}, its statements name terms of {needs}")
@@ -93,10 +113,26 @@ def files(root=O3):
                         "% the whole vocabulary. DERIVED from the modules' declarations by tools/terms.py: do not edit.\n"
                         "catalog o3_terms 1.\n" + type_block(every))
     ms = modules(root)
+    at, layer = where(root)
     out["world.llp"] = ("% ontology3, all of it: the logic member, every module, and their terms. Load it with metisc or metispy.\n"
                         "% DERIVED by tools/terms.py: do not edit.\ncatalog o3_world 1.\nlayers (dyn).\nstages (act).\n"
                         'include "terms.llp".\ninclude "logic/logic.llp".\n' +
-                        "".join(f'include "{m}/{m}.llp".\ninclude "{m}/facts.llp".\n' for m in ms))
+                        "".join(f'include "{at[m]}/{m}.llp".\ninclude "{at[m]}/facts.llp".\n' for m in ms))
+    gs = groups(root)
+    for i, (g, _) in enumerate(gs[:-1]):   # a group with those below it stands alone (the highest with all below is the whole)
+        cut = [m for m in ms if layer[m] <= i]
+        mine = collections.defaultdict(set)
+        for x, (t, m) in declared.items():
+            if layer[m] <= i:
+                mine[t].add(x)
+        out[f"{g}/terms.llp"] = (f"% ontology3/{g}: the terms of {' and '.join(n for n, _ in gs[:i + 1])}, by type: the instance for this group with\n"
+                                 "% those below it. DERIVED by tools/terms.py: do not edit.\n"
+                                 f"catalog o3_{g}_terms 1.\n" + type_block(mine))
+        out[f"{g}/world.llp"] = (f"% ontology3/{g}: {' and '.join(n for n, _ in gs[:i + 1])}, with the logic member: a group stands with only those\n"
+                                 "% below it. DERIVED by tools/terms.py: do not edit.\n"
+                                 f"catalog o3_{g}_world 1.\nlayers (dyn).\nstages (act).\n"
+                                 'include "terms.llp".\ninclude "../logic/logic.llp".\n' +
+                                 "".join(f'include "../{at[m]}/{m}.llp".\ninclude "../{at[m]}/facts.llp".\n' for m in cut))
     for m in ms:
         mine = collections.defaultdict(set)
         for rel, rows in facts[m].items():
@@ -113,16 +149,16 @@ def files(root=O3):
                 cur = x
             else:
                 cur = (cur + " " + x) if cur else x
-        out[f"{m}/sim/terms.llp"] = (f"% ontology3/{m} alone: its own terms and those of other modules that it names, by type.\n"
+        out[f"{at[m]}/sim/terms.llp"] = (f"% ontology3/{at[m]} alone: its own terms and those of other modules that it names, by type.\n"
                                      "% DERIVED by tools/terms.py: do not edit.\n"
                                      f"catalog o3_{m}_terms 1.\n" + type_block(mine))
-        out[f"{m}/sim/named.llp"] = (f"% ontology3/{m} alone: the declarations of the other modules' terms that it names (their own modules\n"
+        out[f"{at[m]}/sim/named.llp"] = (f"% ontology3/{at[m]} alone: the declarations of the other modules' terms that it names (their own modules\n"
                                      "% make them when all are loaded together). DERIVED by tools/terms.py: do not edit.\n"
                                      f"catalog o3_{m}_named 1.\n" + "\n".join(lines + ([cur] if cur else [])) + "\n")
-        out[f"{m}/sim/world.llp"] = (f"% ontology3/{m} alone, with the logic member. Load it with metisc or metispy.\n"
+        out[f"{at[m]}/sim/world.llp"] = (f"% ontology3/{at[m]} alone, with the logic member. Load it with metisc or metispy.\n"
                                      "% DERIVED by tools/terms.py: do not edit.\n"
                                      f"catalog o3_{m}_sim 1.\nlayers (dyn).\nstages (act).\n"
-                                     f'include "terms.llp".\ninclude "../../logic/logic.llp".\ninclude "named.llp".\ninclude "../{m}.llp".\ninclude "../facts.llp".\n')
+                                     f'include "terms.llp".\ninclude "../../../logic/logic.llp".\ninclude "named.llp".\ninclude "../{m}.llp".\ninclude "../facts.llp".\n')
     return out, problems, declared
 
 

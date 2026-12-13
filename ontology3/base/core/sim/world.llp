@@ -1,0 +1,10 @@
+% ontology3/base/core alone, with the logic member. Load it with metisc or metispy.
+% DERIVED by tools/terms.py: do not edit.
+catalog o3_core_sim 1.
+layers (dyn).
+stages (act).
+include "terms.llp".
+include "../../../logic/logic.llp".
+include "named.llp".
+include "../core.llp".
+include "../facts.llp".

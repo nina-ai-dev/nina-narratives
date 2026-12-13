@@ -1,4 +1,4 @@
-# ontology3: one vocabulary, in modules by domain (experimental)
+# ontology3: one vocabulary, in groups of modules by domain (experimental)
 
 The maintainer, 2026-12-13: one united vocabulary across the standard ontologies, without bridges and without
 provenance ("we will never keep them backward compatible and consistent"), split into modules by domain, with
@@ -10,25 +10,36 @@ domain; one tree of classes under one top; no contradiction allowed. 11,976 term
 published vocabularies (`NOTICE.md` names them, as their licences ask) and keeps no record of which term came from
 where. No image includes it, and no rule of hers reads it: what to do with it is not decided.
 
-| module | holds |
-|---|---|
-| `logic` | the relations, the rules that say what follows, the flaws (written by hand; no term) |
-| `core` | the top of the tree, collections, enumerations and structured values with no domain of their own, datatypes |
-| `time` | instants, intervals, durations, calendars |
-| `agents` | people, groups, organizations, roles, membership, contact details |
-| `places` | sites, buildings, storeys, rooms, zones, regions, geometry |
-| `devices` | equipment, systems, sensors, actuators, data points, functions, commands, states |
-| `sensing` | observations, actuations, measured properties, substances |
-| `quantities` | kinds of quantity, units, prefixes, systems of units, dimensions |
-| `actions` | what is done and what happens, who did what |
-| `communication` | messages, notes, threads, annotations |
-| `records` | documents, datasets, catalogs, creative works, media |
-| `rights` | policies, permissions, prohibitions, duties, constraints |
-| `privacy` | purposes, legal bases, data categories, consent, measures, risk |
-| `commerce` | products, offers, orders, deliveries, payments |
-| `travel` | trips, reservations, tickets, lodging, vehicles |
-| `food` | recipes, menus, nutrition, places to eat |
-| `health` | schema.org's medical and biochemical branch |
+## The groups
+
+The modules stand in groups, and the groups are layers (the file `layers`, lowest first): a statement names no term
+of a group above its module's, so a group stands with only those below it: it compiles, has a whole tree under
+`thing`, and no flaw. A higher group may say more of a lower term (`policy/privacy` says an organization is a legal
+entity); a lower one never knows.
+
+| group | module | holds |
+|---|---|---|
+| | `logic` | the relations, the rules that say what follows, the flaws (written by hand; no term) |
+| `base`: what everything is said with | `core` | the top of the tree, collections, enumerations and structured values with no domain of their own, datatypes |
+| | `time` | instants, intervals, durations, calendars |
+| | `quantities` | kinds of quantity, units, prefixes, systems of units, dimensions |
+| | `observation` | sensors and actuators, observations, samples, what is observed and what it is observed of |
+| | `places` | sites, buildings, storeys, rooms, zones, regions, geometry |
+| | `agents` | people, groups, organizations, roles, membership, contact details |
+| | `actions` | what is done and what happens, who did what |
+| | `records` | documents, datasets, catalogs, creative works, media |
+| `domains`: the fields of life | `devices` | equipment, systems, data points, functions, commands, states |
+| | `food` | recipes, menus, nutrition, places to eat |
+| | `health` | schema.org's medical and biochemical branch |
+| | `travel` | trips, reservations, tickets, lodging, vehicles |
+| | `commerce` | products, offers, orders, deliveries, payments |
+| | `communication` | messages, notes, threads, annotations |
+| `policy`: what may be known and done | `privacy` | purposes, legal bases, data categories, consent, measures, risk |
+| | `rights` | policies, permissions, prohibitions, duties, constraints |
+
+Two more are to come from her own ontology (`../ontology`), when its rules are rebased on this tree: `policy` gains
+`security` and `sensing` (which source is believed, what may be sensed), and a group `behavior` above the three
+holds how she reasons and acts: `activity`, `influence`, `remedy`, `agency`, `pursuit`, `attention`.
 
 ## The tree and the names
 
@@ -68,8 +79,9 @@ was, so where they disagreed its domain is the weaker form.
 
 ## The format, and the abstract types
 
-A module is `<module>/<module>.llp` (its header: what it holds, `% needs:`), `<module>/facts.llp` (its terms, one
-after another: the declaration, then what is stated of the term) and `<module>/sim/` (the module alone, to load).
+A module is `<group>/<module>/<module>.llp` (its header: what it holds, `% needs:`), `facts.llp` beside it (its
+terms, one after another: the declaration, then what is stated of the term or, of a lower group's term, with it)
+and `sim/` (the module alone, to load).
 
 The logic member declares four types and completes none (`types (class property value datatype).`): its relations
 and rules are about a class, a property, a value, a datatype, whatever those are. The modules do the same. A type's
@@ -78,13 +90,15 @@ members are given by an **instance**, a file that completes the types for one us
 | instance | completes the types with |
 |---|---|
 | `terms.llp` (with `world.llp`) | every term of every module |
-| `<module>/sim/terms.llp` (with `sim/named.llp`, `sim/world.llp`) | the module's own terms and those of other modules that it names (`named.llp` declares the others') |
+| `<group>/terms.llp` (with `<group>/world.llp`) | the terms of the group and of those below it |
+| `<group>/<module>/sim/terms.llp` (with `sim/named.llp`, `sim/world.llp`) | the module's own terms and those of other modules that it names (`named.llp` declares the others') |
 | `fixture/terms.llp` | a few invented terms, for the rules' own test |
 
 So the same rules read the whole vocabulary, one module, or a small image that takes only the classes it needs:
-nothing in a rule names a term. `tools/terms.py` derives the first two from the declarations (Metis lets
+nothing in a rule names a term. `tools/terms.py` derives the first three from the declarations (Metis lets
 `type class {…}` stand once in a unit, and the modules are many); it refuses a term declared twice, a statement that
-names an undeclared term or one of another type, and a `% needs:` that is not what the module names.
+names an undeclared term or one of another type, a statement that names a term of a higher group, and a `% needs:`
+that is not what the module names.
 
 What the types settle: a name is of one type. What one vocabulary called a class and
 another an individual is a class; a property never shares a name with a class (`has_<name>`); a statement about a
@@ -95,13 +109,14 @@ class itself (`kind_holds(applicable_unit, temperature, deg_c_unit)`) is told ap
 
     METISC=… METISPY=… ontology3/check.py [--flaws]
 
-1. declarations (above), and the instances are current;
-2. the logic alone is abstract and nothing else; the fixture, each module alone and all together compile, and
-   `metisc --lint --strict` finds nothing in them; the compiler refuses a statement naming a term its instance does
-   not hold;
+1. declarations and layers (above): each group's classes, with those below, all stand under `thing`; the
+   instances are current;
+2. the logic alone is abstract and nothing else; the fixture, each module alone, each group with those below and
+   all together compile, and `metisc --lint --strict` finds nothing in them; the compiler refuses a statement naming
+   a term its instance does not hold;
 3. the rules read alike: on `fixture/`, metispy's tabled SLD solver, metisc's grounding and the least model
    (`model.py`) give every derived relation the same members, and every flaw fires;
-4. no flaw in any module alone, nor in all together (the least model). Nothing is accepted: a flaw fails the
+4. no flaw in any module alone, in any group with those below, nor in all together (the least model). Nothing is accepted: a flaw fails the
    check. And the check can see: one wrong statement added to a real module raises its flaw;
 5. size.
 

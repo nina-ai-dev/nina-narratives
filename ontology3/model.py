@@ -125,7 +125,7 @@ class Model:
         return self.db.get(pred, set())
 
 
-def load(root, members):  # the modules named, with the logic member
+def load(root, members):  # the modules in the directories named, with the logic member
     rules = rules_of(os.path.join(root, "logic", "logic.llp"))
     facts = collections.defaultdict(set)
     for m in list(members):

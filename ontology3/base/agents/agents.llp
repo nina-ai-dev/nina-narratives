@@ -1,0 +1,6 @@
+% ontology3/base/agents: people, groups, organizations, roles, membership, contact details.
+% Its terms and what is stated of them are in facts.llp; the rules that read them are the logic member's, over
+% the four abstract types an instance completes (sim/world.llp: this module alone).
+% needs: logic core time quantities places actions records
+catalog o3_agents 1.
+types (class property value datatype).

@@ -1,9 +1,0 @@
-% ontology3/communication alone: the declarations of the other modules' terms that it names (their own modules
-% make them when all are loaded together). DERIVED by tools/terms.py: do not edit.
-catalog o3_communication_named 1.
-class(action). class(audience). class(contact_point). class(creative_work). class(disclose_action).
-class(information). class(intangible). class(interact_action). class(item_list). class(object). class(offer_action).
-class(organization). class(person). class(rsvp_response_type). class(text_direction). class(use_action).
-class(web_content). datatype(any_uri). datatype(date). datatype(date_time). datatype(integer). datatype(language_tag).
-datatype(non_negative_integer). datatype(number). datatype(string). property(has_object). property(has_recipient).
-property(has_result). property(rationale).

@@ -1,9 +1,0 @@
-% ontology3/health alone: the declarations of the other modules' terms that it names (their own modules
-% make them when all are loaded together). DERIVED by tools/terms.py: do not edit.
-catalog o3_health_named 1.
-class(administrative_area). class(audience). class(category_code). class(cdcpmd_record). class(dataset).
-class(defined_term). class(drug). class(emergency_service). class(enumeration). class(health_plan_formulary).
-class(health_plan_network). class(human_subject). class(image). class(intangible). class(local_business).
-class(organization). class(people_audience). class(person). class(processing_frequency). class(property_value).
-class(qualitative_value). class(quantitative_value). class(role). class(specialty). class(thing). datatype(boolean).
-datatype(date). datatype(number). datatype(text). datatype(url). property(identifier). property(superseded_by).
