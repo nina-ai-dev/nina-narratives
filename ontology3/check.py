@@ -5,7 +5,8 @@
      the type its place asks; each module's `% needs:` is the modules whose terms it names; the instances
      (terms.llp, world.llp, each sim/) are current (tools/terms.py)
   2. it compiles (metisc): the logic member alone is abstract and nothing else (four types an instance completes);
-     the fixture, each module alone and all together compile; and the compiler refuses a statement that names a term
+     the fixture, each module alone and all together compile, and metisc's lint finds nothing in them; and the
+     compiler refuses a statement that names a term
      its instance does not hold
   3. the rules read alike: on the fixture, metispy's tabled SLD solver, metisc's grounding and the least model
      (model.py) give every derived relation the same members; every flaw fires there, and a circle is caught
@@ -127,6 +128,14 @@ def main():
                 failed.append(name)
                 print(f"  BAD {name}: {err[0][:150]}")
         print(f"  {'ok ' if not failed else 'BAD'} {len(cases) - len(failed)} of {len(cases)} compile")
+        linted = []   # metisc's lint (shape findings over a compiled program), strict
+        for name, path in cases:
+            out = sh(METISC, "--lint", os.path.join(root, path), "--strict").strip()
+            if not out.endswith("no lint finding"):
+                linted.append(name)
+                print(f"  BAD lint {name}: {out.splitlines()[0][:150] if out else 'no answer'}")
+        print(f"  {'ok ' if not linted else 'BAD'} {len(cases) - len(linted)} of {len(cases)} with no lint finding")
+        bad |= bool(linted)
         wrong = os.path.join(root, "fixture", "wrong.llp")
         open(wrong, "w").write(open(os.path.join(root, "fixture", "world.llp")).read() + "sub_class(a, nobody).\n")
         refused = bool(errors(wrong)) or "nobody" in sh(METISC, "--diagnostics", wrong)

@@ -96,8 +96,9 @@ class itself (`kind_holds(applicable_unit, temperature, deg_c_unit)`) is told ap
     METISC=… METISPY=… ontology3/check.py [--flaws]
 
 1. declarations (above), and the instances are current;
-2. the logic alone is abstract and nothing else; the fixture, each module alone and all together compile; the
-   compiler refuses a statement naming a term its instance does not hold;
+2. the logic alone is abstract and nothing else; the fixture, each module alone and all together compile, and
+   `metisc --lint --strict` finds nothing in them; the compiler refuses a statement naming a term its instance does
+   not hold;
 3. the rules read alike: on `fixture/`, metispy's tabled SLD solver, metisc's grounding and the least model
    (`model.py`) give every derived relation the same members, and every flaw fires;
 4. no flaw in any module alone, nor in all together (the least model). Nothing is accepted: a flaw fails the
@@ -107,8 +108,8 @@ class itself (`kind_holds(applicable_unit, temperature, deg_c_unit)`) is told ap
 The flaws: a circle of classes, a class under two disjoint ones, a value of two disjoint classes, a property of
 both sorts or with a class and a datatype for range, a property whose domains (or ranges) are disjoint, a class
 that itself stands where a property's domain or range asks a class disjoint with it, and the asymmetric,
-irreflexive and disjoint properties. The domain and range flaws are new here: they are how two properties of different meaning that were
-merged under one name show.
+irreflexive and disjoint properties. The domain and range flaws are how two properties of different meaning under
+one name show.
 
 ## What the check does not say
 
@@ -117,6 +118,41 @@ every merge by name is right: two classes of one name whose vocabularies state n
 class here (the names shared across vocabularies were read by hand when it was written). And where the
 vocabularies state little disjointness (schema.org, SAREF, SOSA, DPV state almost none), the seven upper classes
 carry it.
+
+## What it costs compiled
+
+Measured 2026-12-13 with metisc (`--link`, and `metisc build` on a copy of `workspaces/named` with the whole
+vocabulary included in its member) and metis-lang's C++ runtime on x86-64 (peak memory once the ground program is
+loaded; an empty program takes 3.6 MB).
+
+The vocabulary itself costs a device nothing. Its statements and horn rules are answered when the image is built:
+an image holds only the ground instances of the rules that act, and a statement no such rule reads leaves nothing
+behind. The whole of ontology3 linked alone is a 91-byte program; the `named` composition with all of it included
+is byte for byte the image it was without (8,250 bytes, 74 ground rules).
+
+What costs is each rule that reads it, once per binding its premises admit: about 85 to 140 bytes of image and
+0.45 to 0.65 kB of memory for each ground rule.
+
+| a rule of her own that reads | ground rules | image | memory over empty |
+|---|---:|---:|---:|
+| the kinds of device (`above(C, device)`) | 320 | 0.03 MB | 0.3 MB |
+| every unit (`member(unit, V)`) | 2,896 | 0.26 MB | 2.0 MB |
+| any class (a variable of type `class`, nothing narrowing it) | 4,962 | 0.49 MB | 3.3 MB |
+| a class and each class above it (`above(C, D)`) | 32,828 | 3.6 MB | 14 MB |
+| a class and each property it may have (`above(C, D) * domain(P, D)`) | 35,769 | 4.3 MB | 23 MB |
+| any class with any datatype (two variables, nothing narrowing them) | 168,708 | 23 MB | 107 MB |
+
+For scale, the home's director today is 208,080 ground rules, 40 MB of image and 100 MB of memory.
+
+So for a small device: a rule's variable of one of the four types ranges over every term of that type the member's
+instance holds, unless a statement in its premises narrows it. Narrow by the tree (`above(C, device)`), or give
+the member only the modules it needs (`time` alone holds 25 classes: the same rule is 25 ground rules). Two
+unnarrowed variables multiply.
+
+Building is the build machine's cost, not the device's: metisc takes 245 MB and 3 s to link the whole vocabulary
+(700 MB for the largest row above), and `metisc build` of a composition that includes it took 160 s where the
+composition without it takes a moment. Not measured: her Go runtime, a 32-bit device, and the sidecar (the
+sentences, 1.3 to 1.7 times the image on disk), which a host may or may not load.
 
 ## Keeping it
 
