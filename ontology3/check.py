@@ -14,7 +14,9 @@
   4. no flaw: in the least model of each module alone, of each group with those below and of all together, no flaw
      relation has a member. Nothing is accepted: a flaw fails the check. And the check can see: with one wrong
      statement added to a real module, its flaw is raised
-  5. size
+  5. the cuts (tools/cut.py): each cut's derived files are current; it compiles, with no lint finding and no flaw; and
+     among its classes its own least model says of "under" and of "never both" exactly what the whole's says
+  6. size
 
     ontology3/check.py            exit 1 on any of the above
     ontology3/check.py --flaws    also list every flaw found, by module
@@ -232,7 +234,45 @@ def main():
                     print(f"  {m}\t{n}({', '.join(row)})")
         bad |= any(found.values())
 
-        print("== 5. size")
+        print("== 5. the cuts: what an image compiles says, among its classes, what the whole says")
+        import cut as cutting
+        cout, cproblems, creport = cutting.files(root)
+        cstale = [k for k, v in cout.items() if not os.path.exists(os.path.join(root, k)) or open(os.path.join(root, k)).read() != v]
+        for p in cproblems:
+            print("  BAD " + p)
+        if cstale:
+            print("  STALE (run tools/cut.py): " + " ".join(cstale))
+        bad |= bool(cproblems or cstale)
+
+        def never_both(lm, among):   # pairs that lie under classes stated disjoint, read in a least model
+            over = collections.defaultdict(set)
+            for c, d in lm.rows("above"):
+                if c in among:
+                    over[c].add(d)
+            dis = lm.rows("disjoint")
+            return {(a, b) for a in among for b in among if a < b
+                    and any((x, y) in dis or (y, x) in dis for x in over[a] for y in over[b])}
+
+        for name, r in creport.items():
+            path = os.path.join(root, "cuts", name, "world.llp")
+            err = errors(path)
+            lint = sh(METISC, "--lint", path, "--strict").strip()
+            lm = model.Model(rules, model.facts_of(os.path.join(root, "cuts", name, "facts.llp")))
+            fl = [(n, row) for n in flaws for row in lm.rows(n)]
+            k = r["cut"]
+            under_cut = {(c, d) for c, d in lm.rows("above")}
+            under_all = {(c, d) for c, d in whole.rows("above") if c in k and d in k}
+            never_cut, never_all = never_both(lm, k), never_both(whole, k)
+            ok = not err and lint.endswith("no lint finding") and not fl and under_cut == under_all and never_cut == never_all
+            print(f"  {'ok ' if ok else 'BAD'} {name}: {len(k)} classes; it compiles, no lint finding, no flaw; under ({len(under_cut)} pairs) and "
+                  f"never both ({len(never_cut)}) as the whole says; {r['others']} other classes reduce to it, "
+                  f"{len(r['only_top'])} only to `thing`")
+            if not ok:
+                print(f"      compile {err[:1]}, lint {lint[:80]!r}, flaws {fl[:2]}, under differs {sorted(under_cut ^ under_all)[:4]}, "
+                      f"never differs {sorted(never_cut ^ never_all)[:4]}")
+            bad |= not ok
+
+        print("== 6. size")
         nfacts = 0
         for m in mods:
             f = model.facts_of(os.path.join(root, at[m], "facts.llp"))

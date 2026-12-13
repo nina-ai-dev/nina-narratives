@@ -1,0 +1,10 @@
+# The classes her rules reason with (../../../ontology/classes, under their names here), and the upper classes that
+# stand where her `object` stood, so that whatever there is has one of these above it. An image compiles these and
+# no more: tools/cut.py derives the instance, and the table that says, of every other class, which of these it is.
+thing agent person group service_agent place device opening window door lock supply food cleaner tool record
+plan appointment entry automation_definition statement occurrence activity function phenomenon procedure
+cooking washing cleaning gathering meeting meal rest sleep play music viewing bathing task airing heating
+cooling dehumidifying lighting shading timer scene mood climate weather rain sunshine frost heatwave storm
+hazard smoke leak gas_hazard overheating arrival lingering coming_back work journey leg stop departure
+disruption ticket order parcel delivery recipe calendar document document_collection feed
+physical_object information intangible temporal_entity

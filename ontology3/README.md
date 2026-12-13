@@ -47,7 +47,7 @@ holds how she reasons and acts: `activity`, `influence`, `remedy`, `agency`, `pu
 
 The classes of her own ontology (`../ontology/classes/facts.llp`: 82, with what is under what and what is never the
 same thing) stand in this tree, in the modules of their domains. Every one of her 159 statements still follows
-here, and no flaw arose. Her rules still read `../ontology`; rebasing them on this tree is the next step but one.
+here, and no flaw arose. Her rules still read `../ontology`; rebasing them on this tree is the next step ("Cuts" below is what they will compile).
 
 - 19 were here already under her name or another: `thing`, `agent`, `person`, `group`, `place`, `occurrence`,
   `device`, `window`, `door`, `plan`, `statement`, `document`, `recipe`, `order`, `ticket`, and three whose standard
@@ -152,7 +152,9 @@ class itself (`kind_holds(applicable_unit, temperature, deg_c_unit)`) is told ap
    (`model.py`) give every derived relation the same members, and every flaw fires;
 4. no flaw in any module alone, in any group with those below, nor in all together (the least model). Nothing is accepted: a flaw fails the
    check. And the check can see: one wrong statement added to a real module raises its flaw;
-5. size.
+5. the cuts: each is current, compiles with no lint finding and no flaw, and says among its classes what the whole
+   says;
+6. size.
 
 The flaws: a circle of classes, a class under two disjoint ones, a value of two disjoint classes, a property of
 both sorts or with a class and a datatype for range, a property whose domains (or ranges) are disjoint, a class
@@ -203,6 +205,36 @@ Building is the build machine's cost, not the device's: metisc takes 245 MB and 
 composition without it takes a moment. Not measured: her Go runtime, a 32-bit device, and the sidecar (the
 sentences, 1.3 to 1.7 times the image on disk), which a host may or may not load.
 
+## Cuts: what an image compiles
+
+An image cannot compile the whole vocabulary (the table above), and it need not: her rules name a few classes. A
+**cut** is that list, written by hand (`cuts/<name>/cut`); `tools/cut.py` derives from the whole vocabulary:
+
+| file | holds |
+|---|---|
+| `cuts/<name>/terms.llp` | the instance: the cut's classes, and no property, value or datatype |
+| `cuts/<name>/facts.llp` | what the whole says among them: the nearest of them above each, and which are never the same thing |
+| `cuts/<name>/world.llp` | the cut with the logic member, to load |
+| `cuts/<name>/above.tsv` | every other class, and the nearest classes of the cut above it |
+
+In a composition a type gets its members in one place, the capacity's instance, and the same abstract type is the
+same in every member (metis-lang spec 15, I6): so a composition has one cut, and it is what its capacity includes.
+`above.tsv` is for her semantic world: a thing of any class of the vocabulary (a plugin's, a provider's) is judged
+as the classes of the cut above it, so no machine needs a compiler for a class it has not met.
+
+`cuts/nina` is hers: her own 78 classes and the four upper classes that stand where her `object` stood, 82 in all,
+as many as her image holds today. The check holds it to the whole: among those 82 it says exactly what the whole
+says of "under" (317 pairs) and of "never both" (2,848 pairs). Against her own tree of today, "under" is the same
+pair for pair (286 among her 78), and "never both" holds everything she stated and 79 pairs more: a record is no
+device, door, lock, opening, tool or window (the whole knows it; her tree only knew both were objects).
+A rule over the cut grounds as her rules do now: 82 for any class, 317 for a class and each one above it.
+
+What the table does, and does not yet: 4,939 other classes reduce to the cut, most to an upper class (2,409 to
+`intangible`, 1,135 to `information`, 319 to `device`, 296 to `occurrence`, 245 to `agent`, 210 to `place`; 243
+only to `thing`: substances, systems, anatomy). A luminaire reduces to `device`, not to her `lighting`, because
+`lighting` is what goes on and a luminaire is a thing: what a kind of device serves is a relation between classes,
+not a place in the tree, and nothing states it yet.
+
 ## Keeping it
 
 Change a module's `facts.llp` by hand: a term is its declaration (`class(X).`, `property(X).`, `value(X).`,
@@ -211,6 +243,7 @@ places (a term renamed or moved, a batch of statements to place by the layers), 
 in the files' own form. Then:
 
     ontology3/tools/terms.py                       # derive the instances; refuses what is declared twice or not at all
+    ontology3/tools/cut.py                         # derive the cuts
     METISC=… METISPY=… ontology3/check.py          # must end "CONSISTENT"
 
 `logic/logic.llp` holds every relation and rule; `model.py` reads it as written and holds no rule of its own.
