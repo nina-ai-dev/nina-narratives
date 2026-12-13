@@ -237,7 +237,9 @@ def main():
         print("== 5. the cuts: what an image compiles says, among its classes, what the whole says")
         import cut as cutting
         cout, cproblems, creport = cutting.files(root)
-        cstale = [k for k, v in cout.items() if not os.path.exists(os.path.join(root, k)) or open(os.path.join(root, k)).read() != v]
+        def there(k):   # a file a cut writes outside ontology3 (`@tree`) is read where it really is
+            return os.path.normpath(os.path.join(HERE if os.path.normpath(k).startswith("..") else root, k))
+        cstale = [k for k, v in cout.items() if not os.path.exists(there(k)) or open(there(k)).read() != v]
         for p in cproblems:
             print("  BAD " + p)
         if cstale:
@@ -260,7 +262,7 @@ def main():
             lm = model.Model(rules, model.facts_of(os.path.join(root, "cuts", name, "facts.llp")))
             fl = [(n, row) for n in flaws for row in lm.rows(n)]
             k = r["cut"]
-            under_cut = {(c, d) for c, d in lm.rows("above")}
+            under_cut = {(c, d) for c, d in lm.rows("above") if c in k and d in k}   # its free names are no class of the whole
             under_all = {(c, d) for c, d in whole.rows("above") if c in k and d in k}
             never_cut, never_all = never_both(lm, k), never_both(whole, k)
             ok = not err and lint.endswith("no lint finding") and not fl and under_cut == under_all and never_cut == never_all

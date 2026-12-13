@@ -11,18 +11,32 @@ class(cooling). sub_class(cooling, function).
 class(dehumidifying). sub_class(dehumidifying, function).
 class(lighting). sub_class(lighting, function).
 class(shading). sub_class(shading, function).
+% a wait that runs by itself and ends by itself
 class(timer). sub_class(timer, function).
+% the home's mode as a whole: night, away, home
 class(scene). sub_class(scene, function).
+% the mood is not a mode: guests may change it, and not the mode (the user, 2026-12-01). Not under scene, or an offer
+% to set the scene would also be one to set the mood
 class(mood). disjoint(mood, scene). sub_class(mood, function).
+% a place kept to what somebody wants of its air (a goal: qualities wanted). To set it is to state the goal; to end
+% it, to take the goal back. Not a device's function: whatever drives the quality there serves it
 class(climate). disjoint(climate, mood). disjoint(climate, scene). sub_class(climate, function).
 class(supply). disjoint(supply, device). disjoint(supply, record). sub_class(supply, physical_object).
 class(cleaner). sub_class(cleaner, supply).
 class(tool). sub_class(tool, physical_object).
+% harm that happens by itself (a detector's word for it): nothing of hers stops it, and a person must hear of it.
+% She is no alarm: what must not fail has its own (as the common assistants say of their automations)
 class(hazard). disjoint(delivery, hazard). disjoint(hazard, weather). sub_class(hazard, phenomenon).
+% the machine she runs on past its limit (a Pi in a closed office): a hazard, told at once to whoever is near, quiet
+% or not, so that a person opens the window or the cupboard before it is shut down (the maintainer, 2026-12-07)
 class(overheating). sub_class(overheating, hazard).
 class(gas_hazard). sub_class(gas_hazard, hazard).
 class(leak). sub_class(leak, hazard).
 class(smoke). sub_class(smoke, hazard).
+% somebody comes in after nobody was there (a presence sensor's word for it, or a device's): what somebody does, and
+% the occasion for a word of hers. She does not know who: that is said, not sensed
 class(arrival). sub_class(arrival, activity). sub_class(arrival, arrive_action).
+% somebody who was here earlier today is here again (after lunch): an arrival, with a lighter word
 class(coming_back). sub_class(coming_back, arrival).
+% somebody who came in is still there a while later and nobody has spoken: the occasion for small talk
 class(lingering). sub_class(lingering, activity).

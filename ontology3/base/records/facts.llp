@@ -10,6 +10,11 @@ class(document_collection). disjoint(document_collection, calendar). disjoint(do
 class(feed). disjoint(feed, calendar). disjoint(feed, document). disjoint(feed, document_collection).
   disjoint(feed, entry). disjoint(feed, plan). disjoint(feed, statement). sub_class(feed, data_feed).
   sub_class(feed, record).
+% The desk: calendars, documents and news (ontology/fields/desk.yaml, as above). A calendar is the record that holds
+% a person's or a group's appointments, whoever keeps it (Google, a CalDAV server). A document is a record a person
+% reads and writes (a page, a note, a card of a deck); a collection holds documents or other collections (a
+% notebook, a book, a shelf, a deck, a folder). A feed is a publisher's running record of its stories; a story or a
+% headline is a statement of that publisher, never a fact of hers.
 class(calendar). disjoint(calendar, entry). disjoint(calendar, plan). disjoint(calendar, statement).
   sub_class(calendar, record).
 class(entry). sub_class(entry, list_item). sub_class(entry, record).
@@ -164,6 +169,7 @@ class(runtime_platform). sub_class(runtime_platform, software_application).
 class(web_application). sub_class(web_application, software_application).
 class(software_source_code). sub_class(software_source_code, creative_work).
 class(special_announcement). sub_class(special_announcement, creative_work).
+% what a person told her about somebody (who it is, their part here): the world keeps it with who said it
 class(statement). sub_class(statement, creative_work). sub_class(statement, record).
 class(thesis). sub_class(thesis, creative_work).
 class(tv_season). sub_class(tv_season, creative_work). sub_class(tv_season, creative_work_season).

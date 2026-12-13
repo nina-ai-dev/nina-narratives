@@ -35,9 +35,17 @@ class(ticket). disjoint(calendar, ticket). disjoint(document, ticket). disjoint(
 class(tourist_attraction). domain_includes(available_language, tourist_attraction).
   sub_class(tourist_attraction, place).
 class(tourist_destination). sub_class(tourist_destination, place).
+% travel (methodology/ONTOLOGY-FIRST.md, the first field written before its provider): somebody goes from one place
+% to another, by any means. A connection found in a timetable is a statement of its carrier; a ticket is a record.
 class(journey). disjoint(journey, gathering). disjoint(journey, procedure). disjoint(journey, rest).
   domain_includes(has_distance, journey). sub_class(journey, activity).
   sub_class(journey, intransitive_activity_action). sub_class(journey, move_action).
+% Its notions, from the travel providers read on 2026-12-09 (ontology/fields/travel.yaml: who names what). A journey is
+% made of legs, each one ride or walk between two stops; a leg is a journey in small, so what holds for a journey
+% holds for it. A stop is where one boards or leaves (a station, an airport, a bus stop), with its platform or gate.
+% A departure is a carrier's run leaving a stop at its time: it happens whether or not anybody rides. A disruption
+% is what a carrier reports against its runs (a delay, a cancellation, a closure). A ticket is the record of a place
+% reserved. The carrier is a service; a price or a timetable's answer is a statement of that service.
 class(leg). sub_class(leg, journey).
 class(travel_agency). sub_class(travel_agency, local_business).
 class(trip). domain_includes(offers, trip). domain_includes(provider, trip). sub_class(trip, intangible).

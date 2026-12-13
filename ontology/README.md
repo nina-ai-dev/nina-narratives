@@ -6,7 +6,7 @@ in the metis shell (metispy). Level 1 of it runs in the home director (`devices/
 
 | Domain | It knows | Needs |
 |---|---|---|
-| `classes` | what there is: one tree, and which classes are never the same thing | - |
+| `classes` | what there is: one tree, and which classes are never the same thing. Its facts are derived (see below) | - |
 | `qualities` | what can be observed and changed about a place, in levels; how it travels between here, beside and outside | - |
 | `evidence` | which source is believed over which; what a disagreement means | - |
 | `activity` | what can be done to a class and which deeds are easily taken back; coming, going on, over, waiting; what follows what; what a part of the day is for; what is used up | classes |
@@ -14,6 +14,15 @@ in the metis shell (metispy). Level 1 of it runs in the home director (`devices/
 | `remedy` | what would help, derived from what things do | classes, qualities, activity, influence |
 | `agency` | who may do what; what becomes of her own ideas | classes, activity |
 | `meaning` | how a concept from outside is tied to a class | classes |
+
+## The classes come from the united vocabulary
+
+`classes/facts.llp` is not written by hand any more: it is the cut `../ontology3/cuts/nina` of the united vocabulary
+(`../ontology3`), written in this unit's form by `ontology3/tools/cut.py`. A class of hers is added, renamed or
+placed there (in the module of its domain, with the note of why), listed in `cuts/nina/cut`, and derived here;
+`ontology3/check.py` holds the cut to the whole vocabulary. Three names changed with it: `service` (a class) is
+`service_agent`, `gas` is `gas_hazard`, `collection` is `document_collection`; `object` is gone, and what stood
+under it stands under `physical_object` or `information`.
 
 ## Layout
 

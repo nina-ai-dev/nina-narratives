@@ -19,9 +19,9 @@ NEEDS_CONSENT = {('begin', 'cooking'), ('begin', 'procedure'), ('end', 'cleaning
            ('remove', 'statement'), ('publish', 'statement'),
            # the fields written before their providers (2026-12-09): their records are records (removing and passing
            # them on lasting, as an entry's); a journey reserved or released is bought or given up; a document revised
-           ('remove', 'calendar'), ('remove', 'collection'), ('remove', 'document'), ('remove', 'feed'),
+           ('remove', 'calendar'), ('remove', 'document_collection'), ('remove', 'document'), ('remove', 'feed'),
            ('remove', 'order'), ('remove', 'recipe'), ('remove', 'ticket'),
-           ('publish', 'calendar'), ('publish', 'collection'), ('publish', 'document'), ('publish', 'feed'),
+           ('publish', 'calendar'), ('publish', 'document_collection'), ('publish', 'document'), ('publish', 'feed'),
            ('publish', 'order'), ('publish', 'recipe'), ('publish', 'ticket'),
            ('reserve', 'journey'), ('reserve', 'leg'), ('release', 'journey'), ('release', 'leg'),
            ('revise', 'document'),

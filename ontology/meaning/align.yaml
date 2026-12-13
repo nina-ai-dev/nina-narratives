@@ -7,9 +7,10 @@ class:
   agent: {iri: "http://www.w3.org/ns/prov#Agent", match: close}
   person: {iri: "http://xmlns.com/foaf/0.1/Person", match: exact}
   group: {iri: "http://xmlns.com/foaf/0.1/Group", match: close}
-  service: {iri: "https://schema.org/Service", match: related}
+  service_agent: {iri: "https://schema.org/Service", match: related}
   place: {iri: "https://schema.org/Place", match: close}
-  object: {iri: "https://schema.org/Thing", match: broad}
+  physical_object: {nina_only: "An upper class of the united vocabulary (ontology3): what is there and can be touched; a device, an opening, a supply stand under it."}
+  information: {nina_only: "An upper class of the united vocabulary (ontology3): what is recorded or said about things; her records stand under it."}
   device: {iri: "https://saref.etsi.org/core/Device", match: close, also: [{iri: "https://brickschema.org/schema/Brick#Equipment", match: close}]}
   opening: {nina_only: "An opening the home can act on without the access semantics of a door or lock."}
   window: {iri: "http://www.wikidata.org/entity/Q35473", match: close}
@@ -72,13 +73,13 @@ class:
   recipe: {iri: "https://schema.org/Recipe", match: exact}
   calendar: {nina_only: "The record that holds a person's or a group's appointments, whoever keeps it."}
   document: {iri: "https://schema.org/DigitalDocument", match: close}
-  collection: {iri: "https://schema.org/Collection", match: close}
+  document_collection: {iri: "https://schema.org/Collection", match: close}
   feed: {iri: "https://schema.org/DataFeed", match: close}
   hazard: {iri: "https://brickschema.org/schema/Brick#Alarm", match: related}
   smoke: {iri: "https://brickschema.org/schema/Brick#Smoke_Detection_Alarm", match: related}
   leak: {iri: "https://brickschema.org/schema/Brick#Leak_Alarm", match: related}
   overheating: {iri: "https://brickschema.org/schema/Brick#High_Temperature_Alarm", match: related}
-  gas: {iri: "https://brickschema.org/schema/Brick#CO_Sensor", match: related}
+  gas_hazard: {iri: "https://brickschema.org/schema/Brick#CO_Sensor", match: related}
   weather: {iri: "http://www.wikidata.org/entity/Q11663", match: close}
   rain: {iri: "http://www.wikidata.org/entity/Q7925", match: exact}
   sunshine: {iri: "http://www.wikidata.org/entity/Q193788", match: close}

@@ -1,120 +1,102 @@
-% ontology/classes, the knowledge. The upper classes are fixed; those of home life below them grow by approval.
-catalog onto_classes_facts 1.
-type class {thing
-  agent person group service
-  place
-  object device opening window door lock supply food cleaner tool record plan appointment entry automation_definition statement
-  occurrence activity function phenomenon
-  unnamed_a unnamed_b unnamed_c
-  procedure cooking washing cleaning
-  gathering meeting meal
-  rest sleep
-  play music viewing
-  bathing task
-  airing heating cooling dehumidifying lighting shading timer scene mood climate
-  weather rain sunshine frost heatwave storm
-  hazard smoke leak gas overheating
-  arrival lingering coming_back work journey leg stop departure disruption ticket
-  order parcel delivery recipe
-  calendar document collection feed}.
-% upper
-is_a(agent, thing). is_a(place, thing). is_a(object, thing). is_a(occurrence, thing).
-is_a(person, agent). is_a(group, agent). is_a(service, agent).
-is_a(device, object). is_a(opening, object). is_a(window, opening).
-% a door and a lock are not openings like a window: what they let in is people (the user, 2026-12-01)
-is_a(door, object). is_a(lock, object). is_a(supply, object). is_a(tool, object). is_a(record, object).
+% ontology/classes, the knowledge: the classes her rules reason with, which is under which, and which are
+% never the same thing. DERIVED by ontology3/tools/cut.py from ontology3 (the list cuts/nina/cut, the
+% vocabulary's statements): do not edit. A class, and why it is so, is kept in ontology3's modules.
+catalog onto_classes_facts 2.
+type class { thing agent person group service_agent place device opening window door lock supply food cleaner tool
+  record plan appointment entry automation_definition statement occurrence activity function phenomenon procedure
+  cooking washing cleaning gathering meeting meal rest sleep play music viewing bathing task airing heating cooling
+  dehumidifying lighting shading timer scene mood climate weather rain sunshine frost heatwave storm hazard smoke leak
+  gas_hazard overheating arrival lingering coming_back work journey leg stop departure disruption ticket order parcel
+  delivery recipe calendar document document_collection feed physical_object information unnamed_a unnamed_b unnamed_c}.
+is_a(agent, thing). disjoint(agent, information). disjoint(agent, occurrence). disjoint(agent, physical_object).
+  disjoint(agent, place).
+is_a(person, agent). disjoint(person, service_agent).
+is_a(group, agent). disjoint(group, person).
+is_a(service_agent, agent).
+is_a(place, thing).
+is_a(device, physical_object). disjoint(device, parcel). disjoint(device, supply).
+is_a(opening, physical_object). disjoint(opening, parcel).
+is_a(window, opening).
+is_a(door, physical_object). disjoint(door, lock). disjoint(door, opening). disjoint(door, parcel).
+is_a(lock, physical_object). disjoint(lock, opening). disjoint(lock, parcel).
+is_a(supply, physical_object).
+is_a(food, supply).
+is_a(cleaner, supply).
+is_a(tool, physical_object).
+is_a(record, information).
+is_a(plan, record). disjoint(plan, recipe). disjoint(plan, ticket).
+is_a(appointment, plan).
+is_a(entry, record). disjoint(entry, feed). disjoint(entry, order). disjoint(entry, recipe). disjoint(entry, ticket).
 is_a(automation_definition, plan).
-is_a(plan, record). is_a(appointment, plan). is_a(entry, record).
-% what a person told her about somebody (who it is, their part here): the world keeps it with who said it
-is_a(statement, record).
-is_a(activity, occurrence).      % somebody does it
-is_a(function, occurrence).      % something works (saref: a device's function)
-is_a(phenomenon, occurrence).    % it happens by itself
-% Nameless members: a closed type cannot take a new name, but it holds a few free ones. What a person names that no
-% class of hers covers (the dog barking) is bound to one for as long as it stands; her rules know nothing of it but
-% that it is an occurrence, and what her model supposes of it (ontology/pursuit: supposed). LOOP.md, open words.
-is_a(unnamed_a, occurrence). is_a(unnamed_b, occurrence). is_a(unnamed_c, occurrence).
-disjoint(agent, place). disjoint(agent, object). disjoint(agent, occurrence).
-disjoint(place, object). disjoint(place, occurrence). disjoint(object, occurrence).
-disjoint(activity, function). disjoint(activity, phenomenon). disjoint(function, phenomenon).
-disjoint(door, opening). disjoint(lock, opening). disjoint(door, lock).
-disjoint(supply, device). disjoint(supply, record). disjoint(person, service).
-% home life
-is_a(food, supply). is_a(cleaner, supply).
-is_a(procedure, activity). is_a(gathering, activity). is_a(rest, activity). is_a(play, activity). is_a(bathing, activity).
-is_a(task, activity).           % work she is asked to do, or hands to somebody
-is_a(cooking, procedure). is_a(washing, procedure). is_a(cleaning, procedure).
-is_a(meeting, gathering). is_a(meal, gathering).
+is_a(statement, record). disjoint(statement, ticket).
+is_a(occurrence, thing). disjoint(occurrence, physical_object). disjoint(occurrence, place).
+is_a(activity, occurrence). disjoint(activity, function). disjoint(activity, phenomenon).
+is_a(function, occurrence). disjoint(function, phenomenon).
+is_a(phenomenon, occurrence).
+is_a(procedure, activity). disjoint(procedure, rest).
+is_a(cooking, procedure).
+is_a(washing, procedure).
+is_a(cleaning, procedure).
+is_a(gathering, activity). disjoint(gathering, journey). disjoint(gathering, rest).
+is_a(meeting, gathering).
+is_a(meal, gathering).
+is_a(rest, activity).
 is_a(sleep, rest).
-is_a(music, play). is_a(viewing, play).
-is_a(airing, function). is_a(heating, function). is_a(cooling, function). is_a(dehumidifying, function).
-is_a(lighting, function). is_a(shading, function).
-is_a(timer, function).          % a wait that runs by itself and ends by itself
-is_a(scene, function).          % the home's mode as a whole: night, away, home
-% the mood is not a mode: guests may change it, and not the mode (the user, 2026-12-01). Not under scene, or an offer
-% to set the scene would also be one to set the mood
+is_a(play, activity). disjoint(play, rest).
+is_a(music, play).
+is_a(viewing, play).
+is_a(bathing, activity).
+is_a(task, activity).
+is_a(airing, function).
+is_a(heating, function).
+is_a(cooling, function).
+is_a(dehumidifying, function).
+is_a(lighting, function).
+is_a(shading, function).
+is_a(timer, function).
+is_a(scene, function).
 is_a(mood, function). disjoint(mood, scene).
-% a place kept to what somebody wants of its air (a goal: qualities wanted). To set it is to state the goal; to end
-% it, to take the goal back. Not a device's function: whatever drives the quality there serves it
-is_a(climate, function). disjoint(climate, scene). disjoint(climate, mood).
+is_a(climate, function). disjoint(climate, mood). disjoint(climate, scene).
 is_a(weather, phenomenon).
-is_a(rain, weather). is_a(sunshine, weather). is_a(frost, weather). is_a(heatwave, weather). is_a(storm, weather).
-% harm that happens by itself (a detector's word for it): nothing of hers stops it, and a person must hear of it.
-% She is no alarm: what must not fail has its own (as the common assistants say of their automations)
+is_a(rain, weather).
+is_a(sunshine, weather).
+is_a(frost, weather).
+is_a(heatwave, weather).
+is_a(storm, weather).
 is_a(hazard, phenomenon). disjoint(hazard, weather).
-% somebody comes in after nobody was there (a presence sensor's word for it, or a device's): what somebody does, and
-% the occasion for a word of hers. She does not know who: that is said, not sensed
+is_a(smoke, hazard).
+is_a(leak, hazard).
+is_a(gas_hazard, hazard).
+is_a(overheating, hazard).
 is_a(arrival, activity).
-% somebody who came in is still there a while later and nobody has spoken: the occasion for small talk
 is_a(lingering, activity).
-% somebody who was here earlier today is here again (after lunch): an arrival, with a lighter word
 is_a(coming_back, arrival).
-% people at their work here (an office in its working hours, much of it meetings she does not hear of)
 is_a(work, activity).
-% travel (methodology/ONTOLOGY-FIRST.md, the first field written before its provider): somebody goes from one place
-% to another, by any means. A connection found in a timetable is a statement of its carrier; a ticket is a record.
-is_a(journey, activity). disjoint(journey, rest). disjoint(journey, gathering). disjoint(journey, procedure).
-% Its notions, from the travel providers read on 2026-12-09 (ontology/fields/travel.yaml: who names what). A journey is
-% made of legs, each one ride or walk between two stops; a leg is a journey in small, so what holds for a journey
-% holds for it. A stop is where one boards or leaves (a station, an airport, a bus stop), with its platform or gate.
-% A departure is a carrier's run leaving a stop at its time: it happens whether or not anybody rides. A disruption
-% is what a carrier reports against its runs (a delay, a cancellation, a closure). A ticket is the record of a place
-% reserved. The carrier is a service; a price or a timetable's answer is a statement of that service.
+is_a(journey, activity). disjoint(journey, procedure). disjoint(journey, rest).
 is_a(leg, journey).
 is_a(stop, place).
-is_a(departure, phenomenon). is_a(disruption, phenomenon).
-disjoint(departure, weather). disjoint(departure, hazard). disjoint(disruption, weather). disjoint(disruption, hazard).
-disjoint(departure, disruption).
-is_a(ticket, record). disjoint(ticket, plan). disjoint(ticket, statement). disjoint(ticket, entry).
-% Provisioning: shopping and cooking (ontology/fields/provisioning.yaml, from the providers read on 2026-12-09). What
-% is still to buy is an entry of a list, as before. An order is the record of a purchase placed with a seller (its
-% number, its day, its total, what was ordered); a parcel is the thing on its way, with its carrier's number; a
-% delivery is its arriving, which happens whether or not anybody is in. A recipe is the record of how a dish is
-% made: what it needs (food) and its steps; cooking it is the procedure, a week's recipes a plan. The seller and the
-% carrier are services; a price, a rate or a tracking line is a statement of theirs.
-is_a(order, record). disjoint(order, plan). disjoint(order, statement). disjoint(order, entry). disjoint(order, ticket).
-is_a(recipe, record). disjoint(recipe, plan). disjoint(recipe, statement). disjoint(recipe, entry). disjoint(recipe, ticket).
-disjoint(recipe, order).
-is_a(parcel, object). disjoint(parcel, device). disjoint(parcel, record). disjoint(parcel, opening). disjoint(parcel, lock).
-disjoint(parcel, door). disjoint(parcel, tool).
-is_a(delivery, phenomenon). disjoint(delivery, weather). disjoint(delivery, hazard). disjoint(delivery, departure).
-disjoint(delivery, disruption).
-% The desk: calendars, documents and news (ontology/fields/desk.yaml, as above). A calendar is the record that holds
-% a person's or a group's appointments, whoever keeps it (Google, a CalDAV server). A document is a record a person
-% reads and writes (a page, a note, a card of a deck); a collection holds documents or other collections (a
-% notebook, a book, a shelf, a deck, a folder). A feed is a publisher's running record of its stories; a story or a
-% headline is a statement of that publisher, never a fact of hers.
-is_a(calendar, record). is_a(document, record). is_a(collection, record). is_a(feed, record).
-disjoint(calendar, plan). disjoint(calendar, statement). disjoint(calendar, entry). disjoint(calendar, ticket).
-disjoint(calendar, order). disjoint(calendar, recipe).
-disjoint(document, plan). disjoint(document, statement). disjoint(document, entry). disjoint(document, ticket).
-disjoint(document, order). disjoint(document, calendar).
-disjoint(collection, plan). disjoint(collection, statement). disjoint(collection, entry). disjoint(collection, ticket).
-disjoint(collection, order). disjoint(collection, recipe). disjoint(collection, calendar). disjoint(collection, document).
-disjoint(feed, plan). disjoint(feed, statement). disjoint(feed, entry). disjoint(feed, ticket). disjoint(feed, order).
-disjoint(feed, recipe). disjoint(feed, calendar). disjoint(feed, document). disjoint(feed, collection).
-is_a(smoke, hazard). is_a(leak, hazard). is_a(gas, hazard).
-% the machine she runs on past its limit (a Pi in a closed office): a hazard, told at once to whoever is near, quiet
-% or not, so that a person opens the window or the cupboard before it is shut down (the maintainer, 2026-12-07)
-is_a(overheating, hazard).
-disjoint(procedure, rest). disjoint(rest, play). disjoint(rest, gathering).
+is_a(departure, phenomenon). disjoint(departure, disruption). disjoint(departure, hazard).
+  disjoint(departure, weather).
+is_a(disruption, phenomenon). disjoint(disruption, hazard). disjoint(disruption, weather).
+is_a(ticket, record).
+is_a(order, record). disjoint(order, plan). disjoint(order, recipe). disjoint(order, statement).
+  disjoint(order, ticket).
+is_a(parcel, physical_object). disjoint(parcel, tool).
+is_a(delivery, phenomenon). disjoint(delivery, departure). disjoint(delivery, disruption). disjoint(delivery, hazard).
+  disjoint(delivery, weather).
+is_a(recipe, record). disjoint(recipe, statement). disjoint(recipe, ticket).
+is_a(calendar, record). disjoint(calendar, document). disjoint(calendar, document_collection).
+  disjoint(calendar, entry). disjoint(calendar, feed). disjoint(calendar, order). disjoint(calendar, plan).
+  disjoint(calendar, recipe). disjoint(calendar, statement). disjoint(calendar, ticket).
+is_a(document, record). disjoint(document, document_collection). disjoint(document, entry). disjoint(document, feed).
+  disjoint(document, order). disjoint(document, plan). disjoint(document, statement). disjoint(document, ticket).
+is_a(document_collection, record). disjoint(document_collection, entry). disjoint(document_collection, feed).
+  disjoint(document_collection, order). disjoint(document_collection, plan). disjoint(document_collection, recipe).
+  disjoint(document_collection, statement). disjoint(document_collection, ticket).
+is_a(feed, record). disjoint(feed, order). disjoint(feed, plan). disjoint(feed, recipe). disjoint(feed, statement).
+  disjoint(feed, ticket).
+is_a(physical_object, thing). disjoint(physical_object, place).
+is_a(information, thing). disjoint(information, occurrence). disjoint(information, physical_object).
+  disjoint(information, place).
+% free names: a closed type cannot take a new name, but it holds a few free ones
+is_a(unnamed_a, occurrence). is_a(unnamed_b, occurrence). is_a(unnamed_c, occurrence).

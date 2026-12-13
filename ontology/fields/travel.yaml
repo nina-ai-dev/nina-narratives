@@ -15,7 +15,7 @@ entities:
     from: {bvg: "locations, stops", anachb: "search.sh: name, extId, type, coordinates", bahn: "station names",
            aviationstack: "departure.airport/iata, arrival.airport/iata", amadeus: "IATA codes"}
   carrier:
-    class: service
+    class: service_agent
     fields: [name, code]
     from: {aviationstack: "airline.name", amadeus: "carrier code", bahn: "Deutsche Bahn itself"}
   departure:

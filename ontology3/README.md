@@ -39,15 +39,16 @@ entity); a lower one never knows.
 | `policy`: what may be known and done | `privacy` | purposes, legal bases, data categories, consent, measures, risk |
 | | `rights` | policies, permissions, prohibitions, duties, constraints |
 
-Two more are to come from her own ontology (`../ontology`), when its rules are rebased on this tree: `policy` gains
-`security` and `sensing` (which source is believed, what may be sensed), and a group `behavior` above the three
-holds how she reasons and acts: `activity`, `influence`, `remedy`, `agency`, `pursuit`, `attention`.
+Her own reasoning units (`../ontology`) belong above these: `security` and `evidence` (which source is believed)
+with `policy`, and a group `behavior` on top: `qualities`, `activity`, `influence`, `remedy`, `agency`, `pursuit`,
+`attention`, `meaning`. They read this tree already ("Cuts" below) but stand where they stood: two hosts find
+them by their path, so moving them is a change to those hosts first.
 
 ## Her own classes
 
 The classes of her own ontology (`../ontology/classes/facts.llp`: 82, with what is under what and what is never the
-same thing) stand in this tree, in the modules of their domains. Every one of her 159 statements still follows
-here, and no flaw arose. Her rules still read `../ontology`; rebasing them on this tree is the next step ("Cuts" below is what they will compile).
+same thing) stand in this tree, in the modules of their domains, each with the note she wrote of it. Every one of
+her 159 statements still follows here, and no flaw arose. Her rules read the tree from here ("Cuts" below).
 
 - 19 were here already under her name or another: `thing`, `agent`, `person`, `group`, `place`, `occurrence`,
   `device`, `window`, `door`, `plan`, `statement`, `document`, `recipe`, `order`, `ticket`, and three whose standard
@@ -67,7 +68,7 @@ here, and no flaw arose. Her rules still read `../ontology`; rebasing them on th
   `collection` of documents.
 - Her `object` (anything that is no agent, place or occurrence) is not a class here: what stood under it stands
   under `physical_object` (a device, a lock, a supply) or under `information` (her `record`). Her three nameless
-  classes (`unnamed_a` …) are not vocabulary: the instance an image compiles will give free names.
+  classes (`unnamed_a` …) are not vocabulary: the cut gives them, as free names.
 - One contradiction, settled her way: the standards had `order` and `ticket` as `intangible`, she has them as
   records, and nothing is both. They are records.
 - Stated to tie hers to the standard tree: an `activity` is an `action`, a `record` is `information`; an `arrival`
@@ -222,16 +223,26 @@ same in every member (metis-lang spec 15, I6): so a composition has one cut, and
 `above.tsv` is for her semantic world: a thing of any class of the vocabulary (a plugin's, a provider's) is judged
 as the classes of the cut above it, so no machine needs a compiler for a class it has not met.
 
-`cuts/nina` is hers: her own 78 classes and the four upper classes that stand where her `object` stood, 82 in all,
-as many as her image holds today. The check holds it to the whole: among those 82 it says exactly what the whole
-says of "under" (317 pairs) and of "never both" (2,848 pairs). Against her own tree of today, "under" is the same
-pair for pair (286 among her 78), and "never both" holds everything she stated and 79 pairs more: a record is no
-device, door, lock, opening, tool or window (the whole knows it; her tree only knew both were objects).
-A rule over the cut grounds as her rules do now: 82 for any class, 317 for a class and each one above it.
+`cuts/nina` is hers: her own 78 classes and the two upper classes that stand where her `object` stood
+(`physical_object`, `information`), 80, and three free names (`unnamed_a` …: a closed type cannot take a new name,
+so it holds a few for what a person names that no class covers). The check holds it to the whole: among those 80 it
+says exactly what the whole says of "under" (313 pairs) and of "never both" (2,689 pairs). Against her own tree as
+she wrote it, "under" is the same pair for pair (286 among her 78), and "never both" holds everything she stated
+and 79 pairs more: a record is no device, door, lock, opening, tool or window (the whole knows it; her tree only
+knew both were objects). The other upper classes are left out on purpose: every class more costs her image about
+two in a hundred ground rules, and no rule of hers speaks of an intangible.
 
-What the table does, and does not yet: 4,939 other classes reduce to the cut, most to an upper class (2,409 to
-`intangible`, 1,135 to `information`, 319 to `device`, 296 to `occurrence`, 245 to `agent`, 210 to `place`; 243
-only to `thing`: substances, systems, anatomy). A luminaire reduces to `device`, not to her `lighting`, because
+**Her rules read this cut.** The list says `@tree ../../../ontology/classes/facts.llp`: `tools/cut.py` writes the cut
+once more in the form her tree unit reads (`type class`, one `is_a` each, `disjoint`), and that file, once written
+by hand, is now derived: a class of hers is added or changed here, in the vocabulary and in the list, never there.
+The form is kept because two hosts read that file line by line (metis-runtime's ontolink, nina-live's loop), and
+her units by their directory under `../ontology`: so her units have not moved into the groups above, and their
+relations keep their names (`is_a`, `within`, `never`). With the cut her whole ontology is 211,833 ground rules
+(207,586 before: one class more).
+
+What the table does, and does not yet: 4,941 other classes reduce to the cut, most to an upper class (1,135 to
+`information`, 319 to `device`, 296 to `occurrence`, 245 to `agent`, 210 to `place`; 2,658 only to `thing`: what
+is intangible, substances, systems, anatomy). A luminaire reduces to `device`, not to her `lighting`, because
 `lighting` is what goes on and a luminaire is a thing: what a kind of device serves is a relation between classes,
 not a place in the tree, and nothing states it yet.
 

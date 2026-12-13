@@ -155,6 +155,12 @@ class(offer). domain_includes(accepted_payment_method, offer). domain_includes(a
 class(aggregate_offer). domain_includes(offers, aggregate_offer). sub_class(aggregate_offer, offer).
 class(offer_for_lease). sub_class(offer_for_lease, offer).
 class(offer_for_purchase). sub_class(offer_for_purchase, offer).
+% Provisioning: shopping and cooking (ontology/fields/provisioning.yaml, from the providers read on 2026-12-09). What
+% is still to buy is an entry of a list, as before. An order is the record of a purchase placed with a seller (its
+% number, its day, its total, what was ordered); a parcel is the thing on its way, with its carrier's number; a
+% delivery is its arriving, which happens whether or not anybody is in. A recipe is the record of how a dish is
+% made: what it needs (food) and its steps; cooking it is the procedure, a week's recipes a plan. The seller and the
+% carrier are services; a price, a rate or a tracking line is a statement of theirs.
 class(order). disjoint(calendar, order). disjoint(document, order). disjoint(document_collection, order).
   disjoint(feed, order). disjoint(order, entry). disjoint(order, plan). disjoint(order, statement).
   disjoint(order, ticket). domain_includes(broker, order). domain_includes(order_delivery, order).

@@ -5,14 +5,14 @@
 # anki-connect, bbc-news (RSS); fastmail, better-notion and blogwatcher are no longer in the registry (their
 # categories only). Her agenda (appointment, entry) and her mail (record) exist: this field is around them.
 field: desk
-classes: [calendar, document, collection, feed]     # new; appointment, entry, person, group, service, statement, record exist
+classes: [calendar, document, document_collection, feed]     # new; appointment, entry, person, group, service_agent, statement, record exist
 
 entities:
   calendar:
     class: calendar
     key: "the provider's id (a Google calendar id, a CalDAV collection's address)"
     fields: [name, owner, writable, time_zone]
-    links: {of: [person, group], by: service}
+    links: {of: [person, group], by: service_agent}
     from: {caldav: "vdirsyncer collections (iCloud, Google, Fastmail, Nextcloud)", scheduling: "list calendars"}
   event:
     class: appointment
@@ -22,7 +22,7 @@ entities:
   free_time:
     class: statement                                # what a calendar's keeper says is free: true when asked, no more
     fields: [start, end]
-    links: {of: [person, group], by: service}
+    links: {of: [person, group], by: service_agent}
     from: {scheduling: "free slots, availability, somebody else's public availability"}
   contact:
     class: person
@@ -32,12 +32,12 @@ entities:
     class: document
     key: "the provider's id"
     fields: [title, body, author, changed, link, tags]
-    links: {in: collection, by: service}
+    links: {in: document_collection, by: service_agent}
     from: {bookstack: "pages: get | create | update | delete, search", anki: "notes and cards", notion: "pages (category only)"}
   collection:
-    class: collection
+    class: document_collection
     fields: [name, kind]                            # kind: folder, notebook, book, chapter, shelf, deck
-    links: {in: collection, by: service}
+    links: {in: document_collection, by: service_agent}
     from: {bookstack: "shelves, books, chapters", anki: "decks, models"}
   feed:
     class: feed
@@ -51,7 +51,7 @@ entities:
     links: {in: feed, by: publisher}
     from: {bbc: "entries: title, link, description"}
   publisher:
-    class: service
+    class: service_agent
     fields: [name]
     from: {bbc: "BBC News"}
 

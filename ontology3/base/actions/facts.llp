@@ -22,10 +22,14 @@ class(start). sub_class(start, entity_influence). sub_class(start, instantaneous
 class(usage). sub_class(usage, entity_influence). sub_class(usage, instantaneous_event).
 class(occurrence). disjoint(occurrence, information). disjoint(occurrence, intangible).
   disjoint(occurrence, temporal_entity). sub_class(occurrence, thing).
+% something works (saref: a device's function)
 class(function). disjoint(function, phenomenon). sub_class(function, occurrence).
+% it happens by itself
 class(phenomenon). sub_class(phenomenon, occurrence).
+% somebody does it
 class(activity). disjoint(activity, function). disjoint(activity, phenomenon). sub_class(activity, action).
   sub_class(activity, occurrence).
+% people at their work here (an office in its working hours, much of it meetings she does not hear of)
 class(work). sub_class(work, activity).
 class(play). sub_class(play, activity). sub_class(play, play_action).
 class(viewing). sub_class(viewing, play).
@@ -34,6 +38,7 @@ class(rest). disjoint(rest, gathering). disjoint(rest, play). sub_class(rest, ac
 class(sleep). sub_class(sleep, rest).
 class(gathering). sub_class(gathering, activity).
 class(meeting). sub_class(meeting, gathering).
+% work she is asked to do, or hands to somebody
 class(task). sub_class(task, activity).
 class(procedure). disjoint(procedure, rest). sub_class(procedure, activity).
 class(action). disjoint(action, entity). sub_class(action, object). sub_class(action, occurrence).

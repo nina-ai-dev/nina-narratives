@@ -12,6 +12,10 @@ composition it is the capacity's instance, the one place a type gets its members
     cuts/<name>/above.tsv     every other class, and the nearest classes of the cut above it: the table by which
                               a thing of any class (a plugin's, a provider's) is judged as a class the rules know
 
+The list may also say `@free CLASS NAME…` (names of no class: a closed type's free ones, under a class of the cut)
+and `@tree PATH` (write the cut once more as a tree unit's facts: `type class`, one `is_a` each, `disjoint`; her own
+rules and their hosts read ../ontology/classes/facts.llp in that form).
+
     ontology3/tools/cut.py            write
     ontology3/tools/cut.py --check    say whether the written files are current
 
@@ -79,11 +83,22 @@ def wrap(parts, first="", then=""):
 
 def files(root=O3):
     classes, above, dis = whole(root)
-    out, problems, report = {}, [], {}
+    out, problems, report, exports = {}, [], {}, {}
     for name in cuts(root):
         text = open(os.path.join(root, "cuts", name, "cut")).read()
-        listed = [x for line in text.splitlines() for x in line.split("#")[0].split()]
+        listed, free, tree = [], [], None
+        for line in text.splitlines():
+            words = line.split("#")[0].split()
+            if words[:1] == ["@free"]:      # names of no class of the vocabulary: free ones, under a class of the cut
+                free += [(x, words[1]) for x in words[2:]]
+            elif words[:1] == ["@tree"]:    # also write the cut as a tree unit's facts (type class, is_a, disjoint)
+                tree = words[1]
+            else:
+                listed += words
         cut = set(listed)
+        for x, parent in free:
+            if x in classes or parent not in cut:
+                problems.append(f"cuts/{name}: @free {x}: it is a class of the vocabulary, or {parent} is not in the cut")
         for x in listed:
             if x not in classes:
                 problems.append(f"cuts/{name}: {x} is no class of the vocabulary")
@@ -103,10 +118,12 @@ def files(root=O3):
         for c in listed:
             body += wrap([f"class({c})."] + [f"sub_class({c}, {p})." for p in nearest(c, cut, above)] +
                          [f"disjoint({a}, {b})." for a, b in said if a == c], then="  ")
+        for x, parent in free:
+            body.append(f"class({x}). sub_class({x}, {parent}).")
         d = f"cuts/{name}"
         out[f"{d}/terms.llp"] = (f"% ontology3/{d}: the instance an image compiles: the classes of the cut. DERIVED by tools/cut.py from\n"
                                  f"% the list `cut`: do not edit.\ncatalog o3_cut_{name}_terms 1.\n" +
-                                 "\n".join(wrap(sorted(cut), first="type class {", then="  ")) + "}.\n"
+                                 "\n".join(wrap(sorted(cut | {x for x, _ in free}), first="type class {", then="  ")) + "}.\n"
                                  "type property {}.\ntype value {}.\ntype datatype {}.\n")
         out[f"{d}/facts.llp"] = (f"% ontology3/{d}: what the whole vocabulary says among the classes of the cut: the nearest of them above\n"
                                  "% each, and which are never the same thing. DERIVED by tools/cut.py: do not edit.\n"
@@ -114,11 +131,29 @@ def files(root=O3):
         out[f"{d}/world.llp"] = (f"% ontology3/{d} with the logic member. Load it with metisc or metispy. DERIVED by tools/cut.py: do not edit.\n"
                                  f"catalog o3_cut_{name}_world 1.\nlayers (dyn).\nstages (act).\n"
                                  'include "terms.llp".\ninclude "../../logic/logic.llp".\ninclude "facts.llp".\n')
+        if tree:   # the same, as a unit of one-parent `is_a` reads it (a host may read this file by its lines)
+            one = {c: nearest(c, cut, above) for c in listed}
+            many = sorted(c for c, ps in one.items() if len(ps) > 1)
+            if many:
+                problems.append(f"cuts/{name}: @tree asks one class above each, and {' '.join(many[:5])} have more")
+                continue
+            lines = [f"% {tree.split('/')[-3]}/{tree.split('/')[-2]}, the knowledge: the classes her rules reason with, which is under which, and which are",
+                     "% never the same thing. DERIVED by ontology3/tools/cut.py from ontology3 (the list cuts/" + name + "/cut, the",
+                     "% vocabulary's statements): do not edit. A class, and why it is so, is kept in ontology3's modules.",
+                     f"catalog onto_classes_facts 2."]
+            lines += wrap(listed + [x for x, _ in free], first="type class {", then="  ")
+            lines[-1] += "}."
+            for c in listed:
+                lines += wrap([f"is_a({c}, {p})." for p in one[c]] + [f"disjoint({a}, {b})." for a, b in said if a == c], then="  ") if one[c] or any(a == c for a, _ in said) else []
+            lines += ["% free names: a closed type cannot take a new name, but it holds a few free ones"]
+            lines += wrap([f"is_a({x}, {parent})." for x, parent in free])
+            exports[os.path.normpath(os.path.join("cuts", name, tree))] = "\n".join(lines) + "\n"
         rows = [(c, nearest(c, cut, above)) for c in sorted(classes - cut)]
         out[f"{d}/above.tsv"] = "".join(f"{c}\t{' '.join(ps)}\n" for c, ps in rows)
         report[name] = {"classes": len(cut), "under": sum(len(over[a]) for a in cut), "never": len(never), "stated": len(said),
                         "others": len(rows), "only_top": sorted(c for c, ps in rows if ps in ([], ["thing"])), "cut": cut,
                         "never_pairs": never}
+    out.update(exports)   # paths that lead out of ontology3 (`..`): the same files, for those who read them there
     return out, problems, report
 
 
@@ -133,6 +168,7 @@ def main():
         print("current" if not stale else "STALE: " + " ".join(stale))
         return 1 if stale else 0
     for k in stale:
+        os.makedirs(os.path.dirname(os.path.join(O3, k)), exist_ok=True)
         open(os.path.join(O3, k), "w").write(out[k])
     for name, r in report.items():
         print(f"cuts/{name}: {r['classes']} classes, {r['under']} under-pairs, {r['never']} never-pairs ({r['stated']} stated); "

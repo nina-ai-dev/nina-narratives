@@ -12,6 +12,8 @@ layers (a statement stands with the term of the highest group it names, under th
         term TYPE NAME MODULE                    a new term (TYPE: class property value datatype)
         rename OLD NEW                           a term's name, wherever it stands
         move NAME MODULE                         a term to another module
+        note NAME why it is so                   a comment line above the term (the files keep them: `% …` lines
+                                                 above a declaration are that term's)
         say REL(A, B).                           a statement (placed by the layers)
         unsay REL(A, B).                         take a statement back
         # a comment
@@ -42,22 +44,31 @@ class Vocabulary:
         self.order = {m: {t: [] for t in TYPES} for m in self.at}   # module → type → its terms, in the file's order
         self.kind, self.home = {}, {}
         self.stm = collections.defaultdict(list)         # term → the statements under it
+        self.note = collections.defaultdict(list)        # term → the comment lines above it (why it is so)
         self.new = []                                    # terms to be put in their place when written
         for m in self.at:
-            cur = None
+            cur, body, pending = None, False, []
             head = []
             for line in open(os.path.join(root, self.at[m], "facts.llp")).read().splitlines():
-                if line.startswith("% ──") or (cur is not None and not line.strip()):
+                if line.startswith("% ──"):
+                    body = True
                     continue
-                if cur is None and not re.match(r"(class|property|value|datatype)\(", line):
+                if body and not line.strip():
+                    continue
+                if body and line.startswith("%"):    # a note: it belongs to the term declared next
+                    pending.append(line)
+                    continue
+                if not body and not re.match(r"(class|property|value|datatype)\(", line):
                     head.append(line)
                     continue
+                body = True
                 facts = [(p, tuple(x.strip() for x in a.split(","))) for p, a in FACT.findall(line.split("%")[0])]
                 if not line.startswith(" "):
                     t, (x,) = facts[0]
                     if x in self.kind:
                         sys.exit(f"{x}: declared in {self.home[x]} and in {m}")
                     cur = x
+                    self.note[x], pending = pending, []
                     self.kind[x], self.home[x] = t, m
                     self.order[m][t].append(x)
                     facts = facts[1:]
@@ -111,6 +122,7 @@ class Vocabulary:
                 first = False
                 out.append(HEAD[t])
                 for x in self.order[m][t]:
+                    out += self.note.get(x, [])
                     parts = [f"{t}({x})."] + sorted(f"{p}({', '.join(a)})." for p, a in self.stm[x])
                     cur = ""
                     for s in parts:
@@ -166,6 +178,7 @@ class Vocabulary:
         sec = self.order[self.home[new]][self.kind[new]]
         sec[sec.index(old)] = new
         self.stm[new] = self.stm.pop(old, [])
+        self.note[new] = self.note.pop(old, [])
         for x in list(self.stm):
             self.stm[x] = [(p, tuple(new if y == old else y for y in a)) for p, a in self.stm[x]]
 
@@ -193,7 +206,7 @@ class Vocabulary:
 
 def apply(v, path):
     for n, line in enumerate(open(path).read().splitlines(), 1):
-        line = line.split("#")[0].strip()
+        line = line.strip() if line.lstrip().startswith("note ") else line.split("#")[0].strip()
         if not line:
             continue
         verb, _, rest = line.partition(" ")
@@ -205,6 +218,11 @@ def apply(v, path):
         elif verb == "module":
             g, name, holds = rest.split(" ", 2)
             v.module(g, name, holds)
+        elif verb == "note":
+            x, _, text = rest.partition(" ")
+            if x not in v.kind:
+                sys.exit(f"{path}:{n}: note {x}: no such term")
+            v.note[x].append("% " + text.strip())
         elif verb in ("term", "rename", "move"):
             getattr(v, verb)(*rest.split())
         else:

@@ -4,7 +4,7 @@
 # week plan, shopping list), bring-recipes (recipe inspirations). All but atoship need the person's account password
 # typed into the skill: a provider of ours signs in through her sign-in facility or not at all.
 field: provisioning
-classes: [order, parcel, delivery, recipe]          # new; entry, food, supply, plan, meal, cooking, service, statement exist
+classes: [order, parcel, delivery, recipe]          # new; entry, food, supply, plan, meal, cooking, service_agent, statement exist
 
 entities:
   list:
@@ -20,7 +20,7 @@ entities:
     class: recipe
     key: "the provider's id"
     fields: [name, author, kind, servings, minutes, steps, picture, link]
-    links: {needs: ingredient, by: service}
+    links: {needs: ingredient, by: service_agent}
     from: {cookidoo: "recipes, search, recipe: id, name | title, ingredients", bring: "name, author, type, images, links (no ingredients)"}
   ingredient:
     class: food
@@ -39,7 +39,7 @@ entities:
     links: {of: item, by: seller, to: person, sent_as: parcel}
     from: {amazon-orders: "order_number, grand_total, items, shipments, recipient (full details)", atoship: "orders"}
   seller:
-    class: service
+    class: service_agent
     fields: [name]
     from: {amazon-orders: "Amazon itself"}
   parcel:
@@ -49,7 +49,7 @@ entities:
     links: {of: order, by: carrier, to: place}
     from: {atoship: "tracking/{number}: status, event history", amazon-orders: "shipments"}
   carrier:
-    class: service
+    class: service_agent
     fields: [name]
     from: {atoship: "USPS, FedEx, UPS"}
   delivery:

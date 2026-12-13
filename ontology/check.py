@@ -151,7 +151,7 @@ def extents(root, domains, names, bwd):
 
 
 BAD = [  # (the flaw, the domain whose knowledge gets the row, the row)
-    ("flaw_cycle", "classes", "is_a(thing, cooking)."), ("flaw_class", "classes", "is_a(service, device)."),
+    ("flaw_cycle", "classes", "is_a(thing, cooking)."), ("flaw_class", "classes", "is_a(service_agent, device)."),
     ("flaw_level", "qualities", "opposite(fair, fair)."), ("flaw_carry", "qualities", "carries(noise, here, here)."),
     ("flaw_rank", "evidence", "outranks(assumed, sensed)."), ("flaw_peer", "evidence", "peer(sensed, forecast)."),
     ("flaw_mark", "activity", "lasting(pause, cooking)."), ("flaw_undo", "activity", "undoes(set, set)."), ("flaw_again", "activity", "piles(begin)."), ("flaw_back", "activity", "final(begin)."),

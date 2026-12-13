@@ -2,13 +2,12 @@
 % each, and which are never the same thing. DERIVED by tools/cut.py: do not edit.
 catalog o3_cut_nina_facts 1.
 class(thing).
-class(agent). sub_class(agent, thing). disjoint(agent, information). disjoint(agent, intangible).
-  disjoint(agent, occurrence). disjoint(agent, physical_object). disjoint(agent, place).
-  disjoint(agent, temporal_entity).
+class(agent). sub_class(agent, thing). disjoint(agent, information). disjoint(agent, occurrence).
+  disjoint(agent, physical_object). disjoint(agent, place).
 class(person). sub_class(person, agent). disjoint(person, service_agent).
 class(group). sub_class(group, agent). disjoint(group, person).
 class(service_agent). sub_class(service_agent, agent).
-class(place). sub_class(place, thing). disjoint(place, temporal_entity).
+class(place). sub_class(place, thing).
 class(device). sub_class(device, physical_object). disjoint(device, parcel). disjoint(device, supply).
 class(opening). sub_class(opening, physical_object). disjoint(opening, parcel).
 class(window). sub_class(window, opening).
@@ -26,7 +25,6 @@ class(entry). sub_class(entry, record). disjoint(entry, feed). disjoint(entry, o
 class(automation_definition). sub_class(automation_definition, plan).
 class(statement). sub_class(statement, record). disjoint(statement, ticket).
 class(occurrence). sub_class(occurrence, thing). disjoint(occurrence, physical_object). disjoint(occurrence, place).
-  disjoint(occurrence, temporal_entity).
 class(activity). sub_class(activity, occurrence). disjoint(activity, function). disjoint(activity, phenomenon).
 class(function). sub_class(function, occurrence). disjoint(function, phenomenon).
 class(phenomenon). sub_class(phenomenon, occurrence).
@@ -95,10 +93,8 @@ class(document_collection). sub_class(document_collection, record). disjoint(doc
 class(feed). sub_class(feed, record). disjoint(feed, order). disjoint(feed, plan). disjoint(feed, recipe).
   disjoint(feed, statement). disjoint(feed, ticket).
 class(physical_object). sub_class(physical_object, thing). disjoint(physical_object, place).
-  disjoint(physical_object, temporal_entity).
-class(information). sub_class(information, thing). disjoint(information, intangible).
-  disjoint(information, occurrence). disjoint(information, physical_object). disjoint(information, place).
-  disjoint(information, temporal_entity).
-class(intangible). sub_class(intangible, thing). disjoint(intangible, occurrence).
-  disjoint(intangible, physical_object). disjoint(intangible, place). disjoint(intangible, temporal_entity).
-class(temporal_entity). sub_class(temporal_entity, thing).
+class(information). sub_class(information, thing). disjoint(information, occurrence).
+  disjoint(information, physical_object). disjoint(information, place).
+class(unnamed_a). sub_class(unnamed_a, occurrence).
+class(unnamed_b). sub_class(unnamed_b, occurrence).
+class(unnamed_c). sub_class(unnamed_c, occurrence).

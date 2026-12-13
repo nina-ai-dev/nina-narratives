@@ -39,7 +39,7 @@ skills:
     deeds: [[add, entry], [remove, entry], [set, plan]]             # the list and the week's plan; buying is no deed
     port: "her tasks' tools; the list through her agenda's lists where a provider gives one"
   desk:
-    classes: [calendar, appointment, document, collection, feed, statement]   # fields/desk.yaml
+    classes: [calendar, appointment, document, document_collection, feed, statement]   # fields/desk.yaml
     deeds: [[add, appointment], [invite, person], [add, record], [revise, document], [remove, record], [publish, record]]
     port: "her tasks' tools; appointments through her agenda where a provider gives one"
   persona:
