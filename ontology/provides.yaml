@@ -25,6 +25,9 @@ skills:
   search:
     classes: [statement]
     port: "her web search (nina-live websearch)"
+  news:
+    classes: [feed, statement]   # reads only: following or leaving a feed is the desk's deed (her tasks')
+    port: "her news tool (nina-live app/skills.go): her voice's own read of the feeds the person follows"
   travel:
     classes: [journey, leg, stop, departure, disruption]   # fields/travel.yaml; reads only, so no deed
     port: "her tasks' tools (an agent-loop plugin: no port of her own yet)"
