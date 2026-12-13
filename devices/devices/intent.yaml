@@ -18,7 +18,7 @@ slots:
   room: string
   floor: string
   home: string
-  kind: string
+  kind: {enum: [light, climate, fan, humidifier, dehumidifier, shade, door, water_heater, player, switch]}
   except: string
   what: string
   value: string

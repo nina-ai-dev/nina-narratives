@@ -204,7 +204,10 @@ def card_specs(workspace, members, manifests):
         props = {'intent': {'type': 'string', 'enum': verbs,
                             'description': '; '.join('%s: %s' % (v['verb'], v.get('meaning', '')) for v in c['verbs'])}}
         for slot, ty in (c.get('slots') or {}).items():
-            props[slot] = {'type': 'string' if ty not in ('integer', 'number') else ty}
+            if isinstance(ty, dict) and ty.get('enum'):   # a closed set: its choices, as her voice is given them
+                props[slot] = {'type': 'string', 'enum': [str(v) for v in ty['enum']]}
+            else:
+                props[slot] = {'type': 'string' if ty not in ('integer', 'number') else ty}
         desc = ' '.join((c.get('persona') or '').split())[:300] or 'the %s card' % n
         out.append({'name': n, 'description': 'The home\'s %s card. %s' % (n, desc),
                     'parameters': {'type': 'object', 'properties': props, 'required': ['intent']}})

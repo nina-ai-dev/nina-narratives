@@ -11,8 +11,8 @@ verbs:
   - {verb: MOOD, meaning: "the person wants Nina in a mood: calm, wake, focus, lively, cozy, playful, evening, sleep (mood)"}
   - {verb: YOURSELF, meaning: "the person wants Nina to be herself again, her own temperament"}
 slots:
-  moment: string
-  mood: string
+  moment: {enum: [emergency, warning, distress, technical, debate, casual]}
+  mood: {enum: [calm, wake, focus, lively, cozy, playful, evening, sleep]}
 guidance: |
   `moment` is one of emergency, warning, distress, technical, debate, casual.
   `mood` is one of calm, wake, focus, lively, cozy, playful, evening, sleep (gentle: cozy; serious: focus).

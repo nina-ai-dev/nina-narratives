@@ -9,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bridges  # noqa: E402
 import joint  # noqa: E402
+import slots  # noqa: E402
 
 DEVICES = os.path.join(HERE, '..', 'devices')
 LIGHTS = os.path.join(HERE, 'testdata', 'lights', 'lights')   # the retired lights, frozen (testdata/lights/README.md)
@@ -140,3 +141,33 @@ def test_a_bridge_with_its_verbs_crossed_is_found(monkeypatch):
 def test_a_program_that_does_not_answer_is_a_failure_and_not_silence(monkeypatch):
     monkeypatch.setattr(joint, 'METISC', '/bin/false')
     assert 'FAILED' in wrong({**ON, 'answer': 'none', 'rule': 'none', 'ends': 'none'})
+
+
+# A slot whose values are a closed set is an enum, so her voice sees the choices and fills them on the first call
+# (nina-controller, 2026-12-13; ontology/slots.py): every intent.yaml of the catalog, its plugins and the office copy.
+@pytest.mark.parametrize('path', slots.intents(os.path.join(HERE, '..')), ids=lambda p: os.path.relpath(p, os.path.join(HERE, '..')))
+def test_a_closed_slot_is_an_enum(path):
+    assert slots.check(path) == {}
+
+
+SCOPE = {'slots': {'scope': 'string', 'calendar': 'string'}, 'guidance':
+         '`calendar` is "nina" unless the person names another. `scope` is only for an event that repeats, and only as '
+         'the person says it: "one" (just this one occurrence: its day in `due`) or "all" (every occurrence); when they '
+         'have not said, leave it out and the rules ask "just this one, or all of them?".'}
+
+
+# CONTROL: the check finds a closed set left a string (quoted words; a bare list; a list whose explanations are in
+# parentheses), and not one declared an enum, nor an open set (the person's own words, another one named).
+@pytest.mark.parametrize('slot, slot_type, guidance, found', [
+    ('scope', 'string', SCOPE['guidance'], ['one', 'all']),
+    ('scope', {'enum': ['one', 'all']}, SCOPE['guidance'], None),
+    ('calendar', 'string', SCOPE['guidance'], None),
+    ('mood', 'string', '`mood` is one of calm, wake, sleep (gentle: calm).', ['calm', 'wake', 'sleep']),
+    ('mood', 'string', '`mood` is ONE of: named (who it is: `value` is the name, as they said it), away (or "away").',
+     ['named', 'away']),
+    ('kind', 'string', '`kind` keeps only that kind ("the lights": light): light, fan, water_heater.', ['light', 'fan', 'water_heater']),
+    ('colour', 'string', '`colour` is one of warm, cool, or what the person said.', None),
+    ('words', 'string', '`words` is the person\'s words ("something calm", "that station").', None),
+])
+def test_the_closed_slot_check_finds_what_it_should(slot, slot_type, guidance, found):
+    assert slots.closed({'slots': {slot: slot_type}, 'guidance': guidance}) == ({slot: found} if found else {})

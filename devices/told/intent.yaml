@@ -8,7 +8,7 @@ verbs:
   - {verb: FORGET, meaning: "the person takes such a statement back (about, relation)"}
 slots:
   about: string
-  relation: string
+  relation: {enum: [named, part, away, device]}
   value: string
   minutes: number
 guidance: |
