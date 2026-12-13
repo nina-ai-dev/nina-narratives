@@ -41,6 +41,17 @@ and `test_providers.py` hold the table to the ontology. A plugin with an adapter
 still judged: its tools are deeds on classes, asked of her rules as the class each is judged as (nina-live
 `core/judged.go`). Rules of its own need a unit linked into her image, which is a release of hers, never an install.
 
+## Each thing said once: the lifting audit
+
+`ontology/lift.py [DIR...]` reads her units (or any rules: a plugin's domains) and lists what could be said once,
+higher up: a row a row above it already says (redundant), rows on every child of a parent (one row on the parent),
+rows on all but one or two children (near: lifting would say it of those too, so it is a decision, never applied),
+and rules that differ only in a constant and say the same sentence (one rule over a variable and a row each). Rules
+that say different things are kept apart: what she says is the point of them. `test_lift.py` holds her units to
+none of the first, second and last (2026-12-14: the security unit's provider and plugin answers became one rule
+each, over `holds_call`; the kitchen's four "nothing is under way" one rule over `goes_on`; ground events and traces
+unchanged).
+
 ## Layout
 
     ontology.llp              all eight, in the order of what needs what (include it after your layers and stages)

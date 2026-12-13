@@ -8,6 +8,7 @@
 catalog onto_security 1.
 types (role deed class demander via sense audience grant).
 bwd answers(via).               % a turn from here may answer a confirmation
+bwd holds_call(demander).       % a demander whose yes releases a call her host holds for it (not her rules': theirs is consent)
 bwd mute(via).                  % a turn from here never does
 bwd flaw_via(via).          % answering and mute at once
 bwd gives(audience, grant).         % hers to give when a person asks
@@ -49,15 +50,11 @@ stage act {
   %% The owner is here (their phone is near): in the office, that is the yes to {D} a {K} (the maintainer, 2026-12-07).
   by_owner_near [dyn] : confirm_asked(D, K, rules) * $owner_near * $office_consent * applying(D, K) -o consented(D, K).
   %% Yes: I {D} the {K}.
-  answered [dyn] : ask_person(D, K, provider) * confirm_given(D, K, C) * answers(C) * applying(D, K) -o release(D, K).
-  %% Yes: I {D} the {K}.
-  answered_plugin [dyn] : ask_person(D, K, plugin) * confirm_given(D, K, C) * answers(C) * applying(D, K) -o release(D, K).
+  answered [dyn] : ask_person(D, K, W) * holds_call(W) * confirm_given(D, K, C) * answers(C) * applying(D, K) -o release(D, K).
   %% Yes: the people concerned agree that I {D} a {K}.
   answered_rules [dyn] : ask_person(D, K, rules) * confirm_given(D, K, C) * answers(C) * applying(D, K) -o consented(D, K).
   %% Always: I {D} the {K}, and will not ask for it again.
-  answered_always [dyn] : ask_person(D, K, provider) * confirm_always(D, K, C) * answers(C) * applying(D, K) -o release_always(D, K).
-  %% Always: I {D} the {K}, and will not ask for it again.
-  answered_always_plugin [dyn] : ask_person(D, K, plugin) * confirm_always(D, K, C) * answers(C) * applying(D, K) -o release_always(D, K).
+  answered_always [dyn] : ask_person(D, K, W) * holds_call(W) * confirm_always(D, K, C) * answers(C) * applying(D, K) -o release_always(D, K).
   %% Yes: the people concerned agree that I {D} a {K} (an "always" to my own rules is this one yes: they keep the rest).
   answered_rules_always [dyn] : ask_person(D, K, rules) * confirm_always(D, K, C) * answers(C) * applying(D, K) -o consented(D, K).
   %% No: I leave the {K}.
