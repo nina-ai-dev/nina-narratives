@@ -1,4 +1,13 @@
+attend(timer,rang) 1
 attending(timer) 1
 beside(music,touched) 1
 held_by(rang) 1
+settled 1
+single 1
+---
+attend(music,touched) 1
+attending(timer) 1
+beside(timer,rang) 1
+held_by(rang) 1
+settled 1
 single 1

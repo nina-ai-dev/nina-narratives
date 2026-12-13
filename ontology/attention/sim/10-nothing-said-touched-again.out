@@ -1,4 +1,6 @@
 attend(airing,touched) 1
 attending(airing) 1
+beside(airing,touched) 1
 held_by(touched) 1
+settled 1
 single 1

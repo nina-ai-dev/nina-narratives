@@ -49,7 +49,7 @@ class WorldHost:
 
     # the runtime's face
     def bind(self, reg):
-        """A director that includes the ontology declares its weight port (w_remedy): bind it, the base or the notched
+        """A director that includes the ontology declares its weight ports (w_remedy, w_attend): bind them, the base or the notched
         overlay (ontology/weights.py, NINA_NOTCH)."""
         import importlib.util
         from pathlib import Path
@@ -57,6 +57,7 @@ class WorldHost:
         w = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(w)
         reg.weight('w_remedy', w.remedy(w.table()))
+        reg.weight('w_attend', w.attend(w.table()))
 
     def _corrections(self, counts):
         dos = []

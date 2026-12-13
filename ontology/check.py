@@ -165,7 +165,6 @@ BAD = [  # (the flaw, the domain whose knowledge gets the row, the row)
     ("flaw_grave", "influence", "grave(cooking, temperature, high)."),
     ("flaw_may", "agency", "barred(owner, begin)."), ("flaw_force", "agency", "waits(question)."), ("flaw_dire", "influence", "dire(cooking)."), ("flaw_without", "activity", "without(rest, sleep)."), ("flaw_match", "meaning", "hints(exact)."),
     ("flaw_via", "security", "mute(room)."), ("flaw_grant", "security", "withheld(one_person, read)."),
-    ("flaw_before", "attention", "alike(rang, touched)."), ("flaw_above", "attention", "before(told, rang)."),
 ]
 
 

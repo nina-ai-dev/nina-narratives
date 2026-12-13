@@ -1,4 +1,4 @@
-% a contact is before them; a timer rings: the timer is before them
+% a contact is before them; a timer rings: the two contend (a ring 0.9, a touch 0.8): either may be before them
 assert attending(person)
 assert held_by(touched)
 assert single

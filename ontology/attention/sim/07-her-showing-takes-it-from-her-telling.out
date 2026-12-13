@@ -1,4 +1,13 @@
 attend(weather,shown) 1
 attending(parcel) 1
+beside(parcel,told) 1
 held_by(told) 1
+settled 1
+single 1
+---
+attend(parcel,told) 1
+attending(parcel) 1
+beside(weather,shown) 1
+held_by(told) 1
+settled 1
 single 1

@@ -15,3 +15,4 @@ include "../../agency/agency.llp".
 include "../../agency/facts.llp".
 include "../attention.llp".
 include "../facts.llp".
+#plugin ../../weights.py:make

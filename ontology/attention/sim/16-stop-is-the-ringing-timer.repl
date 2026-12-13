@@ -2,6 +2,7 @@
 assert attending(timer)
 assert held_by(rang)
 assert single
+assert lately
 assert asker(guest)
 assert bare(end)
 run 40

@@ -1,4 +1,4 @@
-% a timer rings; a person touches the music: it waits beside until the ring is over
+% a timer rings; a person touches the music: the two contend; the one not taken waits beside it
 assert attending(timer)
 assert held_by(rang)
 assert single

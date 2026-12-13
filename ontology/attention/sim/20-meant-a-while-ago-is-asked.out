@@ -1,0 +1,5 @@
+ask_meant(tell,person) 1
+attending(person) 1
+held_by(touched) 1
+long_ago 1
+single 1

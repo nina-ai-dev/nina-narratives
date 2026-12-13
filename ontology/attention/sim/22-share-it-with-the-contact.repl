@@ -1,0 +1,8 @@
+% a contact before them, alone, a moment ago; "share it with her": a document is shared, and she is its party (reaches)
+assert attending(person)
+assert held_by(touched)
+assert single
+assert lately
+assert bare(publish)
+run 40
+state

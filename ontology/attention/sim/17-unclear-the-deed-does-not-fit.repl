@@ -2,6 +2,7 @@
 assert attending(person)
 assert held_by(touched)
 assert single
+assert lately
 assert asker(owner)
 assert bare(end)
 run 40

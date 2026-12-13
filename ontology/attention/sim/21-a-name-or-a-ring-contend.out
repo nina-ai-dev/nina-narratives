@@ -1,0 +1,11 @@
+attend(timer,rang) 1
+attending(person) 1
+beside(person,touched) 1
+held_by(touched) 1
+settled 1
+---
+attend(person,touched) 1
+attending(person) 1
+beside(timer,rang) 1
+held_by(touched) 1
+settled 1

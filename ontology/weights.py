@@ -1,6 +1,7 @@
 """The ontology's weight ports, bound: its base, and the notched overlay where one is given.
 
-The ontology declares one weight port, `w_remedy(deed, class)` (remedy/remedy.llp: which of the ways of helping with
+The ontology declares two weight ports: `w_attend(class, draw)` (attention: which of two is before them) and
+`w_remedy(deed, class)` (remedy/remedy.llp: which of the ways of helping with
 a cause this household takes). A served program with an unbound port is refused, so every server of the ontology
 binds it: the metis shell through this plugin (`#plugin` in each sim world), the SITL's runtime host
 (sitl/nina_world/host.py), and the ontology's standalone simulation checks.
@@ -31,12 +32,26 @@ def remedy(overlay):
     return w
 
 
+# w_attend(class, draw): how much a thing deserves to be before them, by how it was drawn. A design base, not a
+# measurement (nothing here is inferred from the stories): what calls by itself highest, a person's touch or word next,
+# what she said or showed herself least. Her host prices it from each plugin's port and the person's preferences.
+ATTEND = {'rang': 0.9, 'touched': 0.8, 'named': 0.8, 'told': 0.3, 'shown': 0.3}
+
+
+def attend(overlay):
+    def w(args, counts):
+        key = tuple(str(a) for a in args[:2])
+        return overlay.get(('w_attend', key), ATTEND.get(key[1] if len(key) > 1 else '', 0.5))
+    return w
+
+
 class Weights:
     def __init__(self, case=None):
         self.overlay = table()
 
     def bind(self, reg):
         reg.weight('w_remedy', remedy(self.overlay))
+        reg.weight('w_attend', attend(self.overlay))
 
     # a port plugin's other faces: the ontology's weights have no env of their own
     def tick(self, counts):
@@ -83,7 +98,7 @@ def sample(path, state, *, seed=1, steps=200):
     events, own = _events(path), refsample.canonical_events
     refsample.canonical_events = lambda p: (events if p.stages is base.stages and p.links is base.links else own(p))
     try:
-        policy = PortPricer(ports, {'w_remedy': remedy(table())}).policy(program, canonical=True)
+        policy = PortPricer(ports, {'w_remedy': remedy(table()), 'w_attend': attend(table())}).policy(program, canonical=True)
         trace, (stage, after) = refsample.run_trace(program, steps, seed, policy=policy)
     finally:
         refsample.canonical_events = own

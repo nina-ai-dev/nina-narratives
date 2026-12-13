@@ -1,4 +1,5 @@
-% she had told of a message; a person touches a contact: the person's thing is before them
+% she had told of a message; a person touches a contact: the two contend (a touch 0.8, her telling 0.3 at the base): most
+% often the person's thing is before them, her message beside it
 assert attending(person)
 assert held_by(told)
 assert single

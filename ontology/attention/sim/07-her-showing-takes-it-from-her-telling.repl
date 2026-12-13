@@ -1,4 +1,4 @@
-% she told of a parcel, then shows the weather: of a kind, the later one has it
+% she told of a parcel, then shows the weather: the two contend, equal at the base (0.3 each)
 assert attending(parcel)
 assert held_by(told)
 assert single

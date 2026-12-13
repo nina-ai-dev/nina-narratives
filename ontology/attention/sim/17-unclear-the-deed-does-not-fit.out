@@ -1,5 +1,6 @@
 asker(owner) 1
 attending(person) 1
 held_by(touched) 1
+lately 1
 no_thing(end) 1
 single 1

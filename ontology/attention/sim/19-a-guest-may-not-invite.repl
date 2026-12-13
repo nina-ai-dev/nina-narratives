@@ -1,7 +1,9 @@
-% a contact before them; a guest says 'invite': it is that person, and a guest's invite is not carried out
+% a guest, a contact before them, says "invite her": she is meant; whether a guest may invite is her rules' answer to the
+% request her host then makes (agency), not attention's
 assert attending(person)
 assert held_by(touched)
 assert single
+assert lately
 assert asker(guest)
 assert bare(invite)
 run 40

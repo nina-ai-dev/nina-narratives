@@ -1,6 +1,6 @@
 asker(owner) 1
 attending(person) 1
-go(tell,person) 1
 held_by(touched) 1
+lately 1
 meant(tell,person) 1
 single 1

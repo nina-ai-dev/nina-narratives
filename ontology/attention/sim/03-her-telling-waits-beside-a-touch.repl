@@ -1,4 +1,5 @@
-% a person touched a contact; a message comes and she tells of it: it waits beside
+% a person touched a contact; a message comes and she tells of it: the two contend, and most often her telling waits
+% beside the touch
 assert attending(person)
 assert held_by(touched)
 assert single
