@@ -171,3 +171,28 @@ SCOPE = {'slots': {'scope': 'string', 'calendar': 'string'}, 'guidance':
 ])
 def test_the_closed_slot_check_finds_what_it_should(slot, slot_type, guidance, found):
     assert slots.closed({'slots': {slot: slot_type}, 'guidance': guidance}) == ({slot: found} if found else {})
+
+
+# A rule that asks the person for a slot is declared in its card's asks: {rule: slot} (nina-controller, 2026-12-13: her
+# host tells her voice to call again with it, from the rule and never from the sentence): each a rule of the domain,
+# each slot one of the card's.
+@pytest.mark.parametrize('path', [p for p in slots.intents(os.path.join(HERE, '..'))
+                                  if (slots.yaml.safe_load(open(p)) or {}).get('asks')],
+                         ids=lambda p: os.path.relpath(p, os.path.join(HERE, '..')))
+def test_a_rule_that_asks_names_a_slot_of_its_card(path):
+    assert slots.check_asks(path) == []
+
+
+# CONTROL: a rule not in the domain, and a slot not of the card, are found; the right ones are not.
+@pytest.mark.parametrize('asks, found', [
+    ({'left_repeating': 'scope'}, []),
+    ({'left_repeated': 'scope'}, ['left_repeated: no such rule in the domain']),
+    ({'left_repeating': 'which'}, ['left_repeating asks for which: not a slot of the card']),
+])
+def test_the_asks_check_finds_what_it_should(asks, found):
+    assert slots.asks_wrong({'slots': {'scope': {'enum': ['one', 'all']}, 'due': 'string'}, 'asks': asks},
+                            {'left_repeating', 'left_unclear'}) == found
+
+
+def test_the_rules_of_a_domain_are_read():
+    assert {'left_repeating', 'left_unclear', 'left_theirs'} <= slots.rules(os.path.join(DEVICES, 'agenda'))

@@ -67,6 +67,37 @@ def closed(intent):
     return out
 
 
+
+RULE = re.compile(r'^\s*([a-z_]\w*)\s*(?:\[[^\]]*\])?\s*:(?!:).*-o', re.M)
+
+
+def rules(folder):
+    """The names of the rules in a domain's folder (its .llp programs)."""
+    out = set()
+    for f in glob.glob(os.path.join(folder, '*.llp')):
+        with open(f) as fh:
+            out |= set(RULE.findall(fh.read()))
+    return out
+
+
+def asks_wrong(intent, names):
+    """What is wrong with a card's asks: {rule: slot} (the rules that ask the person for a slot, nina-live core
+    askedAgain): each a rule of the domain (names), each slot one of the card's."""
+    have = {str(k) for k in (intent.get('slots') or {})}
+    out = []
+    for rule, slot in (intent.get('asks') or {}).items():
+        if rule not in names:
+            out.append('%s: no such rule in the domain' % rule)
+        if slot not in have:
+            out.append('%s asks for %s: not a slot of the card' % (rule, slot))
+    return out
+
+
+def check_asks(path):
+    with open(path) as f:
+        return asks_wrong(yaml.safe_load(f) or {}, rules(os.path.dirname(os.path.realpath(path))))
+
+
 def intents(root):
     """Every intent.yaml the catalog composes or ships (its devices, workspaces, the SITL's home loop and its
     plugins), and the plugins and office checked out beside it; one path per file (devices/ links the plugins')."""
@@ -95,4 +126,7 @@ if __name__ == '__main__':
         for k, vs in check(p).items():
             bad += 1
             print('%s: %s is a closed set (%s): declare it {enum: [%s]}' % (os.path.relpath(p, root), k, ', '.join(vs), ', '.join(vs)))
+        for w in check_asks(p):
+            bad += 1
+            print('%s: asks: %s' % (os.path.relpath(p, root), w))
     sys.exit(1 if bad else 0)
