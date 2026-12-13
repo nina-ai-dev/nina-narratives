@@ -22,9 +22,10 @@ The merge first held 340 flaws. Each cause took one decision, kept with its reas
 
 - PROV's entity and Activity Streams' object are not `thing`: PROV states entity disjoint with activity, Activity
   Streams states object disjoint with link. They are classes of their own (`entity`, `object`).
-- 45 property names had two meanings and were split (`has_member` of a group, `membership_member`,
-  `collection_member`; `has_end` an instant, `end_position` in a text; `offers` for sale, `offers_device_service`),
-  and 12 differently named ones were one (`has_agent` is Activity Streams' actor, schema.org's and PROV's agent).
+- About 30 property names had two meanings and were split, 40 properties renamed (`has_member` of a group,
+  `membership_member`, `collection_member`; `has_end` an instant, `end_position` in a text; `offers` for sale,
+  `offers_device_service`), and 9 properties of other names were merged into the one they mean (`has_agent` is
+  Activity Streams' actor, schema.org's and PROV's agent).
 - A property united from several is whatever any of them was, so its domain and range are the union of theirs: stated
   alike by all, a domain stays; stated by each but differently, they are alternatives; stated by only some, it is
   what the property is meant for and no more. `MERGE.md` lists the 70 properties this touched; each was read for a
