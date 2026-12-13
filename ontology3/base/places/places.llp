@@ -1,6 +1,6 @@
 % ontology3/base/places: sites, buildings, storeys, rooms, zones, regions, geometry.
 % Its terms and what is stated of them are in facts.llp; the rules that read them are the logic member's, over
 % the four abstract types an instance completes (sim/world.llp: this module alone).
-% needs: logic core time quantities agents actions records
+% needs: logic actions agents core quantities records time
 catalog o3_places 1.
 types (class property value datatype).

@@ -3,7 +3,7 @@ catalog o3_travel_facts 1.
 
 % ── classes, each under its parent ──
 class(airline). sub_class(airline, organization).
-class(airport). sub_class(airport, civic_structure).
+class(airport). sub_class(airport, civic_structure). sub_class(airport, stop).
 class(lodging_business). domain_includes(amenity_feature, lodging_business).
   domain_includes(available_language, lodging_business). domain_includes(has_audience, lodging_business).
   domain_includes(number_of_rooms, lodging_business). domain_includes(pets_allowed, lodging_business).
@@ -29,13 +29,16 @@ class(reservation_package). sub_class(reservation_package, reservation).
 class(taxi_reservation). sub_class(taxi_reservation, reservation).
 class(train_reservation). sub_class(train_reservation, reservation).
 class(seat). sub_class(seat, intangible).
-class(ticket). domain_includes(issued_by, ticket). domain_includes(price_currency, ticket).
-  sub_class(ticket, intangible).
+class(ticket). disjoint(calendar, ticket). disjoint(document, ticket). disjoint(document_collection, ticket).
+  disjoint(feed, ticket). disjoint(ticket, entry). disjoint(ticket, plan). disjoint(ticket, statement).
+  domain_includes(issued_by, ticket). domain_includes(price_currency, ticket). sub_class(ticket, record).
 class(tourist_attraction). domain_includes(available_language, tourist_attraction).
   sub_class(tourist_attraction, place).
 class(tourist_destination). sub_class(tourist_destination, place).
-class(travel_action). domain_includes(has_distance, travel_action).
-  sub_class(travel_action, intransitive_activity_action). sub_class(travel_action, move_action).
+class(journey). disjoint(journey, gathering). disjoint(journey, procedure). disjoint(journey, rest).
+  domain_includes(has_distance, journey). sub_class(journey, activity).
+  sub_class(journey, intransitive_activity_action). sub_class(journey, move_action).
+class(leg). sub_class(leg, journey).
 class(travel_agency). sub_class(travel_agency, local_business).
 class(trip). domain_includes(offers, trip). domain_includes(provider, trip). sub_class(trip, intangible).
 class(boat_trip). sub_class(boat_trip, trip).
@@ -48,6 +51,10 @@ class(bus_or_coach). sub_class(bus_or_coach, vehicle).
 class(car). sub_class(car, vehicle).
 class(motorcycle). sub_class(motorcycle, vehicle).
 class(motorized_bicycle). sub_class(motorized_bicycle, vehicle).
+class(departure). disjoint(delivery, departure). disjoint(departure, disruption). disjoint(departure, hazard).
+  disjoint(departure, weather). sub_class(departure, phenomenon).
+class(disruption). disjoint(delivery, disruption). disjoint(disruption, hazard). disjoint(disruption, weather).
+  sub_class(disruption, phenomenon).
 
 % ── properties ──
 property(acceleration_time). domain_includes(acceleration_time, vehicle).

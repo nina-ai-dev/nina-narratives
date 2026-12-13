@@ -22,6 +22,20 @@ class(start). sub_class(start, entity_influence). sub_class(start, instantaneous
 class(usage). sub_class(usage, entity_influence). sub_class(usage, instantaneous_event).
 class(occurrence). disjoint(occurrence, information). disjoint(occurrence, intangible).
   disjoint(occurrence, temporal_entity). sub_class(occurrence, thing).
+class(function). disjoint(function, phenomenon). sub_class(function, occurrence).
+class(phenomenon). sub_class(phenomenon, occurrence).
+class(activity). disjoint(activity, function). disjoint(activity, phenomenon). sub_class(activity, action).
+  sub_class(activity, occurrence).
+class(work). sub_class(work, activity).
+class(play). sub_class(play, activity). sub_class(play, play_action).
+class(viewing). sub_class(viewing, play).
+class(music). sub_class(music, listen_action). sub_class(music, play).
+class(rest). disjoint(rest, gathering). disjoint(rest, play). sub_class(rest, activity).
+class(sleep). sub_class(sleep, rest).
+class(gathering). sub_class(gathering, activity).
+class(meeting). sub_class(meeting, gathering).
+class(task). sub_class(task, activity).
+class(procedure). disjoint(procedure, rest). sub_class(procedure, activity).
 class(action). disjoint(action, entity). sub_class(action, object). sub_class(action, occurrence).
 class(accept_action). sub_class(accept_action, action). sub_class(accept_action, allocate_action).
 class(tentative_accept_action). sub_class(tentative_accept_action, accept_action).
@@ -56,7 +70,7 @@ class(compensate_action). sub_class(compensate_action, action). sub_class(compen
 class(concurrent_use_action). sub_class(concurrent_use_action, action). sub_class(concurrent_use_action, use_action).
 class(consume_action). sub_class(consume_action, action).
 class(play_game_action). sub_class(play_game_action, consume_action).
-class(watch_action). sub_class(watch_action, consume_action).
+class(watch_action). sub_class(watch_action, consume_action). sub_class(watch_action, viewing).
 class(control_action). sub_class(control_action, action).
 class(activate_action). sub_class(activate_action, control_action).
 class(authenticate_action). sub_class(authenticate_action, control_action).
@@ -214,6 +228,7 @@ class(tracking_by_third_party_action). sub_class(tracking_by_third_party_action,
 class(watermark_action). sub_class(watermark_action, use_action).
 class(wear_action). sub_class(wear_action, use_action).
 class(view_action). sub_class(view_action, action). sub_class(view_action, consume_action).
+  sub_class(view_action, viewing).
 class(event). sub_class(event, object). sub_class(event, occurrence).
 class(business_event). sub_class(business_event, event).
 class(childrens_event). sub_class(childrens_event, event).
@@ -221,7 +236,7 @@ class(comedy_event). sub_class(comedy_event, event).
 class(conference_event). sub_class(conference_event, event).
 class(course_instance). sub_class(course_instance, event).
 class(dance_event). sub_class(dance_event, event).
-class(delivery_event). sub_class(delivery_event, event).
+class(delivery). disjoint(delivery, weather). sub_class(delivery, event). sub_class(delivery, phenomenon).
 class(education_event). sub_class(education_event, event).
 class(elevator_trip). sub_class(elevator_trip, event).
 class(event_series). sub_class(event_series, event). sub_class(event_series, series).
@@ -348,10 +363,10 @@ class(user_tweets). kinds_hold(superseded_by, user_tweets, interaction_counter).
 class(visual_arts_event). sub_class(visual_arts_event, event).
 class(instantaneous_event). sub_class(instantaneous_event, occurrence).
 class(error). sub_class(error, instantaneous_event).
-class(plan). sub_class(plan, entity). sub_class(plan, information).
+class(plan). sub_class(plan, entity). sub_class(plan, information). sub_class(plan, record).
 
 % ── properties ──
-property(access_code). domain_includes(access_code, delivery_event). range_data_includes(access_code, text).
+property(access_code). domain_includes(access_code, delivery). range_data_includes(access_code, text).
 property(action_accessibility_requirement). domain_includes(action_accessibility_requirement, consume_action).
   range_includes(action_accessibility_requirement, action_access_specification).
 property(action_option). domain_includes(action_option, choose_action). range_data_includes(action_option, text).
@@ -366,9 +381,8 @@ property(attendee). domain_includes(attendee, event). range_includes(attendee, o
   range_includes(attendee, person).
 property(attendees). domain_includes(attendees, event). range_includes(attendees, organization).
   range_includes(attendees, person).
-property(available_from). domain_includes(available_from, delivery_event).
-  range_data_includes(available_from, date_time).
-property(available_through). domain_includes(available_through, delivery_event).
+property(available_from). domain_includes(available_from, delivery). range_data_includes(available_from, date_time).
+property(available_through). domain_includes(available_through, delivery).
   range_data_includes(available_through, date_time).
 property(away_team). domain_includes(away_team, sports_event). range_includes(away_team, person).
   range_includes(away_team, sports_team). sub_property(away_team, competitor).

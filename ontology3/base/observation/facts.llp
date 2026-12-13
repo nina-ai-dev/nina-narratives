@@ -126,7 +126,7 @@ class(pm1). sub_class(pm1, particulate_matter).
 class(pm10). sub_class(pm10, particulate_matter).
 class(pm2_5). sub_class(pm2_5, particulate_matter).
 class(solid). sub_class(solid, substance).
-class(frost). sub_class(frost, solid). sub_class(frost, substance).
+class(frost_substance). sub_class(frost_substance, solid). sub_class(frost_substance, substance).
 class(hail). sub_class(hail, solid). sub_class(hail, substance).
 class(ice). sub_class(ice, solid). sub_class(ice, substance).
 class(soil). sub_class(soil, solid). sub_class(soil, substance).
@@ -139,23 +139,24 @@ class(actuatable_property). only(actuatable_property, is_acted_on_by, actuation)
   sub_class(actuatable_property, observable_property).
 class(output). sub_class(output, information).
 class(platform). only(platform, in_deployment, deployment). sub_class(platform, thing).
-class(procedure). only(procedure, has_input, input). only(procedure, has_output, output).
-  sub_class(procedure, information).
+class(procedure_specification). only(procedure_specification, has_input, input).
+  only(procedure_specification, has_output, output). sub_class(procedure_specification, information).
 class(procedure_execution). sub_class(procedure_execution, occurrence).
 class(actuation). card(actuation, acts_on_property, min_1). card(actuation, controls, min_1).
   card(actuation, has_feature_of_interest, exactly_1). card(actuation, has_result, min_1).
   card(actuation, made_by_actuator, exactly_1). card(actuation, result_time, exactly_1).
   only(actuation, acts_on_property, actuatable_property).
   only(actuation, has_feature_of_interest, feature_of_interest). only(actuation, has_result, result).
-  only(actuation, used_procedure, procedure). sub_class(actuation, procedure_execution).
+  only(actuation, used_procedure, procedure_specification). sub_class(actuation, procedure_execution).
 class(command_execution). sub_class(command_execution, procedure_execution).
 class(observation). card(observation, has_feature_of_interest, exactly_1). card(observation, has_result, min_1).
   card(observation, made_by_sensor, exactly_1). card(observation, observed_property, exactly_1).
   card(observation, observes, min_1). card(observation, phenomenon_time, exactly_1).
   card(observation, result_time, exactly_1). card(observation, was_originated_by, exactly_1).
   only(observation, has_feature_of_interest, feature_of_interest). only(observation, has_result, result).
-  only(observation, observed_property, observable_property). only(observation, used_procedure, procedure).
-  only(observation, was_originated_by, stimulus). sub_class(observation, procedure_execution).
+  only(observation, observed_property, observable_property).
+  only(observation, used_procedure, procedure_specification). only(observation, was_originated_by, stimulus).
+  sub_class(observation, procedure_execution).
 class(operation_execution). sub_class(operation_execution, procedure_execution).
 class(property_value). sub_class(property_value, structured_value).
 class(location_feature_specification). sub_class(location_feature_specification, property_value).
@@ -163,9 +164,15 @@ class(result). card(result, is_result_of, min_1). sub_class(result, thing).
 class(sampling). card(sampling, has_feature_of_interest, exactly_1). card(sampling, has_result, min_1).
   card(sampling, made_by_sampler, exactly_1). card(sampling, result_time, exactly_1).
   only(sampling, has_feature_of_interest, feature_of_interest). only(sampling, has_result, sample).
-  only(sampling, used_procedure, procedure). sub_class(sampling, occurrence).
+  only(sampling, used_procedure, procedure_specification). sub_class(sampling, occurrence).
 class(statistical_observation). sub_class(statistical_observation, quantitative_value).
 class(stimulus). only(stimulus, is_proxy_for, observable_property). sub_class(stimulus, occurrence).
+class(weather). sub_class(weather, phenomenon).
+class(storm). sub_class(storm, weather).
+class(heatwave). sub_class(heatwave, weather).
+class(frost). sub_class(frost, weather).
+class(sunshine). sub_class(sunshine, weather).
+class(rain). sub_class(rain, weather).
 
 % ── properties ──
 property(acts_on_property). domain_includes(acts_on_property, actuation). inverse(acts_on_property, is_acted_on_by).
@@ -249,7 +256,7 @@ property(result_time). datatype_property(result_time). domain_includes(result_ti
   range_data(result_time, date_time).
 property(used_procedure). domain_includes(used_procedure, actuation). domain_includes(used_procedure, observation).
   domain_includes(used_procedure, sampling). object_property(used_procedure).
-  range_includes(used_procedure, procedure).
+  range_includes(used_procedure, procedure_specification).
 property(value_group). domain_includes(value_group, property_value). range_data_includes(value_group, text).
 property(was_originated_by). functional(was_originated_by). object_property(was_originated_by).
 

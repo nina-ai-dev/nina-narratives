@@ -1,0 +1,28 @@
+% ontology3/domains/home: life in a home or an office: what the place does for those in it, what goes on there, what it uses up, what may go wrong. Each term it declares, and what is stated of it.
+catalog o3_home_facts 1.
+
+% ── classes, each under its parent ──
+class(washing). sub_class(washing, procedure).
+class(cleaning). sub_class(cleaning, procedure).
+class(bathing). sub_class(bathing, activity).
+class(airing). sub_class(airing, function).
+class(heating). sub_class(heating, function).
+class(cooling). sub_class(cooling, function).
+class(dehumidifying). sub_class(dehumidifying, function).
+class(lighting). sub_class(lighting, function).
+class(shading). sub_class(shading, function).
+class(timer). sub_class(timer, function).
+class(scene). sub_class(scene, function).
+class(mood). disjoint(mood, scene). sub_class(mood, function).
+class(climate). disjoint(climate, mood). disjoint(climate, scene). sub_class(climate, function).
+class(supply). disjoint(supply, device). disjoint(supply, record). sub_class(supply, physical_object).
+class(cleaner). sub_class(cleaner, supply).
+class(tool). sub_class(tool, physical_object).
+class(hazard). disjoint(delivery, hazard). disjoint(hazard, weather). sub_class(hazard, phenomenon).
+class(overheating). sub_class(overheating, hazard).
+class(gas_hazard). sub_class(gas_hazard, hazard).
+class(leak). sub_class(leak, hazard).
+class(smoke). sub_class(smoke, hazard).
+class(arrival). sub_class(arrival, activity). sub_class(arrival, arrive_action).
+class(coming_back). sub_class(coming_back, arrival).
+class(lingering). sub_class(lingering, activity).

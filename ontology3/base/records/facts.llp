@@ -3,6 +3,16 @@ catalog o3_records_facts 1.
 
 % ── classes, each under its parent ──
 class(information). disjoint(information, intangible). sub_class(information, thing).
+class(record). sub_class(record, information).
+class(document_collection). disjoint(document_collection, calendar). disjoint(document_collection, document).
+  disjoint(document_collection, entry). disjoint(document_collection, plan). disjoint(document_collection, statement).
+  sub_class(document_collection, collection). sub_class(document_collection, record).
+class(feed). disjoint(feed, calendar). disjoint(feed, document). disjoint(feed, document_collection).
+  disjoint(feed, entry). disjoint(feed, plan). disjoint(feed, statement). sub_class(feed, data_feed).
+  sub_class(feed, record).
+class(calendar). disjoint(calendar, entry). disjoint(calendar, plan). disjoint(calendar, statement).
+  sub_class(calendar, record).
+class(entry). sub_class(entry, list_item). sub_class(entry, record).
 class(bundle). sub_class(bundle, entity). sub_class(bundle, information).
 class(catalog_record). card(catalog_record, primary_topic, exactly_1).
   only(catalog_record, primary_topic, catalogued_resource). sub_class(catalog_record, information).
@@ -128,7 +138,7 @@ class(real_estate_listing). sub_class(real_estate_listing, page).
 class(search_results_page). sub_class(search_results_page, page).
 class(painting). sub_class(painting, creative_work).
 class(photograph). sub_class(photograph, creative_work).
-class(play). sub_class(play, creative_work).
+class(theatre_play). sub_class(theatre_play, creative_work).
 class(poster). sub_class(poster, creative_work).
 class(publication_issue). sub_class(publication_issue, creative_work).
 class(comic_issue). sub_class(comic_issue, publication_issue).
@@ -154,7 +164,7 @@ class(runtime_platform). sub_class(runtime_platform, software_application).
 class(web_application). sub_class(web_application, software_application).
 class(software_source_code). sub_class(software_source_code, creative_work).
 class(special_announcement). sub_class(special_announcement, creative_work).
-class(statement). sub_class(statement, creative_work).
+class(statement). sub_class(statement, creative_work). sub_class(statement, record).
 class(thesis). sub_class(thesis, creative_work).
 class(tv_season). sub_class(tv_season, creative_work). sub_class(tv_season, creative_work_season).
 class(tv_series). sub_class(tv_series, creative_work). sub_class(tv_series, creative_work_series).
@@ -171,8 +181,9 @@ class(wp_header). sub_class(wp_header, web_page_element).
 class(wp_side_bar). sub_class(wp_side_bar, web_page_element).
 class(web_site). sub_class(web_site, creative_work).
 class(distribution). sub_class(distribution, information). sub_class(distribution, media_object).
-class(document). disjoint(document, organization). disjoint(document, project). sub_class(document, information).
-  sub_class(document, object).
+class(document). disjoint(document, calendar). disjoint(document, entry). disjoint(document, organization).
+  disjoint(document, plan). disjoint(document, project). disjoint(document, statement).
+  sub_class(document, information). sub_class(document, object). sub_class(document, record).
 class(audio). sub_class(audio, document). sub_class(audio, media_object).
 class(audio_object_snapshot). sub_class(audio_object_snapshot, audio).
 class(audiobook). sub_class(audiobook, audio). sub_class(audiobook, book).
@@ -214,6 +225,8 @@ class(shipping_delivery_time). sub_class(shipping_delivery_time, structured_valu
 class(shipping_rate_settings). sub_class(shipping_rate_settings, structured_value).
 class(shipping_service). sub_class(shipping_service, structured_value).
 class(type_and_quantity_node). sub_class(type_and_quantity_node, structured_value).
+class(appointment). sub_class(appointment, plan).
+class(automation_definition). sub_class(automation_definition, plan).
 
 % ── properties ──
 property(abridged). domain_includes(abridged, book). range_data_includes(abridged, boolean).
@@ -859,7 +872,7 @@ property(quest). domain_includes(quest, game). domain_includes(quest, video_game
 property(read_by). domain_includes(read_by, audiobook). range_includes(read_by, person).
   sub_property(read_by, cast_actor).
 property(recognized_by). domain_includes(recognized_by, credential). range_includes(recognized_by, organization).
-property(record). domain(record, catalog). object_property(record). range(record, catalog_record).
+property(has_record). domain(has_record, catalog). object_property(has_record). range(has_record, catalog_record).
 property(record_label). domain_includes(record_label, music_release). range_includes(record_label, organization).
 property(recorded_as). domain_includes(recorded_as, music_composition). range_includes(recorded_as, music_recording).
 property(recorded_at). domain_includes(recorded_at, creative_work). range_includes(recorded_at, event).
@@ -957,8 +970,9 @@ property(steps). domain_includes(steps, how_to). domain_includes(steps, how_to_s
   range_data_includes(steps, text). range_includes(steps, creative_work). range_includes(steps, item_list).
 property(storage_requirements). domain_includes(storage_requirements, software_application).
   range_data_includes(storage_requirements, text). range_data_includes(storage_requirements, url).
-property(supply). domain_includes(supply, how_to). domain_includes(supply, how_to_direction).
-  range_data_includes(supply, text). range_includes(supply, how_to_supply). sub_property(supply, instrument).
+property(has_supply). domain_includes(has_supply, how_to). domain_includes(has_supply, how_to_direction).
+  range_data_includes(has_supply, text). range_includes(has_supply, how_to_supply).
+  sub_property(has_supply, instrument).
 property(supporting_data). domain_includes(supporting_data, software_application).
   range_includes(supporting_data, data_feed).
 property(surface). domain_includes(surface, visual_artwork). range_data_includes(surface, text).
@@ -988,8 +1002,8 @@ property(toc_continuation). domain_includes(toc_continuation, hyper_toc_entry).
   range_includes(toc_continuation, hyper_toc_entry).
 property(toc_entry). domain_includes(toc_entry, hyper_toc). range_includes(toc_entry, hyper_toc_entry).
   sub_property(toc_entry, has_has_part).
-property(tool). domain_includes(tool, how_to). domain_includes(tool, how_to_direction).
-  range_data_includes(tool, text). range_includes(tool, how_to_tool). sub_property(tool, instrument).
+property(has_tool). domain_includes(has_tool, how_to). domain_includes(has_tool, how_to_direction).
+  range_data_includes(has_tool, text). range_includes(has_tool, how_to_tool). sub_property(has_tool, instrument).
 property(topic). domain(topic, document). inverse(topic, has_page). object_property(topic).
 property(total_historical_enrollment). domain_includes(total_historical_enrollment, course).
   range_data_includes(total_historical_enrollment, integer).

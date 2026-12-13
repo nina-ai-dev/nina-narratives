@@ -31,5 +31,7 @@ include "../domains/food/food.llp".
 include "../domains/food/facts.llp".
 include "../domains/health/health.llp".
 include "../domains/health/facts.llp".
+include "../domains/home/home.llp".
+include "../domains/home/facts.llp".
 include "../domains/travel/travel.llp".
 include "../domains/travel/facts.llp".

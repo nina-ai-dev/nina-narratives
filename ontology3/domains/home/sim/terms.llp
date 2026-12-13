@@ -1,0 +1,9 @@
+% ontology3/domains/home alone: its own terms and those of other modules that it names, by type.
+% DERIVED by tools/terms.py: do not edit.
+catalog o3_home_terms 1.
+type class {activity airing arrival arrive_action bathing cleaner cleaning climate coming_back cooling dehumidifying
+  delivery device function gas_hazard hazard heating leak lighting lingering mood overheating phenomenon
+  physical_object procedure record scene shading smoke supply timer tool washing weather}.
+type property {}.
+type value {}.
+type datatype {}.

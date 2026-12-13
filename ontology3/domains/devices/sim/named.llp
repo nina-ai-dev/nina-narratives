@@ -18,8 +18,8 @@ class(entering_building_hot_water). class(entering_chilled_water). class(enterin
 class(entering_district_hot_water). class(entering_domestic_hot_water). class(entering_heating_hot_water).
 class(entering_high_temperature_hot_water). class(entering_hot_water). class(entering_medium_temperature_hot_water).
 class(entering_water). class(enthalpy). class(exhaust_air). class(feature_of_interest). class(fluid).
-class(formaldehyde). class(formaldehyde_concentration). class(frequency). class(frost). class(fuel_oil). class(gas).
-class(gasoline). class(gauge_pressure). class(glycol). class(hail). class(heating_hot_water).
+class(formaldehyde). class(formaldehyde_concentration). class(frequency). class(frost_substance). class(fuel_oil).
+class(gas). class(gasoline). class(gauge_pressure). class(glycol). class(hail). class(heating_hot_water).
 class(high_temperature_hot_water). class(hot_water). class(ice). class(illuminance). class(information).
 class(intangible). class(leaving_building_hot_water). class(leaving_chilled_water). class(leaving_condenser_water).
 class(leaving_district_hot_water). class(leaving_domestic_hot_water). class(leaving_heating_hot_water).
@@ -32,7 +32,7 @@ class(oil). class(operation_execution). class(operative_temperature). class(outs
 class(ozone_concentration). class(particulate_matter). class(phasor_angle). class(phasor_magnitude). class(platform).
 class(pm1). class(pm10). class(pm10_concentration). class(pm1_concentration). class(pm2_5).
 class(pm2_5_concentration). class(position). class(potable_water). class(power). class(power_factor).
-class(precipitation). class(pressure). class(pressure_ratio). class(procedure). class(property_value).
+class(precipitation). class(pressure). class(pressure_ratio). class(procedure_specification). class(property_value).
 class(radiant_temperature). class(radon). class(radon_concentration). class(reactive_energy). class(reactive_power).
 class(refrigerant). class(relative_humidity). class(return_air). class(return_building_hot_water).
 class(return_chilled_water). class(return_district_hot_water). class(return_heating_hot_water).

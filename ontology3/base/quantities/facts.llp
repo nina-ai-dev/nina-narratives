@@ -138,17 +138,25 @@ class(action_time). kind_holds(applicable_unit, action_time, milli_sec_unit).
   kind_holds(applicable_unit, action_time, sec_unit).
   kind_holds(has_dimension_vector, action_time, a0_e0_l0_i0_m0_h0_t1_d0). sub_class(action_time, quantity_kind).
   sub_class(action_time, time).
-class(activity). kind_holds(applicable_unit, activity, bq_unit). kind_holds(applicable_unit, activity, ci_unit).
-  kind_holds(applicable_unit, activity, giga_bq_unit). kind_holds(applicable_unit, activity, kilo_bq_unit).
-  kind_holds(applicable_unit, activity, kilo_ci_unit). kind_holds(applicable_unit, activity, mega_bq_unit).
-  kind_holds(applicable_unit, activity, micro_bq_unit). kind_holds(applicable_unit, activity, micro_ci_unit).
-  kind_holds(applicable_unit, activity, milli_bq_unit). kind_holds(applicable_unit, activity, milli_ci_unit).
-  kind_holds(applicable_unit, activity, nano_bq_unit). kind_holds(applicable_unit, activity, peta_bq_unit).
-  kind_holds(applicable_unit, activity, pico_ci_unit). kind_holds(applicable_unit, activity, tera_bq_unit).
-  kind_holds(has_dimension_vector, activity, a0_e0_l0_i0_m0_h0_t_1_d0).
-  kinds_hold(exact_match, activity, radioactive_decay). kinds_hold(exact_match, activity, radioactivity).
-  kinds_hold(organized_under, activity, stochastic_process). sub_class(activity, quantity_kind).
-  sub_class(activity, stochastic_process).
+class(activity_quantity). kind_holds(applicable_unit, activity_quantity, bq_unit).
+  kind_holds(applicable_unit, activity_quantity, ci_unit).
+  kind_holds(applicable_unit, activity_quantity, giga_bq_unit).
+  kind_holds(applicable_unit, activity_quantity, kilo_bq_unit).
+  kind_holds(applicable_unit, activity_quantity, kilo_ci_unit).
+  kind_holds(applicable_unit, activity_quantity, mega_bq_unit).
+  kind_holds(applicable_unit, activity_quantity, micro_bq_unit).
+  kind_holds(applicable_unit, activity_quantity, micro_ci_unit).
+  kind_holds(applicable_unit, activity_quantity, milli_bq_unit).
+  kind_holds(applicable_unit, activity_quantity, milli_ci_unit).
+  kind_holds(applicable_unit, activity_quantity, nano_bq_unit).
+  kind_holds(applicable_unit, activity_quantity, peta_bq_unit).
+  kind_holds(applicable_unit, activity_quantity, pico_ci_unit).
+  kind_holds(applicable_unit, activity_quantity, tera_bq_unit).
+  kind_holds(has_dimension_vector, activity_quantity, a0_e0_l0_i0_m0_h0_t_1_d0).
+  kinds_hold(exact_match, activity_quantity, radioactive_decay).
+  kinds_hold(exact_match, activity_quantity, radioactivity).
+  kinds_hold(organized_under, activity_quantity, stochastic_process). sub_class(activity_quantity, quantity_kind).
+  sub_class(activity_quantity, stochastic_process).
 class(activity_coefficient). kind_holds(applicable_unit, activity_coefficient, unitless_unit).
   kind_holds(has_dimension_vector, activity_coefficient, a0_e0_l0_i0_m0_h0_t0_d1).
   sub_class(activity_coefficient, quantity_kind).
@@ -1892,7 +1900,7 @@ class(radioactive_decay). kind_holds(applicable_unit, radioactive_decay, bq_unit
   kind_holds(applicable_unit, radioactive_decay, pico_ci_unit).
   kind_holds(applicable_unit, radioactive_decay, tera_bq_unit).
   kind_holds(has_dimension_vector, radioactive_decay, a0_e0_l0_i0_m0_h0_t_1_d0).
-  kinds_hold(exact_match, radioactive_decay, activity).
+  kinds_hold(exact_match, radioactive_decay, activity_quantity).
   kinds_hold(organized_under, radioactive_decay, stochastic_process).
   sub_class(radioactive_decay, stochastic_process).
 class(coupling_factor). kind_holds(applicable_unit, coupling_factor, unitless_unit).
@@ -5157,29 +5165,35 @@ class(visible_radiant_energy). kind_holds(applicable_unit, visible_radiant_energ
   kind_holds(applicable_unit, visible_radiant_energy, w_sec_unit).
   kind_holds(has_dimension_vector, visible_radiant_energy, a0_e0_l2_i0_m1_h0_t_2_d0).
   kinds_hold(close_match, visible_radiant_energy, luminous_energy). sub_class(visible_radiant_energy, energy).
-class(work). kind_holds(applicable_unit, work, atto_j_unit). kind_holds(applicable_unit, work, btu_it_unit).
-  kind_holds(applicable_unit, work, btu_th_unit). kind_holds(applicable_unit, work, cal_it_unit).
-  kind_holds(applicable_unit, work, cal_th_unit). kind_holds(applicable_unit, work, e_h_unit).
-  kind_holds(applicable_unit, work, erg_unit). kind_holds(applicable_unit, work, ev_unit).
-  kind_holds(applicable_unit, work, exa_j_unit). kind_holds(applicable_unit, work, femto_j_unit).
-  kind_holds(applicable_unit, work, ft_lb_f_energy_unit). kind_holds(applicable_unit, work, ft_pdl_unit).
-  kind_holds(applicable_unit, work, giga_ev_unit). kind_holds(applicable_unit, work, giga_j_unit).
-  kind_holds(applicable_unit, work, giga_w_hr_unit). kind_holds(applicable_unit, work, j_unit).
-  kind_holds(applicable_unit, work, kilo_btu_it_unit). kind_holds(applicable_unit, work, kilo_btu_th_unit).
-  kind_holds(applicable_unit, work, kilo_cal_unit). kind_holds(applicable_unit, work, kilo_ev_unit).
-  kind_holds(applicable_unit, work, kilo_j_unit). kind_holds(applicable_unit, work, kilo_w_hr_unit).
-  kind_holds(applicable_unit, work, mega_btu_it_unit). kind_holds(applicable_unit, work, mega_ev_unit).
-  kind_holds(applicable_unit, work, mega_j_unit). kind_holds(applicable_unit, work, mega_toe_unit).
-  kind_holds(applicable_unit, work, mega_w_hr_unit). kind_holds(applicable_unit, work, micro_j_unit).
-  kind_holds(applicable_unit, work, milli_j_unit). kind_holds(applicable_unit, work, nano_j_unit).
-  kind_holds(applicable_unit, work, peta_j_unit). kind_holds(applicable_unit, work, pico_j_unit).
-  kind_holds(applicable_unit, work, planck_energy_unit). kind_holds(applicable_unit, work, quad_unit).
-  kind_holds(applicable_unit, work, tera_j_unit). kind_holds(applicable_unit, work, tera_w_hr_unit).
-  kind_holds(applicable_unit, work, therm_ec_unit). kind_holds(applicable_unit, work, therm_us_unit).
-  kind_holds(applicable_unit, work, thm_eec_unit). kind_holds(applicable_unit, work, thm_us_unit).
-  kind_holds(applicable_unit, work, toe_unit). kind_holds(applicable_unit, work, ton_energy_unit).
-  kind_holds(applicable_unit, work, w_hr_unit). kind_holds(applicable_unit, work, w_sec_unit).
-  kind_holds(has_dimension_vector, work, a0_e0_l2_i0_m1_h0_t_2_d0). sub_class(work, energy).
+class(work_quantity). kind_holds(applicable_unit, work_quantity, atto_j_unit).
+  kind_holds(applicable_unit, work_quantity, btu_it_unit). kind_holds(applicable_unit, work_quantity, btu_th_unit).
+  kind_holds(applicable_unit, work_quantity, cal_it_unit). kind_holds(applicable_unit, work_quantity, cal_th_unit).
+  kind_holds(applicable_unit, work_quantity, e_h_unit). kind_holds(applicable_unit, work_quantity, erg_unit).
+  kind_holds(applicable_unit, work_quantity, ev_unit). kind_holds(applicable_unit, work_quantity, exa_j_unit).
+  kind_holds(applicable_unit, work_quantity, femto_j_unit).
+  kind_holds(applicable_unit, work_quantity, ft_lb_f_energy_unit).
+  kind_holds(applicable_unit, work_quantity, ft_pdl_unit). kind_holds(applicable_unit, work_quantity, giga_ev_unit).
+  kind_holds(applicable_unit, work_quantity, giga_j_unit). kind_holds(applicable_unit, work_quantity, giga_w_hr_unit).
+  kind_holds(applicable_unit, work_quantity, j_unit). kind_holds(applicable_unit, work_quantity, kilo_btu_it_unit).
+  kind_holds(applicable_unit, work_quantity, kilo_btu_th_unit).
+  kind_holds(applicable_unit, work_quantity, kilo_cal_unit). kind_holds(applicable_unit, work_quantity, kilo_ev_unit).
+  kind_holds(applicable_unit, work_quantity, kilo_j_unit). kind_holds(applicable_unit, work_quantity, kilo_w_hr_unit).
+  kind_holds(applicable_unit, work_quantity, mega_btu_it_unit).
+  kind_holds(applicable_unit, work_quantity, mega_ev_unit). kind_holds(applicable_unit, work_quantity, mega_j_unit).
+  kind_holds(applicable_unit, work_quantity, mega_toe_unit).
+  kind_holds(applicable_unit, work_quantity, mega_w_hr_unit).
+  kind_holds(applicable_unit, work_quantity, micro_j_unit). kind_holds(applicable_unit, work_quantity, milli_j_unit).
+  kind_holds(applicable_unit, work_quantity, nano_j_unit). kind_holds(applicable_unit, work_quantity, peta_j_unit).
+  kind_holds(applicable_unit, work_quantity, pico_j_unit).
+  kind_holds(applicable_unit, work_quantity, planck_energy_unit).
+  kind_holds(applicable_unit, work_quantity, quad_unit). kind_holds(applicable_unit, work_quantity, tera_j_unit).
+  kind_holds(applicable_unit, work_quantity, tera_w_hr_unit).
+  kind_holds(applicable_unit, work_quantity, therm_ec_unit).
+  kind_holds(applicable_unit, work_quantity, therm_us_unit). kind_holds(applicable_unit, work_quantity, thm_eec_unit).
+  kind_holds(applicable_unit, work_quantity, thm_us_unit). kind_holds(applicable_unit, work_quantity, toe_unit).
+  kind_holds(applicable_unit, work_quantity, ton_energy_unit). kind_holds(applicable_unit, work_quantity, w_hr_unit).
+  kind_holds(applicable_unit, work_quantity, w_sec_unit).
+  kind_holds(has_dimension_vector, work_quantity, a0_e0_l2_i0_m1_h0_t_2_d0). sub_class(work_quantity, energy).
 class(length_by_force). kind_holds(applicable_unit, length_by_force, atto_j_unit).
   kind_holds(applicable_unit, length_by_force, btu_it_unit).
   kind_holds(applicable_unit, length_by_force, btu_th_unit).
@@ -5218,7 +5232,8 @@ class(length_by_force). kind_holds(applicable_unit, length_by_force, atto_j_unit
   kind_holds(applicable_unit, length_by_force, thm_us_unit). kind_holds(applicable_unit, length_by_force, toe_unit).
   kind_holds(applicable_unit, length_by_force, ton_energy_unit).
   kind_holds(applicable_unit, length_by_force, w_hr_unit). kind_holds(applicable_unit, length_by_force, w_sec_unit).
-  kind_holds(has_dimension_vector, length_by_force, a0_e0_l2_i0_m1_h0_t_2_d0). sub_class(length_by_force, work).
+  kind_holds(has_dimension_vector, length_by_force, a0_e0_l2_i0_m1_h0_t_2_d0).
+  sub_class(length_by_force, work_quantity).
 class(work_function). kind_holds(applicable_unit, work_function, atto_j_unit).
   kind_holds(applicable_unit, work_function, btu_it_unit). kind_holds(applicable_unit, work_function, btu_th_unit).
   kind_holds(applicable_unit, work_function, cal_it_unit). kind_holds(applicable_unit, work_function, cal_th_unit).
@@ -13041,7 +13056,7 @@ class(radioactivity). kind_holds(applicable_unit, radioactivity, bq_unit).
   kind_holds(applicable_unit, radioactivity, peta_bq_unit). kind_holds(applicable_unit, radioactivity, pico_ci_unit).
   kind_holds(applicable_unit, radioactivity, tera_bq_unit).
   kind_holds(has_dimension_vector, radioactivity, a0_e0_l0_i0_m0_h0_t_1_d0).
-  kinds_hold(exact_match, radioactivity, activity). sub_class(radioactivity, quantity_kind).
+  kinds_hold(exact_match, radioactivity, activity_quantity). sub_class(radioactivity, quantity_kind).
 class(rankine_temperature). kind_holds(applicable_unit, rankine_temperature, deca_k_unit).
   kind_holds(applicable_unit, rankine_temperature, deg_r_unit).
   kind_holds(applicable_unit, rankine_temperature, k_unit).
@@ -17069,9 +17084,10 @@ value(bq_unit). holds(applicable_system, bq_unit, cgs). holds(applicable_system,
   holds(applicable_system, bq_unit, cgs_gauss). holds(applicable_system, bq_unit, imperial).
   holds(applicable_system, bq_unit, si). holds(applicable_system, bq_unit, uscs).
   holds(defined_unit_of_system, bq_unit, si). holds(derived_coherent_unit_of_system, bq_unit, si).
-  holds(has_dimension_vector, bq_unit, a0_e0_l0_i0_m0_h0_t_1_d0). holds_kind(has_quantity_kind, bq_unit, activity).
+  holds(has_dimension_vector, bq_unit, a0_e0_l0_i0_m0_h0_t_1_d0).
+  holds_kind(has_quantity_kind, bq_unit, activity_quantity).
   holds_kind(has_quantity_kind, bq_unit, radioactive_decay). holds_kind(has_quantity_kind, bq_unit, radioactivity).
-  holds_kind(unit_for_quantity_kind, bq_unit, activity).
+  holds_kind(unit_for_quantity_kind, bq_unit, activity_quantity).
   holds_kind(unit_for_quantity_kind, bq_unit, radioactive_decay).
   holds_kind(unit_for_quantity_kind, bq_unit, radioactivity). member(derived_unit, bq_unit). member(unit, bq_unit).
 value(brewster_unit). holds(exact_match, brewster_unit, nano_m_per_milli_m_mega_pa_unit).
@@ -18913,8 +18929,9 @@ value(ci_per_kilo_gm_unit). holds(has_dimension_vector, ci_per_kilo_gm_unit, a0_
   holds_kind(unit_for_quantity_kind, ci_per_kilo_gm_unit, specific_activity). member(unit, ci_per_kilo_gm_unit).
 value(ci_unit). holds(applicable_system, ci_unit, cgs).
   holds(has_dimension_vector, ci_unit, a0_e0_l0_i0_m0_h0_t_1_d0). holds(scaling_of, ci_unit, bq_unit).
-  holds_kind(has_quantity_kind, ci_unit, activity). holds_kind(has_quantity_kind, ci_unit, radioactive_decay).
-  holds_kind(has_quantity_kind, ci_unit, radioactivity). holds_kind(unit_for_quantity_kind, ci_unit, activity).
+  holds_kind(has_quantity_kind, ci_unit, activity_quantity).
+  holds_kind(has_quantity_kind, ci_unit, radioactive_decay). holds_kind(has_quantity_kind, ci_unit, radioactivity).
+  holds_kind(unit_for_quantity_kind, ci_unit, activity_quantity).
   holds_kind(unit_for_quantity_kind, ci_unit, radioactive_decay).
   holds_kind(unit_for_quantity_kind, ci_unit, radioactivity). member(unit, ci_unit).
 value(clo_unit). holds(applicable_system, clo_unit, cgs).
@@ -20784,10 +20801,10 @@ value(giga_bq_unit). holds(applicable_system, giga_bq_unit, cgs). holds(applicab
   holds(applicable_system, giga_bq_unit, cgs_gauss). holds(applicable_system, giga_bq_unit, imperial).
   holds(applicable_system, giga_bq_unit, si). holds(applicable_system, giga_bq_unit, uscs).
   holds(has_dimension_vector, giga_bq_unit, a0_e0_l0_i0_m0_h0_t_1_d0). holds(has_prefix, giga_bq_unit, giga).
-  holds(scaling_of, giga_bq_unit, bq_unit). holds_kind(has_quantity_kind, giga_bq_unit, activity).
+  holds(scaling_of, giga_bq_unit, bq_unit). holds_kind(has_quantity_kind, giga_bq_unit, activity_quantity).
   holds_kind(has_quantity_kind, giga_bq_unit, radioactive_decay).
   holds_kind(has_quantity_kind, giga_bq_unit, radioactivity).
-  holds_kind(unit_for_quantity_kind, giga_bq_unit, activity).
+  holds_kind(unit_for_quantity_kind, giga_bq_unit, activity_quantity).
   holds_kind(unit_for_quantity_kind, giga_bq_unit, radioactive_decay).
   holds_kind(unit_for_quantity_kind, giga_bq_unit, radioactivity). member(unit, giga_bq_unit).
 value(giga_byte_per_sec_unit). holds(has_dimension_vector, giga_byte_per_sec_unit, a0_e0_l0_i0_m0_h0_t_1_d0).
@@ -22347,10 +22364,10 @@ value(kilo_bq_unit). holds(applicable_system, kilo_bq_unit, cgs). holds(applicab
   holds(applicable_system, kilo_bq_unit, cgs_gauss). holds(applicable_system, kilo_bq_unit, imperial).
   holds(applicable_system, kilo_bq_unit, si). holds(applicable_system, kilo_bq_unit, uscs).
   holds(has_dimension_vector, kilo_bq_unit, a0_e0_l0_i0_m0_h0_t_1_d0). holds(has_prefix, kilo_bq_unit, kilo).
-  holds(scaling_of, kilo_bq_unit, bq_unit). holds_kind(has_quantity_kind, kilo_bq_unit, activity).
+  holds(scaling_of, kilo_bq_unit, bq_unit). holds_kind(has_quantity_kind, kilo_bq_unit, activity_quantity).
   holds_kind(has_quantity_kind, kilo_bq_unit, radioactive_decay).
   holds_kind(has_quantity_kind, kilo_bq_unit, radioactivity).
-  holds_kind(unit_for_quantity_kind, kilo_bq_unit, activity).
+  holds_kind(unit_for_quantity_kind, kilo_bq_unit, activity_quantity).
   holds_kind(unit_for_quantity_kind, kilo_bq_unit, radioactive_decay).
   holds_kind(unit_for_quantity_kind, kilo_bq_unit, radioactivity). member(unit, kilo_bq_unit).
 value(kilo_btu_it_per_ft2_unit). holds(applicable_system, kilo_btu_it_per_ft2_unit, imperial).
@@ -22573,11 +22590,11 @@ value(kilo_cd_unit). holds(has_dimension_vector, kilo_cd_unit, a0_e0_l0_i1_m0_h0
   holds_kind(unit_for_quantity_kind, kilo_cd_unit, luminous_intensity). member(unit, kilo_cd_unit).
 value(kilo_ci_unit). holds(applicable_system, kilo_ci_unit, cgs).
   holds(has_dimension_vector, kilo_ci_unit, a0_e0_l0_i0_m0_h0_t_1_d0). holds(has_prefix, kilo_ci_unit, kilo).
-  holds(scaling_of, kilo_ci_unit, ci_unit). holds_kind(has_quantity_kind, kilo_ci_unit, activity).
+  holds(scaling_of, kilo_ci_unit, ci_unit). holds_kind(has_quantity_kind, kilo_ci_unit, activity_quantity).
   holds_kind(has_quantity_kind, kilo_ci_unit, decay_constant).
   holds_kind(has_quantity_kind, kilo_ci_unit, radioactive_decay).
   holds_kind(has_quantity_kind, kilo_ci_unit, radioactivity).
-  holds_kind(unit_for_quantity_kind, kilo_ci_unit, activity).
+  holds_kind(unit_for_quantity_kind, kilo_ci_unit, activity_quantity).
   holds_kind(unit_for_quantity_kind, kilo_ci_unit, radioactive_decay).
   holds_kind(unit_for_quantity_kind, kilo_ci_unit, radioactivity). member(unit, kilo_ci_unit).
 value(kilo_cubic_ft_unit). holds(applicable_system, kilo_cubic_ft_unit, imperial).
@@ -25112,10 +25129,10 @@ value(mega_bq_unit). holds(applicable_system, mega_bq_unit, cgs). holds(applicab
   holds(applicable_system, mega_bq_unit, cgs_gauss). holds(applicable_system, mega_bq_unit, imperial).
   holds(applicable_system, mega_bq_unit, si). holds(applicable_system, mega_bq_unit, uscs).
   holds(has_dimension_vector, mega_bq_unit, a0_e0_l0_i0_m0_h0_t_1_d0). holds(has_prefix, mega_bq_unit, mega).
-  holds(scaling_of, mega_bq_unit, bq_unit). holds_kind(has_quantity_kind, mega_bq_unit, activity).
+  holds(scaling_of, mega_bq_unit, bq_unit). holds_kind(has_quantity_kind, mega_bq_unit, activity_quantity).
   holds_kind(has_quantity_kind, mega_bq_unit, radioactive_decay).
   holds_kind(has_quantity_kind, mega_bq_unit, radioactivity).
-  holds_kind(unit_for_quantity_kind, mega_bq_unit, activity).
+  holds_kind(unit_for_quantity_kind, mega_bq_unit, activity_quantity).
   holds_kind(unit_for_quantity_kind, mega_bq_unit, radioactive_decay).
   holds_kind(unit_for_quantity_kind, mega_bq_unit, radioactivity). member(unit, mega_bq_unit).
 value(mega_btu_it_per_hr_unit). holds(applicable_system, mega_btu_it_per_hr_unit, imperial).
@@ -25736,10 +25753,10 @@ value(micro_bq_unit). holds(applicable_system, micro_bq_unit, cgs). holds(applic
   holds(applicable_system, micro_bq_unit, cgs_gauss). holds(applicable_system, micro_bq_unit, imperial).
   holds(applicable_system, micro_bq_unit, si). holds(applicable_system, micro_bq_unit, uscs).
   holds(has_dimension_vector, micro_bq_unit, a0_e0_l0_i0_m0_h0_t_1_d0). holds(has_prefix, micro_bq_unit, micro).
-  holds(scaling_of, micro_bq_unit, bq_unit). holds_kind(has_quantity_kind, micro_bq_unit, activity).
+  holds(scaling_of, micro_bq_unit, bq_unit). holds_kind(has_quantity_kind, micro_bq_unit, activity_quantity).
   holds_kind(has_quantity_kind, micro_bq_unit, radioactive_decay).
   holds_kind(has_quantity_kind, micro_bq_unit, radioactivity).
-  holds_kind(unit_for_quantity_kind, micro_bq_unit, activity).
+  holds_kind(unit_for_quantity_kind, micro_bq_unit, activity_quantity).
   holds_kind(unit_for_quantity_kind, micro_bq_unit, radioactive_decay).
   holds_kind(unit_for_quantity_kind, micro_bq_unit, radioactivity). member(unit, micro_bq_unit).
 value(micro_c_per_m2_unit). holds(applicable_system, micro_c_per_m2_unit, cgs).
@@ -25772,10 +25789,10 @@ value(micro_c_unit). holds(applicable_system, micro_c_unit, cgs). holds(applicab
   member(unit, micro_c_unit).
 value(micro_ci_unit). holds(applicable_system, micro_ci_unit, cgs).
   holds(has_dimension_vector, micro_ci_unit, a0_e0_l0_i0_m0_h0_t_1_d0). holds(has_prefix, micro_ci_unit, micro).
-  holds(scaling_of, micro_ci_unit, ci_unit). holds_kind(has_quantity_kind, micro_ci_unit, activity).
+  holds(scaling_of, micro_ci_unit, ci_unit). holds_kind(has_quantity_kind, micro_ci_unit, activity_quantity).
   holds_kind(has_quantity_kind, micro_ci_unit, radioactive_decay).
   holds_kind(has_quantity_kind, micro_ci_unit, radioactivity).
-  holds_kind(unit_for_quantity_kind, micro_ci_unit, activity).
+  holds_kind(unit_for_quantity_kind, micro_ci_unit, activity_quantity).
   holds_kind(unit_for_quantity_kind, micro_ci_unit, radioactive_decay).
   holds_kind(unit_for_quantity_kind, micro_ci_unit, radioactivity). member(unit, micro_ci_unit).
 value(micro_eq_per_l_unit). holds(has_dimension_vector, micro_eq_per_l_unit, a1_e0_l_3_i0_m0_h0_t0_d0).
@@ -26607,10 +26624,10 @@ value(milli_bq_unit). holds(applicable_system, milli_bq_unit, cgs). holds(applic
   holds(applicable_system, milli_bq_unit, cgs_gauss). holds(applicable_system, milli_bq_unit, imperial).
   holds(applicable_system, milli_bq_unit, si). holds(applicable_system, milli_bq_unit, uscs).
   holds(has_dimension_vector, milli_bq_unit, a0_e0_l0_i0_m0_h0_t_1_d0). holds(has_prefix, milli_bq_unit, milli).
-  holds(scaling_of, milli_bq_unit, bq_unit). holds_kind(has_quantity_kind, milli_bq_unit, activity).
+  holds(scaling_of, milli_bq_unit, bq_unit). holds_kind(has_quantity_kind, milli_bq_unit, activity_quantity).
   holds_kind(has_quantity_kind, milli_bq_unit, radioactive_decay).
   holds_kind(has_quantity_kind, milli_bq_unit, radioactivity).
-  holds_kind(unit_for_quantity_kind, milli_bq_unit, activity).
+  holds_kind(unit_for_quantity_kind, milli_bq_unit, activity_quantity).
   holds_kind(unit_for_quantity_kind, milli_bq_unit, radioactive_decay).
   holds_kind(unit_for_quantity_kind, milli_bq_unit, radioactivity). member(unit, milli_bq_unit).
 value(milli_c_per_kilo_gm_unit). holds(applicable_system, milli_c_per_kilo_gm_unit, cgs).
@@ -26655,10 +26672,10 @@ value(milli_cd_unit). holds(has_dimension_vector, milli_cd_unit, a0_e0_l0_i1_m0_
   holds_kind(unit_for_quantity_kind, milli_cd_unit, luminous_intensity). member(unit, milli_cd_unit).
 value(milli_ci_unit). holds(applicable_system, milli_ci_unit, cgs).
   holds(has_dimension_vector, milli_ci_unit, a0_e0_l0_i0_m0_h0_t_1_d0). holds(has_prefix, milli_ci_unit, milli).
-  holds(scaling_of, milli_ci_unit, ci_unit). holds_kind(has_quantity_kind, milli_ci_unit, activity).
+  holds(scaling_of, milli_ci_unit, ci_unit). holds_kind(has_quantity_kind, milli_ci_unit, activity_quantity).
   holds_kind(has_quantity_kind, milli_ci_unit, radioactive_decay).
   holds_kind(has_quantity_kind, milli_ci_unit, radioactivity).
-  holds_kind(unit_for_quantity_kind, milli_ci_unit, activity).
+  holds_kind(unit_for_quantity_kind, milli_ci_unit, activity_quantity).
   holds_kind(unit_for_quantity_kind, milli_ci_unit, radioactive_decay).
   holds_kind(unit_for_quantity_kind, milli_ci_unit, radioactivity). member(unit, milli_ci_unit).
 value(milli_darcy_unit). holds(applicable_system, milli_darcy_unit, cgs).
@@ -28334,10 +28351,10 @@ value(nano_bq_unit). holds(applicable_system, nano_bq_unit, cgs). holds(applicab
   holds(applicable_system, nano_bq_unit, cgs_gauss). holds(applicable_system, nano_bq_unit, imperial).
   holds(applicable_system, nano_bq_unit, si). holds(applicable_system, nano_bq_unit, uscs).
   holds(has_dimension_vector, nano_bq_unit, a0_e0_l0_i0_m0_h0_t_1_d0). holds(has_prefix, nano_bq_unit, nano).
-  holds(scaling_of, nano_bq_unit, bq_unit). holds_kind(has_quantity_kind, nano_bq_unit, activity).
+  holds(scaling_of, nano_bq_unit, bq_unit). holds_kind(has_quantity_kind, nano_bq_unit, activity_quantity).
   holds_kind(has_quantity_kind, nano_bq_unit, radioactive_decay).
   holds_kind(has_quantity_kind, nano_bq_unit, radioactivity).
-  holds_kind(unit_for_quantity_kind, nano_bq_unit, activity).
+  holds_kind(unit_for_quantity_kind, nano_bq_unit, activity_quantity).
   holds_kind(unit_for_quantity_kind, nano_bq_unit, radioactive_decay).
   holds_kind(unit_for_quantity_kind, nano_bq_unit, radioactivity). member(unit, nano_bq_unit).
 value(nano_c_unit). holds(applicable_system, nano_c_unit, cgs). holds(applicable_system, nano_c_unit, cgs_emu).
@@ -30399,10 +30416,10 @@ value(peta_bit_unit). holds(has_dimension_vector, peta_bit_unit, a0_e0_l0_i0_m0_
   member(unit, peta_bit_unit).
 value(peta_bq_unit). holds(has_dimension_vector, peta_bq_unit, a0_e0_l0_i0_m0_h0_t_1_d0).
   holds(has_prefix, peta_bq_unit, peta). holds(scaling_of, peta_bq_unit, bq_unit).
-  holds_kind(has_quantity_kind, peta_bq_unit, activity).
+  holds_kind(has_quantity_kind, peta_bq_unit, activity_quantity).
   holds_kind(has_quantity_kind, peta_bq_unit, radioactive_decay).
   holds_kind(has_quantity_kind, peta_bq_unit, radioactivity).
-  holds_kind(unit_for_quantity_kind, peta_bq_unit, activity).
+  holds_kind(unit_for_quantity_kind, peta_bq_unit, activity_quantity).
   holds_kind(unit_for_quantity_kind, peta_bq_unit, radioactive_decay).
   holds_kind(unit_for_quantity_kind, peta_bq_unit, radioactivity). member(unit, peta_bq_unit).
 value(peta_byte_unit). holds(applicable_system, peta_byte_unit, asu). holds(applicable_system, peta_byte_unit, cgs).
@@ -30512,10 +30529,10 @@ value(pico_ci_per_l_unit). holds(has_dimension_vector, pico_ci_per_l_unit, a0_e0
   holds_kind(unit_for_quantity_kind, pico_ci_per_l_unit, activity_concentration). member(unit, pico_ci_per_l_unit).
 value(pico_ci_unit). holds(applicable_system, pico_ci_unit, cgs).
   holds(has_dimension_vector, pico_ci_unit, a0_e0_l0_i0_m0_h0_t_1_d0). holds(scaling_of, pico_ci_unit, ci_unit).
-  holds_kind(has_quantity_kind, pico_ci_unit, activity).
+  holds_kind(has_quantity_kind, pico_ci_unit, activity_quantity).
   holds_kind(has_quantity_kind, pico_ci_unit, radioactive_decay).
   holds_kind(has_quantity_kind, pico_ci_unit, radioactivity).
-  holds_kind(unit_for_quantity_kind, pico_ci_unit, activity).
+  holds_kind(unit_for_quantity_kind, pico_ci_unit, activity_quantity).
   holds_kind(unit_for_quantity_kind, pico_ci_unit, radioactive_decay).
   holds_kind(unit_for_quantity_kind, pico_ci_unit, radioactivity). member(unit, pico_ci_unit).
 value(pico_farad_per_m_unit). holds(applicable_system, pico_farad_per_m_unit, cgs).
@@ -31852,10 +31869,10 @@ value(tera_bit_unit). holds(has_dimension_vector, tera_bit_unit, a0_e0_l0_i0_m0_
   member(unit, tera_bit_unit).
 value(tera_bq_unit). holds(has_dimension_vector, tera_bq_unit, a0_e0_l0_i0_m0_h0_t_1_d0).
   holds(has_prefix, tera_bq_unit, tera). holds(scaling_of, tera_bq_unit, bq_unit).
-  holds_kind(has_quantity_kind, tera_bq_unit, activity).
+  holds_kind(has_quantity_kind, tera_bq_unit, activity_quantity).
   holds_kind(has_quantity_kind, tera_bq_unit, radioactive_decay).
   holds_kind(has_quantity_kind, tera_bq_unit, radioactivity).
-  holds_kind(unit_for_quantity_kind, tera_bq_unit, activity).
+  holds_kind(unit_for_quantity_kind, tera_bq_unit, activity_quantity).
   holds_kind(unit_for_quantity_kind, tera_bq_unit, radioactive_decay).
   holds_kind(unit_for_quantity_kind, tera_bq_unit, radioactivity). member(unit, tera_bq_unit).
 value(tera_byte_unit). holds(applicable_system, tera_byte_unit, asu). holds(applicable_system, tera_byte_unit, cgs).

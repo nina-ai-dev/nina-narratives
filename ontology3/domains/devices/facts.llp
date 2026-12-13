@@ -994,15 +994,15 @@ class(dimmer). kind_holds(has_associated_tag, dimmer, dimmer_tag).
 class(touchpanel). kind_holds(has_associated_tag, touchpanel, equipment_tag).
   kind_holds(has_associated_tag, touchpanel, interface_tag).
   kind_holds(has_associated_tag, touchpanel, touchpanel_tag). sub_class(touchpanel, control_interface).
-class(lighting). sub_class(lighting, lighting_equipment).
+class(light_fixture). sub_class(light_fixture, lighting_equipment).
 class(light_source). kind_holds(has_associated_tag, light_source, equipment_tag).
   kind_holds(has_associated_tag, light_source, light_tag). kind_holds(has_associated_tag, light_source, source_tag).
-  sub_class(light_source, lighting).
+  sub_class(light_source, light_fixture).
 class(luminaire). kind_holds(has_associated_tag, luminaire, equipment_tag).
-  kind_holds(has_associated_tag, luminaire, luminaire_tag). sub_class(luminaire, lighting).
+  kind_holds(has_associated_tag, luminaire, luminaire_tag). sub_class(luminaire, light_fixture).
 class(luminaire_driver). kind_holds(has_associated_tag, luminaire_driver, driver_tag).
   kind_holds(has_associated_tag, luminaire_driver, equipment_tag).
-  kind_holds(has_associated_tag, luminaire_driver, luminaire_tag). sub_class(luminaire_driver, lighting).
+  kind_holds(has_associated_tag, luminaire_driver, luminaire_tag). sub_class(luminaire_driver, light_fixture).
 class(meter). card(meter, observes, min_1). kind_holds(has_associated_tag, meter, equipment_tag).
   kind_holds(has_associated_tag, meter, meter_tag). sub_class(meter, device).
 class(building_meter). kind_holds(has_associated_tag, building_meter, building_tag).
@@ -1416,9 +1416,10 @@ class(device_kind). domain_includes(controls, device_kind). domain_includes(obse
   only(device_kind, narrower, feature_kind). range_union(is_consumed_by, device_kind).
   range_union(is_produced_by, device_kind). range_union(is_stored_by, device_kind).
   range_union(is_target_of, device_kind). sub_class(device_kind, feature_kind).
-class(function). domain_includes(controls, function). domain_includes(observes, function).
-  domain_union(targets, function). only(function, broader, function). only(function, narrower, function).
-  range(has_function, function). range_union(is_target_of, function). sub_class(function, intangible).
+class(device_function). domain_includes(controls, device_function). domain_includes(observes, device_function).
+  domain_union(targets, device_function). only(device_function, broader, device_function).
+  only(device_function, narrower, device_function). range(has_function, device_function).
+  range_union(is_target_of, device_function). sub_class(device_function, intangible).
 class(function_of_interest). card(function_of_interest, is_function_of_interest_of, exactly_1).
   domain_includes(controls, function_of_interest). domain_includes(observes, function_of_interest).
   domain_union(targets, function_of_interest). range_union(is_target_of, function_of_interest).
@@ -3976,7 +3977,7 @@ class(frost_sensor_point). kind_holds(has_associated_tag, frost_sensor_point, fr
   kind_holds(has_associated_tag, frost_sensor_point, point_tag).
   kind_holds(has_associated_tag, frost_sensor_point, sensor_tag).
   kinds_hold(has_quantity_kind, frost_sensor_point, temperature).
-  kinds_hold(has_substance, frost_sensor_point, frost). sub_class(frost_sensor_point, sensor_point).
+  kinds_hold(has_substance, frost_sensor_point, frost_substance). sub_class(frost_sensor_point, sensor_point).
   sub_class(frost_sensor_point, temperature_sensor_point).
 class(gas_sensor_point). kind_holds(has_associated_tag, gas_sensor_point, gas_tag).
   kind_holds(has_associated_tag, gas_sensor_point, point_tag).
@@ -7759,8 +7760,9 @@ class(state_of_interest). card(state_of_interest, is_state_of_interest_of, exact
 class(state_value). range(has_state_value, state_value). sub_class(state_value, intangible).
 class(system). kind_holds(has_associated_tag, system, collection_tag).
   kind_holds(has_associated_tag, system, system_tag). only(deployment, deployed_system, system).
-  only(platform, hosts, system). only(procedure, implemented_by, system). only(system, has_deployment, deployment).
-  only(system, has_sub_system, system). only(system, implements, procedure). only(system, is_hosted_by, platform).
+  only(platform, hosts, system). only(procedure_specification, implemented_by, system).
+  only(system, has_deployment, deployment). only(system, has_sub_system, system).
+  only(system, implements, procedure_specification). only(system, is_hosted_by, platform).
   sub_class(system, collection).
 class(automatic_tint_window_array). kind_holds(has_associated_tag, automatic_tint_window_array, array_tag).
   kind_holds(has_associated_tag, automatic_tint_window_array, shade_tag).
@@ -7882,14 +7884,15 @@ class(blind_group). kind_holds(has_associated_tag, blind_group, blind_tag).
   kind_holds(has_associated_tag, blind_group, group_tag). kind_holds(has_associated_tag, blind_group, shade_tag).
   kind_holds(has_associated_tag, blind_group, system_tag). sub_class(blind_group, shading_system).
 class(tag). sub_class(tag, intangible).
-class(task). only(task, broader, task). only(task, narrower, task). sub_class(task, intangible).
+class(device_task). only(device_task, broader, device_task). only(device_task, narrower, device_task).
+  sub_class(device_task, intangible).
 class(usage_profile). domain_union(has_timestamp, usage_profile). sub_class(usage_profile, intangible).
 class(web_thing). domain_includes(description, web_thing). domain_includes(title, web_thing).
   sub_class(web_thing, thing).
 
 % ── properties ──
 property(accomplishes). inverse(accomplishes, is_accomplished_by). object_property(accomplishes).
-  range(accomplishes, task).
+  range(accomplishes, device_task).
 property(aggregate). object_property(aggregate).
 property(aggregation_function). asymmetric(aggregation_function). datatype_property(aggregation_function).
   irreflexive(aggregation_function).
@@ -7950,7 +7953,7 @@ property(has_associated_tag). asymmetric(has_associated_tag). inverse(has_associ
 property(has_azimuth). object_property(has_azimuth).
 property(has_cancellation_schema). domain_includes(has_cancellation_schema, event_affordance).
   object_property(has_cancellation_schema).
-property(has_command). domain_union(has_command, function). domain_union(has_command, function_of_interest).
+property(has_command). domain_union(has_command, device_function). domain_union(has_command, function_of_interest).
   inverse(has_command, is_command_of). object_property(has_command). range(has_command, command).
 property(has_command_kind). domain(has_command_kind, command_of_interest). object_property(has_command_kind).
   range(has_command_kind, command).
@@ -7966,7 +7969,7 @@ property(has_external_reference). object_property(has_external_reference).
 property(has_form). domain_includes(has_form, interaction_affordance). domain_includes(has_form, web_thing).
   object_property(has_form).
 property(has_function_kind). domain(has_function_kind, function_of_interest). object_property(has_function_kind).
-  range(has_function_kind, function).
+  range(has_function_kind, device_function).
 property(has_function_of_interest). domain(has_function_of_interest, device).
   inverse(has_function_of_interest, is_function_of_interest_of). object_property(has_function_of_interest).
   range(has_function_of_interest, function_of_interest).
@@ -7978,15 +7981,15 @@ property(has_instance_configuration). object_property(has_instance_configuration
 property(has_interaction_affordance). domain_includes(has_interaction_affordance, web_thing).
   object_property(has_interaction_affordance). range_includes(has_interaction_affordance, interaction_affordance).
 property(has_link). object_property(has_link).
-property(has_mandatory_command). domain(has_mandatory_command, function). object_property(has_mandatory_command).
-  sub_property(has_mandatory_command, has_command).
+property(has_mandatory_command). domain(has_mandatory_command, device_function).
+  object_property(has_mandatory_command). sub_property(has_mandatory_command, has_command).
 property(has_notification_response_schema). domain_includes(has_notification_response_schema, event_affordance).
   object_property(has_notification_response_schema).
 property(has_notification_schema). domain_includes(has_notification_schema, event_affordance).
   object_property(has_notification_schema).
 property(has_operation). domain(has_operation, device_service). inverse(has_operation, is_operation_of).
   object_property(has_operation). range(has_operation, operation).
-property(has_optional_command). domain(has_optional_command, function). object_property(has_optional_command).
+property(has_optional_command). domain(has_optional_command, device_function). object_property(has_optional_command).
   sub_property(has_optional_command, has_command).
 property(has_output_schema). domain_includes(has_output_schema, action_affordance).
   object_property(has_output_schema).
@@ -8029,12 +8032,12 @@ property(ifc_global_id). datatype_property(ifc_global_id).
 property(ifc_name). datatype_property(ifc_name).
 property(ifc_project_id). datatype_property(ifc_project_id).
 property(instance). datatype_property(instance).
-property(is_accomplished_by). domain(is_accomplished_by, task). inverse(is_accomplished_by, accomplishes).
+property(is_accomplished_by). domain(is_accomplished_by, device_task). inverse(is_accomplished_by, accomplishes).
   object_property(is_accomplished_by).
 property(is_associated_with). asymmetric(is_associated_with). inverse(is_associated_with, has_associated_tag).
   irreflexive(is_associated_with). object_property(is_associated_with).
 property(is_command_of). domain(is_command_of, command). inverse(is_command_of, has_command).
-  object_property(is_command_of). range_union(is_command_of, function).
+  object_property(is_command_of). range_union(is_command_of, device_function).
   range_union(is_command_of, function_of_interest).
 property(is_command_of_interest_of). domain(is_command_of_interest_of, command_of_interest).
   functional(is_command_of_interest_of). inverse(is_command_of_interest_of, has_command_of_interest).
@@ -8042,7 +8045,7 @@ property(is_command_of_interest_of). domain(is_command_of_interest_of, command_o
 property(is_controlled_by). asymmetric(is_controlled_by). inverse(controls, is_controlled_by).
   inverse(is_controlled_by, controls). irreflexive(is_controlled_by). object_property(is_controlled_by).
   sub_property(is_controlled_by, is_target_of).
-property(is_function_of). domain(is_function_of, function). inverse(has_function, is_function_of).
+property(is_function_of). domain(is_function_of, device_function). inverse(has_function, is_function_of).
   inverse(is_function_of, has_function). object_property(is_function_of). range_union(is_function_of, feature_kind).
   range_union(is_function_of, feature_of_interest).
 property(is_function_of_interest_of). domain(is_function_of_interest_of, function_of_interest).
@@ -8135,7 +8138,7 @@ property(rated_voltage_input). object_property(rated_voltage_input).
 property(rated_voltage_output). object_property(rated_voltage_output).
 property(represents). domain_union(represents, device_service). domain_union(represents, operation).
   object_property(represents). range_union(represents, command). range_union(represents, command_of_interest).
-  range_union(represents, function). range_union(represents, function_of_interest).
+  range_union(represents, device_function). range_union(represents, function_of_interest).
 property(resolution). object_property(resolution).
 property(stored_at). datatype_property(stored_at).
 property(support_contact). annotation_property(support_contact).
@@ -10607,10 +10610,11 @@ value(measurable_tag). holds(has_tag, light, measurable_tag). holds(is_tag_of, m
   holds_kind(is_tag_of, measurable_tag, entering_medium_temperature_hot_water).
   holds_kind(is_tag_of, measurable_tag, entering_water). holds_kind(is_tag_of, measurable_tag, exhaust_air).
   holds_kind(is_tag_of, measurable_tag, fluid). holds_kind(is_tag_of, measurable_tag, formaldehyde).
-  holds_kind(is_tag_of, measurable_tag, formaldehyde_concentration). holds_kind(is_tag_of, measurable_tag, frost).
-  holds_kind(is_tag_of, measurable_tag, fuel_oil). holds_kind(is_tag_of, measurable_tag, gas).
-  holds_kind(is_tag_of, measurable_tag, gasoline). holds_kind(is_tag_of, measurable_tag, glycol).
-  holds_kind(is_tag_of, measurable_tag, hail). holds_kind(is_tag_of, measurable_tag, heating_hot_water).
+  holds_kind(is_tag_of, measurable_tag, formaldehyde_concentration).
+  holds_kind(is_tag_of, measurable_tag, frost_substance). holds_kind(is_tag_of, measurable_tag, fuel_oil).
+  holds_kind(is_tag_of, measurable_tag, gas). holds_kind(is_tag_of, measurable_tag, gasoline).
+  holds_kind(is_tag_of, measurable_tag, glycol). holds_kind(is_tag_of, measurable_tag, hail).
+  holds_kind(is_tag_of, measurable_tag, heating_hot_water).
   holds_kind(is_tag_of, measurable_tag, high_temperature_hot_water). holds_kind(is_tag_of, measurable_tag, hot_water).
   holds_kind(is_tag_of, measurable_tag, ice). holds_kind(is_tag_of, measurable_tag, leaving_building_hot_water).
   holds_kind(is_tag_of, measurable_tag, leaving_chilled_water).
@@ -10692,10 +10696,11 @@ value(measurable_tag). holds(has_tag, light, measurable_tag). holds(is_tag_of, m
   kind_holds(has_tag, entering_medium_temperature_hot_water, measurable_tag).
   kind_holds(has_tag, entering_water, measurable_tag). kind_holds(has_tag, exhaust_air, measurable_tag).
   kind_holds(has_tag, fluid, measurable_tag). kind_holds(has_tag, formaldehyde, measurable_tag).
-  kind_holds(has_tag, formaldehyde_concentration, measurable_tag). kind_holds(has_tag, frost, measurable_tag).
-  kind_holds(has_tag, fuel_oil, measurable_tag). kind_holds(has_tag, gas, measurable_tag).
-  kind_holds(has_tag, gasoline, measurable_tag). kind_holds(has_tag, glycol, measurable_tag).
-  kind_holds(has_tag, hail, measurable_tag). kind_holds(has_tag, heating_hot_water, measurable_tag).
+  kind_holds(has_tag, formaldehyde_concentration, measurable_tag).
+  kind_holds(has_tag, frost_substance, measurable_tag). kind_holds(has_tag, fuel_oil, measurable_tag).
+  kind_holds(has_tag, gas, measurable_tag). kind_holds(has_tag, gasoline, measurable_tag).
+  kind_holds(has_tag, glycol, measurable_tag). kind_holds(has_tag, hail, measurable_tag).
+  kind_holds(has_tag, heating_hot_water, measurable_tag).
   kind_holds(has_tag, high_temperature_hot_water, measurable_tag). kind_holds(has_tag, hot_water, measurable_tag).
   kind_holds(has_tag, ice, measurable_tag). kind_holds(has_tag, leaving_building_hot_water, measurable_tag).
   kind_holds(has_tag, leaving_chilled_water, measurable_tag).

@@ -10,12 +10,13 @@ class(game_availability_enumeration). class(how_to). class(illuminance). class(i
 class(information_entropy). class(intangible). class(interaction_counter). class(language). class(length).
 class(luminance). class(luminous_flux). class(luminous_intensity). class(magnetic_flux). class(mass).
 class(mass_flow_rate). class(movie). class(object). class(observation). class(organization). class(person).
-class(place). class(power). class(pressure). class(procedure_execution). class(relative_humidity). class(resistance).
-class(result). class(review). class(sample). class(sampling). class(schedule). class(series). class(sound_pressure).
-class(sports_team). class(status_enumeration). class(temperature). class(temporal_entity). class(thing).
-class(thrust). class(time). class(torque). class(velocity). class(voltage). class(volume). class(volume_flow_rate).
-datatype(boolean). datatype(date). datatype(date_time). datatype(distance_magnitude). datatype(integer).
-datatype(text). datatype(time_of_day). datatype(url). property(attributed_to). property(changed_by).
-property(definition). property(has_object). property(has_quantity_kind). property(is_result_of). property(location).
-property(qualified_influence). property(resulted_from). property(superseded_by). property(was_generated_by).
-property(was_influenced_by). property(was_invalidated_by).
+class(place). class(power). class(pressure). class(procedure_execution). class(record). class(relative_humidity).
+class(resistance). class(result). class(review). class(sample). class(sampling). class(schedule). class(series).
+class(sound_pressure). class(sports_team). class(status_enumeration). class(temperature). class(temporal_entity).
+class(thing). class(thrust). class(time). class(torque). class(velocity). class(voltage). class(volume).
+class(volume_flow_rate). class(weather). datatype(boolean). datatype(date). datatype(date_time).
+datatype(distance_magnitude). datatype(integer). datatype(text). datatype(time_of_day). datatype(url).
+property(attributed_to). property(changed_by). property(definition). property(has_object).
+property(has_quantity_kind). property(is_result_of). property(location). property(qualified_influence).
+property(resulted_from). property(superseded_by). property(was_generated_by). property(was_influenced_by).
+property(was_invalidated_by).

@@ -10,13 +10,13 @@ class(intangible). class(iptc_digital_source_enumeration). class(item_list). cla
 class(legal_value_level). class(map_category_type). class(media_manipulation_rating_enumeration).
 class(music_album_production_type). class(music_album_release_type). class(music_group).
 class(music_release_format_type). class(object). class(opening_hours_specification). class(order_status).
-class(organization). class(person). class(place). class(project). class(property_value). class(publication_event).
-class(qualitative_value). class(quantitative_value). class(rating). class(relationship). class(series).
-class(solve_math_action). class(speakable_specification). class(specialty). class(statistical_observation).
-class(statistical_variable). class(thing). datatype(boolean). datatype(date). datatype(date_time). datatype(decimal).
-datatype(energy_magnitude). datatype(integer). datatype(iso_duration). datatype(number). datatype(string).
-datatype(text). datatype(time_of_day). datatype(url). property(about). property(cast_actor). property(creator).
-property(date_created). property(depiction). property(description). property(genre). property(has_defined_term).
-property(has_duration_value). property(has_jurisdiction). property(identifier). property(instrument).
-property(is_primary_topic_of). property(location). property(material). property(superseded_by).
-property(top_concept_of). property(was_revision_of).
+class(organization). class(person). class(place). class(plan). class(project). class(property_value).
+class(publication_event). class(qualitative_value). class(quantitative_value). class(rating). class(relationship).
+class(series). class(solve_math_action). class(speakable_specification). class(specialty).
+class(statistical_observation). class(statistical_variable). class(thing). datatype(boolean). datatype(date).
+datatype(date_time). datatype(decimal). datatype(energy_magnitude). datatype(integer). datatype(iso_duration).
+datatype(number). datatype(string). datatype(text). datatype(time_of_day). datatype(url). property(about).
+property(cast_actor). property(creator). property(date_created). property(depiction). property(description).
+property(genre). property(has_defined_term). property(has_duration_value). property(has_jurisdiction).
+property(identifier). property(instrument). property(is_primary_topic_of). property(location). property(material).
+property(superseded_by). property(top_concept_of). property(was_revision_of).

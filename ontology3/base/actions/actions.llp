@@ -1,6 +1,6 @@
 % ontology3/base/actions: what is done and what happens, who did what.
 % Its terms and what is stated of them are in facts.llp; the rules that read them are the logic member's, over
 % the four abstract types an instance completes (sim/world.llp: this module alone).
-% needs: logic core time quantities observation places agents records
+% needs: logic agents core observation places quantities records time
 catalog o3_actions 1.
 types (class property value datatype).

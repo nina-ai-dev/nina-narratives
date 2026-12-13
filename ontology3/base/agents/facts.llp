@@ -79,7 +79,7 @@ class(subsidiary_legal_entity). sub_class(subsidiary_legal_entity, organization)
 class(workers_union). sub_class(workers_union, organization).
 class(party_collection). sub_class(party_collection, agent).
 class(person). disjoint(person, organization). disjoint(person, place). disjoint(person, project).
-  sub_class(person, agent). sub_class(person, object).
+  disjoint(person, service_agent). sub_class(person, agent). sub_class(person, object).
 class(service_agent). sub_class(service_agent, agent). sub_class(service_agent, object).
 class(software_agent). sub_class(software_agent, agent).
 class(audience). sub_class(audience, intangible).

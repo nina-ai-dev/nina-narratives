@@ -509,7 +509,7 @@ property(has_day_of_week). domain_includes(has_day_of_week, educational_occupati
   range_includes(has_day_of_week, day_of_week).
 property(has_defined_term). domain_includes(has_defined_term, defined_term_set).
   range_includes(has_defined_term, defined_term).
-property(has_delivery_method). domain_includes(has_delivery_method, delivery_event).
+property(has_delivery_method). domain_includes(has_delivery_method, delivery).
   domain_includes(has_delivery_method, receive_action). domain_includes(has_delivery_method, send_action).
   domain_includes(has_delivery_method, track_action). range_includes(has_delivery_method, delivery_method).
   sub_property(has_delivery_method, instrument).

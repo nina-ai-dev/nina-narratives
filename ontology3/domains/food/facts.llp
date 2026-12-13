@@ -2,7 +2,7 @@
 catalog o3_food_facts 1.
 
 % ── classes, each under its parent ──
-class(cook_action). sub_class(cook_action, create_action).
+class(cooking). sub_class(cooking, create_action). sub_class(cooking, procedure).
 class(drink_action). sub_class(drink_action, consume_action).
 class(eat_action). sub_class(eat_action, consume_action).
 class(food_establishment). sub_class(food_establishment, local_business).
@@ -21,8 +21,12 @@ class(menu). sub_class(menu, creative_work).
 class(menu_item). domain_includes(offers, menu_item). sub_class(menu_item, intangible).
 class(menu_section). sub_class(menu_section, creative_work).
 class(nutrition_information). sub_class(nutrition_information, structured_value).
-class(recipe). sub_class(recipe, how_to).
+class(recipe). disjoint(calendar, recipe). disjoint(document_collection, recipe). disjoint(feed, recipe).
+  disjoint(recipe, entry). disjoint(recipe, order). disjoint(recipe, plan). disjoint(recipe, statement).
+  disjoint(recipe, ticket). sub_class(recipe, how_to). sub_class(recipe, record).
 class(restricted_diet). sub_class(restricted_diet, enumeration).
+class(food). sub_class(food, supply).
+class(meal). sub_class(meal, gathering).
 
 % ── properties ──
 property(accepts_reservations). domain_includes(accepts_reservations, food_establishment).
@@ -40,10 +44,10 @@ property(fat_content). domain_includes(fat_content, nutrition_information).
   range_data_includes(fat_content, mass_magnitude).
 property(fiber_content). domain_includes(fiber_content, nutrition_information).
   range_data_includes(fiber_content, mass_magnitude).
-property(has_food_establishment). domain_includes(has_food_establishment, cook_action).
+property(has_food_establishment). domain_includes(has_food_establishment, cooking).
   range_includes(has_food_establishment, food_establishment). range_includes(has_food_establishment, place).
   sub_property(has_food_establishment, location).
-property(has_food_event). domain_includes(has_food_event, cook_action). range_includes(has_food_event, food_event).
+property(has_food_event). domain_includes(has_food_event, cooking). range_includes(has_food_event, food_event).
   sub_property(has_food_event, location).
 property(has_menu). domain_includes(has_menu, food_establishment). range_data_includes(has_menu, text).
   range_data_includes(has_menu, url). range_includes(has_menu, menu).
@@ -51,10 +55,10 @@ property(has_menu_item). domain_includes(has_menu_item, menu). domain_includes(h
   range_includes(has_menu_item, menu_item).
 property(has_menu_section). domain_includes(has_menu_section, menu). domain_includes(has_menu_section, menu_section).
   range_includes(has_menu_section, menu_section).
-property(has_recipe). domain_includes(has_recipe, cook_action). range_includes(has_recipe, recipe).
+property(has_recipe). domain_includes(has_recipe, cooking). range_includes(has_recipe, recipe).
   sub_property(has_recipe, instrument).
 property(ingredients). domain_includes(ingredients, recipe). range_data_includes(ingredients, text).
-  sub_property(ingredients, supply).
+  sub_property(ingredients, has_supply).
 property(menu_add_on). domain_includes(menu_add_on, menu_item). range_includes(menu_add_on, menu_item).
   range_includes(menu_add_on, menu_section).
 property(nutrition). domain_includes(nutrition, menu_item). domain_includes(nutrition, recipe).
@@ -65,7 +69,7 @@ property(recipe_category). domain_includes(recipe_category, recipe). range_data_
 property(recipe_cuisine). domain_includes(recipe_cuisine, recipe). range_data_includes(recipe_cuisine, text).
 property(recipe_ingredient). domain_includes(recipe_ingredient, recipe). range_data_includes(recipe_ingredient, text).
   range_includes(recipe_ingredient, item_list). range_includes(recipe_ingredient, property_value).
-  sub_property(recipe_ingredient, supply).
+  sub_property(recipe_ingredient, has_supply).
 property(recipe_instructions). domain_includes(recipe_instructions, recipe).
   range_data_includes(recipe_instructions, text). range_includes(recipe_instructions, creative_work).
   range_includes(recipe_instructions, item_list). sub_property(recipe_instructions, step).

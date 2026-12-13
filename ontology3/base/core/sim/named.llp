@@ -10,7 +10,7 @@ class(commodity). class(compensate_action). class(concept_scheme). class(concurr
 class(consume_action). class(contact_point). class(country). class(course). class(creative_work).
 class(creative_work_season). class(creative_work_series). class(credential). class(dataset).
 class(dated_money_specification). class(day_of_week). class(defined_region). class(defined_term_set).
-class(delete_action). class(delivery_event). class(derivation). class(derive_action). class(digitize_action).
+class(delete_action). class(delivery). class(derivation). class(derive_action). class(digitize_action).
 class(display_action). class(distribute_action). class(distribution). class(donate_action). class(education_event).
 class(educational_occupational_credential). class(employee_role). class(engine_specification).
 class(ensure_exclusivity_action). class(enumerated_value). class(episode). class(event).

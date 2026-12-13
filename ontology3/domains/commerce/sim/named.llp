@@ -2,45 +2,46 @@
 % make them when all are loaded together). DERIVED by tools/terms.py: do not edit.
 catalog o3_commerce_named 1.
 class(action). class(address). class(adult_oriented_enumeration). class(archive_component). class(audience).
-class(broadcast_channel). class(business_entity_type). class(chemical_substance). class(collection). class(country).
-class(creative_work). class(dated_money_specification). class(defined_term). class(delivery_event).
-class(delivery_method). class(digital_product_passport). class(drug_class). class(drug_pregnancy_category).
-class(drug_prescription_status). class(drug_strength). class(energy_consumption_details). class(event).
-class(food_establishment). class(government_benefits_type). class(health_insurance_plan). class(image).
-class(intangible). class(item_availability). class(lodging_business). class(menu_item).
+class(broadcast_channel). class(business_entity_type). class(calendar). class(chemical_substance). class(collection).
+class(country). class(creative_work). class(dated_money_specification). class(defined_term). class(delivery).
+class(delivery_method). class(device). class(digital_product_passport). class(document). class(document_collection).
+class(door). class(drug_class). class(drug_pregnancy_category). class(drug_prescription_status). class(drug_strength).
+class(energy_consumption_details). class(entry). class(event). class(feed). class(food_establishment).
+class(government_benefits_type). class(health_insurance_plan). class(image). class(intangible).
+class(item_availability). class(lock). class(lodging_business). class(menu_item).
 class(merchant_return_policy_seasonal_override). class(offer_item_condition). class(offer_shipping_details).
-class(order_status). class(organization). class(payment_method_type). class(payment_status_type). class(person).
-class(physical_object). class(place). class(price_component_type_enumeration). class(price_type_enumeration).
-class(product_return_policy). class(property_value). class(quantitative_value). class(rating).
-class(recommended_dose_schedule). class(repayment_specification). class(return_fees_enumeration).
-class(return_label_source_enumeration). class(service_channel). class(structured_value). class(substance).
-class(text_object). class(thing). class(transfer_action). class(trip). class(type_and_quantity_node). class(vehicle).
-class(warranty_scope). class(web_content). datatype(boolean). datatype(date). datatype(date_time). datatype(integer).
-datatype(iso_duration). datatype(number). datatype(text). datatype(url). property(accepted_payment_method).
-property(active_ingredient). property(additional_property). property(amount). property(announcement_location).
-property(area_served). property(authorized_representative). property(availability_ends).
-property(availability_starts). property(award). property(awards). property(base_salary). property(beneficiary_bank).
-property(broadcast_frequency). property(broader). property(broker). property(call_sign). property(carrier).
-property(category). property(collection_member). property(country_of_origin). property(current_exchange_rate).
-property(display_location). property(down_payment). property(drug_unit). property(early_prepayment_penalty).
-property(eligible_region). property(end_date). property(estimated_cost). property(estimated_salary).
-property(exchange_rate_spread). property(expects_acceptance_of). property(floor_level).
-property(free_shipping_threshold). property(funded_item). property(funding). property(government_benefits_info).
-property(has_agent). property(has_aggregate_rating). property(has_audience). property(has_brand).
-property(has_business_function). property(has_certification). property(has_currency). property(has_delivery_method).
-property(has_depth). property(has_dose_schedule). property(has_duration_value). property(has_entertainment_business).
-property(has_gs1_digital_link). property(has_height). property(has_image). property(has_jurisdiction).
-property(has_measurement). property(has_merchant_return_policy). property(has_offer_catalog).
-property(has_participant). property(has_participation_offer). property(has_price_specification).
-property(has_product_return_policy). property(has_recipient). property(has_review). property(has_service).
-property(has_sponsorship_offer). property(has_sports_activity_location). property(has_tier_requirement).
-property(has_weight). property(has_width). property(health_plan_copay). property(holding_archive).
-property(hours_available). property(identifier). property(in_broadcast_lineup). property(in_language).
-property(incentive_amount). property(incentivized_item). property(income_limit). property(ineligible_region).
-property(is_based_on). property(is_based_on_url). property(is_family_friendly). property(issued_through).
-property(keywords). property(lease_length). property(legal_status). property(loan_payment_amount). property(logo).
-property(makes_offer). property(material). property(max_value). property(maximum_intake).
-property(membership_points_earned). property(merchant_return_days). property(min_value).
+class(opening). class(order_status). class(organization). class(payment_method_type). class(payment_status_type).
+class(person). class(physical_object). class(place). class(plan). class(price_component_type_enumeration).
+class(price_type_enumeration). class(product_return_policy). class(property_value). class(quantitative_value).
+class(rating). class(recommended_dose_schedule). class(record). class(repayment_specification).
+class(return_fees_enumeration). class(return_label_source_enumeration). class(service_channel). class(statement).
+class(structured_value). class(substance). class(text_object). class(thing). class(ticket). class(tool).
+class(transfer_action). class(trip). class(type_and_quantity_node). class(vehicle). class(warranty_scope).
+class(web_content). datatype(boolean). datatype(date). datatype(date_time). datatype(integer). datatype(iso_duration).
+datatype(number). datatype(text). datatype(url). property(accepted_payment_method). property(active_ingredient).
+property(additional_property). property(amount). property(announcement_location). property(area_served).
+property(authorized_representative). property(availability_ends). property(availability_starts). property(award).
+property(awards). property(base_salary). property(beneficiary_bank). property(broadcast_frequency). property(broader).
+property(broker). property(call_sign). property(carrier). property(category). property(collection_member).
+property(country_of_origin). property(current_exchange_rate). property(display_location). property(down_payment).
+property(drug_unit). property(early_prepayment_penalty). property(eligible_region). property(end_date).
+property(estimated_cost). property(estimated_salary). property(exchange_rate_spread). property(expects_acceptance_of).
+property(floor_level). property(free_shipping_threshold). property(funded_item). property(funding).
+property(government_benefits_info). property(has_agent). property(has_aggregate_rating). property(has_audience).
+property(has_brand). property(has_business_function). property(has_certification). property(has_currency).
+property(has_delivery_method). property(has_depth). property(has_dose_schedule). property(has_duration_value).
+property(has_entertainment_business). property(has_gs1_digital_link). property(has_height). property(has_image).
+property(has_jurisdiction). property(has_measurement). property(has_merchant_return_policy).
+property(has_offer_catalog). property(has_participant). property(has_participation_offer).
+property(has_price_specification). property(has_product_return_policy). property(has_recipient). property(has_review).
+property(has_service). property(has_sponsorship_offer). property(has_sports_activity_location).
+property(has_tier_requirement). property(has_weight). property(has_width). property(health_plan_copay).
+property(holding_archive). property(hours_available). property(identifier). property(in_broadcast_lineup).
+property(in_language). property(incentive_amount). property(incentivized_item). property(income_limit).
+property(ineligible_region). property(is_based_on). property(is_based_on_url). property(is_family_friendly).
+property(issued_through). property(keywords). property(lease_length). property(legal_status).
+property(loan_payment_amount). property(logo). property(makes_offer). property(material). property(max_value).
+property(maximum_intake). property(membership_points_earned). property(merchant_return_days). property(min_value).
 property(minimum_order_value). property(negative_notes). property(net_worth). property(offers).
 property(opening_hours). property(order_delivery). property(order_value). property(ordered_item). property(pattern).
 property(positive_notes). property(price). property(price_currency). property(produces). property(product_supported).

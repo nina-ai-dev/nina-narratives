@@ -155,8 +155,10 @@ class(offer). domain_includes(accepted_payment_method, offer). domain_includes(a
 class(aggregate_offer). domain_includes(offers, aggregate_offer). sub_class(aggregate_offer, offer).
 class(offer_for_lease). sub_class(offer_for_lease, offer).
 class(offer_for_purchase). sub_class(offer_for_purchase, offer).
-class(order). domain_includes(broker, order). domain_includes(order_delivery, order).
-  domain_includes(ordered_item, order). domain_includes(seller, order). sub_class(order, intangible).
+class(order). disjoint(calendar, order). disjoint(document, order). disjoint(document_collection, order).
+  disjoint(feed, order). disjoint(order, entry). disjoint(order, plan). disjoint(order, statement).
+  disjoint(order, ticket). domain_includes(broker, order). domain_includes(order_delivery, order).
+  domain_includes(ordered_item, order). domain_includes(seller, order). sub_class(order, record).
 class(parcel_delivery). domain_includes(carrier, parcel_delivery).
   domain_includes(has_delivery_method, parcel_delivery). domain_includes(provider, parcel_delivery).
   range_includes(order_delivery, parcel_delivery). sub_class(parcel_delivery, intangible).
@@ -261,6 +263,8 @@ class(sell_action). holds_kind(collection_member, actions_common, sell_action). 
   sub_class(sell_action, trade_action). sub_class(sell_action, transfer_action).
 class(tip_action). domain_includes(has_recipient, tip_action). sub_class(tip_action, trade_action).
 class(warranty_promise). sub_class(warranty_promise, structured_value).
+class(parcel). disjoint(parcel, device). disjoint(parcel, door). disjoint(parcel, lock). disjoint(parcel, opening).
+  disjoint(parcel, record). disjoint(parcel, tool). sub_class(parcel, physical_object).
 
 % ── properties ──
 property(accepted_offer). domain_includes(accepted_offer, order). range_includes(accepted_offer, offer).
@@ -362,7 +366,7 @@ property(delivery_address). domain_includes(delivery_address, parcel_delivery).
 property(delivery_lead_time). domain_includes(delivery_lead_time, demand). domain_includes(delivery_lead_time, offer).
   range_includes(delivery_lead_time, quantitative_value).
 property(delivery_status). domain_includes(delivery_status, parcel_delivery).
-  range_includes(delivery_status, delivery_event).
+  range_includes(delivery_status, delivery).
 property(discount). domain_includes(discount, order). range_data_includes(discount, number).
   range_data_includes(discount, text).
 property(discount_code). domain_includes(discount_code, order). range_data_includes(discount_code, text).

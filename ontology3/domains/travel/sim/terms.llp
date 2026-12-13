@@ -1,15 +1,16 @@
 % ontology3/domains/travel alone: its own terms and those of other modules that it names, by type.
 % DERIVED by tools/terms.py: do not edit.
 catalog o3_travel_terms 1.
-type class {airline airport audience bed_and_breakfast boarding_policy_type boat_reservation boat_terminal boat_trip
-  bus_or_coach bus_reservation bus_station bus_stop bus_trip car car_usage_type civic_structure
-  drive_wheel_configuration_value engine_specification event_reservation flight flight_reservation
-  food_establishment_reservation hostel hotel intangible intransitive_activity_action item_list local_business
-  lodging_business lodging_reservation motel motorcycle motorized_bicycle move_action organization person place
-  price_specification product program_membership qualitative_value quantitative_value rental_car_reservation
-  reservation reservation_package reservation_status_type resort seat ski_resort sports_activity_location
-  steering_position_value taxi_reservation thing ticket tourist_attraction tourist_destination tourist_trip
-  train_reservation train_station train_trip travel_action travel_agency trip vacation_rental vehicle}.
+type class {activity airline airport audience bed_and_breakfast boarding_policy_type boat_reservation boat_terminal
+  boat_trip bus_or_coach bus_reservation bus_station bus_stop bus_trip calendar car car_usage_type civic_structure
+  delivery departure disruption document document_collection drive_wheel_configuration_value engine_specification
+  entry event_reservation feed flight flight_reservation food_establishment_reservation gathering hazard hostel hotel
+  intangible intransitive_activity_action item_list journey leg local_business lodging_business lodging_reservation
+  motel motorcycle motorized_bicycle move_action organization person phenomenon place plan price_specification
+  procedure product program_membership qualitative_value quantitative_value record rental_car_reservation reservation
+  reservation_package reservation_status_type resort rest seat ski_resort sports_activity_location statement
+  steering_position_value stop taxi_reservation thing ticket tourist_attraction tourist_destination tourist_trip
+  train_reservation train_station train_trip travel_agency trip vacation_rental vehicle weather}.
 type property {acceleration_time acriss_code aircraft amenity_feature arrival_airport arrival_boat_terminal
   arrival_bus_stop arrival_gate arrival_platform arrival_station arrival_terminal arrival_time available_language
   boarding_group boarding_policy body_type booking_agent booking_time broker bus_name bus_number call_sign

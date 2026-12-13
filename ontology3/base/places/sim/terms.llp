@@ -17,10 +17,10 @@ type class {access_control_zone access_panel accommodation administrative_area a
   hindu_temple hospital_building hotel_room house hvac_zone hybrid_public_private_space ifc_project image information
   intangible inverse_jurisdiction jurisdiction kitchenette laboratory laboratory_dry laboratory_wet lake_body_of_water
   lamp landform landmarks_or_historical_buildings laundry_room legislative_building library_room living_room
-  loading_receiving_room lobby local_location location_locality locker_room lounge mail_room mailroom_cart
+  loading_receiving_room lobby local_location location_locality lock locker_room lounge mail_room mailroom_cart
   main_entrance map meditation_room meeting_room mezzanine_level mobile_desk morgue mosque mothers_room mountain
   movie_theater multi_point multi_polygon multi_purpose_room museum music_venue neonatal_nursing_room object
-  occupancy_zone occurrence ocean_body_of_water office office_chair office_landscape office_room
+  occupancy_zone occurrence ocean_body_of_water office office_chair office_landscape office_room opening
   opening_hours_specification operating_room organization outdoor_space outpatient_services_room pantry park
   parking_facility parking_space partition performing_arts_theater personal_hygiene personal_space pharmacy_room
   phone_booth photograph physical_object place place_of_worship playground point_of_interest police_station polygon
@@ -31,7 +31,7 @@ type class {access_control_zone access_panel accommodation administrative_area a
   retail_room river_body_of_water roof roof_level room rv_park safe sauna school_building school_district
   sea_body_of_water security_room semi_private_space service_entrance service_shaft shelter shelter_gas_lock
   shelter_room shopping_mall shower_room single_family_residence site slab small_study_room sofa space sprinkler_room
-  stadium stadium_or_arena staff_room stairwell stand state_area storage storage_cabinet storey structured_value
+  stadium stadium_or_arena staff_room stairwell stand state_area stop storage storage_cabinet storey structured_value
   sub_building subway_station suite supra_national_union synagogue table taxi_stand team_room telecommunication_room
   temporal_entity theater therapy_room third_country toilet train_station treatment_room treatment_waiting_room
   tv_stand utilities_room virtual_building volcano wall wall_inner waste_basket waste_management_room waterfall window

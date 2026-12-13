@@ -5,9 +5,9 @@ catalog o3_places_facts 1.
 class(architectural_asset). sub_class(architectural_asset, asset).
 class(barrier_asset). sub_class(barrier_asset, architectural_asset).
 class(access_panel). sub_class(access_panel, barrier_asset).
-class(door). sub_class(door, barrier_asset).
+class(door). disjoint(door, lock). disjoint(door, opening). sub_class(door, barrier_asset).
 class(partition). sub_class(partition, barrier_asset).
-class(window). sub_class(window, barrier_asset).
+class(window). sub_class(window, barrier_asset). sub_class(window, opening).
 class(architecture_area). sub_class(architecture_area, information).
 class(architecture_capacity). sub_class(architecture_capacity, information).
 class(building_element). disjoint(building_element, place). disjoint(building_element, zone_interface).
@@ -66,6 +66,7 @@ class(ifc_project). sub_class(ifc_project, information).
 class(place). disjoint(place, building_element). disjoint(place, information). disjoint(place, intangible).
   disjoint(place, occurrence). disjoint(place, organization). disjoint(place, physical_object).
   disjoint(place, temporal_entity). disjoint(place, zone_interface). sub_class(place, object).
+class(stop). sub_class(stop, place).
 class(accommodation). sub_class(accommodation, place).
 class(camping_pitch). sub_class(camping_pitch, accommodation).
 class(house). sub_class(house, accommodation).
@@ -202,10 +203,10 @@ class(workspace). sub_class(workspace, zone).
 class(civic_structure). sub_class(civic_structure, place).
 class(aquarium). sub_class(aquarium, civic_structure).
 class(beach). sub_class(beach, civic_structure).
-class(boat_terminal). sub_class(boat_terminal, civic_structure).
+class(boat_terminal). sub_class(boat_terminal, civic_structure). sub_class(boat_terminal, stop).
 class(bridge). sub_class(bridge, civic_structure).
-class(bus_station). sub_class(bus_station, civic_structure).
-class(bus_stop). sub_class(bus_stop, civic_structure).
+class(bus_station). sub_class(bus_station, civic_structure). sub_class(bus_station, stop).
+class(bus_stop). sub_class(bus_stop, civic_structure). sub_class(bus_stop, stop).
 class(campground). sub_class(campground, civic_structure).
 class(cemetery). sub_class(cemetery, civic_structure).
 class(crematorium). sub_class(crematorium, civic_structure).
@@ -235,9 +236,9 @@ class(police_station). sub_class(police_station, civic_structure).
 class(public_toilet). sub_class(public_toilet, civic_structure).
 class(rv_park). sub_class(rv_park, civic_structure).
 class(stadium_or_arena). sub_class(stadium_or_arena, civic_structure).
-class(subway_station). sub_class(subway_station, civic_structure).
-class(taxi_stand). sub_class(taxi_stand, civic_structure).
-class(train_station). sub_class(train_station, civic_structure).
+class(subway_station). sub_class(subway_station, civic_structure). sub_class(subway_station, stop).
+class(taxi_stand). sub_class(taxi_stand, civic_structure). sub_class(taxi_stand, stop).
+class(train_station). sub_class(train_station, civic_structure). sub_class(train_station, stop).
 class(zoo). sub_class(zoo, civic_structure).
 class(defined_region). sub_class(defined_region, place).
 class(jurisdiction). sub_class(jurisdiction, place).
@@ -288,6 +289,8 @@ class(within_virtual_environment). sub_class(within_virtual_environment, place).
 class(point_of_interest). sub_class(point_of_interest, information).
 class(zone_interface). disjoint(zone_interface, building_element). disjoint(zone_interface, place).
   sub_class(zone_interface, intangible).
+class(opening). sub_class(opening, physical_object).
+class(lock). disjoint(lock, opening). sub_class(lock, physical_object).
 
 % ── properties ──
 property(accommodation_category). domain_includes(accommodation_category, accommodation).

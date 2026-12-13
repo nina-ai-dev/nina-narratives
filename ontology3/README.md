@@ -5,10 +5,11 @@ provenance ("we will never keep them backward compatible and consistent"), split
 contradictions verified on the one tree and its relations.
 
 A term is a plain name (`person`, `sensor_point`, `temperature`, `deg_c_unit`), declared once, in the module of its
-domain; one tree of classes under one top; no contradiction allowed. 11,976 terms (4,962 classes, 2,524 properties,
-4,456 values, 34 datatypes) and 78,408 statements, in 16 modules, kept by hand from here on. It was written from 19
-published vocabularies (`NOTICE.md` names them, as their licences ask) and keeps no record of which term came from
-where. No image includes it, and no rule of hers reads it: what to do with it is not decided.
+domain; one tree of classes under one top; no contradiction allowed. 12,035 terms (5,021 classes, 2,524 properties,
+4,456 values, 34 datatypes) and 78,625 statements, in 17 modules, kept by hand. It was written from 19 published
+vocabularies (`NOTICE.md` names them, as their licences ask) and from the classes of her own ontology
+(`../ontology/classes`), and keeps no record of which term came from where. No image includes it yet, and no rule
+of hers reads it yet: "Her own classes" below says where that stands.
 
 ## The groups
 
@@ -34,12 +35,45 @@ entity); a lower one never knows.
 | | `travel` | trips, reservations, tickets, lodging, vehicles |
 | | `commerce` | products, offers, orders, deliveries, payments |
 | | `communication` | messages, notes, threads, annotations |
+| | `home` | life in a home or an office: what the place does for those in it, what goes on there, what it uses up, what may go wrong |
 | `policy`: what may be known and done | `privacy` | purposes, legal bases, data categories, consent, measures, risk |
 | | `rights` | policies, permissions, prohibitions, duties, constraints |
 
 Two more are to come from her own ontology (`../ontology`), when its rules are rebased on this tree: `policy` gains
 `security` and `sensing` (which source is believed, what may be sensed), and a group `behavior` above the three
 holds how she reasons and acts: `activity`, `influence`, `remedy`, `agency`, `pursuit`, `attention`.
+
+## Her own classes
+
+The classes of her own ontology (`../ontology/classes/facts.llp`: 82, with what is under what and what is never the
+same thing) stand in this tree, in the modules of their domains. Every one of her 159 statements still follows
+here, and no flaw arose. Her rules still read `../ontology`; rebasing them on this tree is the next step but one.
+
+- 19 were here already under her name or another: `thing`, `agent`, `person`, `group`, `place`, `occurrence`,
+  `device`, `window`, `door`, `plan`, `statement`, `document`, `recipe`, `order`, `ticket`, and three whose standard
+  name gave way to hers: `cooking` (was `cook_action`), `journey` (`travel_action`), `delivery` (`delivery_event`).
+  Her `service` is `service_agent` here (the one who provides; `service` is what is provided).
+- 59 are new: what people do (`activity`, `procedure`, `gathering`, `rest`, `sleep`, `play`, `work`, …), what works
+  by itself (`function`: `heating`, `airing`, `lighting`, `timer`, `scene`, `mood`, `climate`), what happens by
+  itself (`phenomenon`: `weather`, `hazard`, `departure`, `disruption`), and things (`record`, `supply`, `opening`,
+  `lock`, `parcel`, …).
+- Where a standard term had her name and another meaning, the standard term took a qualifying word: `lighting`
+  (light fixtures) is `light_fixture`; `function` and `task` (what a device is for) are `device_function`,
+  `device_task`; `activity` and `work` (quantities) are `activity_quantity`, `work_quantity`; `play` (for the
+  stage) is `theatre_play`; `frost` (the substance) is `frost_substance`; `procedure` (a method of observing) is
+  `procedure_specification`; the properties `record`, `supply`, `tool` are `has_record`, `has_supply`, `has_tool`.
+- Two of hers gave way, where the plain word is the standard meaning: her `gas` (a detector's alarm) is
+  `gas_hazard`, since `gas` is the substance; her `collection` (a folder, a notebook) is `document_collection`, a
+  `collection` of documents.
+- Her `object` (anything that is no agent, place or occurrence) is not a class here: what stood under it stands
+  under `physical_object` (a device, a lock, a supply) or under `information` (her `record`). Her three nameless
+  classes (`unnamed_a` …) are not vocabulary: the instance an image compiles will give free names.
+- One contradiction, settled her way: the standards had `order` and `ticket` as `intangible`, she has them as
+  records, and nothing is both. They are records.
+- Stated to tie hers to the standard tree: an `activity` is an `action`, a `record` is `information`; an `arrival`
+  is an `arrive_action`, `play` a `play_action`, `music` a `listen_action`, an `entry` a `list_item`, a `feed` a
+  `data_feed`; `watch_action` and `view_action` are `viewing`; an airport, a station, a bus stop are a `stop`.
+  Whether `activity` and `action`, or `record` and `information`, are one class each is left open.
 
 ## The tree and the names
 
@@ -172,7 +206,9 @@ sentences, 1.3 to 1.7 times the image on disk), which a host may or may not load
 ## Keeping it
 
 Change a module's `facts.llp` by hand: a term is its declaration (`class(X).`, `property(X).`, `value(X).`,
-`datatype(X).`) followed by what is stated of it, in the module of its domain. Then:
+`datatype(X).`) followed by what is stated of it, in the module of its domain. For a change that touches many
+places (a term renamed or moved, a batch of statements to place by the layers), `tools/edit.py apply FILE` does it
+in the files' own form. Then:
 
     ontology3/tools/terms.py                       # derive the instances; refuses what is declared twice or not at all
     METISC=… METISPY=… ontology3/check.py          # must end "CONSISTENT"
