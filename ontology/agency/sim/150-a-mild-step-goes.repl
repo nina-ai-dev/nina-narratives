@@ -1,0 +1,6 @@
+% a step of its own that is mild (an appointment added): she does it, as she would her own idea
+assert mentioned(add,appointment)
+assert saying(step)
+assert asker(owner)
+run 40
+state

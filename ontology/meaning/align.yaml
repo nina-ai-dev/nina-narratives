@@ -151,6 +151,7 @@ force:
   report: {nina_only: "The person's turn tells what somebody else said or wrote."}
   farewell: {nina_only: "The person's turn only ends the conversation."}
   statement: {nina_only: "The person's turn tells how something is (an assertive); it asks for nothing."}
+  step: {nina_only: "No turn of the person's: the interpreter's own step toward what was asked, a deed the person's words do not name."}
 urgency:
   urgent: {nina_only: "What she has to tell cannot wait: said at once, whoever asked for quiet."}
   plain: {nina_only: "What she has to tell can wait while quiet is asked."}

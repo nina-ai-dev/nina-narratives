@@ -1,0 +1,5 @@
+% CONTROL: the owner asks to take the entry off (a request): the lasting deed goes to its usual check, as before
+assert asked(remove,entry)
+assert asker(owner)
+run 40
+state

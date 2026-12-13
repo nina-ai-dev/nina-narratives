@@ -1,0 +1,7 @@
+% asked to put a guest on an event, the interpreter took the event off to make it again: a step of its own that the
+% person's words do not name. Removing an entry is lasting: held, and the person is asked (claudia, Pascal 2026-12-13)
+assert mentioned(remove,entry)
+assert saying(step)
+assert asker(owner)
+run 40
+state

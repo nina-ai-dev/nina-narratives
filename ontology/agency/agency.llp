@@ -14,6 +14,7 @@ bwd leaves(force).                  % said so, a deed its words name is not aske
 bwd waits(force).                 % said so, the deed depends on something not yet known
 bwd tells(force).                 % said so, the person tells how something is: that is given to take note of, no more
 bwd noting(deed).                 % the deed that takes note of what is told
+bwd own_step(force).              % said so, the call is the interpreter's own step toward what was asked: no words of the person's name its deed
 bwd flaw_force(force).            % idle and waiting at once
 
 allowed(R, D) :- may(R, D).
@@ -72,6 +73,10 @@ stage act {
   heed [dyn] : mentioned(D, K) * applying(D, K) * $saying(F) * tells(F) * noting(D) -o asked(D, K).
   %% Nobody asked me to {D} a {K}: you told me how something is. I answer it and change nothing.
   hear [dyn] : mentioned(D, K) * applying(D, K) * $saying(F) * tells(F) * noting(N) * D <> N -o left(D, K).
+  %% To {D} a {K} is a step of mine toward what you asked, and a small one: I do it.
+  step [dyn] : mentioned(D, K) * applying(D, K) * $saying(F) * own_step(F) * milding(D, K) -o asked(D, K).
+  %% To {D} a {K} is a step of mine toward what you asked, and you did not ask for it: may I?
+  step_lasting [dyn] : mentioned(D, K) * applying(D, K) * $saying(F) * own_step(F) * lastingly(D, K) -o held(D, K) * doubt(D, K).
   %% To {D} a {K} waits: what was said makes it depend on something I do not know yet.
   defer [dyn] : mentioned(D, K) * applying(D, K) * $saying(F) * waits(F) -o deferred(D, K).
   % ── asked again; for a while; taken back. Each becomes a request like any other, so who may and what is lasting
