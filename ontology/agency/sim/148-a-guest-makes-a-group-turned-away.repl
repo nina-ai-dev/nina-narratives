@@ -1,0 +1,5 @@
+% CONTROL: a guest has a messaging group made: not for a guest to ask
+assert asked(add,group)
+assert asker(guest)
+run 40
+state

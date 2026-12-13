@@ -24,7 +24,9 @@ NEEDS_CONSENT = {('begin', 'cooking'), ('begin', 'procedure'), ('end', 'cleaning
            ('publish', 'calendar'), ('publish', 'collection'), ('publish', 'document'), ('publish', 'feed'),
            ('publish', 'order'), ('publish', 'recipe'), ('publish', 'ticket'),
            ('reserve', 'journey'), ('reserve', 'leg'), ('release', 'journey'), ('release', 'leg'),
-           ('revise', 'document')}
+           ('revise', 'document'),
+           # a messaging group made: its members see each other's numbers, and nobody's removal is hers (2026-12-13)
+           ('add', 'group')}
 
 
 def test_every_unchecked_lasting_deed_asks_for_consent():

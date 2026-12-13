@@ -18,6 +18,10 @@ applies(note, statement). mild(note, statement).
 applies(end, statement). mild(end, statement).
 % to tell a person something (a message, an announcement, a word passed on): said is said
 applies(tell, person). applies(tell, group). mild(tell, person). mild(tell, group).
+% to make a group of people on a messaging channel (the user, 2026-12-13): its members see each other and their
+% numbers, and it cannot be quietly undone (nobody's removal is hers: there is no remove(group)). Lasting: held for
+% the person's own yes
+applies(add, group). lasting(add, group).
 % tune: give the mood another character. A deed of its own, because who may set is not who may tune. Not begin: each
 % change would leave one more going(mood) that nothing ends
 applies(tune, mood).

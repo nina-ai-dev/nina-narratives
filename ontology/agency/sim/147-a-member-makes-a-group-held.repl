@@ -1,0 +1,5 @@
+% a member has a messaging group made (its members see each other's numbers): lasting, so held for a person's yes
+assert asked(add,group)
+assert asker(member)
+run 40
+state
