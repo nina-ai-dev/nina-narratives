@@ -1,9 +1,0 @@
-% ontology2/qkdv alone, with the rdf member and every term. Load it with metisc or metispy.
-catalog o2_qkdv_sim 1.
-layers (dyn).
-stages (act).
-include "../../terms.llp".
-include "../../rdf/rdf.llp".
-include "../../rdf/facts.llp".
-include "../qkdv.llp".
-include "../facts.llp".

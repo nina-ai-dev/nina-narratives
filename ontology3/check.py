@@ -9,8 +9,8 @@
      its instance does not hold
   3. the rules read alike: on the fixture, metispy's tabled SLD solver, metisc's grounding and the least model
      (model.py) give every derived relation the same members; every flaw fires there, and a circle is caught
-  4. no flaw: in the least model of each module alone and of all together, no flaw relation has a member. Unlike
-     ontology2, nothing is accepted: a flaw fails the check. And the check can see: with one wrong statement added
+  4. no flaw: in the least model of each module alone and of all together, no flaw relation has a member. Nothing
+     is accepted: a flaw fails the check. And the check can see: with one wrong statement added
      to a real module, its flaw is raised
   5. size
 
@@ -91,7 +91,7 @@ def fixture_check(root, sig, flaws):
 def main():
     tmp = tempfile.mkdtemp()
     root = os.path.join(tmp, "o3")
-    shutil.copytree(HERE, root, ignore=shutil.ignore_patterns("__pycache__", "tools", "plan"))
+    shutil.copytree(HERE, root, ignore=shutil.ignore_patterns("__pycache__", "tools"))
     bad = False
     try:
         sig = terms.signatures(root)
@@ -189,7 +189,12 @@ def main():
         bad |= any(found.values())
 
         print("== 5. size")
-        nfacts = sum(len(rows) for m in mods for rows in model.facts_of(os.path.join(root, m, "facts.llp")).values())
+        nfacts = 0
+        for m in mods:
+            f = model.facts_of(os.path.join(root, m, "facts.llp"))
+            n = sum(len(rows) for rows in f.values())
+            nfacts += n
+            print(f"  {m:14} " + "  ".join(f"{len(f.get(t, ())):5} {t}" for t in terms.TYPES) + f"  {n:6} statements")
         print(f"  {len(declared)} terms, {nfacts} statements; the least model of all: " +
               ", ".join(f"{n} {len(whole.rows(n))}" for n in DERIVED))
         print("NOT CONSISTENT" if bad else "CONSISTENT: one vocabulary, no flaw")
