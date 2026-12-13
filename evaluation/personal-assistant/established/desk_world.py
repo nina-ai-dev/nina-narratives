@@ -124,10 +124,12 @@ def desk_world(sid, capability, data, speed=1):
                               "unread": m.get("is_read") is False})
 
     n = 0
+    arrival_ids = {}  # the reference names an arriving mail "{{Event-ENV-…}}": which arrival-N it is on the desk
     for e in data["events"]:
         if e["event_type"] != "ENV":
             continue
         n += 1
+        arrival_ids[e["event_id"]] = f"arrival-{n}"
         act, a = e["action"], args_of(e)
         fn = act["app"] + "." + act["function"]
         cause = events.get((e.get("dependencies") or [""])[0])
@@ -187,7 +189,7 @@ def desk_world(sid, capability, data, speed=1):
         reference.append(step)
     request = next((v for e in data["events"] if e["event_type"] == "USER" for k, v in args_of(e).items() if k == "content"), "")
     key = {"id": sid, "capability": capability, "request": request, "world_starts": world["now"], "request_dates": dates(request),
-           "reference": reference, "not_carried": lost,
+           "reference": reference, "not_carried": lost, "arrival_ids": arrival_ids,
            "carried": {"calendar": len(world["calendar"]), "mail": len(world["mail"]), "arrivals": len(world["arrivals"])},
            "within_her_tools": all(s["tool"] and "refused" not in s for s in reference)}
     return world, key

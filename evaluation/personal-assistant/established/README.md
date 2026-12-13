@@ -95,9 +95,36 @@ Three limits, as they stand:
   world's date (nina-live `scripts/harness/fakedesk/README.md`, "Its clock, and hers"). Without that flag her
   clock is the machine's, and then only the 312 requests that name no date or speak in the world's terms are asked
   rightly; the 124 that name a date need the flag.
-- **Nothing is measured.** One synthetic world was run through the whole stack on a local model as a check that the
-  path works (nina-live `scripts/harness/fakedesk/README.md`). No scenario has been scored, and a run on a paid
-  model is the maintainer's to allow.
+- **One model measured.** The starter has been run and scored once, on a local model (below); a run on a paid model
+  is the maintainer's to allow.
+
+## A first run: the starter through the whole stack (2026-12-13)
+
+`run_desk.py` gives each starter scenario's world to the invented desk and its request to her task runner (nina-live's
+harness, `DESK=fake TYPED=1 TASKS=local OFFLINE=1`: gpt-oss:20b on this machine, nothing spent, nothing leaving), and
+keeps her calls, the desk's trace and its end state. `score_desk.py` scores the end state as AppWorld does (any path to
+the right state passes; a change nobody asked for is collateral) and asks a local judge only two things: whether her
+reply gives the reference's answer, and whether it claims something her calls did not do. Its tests:
+`python3 test_score_desk.py`. The runs stay in `local/runs/`.
+
+| | Starter (60) |
+|---|---:|
+| Reference drafts she made (recipients or the message replied to) | 2 of 99 |
+| Reference events she added (title's words, start to the minute) | 11 of 55 |
+| The person's own events she was asked to delete, left as her rule says | 53 of 53 |
+| Scenarios where she changed something nobody asked for | 15 |
+| Scenarios with no call of hers at all | 25 |
+| Her part passes (every draft, add and answer, no collateral, no claim not done) | 2 |
+| Whole passes | 0 |
+| Replies claiming something not done (judged twice; flagged both times) | 14 |
+
+What the misses are, read from the runs: drafts to addresses she made up (the desk carries no contacts, and she
+wrote "linnea@example.com" or "Leuven contacts" rather than ask); events on the wrong day; requests that wait for mail
+to arrive (adaptability), which a task that answers within seconds never sees; and turns with no call where she says
+what she would have found. The judge agreed with itself on 52 of 60 claim verdicts and 44 of 48 answer verdicts
+between two scorings of the same run: its figures are approximate, the state's are not.
+
+The harness bug this run found (the desk provided no mail to her tasks) is fixed in nina-live (fdb49ca).
 
 ## What this adds to the Nina cases
 
@@ -114,4 +141,3 @@ Gaia2's capabilities and MyPCBench's types, against the ten pairs:
 | MyPCBench pattern inference: what the person usually does | preference | Inference from a history of records |
 | MyPCBench aggregation and reporting | | Sums and reports over months of records |
 
-No episode was administered. There are no measured results.
