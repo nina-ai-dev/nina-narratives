@@ -97,6 +97,14 @@ stage act {
   saw [dyn] : round(A, Q, L) * gained(A, Q, L, G) * counts(G) * $budget(A, Q, L, B) * after(B, C) -o brought(A, Q, L).
 }
 
+% ── open words with nothing read: a relative word no stage rule took (relative, relative_read, relative_beyond take
+% it for every level a reading can have) is still there when the stage is quiet: nothing is read here, and their word
+% says how it is for them (lacks). Step 0, M1 (s-2d98c0b9): her host's own copy of the lacks table is gone. The case:
+% a quality with no carrier in that home (localhost, 2026-12-11: "too noisy, I would like it quieter" kept nothing).
+% "enough" has no lacks row: left alone, it waits on a wish (enough) and goes with the beat.
+%% Nothing reads the {Q} here: to you it is {M} now; I bring it to where it is right for you.
+qui relative_unread [dyn] : act * toward(Q, B) * lacks(B, M) -o act * felt(Q, M).
+
 % What follows is said only when the base case was not: the pursuit is still open at the end of the beat.
 % ── the progress rule ──
 %% That brought something: I go on.

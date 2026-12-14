@@ -1,0 +1,4 @@
+% 'that is enough' with nothing read and no wish standing: no level is made of it (enough has no lacks row)
+assert toward(noise,enough)
+run 40
+state

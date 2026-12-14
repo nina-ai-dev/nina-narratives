@@ -1,0 +1,4 @@
+% 'quieter' where nothing reads the noise here (no carrier): their word says it is high for them
+assert toward(noise,less)
+run 40
+state
