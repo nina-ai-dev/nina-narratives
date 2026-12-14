@@ -33,7 +33,9 @@ import model  # noqa: E402
 import terms  # noqa: E402
 
 METISC = os.environ.get("METISC") or "metisc"
-METISPY = os.environ.get("METISPY") or os.path.join(HERE, "..", "..", "metispy")
+METISPY = os.environ.get("METISPY") or next((p for p in (os.path.join(HERE, "..", "..", "metispy"),   # a sibling
+                                                          os.path.join(HERE, "..", "..", "perotheia-packages", "metispy"))
+                                             if os.path.isdir(p)), os.path.join(HERE, "..", "..", "metispy"))
 DERIVED = ["up", "above", "prop_above", "entails", "typed", "instance"]
 BAD_ROWS = {   # one more statement on the fixture, and the flaw it must raise
     "flaw_circle": "sub_class(c, a).",

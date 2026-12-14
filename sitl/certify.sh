@@ -52,7 +52,7 @@ done
 #     and the united vocabulary her classes are cut from (ontology/vocabulary.py: one vocabulary, no flaw; its cut's
 #     files current).
 set +e
-(cd "$ROOT" && python3 ontology/vocabulary.py && python3 ontology/tools/terms.py --check && python3 ontology/tools/cut.py --check) > "$W/vocabulary" 2>&1; vrc=$?
+(cd "$ROOT" && METISPY="${METISPY:-$PKG/metispy}" "$METIS_PY" ontology/vocabulary.py && python3 ontology/tools/terms.py --check && python3 ontology/tools/cut.py --check) > "$W/vocabulary" 2>&1; vrc=$?
 (cd "$ROOT" && METISC="$METISC" "$METIS_PY" ontology/check.py) > "$W/onto" 2>&1; orc=$?
 (cd "$ROOT" && METIS="$(dirname "$METIS_PY")/metis" "$METIS_PY" ontology/pysim.py) > "$W/traces" 2>&1; trc0=$?
 (cd "$ROOT" && METISC="$METISC" "$METIS_PY" ontology/gen.py evidence own remedy security pursuit) > "$W/generated" 2>&1; grc=$?
@@ -62,7 +62,7 @@ set -e
 echo "ontology  $(tail -1 "$W/onto")  $(tail -1 "$W/traces")  generated: $(tail -1 "$W/generated")"
 echo "kitchen   $(tail -1 "$W/ktraces")  with the ontology: $(tail -1 "$W/joint")"
 echo "vocabulary  $(grep -E '^(CONSISTENT|INCONSISTENT)' "$W/vocabulary" | tail -1)  $(tail -1 "$W/vocabulary")"
-[ $orc = 0 ] && [ $trc0 = 0 ] && [ $grc = 0 ] && [ $vrc = 0 ] || { fail=1; grep -E "FAIL|MISSED|WRONG|ERROR|wrong|Traceback|STALE|BAD" "$W/onto" "$W/traces" "$W/generated" "$W/ktraces" "$W/joint" "$W/vocabulary" | head -10; }
+[ $orc = 0 ] && [ $trc0 = 0 ] && [ $grc = 0 ] && [ $vrc = 0 ] || { fail=1; grep -E "FAIL|MISSED|WRONG|ERROR|Traceback|STALE|BAD|DIFFER|FLAW|not found" "$W/onto" "$W/traces" "$W/generated" "$W/ktraces" "$W/joint" "$W/vocabulary" | grep -v " 0 wrong" | head -10; }
 
 # 2. The composition and the semantic world, every scenario.
 (cd "$ROOT/sitl/semworld-step" && GOWORK=off go build -o semworld-step .)
