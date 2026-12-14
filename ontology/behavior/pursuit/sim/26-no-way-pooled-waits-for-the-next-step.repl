@@ -1,0 +1,6 @@
+% a member that keeps its state: the cause is known (dehumidifying makes the air dry) and her rules pool no way for it: the look asks for a next step (step_wanted), and the stop waits for it
+assert level_is(humidity,here,low)
+assert at(dehumidifying,here)
+assert wish(humidity)
+run 60
+state

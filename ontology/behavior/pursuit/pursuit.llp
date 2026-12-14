@@ -82,6 +82,9 @@ pred closed(deed, class, quality, closing) : pursuit. % that way is closed for t
 pred relook(quality) : pursuit.                      % go on, with no way out: her rules are to look again
 pred retrying(quality, level) : pursuit.             % her rules look again
 pred seeking(quality, level) : pursuit.              % a look is over and no way is out yet
+pred looked(quality, level) : pursuit.               % a first look found the cause: whether a way went out is seen at the next step
+pred step_wanted : pursuit.                          % out: something is left for after this quiescence: her host gives a next step at once
+pred next_step : pursuit.                            % an edge: a step of the same run, nothing else in it (her host, after step_wanted)
 pred blind(quality, level) : pursuit.                % no cause is known: what works against the level is looked for
 pred against_way(deed, class, quality) : pursuit.    % a way against the level, for that wish, not yet offered
 pred doing(deed, class) : pursuit.                   % out: a deed of hers
@@ -101,7 +104,14 @@ stage act {
   %% The {Q} is {L} now. Why is it so?
   wish_look [dyn] : opening(Q) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * L <> M -o unexplained(Q, L) * why(Q, L) * wayless(Q).
   %% I know what makes the {Q} {L}: a {C}.
-  wish_explained [dyn] : unexplained(Q, L) * $cause(Q, L, C, S) -o ().
+  % the first look found the cause; whether a way goes out is known only after the quiescence that pools it (her
+  % remedy rules, her agency), and nothing in a stage comes after that: the look asks for a next step of the run
+  wish_explained [dyn] : unexplained(Q, L) * $cause(Q, L, C, S) -o looked(Q, L) * step_wanted.
+  %% (a way is out for the {Q})
+  looked_way [dyn] : looked(Q, L) * step_wanted * $waits_on(Q, D, K) * way_of(D, K, Q) -o ().
+  % the next step: no way went out after the look: the look is over, and her stop is said (no_way)
+  %% (the look at the {Q} is over and no way went out)
+  wish_no_way [dyn] : looked(Q, L) * $next_step * $pursuing(wish, Q, M) -o seeking(Q, L).
   % ── the base case: the first input is satisfied ──
   %% It is as you wanted: the {Q} is {L} here.
   reached [dyn] : pursuing(wish, Q, L) * $level_is(Q, here, L) -o satisfied(wish, Q, L) * pursuit_over(wish, Q, L).
@@ -200,6 +210,10 @@ stage act {
   wish_retry_gone [dyn] : retrying(Q, L) * $given_up(wish, Q, M, H) -o ().
   %% (a look that was not over goes with it)
   wish_retry_done [dyn] : retrying(Q, L) * $satisfied(wish, Q, M) -o ().
+  %% (a look that was not over goes with it)
+  wish_looked_gone [dyn] : looked(Q, L) * $given_up(wish, Q, M, H) -o ().
+  %% (a look that was not over goes with it)
+  wish_looked_done [dyn] : looked(Q, L) * $satisfied(wish, Q, M) -o ().
   %% (I have stopped on the {Q})
   wish_rests_stopped [dyn] : wayless(Q) * $given_up(wish, Q, M, H) -o ().
   %% (the {Q} was as they wanted when I looked)

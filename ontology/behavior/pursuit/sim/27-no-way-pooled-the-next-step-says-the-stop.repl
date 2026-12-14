@@ -1,0 +1,8 @@
+% the same, and her host gives the next step at once (next_step): the look is over, no way went out, her stop is said
+assert level_is(humidity,here,low)
+assert at(dehumidifying,here)
+assert wish(humidity)
+run 60
+assert next_step
+run 40
+state

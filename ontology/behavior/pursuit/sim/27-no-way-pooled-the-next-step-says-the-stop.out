@@ -1,0 +1,9 @@
+cause(humidity,low,dehumidifying,here) 1
+given_up(wish,humidity,fair,stuck) 1
+level_is(humidity,here,low) 1
+next_step 1
+step_wanted 1
+want(draw,humidity,low,dehumidifying,here) 1
+want(ease,humidity,low,dehumidifying,here) 1
+want(oppose,humidity,low,dehumidifying,here) 1
+why(humidity,low) 1
