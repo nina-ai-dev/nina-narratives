@@ -6,7 +6,7 @@ assert at(washing,here)
 assert wish(noise)
 run 60
 state
-assert no(end,washing)
+assert declined(end,washing)
 run 60
 log
 state

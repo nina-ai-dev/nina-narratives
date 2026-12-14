@@ -2,8 +2,7 @@
 catalog loop_member_ask_home 1.
 layers (dyn).
 stages (act remedies price_remedies).
-include "../../../ontology/ontology.llp".
+include "pursuit/ontology.llp".
 include "fixture-lasting.llp".
-include "lemmas.llp".
 
 #plugin ../../../ontology/weights.py:make

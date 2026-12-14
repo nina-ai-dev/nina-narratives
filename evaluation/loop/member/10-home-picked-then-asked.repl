@@ -1,8 +1,8 @@
 % her offer unit's card (person_chooses: the choice port's reading that a person can be asked) with the fixture's
 % lasting way (member-ask-home.llp). The card offers ending the washing; the person picks it (chosen: the port's
 % reading); her agency then makes the lasting deed a suggestion all the same, and the member asks: asked twice.
-% (In the shell nothing masks choose_remedy, so the card is offered only where the draw goes to it: seeds 7, 8.)
-seed 7
+% (In the shell nothing masks choose_remedy, so the card is offered only where the draw goes to it: seeds 3, 4, 8, 9.)
+seed 3
 assert person_chooses
 assert level_is(noise,here,high)
 assert at(washing,here)

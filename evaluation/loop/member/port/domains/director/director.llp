@@ -1,0 +1,12 @@
+% EXPERIMENT: the member (her composed ontology, the fixture's lasting way, the lemmas, the person imagined) as the
+% director of a composition. Bound to the choice port (choices.yaml) the imagined person's two clauses are masked
+% and the answer is the port's reading.
+catalog memberport_director 1.
+layers (dyn).
+stages (act remedies price_remedies).
+include "../capacity.llp".
+bwd specialist(domain).
+specialist(observer).
+include "../../../pursuit/ontology.llp".
+include "../../../fixture-lasting.llp".
+include "../../../imagine-person.llp".

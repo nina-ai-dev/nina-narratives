@@ -1,0 +1,15 @@
+% evaluation/loop/member/pursuit: EXPERIMENT. Her ontology composed as ontology/ontology.llp composes it, with the
+% normalised pursuit unit (pursuit.llp here) in the place of hers; its tables are hers.
+catalog loop_ontology 1.
+include "../../../../ontology/classes/classes.llp".       include "../../../../ontology/classes/facts.llp".
+include "../../../../ontology/behavior/qualities/qualities.llp".   include "../../../../ontology/behavior/qualities/facts.llp".
+include "../../../../ontology/policy/evidence/evidence.llp".     include "../../../../ontology/policy/evidence/facts.llp".
+include "../../../../ontology/behavior/activity/activity.llp".     include "../../../../ontology/behavior/activity/facts.llp".
+include "../../../../ontology/behavior/influence/influence.llp".   include "../../../../ontology/behavior/influence/facts.llp".
+include "../../../../ontology/behavior/remedy/remedy.llp".         include "../../../../ontology/behavior/remedy/facts.llp".
+include "../../../../ontology/behavior/remedy/offer.llp".
+include "../../../../ontology/behavior/agency/agency.llp".         include "../../../../ontology/behavior/agency/facts.llp".
+include "../../../../ontology/behavior/meaning/meaning.llp".       include "../../../../ontology/behavior/meaning/facts.llp".
+include "../../../../ontology/policy/security/security.llp".     include "../../../../ontology/policy/security/facts.llp".
+include "pursuit.llp".       include "../../../../ontology/behavior/pursuit/facts.llp".
+include "../../../../ontology/behavior/attention/attention.llp".   include "../../../../ontology/behavior/attention/facts.llp".

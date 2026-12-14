@@ -1,0 +1,6 @@
+# EXPERIMENT: the member of evaluation/loop/member as a composition's director, so the runtime's choice port can be
+# bound to it (port_test.go). Not her home's composition.
+name: memberport
+capacity: capacity.llp
+direct: director
+specialists: [observer]

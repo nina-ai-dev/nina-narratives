@@ -1,0 +1,24 @@
+% her model's rounds beside the member's own (member-home.llp): the budget and the patience are one token each, counted
+% in place, where her unit leaves budget_now and patience_now for her host to keep and tell again. The airing is out
+% and the world has not answered; her model reads and thinks meanwhile, and its rounds are judged by the same rules.
+assert level_is(freshness,here,low)
+assert at(cooking,here)
+assert wish(freshness)
+run 40
+state
+% a round of her model's that learned something: progress, the patience whole
+assert round(wish,freshness,fair)
+assert gained(wish,freshness,fair,learned)
+run 20
+state
+% two rounds that brought nothing: the patience runs down
+assert round(wish,freshness,fair)
+run 20
+assert round(wish,freshness,fair)
+run 20
+state
+% one more: her own stop, and what was left of the pursuit goes with it
+assert round(wish,freshness,fair)
+run 20
+log
+state

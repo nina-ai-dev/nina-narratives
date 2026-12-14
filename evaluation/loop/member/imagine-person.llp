@@ -1,0 +1,11 @@
+% evaluation/loop/member/imagine-person: EXPERIMENT. The person, imagined: a CHOICE POINT. Two instances compete for
+% the question; isolated they are drawn (no weight: nothing is known of how they answer), so a query answers over
+% both. Bound to the runtime's choice port (port/domains/director/choices.yaml) the two are masked and the answer is
+% a reading (lemmas.llp: chosen, declined).
+catalog loop_imagine_person 1.
+stage act {
+  %% (they say yes)
+  imagine_yes [dyn] : asks(D, K) * applying(D, K) -o doing(D, K).
+  %% (they say no)
+  imagine_no [dyn] : asks(D, K) * applying(D, K) -o refusal(D, K).
+}

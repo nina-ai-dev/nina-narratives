@@ -9,7 +9,7 @@ run 60
 state
 % asked of the state: can the washing come to be ended from here? (the answer is a reading: nothing in the member makes it)
 query doing(end,washing) 10
-assert yes(end,washing)
+assert chosen(end,washing,noise,high)
 run 20
 state
 assert done(end,washing)

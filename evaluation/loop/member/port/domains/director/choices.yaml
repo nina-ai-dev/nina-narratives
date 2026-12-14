@@ -1,7 +1,7 @@
-# EXPERIMENT, not run against the runtime: how the person's answer would be declared to the choice port
-# (metis-lang spec 17, "runtime choice declarations"; metis-runtime pkg/metishome CHOICE.md).
-# The two clauses are the imagined person's. Bound, they are masked and the answer is a reading; a home that
-# cannot ask must not draw a yes, so the stage refuses to start unbound.
+# EXPERIMENT: the person's answer declared to the choice port (metis-lang spec 17, "runtime choice declarations";
+# metis-runtime pkg/metishome CHOICE.md). The two clauses are the imagined person's (imagine.llp). Bound, they are
+# masked and the answer is a reading (chosen(..) for yes, declined(..) for no). A home that cannot ask must not draw
+# a yes to a lasting deed: unbound, the composition refuses to start.
 port: choice
 stages:
   act:

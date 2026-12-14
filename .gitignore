@@ -13,3 +13,6 @@ devices/build/
 devices/.metis/
 /workspaces/*/domains/.metis/
 ontology/plan/build/
+# the member experiment's composition image (evaluation/loop/member/port)
+/evaluation/loop/member/port/domains/build/
+/ontology/behavior/plan/build/
