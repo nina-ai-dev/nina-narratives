@@ -1,0 +1,35 @@
+| quality | level | going on | query satisfied | firings | ended |
+|---|---|---|---|---|---|
+| temperature | low | - | 1 | 7 | satisfied by did(begin,heating) |
+| temperature | low | cooling | 1 | 18 | satisfied by did(begin,heating) |
+| temperature | low | frost | 1 | 18 | satisfied by did(begin,heating) |
+| temperature | high | - | 1 | 7 | satisfied by did(begin,cooling) |
+| temperature | high | cooking | 1 | 18 | satisfied by did(begin,cooling) |
+| temperature | high | heating | 1 | 18 | satisfied by did(begin,cooling) |
+| temperature | high | sunshine | 1 | 18 | satisfied by did(begin,cooling) |
+| temperature | high | heatwave | 1 | 18 | satisfied by did(begin,cooling) |
+| humidity | low | - | 0 | 1 | nothing |
+| humidity | low | dehumidifying | 0 | 3 | nothing |
+| humidity | high | - | 1 | 7 | satisfied by did(begin,dehumidifying) |
+| humidity | high | cooking | 1 | 18 | satisfied by did(begin,dehumidifying) |
+| humidity | high | washing | 1 | 18 | satisfied by did(begin,dehumidifying) |
+| humidity | high | bathing | 1 | 18 | satisfied by did(begin,dehumidifying) |
+| humidity | high | rain | 1 | 18 | satisfied by did(begin,dehumidifying) |
+| light | low | - | 1 | 7 | satisfied by did(begin,lighting) |
+| light | low | shading | 1 | 18 | satisfied by did(begin,lighting) |
+| light | high | - | 1 | 7 | satisfied by did(begin,shading) |
+| light | high | lighting | 1 | 18 | satisfied by did(begin,shading) |
+| light | high | sunshine | 1 | 18 | satisfied by did(begin,shading) |
+| noise | low | - | 0 | 1 | nothing |
+| noise | high | - | 0 | 1 | nothing |
+| noise | high | washing | 0 | 16 | nothing |
+| noise | high | cleaning | 0 | 16 | nothing |
+| noise | high | play | 0 | 16 | nothing |
+| noise | high | storm | 0 | 3 | nothing |
+| freshness | low | - | 1 | 7 | satisfied by did(begin,airing) |
+| freshness | low | cooking | 1 | 18 | satisfied by did(begin,airing) |
+| freshness | low | gathering | 1 | 18 | satisfied by did(begin,airing) |
+| freshness | high | - | 0 | 1 | nothing |
+| freshness | high | airing | 0 | 3 | nothing |
+
+nothing 10, satisfied 21 of 31

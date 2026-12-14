@@ -1,0 +1,11 @@
+% the same, and the airing changes nothing: the reading stays low
+assert level_is(freshness,here,low)
+assert became(freshness,here,low)
+assert at(cooking,here)
+assert wish(freshness)
+run 40
+retract doing(begin,airing)
+assert at(airing,here)
+run 20
+state
+events

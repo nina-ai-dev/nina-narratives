@@ -1,0 +1,10 @@
+% a wish, a cause known: the air is stale, cooking is going on. Thought through before anything is done.
+assert level_is(freshness,here,low)
+assert became(freshness,here,low)
+assert at(cooking,here)
+assert wish(freshness)
+query satisfied(wish,freshness,fair) 30
+run 40
+log
+state
+why satisfied(wish,freshness,fair)

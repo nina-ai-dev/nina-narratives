@@ -1,0 +1,46 @@
+% evaluation/loop/member/lemmas: EXPERIMENT (2026-12-14), not part of her ontology and not certified.
+% Generic lemmas that let her ontology run on by itself on a member that is not wiped, where today each question is
+% one beat whose conclusions her host takes away again (LOOP.md; pursuit.llp: "her rules alone reach their end at
+% once and learn nothing"). Nothing here names a quality, a class or a deed: every rule is over her own tables.
+%   wish(Q)       an edge: a person wants the quality right here (the member's input for a wish)
+%   unexplained(Q, L)  the wish is open and no cause of the quality being so is known yet (one token a wish)
+%   doing(D, K)   a deed of hers went out: her host's to carry out (in a home), or imagined (imagine.llp)
+%   asks(D, K)    a deed that is a person's to decide is asked of them: the member waits for yes(D, K) or no(D, K)
+%   yes(D, K), no(D, K)   an edge: their answer
+%   not_tried(D, K)    they said no: it is not tried
+% needs: the composed ontology and behavior/plan (its effect rules are the imagined world)
+catalog loop_lemmas 1.
+namespace lemma produce (dyn).
+pred wish(quality) : lemma.
+pred unexplained(quality, level) : lemma.
+pred doing(deed, class) : lemma.
+pred asks(deed, class) : lemma.
+pred yes(deed, class) : lemma.
+pred no(deed, class) : lemma.
+pred not_tried(deed, class) : lemma.
+
+stage act {
+  % L0: a wish is taken up as her pursuit rules take it, and is marked as not yet explained; a cause found takes
+  % the mark away (linear: "no cause known" is the mark still there when her rules have nothing more to say)
+  % (a wish asks why by itself: her rules raise the question only for a level that is amiss whoever is there)
+  %% You want the {Q} right here: it is {L} now. Why is it so?
+  lemma_wish [dyn] : wish(Q) * $level_is(Q, here, L) -o pursue(wish, Q, fair) * unexplained(Q, L) * why(Q, L).
+  %% I know what makes the {Q} {L}: a {C}.
+  lemma_explained [dyn] : unexplained(Q, L) * $cause(Q, L, C, S) -o ().
+  % L1: what her agency made her own to do is done; nothing stops at "I would"
+  %% I {D} the {K}.
+  lemma_carry [dyn] : propose(D, K) -o doing(D, K).
+  % L2: what is a person's to decide is asked of them, and their word is the only thing waited for
+  %% Shall I {D} the {K}?
+  lemma_ask [dyn] : suggest(D, K) -o asks(D, K).
+  %% You said yes: I {D} the {K}.
+  lemma_agreed [dyn] : asks(D, K) * yes(D, K) -o doing(D, K).
+  %% You said no: I leave the {K}.
+  lemma_declined [dyn] : asks(D, K) * no(D, K) -o not_tried(D, K).
+}
+
+% L3: a wish still open when her rules have nothing more to say, and no cause known: what works against it is an
+% idea of hers like any other, and her agency says whose it is to do (own, own_lasting, own_barred)
+%% Nothing I know explains the {Q} being {L}: beginning a {K} works against it all the same.
+qui lemma_try_against [dyn] : act * unexplained(Q, L) * $pursuing(wish, Q, fair) * $level_is(Q, here, L) * against(K, Q, L) * applying(begin, K)
+    -o act * idea(begin, K).

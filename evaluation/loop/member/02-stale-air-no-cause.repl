@@ -1,0 +1,9 @@
+% the same wish, nothing known that explains it
+assert level_is(freshness,here,low)
+assert became(freshness,here,low)
+assert wish(freshness)
+query satisfied(wish,freshness,fair) 30
+run 40
+log
+state
+why satisfied(wish,freshness,fair)

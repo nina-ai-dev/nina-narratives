@@ -1,0 +1,13 @@
+% evaluation/loop/member: EXPERIMENT (2026-12-14). Her composed ontology as the director has it, the plan unit's
+% effect rules as the imagined world (as behavior/plan/sandbox.llp), and the lemmas, on one member that keeps its
+% state: assert what is so, run, query. Not her director's program.
+%   cd evaluation/loop/member && metis member.llp < 01-stale-air-cooking.repl
+catalog loop_member 1.
+layers (dyn).
+stages (act remedies price_remedies).
+include "../../../ontology/ontology.llp".
+include "../../../ontology/behavior/plan/plan.llp".
+include "lemmas.llp".
+include "imagine.llp".
+
+#plugin ../../../ontology/weights.py:make

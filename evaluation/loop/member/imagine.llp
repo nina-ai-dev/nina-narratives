@@ -1,0 +1,10 @@
+% evaluation/loop/member/imagine: EXPERIMENT. The world imagined: a deed that went out is carried through by the plan
+% unit's effect rules (behavior/plan/plan.llp: what a deed would do), as her planner's sandbox does. A member in a
+% home does not include this: there the deed goes out at a port and the world's answer comes back as a reading.
+catalog loop_imagine 1.
+namespace imagine produce (dyn).
+pred imagined(deed, class) : imagine.
+stage act {
+  %% I think it through: the {K}, as if it were done.
+  lemma_imagine [dyn] : doing(D, K) -o option(D, K) * imagined(D, K).
+}

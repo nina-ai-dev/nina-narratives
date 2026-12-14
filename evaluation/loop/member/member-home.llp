@@ -1,0 +1,11 @@
+% evaluation/loop/member: EXPERIMENT (2026-12-14). The same member as it would stand in a home: her composed ontology
+% and the lemmas, nothing imagined. A deed goes out (doing) and the script plays her host and the world: it asserts
+% what was done and what is read afterwards. The member keeps its state between those inputs.
+%   cd evaluation/loop/member && metis member-home.llp < 03-home-the-world-answers.repl
+catalog loop_member_home 1.
+layers (dyn).
+stages (act remedies price_remedies).
+include "../../../ontology/ontology.llp".
+include "lemmas.llp".
+
+#plugin ../../../ontology/weights.py:make
