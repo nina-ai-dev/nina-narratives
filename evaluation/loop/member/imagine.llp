@@ -1,10 +1,23 @@
-% evaluation/loop/member/imagine: EXPERIMENT. The world imagined: a deed that went out is carried through by the plan
-% unit's effect rules (behavior/plan/plan.llp: what a deed would do), as her planner's sandbox does. A member in a
-% home does not include this: there the deed goes out at a port and the world's answer comes back as a reading.
-catalog loop_imagine 1.
+% evaluation/loop/member/imagine: EXPERIMENT. The world and the person, imagined. A member in a home does not include
+% this: there a deed goes out at a port and the world's answer and the person's come back as readings.
+%   the world: a deed that went out is carried through by the plan unit's effect rules (behavior/plan/plan.llp: what a
+%     deed would do), as her planner's sandbox does, and then counts as done;
+%   the person: a CHOICE POINT. Two instances compete for the question; here they are drawn (no weight: nothing is
+%     known of how they answer), so a query answers over both. In a home the two are masked and the answer is a
+%     reading (metis-lang spec 17, runtime choice declarations: choices.yaml beside this, when_isolated: refuse).
+catalog loop_imagine 2.
 namespace imagine produce (dyn).
 pred imagined(deed, class) : imagine.
+pred thought(deed, class) : imagine.
 stage act {
   %% I think it through: the {K}, as if it were done.
-  lemma_imagine [dyn] : doing(D, K) -o option(D, K) * imagined(D, K).
+  lemma_imagine [dyn] : doing(D, K) * applying(D, K) -o option(D, K) * imagined(D, K).
+  %% (they say yes)
+  imagine_yes [dyn] : asks(D, K) * applying(D, K) -o doing(D, K).
+  %% (they say no)
+  imagine_no [dyn] : asks(D, K) * applying(D, K) -o refusal(D, K).
 }
+%% (thought through: it is as if done)
+qui imagine_done [dyn] : act * imagined(D, K) * applying(D, K) -o act * thought(D, K) * done(D, K).
+%% (thought through)
+qui imagine_over [dyn] : act * thought(D, K) * done(D, K) * applying(D, K) -o act.

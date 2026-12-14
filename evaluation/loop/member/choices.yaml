@@ -1,0 +1,10 @@
+# EXPERIMENT, not run against the runtime: how the person's answer would be declared to the choice port
+# (metis-lang spec 17, "runtime choice declarations"; metis-runtime pkg/metishome CHOICE.md).
+# The two clauses are the imagined person's. Bound, they are masked and the answer is a reading; a home that
+# cannot ask must not draw a yes, so the stage refuses to start unbound.
+port: choice
+stages:
+  act:
+    rules: [imagine_yes, imagine_no]
+    when_isolated: refuse
+    mode: async

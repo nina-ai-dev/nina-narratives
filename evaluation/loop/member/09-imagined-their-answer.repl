@@ -1,0 +1,5 @@
+% the choice point (member-ask.llp: the world and the person imagined). The question stands; nothing has run.
+% Asked of the state: does the deed come to be? Their answer is drawn between two instances, so the query answers
+% over yes and no. (In a home the same question answers 0: see 06.)
+assert asks(end,washing)
+query option(end,washing) 10

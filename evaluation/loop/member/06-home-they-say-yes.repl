@@ -1,0 +1,20 @@
+% a deed that is a person's to decide (member-ask-home.llp: the fixture's lasting way). It is noisy and the washing is
+% on: ending it would last, so her agency makes it a suggestion and the member asks. Nothing goes out until the answer;
+% they say yes; the deed goes out; the world answers.
+seed 7
+assert level_is(noise,here,high)
+assert at(washing,here)
+assert wish(noise)
+run 60
+state
+% asked of the state: can the washing come to be ended from here? (the answer is a reading: nothing in the member makes it)
+query doing(end,washing) 10
+assert yes(end,washing)
+run 20
+state
+assert done(end,washing)
+retract level_is(noise,here,high)
+assert level_is(noise,here,fair)
+run 40
+log
+state

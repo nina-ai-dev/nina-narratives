@@ -1,0 +1,11 @@
+% evaluation/loop/member: EXPERIMENT. member.llp with the fixture's lasting way: the world and the person imagined.
+catalog loop_member_ask 1.
+layers (dyn).
+stages (act remedies price_remedies).
+include "../../../ontology/ontology.llp".
+include "../../../ontology/behavior/plan/plan.llp".
+include "fixture-lasting.llp".
+include "lemmas.llp".
+include "imagine.llp".
+
+#plugin ../../../ontology/weights.py:make

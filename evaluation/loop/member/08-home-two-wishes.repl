@@ -1,0 +1,18 @@
+% the tie: two wishes, two deeds. The air is stale (cooking) and it is cold (cooling is on). Both deeds are done; the
+% air is fair, the temperature is not: the failure is judged against the temperature's wish only.
+seed 1
+assert level_is(freshness,here,low)
+assert at(cooking,here)
+assert level_is(temperature,here,low)
+assert at(cooling,here)
+assert wish(freshness)
+assert wish(temperature)
+run 80
+state
+assert done(begin,airing)
+assert done(begin,heating)
+retract level_is(freshness,here,low)
+assert level_is(freshness,here,fair)
+run 80
+log
+state

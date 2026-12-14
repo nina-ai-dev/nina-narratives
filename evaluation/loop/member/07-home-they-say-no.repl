@@ -1,0 +1,12 @@
+% the same, and they say no: that way is closed for the wish, nothing is counted (a person answered; the world was
+% not tried), and her rules look for another way.
+seed 7
+assert level_is(noise,here,high)
+assert at(washing,here)
+assert wish(noise)
+run 60
+state
+assert no(end,washing)
+run 60
+log
+state

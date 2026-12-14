@@ -2,90 +2,147 @@
 % Generic lemmas that let her ontology run on by itself on a member that is not wiped, where today each question is
 % one beat whose conclusions her host takes away again (LOOP.md; pursuit.llp: "her rules alone reach their end at
 % once and learn nothing"). Nothing here names a quality, a class or a deed: every rule is over her own tables.
-%   wish(Q)       an edge: a person wants the quality right here (the member's input for a wish)
-%   unexplained(Q, L)  the wish is open and no cause of the quality being so is known yet (one token a wish)
-%   doing(D, K)   a deed of hers went out: her host's to carry out (in a home), or imagined (imagine.llp)
-%   asks(D, K)    a deed that is a person's to decide is asked of them: the member waits for yes(D, K) or no(D, K)
-%   yes(D, K), no(D, K)   an edge: their answer
-%   done(D, K)    an edge: her host carried the deed out and it has had its time: what is read now is its answer
-%   tried(D, K)   the world has answered a deed of hers
-%   failed(D, K)  it was done for a wish and the wish is still open: that way is not offered again
-%   retrying(Q, L), seeking(Q, L)   after a way failed: her rules look again; a way is being sought and none is out yet
-%   not_tried(D, K)    they said no: it is not tried
-% needs: the composed ontology and behavior/plan (its effect rules are the imagined world)
-catalog loop_lemmas 1.
+%
+% What comes in (edges her host or a person gives):
+%   wish(Q)          a person wants the quality right here
+%   done(D, K)       her host carried the deed out and it has had its time: what is read now is its answer
+%   yes(D, K), no(D, K)   a person's answer to a deed asked of them (in a bound runtime: the choice port's reading)
+% What goes out (her host's to act on):
+%   doing(D, K)      a deed of hers
+%   asks(D, K)       a deed that is a person's to decide, asked of them
+% What the member keeps:
+%   unexplained(Q, L)   the wish is open and no cause of the quality being so is known yet (one token a wish)
+%   idle(Q)             the wish has no way out for it
+%   waits_on(Q, D, K)      THE TIE: the wish waits on that deed (a deed may be waited on by several wishes)
+%   answered(Q, D, K)   the world has answered the deed, for that wish
+%   closed(D, K, Q, W)  that way is closed for that wish (it brought nothing; a person said no): not pooled again
+%   retrying(Q, L), seeking(Q, L)   her rules look again; a look is over and no way is out yet
+%   blind(Q, L)         no cause is known: what works against the level is looked for
+% needs: the composed ontology
+catalog loop_lemmas 2.
+type closing {no_effect refused}.
+bwd way_for(deed, class, quality, level).     % the deed is a way for the quality being so, by her own tables
+way_for(D, K, Q, L) :- offerable(D, K, Q, L).
+way_for(begin, K, Q, L) :- against(K, Q, L), applying(begin, K).
+bwd tied(deed, class, quality, level).        % the tie's own test: a way by what the deed is (against it; easing what pushes it; shutting it out)
+tied(begin, K, Q, L) :- against(K, Q, L), applying(begin, K).
+tied(E, C, Q, L) :- remedy_cause(named, Q, L, C, S), easing(E, C, Q), applying(E, C).
+tied(E, K, Q, L) :- remedy_cause(T, Q, L, C, S), shields(E, K, Q, S), applying(E, K).
+bwd way_of(deed, class, quality).                 % ... at some level (every rule below is grounded over the ways only)
+way_of(D, K, Q) :- way_for(D, K, Q, L).
+
 namespace lemma produce (dyn).
 pred wish(quality) : lemma.
-pred unexplained(quality, level) : lemma.
-pred doing(deed, class) : lemma.
-pred asks(deed, class) : lemma.
+pred done(deed, class) : lemma.
 pred yes(deed, class) : lemma.
 pred no(deed, class) : lemma.
-pred not_tried(deed, class) : lemma.
-pred done(deed, class) : lemma.
-pred tried(deed, class) : lemma.
-pred failed(deed, class) : lemma.
+pred doing(deed, class) : lemma.
+pred asks(deed, class) : lemma.
+pred unexplained(quality, level) : lemma.
+pred idle(quality) : lemma.
+pred waits_on(quality, deed, class) : lemma.
+pred answered(quality, deed, class) : lemma.
+pred closed(deed, class, quality, closing) : lemma.
+pred refusal(deed, class) : lemma.
 pred retrying(quality, level) : lemma.
 pred seeking(quality, level) : lemma.
+pred blind(quality, level) : lemma.
 
 stage act {
-  % L0: a wish is taken up as her pursuit rules take it, and is marked as not yet explained; a cause found takes
-  % the mark away (linear: "no cause known" is the mark still there when her rules have nothing more to say)
-  % (a wish asks why by itself: her rules raise the question only for a level that is amiss whoever is there)
+  % L0: a wish is taken up as her pursuit rules take it, asks why by itself (her rules raise the question only for a
+  % level that is amiss whoever is there), and is marked as not yet explained; a cause found takes the mark away
+  % (linear: "no cause known" is the mark still there when her rules have nothing more to say)
   %% You want the {Q} right here: it is {L} now. Why is it so?
-  lemma_wish [dyn] : wish(Q) * $level_is(Q, here, L) -o pursue(wish, Q, fair) * unexplained(Q, L) * why(Q, L).
+  lemma_wish [dyn] : wish(Q) * $level_is(Q, here, L) -o pursue(wish, Q, fair) * unexplained(Q, L) * why(Q, L) * idle(Q).
   %% I know what makes the {Q} {L}: a {C}.
   lemma_explained [dyn] : unexplained(Q, L) * $cause(Q, L, C, S) -o ().
-  % L1: what her agency made her own to do is done; nothing stops at "I would"
-  % (a way that was being sought: the deed takes the mark; any other proposal is carried when the stage is quiet,
-  % lemma_carry below: a rule in the stage goes before a link, so the two never compete)
-  %% I {D} the {K} instead.
-  lemma_carry_sought [dyn] : propose(D, K) * seeking(Q, L) -o doing(D, K).
-  % L2: what is a person's to decide is asked of them, and their word is the only thing waited for
-  %% Shall I {D} the {K}?
-  lemma_ask [dyn] : suggest(D, K) -o asks(D, K).
+
+  % THE TIE: an idea her agency made an act (hers, or a person's to decide) is a way for an open wish that has none
+  % out: the wish waits on it. Made before the act goes out (the acts go out at quiescence, below). The test is her
+  % remedy unit's own: what the deed is against, eases or shuts out; and for a deed that draws from elsewhere, that
+  % it is read to be different there (by_drawing), not only that it could be.
+  %% To {D} the {K} is for the {Q}.
+  lemma_wait [dyn] : idle(Q) * $propose(D, K) * $pursuing(wish, Q, fair) * $level_is(Q, here, L) * tied(D, K, Q, L) -o waits_on(Q, D, K).
+  %% To begin the {K} is for the {Q}: it draws from {S}, where it is {M}.
+  lemma_wait_drawn [dyn] : idle(Q) * $propose(begin, K) * $pursuing(wish, Q, fair) * $level_is(Q, here, L) * draws(K, S) * carries(Q, S, here)
+      * $level_is(Q, S, M) * L <> M * applying(begin, K) -o waits_on(Q, begin, K).
+  %% To {D} the {K} is for the {Q}, if they say yes.
+  lemma_wait_asked [dyn] : idle(Q) * $suggest(D, K) * $pursuing(wish, Q, fair) * $level_is(Q, here, L) * tied(D, K, Q, L) -o waits_on(Q, D, K).
+  %% (a way is out for the {Q})
+  lemma_found [dyn] : seeking(Q, L) * $waits_on(Q, D, K) * way_for(D, K, Q, L) -o ().
+  %% (one deed, though more than one reason points to it)
+  lemma_once [dyn] : propose(D, K) * propose(D, K) * applying(D, K) -o propose(D, K).
+
+  % L2: a person's answer. yes(D, K) and no(D, K) are readings; the member waits for nothing else
   %% You said yes: I {D} the {K}.
-  lemma_agreed [dyn] : asks(D, K) * yes(D, K) -o doing(D, K).
+  lemma_agreed [dyn] : asks(D, K) * yes(D, K) * applying(D, K) -o doing(D, K).
   %% You said no: I leave the {K}.
-  lemma_declined [dyn] : asks(D, K) * no(D, K) -o not_tried(D, K).
+  lemma_declined [dyn] : asks(D, K) * no(D, K) * applying(D, K) -o refusal(D, K).
+  % ... and each wish that waited on it has that way closed and looks for another. Nothing is counted: a person
+  % answered; the world was not tried (pursuit.llp: "a person was asked: nothing is counted until they answer")
+  %% Not the {K} for the {Q}, then: I look for another way.
+  lemma_refused [dyn] : waits_on(Q, D, K) * $refusal(D, K) * way_of(D, K, Q) -o closed(D, K, Q, refused) * idle(Q) * go_on(wish, Q, fair).
+
   % L4: the budget is the member's own. What her pursuit rules leave for her host to keep is kept here.
   %% (kept)
   lemma_keep_budget [dyn] : budget_now(A, Q, L, B) -o budget(A, Q, L, B).
   %% (kept)
   lemma_keep_patience [dyn] : patience_now(A, Q, L, P) -o patience(A, Q, L, P).
-  % L5: the world has answered a deed
-  %% The {K}: it is done, and I look at what came of it.
-  lemma_back [dyn] : doing(D, K) * done(D, K) -o tried(D, K).
-  % L6: her rules said go on, and a cause is known: they look again from the cause (her own rules explain it and
-  % collect the ways anew); the ways that failed are dropped where the ways are pooled (stage remedies, below)
+
+  % L5: the world has answered a deed, for each wish that waited on it
+  %% The {K} is done: I look at what came of it for the {Q}.
+  lemma_back [dyn] : waits_on(Q, D, K) * $done(D, K) * way_of(D, K, Q) -o answered(Q, D, K).
+  %% (it is as they wanted: nothing more is asked of the {K})
+  lemma_served [dyn] : answered(Q, D, K) * $satisfied(wish, Q, fair) * way_of(D, K, Q) -o ().
+
+  % what a host that wipes used to take away: a wish that is over waits on nothing
+  %% (the {Q} is as they wanted: it waits on nothing)
+  lemma_no_longer [dyn] : waits_on(Q, D, K) * $satisfied(wish, Q, fair) * way_of(D, K, Q) -o ().
+  %% (the {Q} is as they wanted)
+  lemma_rest [dyn] : idle(Q) * $satisfied(wish, Q, fair) -o ().
+  %% (I have stopped on the {Q})
+  lemma_rest_stopped [dyn] : idle(Q) * $given_up(wish, Q, fair, H) -o ().
+
+  % L6: go on, and a cause is known: her rules look again from the cause (the occurrence is given back: her own rules
+  % explain it and pool the ways anew); a way closed for that wish is dropped where the ways are pooled (below)
   %% I look again at what can be done about the {C}.
   lemma_again [dyn] : go_on(wish, Q, fair) * $level_is(Q, here, L) * cause(Q, L, C, S) * because(C, Q, L) -o at(C, S) * retrying(Q, L).
   %% (her rules have looked again)
   lemma_sought [dyn] : retrying(Q, L) * $cause(Q, L, C, S) * $because(C, Q, L) -o seeking(Q, L).
+
+  % L3: no cause is known: what works against the level is an idea of hers like any other, and her agency says whose
+  % it is to do (own, own_lasting, own_barred)
+  %% Beginning a {K} works against the {Q} being {L}, whatever makes it so.
+  lemma_try_against [dyn] : blind(Q, L) * $level_is(Q, here, L) * against(K, Q, L) * applying(begin, K) -o idea(begin, K).
 }
 
 stage remedies {
-  %% Not the {K} again: it did not help.
-  lemma_not_again [dyn] : remedy_option(D, K) * $failed(D, K) -o ().
+  %% Not the {K} again for the {Q}.
+  lemma_not_again [dyn] : remedy_option(D, K) * $remedy_active(T, Q, L, C, S) * remedy_cause(T, Q, L, C, S) * way_for(D, K, Q, L) * $closed(D, K, Q, W) -o ().
 }
 
-% (links: each fires only when the stage is quiet, and no two of them can be enabled together with her own)
+% Links: each fires only when the stage is quiet. Priority is by structure only: a rule in the stage goes before a link.
+% L1: what her agency made her own to do, a mild deed, is done: nothing stops at "I would". (A lasting deed is hers
+% only by a yes: her agency turns it into a suggestion at quiescence, consent_default, and this link leaves it.)
 %% I {D} the {K}.
-qui lemma_carry [dyn] : act * propose(D, K) -o act * doing(D, K).
-% L7: a round of the member's own. A deed done for a wish that is still open brought nothing: her pursuit rules judge
-% it as they judge a round of her agent loop (no_progress, stuck, spent)
+qui lemma_carry [dyn] : act * propose(D, K) * milding(D, K) -o act * doing(D, K).
+%% Shall I {D} the {K}?
+qui lemma_ask [dyn] : act * suggest(D, K) * applying(D, K) -o act * asks(D, K).
+%% (the deed is over)
+qui lemma_over [dyn] : act * doing(D, K) * done(D, K) * applying(D, K) -o act.
+%% (the answer is taken)
+qui lemma_refusal_over [dyn] : act * refusal(D, K) * applying(D, K) -o act.
+% L7: a round of the member's own. A deed done for a wish that is still open brought nothing for THAT wish: her
+% pursuit rules judge it as they judge a round of her agent loop (no_progress, stuck, spent)
 %% I did {D} the {K}, and the {Q} is still {L}.
-qui lemma_round [dyn] : act * tried(D, K) * $pursuing(wish, Q, fair) * $level_is(Q, here, L)
-    -o act * failed(D, K) * round(wish, Q, fair).
+qui lemma_round [dyn] : act * answered(Q, D, K) * $pursuing(wish, Q, fair) * $level_is(Q, here, L) * way_for(D, K, Q, L)
+    -o act * closed(D, K, Q, no_effect) * round(wish, Q, fair) * idle(Q).
+% L3: a wish still unexplained when her rules have nothing more to say
+%% Nothing I know explains the {Q} being {L}.
+qui lemma_blind [dyn] : act * unexplained(Q, L) * $pursuing(wish, Q, fair) -o act * blind(Q, L) * seeking(Q, L).
 % L8: no way is left. Her rules are the same and nothing new came in, so looking once more would find the same:
 % the stop is here, not after her patience has been counted down (her patience counts what the world answered)
-%% I find no other way for the {Q}: I stop here, and say what I know.
+%% I find no way for the {Q}: I stop here, and say what I know.
 qui lemma_no_way [dyn] : act * seeking(Q, L) * pursuing(wish, Q, fair) -o act * given_up(wish, Q, fair, stuck).
 %% Nothing I know explains the {Q}, and what I tried did not help: I stop here.
 qui lemma_no_way_blind [dyn] : act * go_on(wish, Q, fair) * pursuing(wish, Q, fair) -o act * given_up(wish, Q, fair, stuck).
-
-% L3: a wish still open when her rules have nothing more to say, and no cause known: what works against it is an
-% idea of hers like any other, and her agency says whose it is to do (own, own_lasting, own_barred)
-%% Nothing I know explains the {Q} being {L}: beginning a {K} works against it all the same.
-qui lemma_try_against [dyn] : act * unexplained(Q, L) * $pursuing(wish, Q, fair) * $level_is(Q, here, L) * against(K, Q, L) * applying(begin, K)
-    -o act * idea(begin, K).
