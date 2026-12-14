@@ -20,3 +20,8 @@ steps:
   - {say: "the usual again", ask: AGAIN, as: owner, slots: {}, answer: go, rule: "again[O=jazz]", ends: done, going: {}}
   - {say: "and stopped", ask: STOP, as: guest, slots: {}, answer: go, rule: "off[O=jazz]", ends: done, going: {}}
   - {say: "something: the taste chooses, and not the ontology", ask: SOMETHING, as: owner, slots: {}, answer: go, rule: "something[O=pop]", ends: done, going: {}}
+  - {say: "stopped once more", ask: STOP, as: owner, slots: {}, answer: go, rule: "off[O=pop]", ends: done, going: {}}
+  - {say: "the machine has no player (nina-home, 2026-12-09: a station was named and nothing played)", world: ["-idle", "+silent"]}
+  - {say: "so jazz is refused, and no station is named", ask: PLAY, as: owner, slots: {genre: jazz}, answer: go, rule: "play_mute[O=jazz]", ends: refused, going: {}}
+  - {say: "a player is there again", world: ["-silent", "+idle"]}
+  - {say: "jazz begins", ask: PLAY, as: owner, slots: {genre: jazz}, answer: go, rule: "play[O=jazz]", ends: done, going: {}}

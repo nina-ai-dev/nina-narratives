@@ -45,7 +45,10 @@ pred cmd_something : taste.       % "something" (idle), "something else" (active
 pred cmd_again : taste.           % "again", "the usual"
 pred cmd_off : taste.
 
-pred engage(offer) : taste.       % the host: start offering O (its item: the world's select)
+% why this offer: what the host is to start of it, so that no host reads a rule's name for it (adhoc-to-rules U1)
+type engaged_as {asked favoured another last_time to_begin of_mood}.
+pred engage(offer, engaged_as) : taste.   % the host: start offering O: the one asked for, the favourite, the other or the
+                                          % new one, the last at this time of day, the place's pick, the mood's pick
 pred release : taste.             % the host: stop
 pred learned(offer) : taste.      % the host: kept, evidence for the item
 pred forgot(offer) : taste.       % the host: skipped, evidence against it
@@ -54,19 +57,19 @@ pred no : taste.
 
 stage serve {
   %% Something you like now: {O}.
-  something [dyn] : cmd_something * idle * $favourite(O) -o active(O) * on * engage(O) * ok.
+  something [dyn] : cmd_something * idle * $favourite(O) -o active(O) * on * engage(O, favoured) * ok.
   %% I don't know your taste for this yet: {O}, what was on last at this time.
-  something_new [dyn] : cmd_something * idle * $untasted * $last_here(O) -o active(O) * on * engage(O) * ok.
+  something_new [dyn] : cmd_something * idle * $untasted * $last_here(O) -o active(O) * on * engage(O, last_time) * ok.
   %% I don't know your taste for this yet: {O}, to begin with.
-  something_first [dyn] : cmd_something * idle * $untasted * $first_here(O) -o active(O) * on * engage(O) * ok.
+  something_first [dyn] : cmd_something * idle * $untasted * $first_here(O) -o active(O) * on * engage(O, to_begin) * ok.
   %% Something else you like: {O}.
-  something_else [dyn] : cmd_something * on * $runner_up(O) -o changing * next_on(O) * engage(O) * ok.
+  something_else [dyn] : cmd_something * on * $runner_up(O) -o changing * next_on(O) * engage(O, another) * ok.
   %% Something new: {O}. Keep it if you like it, and I'll remember.
-  something_new_one [dyn] : cmd_something * on * $explore(O) -o changing * next_on(O) * engage(O) * ok.
+  something_new_one [dyn] : cmd_something * on * $explore(O) -o changing * next_on(O) * engage(O, another) * ok.
   %% {O} again, as last time at this hour.
-  again [dyn] : cmd_again * idle * $last_here(O) -o active(O) * on * engage(O) * ok.
+  again [dyn] : cmd_again * idle * $last_here(O) -o active(O) * on * engage(O, last_time) * ok.
   %% Nothing has played at this hour yet: {O}, to begin with.
-  again_first [dyn] : cmd_again * idle * $first_here(O) -o active(O) * on * engage(O) * ok.
+  again_first [dyn] : cmd_again * idle * $first_here(O) -o active(O) * on * engage(O, to_begin) * ok.
   %% It is already on.
   again_on [dyn] : cmd_again * $active(O) * $on -o no.
   %% I turn it off.
