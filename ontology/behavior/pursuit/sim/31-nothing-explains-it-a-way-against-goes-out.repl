@@ -1,0 +1,7 @@
+% nothing known explains the air being damp: what works against it is her idea, and it goes out for the wish; her stop
+% waits for the next step of the run (looked, step_wanted), so it is not said beside a way going out (before: on seeds 1
+% and 3 the stop came first, and propose(begin,dehumidifying) was left with no wish waiting on it)
+assert level_is(humidity,here,high)
+assert wish(humidity)
+run 60
+state

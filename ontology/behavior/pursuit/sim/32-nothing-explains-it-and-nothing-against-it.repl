@@ -1,0 +1,8 @@
+% nothing known explains the noise and nothing works against it: no way goes out, and at the next step of the run
+% (next_step, given by her host at once) her stop is said, as after a first look that found no way (trace 27)
+assert level_is(noise,here,high)
+assert wish(noise)
+run 60
+assert next_step
+run 60
+state

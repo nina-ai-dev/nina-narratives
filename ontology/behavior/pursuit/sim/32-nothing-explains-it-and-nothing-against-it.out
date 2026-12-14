@@ -1,0 +1,5 @@
+given_up(wish,noise,fair,stuck) 1
+level_is(noise,here,high) 1
+next_step 1
+step_wanted 1
+why(noise,high) 1

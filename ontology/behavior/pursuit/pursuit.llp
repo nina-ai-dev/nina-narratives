@@ -217,6 +217,10 @@ stage act {
   wish_looked_gone [dyn] : looked(Q, L) * $given_up(wish, Q, M, H) -o ().
   %% (a look that was not over goes with it)
   wish_looked_done [dyn] : looked(Q, L) * $satisfied(wish, Q, M) -o ().
+  %% (what I did not know about the {Q} goes with it)
+  wish_blind_gone [dyn] : blind(Q, L) * $given_up(wish, Q, M, H) -o ().
+  %% (what I did not know about the {Q} goes with it)
+  wish_blind_done [dyn] : blind(Q, L) * $satisfied(wish, Q, M) -o ().
   %% (the {K} is out already)
   way_out_already [dyn] : propose(D, K) * $doing(D, K) * applying(D, K) -o ().
   %% (the {K} is asked already)
@@ -286,7 +290,7 @@ qui stuck [dyn] : act * pursuing(A, Q, L) * round(A, Q, L) * budget(A, Q, L, B) 
 qui spent [dyn] : act * pursuing(A, Q, L) * round(A, Q, L) * budget(A, Q, L, zero) * patience(A, Q, L, P) -o act * given_up(A, Q, L, spent).
 % a wish still unexplained when her rules have nothing more to say
 %% Nothing I know explains the {Q} being {L}.
-qui way_blind [dyn] : act * unexplained(Q, L) * $pursuing(wish, Q, M) -o act * blind(Q, L) * seeking(Q, L).
+qui way_blind [dyn] : act * unexplained(Q, L) * $pursuing(wish, Q, M) -o act * blind(Q, L) * looked(Q, L) * step_wanted.
 %% Beginning a {K} works against the {Q}.
 qui way_against_offered [dyn] : act * against_way(D, K, Q) * applying(D, K) -o act * idea(D, K).
 % no way is left. Her rules are the same and nothing new came in, so looking once more would find the same: the stop
