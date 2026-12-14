@@ -1,0 +1,2 @@
+level_is(humidity,here,fair) 1
+reads_fair(humidity) 1

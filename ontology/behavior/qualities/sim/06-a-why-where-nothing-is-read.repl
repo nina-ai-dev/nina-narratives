@@ -1,0 +1,4 @@
+% "why is it so humid?" where nothing is read: asked at their word
+assert asked_why(humidity,high)
+run 40
+state

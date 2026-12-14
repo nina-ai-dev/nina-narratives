@@ -1,0 +1,5 @@
+% "why is it so humid?" where it reads fair: nothing to explain
+assert level_is(humidity,here,fair)
+assert asked_why(humidity,high)
+run 40
+state

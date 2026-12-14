@@ -1,0 +1,5 @@
+% "why is it so humid?" where it reads low: asked at the home's level
+assert level_is(humidity,here,low)
+assert asked_why(humidity,high)
+run 40
+state

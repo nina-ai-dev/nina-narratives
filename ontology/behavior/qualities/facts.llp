@@ -8,5 +8,6 @@ opposite(low, high).
 % humidity stays known.
 left_to_domain(humidity).
 amiss(temperature, high). amiss(temperature, low). amiss(freshness, low).
+trouble(low). trouble(high).
 carries(temperature, outside, here). carries(humidity, outside, here). carries(light, outside, here).
 carries(noise, outside, here). carries(noise, beside, here).

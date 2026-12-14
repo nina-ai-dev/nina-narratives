@@ -9,6 +9,7 @@ types (quality level sphere).
 bwd opposite(level, level).               % stated once
 bwd opp(level, level).
 bwd amiss(quality, level).                % a level that wants an explanation whoever is there
+bwd trouble(level).                       % a level that is not fair: a person's question of it is a question
 bwd carries(quality, sphere, sphere).     % the quality travels from the first sphere into the second
 bwd left_to_domain(quality).              % a domain of the home decides about it and advises: she raises no question,
                                           % and nothing of hers may mind it (the two flaws below and in influence)
@@ -30,6 +31,8 @@ pred why(quality, level) : qualities.                % a question about here, fo
 pred wanted(quality, sphere, level) : qualities.     % a goal: somebody wants it so there (brick, openhab: a setpoint).
                                                      % The world keeps the degree and who set it; the rules the level
 pred below(quality, level) : qualities.              % for one beat: it is fair here, and that level is wanted
+pred asked_why(quality, level) : qualities.          % an edge: a person asks why it is so here, at the level their words carry
+pred reads_fair(quality) : qualities.                % their why, where it reads fair here: nothing to explain
 
 stage act {
   %% {Q} is {L} here: why?
@@ -41,4 +44,15 @@ stage act {
   over [dyn] : became(Q, here, L) * $wanted(Q, here, fair) * opp(L, M) -o why(Q, L).
   %% {Q} is fair here, and {M} is wanted.
   under [dyn] : became(Q, here, fair) * $wanted(Q, here, M) * opp(M, L) -o below(Q, M).
+  % A person's why is asked at the level the home has (read, or said and standing), not at the one their words carry
+  % (localhost, 2026-12-11: "why is it so humid?" where it read fair asked why(humidity, high)). Step 0, M7
+  % (s-2d98c0b9): her host's own choice of the level is gone.
+  %% You ask why the {Q} is so: it is {L} here, and I look into why.
+  why_read [dyn] : asked_why(Q, M) * $level_is(Q, here, L) * trouble(L) -o why(Q, L).
+  %% You ask why the {Q} is so: it reads fair here, so there is nothing to explain.
+  why_fair [dyn] : asked_why(Q, M) * $level_is(Q, here, fair) -o reads_fair(Q).
 }
+
+% their why where nothing is read here (the edge no stage rule took): asked at their own level, when it is not fair
+%% You ask why the {Q} is {M}: nothing reads it here, so I look into why at your word.
+qui why_unread [dyn] : act * asked_why(Q, M) * trouble(M) -o act * why(Q, M).
