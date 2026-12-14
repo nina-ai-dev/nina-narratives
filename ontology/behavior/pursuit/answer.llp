@@ -17,3 +17,16 @@ stage act {
   %% You said no: I leave the {K}.
   way_declined [dyn] : asks(D, K) * declined(D, K) * applying(D, K) -o refusal(D, K).
 }
+
+% A wish while a person can be asked (person_chooses, the choice port's reading): the ways her remedies pool for its
+% cause are the wish's, taken before her offer unit sees them (stage remedies, before price_remedies), so no card of
+% their own is offered beside the wish; one of them goes out for it, and a lasting one is its ONE question (pursuit
+% wish_way). Here, not in pursuit.llp: person_chooses is her offer unit's (nina-controller, step3-check-answers.md,
+% point 5 (a)).
+stage remedies {
+  %% (the {K} is for the wish for the {Q}: it is not offered on its own)
+  wish_takes_way [dyn] : remedy_option(D, K) * $remedy_active(T, Q, L, C, S) * remedy_cause(T, Q, L, C, S) * way_for(D, K, Q, L)
+    * $pursuing(wish, Q, M) * $person_chooses -o wished(D, K, Q).
+  %% (a way closed for the {Q} is not taken again)
+  wished_not_again [dyn] : wished(D, K, Q) * $closed(D, K, Q, W) * way_of(D, K, Q) -o ().
+}

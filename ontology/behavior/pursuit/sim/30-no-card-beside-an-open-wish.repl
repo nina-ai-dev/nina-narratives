@@ -1,0 +1,8 @@
+% the same for a way that, before a wish took its ways, went to the card on one seed in three (seed 3: offered(pause,
+% washing,noise,high)): the washing is paused for the wish, and no card is offered beside it
+assert person_chooses
+assert level_is(noise,here,high)
+assert at(washing,here)
+assert wish(noise)
+run 60
+state

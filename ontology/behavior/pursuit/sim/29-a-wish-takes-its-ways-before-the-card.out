@@ -1,0 +1,12 @@
+because(cooking,humidity,high) 1
+budget(wish,humidity,fair,eight) 1
+cause(humidity,high,cooking,here) 1
+doing(begin,dehumidifying) 1
+level_is(humidity,here,high) 1
+level_is(humidity,outside,fair) 1
+patience(wish,humidity,fair,two) 1
+person_chooses 1
+pursuing(wish,humidity,fair) 1
+waits_on(humidity,begin,dehumidifying) 1
+want(ease,humidity,high,cooking,here) 1
+why(humidity,high) 1

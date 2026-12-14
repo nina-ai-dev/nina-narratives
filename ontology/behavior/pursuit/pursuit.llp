@@ -78,6 +78,7 @@ pred opening(quality) : pursuit.                     % a wish was taken up: it i
 pred unexplained(quality, level) : pursuit.          % the wish is open and no cause of the quality being so is known yet
 pred wayless(quality) : pursuit.                        % the wish has no way out for it
 pred waits_on(quality, deed, class) : pursuit.       % THE TIE: the wish waits on that deed
+pred wished(deed, class, quality) : pursuit.        % a way of the remedies taken by an open wish before it is offered
 pred untaken(quality, deed, class) : pursuit.       % the tie's deed is not out yet: it goes out (or is asked) once
 pred answered(quality, deed, class) : pursuit.       % the world has answered the deed, for that wish
 pred closed(deed, class, quality, closing) : pursuit. % that way is closed for that wish: not pooled again
@@ -220,6 +221,15 @@ stage act {
   way_out_already [dyn] : propose(D, K) * $doing(D, K) * applying(D, K) -o ().
   %% (the {K} is asked already)
   way_asked_already [dyn] : suggest(D, K) * $asks(D, K) * applying(D, K) -o ().
+  %% To {D} the {K} is for the {Q} you wished for.
+  wish_way [dyn] : wished(D, K, Q) * wayless(Q) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * tied(D, K, Q, L)
+    -o waits_on(Q, D, K) * untaken(Q, D, K) * idea(D, K) @w w_remedy(D, K).
+  %% (the other ways are passed over: one is out for the {Q})
+  wish_way_passed [dyn] : wished(D, K, Q) * $waits_on(Q, E, J) * way_of(D, K, Q) * way_of(E, J, Q) -o ().
+  %% (a way that was not taken goes with it)
+  wished_gone [dyn] : wished(D, K, Q) * $given_up(wish, Q, M, H) * way_of(D, K, Q) -o ().
+  %% (a way that was not taken goes with it)
+  wished_done [dyn] : wished(D, K, Q) * $satisfied(wish, Q, M) * way_of(D, K, Q) -o ().
   %% (a deed that did not go out goes with it)
   wish_untaken_gone [dyn] : untaken(Q, D, K) * $given_up(wish, Q, M, H) * way_of(D, K, Q) -o ().
   %% (a deed that did not go out goes with it)

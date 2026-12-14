@@ -1,0 +1,9 @@
+% a wish while a person can be asked (person_chooses: the choice port bound): the ways her remedies pool for its cause are
+% the wish's, not a card of their own (wish_takes_way): one goes out for it, the others are passed over, and nothing is offered
+assert person_chooses
+assert level_is(humidity,here,high)
+assert level_is(humidity,outside,fair)
+assert at(cooking,here)
+assert wish(humidity)
+run 60
+state
