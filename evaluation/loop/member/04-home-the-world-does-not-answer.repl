@@ -1,11 +1,13 @@
-% the same, and the airing changes nothing: the reading stays low
+% the same, and the airing changes nothing: the reading stays low. Her host says the deed is done; the member makes a
+% round of it, her pursuit rules judge it, her rules look again, the way that failed is dropped, and with no other way
+% her own stop is reached
 assert level_is(freshness,here,low)
-assert became(freshness,here,low)
 assert at(cooking,here)
 assert wish(freshness)
 run 40
-retract doing(begin,airing)
-assert at(airing,here)
-run 20
 state
-events
+assert at(airing,here)
+assert done(begin,airing)
+run 60
+log
+state

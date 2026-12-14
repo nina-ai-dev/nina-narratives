@@ -1,0 +1,21 @@
+% two ways: the air is damp, cooking is going on, and it is dry outside (airing draws from there; dehumidifying works
+% against it). The first way is done and the reading stays high: the member makes a round of it, her pursuit rules say
+% go on, her rules look again, the way that failed is dropped, and the other way goes out. Then the world answers.
+seed 1
+assert level_is(humidity,here,high)
+assert level_is(humidity,outside,fair)
+assert at(cooking,here)
+assert wish(humidity)
+run 40
+state
+assert at(airing,here)
+assert done(begin,airing)
+run 60
+state
+assert at(dehumidifying,here)
+assert done(begin,dehumidifying)
+retract level_is(humidity,here,high)
+assert level_is(humidity,here,fair)
+run 40
+log
+state
