@@ -1,0 +1,4 @@
+% 'rain is coming', said of no place: a phenomenon comes from outside
+assert ahead_unsaid(rain)
+run 40
+state

@@ -45,6 +45,8 @@ type way {oppose draw ease shut_out}.
 pred at(class, sphere) : influence.                  % a reading: such an occurrence goes on in that sphere
 pred joined(class, class, sphere) : influence.       % an edge: a C here and a D in that sphere now go on together
 pred ahead(class, sphere) : influence.               % an edge: a D is newly planned or foretold in that sphere
+pred ahead_unsaid(class) : influence.               % an edge: a D is planned or foretold, and nobody said where
+pred placed(class, sphere) : influence.              % where such a D is taken to be (her host keeps it so)
 pred cause(quality, level, class, sphere) : influence.     % an explanation: the occurrence, and where it goes on
 pred carried(quality, level, sphere) : influence.          % an explanation: it is so in that sphere, and travels in
 pred want(way, quality, level, class, sphere) : influence. % inside a beat: one way of helping, still to be tried
@@ -83,6 +85,10 @@ stage act {
     -o cause(Q, L, D, S) * want(oppose, Q, L, D, S) * want(shut_out, Q, L, D, S) * want(ease, Q, L, D, S).
 
   % ── what is coming ──
+  % said of no place: a phenomenon (the weather, a hazard, a delivery) comes from outside; anything else is here
+  % (placed_here, below: the edge left when this stage is quiet). Step 0, M8 (s-2d98c0b9): her host's own default
+  %% A {D} comes from outside.
+  placed_outside [dyn] : ahead_unsaid(D) * above(D, phenomenon) -o ahead(D, outside) * placed(D, outside).
   %% A {D} is coming, and it will be bad for the {C}.
   foresee [dyn] : ahead(D, here) * $at(C, here) * minding(C, Q, L) * pushing(D, Q, L) -o foreseen(C, D, Q, L).
   %% A {D} is coming {S}, and it will be bad for the {C} here.
@@ -105,3 +111,7 @@ stage act {
   %% {D} a {K} would be bad for the {R} this part of the day is for.
   object_usual [dyn] : weigh(D, K) * $part(P) * expects(P, R) * objection(D, K, R, Q, L) -o doubt(D, K) * because(K, Q, L).
 }
+
+% what is coming, said of no place, and no phenomenon: here (the edge no stage rule took)
+%% A {D} is coming here.
+qui placed_here [dyn] : act * ahead_unsaid(D) -o act * ahead(D, here) * placed(D, here).

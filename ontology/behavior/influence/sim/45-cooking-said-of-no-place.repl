@@ -1,0 +1,4 @@
+% 'we are about to cook', said of no place: no phenomenon, so here
+assert ahead_unsaid(cooking)
+run 40
+state
