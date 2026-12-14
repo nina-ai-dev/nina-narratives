@@ -77,6 +77,7 @@ pred opening(quality) : pursuit.                     % a wish was taken up: it i
 pred unexplained(quality, level) : pursuit.          % the wish is open and no cause of the quality being so is known yet
 pred wayless(quality) : pursuit.                        % the wish has no way out for it
 pred waits_on(quality, deed, class) : pursuit.       % THE TIE: the wish waits on that deed
+pred untaken(quality, deed, class) : pursuit.       % the tie's deed is not out yet: it goes out (or is asked) once
 pred answered(quality, deed, class) : pursuit.       % the world has answered the deed, for that wish
 pred closed(deed, class, quality, closing) : pursuit. % that way is closed for that wish: not pooled again
 pred relook(quality) : pursuit.                      % go on, with no way out: her rules are to look again
@@ -156,12 +157,12 @@ stage act {
   % remedy unit's own: what the deed is against, eases or shuts out; and for a deed that draws from elsewhere, that
   % it is read to be different there (by_drawing), not only that it could be.
   %% To {D} the {K} is for the {Q}.
-  way_wait [dyn] : wayless(Q) * $propose(D, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * tied(D, K, Q, L) -o waits_on(Q, D, K).
+  way_wait [dyn] : wayless(Q) * $propose(D, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * tied(D, K, Q, L) -o waits_on(Q, D, K) * untaken(Q, D, K).
   %% To begin the {K} is for the {Q}: it draws from {S}, where it is {N}.
   way_wait_drawn [dyn] : wayless(Q) * $propose(begin, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * draws(K, S) * carries(Q, S, here)
-      * $level_is(Q, S, N) * L <> N * applying(begin, K) -o waits_on(Q, begin, K).
+      * $level_is(Q, S, N) * L <> N * applying(begin, K) -o waits_on(Q, begin, K) * untaken(Q, begin, K).
   %% To {D} the {K} is for the {Q}, if they say yes.
-  way_wait_asked [dyn] : wayless(Q) * $suggest(D, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * tied(D, K, Q, L) -o waits_on(Q, D, K).
+  way_wait_asked [dyn] : wayless(Q) * $suggest(D, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * tied(D, K, Q, L) -o waits_on(Q, D, K) * untaken(Q, D, K).
   %% (a way is out for the {Q})
   way_found [dyn] : seeking(Q, L) * $waits_on(Q, D, K) * way_for(D, K, Q, L) -o ().
   %% (one deed, though more than one reason points to it)
@@ -214,6 +215,14 @@ stage act {
   wish_looked_gone [dyn] : looked(Q, L) * $given_up(wish, Q, M, H) -o ().
   %% (a look that was not over goes with it)
   wish_looked_done [dyn] : looked(Q, L) * $satisfied(wish, Q, M) -o ().
+  %% (the {K} is out already)
+  way_out_already [dyn] : propose(D, K) * $doing(D, K) * applying(D, K) -o ().
+  %% (the {K} is asked already)
+  way_asked_already [dyn] : suggest(D, K) * $asks(D, K) * applying(D, K) -o ().
+  %% (a deed that did not go out goes with it)
+  wish_untaken_gone [dyn] : untaken(Q, D, K) * $given_up(wish, Q, M, H) * way_of(D, K, Q) -o ().
+  %% (a deed that did not go out goes with it)
+  wish_untaken_done [dyn] : untaken(Q, D, K) * $satisfied(wish, Q, M) * way_of(D, K, Q) -o ().
   %% (I have stopped on the {Q})
   wish_rests_stopped [dyn] : wayless(Q) * $given_up(wish, Q, M, H) -o ().
   %% (the {Q} was as they wanted when I looked)
@@ -240,9 +249,9 @@ qui relative_unread [dyn] : act * toward(Q, B) * lacks(B, M) -o act * felt(Q, M)
 % is done: nothing stops at "I would". A lasting one is hers only by a yes: her agency turns it into a suggestion at
 % quiescence, consent_default, and way_carry leaves it.)
 %% I {D} the {K}.
-qui way_carry [dyn] : act * propose(D, K) * milding(D, K) * $waits_on(Q, D, K) * way_of(D, K, Q) -o act * doing(D, K).
+qui way_carry [dyn] : act * propose(D, K) * milding(D, K) * untaken(Q, D, K) * way_of(D, K, Q) -o act * doing(D, K).
 %% Shall I {D} the {K}?
-qui way_ask [dyn] : act * suggest(D, K) * $waits_on(Q, D, K) * way_of(D, K, Q) -o act * asks(D, K).
+qui way_ask [dyn] : act * suggest(D, K) * untaken(Q, D, K) * way_of(D, K, Q) -o act * asks(D, K).
 %% (the deed is over)
 qui way_over [dyn] : act * doing(D, K) * done(D, K) * applying(D, K) -o act.
 %% (the answer is taken)

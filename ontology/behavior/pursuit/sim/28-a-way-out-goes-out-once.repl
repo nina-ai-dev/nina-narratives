@@ -1,0 +1,8 @@
+% a way is out and the reading is told again (her host tells the readings with every question): her rules pool again and propose the same deed; it goes out once, not twice (the tie is taken once)
+assert level_is(freshness,here,low)
+assert at(cooking,here)
+assert wish(freshness)
+run 60
+assert at(cooking,here)
+run 60
+state
