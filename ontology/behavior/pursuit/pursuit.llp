@@ -83,6 +83,7 @@ pred relook(quality) : pursuit.                      % go on, with no way out: h
 pred retrying(quality, level) : pursuit.             % her rules look again
 pred seeking(quality, level) : pursuit.              % a look is over and no way is out yet
 pred blind(quality, level) : pursuit.                % no cause is known: what works against the level is looked for
+pred against_way(deed, class, quality) : pursuit.    % a way against the level, for that wish, not yet offered
 pred doing(deed, class) : pursuit.                   % out: a deed of hers
 pred asks(deed, class) : pursuit.                    % out: a deed that is a person's to decide, asked of them
 pred done(deed, class) : pursuit.                    % an edge: the deed was carried out and has had its time
@@ -173,15 +174,17 @@ stage act {
   % may have ground to 13,446 instances; sitl/ground.py)
   %% I go on with the {Q}: it has no way out.
   way_relook [dyn] : go_on(wish, Q, M) * $wayless(Q) -o relook(Q).
-  %% I look again at what can be done about the {C}.
-  way_again [dyn] : relook(Q) * $level_is(Q, here, L) * cause(Q, L, C, S) * because(C, Q, L) -o at(C, S) * retrying(Q, L).
+  %% I look again at the {Q}: why is it {L}?
+  way_again [dyn] : relook(Q) * $level_is(Q, here, L) -o why(Q, L) * unexplained(Q, L) * retrying(Q, L).
   %% (her rules have looked again)
   way_sought [dyn] : retrying(Q, L) * $cause(Q, L, C, S) * $because(C, Q, L) -o seeking(Q, L).
   %% (I go on: the {K} is out for the {Q})
   way_out_still [dyn] : go_on(wish, Q, M) * $waits_on(Q, D, K) * way_of(D, K, Q) -o ().
   % no cause is known: what works against the level is an idea of hers like any other, and her agency says whose
   %% Beginning a {K} works against the {Q} being {L}, whatever makes it so.
-  way_against [dyn] : blind(Q, L) * $level_is(Q, here, L) * against(K, Q, L) * applying(begin, K) -o idea(begin, K).
+  way_against [dyn] : blind(Q, L) * $level_is(Q, here, L) * against(K, Q, L) * applying(begin, K) -o against_way(begin, K, Q).
+  %% (not the {K} again for the {Q})
+  way_against_closed [dyn] : against_way(D, K, Q) * $closed(D, K, Q, W) * way_of(D, K, Q) -o ().
   % a wish that is over waits on nothing
   %% (the {Q} is as they wanted: it waits on nothing)
   wish_waits_no_longer [dyn] : waits_on(Q, D, K) * $satisfied(wish, Q, M) * way_of(D, K, Q) -o ().
@@ -189,6 +192,14 @@ stage act {
   wish_waits_no_more [dyn] : waits_on(Q, D, K) * $given_up(wish, Q, M, H) * way_of(D, K, Q) -o ().
   %% (the {Q} is as they wanted)
   wish_rests [dyn] : wayless(Q) * $satisfied(wish, Q, M) -o ().
+  %% (what was closed for the {Q} goes with it)
+  wish_closed_gone [dyn] : closed(D, K, Q, W) * $satisfied(wish, Q, M) * way_of(D, K, Q) -o ().
+  %% (what was closed for the {Q} goes with it)
+  wish_closed_gone_stopped [dyn] : closed(D, K, Q, W) * $given_up(wish, Q, M, H) * way_of(D, K, Q) -o ().
+  %% (a look that was not over goes with it)
+  wish_retry_gone [dyn] : retrying(Q, L) * $given_up(wish, Q, M, H) -o ().
+  %% (a look that was not over goes with it)
+  wish_retry_done [dyn] : retrying(Q, L) * $satisfied(wish, Q, M) -o ().
   %% (I have stopped on the {Q})
   wish_rests_stopped [dyn] : wayless(Q) * $given_up(wish, Q, M, H) -o ().
   %% (the {Q} was as they wanted when I looked)
@@ -242,6 +253,8 @@ qui spent [dyn] : act * pursuing(A, Q, L) * round(A, Q, L) * budget(A, Q, L, zer
 % a wish still unexplained when her rules have nothing more to say
 %% Nothing I know explains the {Q} being {L}.
 qui way_blind [dyn] : act * unexplained(Q, L) * $pursuing(wish, Q, M) -o act * blind(Q, L) * seeking(Q, L).
+%% Beginning a {K} works against the {Q}.
+qui way_against_offered [dyn] : act * against_way(D, K, Q) * applying(D, K) -o act * idea(D, K).
 % no way is left. Her rules are the same and nothing new came in, so looking once more would find the same: the stop
 % is here, not after her patience has been counted down (her patience counts what the world answered)
 %% I find no way for the {Q}: I stop here, and say what I know.
