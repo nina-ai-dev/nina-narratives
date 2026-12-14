@@ -1,0 +1,19 @@
+% ontology/behavior/pursuit/answer: a person's answer to a deed a wish waits on and that is theirs to decide (asks).
+% Beside the pursuit unit as offer.llp is beside remedy: its yes is the reading her offer unit and the runtime's
+% choice port share (chosen(D, K, Q, L): metis-runtime pkg/metishome CHOICE.md; a card's option gives it), its no
+% is declined(D, K). A yes sends the deed out; a no is a refusal, and each wish that waited on the deed has that way
+% closed and looks for another (pursuit way_refused): nothing is counted, a person answered and the world was not
+% tried.
+% needs: classes qualities evidence activity influence remedy agency pursuit (and remedy/offer.llp)
+catalog onto_pursuit_answer 1.
+types (quality level class deed).
+
+namespace pursuit_answer produce (dyn).
+pred declined(deed, class) : pursuit_answer.         % an edge: a person's no (the choice port's reading)
+
+stage act {
+  %% You said yes: I {D} the {K}.
+  way_agreed [dyn] : asks(D, K) * chosen(D, K, Q, L) * way_for(D, K, Q, L) -o doing(D, K).
+  %% You said no: I leave the {K}.
+  way_declined [dyn] : asks(D, K) * declined(D, K) * applying(D, K) -o refusal(D, K).
+}

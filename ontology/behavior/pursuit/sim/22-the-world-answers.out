@@ -1,0 +1,8 @@
+at(airing,here) 1
+because(cooking,freshness,low) 1
+cause(freshness,low,cooking,here) 1
+level_is(freshness,here,fair) 1
+satisfied(wish,freshness,fair) 1
+want(draw,freshness,low,cooking,here) 1
+want(ease,freshness,low,cooking,here) 1
+why(freshness,low) 1

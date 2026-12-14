@@ -12,4 +12,5 @@ include "behavior/agency/agency.llp".         include "behavior/agency/facts.llp
 include "behavior/meaning/meaning.llp".       include "behavior/meaning/facts.llp".
 include "policy/security/security.llp".     include "policy/security/facts.llp".   % her trust model: privacy, the one confirmation protocol (SECURITY.md)
 include "behavior/pursuit/pursuit.llp".       include "behavior/pursuit/facts.llp".    % the recursion of her loop: base case, budget, progress (LOOP.md)
+include "behavior/pursuit/answer.llp".        % ... and a person's yes or no to a deed a wish waits on
 include "behavior/attention/attention.llp".   include "behavior/attention/facts.llp".  % what is before them, and what a bare "it" means (nina-live docs/design/card-gestures.md)

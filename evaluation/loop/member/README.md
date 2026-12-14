@@ -14,8 +14,7 @@ state. What do her rules do when they are run that way, and what is missing for 
 | `member.llp` | her composed ontology, the plan unit's effect rules as the imagined world (as `behavior/plan/sandbox.llp`), the lemmas |
 | `member-home.llp` | the same with nothing imagined: a deed goes out, the script plays her host and the world |
 | `member-ask.llp`, `member-ask-home.llp` | the two with `fixture-lasting.llp` |
-| `pursuit/pursuit.llp` | HER PURSUIT UNIT NORMALISED: rewritten for a member that keeps its state, the experiment's lemmas folded in (until 2be8c52 they were `lemmas.llp`, a layer over her unit unchanged) |
-| `pursuit/ontology.llp` | her ontology composed as `ontology/ontology.llp` composes it, with that unit in the place of hers; its tables are hers |
+| (her ontology) | THE UNIT IS HER ONTOLOGY'S NOW: `ontology/behavior/pursuit/pursuit.llp` and `answer.llp` (plan step 2 of subject rules-run-on, 2026-12-14). It was written here first (`lemmas.llp` until 2be8c52, then `pursuit/pursuit.llp` until 1d48a2b); the members here include her ontology as it is |
 | `imagine.llp` | the world imagined: a deed is carried through by the plan unit's effects, then counts as done |
 | `imagine-person.llp` | the person imagined: their answer as a choice point (two clauses) |
 | `fixture-lasting.llp` | ONE FACT THAT IS NOT HER KNOWLEDGE: a lasting way, so that a wish reaches a person's yes |
@@ -30,6 +29,11 @@ The metis shell is metispy's (`ontology/pysim.py` says where it is looked for). 
 `03`, `04`, `05`, `08`, `11` on `member-home.llp`; `06`, `07`, `10` on `member-ask-home.llp`; `09` on `member-ask.llp`.
 
 ## The normalised unit
+
+**Now in her ontology** (`ontology/behavior/pursuit/`, with its own traces 21-25 and the generated cases): this
+section describes it; three names differ there (`wayless` for `idle`, `pursuit_over` for `ended`, and a person's yes
+and no are `answer.llp`), and a deed goes out only when a wish waits on it, so a host that keeps nothing can ask
+the same unit as before.
 
 The maintainer, 2026-12-14: "normalize the pursuit with the lemmas". `pursuit/pursuit.llp` is one unit for the whole
 recursion. No quality, class or deed is named in it: every rule is over her own tables.

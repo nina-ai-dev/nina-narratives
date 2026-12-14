@@ -5,7 +5,7 @@
 catalog loop_member 1.
 layers (dyn).
 stages (act remedies price_remedies).
-include "pursuit/ontology.llp".
+include "../../../ontology/ontology.llp".
 include "../../../ontology/behavior/plan/plan.llp".
 include "imagine.llp".
 

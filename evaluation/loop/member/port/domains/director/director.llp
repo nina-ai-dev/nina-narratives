@@ -7,6 +7,6 @@ stages (act remedies price_remedies).
 include "../capacity.llp".
 bwd specialist(domain).
 specialist(observer).
-include "../../../pursuit/ontology.llp".
+include "../../../../../../ontology/ontology.llp".
 include "../../../fixture-lasting.llp".
 include "../../../imagine-person.llp".

@@ -1,0 +1,11 @@
+% the deed is out and the world silent; a round of her model's that learned something is progress, counted in place: one budget and one patience token, never told again
+assert level_is(freshness,here,low)
+assert at(cooking,here)
+assert wish(freshness)
+run 60
+assert round(wish,freshness,fair)
+assert gained(wish,freshness,fair,learned)
+run 40
+assert round(wish,freshness,fair)
+run 40
+state

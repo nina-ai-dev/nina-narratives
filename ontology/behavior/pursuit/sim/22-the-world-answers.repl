@@ -1,0 +1,11 @@
+% ... her host says the deed is done and the reading is fair: the base case, and the pursuit's budget and patience go with it
+assert level_is(freshness,here,low)
+assert at(cooking,here)
+assert wish(freshness)
+run 60
+retract level_is(freshness,here,low)
+assert level_is(freshness,here,fair)
+assert at(airing,here)
+assert done(begin,airing)
+run 60
+state

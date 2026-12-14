@@ -1,0 +1,9 @@
+% ... the deed is done and the reading stays low: the member's own round, judged as any round; the way is closed for that wish, her rules look again, no other way is pooled: her own stop, said at once
+assert level_is(freshness,here,low)
+assert at(cooking,here)
+assert wish(freshness)
+run 60
+assert at(airing,here)
+assert done(begin,airing)
+run 80
+state

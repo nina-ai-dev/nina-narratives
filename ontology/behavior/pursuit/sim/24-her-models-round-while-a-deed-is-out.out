@@ -1,0 +1,11 @@
+because(cooking,freshness,low) 1
+budget(wish,freshness,fair,six) 1
+cause(freshness,low,cooking,here) 1
+doing(begin,airing) 1
+level_is(freshness,here,low) 1
+patience(wish,freshness,fair,one) 1
+pursuing(wish,freshness,fair) 1
+waits_on(freshness,begin,airing) 1
+want(draw,freshness,low,cooking,here) 1
+want(ease,freshness,low,cooking,here) 1
+why(freshness,low) 1

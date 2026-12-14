@@ -218,8 +218,8 @@ thing a person says, a level read anew. So:
 
 | Rule | When | Concludes | Trace |
 |---|---|---|---|
-| `take_up` | `pursue(A,Q,L)` | `pursuing`, `budget_now`, `patience_now` | 01 |
-| `reached` | a wish, and `level_is(Q,here,L)` | `satisfied` | 02, 03 |
+| `take_up` | `pursue(A,Q,L)` | `pursuing`, `budget`, `patience` | 01 |
+| `reached` | a wish, and `level_is(Q,here,L)` | `satisfied`; its budget and patience go with it (`settle`) | 02, 03 |
 | `explained`, `explained_far` | a question, and a `cause` or `carried` in the same beat | `satisfied` | 08 |
 | `raise_question` | `raise(P,M,Q,L)` with the wish just taken up | a question of its own (three), the wish three less, `serves` | 10 |
 | `asked_a_person` | a round with `gained(.., asked)` | `awaits`: nothing counted | 09 |
@@ -227,6 +227,18 @@ thing a person says, a level read anew. So:
 | `no_progress` | a round with nothing gained | `go_on`, budget and patience one less | 05 |
 | `stuck` | a round with nothing gained, patience zero | `given_up(.., stuck)` | 06 |
 | `spent` | a round, budget zero | `given_up(.., spent)` | 07 |
+| `wish_right`, `wish_look` | `wish(Q)`: the member is to find the ways | the wish taken up, `why` asked by itself | 21 |
+| `way_wait` (the tie), `way_carry`, `way_ask` | an idea her agency made an act, for an open wish with no way out | `waits_on(Q,D,K)`; a mild deed `doing`, a lasting one `asks` | 21 |
+| `way_back`, `world_round` | `done(D,K)` and the wish still open | the member's own round, judged as any; the way `closed` for that wish | 23 |
+| `way_again`, `no_way` | go on with no way out | her remedy rules look again; none left: `given_up(.., stuck)` at once | 23 |
+| `way_agreed`, `way_declined`, `way_refused` | `chosen(D,K,Q,L)`, `declined(D,K)` | the deed goes out; or that way is closed, nothing counted | (experiment: evaluation/loop/member) |
+
+**The unit is normalised (2026-12-14, subject rules-run-on).** The budget and the patience are one token each,
+counted in place: a verdict takes the token and gives it back changed (`budget_now`, `patience_now` are gone, and
+`raise_question` is one rule). A round has two sources: her model's (`round`, `gained`) and the member's own (the
+world answered a deed that was out for a wish). A wish given as `wish(Q)` generates, ties, asks and closes its
+ways in her rules; given as `pursue(wish, ..)` it is carried by her model as before. The second form is for a
+director that keeps its state between beats (plan steps 1 and 3); until then:
 
 **State is the semantic world's.** Her director keeps nothing between beats. The pursuit is statements about the
 place by "her rules" (`pursuit_<aim>_<quality>`, `budget_…`, `patience_…`, `awaits_…`, `asker_…`,

@@ -1,17 +1,32 @@
-% ontology/behavior/pursuit: the recursion of her loop (LOOP.md), with its base case, its budget and its progress rule.
-% A person's wish or a question is taken up and pursued round after round: her model chooses how (what to read, what
-% to try, what to ask), her rules say after each round whether it goes on. The base case is the first input
-% satisfied, and it is read, not judged: the level wanted is the level here; a cause is known. Short of it there are
-% two stops: the budget is spent (every round costs one), or patience is (every round that brought nothing costs
-% one, and a round that brought something gives it back).
-% Her director keeps nothing from beat to beat, so a pursuit's state is the semantic world's: each round the host
-% gives what stands as readings (pursuing, budget, patience) and what the round brought (gained), and keeps what her
-% rules conclude (budget_now, patience_now; satisfied or given_up end it). One round, one verdict: the round is a
-% linear token, and only one rule can take it.
-% A round is one step of her agent loop (her task's model looked, tried or asked), or one thing a person said that
-% bears on it: the only places new input comes from. Her rules alone reach their end at once and learn nothing.
-% needs: classes qualities activity influence agency
-catalog onto_pursuit 1.
+% ontology/behavior/pursuit: the recursion of her loop (LOOP.md), with its base case, its budget and its progress rule,
+% NORMALISED (2026-12-14, subject rules-run-on, plan step 2): one unit for a member that keeps its state, which a
+% host that keeps nothing can still ask as before.
+% A person's wish or a question is taken up and pursued round after round; her rules say after each round whether it
+% goes on. The base case is the first input satisfied, and it is read, not judged: the level wanted is the level
+% here; a cause is known. Short of it there are two stops: the budget is spent (every round costs one), or patience
+% is (every round that brought nothing costs one, and a round that brought something gives it back).
+%
+% THE STATE IS THE MEMBER'S. A pursuit has one budget and one patience token, counted in place: a verdict takes the
+% token and gives it back changed, and a pursuit that is over takes them with it (ended, settle).
+%   - A host whose director keeps nothing from beat to beat (her host until plan step 3) gives pursuing, budget and
+%     patience again as readings each beat and keeps what comes back (the same atoms, changed): the contract of
+%     before, with one name where there were two (budget_now, patience_now are gone, and with them the second copy
+%     of raise_question for "a later beat").
+%   - A host whose director keeps them gives only what is new.
+% A ROUND HAS TWO SOURCES: her model's (round and gained from her host: a step of her agent loop, or a thing a person
+% said that bears on it), and the member's own (world_round: the world answered a deed that was out for a wish, and
+% the wish is still open). The same verdicts judge both.
+% A WISH GENERATES ITS WAYS ITSELF when it comes as wish(Q) (a member that keeps its state; a host that keeps nothing
+% gives pursue(wish, ..) and her model chooses the ways, as before: nothing below "a wish's ways" fires for it).
+% Her remedy rules pool the ways, her agency says whose each is, a mild one goes out, a lasting one is asked, the
+% wish waits on it (the tie), a way that brought nothing or was refused is closed for that wish, and with no way
+% left the stop is said at once. No quality, class or deed is named: every rule is over her own tables.
+%
+% In (edges her host or a person gives): pursue(A, Q, L); wish(Q); round, gained; raise; toward; supposed;
+%   done(D, K) (a deed was carried out and has had its time); a person's yes and no (answer.llp).
+% Out (her host's to act on or say): satisfied; given_up; go_on; awaits; felt; beyond; doing(D, K); asks(D, K).
+% needs: classes qualities activity influence remedy agency
+catalog onto_pursuit 2.
 types (quality level sphere class deed aim left gain halt bent).
 bwd after(left, left).          % one less
 bwd grants(aim, left).          % the budget such a pursuit starts with
@@ -19,54 +34,87 @@ bwd bears(aim, left).           % the patience it starts with, and gets back wit
 bwd counts(gain).               % a gain that is progress
 bwd lacks(bent, level).         % what wanting it that way says of how it is for them now
 bwd past(bent, level).          % the level at which that way is beyond where she brings it
+type closing {no_effect refused}.
+bwd way_for(deed, class, quality, level).     % the deed is a way for the quality being so, by her own tables
+% (what her offer unit calls offerable, and what works against the level whatever makes it so; stated from her remedy
+% unit's tables, so that this unit needs no more than remedy)
+way_for(begin, K, Q, L) :- against(K, Q, L), applying(begin, K).
+way_for(begin, K, Q, L) :- remedy_cause(named, Q, L, C, here), draws(K, S), carries(Q, S, here), applying(begin, K).
+way_for(E, C, Q, L) :- remedy_cause(named, Q, L, C, S), easing(E, C, Q), applying(E, C).
+way_for(E, K, Q, L) :- remedy_cause(T, Q, L, C, S), shields(E, K, Q, R), applying(E, K).
+bwd tied(deed, class, quality, level).        % the tie's own test: a way by what the deed is (against it; easing what pushes it; shutting it out)
+tied(begin, K, Q, L) :- against(K, Q, L), applying(begin, K).
+tied(E, C, Q, L) :- remedy_cause(named, Q, L, C, S), easing(E, C, Q), applying(E, C).
+tied(E, K, Q, L) :- remedy_cause(T, Q, L, C, S), shields(E, K, Q, S), applying(E, K).
+bwd way_of(deed, class, quality).             % ... at some level (every rule is grounded over the ways only)
+way_of(D, K, Q) :- way_for(D, K, Q, L).
 
 namespace pursuit produce (dyn).
 pred pursue(aim, quality, level) : pursuit.          % an edge: the first input (a wish said, a question asked)
-pred pursuing(aim, quality, level) : pursuit.        % a reading: it is open (and a conclusion, when it is taken up)
-pred budget(aim, quality, level, left) : pursuit.    % a reading: the rounds it has left before this one
-pred patience(aim, quality, level, left) : pursuit.  % a reading: the rounds it may still go without anything new
-pred round(aim, quality, level) : pursuit.           % an edge: one round of her loop for it is over
-pred gained(aim, quality, level, gain) : pursuit.    % an edge: what that round brought (none: nothing)
+pred wish(quality) : pursuit.                        % an edge: a person wants the quality right here, and the member is to find the ways
+pred pursuing(aim, quality, level) : pursuit.        % it is open
+pred budget(aim, quality, level, left) : pursuit.    % the rounds it has left: one token, counted in place
+pred patience(aim, quality, level, left) : pursuit.  % the rounds it may still go without anything new: one token
+pred round(aim, quality, level) : pursuit.           % one round for it is over (her model's: an edge; the member's own: world_round)
+pred gained(aim, quality, level, gain) : pursuit.    % an edge: what her model's round brought
 pred raise(quality, level, quality, level) : pursuit. % an edge: why the first quality is at that level must be known for the wish (the last two)
 pred brought(aim, quality, level) : pursuit.         % the round, seen to have brought something
 pred satisfied(aim, quality, level) : pursuit.       % the base case: it is so
 pred go_on(aim, quality, level) : pursuit.           % another round
-pred budget_now(aim, quality, level, left) : pursuit.    % what is left after this round (the host keeps it)
-pred patience_now(aim, quality, level, left) : pursuit.  % ... and of its patience
-pred given_up(aim, quality, level, halt) : pursuit.    % she stops, and says what she knows
-pred awaits(aim, quality, level) : pursuit.               % a person was asked: nothing is counted until they answer
-pred toward(quality, bent) : pursuit.                    % an edge: a person wants it more or less, or says it is enough
-pred felt(quality, level) : pursuit.                     % it is so for that person, whatever is read: the world says again what is fair
-pred beyond(quality, level) : pursuit.                   % it reads so already: that way is beyond where she brings it
-pred supposed(class, quality, level) : pursuit.          % a reading: her model's judgement that it drives the quality there; no rule of hers, kept in the world with its source and its end
-pred judged(quality, level, class) : pursuit.            % the grade of an explanation: her model's judgement, no rule's
-pred guess(quality, level) : pursuit.                    % a cause of it rests on her model's judgement only, this beat
-pred guessed(deed, class) : pursuit.                     % an idea that would last, held back: it rests on a judgement only
-pred serves(quality, level, quality, level) : pursuit.   % the question (the first two) is pursued for the wish (the last two)
+pred given_up(aim, quality, level, halt) : pursuit.  % she stops, and says what she knows
+pred pursuit_over(aim, quality, level) : pursuit.            % it is over: its budget and patience go with it
+pred awaits(aim, quality, level) : pursuit.          % a person was asked: nothing is counted until they answer
+pred toward(quality, bent) : pursuit.                % an edge: a person wants it more or less, or says it is enough
+pred felt(quality, level) : pursuit.                 % it is so for that person, whatever is read
+pred beyond(quality, level) : pursuit.               % it reads so already: that way is beyond where she brings it
+pred supposed(class, quality, level) : pursuit.      % a reading: her model's judgement that it drives the quality there
+pred judged(quality, level, class) : pursuit.        % the grade of an explanation: her model's judgement, no rule's
+pred guess(quality, level) : pursuit.                % a cause of it rests on her model's judgement only
+pred guessed(deed, class) : pursuit.                 % an idea that would last, held back: it rests on a judgement only
+pred serves(quality, level, quality, level) : pursuit. % the question (the first two) is pursued for the wish (the last two)
+% a wish and its ways
+pred opening(quality) : pursuit.                     % a wish was taken up: it is to look at how the quality is
+pred unexplained(quality, level) : pursuit.          % the wish is open and no cause of the quality being so is known yet
+pred wayless(quality) : pursuit.                        % the wish has no way out for it
+pred waits_on(quality, deed, class) : pursuit.       % THE TIE: the wish waits on that deed
+pred answered(quality, deed, class) : pursuit.       % the world has answered the deed, for that wish
+pred closed(deed, class, quality, closing) : pursuit. % that way is closed for that wish: not pooled again
+pred relook(quality) : pursuit.                      % go on, with no way out: her rules are to look again
+pred retrying(quality, level) : pursuit.             % her rules look again
+pred seeking(quality, level) : pursuit.              % a look is over and no way is out yet
+pred blind(quality, level) : pursuit.                % no cause is known: what works against the level is looked for
+pred doing(deed, class) : pursuit.                   % out: a deed of hers
+pred asks(deed, class) : pursuit.                    % out: a deed that is a person's to decide, asked of them
+pred done(deed, class) : pursuit.                    % an edge: the deed was carried out and has had its time
+pred refusal(deed, class) : pursuit.                 % their no, for each wish that waited on the deed
 
 stage act {
+  % ── taking up ──
   %% I take it up.
   take_up [dyn] : pursue(A, Q, L) * grants(A, B) * bears(A, P)
-      -o pursuing(A, Q, L) * budget_now(A, Q, L, B) * patience_now(A, Q, L, P).
+      -o pursuing(A, Q, L) * budget(A, Q, L, B) * patience(A, Q, L, P).
+  %% You want the {Q} right here: I see to it myself.
+  wish_right [dyn] : wish(Q) -o pursue(wish, Q, fair) * opening(Q).
+  % a wish asks why by itself (her rules raise the question only for a level that is amiss whoever is there), and
+  % is marked as not yet explained: "no cause known" is the mark still there when her rules have nothing more to say
+  %% The {Q} is {L} now. Why is it so?
+  wish_look [dyn] : opening(Q) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * L <> M -o unexplained(Q, L) * why(Q, L) * wayless(Q).
+  %% I know what makes the {Q} {L}: a {C}.
+  wish_explained [dyn] : unexplained(Q, L) * $cause(Q, L, C, S) -o ().
   % ── the base case: the first input is satisfied ──
   %% It is as you wanted: the {Q} is {L} here.
-  reached [dyn] : pursuing(wish, Q, L) * $level_is(Q, here, L) -o satisfied(wish, Q, L).
+  reached [dyn] : pursuing(wish, Q, L) * $level_is(Q, here, L) -o satisfied(wish, Q, L) * pursuit_over(wish, Q, L).
   %% I know now why the {Q} is {L} here.
-  explained [dyn] : pursuing(question, Q, L) * $cause(Q, L, C, S) -o satisfied(question, Q, L).
+  explained [dyn] : pursuing(question, Q, L) * $cause(Q, L, C, S) -o satisfied(question, Q, L) * pursuit_over(question, Q, L).
   %% I know now why the {Q} is {L} here: it comes in from {S}.
-  explained_far [dyn] : pursuing(question, Q, L) * $carried(Q, L, S) -o satisfied(question, Q, L).
+  explained_far [dyn] : pursuing(question, Q, L) * $carried(Q, L, S) -o satisfied(question, Q, L) * pursuit_over(question, Q, L).
+  %% (it is over: what was left of it goes with it)
+  settle [dyn] : pursuit_over(A, Q, L) * budget(A, Q, L, B) * patience(A, Q, L, P) -o ().
   % ── a question inside a wish is a pursuit of its own, paid from the wish's budget: nothing is added ──
   %% To get there I first have to know why the {P} is {M}: I look into that.
-  raise_question [dyn] : raise(P, M, Q, L) * $pursuing(wish, Q, L) * budget_now(wish, Q, L, B) * after(B, C) * after(C, D) * after(D, E) * bears(question, R)
-      -o pursuing(question, P, M) * budget_now(question, P, M, three) * patience_now(question, P, M, R) * budget_now(wish, Q, L, E) * serves(P, M, Q, L).
-  % ... and in any later beat, from the budget the world keeps: a wish her rules took up from a relative word
-  % (relative_read) has its question raised a beat after (claudia's pass, 2026-12-11: R5b, no question at all)
-  %% To get there I first have to know why the {P} is {M}: I look into that.
-  raise_question_later [dyn] : raise(P, M, Q, L) * $pursuing(wish, Q, L) * budget(wish, Q, L, B) * after(B, C) * after(C, D) * after(D, E) * bears(question, R)
-      -o pursuing(question, P, M) * budget_now(question, P, M, three) * patience_now(question, P, M, R) * budget_now(wish, Q, L, E) * serves(P, M, Q, L).
+  raise_question [dyn] : raise(P, M, Q, L) * $pursuing(wish, Q, L) * budget(wish, Q, L, B) * after(B, C) * after(C, D) * after(D, E) * bears(question, R)
+      -o pursuing(question, P, M) * budget(question, P, M, three) * patience(question, P, M, R) * budget(wish, Q, L, E) * serves(P, M, Q, L).
   % ── open words: a relative word is a direction; the level it means follows from what is read ──
-  % (the world then says the level again as it is for them, and the wish for fair is taken up in the beat after: her
-  % rules never rewrite a reading)
   %% To you the {Q} is {M} here now: I bring it to where it is right for you.
   relative [dyn] : toward(Q, B) * lacks(B, M) * $level_is(Q, here, fair) -o felt(Q, M).
   %% The {Q} is {M} here: I bring it to where it is right.
@@ -74,7 +122,7 @@ stage act {
   %% The {Q} reads {L} here already: that way is beyond where I bring it.
   relative_beyond [dyn] : toward(Q, B) * past(B, L) * $level_is(Q, here, L) -o beyond(Q, L).
   %% That is enough: the {Q} is right for you as it is now.
-  enough [dyn] : toward(Q, enough) * pursuing(wish, Q, L) -o satisfied(wish, Q, L) * felt(Q, fair).
+  enough [dyn] : toward(Q, enough) * pursuing(wish, Q, L) -o satisfied(wish, Q, L) * felt(Q, fair) * pursuit_over(wish, Q, L).
   % ── open words: what her model supposes of an occurrence explains as a rule's knowledge does, and is graded ──
   %% {Q} is {L} here: a {C} is going on here, by my own judgement.
   supposed_local [dyn] : $why(Q, L) * at(C, here) * $supposed(C, Q, L)
@@ -82,40 +130,121 @@ stage act {
   %% {Q} is {L} here: a {C} is going on {S}, by my own judgement.
   supposed_far [dyn] : $why(Q, L) * at(C, S) * $supposed(C, Q, L) * carries(Q, S, here)
     -o cause(Q, L, C, S) * judged(Q, L, C) * guess(Q, L) * want(oppose, Q, L, C, S) * want(shut_out, Q, L, C, S) * want(ease, Q, L, C, S).
-  % ── the bound on her model's credit: a judgement explains and may move a mild deed, never a lasting one ──
-  % (only an idea whose reason is the quality guessed: its because; bound by guess(Q, L), not by judged(Q, L, C): a
-  % class free of the rest grounded the rule over every class twice, 2.8 million events, metis-lang #3)
+  % the bound on her model's credit: a judgement explains and may move a mild deed, never a lasting one
   %% That would last, and it rests on my own judgement only: I do not ask for it; I say what I think.
-  % applying(D, K): agency suggests only a deed that applies to its class (own_doubted: a lasting one; own_barred),
-  % so the other 1,692 of the 1,886 pairs never had a suggest to take (HOME-MODEL.md §8)
   not_on_a_guess [dyn] : suggest(D, K) * applying(D, K) * $because(K, Q, L) * $guess(Q, L) -o guessed(D, K).
-  % ── a person was asked: the round is neither progress nor wasted ──
+  % ── her model's round ──
   %% I have asked, and wait for the answer.
   asked_a_person [dyn] : round(A, Q, L) * gained(A, Q, L, asked) -o awaits(A, Q, L).
-  % ── a round that brought something is seen as such while there is budget for another ──
   %% That round brought something for the {Q}.
   saw [dyn] : round(A, Q, L) * gained(A, Q, L, G) * counts(G) * $budget(A, Q, L, B) * after(B, C) -o brought(A, Q, L).
+
+  % ── a wish's ways ──
+  % THE TIE: an idea her agency made an act (hers, or a person's to decide) is a way for an open wish that has none
+  % out: the wish waits on it. Made before the act goes out (the acts go out at quiescence, below). The test is her
+  % remedy unit's own: what the deed is against, eases or shuts out; and for a deed that draws from elsewhere, that
+  % it is read to be different there (by_drawing), not only that it could be.
+  %% To {D} the {K} is for the {Q}.
+  way_wait [dyn] : wayless(Q) * $propose(D, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * tied(D, K, Q, L) -o waits_on(Q, D, K).
+  %% To begin the {K} is for the {Q}: it draws from {S}, where it is {N}.
+  way_wait_drawn [dyn] : wayless(Q) * $propose(begin, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * draws(K, S) * carries(Q, S, here)
+      * $level_is(Q, S, N) * L <> N * applying(begin, K) -o waits_on(Q, begin, K).
+  %% To {D} the {K} is for the {Q}, if they say yes.
+  way_wait_asked [dyn] : wayless(Q) * $suggest(D, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * tied(D, K, Q, L) -o waits_on(Q, D, K).
+  %% (a way is out for the {Q})
+  way_found [dyn] : seeking(Q, L) * $waits_on(Q, D, K) * way_for(D, K, Q, L) -o ().
+  %% (one deed, though more than one reason points to it)
+  way_once [dyn] : propose(D, K) * propose(D, K) * $waits_on(Q, D, K) * way_of(D, K, Q) -o propose(D, K).
+  % a person's answer (yes: the deed goes out; no: refusal) is behavior/pursuit/answer.llp: its yes is her offer
+  % unit's reading, which this unit does not need
+  % ... and each wish that waited on it has that way closed and looks for another. Nothing is counted: a person
+  % answered; the world was not tried
+  %% Not the {K} for the {Q}, then: I look for another way.
+  way_refused [dyn] : waits_on(Q, D, K) * $refusal(D, K) * $pursuing(wish, Q, M) * way_of(D, K, Q) -o closed(D, K, Q, refused) * wayless(Q) * go_on(wish, Q, M).
+  % the world has answered a deed, for each wish that waited on it
+  %% The {K} is done: I look at what came of it for the {Q}.
+  way_back [dyn] : waits_on(Q, D, K) * $done(D, K) * way_of(D, K, Q) -o answered(Q, D, K).
+  %% (it is as they wanted: nothing more is asked of the {K})
+  way_served [dyn] : answered(Q, D, K) * $satisfied(wish, Q, M) * way_of(D, K, Q) -o ().
+  % go on, the wish has no way out, and a cause is known: her rules look again from the cause (the occurrence is
+  % given back: her own rules explain it and pool the ways anew); a way closed for that wish is dropped where the
+  % ways are pooled (stage remedies, below)
+  % (two steps, each over one thing: the wish, then its cause. In one rule the level wanted and every cause a level
+  % may have ground to 13,446 instances; sitl/ground.py)
+  %% I go on with the {Q}: it has no way out.
+  way_relook [dyn] : go_on(wish, Q, M) * $wayless(Q) -o relook(Q).
+  %% I look again at what can be done about the {C}.
+  way_again [dyn] : relook(Q) * $level_is(Q, here, L) * cause(Q, L, C, S) * because(C, Q, L) -o at(C, S) * retrying(Q, L).
+  %% (her rules have looked again)
+  way_sought [dyn] : retrying(Q, L) * $cause(Q, L, C, S) * $because(C, Q, L) -o seeking(Q, L).
+  %% (I go on: the {K} is out for the {Q})
+  way_out_still [dyn] : go_on(wish, Q, M) * $waits_on(Q, D, K) * way_of(D, K, Q) -o ().
+  % no cause is known: what works against the level is an idea of hers like any other, and her agency says whose
+  %% Beginning a {K} works against the {Q} being {L}, whatever makes it so.
+  way_against [dyn] : blind(Q, L) * $level_is(Q, here, L) * against(K, Q, L) * applying(begin, K) -o idea(begin, K).
+  % a wish that is over waits on nothing
+  %% (the {Q} is as they wanted: it waits on nothing)
+  wish_waits_no_longer [dyn] : waits_on(Q, D, K) * $satisfied(wish, Q, M) * way_of(D, K, Q) -o ().
+  %% (I have stopped on the {Q}: it waits on nothing)
+  wish_waits_no_more [dyn] : waits_on(Q, D, K) * $given_up(wish, Q, M, H) * way_of(D, K, Q) -o ().
+  %% (the {Q} is as they wanted)
+  wish_rests [dyn] : wayless(Q) * $satisfied(wish, Q, M) -o ().
+  %% (I have stopped on the {Q})
+  wish_rests_stopped [dyn] : wayless(Q) * $given_up(wish, Q, M, H) -o ().
+  %% (the {Q} was as they wanted when I looked)
+  wish_was_so [dyn] : opening(Q) * $satisfied(wish, Q, M) -o ().
+}
+
+stage remedies {
+  %% Not the {K} again for the {Q}.
+  way_not_again [dyn] : remedy_option(D, K) * $remedy_active(T, Q, L, C, S) * remedy_cause(T, Q, L, C, S) * way_for(D, K, Q, L) * $closed(D, K, Q, W) -o ().
 }
 
 % ── open words with nothing read: a relative word no stage rule took (relative, relative_read, relative_beyond take
 % it for every level a reading can have) is still there when the stage is quiet: nothing is read here, and their word
-% says how it is for them (lacks). Step 0, M1 (s-2d98c0b9): her host's own copy of the lacks table is gone. The case:
-% a quality with no carrier in that home (localhost, 2026-12-11: "too noisy, I would like it quieter" kept nothing).
-% "enough" has no lacks row: left alone, it waits on a wish (enough) and goes with the beat.
+% says how it is for them (lacks). Step 0, M1 (s-2d98c0b9). The case: a quality with no carrier in that home
+% (localhost, 2026-12-11: "too noisy, I would like it quieter" kept nothing). "enough" has no lacks row.
 %% Nothing reads the {Q} here: to you it is {M} now; I bring it to where it is right for you.
 qui relative_unread [dyn] : act * toward(Q, B) * lacks(B, M) -o act * felt(Q, M).
 
-% What follows is said only when the base case was not: the pursuit is still open at the end of the beat.
+% What follows is said only when the base case was not: the pursuit is still open when the stage is quiet.
+% Priority is by structure only: a rule in the stage goes before a link, and a link's premise is a mark that exists
+% only when it is its turn.
+% ── the acts go out ──
+% (only a deed a wish waits on: an idea of hers for nobody's wish stays her agency's proposal, as before. A mild one
+% is done: nothing stops at "I would". A lasting one is hers only by a yes: her agency turns it into a suggestion at
+% quiescence, consent_default, and way_carry leaves it.)
+%% I {D} the {K}.
+qui way_carry [dyn] : act * propose(D, K) * milding(D, K) * $waits_on(Q, D, K) * way_of(D, K, Q) -o act * doing(D, K).
+%% Shall I {D} the {K}?
+qui way_ask [dyn] : act * suggest(D, K) * $waits_on(Q, D, K) * way_of(D, K, Q) -o act * asks(D, K).
+%% (the deed is over)
+qui way_over [dyn] : act * doing(D, K) * done(D, K) * applying(D, K) -o act.
+%% (the answer is taken)
+qui way_refusal_over [dyn] : act * refusal(D, K) * applying(D, K) -o act.
+% ── the member's own round: a deed done for a wish that is still open brought nothing for THAT wish ──
+%% I did {D} the {K}, and the {Q} is still {L}.
+qui world_round [dyn] : act * answered(Q, D, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * way_for(D, K, Q, L)
+    -o act * closed(D, K, Q, no_effect) * round(wish, Q, M) * wayless(Q).
 % ── the progress rule ──
 %% That brought something: I go on.
-qui progress [dyn] : act * $pursuing(A, Q, L) * brought(A, Q, L) * budget(A, Q, L, B) * after(B, C) * bears(A, P)
-    -o act * go_on(A, Q, L) * budget_now(A, Q, L, C) * patience_now(A, Q, L, P).
+qui progress [dyn] : act * $pursuing(A, Q, L) * brought(A, Q, L) * budget(A, Q, L, B) * after(B, C) * patience(A, Q, L, O) * bears(A, P)
+    -o act * go_on(A, Q, L) * budget(A, Q, L, C) * patience(A, Q, L, P).
 %% That brought nothing new: I try another way.
 qui no_progress [dyn] : act * $pursuing(A, Q, L) * round(A, Q, L) * budget(A, Q, L, B) * after(B, C) * patience(A, Q, L, P) * after(P, R)
-    -o act * go_on(A, Q, L) * budget_now(A, Q, L, C) * patience_now(A, Q, L, R).
-% ── the two stops short of the base case ──
+    -o act * go_on(A, Q, L) * budget(A, Q, L, C) * patience(A, Q, L, R).
+% ── the stops short of the base case ──
 %% I am not getting further with the {Q}: I stop here, and say what I know.
 qui stuck [dyn] : act * pursuing(A, Q, L) * round(A, Q, L) * budget(A, Q, L, B) * after(B, C) * patience(A, Q, L, zero)
     -o act * given_up(A, Q, L, stuck).
 %% I have spent what this was worth on the {Q}: I stop here, and say what I know.
-qui spent [dyn] : act * pursuing(A, Q, L) * round(A, Q, L) * budget(A, Q, L, zero) -o act * given_up(A, Q, L, spent).
+qui spent [dyn] : act * pursuing(A, Q, L) * round(A, Q, L) * budget(A, Q, L, zero) * patience(A, Q, L, P) -o act * given_up(A, Q, L, spent).
+% a wish still unexplained when her rules have nothing more to say
+%% Nothing I know explains the {Q} being {L}.
+qui way_blind [dyn] : act * unexplained(Q, L) * $pursuing(wish, Q, M) -o act * blind(Q, L) * seeking(Q, L).
+% no way is left. Her rules are the same and nothing new came in, so looking once more would find the same: the stop
+% is here, not after her patience has been counted down (her patience counts what the world answered)
+%% I find no way for the {Q}: I stop here, and say what I know.
+qui no_way [dyn] : act * seeking(Q, L) * pursuing(wish, Q, M) -o act * given_up(wish, Q, M, stuck) * pursuit_over(wish, Q, M).
+%% Nothing I know explains the {Q}, and what I tried did not help: I stop here.
+qui no_way_blind [dyn] : act * relook(Q) * pursuing(wish, Q, M) -o act * given_up(wish, Q, M, stuck) * pursuit_over(wish, Q, M).

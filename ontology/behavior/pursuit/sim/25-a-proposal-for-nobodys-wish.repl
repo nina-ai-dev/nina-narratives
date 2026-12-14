@@ -1,0 +1,6 @@
+% no wish: an idea of hers stays her agency's proposal, as before (nothing goes out by itself: only a deed a wish waits on is carried)
+assert level_is(freshness,here,low)
+assert at(cooking,here)
+assert why(freshness,low)
+run 60
+state
