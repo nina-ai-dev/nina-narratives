@@ -26,3 +26,19 @@ bears(wish, two). bears(question, two).
 type bent {more less enough}.
 lacks(more, low). lacks(less, high).     % wanting more says it is low for them now; less, that it is high
 past(more, high). past(less, low).       % ... unless it reads the other way already: beyond where she brings it
+
+% ── when a deed has had its time (rules-run-on step 3, done(D, K)) ──
+% How long a deed on a class takes to show in what is read of the quality. Her host waits that long after the deed's
+% receipt, then tells done(D, K); a level that reaches the wish first ends the pursuit by itself (reached). The minutes
+% of each span are her host's one table (moment 2, quarter 15, half_hour 30, hour 60). Every way her tables give has
+% a row (ontology/check.py): a way with none would never be told done.
+% DESIGN DEFAULTS, NOT MEASURED (nina-controller, 2026-12-15): the maintainer corrects them.
+type span {moment quarter half_hour hour}.
+shows_within(airing, freshness, quarter). shows_within(airing, humidity, half_hour). shows_within(airing, temperature, half_hour).
+shows_within(airing, light, quarter). shows_within(airing, noise, quarter).   % doubted as ways at all: audit.md of adhoc-to-rules
+shows_within(cooling, temperature, half_hour). shows_within(heating, temperature, hour).
+shows_within(dehumidifying, humidity, hour).
+shows_within(lighting, light, moment). shows_within(shading, light, moment).
+shows_within(music, noise, moment). shows_within(play, noise, moment). shows_within(viewing, noise, moment).
+shows_within(cleaning, noise, moment). shows_within(washing, noise, moment).
+shows_within(opening, noise, moment). shows_within(opening, temperature, half_hour).

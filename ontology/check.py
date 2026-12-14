@@ -289,7 +289,15 @@ def main():
     print("  flaws with no bad row tried:", sorted(set(names) - {f for f, _, _ in BAD}) or "none")
 
     print("\n== 3. what is left open")
-    got, _ = extents(root, ORDER, ["applying", "milding", "lastingly", "allowed", "barred", "beats", "peers", "above", "can_object"], bwd)
+    got, _ = extents(root, ORDER, ["applying", "milding", "lastingly", "allowed", "barred", "beats", "peers", "above", "can_object",
+                                   "way_of", "shows_within"], bwd)
+    # every way of a wish has its time (pursuit facts.llp, shows_within): a way with none is never told done
+    timed = {(k, q) for k, q, _ in got["shows_within"]}
+    untimed = sorted({(k, q) for _, k, q in got["way_of"]} - timed)
+    spare = sorted(timed - {(k, q) for _, k, q in got["way_of"]})
+    bad |= bool(untimed)
+    print(f"  ways of a wish with no time to show (shows_within): {len(untimed)} of {len(got['way_of'])}" + "".join(f"\n    {k} {q}" for k, q in untimed)
+          + (f"\n  a time for what is no way: {', '.join(f'{k} {q}' for k, q in spare)}" if spare else ""))
     types = type_terms(root)
     leaf = [k for k in types["class"] if not any(a != k and b == k for a, b in got["above"])]
     un = sorted((d, k) for d, k in got["applying"] if k in leaf and (d, k) not in got["milding"] | got["lastingly"])

@@ -230,6 +230,11 @@ bent:
   more: {nina_only: "A relative wish for more of a quality: a direction, never a level."}
   less: {nina_only: "A relative wish for less of a quality."}
   enough: {nina_only: "It is right as it is now."}
+span:
+  moment: {iri: "http://www.w3.org/2006/time#Duration", match: broad}
+  quarter: {iri: "http://www.w3.org/2006/time#Duration", match: broad}
+  half_hour: {iri: "http://www.w3.org/2006/time#Duration", match: broad}
+  hour: {iri: "http://www.w3.org/2006/time#Duration", match: broad}
 draw:
   rang: {nina_only: "What draws attention to a thing: it rang or alarmed (a timer, a door left open); it comes before anything else."}
   touched: {nina_only: "What draws attention to a thing: a person touched it on one of her screens, without words."}

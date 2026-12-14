@@ -46,6 +46,7 @@ bwd tied(deed, class, quality, level).        % the tie's own test: a way by wha
 tied(begin, K, Q, L) :- against(K, Q, L), applying(begin, K).
 tied(E, C, Q, L) :- remedy_cause(named, Q, L, C, S), easing(E, C, Q), applying(E, C).
 tied(E, K, Q, L) :- remedy_cause(T, Q, L, C, S), shields(E, K, Q, S), applying(E, K).
+bwd shows_within(class, quality, span).      % how long a deed on the class takes to show in the quality's reading (facts.llp)
 bwd way_of(deed, class, quality).             % ... at some level (every rule is grounded over the ways only)
 way_of(D, K, Q) :- way_for(D, K, Q, L).
 
