@@ -47,6 +47,7 @@ pred rivalled : attention.                % a reading, with attending: another o
 pred anew(class) : attention.             % a reading, with a touch: she has not told of it a moment ago
 pred bare(deed) : attention.              % an edge: a request whose words name a deed and no thing
 pred contender(class, draw) : attention.  % one of two that contend for attention
+pred defended : attention.                % something new contends: what is before them answers
 pred contest : attention.                 % the contenders are pooled: one is taken
 pred settled : attention.                 % one was taken
 pred attend(class, draw) : attention.     % it is before them now (the world keeps it)
@@ -61,8 +62,11 @@ stage act {
   % ── where attention goes ──
   %% The {K} is before us now.
   turn_to [dyn] : drawn(K, S) * $unattended -o attend(K, S).
-  %% The {K} calls for attention while the {J} is before us: one of them is.
-  contend [dyn] : drawn(K, S) * $attending(J) * $held_by(T) -o contender(K, S) * contender(J, T) * contest.
+  % two steps, not one over both things: their pairs were 415 x 415 ground rules, four fifths of her director
+  %% The {K} calls for attention while something is before us: one of them is.
+  contend [dyn] : drawn(K, S) * $held_by(T) -o contender(K, S) * defended.
+  %% The {J} was before us first: it stands against what calls.
+  defend [dyn] : defended * $attending(J) * $held_by(T) -o contender(J, T) * contest.
   %% The {K} is before us.
   take [dyn] : contender(K, S) * contest -o attend(K, S) * settled @w w_attend(K, S).
   %% I keep the {K} in mind, beside what is before us.

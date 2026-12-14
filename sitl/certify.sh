@@ -3,7 +3,8 @@
 # so it runs on every push (CI, .github/workflows/catalog.yml) and costs nothing. Real Nina in the loop
 # (sitl/real.py, the models) is the acceptance at a release tag, not here.
 #
-#   1. the deployed images: each built by metisc and its hash compared with its image.golden;
+#   1. the deployed images: each built by metisc and its hash compared with its image.golden, and no rule of one
+#      grounding to every pair of things (sitl/ground.py);
 #   2. the composition and the semantic world on every scenario (sitl/regress.py: loop.py with the house,
 #      the people and the monitors simulated), against the recorded baseline: NEW, GONE, CHANGED fail;
 #   3. the SITL's own tests (sitl/test_*.py).
@@ -39,8 +40,12 @@ for d in $IMAGES; do
   esac
   out=$(cd "$ROOT/$d" && METIS_HOME="$source_root" "$METISC" build . 2>&1) || true
   got=$(sed -n 's/^image [a-z0-9_-]* v-\([0-9a-f]*\).*/\1/p' <<<"$out" | head -1)
-  rm -rf "$ROOT/$d/build"
   ok=true
+  # no rule grounds to every pair of things (sitl/ground.py: attention's contend did, 172,225 instances, 2026-12-14)
+  if ls "$ROOT/$d"/build/*/members/*/sidecar.json >/dev/null 2>&1; then
+    python3 "$ROOT/sitl/ground.py" "$ROOT/$d/build" || { ok=false; fail=1; }
+  fi
+  rm -rf "$ROOT/$d/build"
   [ "$got" = "$want" ] || { ok=false; fail=1; grep -iE "error" <<<"$out" | head -5; }
   echo "image  $d  golden $want  built ${got:-none}  $([ $ok = true ] && echo ok || echo FAIL)"
   printf '{"dir":"%s","golden":"%s","built":"%s","ok":%s}\n' "$d" "$want" "$got" "$ok" >> "$W/images"
