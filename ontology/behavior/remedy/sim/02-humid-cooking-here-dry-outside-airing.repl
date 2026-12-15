@@ -1,5 +1,6 @@
 % Humid from cooking with dry air outside: choose airing or dehumidifying.
 assert why(humidity,high)
+assert looking(humidity,high)
 assert at(cooking,here)
 assert level_is(humidity,outside,low)
 run 40

@@ -7,10 +7,9 @@ assert closed(pause,washing,noise,no_effect)
 assert closed(begin,dehumidifying,humidity,no_effect)
 assert wish(noise)
 run 200
-% the damp's cause as her influence rules give it (local): told here, since the noise's open question spends the
-% washing told again before the damp's look can (local reads any open why: a race, in the step 3 report)
-assert cause(humidity,high,washing,here)
-assert want(ease,humidity,high,washing,here)
+% the washing told again with the damp's wish, as her host tells what goes on with each question (an occurrence
+% told is read, not spent: the noise's open why leaves it to the damp's, rules-run-on step 4's walk)
+assert at(washing,here)
 assert wish(humidity)
 run 200
 assert toward(noise,enough)

@@ -324,7 +324,8 @@ def main():
     got, _ = extents(root, ORDER, ["applying", "milding", "lastingly", "allowed", "barred", "beats", "peers", "above", "can_object",
                                    "way_of", "shows_within", "easer_first", "easer_next", "easer_last", "opposer_first",
                                    "opposer_next", "opposer_last", "drawer_first", "drawer_next", "drawer_last", "eases",
-                                   "pushing", "draws"], bwd)
+                                   "pushing", "draws", "pushes", "pusher_first", "pusher_next", "pusher_last",
+                                   "pusher_none", "trouble"], bwd)
     # every way of a wish has its time (pursuit facts.llp, shows_within): a way with none is never told done
     timed = {(k, q) for k, q, _ in got["shows_within"]}
     untimed = sorted({(k, q) for _, k, q in got["way_of"]} - timed)
@@ -343,6 +344,40 @@ def main():
         faults = chain_faults(members, first, nxt, last)
         bad |= bool(faults)
         print(f"  the walk's order {name}: {len(members)} members, " + ("a chain" if not faults else "FAULTS: " + "; ".join(faults)))
+    # a why's walk over what drives its quality to its level (influence's local, far): one chain a quality and level
+    # over its pushes rows; every trouble level of every quality has a walk or pusher_none (else a wish of it waits
+    # for a walk that never ends: way_blind, start_remedies)
+    pushed = {(q, l) for _, q, l in got["pushes"]}
+    faults = []
+    for q, l in sorted(pushed):
+        f = chain_faults(sorted({j for j, a, b in got["pushes"] if (a, b) == (q, l)}),
+                         {j for a, b, j in got["pusher_first"] if (a, b) == (q, l)},
+                         {(j, n) for a, b, j, n in got["pusher_next"] if (a, b) == (q, l)},
+                         {j for a, b, j in got["pusher_last"] if (a, b) == (q, l)})
+        faults += [f"{q} {l}: {x}" for x in f]
+    keyed = {(a, b) for a, b, *_ in got["pusher_first"] | got["pusher_next"] | got["pusher_last"]}
+    faults += [f"{q} {l}: a walk and nothing pushes it there" for q, l in sorted(keyed - pushed)]
+    none = set(got["pusher_none"])
+    faults += [f"{q} {l}: pusher_none, and something pushes it there" for q, l in sorted(none & pushed)]
+    faults += [f"{q} {l}: neither a walk nor pusher_none" for q in types["quality"] for (l,) in sorted(got["trouble"])
+               if (q, l) not in pushed | none]
+    bad |= bool(faults)
+    print(f"  a why's walk (pusher_next): {len(pushed)} qualities and levels, {len(none)} none, "
+          + ("each a chain" if not faults else "FAULTS: " + "; ".join(faults)))
+    # whatever concludes or asserts a why gives its looking (the walk starts from it): her rules' heads, the traces
+    lookless = []
+    for f in sorted(glob.glob(os.path.join(root, "**", "*.llp"), recursive=True)):
+        for st in re.findall(r"[^.]*?-o[^.]*\.", re.sub(r"%.*", "", open(f).read())):
+            head = st.split("-o", 1)[1]
+            lookless += [f"{os.path.relpath(f, root)}: why({a},{b})" for a, b in re.findall(r"\bwhy\((\w+),\s*(\w+)\)", head)
+                         if not re.search(r"\blooking\(%s,\s*%s\)" % (a, b), head)]
+    for f in sorted(glob.glob(os.path.join(root, "**", "*.repl"), recursive=True)):
+        for part in re.split(r"^run\b.*$", open(f).read(), flags=re.M):
+            for a, b in re.findall(r"^(?:assert|#init) why\((\w+),(\w+)\)", part, re.M):
+                if not re.search(r"^(?:assert|#init) looking\(%s,%s\)" % (a, b), part, re.M):
+                    lookless.append(f"{os.path.relpath(f, root)}: why({a},{b})")
+    bad |= bool(lookless)
+    print("  every why given with its looking (rules and traces): " + ("yes" if not lookless else "NO: " + "; ".join(lookless)))
     leaf = [k for k in types["class"] if not any(a != k and b == k for a, b in got["above"])]
     un = sorted((d, k) for d, k in got["applying"] if k in leaf and (d, k) not in got["milding"] | got["lastingly"])
     print(f"  classes {len(types['class'])} ({len(leaf)} with nothing under them), deeds {len(types['deed'])}, qualities {len(types['quality'])}")

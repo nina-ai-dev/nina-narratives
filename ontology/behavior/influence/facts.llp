@@ -12,6 +12,19 @@ pushes(dehumidifying, humidity, low). pushes(lighting, light, high). pushes(shad
 % what the weather does, outside
 pushes(rain, humidity, high). pushes(sunshine, light, high). pushes(sunshine, temperature, high).
 pushes(heatwave, temperature, high). pushes(frost, temperature, low). pushes(storm, noise, high).
+% the walk of a why over what drives its quality to its level, once each (influence: local, far), one chain a
+% quality and level, its members the classes of pushes above; a pair nothing drives has none (check.py: each
+% chain against pushes, and every quality's trouble level has a chain or pusher_none)
+pusher_first(humidity, high, cooking). pusher_next(humidity, high, cooking, washing). pusher_next(humidity, high, washing, bathing). pusher_next(humidity, high, bathing, rain). pusher_last(humidity, high, rain).
+pusher_first(temperature, high, cooking). pusher_next(temperature, high, cooking, heating). pusher_next(temperature, high, heating, sunshine). pusher_next(temperature, high, sunshine, heatwave). pusher_last(temperature, high, heatwave).
+pusher_first(freshness, low, cooking). pusher_next(freshness, low, cooking, gathering). pusher_last(freshness, low, gathering).
+pusher_first(noise, high, washing). pusher_next(noise, high, washing, cleaning). pusher_next(noise, high, cleaning, play). pusher_next(noise, high, play, storm). pusher_last(noise, high, storm).
+pusher_first(freshness, high, airing). pusher_last(freshness, high, airing).
+pusher_first(temperature, low, cooling). pusher_next(temperature, low, cooling, frost). pusher_last(temperature, low, frost).
+pusher_first(humidity, low, dehumidifying). pusher_last(humidity, low, dehumidifying).
+pusher_first(light, high, lighting). pusher_next(light, high, lighting, sunshine). pusher_last(light, high, sunshine).
+pusher_first(light, low, shading). pusher_last(light, low, shading).
+pusher_none(noise, low). pusher_none(presence, low). pusher_none(presence, high).
 % what cannot bear what
 minds(rest, noise, high). minds(rest, light, high). minds(meeting, noise, high). minds(work, noise, high). minds(viewing, light, high).
 minds(cooking, presence, low).

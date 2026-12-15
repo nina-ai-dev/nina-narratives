@@ -3,5 +3,6 @@ assert level_is(noise,here,high)
 assert at(unnamed_a,here)
 assert supposed(unnamed_a,noise,high)
 assert why(noise,high)
+assert looking(noise,high)
 run 40
 state

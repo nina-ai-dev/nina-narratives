@@ -1,5 +1,8 @@
+at(cooking,here) 1
+at(washing,here) 1
 cause(humidity,high,cooking,here) 1
 cause(humidity,high,washing,here) 1
+walked(humidity,high) 1
 want(draw,humidity,high,cooking,here) 1
 want(draw,humidity,high,washing,here) 1
 want(ease,humidity,high,cooking,here) 1

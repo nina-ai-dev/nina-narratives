@@ -1,9 +1,11 @@
 because(music,noise,high) 1
 cause(noise,high,music,beside) 1
-idea(lower,music) 1
+idea(shut,opening) 1
+walked(noise,high) 1
 want(oppose,noise,high,music,beside) 1
 ---
 because(music,noise,high) 1
 cause(noise,high,music,beside) 1
-idea(shut,opening) 1
+idea(lower,music) 1
+walked(noise,high) 1
 want(oppose,noise,high,music,beside) 1

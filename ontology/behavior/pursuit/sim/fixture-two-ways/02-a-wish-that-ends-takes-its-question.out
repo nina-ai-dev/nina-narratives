@@ -1,5 +1,6 @@
 asked_for(humidity,end,washing) 1
 asks(end,washing) 1
+at(washing,here) 2
 because(washing,humidity,high) 1
 because(washing,noise,high) 1
 budget(wish,humidity,fair,eight) 1
@@ -15,6 +16,9 @@ pursuing(wish,humidity,fair) 1
 satisfied(wish,noise,fair) 1
 untaken(humidity,end,washing) 1
 waits_on(humidity,end,washing) 1
+walked(humidity,high) 1
+walked(noise,high) 1
+want(draw,humidity,high,washing,here) 1
 want(draw,noise,high,washing,here) 1
 want(oppose,noise,high,washing,here) 1
 why(humidity,high) 1

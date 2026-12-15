@@ -1,11 +1,15 @@
-because(frost,temperature,low) 1
-cause(temperature,low,frost,outside) 1
-propose(begin,heating) 1
-want(ease,temperature,low,frost,outside) 1
-why(temperature,low) 1
----
+at(frost,outside) 1
 because(frost,temperature,low) 1
 cause(temperature,low,frost,outside) 1
 propose(shut,opening) 1
+walked(temperature,low) 1
+want(ease,temperature,low,frost,outside) 1
+why(temperature,low) 1
+---
+at(frost,outside) 1
+because(frost,temperature,low) 1
+cause(temperature,low,frost,outside) 1
+propose(begin,heating) 1
+walked(temperature,low) 1
 want(ease,temperature,low,frost,outside) 1
 why(temperature,low) 1

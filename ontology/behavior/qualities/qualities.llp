@@ -28,6 +28,7 @@ namespace qualities produce (dyn).
 pred level_is(quality, sphere, level) : qualities.   % a reading: the level now (no atom: not known)
 pred became(quality, sphere, level) : qualities.     % an edge: it has just become so
 pred why(quality, level) : qualities.                % a question about here, for one beat
+pred looking(quality, level) : qualities.            % ... its look at what drives it so: given with every why (influence's walk; check.py)
 pred wanted(quality, sphere, level) : qualities.     % a goal: somebody wants it so there (brick, openhab: a setpoint).
                                                      % The world keeps the degree and who set it; the rules the level
 pred below(quality, level) : qualities.              % for one beat: it is fair here, and that level is wanted
@@ -36,23 +37,23 @@ pred reads_fair(quality) : qualities.                % their why, where it reads
 
 stage act {
   %% {Q} is {L} here: why?
-  notice [dyn] : became(Q, here, L) * amiss(Q, L) -o why(Q, L).
+  notice [dyn] : became(Q, here, L) * amiss(Q, L) -o why(Q, L) * looking(Q, L).
   % A goal makes a level a question as amiss does, for whoever set it. Three cases, so each reading is one question:
   %% {Q} is {L} here, and {M} is wanted: why?
-  miss [dyn] : became(Q, here, L) * $wanted(Q, here, M) * opp(L, M) -o why(Q, L).
+  miss [dyn] : became(Q, here, L) * $wanted(Q, here, M) * opp(L, M) -o why(Q, L) * looking(Q, L).
   %% {Q} is {L} here, and no more than fair is wanted: why?
-  over [dyn] : became(Q, here, L) * $wanted(Q, here, fair) * opp(L, M) -o why(Q, L).
+  over [dyn] : became(Q, here, L) * $wanted(Q, here, fair) * opp(L, M) -o why(Q, L) * looking(Q, L).
   %% {Q} is fair here, and {M} is wanted.
   under [dyn] : became(Q, here, fair) * $wanted(Q, here, M) * opp(M, L) -o below(Q, M).
   % A person's why is asked at the level the home has (read, or said and standing), not at the one their words carry
   % (localhost, 2026-12-11: "why is it so humid?" where it read fair asked why(humidity, high)). Step 0, M7
   % (s-2d98c0b9): her host's own choice of the level is gone.
   %% You ask why the {Q} is so: it is {L} here, and I look into why.
-  why_read [dyn] : asked_why(Q, M) * $level_is(Q, here, L) * trouble(L) -o why(Q, L).
+  why_read [dyn] : asked_why(Q, M) * $level_is(Q, here, L) * trouble(L) -o why(Q, L) * looking(Q, L).
   %% You ask why the {Q} is so: it reads fair here, so there is nothing to explain.
   why_fair [dyn] : asked_why(Q, M) * $level_is(Q, here, fair) -o reads_fair(Q).
 }
 
 % their why where nothing is read here (the edge no stage rule took): asked at their own level, when it is not fair
 %% You ask why the {Q} is {M}: nothing reads it here, so I look into why at your word.
-qui why_unread [dyn] : act * asked_why(Q, M) * trouble(M) -o act * why(Q, M).
+qui why_unread [dyn] : act * asked_why(Q, M) * trouble(M) -o act * why(Q, M) * looking(Q, M).

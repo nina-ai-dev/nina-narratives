@@ -105,7 +105,8 @@ stage act {
 % Shutting out stays one way a look.
 weight w_remedy(deed, class).
 %% All the causes with a way of helping are known.
-qui start_remedies [dyn] : act * $remedy_pending(T, Q, L, C, S) * remedy_cause(T, Q, L, C, S) -o remedies * remedy_idle.
+% (once the why of the quality has looked at what drives it, so its causes are pooled together: influence's walk)
+qui start_remedies [dyn] : act * $remedy_pending(T, Q, L, C, S) * remedy_cause(T, Q, L, C, S) * $walked(Q, L) -o remedies * remedy_idle.
 stage remedies {
   %% Consider ways of helping with {Q} being {L}.
   open_cause [dyn] : remedy_idle * remedy_pending(T, Q, L, C, S) * remedy_cause(T, Q, L, C, S)

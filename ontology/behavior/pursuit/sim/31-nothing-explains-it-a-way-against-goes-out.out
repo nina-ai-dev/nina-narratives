@@ -4,4 +4,5 @@ level_is(humidity,here,high) 1
 patience(wish,humidity,fair,two) 1
 pursuing(wish,humidity,fair) 1
 waits_on(humidity,begin,dehumidifying) 1
+walked(humidity,high) 1
 why(humidity,high) 1

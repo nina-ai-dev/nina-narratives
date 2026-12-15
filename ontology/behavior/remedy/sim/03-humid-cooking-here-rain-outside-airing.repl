@@ -1,5 +1,6 @@
 % Cooking and rain both make it humid: three explanations support one offer to dehumidify.
 assert why(humidity,high)
+assert looking(humidity,high)
 assert at(cooking,here)
 assert at(rain,outside)
 assert level_is(humidity,outside,high)

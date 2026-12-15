@@ -2,5 +2,6 @@
 assert level_is(freshness,here,low)
 assert at(cooking,here)
 assert why(freshness,low)
+assert looking(freshness,low)
 run 60
 state
