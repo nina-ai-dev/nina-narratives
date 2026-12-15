@@ -1,0 +1,24 @@
+asked_for(noise,end,washing) 1
+asks(end,washing) 1
+because(washing,noise,high) 1
+budget(wish,noise,fair,eight) 1
+cause(noise,high,washing,here) 1
+closed(pause,washing,noise,unreachable) 1
+level_is(noise,here,high) 1
+patience(wish,noise,fair,two) 1
+person_chooses 1
+pursuing(wish,noise,fair) 1
+waits_on(noise,end,washing) 1
+want(draw,noise,high,washing,here) 1
+want(oppose,noise,high,washing,here) 1
+why(noise,high) 1
+---
+asked_for(noise,end,washing) 1
+asks(end,washing) 1
+at(washing,here) 1
+budget(wish,noise,fair,eight) 1
+level_is(noise,here,high) 1
+patience(wish,noise,fair,two) 1
+person_chooses 1
+pursuing(wish,noise,fair) 1
+waits_on(noise,end,washing) 1

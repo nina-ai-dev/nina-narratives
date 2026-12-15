@@ -1,0 +1,21 @@
+% the washing is noisy and has two ways that ease it (the fixture): pausing it (mild: hers) and ending it (lasting:
+% theirs to say); which the look takes first is chance. Her host has no route that carries the pause and tells
+% unreachable, with the reading again as any question has it. Where the pause went out, the way closes for the wish
+% as unreachable, nothing went out so no round is spent (budget eight, patience two, as they were), and the look
+% goes on to the end, asked of them. Where the end was asked first, nothing waits on the pause and nothing changes
+% Rules-run-on step 4.
+assert person_chooses
+assert level_is(noise,here,high)
+assert at(washing,here)
+assert wish(noise)
+run 200
+% a new question: what her director does not keep goes (devices/director/keeps.yaml), the reading comes again
+retract why(noise,high)
+retract cause(noise,high,washing,here)
+retract because(washing,noise,high)
+retract want(draw,noise,high,washing,here)
+retract want(oppose,noise,high,washing,here)
+assert unreachable(pause,washing)
+assert at(washing,here)
+run 200
+state

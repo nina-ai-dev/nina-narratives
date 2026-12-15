@@ -34,7 +34,7 @@ bwd bears(aim, left).           % the patience it starts with, and gets back wit
 bwd counts(gain).               % a gain that is progress
 bwd lacks(bent, level).         % what wanting it that way says of how it is for them now
 bwd past(bent, level).          % the level at which that way is beyond where she brings it
-type closing {no_effect refused}.
+type closing {no_effect refused unreachable}.
 bwd way_for(deed, class, quality, level).     % the deed is a way for the quality being so, by her own tables
 % (what her offer unit calls offerable, and what works against the level whatever makes it so; stated from her remedy
 % unit's tables, so that this unit needs no more than remedy)
@@ -97,6 +97,7 @@ pred asked_for(quality, deed, class) : pursuit.      % whose wish the question i
 pred asks_free(quality, deed, class) : pursuit.      % its wish is over: the question passes to another, or goes
 pred done(deed, class) : pursuit.                    % an edge: the deed was carried out and has had its time
 pred refusal(deed, class) : pursuit.                 % their no, for each wish that waited on the deed
+pred unreachable(deed, class) : pursuit.             % an edge: her host has no route that carries the deed (nothing went out)
 
 stage act {
   % ── taking up ──
@@ -202,6 +203,15 @@ stage act {
   % answered; the world was not tried
   %% Not the {K} for the {Q}, then: I look for another way.
   way_refused [dyn] : waits_on(Q, D, K) * $refusal(D, K) * $pursuing(wish, Q, M) * way_of(D, K, Q) -o closed(D, K, Q, refused) * wayless(Q) * go_on(wish, Q, M).
+  % ... and a deed her host has no route for is closed the same way, for each wish that waited on it: nothing went
+  % out, so the world was not asked and no round is spent; the deed is not hers to carry, nor a question to ask
+  % (rules-run-on step 4, nina-controller's step4-tool-answers.md)
+  %% I cannot {D} the {K}: I look for another way for the {Q}.
+  way_unreachable [dyn] : waits_on(Q, D, K) * $unreachable(D, K) * $pursuing(wish, Q, M) * way_of(D, K, Q) -o closed(D, K, Q, unreachable) * wayless(Q) * go_on(wish, Q, M).
+  %% (not carried: there is no way to)
+  unreachable_undone [dyn] : doing(D, K) * $unreachable(D, K) * applying(D, K) -o ().
+  %% (not asked: it could not be carried)
+  unreachable_unasked [dyn] : asks(D, K) * $unreachable(D, K) * applying(D, K) -o ().
   % the world has answered a deed, for each wish that waited on it
   %% The {K} is done: I look at what came of it for the {Q}.
   way_back [dyn] : waits_on(Q, D, K) * $done(D, K) * way_of(D, K, Q) -o answered(Q, D, K).
@@ -277,6 +287,8 @@ stage act {
   asked_answered [dyn] : asked_for(Q, D, K) * $doing(D, K) * way_of(D, K, Q) -o ().
   %% (whose question it was goes with the answer)
   asked_refused [dyn] : asked_for(Q, D, K) * $refusal(D, K) * way_of(D, K, Q) -o ().
+  %% (whose question it was goes with the deed that cannot be carried)
+  asked_unreachable [dyn] : asked_for(Q, D, K) * $unreachable(D, K) * way_of(D, K, Q) -o ().
   %% (I have stopped on the {Q})
   wish_rests_stopped [dyn] : wayless(Q) * $given_up(wish, Q, M, H) -o ().
   %% (the {Q} was as they wanted when I looked)
@@ -312,6 +324,8 @@ qui way_ask [dyn] : act * suggest(D, K) * untaken(Q, D, K) * way_of(D, K, Q) -o 
 qui way_over [dyn] : act * doing(D, K) * done(D, K) * applying(D, K) -o act.
 %% (the answer is taken)
 qui way_refusal_over [dyn] : act * refusal(D, K) * applying(D, K) -o act.
+%% (her host is told it is closed)
+qui way_unreachable_over [dyn] : act * unreachable(D, K) * applying(D, K) -o act.
 %% (nobody else waits on the {K}: the question goes)
 qui wish_asks_gone [dyn] : act * asks_free(Q, D, K) * way_of(D, K, Q) -o act.
 % ── the member's own round: a deed done for a wish that is still open brought nothing for THAT wish ──

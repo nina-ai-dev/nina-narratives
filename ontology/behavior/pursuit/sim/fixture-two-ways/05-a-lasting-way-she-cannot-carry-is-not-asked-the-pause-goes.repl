@@ -1,0 +1,19 @@
+% the mirror of 04: her host has no route for ending the washing and tells unreachable. Where the end was asked, the
+% question goes (never shown: it could not be carried), the way closes for the wish as unreachable with no round
+% spent, and the look goes on to the pause, which goes out. Where the pause went out first, nothing waits on the end
+% and nothing changes. Rules-run-on step 4.
+assert person_chooses
+assert level_is(noise,here,high)
+assert at(washing,here)
+assert wish(noise)
+run 200
+% a new question: what her director does not keep goes (devices/director/keeps.yaml), the reading comes again
+retract why(noise,high)
+retract cause(noise,high,washing,here)
+retract because(washing,noise,high)
+retract want(draw,noise,high,washing,here)
+retract want(oppose,noise,high,washing,here)
+assert unreachable(end,washing)
+assert at(washing,here)
+run 200
+state
