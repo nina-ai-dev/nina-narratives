@@ -174,3 +174,18 @@ def test_a_part_that_is_not_hers_is_refused(tmp_path):
     f.write_text(f.read_text().replace('reaches(chat_send, whatsapp).', 'reaches(chat_send, telegram).'))
     with pytest.raises(ValueError):
         ports.compiled(f.parent)
+
+
+def test_a_migrated_ports_kind_with_no_class_is_refused(tmp_path):
+    """CONTROL for the ports migrated to device types (plugin-writing 4c): music's player with its is_a taken out is
+    refused by the compiler, never guessed; as it stands it compiles to its rows."""
+    music = os.path.join(HERE, '..', 'devices', 'music')
+    shutil.copytree(music, tmp_path / 'music')
+    f = tmp_path / 'music' / 'port.llp'
+    s = f.read_text()
+    row = 'is_a(X, music) :- X : music_player.\n'
+    assert row in s and ports.compiled(f.parent) == open(os.path.join(music, 'port.rows')).read()
+    f.write_text(s.replace(row, ''))
+    with pytest.raises(ValueError) as e:
+        ports.compiled(f.parent)
+    assert 'music_player' in str(e.value) and 'individuals' in str(e.value), e.value

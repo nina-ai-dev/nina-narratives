@@ -18,6 +18,7 @@ T notion - base
 T report - open
 T sensor - base
 T skill - base
+T music_player individual open
 T music_verb offered closed something play again stop louder quieter
 T music_report report closed engage release moody
 T music_rule command closed mood_play
@@ -25,12 +26,12 @@ T music_notion notion closed music radio
 H approved_for
 H by
 H does
-h again begin music
-h louder raise music
-h play begin music
-h quieter lower music
-h something begin music
-h stop end music
+h again begin *music_player
+h louder raise *music_player
+h play begin *music_player
+h quieter lower *music_player
+h something begin *music_player
+h stop end *music_player
 H drafts
 H filled
 H fired_by
@@ -48,6 +49,7 @@ h moody mood
 H happened
 H hosted
 H is_a
+h *music_player music
 H measures
 H notes
 H opens_wait
@@ -72,7 +74,7 @@ H shows
 H signs
 H stands_for
 h music exact music
-h radio broad music
+h radio broad *music_player
 H tells
 H told_by
 h again repeat last
