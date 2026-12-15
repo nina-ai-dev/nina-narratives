@@ -8,7 +8,10 @@ pushes(play, noise, high).
 pushes(gathering, freshness, low).
 % what the home's functions do
 pushes(airing, freshness, high). pushes(heating, temperature, high). pushes(cooling, temperature, low).
-pushes(dehumidifying, humidity, low). pushes(humidifying, humidity, high). pushes(lighting, light, high). pushes(shading, light, low).
+pushes(dehumidifying, humidity, low). pushes(humidifying, humidity, high).
+% what the home draws: its big consumers (ha-alignment slice 4)
+pushes(heating, consumption, high). pushes(cooling, consumption, high). pushes(water_heating, consumption, high).
+pushes(washing, consumption, high). pushes(cooking, consumption, high). pushes(lighting, light, high). pushes(shading, light, low).
 % what the weather does, outside
 pushes(rain, humidity, high). pushes(sunshine, light, high). pushes(sunshine, temperature, high).
 pushes(heatwave, temperature, high). pushes(frost, temperature, low). pushes(storm, noise, high).
@@ -24,7 +27,8 @@ pusher_first(temperature, low, cooling). pusher_next(temperature, low, cooling, 
 pusher_first(humidity, low, dehumidifying). pusher_last(humidity, low, dehumidifying).
 pusher_first(light, high, lighting). pusher_next(light, high, lighting, sunshine). pusher_last(light, high, sunshine).
 pusher_first(light, low, shading). pusher_last(light, low, shading).
-pusher_none(noise, low). pusher_none(presence, low). pusher_none(presence, high).
+pusher_first(consumption, high, cooking). pusher_next(consumption, high, cooking, washing). pusher_next(consumption, high, washing, heating). pusher_next(consumption, high, heating, cooling). pusher_next(consumption, high, cooling, water_heating). pusher_last(consumption, high, water_heating).
+pusher_none(consumption, low). pusher_none(noise, low). pusher_none(presence, low). pusher_none(presence, high).
 % what cannot bear what
 minds(rest, noise, high). minds(rest, light, high). minds(meeting, noise, high). minds(work, noise, high). minds(viewing, light, high).
 minds(cooking, presence, low).
@@ -39,4 +43,5 @@ greeted(arrival). greeted(lingering).   % small talk: one remark, as plain as a 
 spoils(disruption, journey).
 % every function that pushes a quality, in one chain (influence.llp opposer_next: remedy's walk)
 opposer_first(airing). opposer_next(airing, heating). opposer_next(heating, cooling). opposer_next(cooling, dehumidifying).
-opposer_next(dehumidifying, humidifying). opposer_next(humidifying, lighting). opposer_next(lighting, shading). opposer_last(shading).
+opposer_next(dehumidifying, humidifying). opposer_next(humidifying, water_heating).
+opposer_next(water_heating, lighting). opposer_next(lighting, shading). opposer_last(shading).

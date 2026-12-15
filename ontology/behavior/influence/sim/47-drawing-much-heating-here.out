@@ -1,0 +1,7 @@
+at(heating,here) 1
+cause(consumption,high,heating,here) 1
+walked(consumption,high) 1
+want(draw,consumption,high,heating,here) 1
+want(ease,consumption,high,heating,here) 1
+want(oppose,consumption,high,heating,here) 1
+why(consumption,high) 1

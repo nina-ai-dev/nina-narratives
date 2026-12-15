@@ -43,7 +43,7 @@ type ha_humidifier_dehumidifier < ha_humidifier open.   is_a(X, dehumidifying) :
 type ha_humidifier_humidifier < ha_humidifier open.   is_a(X, humidifying) :- X : ha_humidifier_humidifier.
 
 % water_heater
-% slice 4, water_heating: type ha_water_heater < ha_entity open.   is_a(X, water_heating) :- X : ha_water_heater.
+type ha_water_heater < ha_entity open.   is_a(X, water_heating) :- X : ha_water_heater.
 
 % cover
 type ha_cover < ha_entity open.

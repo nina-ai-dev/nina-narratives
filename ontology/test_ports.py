@@ -339,3 +339,14 @@ def test_the_devices_cards_verbs_are_each_kinds(tmp_path):
     assert 'cover' not in labels and 'humidifier' not in labels, 'an unclassed cover or humidifier has no label'
     assert not any(r.startswith('h *ha_climate') for r in known), 'climate waits for its modes'
     assert ports.check(b, card) == []
+
+
+def test_a_water_heater_heats_water_not_a_room(tmp_path):
+    """Slice 4 of the HA alignment: HA's water heater is water_heating, a function of its own beside heating; a port's
+    begin on it is water_heating's, never heating's."""
+    port = ('catalog t_port 1.\ninclude "ontology/port/ha.llp".\ntype t_verb < offered {hot warm}.\n'
+            'does(hot, begin, X) :- X : ha_water_heater.\ndoes(warm, begin, X) :- X : ha_climate_heat.\n')
+    (tmp_path / 't').mkdir()
+    (tmp_path / 't' / 'port.llp').write_text(port)
+    does = {r[0]: (r[1], r[2]) for r in ports.rows(ports.compiled(tmp_path / 't'))['does']}
+    assert does == {'hot': ('begin', 'water_heating'), 'warm': ('begin', 'heating')}, does

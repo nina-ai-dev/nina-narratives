@@ -1,0 +1,6 @@
+% CONTROL: the home draws much, only a light on here: nothing known explains it (lighting draws, but not among the big consumers)
+assert why(consumption,high)
+assert looking(consumption,high)
+assert at(lighting,here)
+run 40
+state

@@ -50,6 +50,8 @@ class(coming_back). sub_class(coming_back, arrival).
 class(lingering). sub_class(lingering, activity).
 % a home function that raises the air's humidity: a humidifier. dehumidifying's counterpart
 class(humidifying). sub_class(humidifying, function).
+% a home function that heats the home's water, not a room: a boiler's hot water, a water heater. It draws what the home consumes
+class(water_heating). sub_class(water_heating, function).
 
 % ── properties ──
 % what goes on when a thing of this kind runs: a light fixture serves lighting, a fan airing, a player play. Stated of
