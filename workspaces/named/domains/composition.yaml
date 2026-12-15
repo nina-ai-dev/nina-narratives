@@ -11,3 +11,4 @@ planner: home
 response: 2
 world: {out: [ask_home], in: []}
 person: [ask_home]
+given: {ported: [ports]}   # metis-lang spec 21 §11: a class under ported is kept only if some member's port reaches it

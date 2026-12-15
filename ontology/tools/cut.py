@@ -16,7 +16,9 @@ composition it is the capacity's instance, the one place a type gets its members
                               it serves (`judged`, below)
 
 The list may also say `@free CLASS NAME…` (names of no class: a closed type's free ones, under a class of the cut)
-and `@tree PATH` (write the cut once more as a tree unit's facts: `type class`, one `sub_class` each, `disjoint`; her own
+`@ported CLASS…` (classes of the cut that only a plugin's port brings: in the tree unit they are `type ported < class
+{…}`, so an image whose composition says `given: {ported: [ports]}` keeps only those some port reaches, metis-lang
+spec 21 §11), and `@tree PATH` (write the cut once more as a tree unit's facts: `type class`, one `sub_class` each, `disjoint`; her own
 rules and their hosts read ../ontology/classes/facts.llp in that form; the table goes beside it, above.tsv).
 
     ontology/tools/cut.py            write
@@ -122,10 +124,13 @@ def files(root=O3):
     out, problems, report, exports = {}, [], {}, {}
     for name in cuts(root):
         text = open(os.path.join(root, "cuts", name, "cut")).read()
-        listed, free, tree = [], [], None
+        listed, free, tree, ported = [], [], None, []
         for line in text.splitlines():
             words = line.split("#")[0].split()
-            if words[:1] == ["@free"]:      # names of no class of the vocabulary: free ones, under a class of the cut
+            if words[:1] == ["@ported"]:    # classes of the cut that only a plugin's port brings (pruned where none does)
+                ported += words[1:]
+                listed += words[1:]
+            elif words[:1] == ["@free"]:      # names of no class of the vocabulary: free ones, under a class of the cut
                 free += [(x, words[1]) for x in words[2:]]
             elif words[:1] == ["@tree"]:    # also write the cut as a tree unit's facts (type class, sub_class, disjoint)
                 tree = words[1]
@@ -177,8 +182,13 @@ def files(root=O3):
                      "% never the same thing. DERIVED by ontology/tools/cut.py from ontology3 (the list cuts/" + name + "/cut, the",
                      "% vocabulary's statements): do not edit. A class, and why it is so, is kept in ontology3's modules.",
                      f"catalog onto_classes_facts 2."]
-            lines += wrap(listed + [x for x, _ in free], first="type class {", then="  ")
+            lines += wrap([c for c in listed if c not in ported] + [x for x, _ in free], first="type class {", then="  ")
             lines[-1] += "}."
+            if ported:   # only a plugin's port brings these: an image keeps those a port reaches (spec 21 §11)
+                lines += ["% classes only a plugin's port brings: an image whose composition says given: {ported: [ports]} keeps",
+                          "% those a port reaches, and drops the rest with every row naming them (metis-lang spec 21 §11)"]
+                lines += wrap(ported, first="type ported < class {", then="  ")
+                lines[-1] += "}."
             for c in listed:
                 lines += wrap([f"sub_class({c}, {p})." for p in one[c]] + [f"disjoint({a}, {b})." for a, b in said if a == c], then="  ") if one[c] or any(a == c for a, _ in said) else []
             lines += ["% free names: a closed type cannot take a new name, but it holds a few free ones"]

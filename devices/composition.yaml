@@ -10,3 +10,4 @@ planner: scenes
 response: 2
 world: {out: [ask_devices, ask_air, ask_comfort, ask_scenes, ask_timers, ask_agenda, ask_music, ask_habits, ask_glow, ask_temperament, ask_escalate, ask_routines, ask_told], in: []}   # from outside: the person's intents (the runtime's intent route)
 person: [ask_devices, ask_air, ask_comfort, ask_scenes, ask_timers, ask_agenda, ask_music, ask_habits, ask_glow, ask_temperament, ask_escalate, ask_routines, ask_told]   # those of world.out that are the person's goals to a card: routed by the director
+given: {ported: [ports]}   # metis-lang spec 21 §11: a class under ported is kept only if some member's port reaches it
