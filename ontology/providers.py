@@ -244,6 +244,34 @@ def table_flaws(o):
     return out
 
 
+def from_port(plugin_dir, tools, skills, o):
+    """A plugin whose adapter is its port (nina-live skills/nina/plugin-writing 4d: port.llp and its port.rows, in place
+    of ontology.yaml): the compiler has checked its classes and deeds against hers, ports.check what an adapter says;
+    here, that each of its module's own tools is named in the port once (a verb, or a verb's command), none named that
+    is not one, and each skill its plugin.yaml provides has its classes, each that skill's."""
+    import ports
+    out = [("port", w) for w in ports.check(ports.read(plugin_dir), plugin_dir)]
+    b = ports.read(plugin_dir)
+    named = {(v.get("cmd") or k) for part in ("own", "offers") for k, v in (b.get(part) or {}).items()}
+    for t in tools:
+        if t not in named:
+            out.append(("tool " + t, "not named in its port"))
+    for t in sorted(named - set(tools)):
+        out.append(("tool " + t, "named in its port, not a tool of plugin.yaml's module"))
+    prov = b.get("provides") or {}
+    for s in skills:
+        skill = o["skills"].get(s)
+        if skill is None:
+            out.append(("provides " + s, "not one of her skills (provides.yaml: %s)" % ", ".join(sorted(o["skills"]))))
+        elif s not in prov:
+            out.append(("provides " + s, "no classes named for it"))
+        else:
+            for c in prov[s] or []:
+                if not ({c} | o["above"].get(c, set())) & set(skill.get("classes") or []):
+                    out.append(("provides " + s, "class %s is not that skill's (%s)" % (c, ", ".join(skill["classes"]))))
+    return out
+
+
 def check(plugin_dir, o):
     """-> (name, kind, problems): problems are (what, why) pairs; none: tied."""
     man = yaml.safe_load(open(os.path.join(plugin_dir, "plugin.yaml"))) or {}
@@ -257,6 +285,8 @@ def check(plugin_dir, o):
         skills.append("channel")
     path = os.path.join(plugin_dir, "ontology.yaml")
     out = []
+    if not os.path.exists(path) and os.path.exists(os.path.join(plugin_dir, "port.rows")):
+        return name, kind, from_port(plugin_dir, tools, skills, o)
     if not os.path.exists(path):
         if tools or reads or skills:
             out.append(("ontology.yaml", "none: %d tools, readings %s, provides %s"

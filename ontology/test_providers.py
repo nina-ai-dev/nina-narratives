@@ -286,3 +286,27 @@ def test_has_consumer_kinds_are_judged_as_her_classes():
     assert j['air_purifier'] == 'device' and j['doorbell'] == 'device', (j['air_purifier'], j['doorbell'])
     # the kinds whose class comes in a later slice are not in the vocabulary yet
     assert not {'lawn_mower', 'siren', 'alarm_panel', 'security_camera'} & set(j)
+
+
+def test_an_adapter_that_is_its_port_is_checked_as_one():
+    """A plugin whose adapter is its port (port.rows in place of ontology.yaml; nina-live plugin-writing 4d) is tied
+    when its port names each of its module's own tools and gives each skill it provides its classes: here the port
+    fixture of ontology/testdata/adapters/tuya. CONTROLS: a tool its port does not name, and a skill it gives no class,
+    are each found; and with neither file, the plugin is untied as before."""
+    import shutil
+    tuya = os.path.join(os.path.dirname(os.path.abspath(__file__)), "testdata", "adapters", "tuya")
+    man = {"name": "tuya", "kind": "endpoints", "module": {"wasm": "x.wasm", "tools": [
+        {"name": n} for n in ("tuya_control", "lamp_dim", "tuya_devices", "docs_read")]}, "provides": {"home": {}}}
+
+    def found(change=None):
+        with tempfile.TemporaryDirectory() as d:
+            m = yaml.safe_load(yaml.safe_dump(man))
+            if change:
+                change(m)
+            yaml.safe_dump(m, open(os.path.join(d, "plugin.yaml"), "w"))
+            shutil.copy(os.path.join(tuya, "port.rows"), d)
+            return [w for w, _ in providers.check(d, providers.ontology())[2]]
+
+    assert found() == []
+    assert found(lambda m: m["module"]["tools"].append({"name": "tuya_scenes"})) == ["tool tuya_scenes"]
+    assert found(lambda m: m["provides"].update(desk={})) == ["provides desk"]
