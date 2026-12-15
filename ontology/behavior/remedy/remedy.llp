@@ -94,6 +94,17 @@ stage act {
   reach [dyn] : below(Q, M) * above(K, function) * pushing(K, Q, M) * applying(begin, K) -o idea(begin, K) * because(K, Q, M).
   %% The {C} must not be left like this: a person must hear of it (said once in its span: behavior/again).
   warn [dyn] : at_risk(C, Q, L) * minding(C, Q, L) * above(C, J) * grave(J, Q, L) -o warning(C, Q, L).
+  % ── what is drawn in works against what is done here (HA alignment §4.10: a window open is airing going on) ──
+  % An occurrence that draws a sphere's air (airing: a fan, or a window its contact says is open) began beside a
+  % function that pushes a quality the other way from the level that sphere has: what it draws in undoes it (a window
+  % open while heating on a cold day, or while cooling on a hot one). Its end is the idea; how it is ended is the
+  % host's (the fan's off; a window shut by hand, which she can only say). Once, at the edge the two go on together.
+  %% The {K} draws in {Q} {L} from {S}, against the {C}: it could end.
+  let_in [dyn] : joined(K, C, here) * draws(K, S) * airborne(Q) * carries(Q, S, here) * pushing(C, Q, M) * opp(M, L)
+    * $level_is(Q, S, L) * applying(end, K) -o idea(end, K) * because(K, Q, L).
+  %% The {K} draws in {Q} {L} from {S}, against the {C}: it could end (the two named the other way round).
+  let_in_back [dyn] : joined(C, K, here) * draws(K, S) * airborne(Q) * carries(Q, S, here) * pushing(C, Q, M) * opp(M, L)
+    * $level_is(Q, S, L) * applying(end, K) -o idea(end, K) * because(K, Q, L).
 }
 
 % Finish collecting causes in act. Pool just the current cause's options in remedies,

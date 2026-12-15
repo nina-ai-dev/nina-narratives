@@ -51,8 +51,11 @@ def type_terms(root):
     types = {}
     for domain in ORDER:
         with open(units.path(root, domain, "facts.llp")) as facts:
-            for name, body in re.findall(r"^type (\w+) \{([^}]*)\}", facts.read(), re.M):
-                types[name] = re.sub(r"%[^\n]*", "", body).split()
+            # a subtype's members are its parent's terms (type ported < class {…}: classes only a port brings)
+            for name, parent, body in re.findall(r"^type (\w+)(?: < (\w+))? \{([^}]*)\}", facts.read(), re.M):
+                words = re.sub(r"%[^\n]*", "", body).split()
+                key = parent or name
+                types[key] = types.get(key, []) + words
     return types
 
 
@@ -161,7 +164,7 @@ BAD = [  # (the flaw, the domain whose knowledge gets the row, the row)
     ("flaw_rank", "evidence", "outranks(assumed, sensed)."), ("flaw_peer", "evidence", "peer(sensed, forecast)."),
     ("flaw_mark", "activity", "lasting(pause, cooking)."), ("flaw_undo", "activity", "undoes(set, set)."), ("flaw_again", "activity", "piles(begin)."), ("flaw_back", "activity", "final(begin)."),
     ("flaw_order", "activity", "precedes(cleaning, cooking)."),
-    ("flaw_supply", "activity", "uses_up(cooking, music)."), ("flaw_user", "activity", "uses_up(food, cleaner)."),
+    ("flaw_supply", "activity", "uses_up(cooking, music)."), ("flaw_user", "activity", "uses_up(food, cleaner)."), ("flaw_ends_by", "activity", "ends_by(door, shut, closure)."),
     ("flaw_push", "influence", "pushes(cooking, temperature, low)."), ("flaw_self", "influence", "pushes(gathering, noise, high)."),
     ("flaw_ease", "remedy", "eases(raise, play, noise)."), ("flaw_shield", "remedy", "shields(shut, opening, noise, here)."),
     ("flaw_draw", "remedy", "draws(cooking, outside)."),

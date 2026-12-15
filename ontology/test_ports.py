@@ -1,6 +1,7 @@
 """Each thing a port can get wrong is found, by the compiler or by ports.check (the good port is the control)."""
 import copy
 import os
+import re
 import shutil
 import sys
 
@@ -127,6 +128,7 @@ def test_two_unrelated_adapters_said_as_ports():
     ('tuya', 'provides(home, lighting).', 'providing'),                   # a skill provided for nothing
     ('kitchen', 'reads_as(temperature, temperature, here).', 'observing'),
     ('kitchen', 'provides(provisioning, recipe).', 'providing'),
+    ('contacts', 'signs(lock_contact, standing_open).', 'observing'),     # a contact that tells her world nothing
 ])
 def test_a_port_missing_a_required_row_is_refused(tmp_path, name, row, says):
     got = adapter_compiled(tmp_path, name, row)
@@ -257,3 +259,26 @@ def test_open_waits_on_a_door_and_on_a_valve(tmp_path):
         assert does[verb] in lasting and does[verb] not in mild, (verb, does[verb])
     for verb in ('shut_garage', 'shut_valve', 'open_window'):
         assert does[verb] in mild and does[verb] not in lasting, (verb, does[verb])
+
+
+def test_open_and_closed_two_kinds_each():
+    """HA alignment slice 7 (§4.10), at the port: a window's contact signs airing and a fan does it; a lock's contact
+    and a garage door's contact sign standing_open, and each is shut by its own verb on a class of hers under closure,
+    the class her row ends_by(standing_open, shut, closure) names. Her rules see one occurrence; the kinds are here."""
+    c = ports.read(os.path.join(ADAPTERS, 'contacts'))
+    assert ports.check(c, os.path.join(ADAPTERS, 'contacts')) == []
+    assert c['signs'] == {'window_contact': 'airing', 'lock_contact': 'standing_open', 'garage_contact': 'standing_open'}
+    assert (c['offers']['on']['deed'], c['offers']['on']['class']) == ('begin', 'airing')
+    assert (c['offers']['off']['deed'], c['offers']['off']['class']) == ('end', 'airing')
+    shut = {v: o['class'] for v, o in c['offers'].items() if o['deed'] == 'shut'}
+    assert shut == {'lock': 'lock', 'close': 'door'}
+    tree = open(os.path.join(HERE, 'classes', 'facts.llp')).read()
+    up = dict(re.findall(r'sub_class\((\w+), (\w+)\)', tree))
+    def above(k):
+        while k in up:
+            k = up[k]
+            yield k
+    assert all('closure' in above(k) for k in shut.values()), shut
+    assert 'phenomenon' in above('standing_open') and 'occurrence' in above('standing_open')
+    facts = open(os.path.join(HERE, 'behavior', 'activity', 'facts.llp')).read()
+    assert 'ends_by(standing_open, shut, closure).' in facts and 'without(rest, standing_open).' in facts

@@ -62,6 +62,10 @@ expects(night, rest).
 % what a rest goes without: light, and play (music, viewing). Nothing here says what to do about it: an idea to end
 % it, which the agency weighs like any idea of hers (the night sweep as one instance of an expectation unmet)
 without(rest, lighting). without(rest, play).
+% a door, a gate or a lock left open: a rest goes without it, and what ends it is the closure's shut (one row, for
+% every closure: a lock's, a garage door's, a valve's). By day nothing expects a rest, so nothing is out of place
+without(rest, standing_open).
+ends_by(standing_open, shut, closure).
 
 % The HA configuration server edits a standing plan. Arming its triggers is distinct from a run.
 % Keeping a routine (arm) and turning it off (disarm) are mild: either is taken back at a word, and a routine's

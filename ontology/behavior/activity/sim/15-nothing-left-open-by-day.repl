@@ -1,0 +1,6 @@
+% NOTHING (the CONTROL): by day nothing expects a rest, so a door left open is not out of place
+assert part(day)
+assert at(standing_open,here)
+assert check(standing_open)
+run 40
+state

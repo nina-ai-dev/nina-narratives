@@ -14,5 +14,7 @@ physical_object information
 # class of hers covers (the dog barking) is bound to one for as long as it stands; her rules know nothing of it but
 # that it is an occurrence, and what her model supposes of it (ontology/pursuit: supposed). LOOP.md, open words.
 @free occurrence unnamed_a unnamed_b unnamed_c
+# Only a plugin's port brings these (a sensor that signs it): an image keeps them where some port reaches them
+@ported standing_open
 # Her rules and their hosts (metis-runtime's ontolink, nina-live) read the tree from this file, line by line.
 @tree ../../classes/facts.llp

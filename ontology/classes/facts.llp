@@ -8,6 +8,9 @@ type class { thing agent person group service_agent place device opening window 
   dehumidifying lighting shading timer scene mood climate weather rain sunshine frost heatwave storm hazard smoke leak
   gas_hazard overheating arrival lingering coming_back work journey leg stop departure disruption ticket order parcel
   delivery recipe calendar document document_collection feed physical_object information unnamed_a unnamed_b unnamed_c}.
+% classes only a plugin's port brings: an image whose composition says given: {ported: [ports]} keeps
+% those a port reaches, and drops the rest with every row naming them (metis-lang spec 21 §11)
+type ported < class { standing_open}.
 sub_class(agent, thing). disjoint(agent, information). disjoint(agent, occurrence). disjoint(agent, physical_object).
   disjoint(agent, place).
 sub_class(person, agent). disjoint(person, service_agent).
@@ -65,7 +68,7 @@ sub_class(sunshine, weather).
 sub_class(frost, weather).
 sub_class(heatwave, weather).
 sub_class(storm, weather).
-sub_class(hazard, phenomenon). disjoint(hazard, weather).
+sub_class(hazard, phenomenon). disjoint(hazard, standing_open). disjoint(hazard, weather).
 sub_class(smoke, hazard).
 sub_class(leak, hazard).
 sub_class(gas_hazard, hazard).
@@ -101,5 +104,6 @@ sub_class(feed, record). disjoint(feed, order). disjoint(feed, plan). disjoint(f
 sub_class(physical_object, thing). disjoint(physical_object, place).
 sub_class(information, thing). disjoint(information, occurrence). disjoint(information, physical_object).
   disjoint(information, place).
+sub_class(standing_open, phenomenon). disjoint(standing_open, weather).
 % free names: a closed type cannot take a new name, but it holds a few free ones
 sub_class(unnamed_a, occurrence). sub_class(unnamed_b, occurrence). sub_class(unnamed_c, occurrence).

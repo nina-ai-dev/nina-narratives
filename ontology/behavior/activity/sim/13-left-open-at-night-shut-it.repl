@@ -1,0 +1,7 @@
+% a lock or a garage door left open at night (its contact signs standing_open): out of place, and what ends it is
+% the closure's shut (one row: ends_by), not an end of its own
+assert part(night)
+assert at(standing_open,here)
+assert check(standing_open)
+run 40
+state

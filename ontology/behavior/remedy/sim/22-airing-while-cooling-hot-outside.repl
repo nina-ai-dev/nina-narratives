@@ -1,0 +1,7 @@
+% airing begun while cooling, and it is hot outside: a second function, the quality the other way
+assert at(cooling,here)
+assert at(airing,here)
+assert level_is(temperature,outside,high)
+assert joined(airing,cooling,here)
+run 40
+state

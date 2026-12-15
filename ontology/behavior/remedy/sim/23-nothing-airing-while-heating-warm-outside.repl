@@ -1,0 +1,7 @@
+% NOTHING (the CONTROL): airing begun while heating, but it is warm outside: what it draws in helps
+assert at(heating,here)
+assert at(airing,here)
+assert level_is(temperature,outside,high)
+assert joined(airing,heating,here)
+run 40
+state

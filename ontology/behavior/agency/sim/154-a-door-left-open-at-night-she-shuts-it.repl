@@ -1,0 +1,6 @@
+% night, a door or a lock left open: her idea is to shut the closure, mild, so hers to do
+assert part(night)
+assert at(standing_open,here)
+assert check(standing_open)
+run 40
+state
