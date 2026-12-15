@@ -1,0 +1,7 @@
+% CONTROL: "it is damp here" is kept over a fair reading that does not move (no edge is told), and a move of another quality (noise) leaves it
+assert level_is(humidity,here,fair)
+assert level_said(humidity,here,high)
+run 20
+assert read_anew(noise,here)
+run 40
+state

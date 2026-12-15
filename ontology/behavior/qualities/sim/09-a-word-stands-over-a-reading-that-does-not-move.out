@@ -1,0 +1,3 @@
+level_is(humidity,here,fair) 1
+level_word(humidity,here,high) 1
+read_anew(noise,here) 1

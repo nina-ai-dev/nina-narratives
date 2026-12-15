@@ -1,0 +1,6 @@
+% the same on a quality unrelated to humidity, and another sphere: "it is cold outside" is kept, and a reading of the temperature outside that moves after it takes its place
+assert level_said(temperature,outside,low)
+run 20
+assert read_anew(temperature,outside)
+run 40
+state

@@ -1,0 +1,6 @@
+% "it is damp here", then "it is fine now": the newer word takes the place of the older one
+assert level_said(humidity,here,high)
+run 20
+assert level_said(humidity,here,fair)
+run 40
+state

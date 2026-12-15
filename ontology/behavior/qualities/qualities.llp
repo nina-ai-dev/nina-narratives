@@ -35,6 +35,9 @@ pred wanted(quality, sphere, level) : qualities.     % a goal: somebody wants it
 pred below(quality, level) : qualities.              % for one beat: it is fair here, and that level is wanted
 pred asked_why(quality, level) : qualities.          % an edge: a person asks why it is so here, at the level their words carry
 pred reads_fair(quality) : qualities.                % their why, where it reads fair here: nothing to explain
+pred level_said(quality, sphere, level) : qualities.     % an edge: a person says it is so there, now
+pred level_word(quality, sphere, level) : qualities. % their word, kept: it stands until a reading of it moves after it
+pred read_anew(quality, sphere) : qualities.         % an edge: a reading of it has just moved (told beside its became)
 
 stage act {
   %% {Q} is {L} here: why?
@@ -53,8 +56,18 @@ stage act {
   why_read [dyn] : asked_why(Q, M) * $level_is(Q, here, L) * trouble(L) -o why(Q, L) * looking(Q, L).
   %% You ask why the {Q} is so: it reads fair here, so there is nothing to explain.
   why_fair [dyn] : asked_why(Q, M) * $level_is(Q, here, fair) -o reads_fair(Q).
+  % Newer evidence wins (ledger X9): a person's word about a level is kept, and a reading of it that moves after it is
+  % the newer, so the word goes. The order of the beats is the order of the evidence: no clock is read. A reading that
+  % does not move tells no edge, and the word stands (its stand of some minutes is the semantic world's, not this).
+  % read_anew, not became: notice, miss, over and under take became, and a word's own question tells one too.
+  %% A newer word about the {Q} {S} takes the place of the older one.
+  newer_word [dyn] : level_said(Q, S, L) * level_word(Q, S, M) -o level_said(Q, S, L).
+  %% A reading of the {Q} {S} moved after their word: the reading is the newer, and their word goes.
+  newer_reading [dyn] : level_word(Q, S, L) * $read_anew(Q, S) -o ().
 }
 
 % their why where nothing is read here (the edge no stage rule took): asked at their own level, when it is not fair
 %% You ask why the {Q} is {M}: nothing reads it here, so I look into why at your word.
 qui why_unread [dyn] : act * asked_why(Q, M) * trouble(M) -o act * why(Q, M) * looking(Q, M).
+%% Their word about the {Q} {S} stands: it is {L}.
+qui word_stands [dyn] : act * level_said(Q, S, L) -o act * level_word(Q, S, L).

@@ -1,0 +1,7 @@
+% newer evidence wins (X9): "it is damp here" is kept; the humidity read anew after it (it moved: the kitchen dried) is the newer, and the word goes
+assert level_said(humidity,here,high)
+run 20
+assert read_anew(humidity,here)
+assert became(humidity,here,fair)
+run 40
+state
