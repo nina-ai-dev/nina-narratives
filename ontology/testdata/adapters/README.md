@@ -10,4 +10,8 @@
   of a class of hers (recipes), a value reading (the kitchen's temperature), a true reading (someone at the hob), and
   her `provisioning` skill for recipes.
 
-Neither is a plugin of hers: they are fixtures, and their `port.rows` are written by `ontology/ports.py --write`.
+Two more for `reaches` (the parts of a contact a deed reaches): **mail**, a mail provider's draft (tell a person,
+told apart by its `action`, at a contact's mail only), and **chat**, a chat provider's send (at a contact's WhatsApp
+only), as her own `app/ontology.yaml` says them.
+
+None is a plugin of hers: they are fixtures, and their `port.rows` are written by `ontology/ports.py --write`.

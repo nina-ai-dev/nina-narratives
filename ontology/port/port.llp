@@ -47,8 +47,10 @@ bwd by(verb, slot, setting).          % its command's argument has this value fo
                                       % `tuya_control` with action on or off); told_by is the other way, her frame's
 bwd reads(verb, class).               % its own verb reads what there is of a class of hers: her tasks may read it
 bwd hosted(verb).                     % her host calls it, never a task (a package's readings or what it is told)
+type address {mail whatsapp}.         % the parts of a contact her host knows (nina-live contactAddress): hers, closed
+bwd reaches(verb, address).           % its deed reaches someone at this part only; with no row, at any
 interface offering (offered) : one does fits may told_by may usual may persons may filled may runs may fired_by
-  may approved_for may by.
+  may approved_for may by may reaches.
 interface owning (own) : passes may drafts may runs may reads may hosted.
 interface replaying (replayed) : replays.
 
