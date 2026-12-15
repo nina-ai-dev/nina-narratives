@@ -1,6 +1,6 @@
-% a member that keeps its state: the cause is known (airing keeps the air fresher than fair) and her rules pool no way for it (no function of hers lowers freshness; it was dry air under a dehumidifier until humidifying, ha-alignment slice 3, became a way): the look asks for a next step (step_wanted), and the stop waits for it
-assert level_is(freshness,here,high)
-assert at(airing,here)
-assert wish(freshness)
+% a member that keeps its state: the cause is known (a storm keeps it loud) and her rules pool no way for it (weather is no function of hers to end, and nothing of hers lowers noise; it was airing keeping the air fresh until a running function that is the cause was eased by its end, and dry air under a dehumidifier before): the look asks for a next step (step_wanted), and the stop waits for it
+assert level_is(noise,here,high)
+assert at(storm,here)
+assert wish(noise)
 run 60
 state

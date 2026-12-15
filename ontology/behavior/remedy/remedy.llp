@@ -31,6 +31,9 @@ bwd drawer_last(class).
 easing(D, K, Q) :- above(K, J), eases(D, J, Q).
 guarding(D, K) :- above(K, J), guards(D, J).
 against(K, Q, L) :- above(K, function), pushing(K, Q, M), opp(L, M).
+% a function of hers that drives a quality is eased by its own end: the cause ended, before another function is begun
+% against it (a humidifier making the air humid is ended; a dehumidifier is not begun beside it)
+easing(end, K, Q) :- above(K, function), pushing(K, Q, L).
 flaw_ease(D, K, Q) :- eases(D, K, Q), drives(D).
 flaw_shield(D, K, Q) :- shields(D, K, Q, here).
 flaw_draw(K) :- draws(K, S), never(K, function).
@@ -158,6 +161,9 @@ stage remedies {
   %% {E} a {K} to keep out what comes from {S}.
   by_shutting [dyn] : remedy_work(shut_out, T, Q, L, C, S) * $remedy_active(T, Q, L, C, S)
     * remedy_opportunity(shut_out, T, Q, L, C, S) * shields(E, K, Q, S) * applying(E, K) -o remedy_option(E, K).
+  %% The {C} that drives it is ended: a {K} begun against it is passed over.
+  end_first [dyn] : $remedy_option(end, C) * $remedy_active(named, Q, L, C, S) * remedy_option(begin, K) * against(K, Q, L)
+    -o ().
   %% The same way could help this cause.
   merge_remedy_options [dyn] : remedy_option(E, K) * remedy_option(E, K) * applying(E, K) -o remedy_option(E, K).
   %% More than one cause points to the same deed: {E} a {K} once.

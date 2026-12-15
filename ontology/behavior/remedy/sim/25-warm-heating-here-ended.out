@@ -1,0 +1,7 @@
+at(heating,here) 1
+because(heating,temperature,high) 1
+cause(temperature,high,heating,here) 1
+idea(end,heating) 1
+walked(temperature,high) 1
+want(draw,temperature,high,heating,here) 1
+why(temperature,high) 1

@@ -361,7 +361,7 @@ def main():
     print("\n== 3. what is left open")
     got, _ = extents(root, ORDER, ["applying", "milding", "lastingly", "allowed", "barred", "beats", "peers", "above", "can_object",
                                    "way_of", "shows_within", "easer_first", "easer_next", "easer_last", "opposer_first",
-                                   "opposer_next", "opposer_last", "drawer_first", "drawer_next", "drawer_last", "eases",
+                                   "opposer_next", "opposer_last", "drawer_first", "drawer_next", "drawer_last", "eases", "easing",
                                    "pushing", "draws", "pushes", "pusher_first", "pusher_next", "pusher_last",
                                    "pusher_none", "trouble"], bwd)
     # every way of a wish has its time (pursuit facts.llp, shows_within): a way with none is never told done
@@ -376,7 +376,8 @@ def main():
     one = lambda n: {x for (x,) in got[n]}
     functions = {a for a, b in got["above"] if b == "function"}
     for name, members, first, nxt, last in [
-            ("easer_next", sorted({d for d, _, _ in got["eases"]}), one("easer_first"), got["easer_next"], one("easer_last")),
+            ("easer_next", sorted({d for d, _, _ in got["easing"]}),   # its rows and its rules (end eases a function)
+            one("easer_first"), got["easer_next"], one("easer_last")),
             ("opposer_next", sorted({k for k, _, _ in got["pushing"] if k in functions}), one("opposer_first"), got["opposer_next"], one("opposer_last")),
             ("drawer_next", sorted({k for k, _ in got["draws"]}), one("drawer_first"), got["drawer_next"], one("drawer_last"))]:
         faults = chain_faults(members, first, nxt, last)
