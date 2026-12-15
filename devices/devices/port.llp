@@ -43,7 +43,7 @@ persons(shut).
 persons(play).
 persons(pause).
 % its notions, each tied to one class of hers: the person's words for the kinds its verbs reach (its `kind` slot's)
-type devices_notion < notion {light device door shade player climate fan dehumidifier heater cooler tv speaker window valve}.
+type devices_notion < notion {light device door shade player climate fan dehumidifier humidifier heater cooler tv speaker window valve}.
 stands_for(light, broad, lighting).
 stands_for(device, broad, function).
 stands_for(door, broad, door).
@@ -52,6 +52,7 @@ stands_for(player, broad, play).
 stands_for(climate, broad, climate).
 stands_for(fan, broad, airing).
 stands_for(dehumidifier, broad, dehumidifying).
+stands_for(humidifier, broad, humidifying).
 stands_for(heater, broad, heating).
 stands_for(cooler, broad, cooling).
 stands_for(tv, broad, viewing).

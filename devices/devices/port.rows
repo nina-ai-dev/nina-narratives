@@ -31,6 +31,7 @@ T ha_climate_heat_cool ha_climate open
 T ha_climate_auto ha_climate open
 T ha_humidifier ha_entity base
 T ha_humidifier_dehumidifier ha_humidifier open
+T ha_humidifier_humidifier ha_humidifier open
 T ha_cover ha_entity base
 T ha_cover_awning ha_cover open
 T ha_cover_blind ha_cover open
@@ -67,7 +68,7 @@ T ha_zone ha_entity open
 T ha_weather ha_entity open
 T ha_todo ha_entity open
 T devices_verb offered closed on off set stop open shut play pause
-T devices_notion notion closed light device door shade player climate fan dehumidifier heater cooler tv speaker window valve
+T devices_notion notion closed light device door shade player climate fan dehumidifier humidifier heater cooler tv speaker window valve
 H approved_for
 H by
 H does
@@ -81,6 +82,7 @@ h off end *ha_climate_heat_cool
 h off end *ha_fan
 h off end *ha_humidifier
 h off end *ha_humidifier_dehumidifier
+h off end *ha_humidifier_humidifier
 h off end *ha_light
 h off end *ha_media_player
 h off end *ha_media_player_projector
@@ -102,6 +104,7 @@ h on begin *ha_climate_heat_cool
 h on begin *ha_fan
 h on begin *ha_humidifier
 h on begin *ha_humidifier_dehumidifier
+h on begin *ha_humidifier_humidifier
 h on begin *ha_light
 h on begin *ha_media_player
 h on begin *ha_media_player_projector
@@ -154,6 +157,7 @@ h set set *ha_cover_shutter
 h set set *ha_fan
 h set set *ha_humidifier
 h set set *ha_humidifier_dehumidifier
+h set set *ha_humidifier_humidifier
 h set set *ha_light
 h set set *ha_media_player
 h set set *ha_media_player_projector
@@ -215,6 +219,7 @@ h *ha_cover_shutter shading
 h *ha_cover_window window
 h *ha_fan airing
 h *ha_humidifier_dehumidifier dehumidifying
+h *ha_humidifier_humidifier humidifying
 h *ha_light lighting
 h *ha_lock lock
 h *ha_media_player_projector viewing
@@ -251,6 +256,7 @@ h *ha_cover_shutter cover_shutter
 h *ha_cover_window cover_window
 h *ha_fan fan
 h *ha_humidifier_dehumidifier humidifier_dehumidifier
+h *ha_humidifier_humidifier humidifier_humidifier
 h *ha_light light
 h *ha_lock lock
 h *ha_media_player_projector media_player_projector
@@ -305,6 +311,7 @@ h device broad function
 h door broad door
 h fan broad airing
 h heater broad heating
+h humidifier broad humidifying
 h light broad lighting
 h player broad play
 h shade broad shading

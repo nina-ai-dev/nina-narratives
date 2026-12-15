@@ -106,11 +106,12 @@ type ha_todo < ha_entity open.               is_a(X, record) :- X : ha_todo.   %
 % cover or a humidifier with no device class, a new-class leaf before its slice) declares nothing, and a deed over
 % kinds on that device is declined, never guessed. Climate is classed by its hvac_modes, not a device class: its
 % labels wait for the host's rule from the modes.
-type ha_label < label {light fan vacuum humidifier_dehumidifier cover_awning cover_blind cover_curtain cover_shade cover_shutter cover_door cover_garage cover_gate cover_window cover_damper lock valve_water valve_gas switch_outlet switch_switch switch media_player_tv media_player_projector media_player_speaker media_player_receiver media_player scene script automation schedule timer calendar person zone weather todo}.
+type ha_label < label {light fan vacuum humidifier_dehumidifier humidifier_humidifier cover_awning cover_blind cover_curtain cover_shade cover_shutter cover_door cover_garage cover_gate cover_window cover_damper lock valve_water valve_gas switch_outlet switch_switch switch media_player_tv media_player_projector media_player_speaker media_player_receiver media_player scene script automation schedule timer calendar person zone weather todo}.
 known_as(X, light) :- X : ha_light.
 known_as(X, fan) :- X : ha_fan.
 known_as(X, vacuum) :- X : ha_vacuum.
 known_as(X, humidifier_dehumidifier) :- X : ha_humidifier_dehumidifier.
+known_as(X, humidifier_humidifier) :- X : ha_humidifier_humidifier.
 known_as(X, cover_awning) :- X : ha_cover_awning.
 known_as(X, cover_blind) :- X : ha_cover_blind.
 known_as(X, cover_curtain) :- X : ha_cover_curtain.

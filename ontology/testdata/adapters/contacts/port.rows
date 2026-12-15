@@ -146,6 +146,7 @@ h *ha_cover_shutter cover_shutter
 h *ha_cover_window cover_window
 h *ha_fan fan
 h *ha_humidifier_dehumidifier humidifier_dehumidifier
+h *ha_humidifier_humidifier humidifier_humidifier
 h *ha_light light
 h *ha_lock lock
 h *ha_media_player_projector media_player_projector
