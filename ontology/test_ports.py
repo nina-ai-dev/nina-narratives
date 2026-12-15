@@ -189,3 +189,43 @@ def test_a_migrated_ports_kind_with_no_class_is_refused(tmp_path):
     with pytest.raises(ValueError) as e:
         ports.compiled(f.parent)
     assert 'music_player' in str(e.value) and 'individuals' in str(e.value), e.value
+
+
+HA = os.path.join(HERE, 'port', 'ha.llp')
+HA_PORT = 'catalog t_port 1.\ninclude "ontology/port/ha.llp".\ntype t_verb < offered {on}.\ndoes(on, begin, X) :- X : ha_light.\n'
+
+
+def ha_rows(tmp_path, ha_text=None):
+    """A port over Home Assistant's tree (ontology/port/ha.llp, or that text in its place): its rows, or the refusal."""
+    (tmp_path / 't').mkdir()
+    (tmp_path / 't' / 'port.llp').write_text(HA_PORT)
+    if ha_text is None:
+        return ports.compiled(tmp_path / 't')
+    was = open(HA).read()
+    try:
+        open(HA, 'w').write(ha_text)
+        return ports.compiled(tmp_path / 't')
+    finally:
+        open(HA, 'w').write(was)
+
+
+def test_every_leaf_of_has_tree_is_one_class_of_hers(tmp_path):
+    """HA's tree (slice 1 of the HA alignment): each leaf, a type with members, says exactly one is_a; a domain with
+    device classes is a base with none. The interface individuals holds, and ports.rows reads every leaf's class."""
+    got = ha_rows(tmp_path)
+    leaves = sorted(x.split()[1] for x in got.splitlines() if x.startswith('T ha_') and x.split()[3] == 'open')
+    isa = sorted(x.split()[1][1:] for x in got.splitlines() if x.startswith('h *ha_'))
+    assert leaves == isa and len(leaves) > 30, (leaves, isa)
+    bases = {x.split()[1] for x in got.splitlines() if x.startswith('T ha_') and x.split()[3] == 'base'}
+    assert {'ha_entity', 'ha_climate', 'ha_cover', 'ha_switch', 'ha_media_player'} <= bases, bases
+    ports.rows(got)
+
+
+def test_a_leaf_with_two_classes_is_refused(tmp_path):
+    """CONTROL: a leaf of HA's tree with a second is_a is refused by the compiler, never one of the two taken."""
+    s = open(HA).read()
+    row = 'is_a(X, airing) :- X : ha_fan.'
+    assert row in s
+    with pytest.raises(ValueError) as e:
+        ha_rows(tmp_path, s.replace(row, row + '  is_a(X, cooling) :- X : ha_fan.'))
+    assert "'ha_fan' gives 2 rows of is_a" in str(e.value), e.value

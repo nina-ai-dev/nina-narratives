@@ -1,0 +1,98 @@
+% ontology/port/ha: Home Assistant's abstraction of a device, domain -> device class, as types under `individual`,
+% each leaf saying once which class of hers it is (revisor's HA alignment, s-bc9a6dee steps/ha-alignment.md v2, §2 and
+% §3a; slice 1). A port of a plugin over Home Assistant includes this file in place of terms.llp, and says its verbs
+% over these leaves: `does(on, begin, X) :- X : ha_fan.`
+% - A domain with device classes is a base: no is_a of its own; its members arrive in its leaves. A domain with none is
+%   its own leaf.
+% - A leaf no plugin uses has no members and costs nothing: an open type's members arrive with the devices.
+% - A leaf whose class of hers is not in her ontology yet is written here commented out, with the slice that adds the
+%   class (§4, §6). It is never put under a nearest class: a device of that kind is declined until its slice lands.
+% - HA's tree only groups kinds: her rules are over her classes, and a difference between kinds is a fact on hers (§2).
+% Left out, with the reason (§3a, §3b):
+% - remote: the means to command another device, whose deed is on what it controls;
+% - notify: her deed `tell` on a person, a channel and not a thing;
+% - button, update, number, select, text, date, time, datetime, input_*, counter: the host's (a device's upkeep, a
+%   setting said by that device's verb with `by`, a number);
+% - image, image_processing, conversation, stt, tts, wake_word, assist_satellite: the host's (a picture, her voice);
+% - device_tracker, sun, event (doorbell, motion, button): signs and readings of a port's sensors, not things;
+% - every sensor and binary_sensor device class (§3b): a sensor of a port (measures, reads_as, signs), not a member.
+catalog onto_ha 1.
+include "terms.llp".
+
+type ha_entity < individual open.
+
+% light, fan, vacuum: a domain with no device class is its own leaf
+type ha_light < ha_entity open.               is_a(X, lighting) :- X : ha_light.
+type ha_fan < ha_entity open.                 is_a(X, airing) :- X : ha_fan.
+type ha_vacuum < ha_entity open.              is_a(X, cleaning) :- X : ha_vacuum.
+
+% climate: one kind per hvac_mode (a unit's class is its mode's)
+type ha_climate < ha_entity open.
+type ha_climate_heat < ha_climate open.       is_a(X, heating) :- X : ha_climate_heat.
+type ha_climate_cool < ha_climate open.       is_a(X, cooling) :- X : ha_climate_cool.
+type ha_climate_dry < ha_climate open.        is_a(X, dehumidifying) :- X : ha_climate_dry.
+type ha_climate_fan_only < ha_climate open.   is_a(X, airing) :- X : ha_climate_fan_only.
+type ha_climate_heat_cool < ha_climate open.  is_a(X, climate) :- X : ha_climate_heat_cool.   % a place kept to a wanted air
+type ha_climate_auto < ha_climate open.       is_a(X, climate) :- X : ha_climate_auto.
+
+% humidifier
+type ha_humidifier < ha_entity open.
+type ha_humidifier_dehumidifier < ha_humidifier open.   is_a(X, dehumidifying) :- X : ha_humidifier_dehumidifier.
+% slice 3, humidifying: type ha_humidifier_humidifier < ha_humidifier open.   is_a(X, humidifying) :- X : ha_humidifier_humidifier.
+
+% water_heater
+% slice 4, water_heating: type ha_water_heater < ha_entity open.   is_a(X, water_heating) :- X : ha_water_heater.
+
+% cover
+type ha_cover < ha_entity open.
+type ha_cover_awning < ha_cover open.         is_a(X, shading) :- X : ha_cover_awning.
+type ha_cover_blind < ha_cover open.          is_a(X, shading) :- X : ha_cover_blind.
+type ha_cover_curtain < ha_cover open.        is_a(X, shading) :- X : ha_cover_curtain.
+type ha_cover_shade < ha_cover open.          is_a(X, shading) :- X : ha_cover_shade.
+type ha_cover_shutter < ha_cover open.        is_a(X, shading) :- X : ha_cover_shutter.
+type ha_cover_door < ha_cover open.           is_a(X, door) :- X : ha_cover_door.
+type ha_cover_garage < ha_cover open.         is_a(X, door) :- X : ha_cover_garage.
+type ha_cover_gate < ha_cover open.           is_a(X, door) :- X : ha_cover_gate.
+type ha_cover_window < ha_cover open.         is_a(X, window) :- X : ha_cover_window.
+type ha_cover_damper < ha_cover open.         is_a(X, airing) :- X : ha_cover_damper.   % a flap in a ventilation duct
+
+% A cover or a humidifier with no device class has no leaf: §3a gives it no one class of hers, and it is declined.
+
+% lock, valve (closure, slice 2: a valve is a closure directly, with no class of its own)
+type ha_lock < ha_entity open.                is_a(X, lock) :- X : ha_lock.
+% slice 2, closure: type ha_valve < ha_entity open.
+% slice 2, closure: type ha_valve_water < ha_valve open.   is_a(X, closure) :- X : ha_valve_water.
+% slice 2, closure: type ha_valve_gas < ha_valve open.     is_a(X, closure) :- X : ha_valve_gas.
+
+% switch: HA says no more than on and off. A switch HA makes another kind (switch_as_x) is that kind's, and a plugin
+% that knows what a switch drives puts its own type under ha_switch with that class (nina-ha-plugin air's heater).
+type ha_switch < ha_entity open.
+type ha_switch_outlet < ha_switch open.       is_a(X, function) :- X : ha_switch_outlet.
+type ha_switch_switch < ha_switch open.       is_a(X, function) :- X : ha_switch_switch.
+type ha_switch_unclassed < ha_switch open.    is_a(X, function) :- X : ha_switch_unclassed.
+
+% media_player: a player HA gives no device class is play, the parent of both
+type ha_media_player < ha_entity open.
+type ha_media_player_tv < ha_media_player open.          is_a(X, viewing) :- X : ha_media_player_tv.
+type ha_media_player_projector < ha_media_player open.   is_a(X, viewing) :- X : ha_media_player_projector.
+type ha_media_player_speaker < ha_media_player open.     is_a(X, music) :- X : ha_media_player_speaker.
+type ha_media_player_receiver < ha_media_player open.    is_a(X, music) :- X : ha_media_player_receiver.
+type ha_media_player_unclassed < ha_media_player open.   is_a(X, play) :- X : ha_media_player_unclassed.
+
+% the new classes of §4, each with its slice
+% slice 6, mowing: type ha_lawn_mower < ha_entity open.   is_a(X, mowing) :- X : ha_lawn_mower.
+% slice 5, alarming: type ha_siren < ha_entity open.   is_a(X, alarming) :- X : ha_siren.
+% slice 5, guarding: type ha_alarm_control_panel < ha_entity open.   is_a(X, guarding) :- X : ha_alarm_control_panel.
+% slice 6, watching: type ha_camera < ha_entity open.   is_a(X, watching) :- X : ha_camera.
+
+% what a home keeps: plans, records, people and places
+type ha_scene < ha_entity open.               is_a(X, scene) :- X : ha_scene.
+type ha_script < ha_entity open.              is_a(X, automation_definition) :- X : ha_script.
+type ha_automation < ha_entity open.          is_a(X, automation_definition) :- X : ha_automation.
+type ha_schedule < ha_entity open.            is_a(X, automation_definition) :- X : ha_schedule.   % a routine by the clock
+type ha_timer < ha_entity open.               is_a(X, timer) :- X : ha_timer.
+type ha_calendar < ha_entity open.            is_a(X, calendar) :- X : ha_calendar.   % its events are appointments
+type ha_person < ha_entity open.              is_a(X, person) :- X : ha_person.
+type ha_zone < ha_entity open.                is_a(X, place) :- X : ha_zone.
+type ha_weather < ha_entity open.             is_a(X, weather) :- X : ha_weather.
+type ha_todo < ha_entity open.               is_a(X, record) :- X : ha_todo.   % the list; its items are her tasks (revisor)
