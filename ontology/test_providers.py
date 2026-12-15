@@ -278,9 +278,11 @@ def test_has_consumer_kinds_are_judged_as_her_classes():
     device: neither is judged, and a deed naming one must say which."""
     j = judged_by_her_table()
     want = {'speaker': 'music', 'robot_vacuum': 'cleaning', 'garage_door': 'door', 'curtain': 'shading',
-            'television': 'viewing', 'dehumidifier': 'dehumidifying', 'air_purifier': 'airing', 'smart_plug': 'function',
+            'television': 'viewing', 'dehumidifier': 'dehumidifying', 'smart_plug': 'function',
             'audio_visual_equipment': 'play'}
     assert {k: j.get(k) for k in want} == want
     assert j['heat_pump'] is None and j['gas_valve'] is None, (j['heat_pump'], j['gas_valve'])
+    # CONTROL: a purifier draws no outside air and a doorbell is a sign: neither is judged as a class of hers
+    assert j['air_purifier'] == 'device' and j['doorbell'] == 'device', (j['air_purifier'], j['doorbell'])
     # the kinds whose class comes in a later slice are not in the vocabulary yet
     assert not {'lawn_mower', 'siren', 'alarm_panel', 'security_camera'} & set(j)

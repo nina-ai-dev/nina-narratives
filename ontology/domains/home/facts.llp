@@ -64,6 +64,8 @@ property(serves). domain(serves, physical_object). kinds_hold(serves, air_handli
 % which (as a climate unit by its modes)
 kinds_hold(serves, smart_plug, function). kinds_hold(serves, speaker, music). kinds_hold(serves, television, viewing).
   kinds_hold(serves, projector, viewing). kinds_hold(serves, robot_vacuum, cleaning).
-  kinds_hold(serves, dehumidifier, dehumidifying). kinds_hold(serves, air_purifier, airing).
+  kinds_hold(serves, dehumidifier, dehumidifying).
   kinds_hold(serves, heat_pump, heating). kinds_hold(serves, heat_pump, cooling).
-  kinds_hold(serves, doorbell, arrival).
+% An air purifier serves nothing of hers yet: airing draws the outside's air, and a purifier draws none (claudia); it
+% waits for a class of its own. A doorbell serves nothing: it is a sign of an arrival (a port's signs), not a thing
+% commanded. Both are judged as a device, which takes no deed as such

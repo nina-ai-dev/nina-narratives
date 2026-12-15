@@ -115,7 +115,7 @@ air_loop	thing
 air_plenum	device	
 air_pressure_sensor_point	information	
 air_pressure_setpoint	information	
-air_purifier	device	airing
+air_purifier	device	
 air_quality	thing	
 air_quality_sensor_point	information	
 air_static_pressure_sensor_point	information	
@@ -1259,7 +1259,7 @@ domestic_water_loop	thing
 donate_action	occurrence	
 donor_density	thing	
 donor_ionization_energy	thing	
-doorbell	device	arrival
+doorbell	device	
 dose_equivalent	thing	
 dose_equivalent_quality_factor	thing	
 dose_equivalent_rate	thing	
