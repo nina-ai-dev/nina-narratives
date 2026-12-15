@@ -76,7 +76,7 @@ def rows(text):
 
 def read(folder):
     """A domain's port: {domain, offers: {VERB: {deed, class, where, default, hers, takes, cmd, fired, approval_scope,
-    by}}, own: {VERB: {effects, cmd, toward, reads, hosted}}, reports, noted, concepts, observes, values, signs,
+    by, reaches}}, own: {VERB: {effects, cmd, toward, reads, hosted}}, reports, noted, concepts, observes, values, signs,
     provides, kind, readings, told}. `tells`: each sensor's ways of telling her world (one is right).
     A port written before a row was in her vocabulary has none of it."""
     folder = Path(folder)
@@ -85,7 +85,7 @@ def read(folder):
     at = lambda v: spelt.get(v, v)  # noqa: E731
     b = {'domain': folder.name, 'offers': {}, 'own': {}, 'reports': {}, 'noted': {}, 'concepts': {}, 'observes': {},
          'values': {}, 'signs': {}, 'provides': {}, 'tells': {}}
-    got = {**{p: [] for p in ('by', 'reads', 'hosted', 'reads_as', 'signs', 'provides')}, **got}
+    got = {**{p: [] for p in ('by', 'reads', 'hosted', 'reaches', 'reads_as', 'signs', 'provides')}, **got}
     offers, own, reports = b['offers'], b['own'], b['reports']
     for v, d, k in got['does']:
         offers[at(v)] = {'deed': d, 'class': k}
@@ -111,6 +111,8 @@ def read(folder):
         own[at(v)]['toward'] = at(w)
     for v, slot, x in got['by']:
         offers[at(v)].setdefault('by', {})[slot] = x
+    for v, part in got['reaches']:
+        offers[at(v)].setdefault('reaches', []).append(part)
     for v, k in got['reads']:
         own[at(v)]['reads'] = k
     for v, in got['hosted']:

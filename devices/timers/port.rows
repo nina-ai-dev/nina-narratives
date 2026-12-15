@@ -1,7 +1,7 @@
 # metis rows — catalog timers_port v1; GENERATED, do not edit.
 W 1
 E individuals individual is_a
-E offering offered does fits told_by usual persons filled runs fired_by approved_for by
+E offering offered does fits told_by usual persons filled runs fired_by approved_for by reaches
 E owning own passes drafts runs reads hosted
 E replaying replayed replays
 E naming notion stands_for
@@ -62,6 +62,7 @@ h cancel_all
 H proposes
 H provides
 H raises
+H reaches
 H reads
 H reads_as
 H replays

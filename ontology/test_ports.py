@@ -155,3 +155,22 @@ def test_what_an_adapter_says_is_checked_too():
     noisy = {'quality': 'noise', 'sphere': 'here'}
     assert 'temperature: noise here has no way into her world' in mistaken('kitchen', lambda b: b['values'].update(temperature=noisy))
     assert 'at_hob: noise here has no way' in mistaken('kitchen', lambda b: b['observes']['at_hob'].update(noisy))
+
+
+def test_a_deed_reaches_a_contact_at_the_parts_its_port_says():
+    """Two unrelated providers: a mail draft reaches a contact's mail, a chat send their WhatsApp; a port written
+    without the row reaches any part (the lights: no reaches). A part that is not hers is refused: her host could not
+    match it (CONTROL: the same port with a part of hers compiles, above)."""
+    mail, chat = (ports.read(os.path.join(ADAPTERS, a)) for a in ('mail', 'chat'))
+    assert mail['offers']['draft']['reaches'] == ['mail'] and chat['offers']['chat_send']['reaches'] == ['whatsapp']
+    assert not any(o.get('reaches') for o in ports.read(LIGHTS)['offers'].values())
+    for a in ('mail', 'chat'):
+        assert ports.check(ports.read(os.path.join(ADAPTERS, a)), os.path.join(ADAPTERS, a)) == [], a
+
+
+def test_a_part_that_is_not_hers_is_refused(tmp_path):
+    shutil.copytree(os.path.join(ADAPTERS, 'chat'), tmp_path / 'chat')
+    f = tmp_path / 'chat' / 'port.llp'
+    f.write_text(f.read_text().replace('reaches(chat_send, whatsapp).', 'reaches(chat_send, telegram).'))
+    with pytest.raises(ValueError):
+        ports.compiled(f.parent)
