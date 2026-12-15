@@ -1,0 +1,6 @@
+% the home draws much, heating here: heating is the cause (ha-alignment slice 4: consumption)
+assert why(consumption,high)
+assert looking(consumption,high)
+assert at(heating,here)
+run 40
+state

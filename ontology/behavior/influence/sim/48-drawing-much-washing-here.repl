@@ -1,0 +1,6 @@
+% the home draws much, the washing on here: washing is the cause, a kind unrelated to heating
+assert why(consumption,high)
+assert looking(consumption,high)
+assert at(washing,here)
+run 40
+state

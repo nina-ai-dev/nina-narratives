@@ -7,7 +7,7 @@ type class { activity agent airing appointment arrival automation_definition bat
   journey leak leg lighting lingering lock meal meeting mood music occurrence opening order overheating parcel person
   phenomenon physical_object place plan play procedure rain recipe record rest scene service_agent shading sleep smoke
   standing_open statement stop storm sunshine supply task thing ticket timer tool unnamed_a unnamed_b unnamed_c
-  viewing washing weather window work}.
+  viewing washing water_heating weather window work}.
 type property {}.
 type value {}.
 type datatype {}.

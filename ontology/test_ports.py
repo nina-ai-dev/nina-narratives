@@ -319,3 +319,14 @@ def test_a_humidifier_humidifies_and_a_dehumidifier_dries(tmp_path):
     (tmp_path / 'u' / 'port.llp').write_text(port.replace('ha_humidifier_humidifier', 'ha_humidifier_unclassed'))
     with pytest.raises(ValueError):
         ports.compiled(tmp_path / 'u')
+
+
+def test_a_water_heater_heats_water_not_a_room(tmp_path):
+    """Slice 4 of the HA alignment: HA's water heater is water_heating, a function of its own beside heating; a port's
+    begin on it is water_heating's, never heating's."""
+    port = ('catalog t_port 1.\ninclude "ontology/port/ha.llp".\ntype t_verb < offered {hot warm}.\n'
+            'does(hot, begin, X) :- X : ha_water_heater.\ndoes(warm, begin, X) :- X : ha_climate_heat.\n')
+    (tmp_path / 't').mkdir()
+    (tmp_path / 't' / 'port.llp').write_text(port)
+    does = {r[0]: (r[1], r[2]) for r in ports.rows(ports.compiled(tmp_path / 't'))['does']}
+    assert does == {'hot': ('begin', 'water_heating'), 'warm': ('begin', 'heating')}, does

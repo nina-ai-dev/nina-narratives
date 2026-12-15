@@ -51,6 +51,7 @@ class:
   cooling: {iri: "https://saref.etsi.org/core/Function", match: broad, also: [{iri: "https://brickschema.org/schema/Brick#HVAC_Equipment", match: related}]}
   dehumidifying: {iri: "https://saref.etsi.org/core/Function", match: broad}
   humidifying: {iri: "https://saref.etsi.org/core/Function", match: broad}
+  water_heating: {iri: "https://saref.etsi.org/core/Function", match: broad}
   lighting: {iri: "https://saref.etsi.org/core/Function", match: broad, also: [{iri: "https://brickschema.org/schema/Brick#Lighting_Equipment", match: related}]}
   shading: {iri: "https://saref.etsi.org/core/Function", match: broad}
   timer: {iri: "http://www.w3.org/2006/time#ProperInterval", match: related}
@@ -94,6 +95,7 @@ quality:
   humidity: {iri: "http://www.w3.org/ns/sosa/ObservableProperty", match: broad}
   light: {iri: "http://www.w3.org/ns/sosa/ObservableProperty", match: broad}
   noise: {iri: "http://www.w3.org/ns/sosa/ObservableProperty", match: broad}
+  consumption: {nina_only: "What the home draws, electricity, gas and water as one: HA's power, energy and meter sensors are read as it. No standard quality joins the three."}
   freshness: {nina_only: "The household's qualitative judgment of how stale the air is."}
   presence: {iri: "http://www.w3.org/ns/sosa/ObservableProperty", match: broad}
 level:

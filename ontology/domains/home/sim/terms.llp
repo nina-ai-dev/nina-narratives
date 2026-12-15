@@ -6,7 +6,7 @@ type class {activity air_handling_unit airing arrival arrive_action audio_visual
   heat_pump heating humidifying intrusion lamp leak light_fixture lighting lingering mood music occurrence overheating
   phenomenon physical_object play procedure projector radiator record robot_vacuum scene shading shading_equipment
   smart_plug smoke space_heater speaker standing_open supply television timer tool unit_heater viewing
-  wall_air_conditioner washing weather}.
+  wall_air_conditioner washing water_heating weather}.
 type property {serves}.
 type value {}.
 type datatype {}.

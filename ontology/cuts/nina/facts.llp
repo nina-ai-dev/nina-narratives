@@ -48,6 +48,7 @@ class(heating). sub_class(heating, function).
 class(cooling). sub_class(cooling, function).
 class(dehumidifying). sub_class(dehumidifying, function).
 class(humidifying). sub_class(humidifying, function).
+class(water_heating). sub_class(water_heating, function).
 class(lighting). sub_class(lighting, function).
 class(shading). sub_class(shading, function).
 class(timer). sub_class(timer, function).
