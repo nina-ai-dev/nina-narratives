@@ -50,4 +50,4 @@ stage act {
 %% The {C} must not be left like this: a person must hear of it.
 qui alert_first [dyn] : act * warning(C, Q, L) -o act * alert(C, Q, L) * alerted(C, Q, L).
 %% Nothing I said or did stands against it: an idea of mine to {D} the {K}.
-qui idea_first [dyn] : act * idea(D, K) * applying(D, K) -o act * fresh_idea(D, K).
+qui idea_first [dyn] : act * idea(D, K) * applying(D, K) -o act * fresh_idea(D, K) @first.
