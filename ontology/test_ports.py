@@ -322,7 +322,6 @@ def test_a_humidifier_humidifies_and_a_dehumidifier_dries(tmp_path):
         ports.compiled(tmp_path / 'u')
 
 
-<<<<<<< HEAD
 def test_the_devices_cards_verbs_are_each_kinds(tmp_path):
     """The devices card over Home Assistant's kinds (s-bc9a6dee): ON is begin on the class of hers each kind is, never
     one class for all; two unrelated kinds, a lamp (lighting) and a dehumidifier (dehumidifying). Each leaf is known
@@ -340,7 +339,8 @@ def test_the_devices_cards_verbs_are_each_kinds(tmp_path):
     assert 'cover' not in labels and 'humidifier' not in labels, 'an unclassed cover or humidifier has no label'
     assert not any(r.startswith('h *ha_climate') for r in known), 'climate waits for its modes'
     assert ports.check(b, card) == []
-=======
+
+
 def test_a_water_heater_heats_water_not_a_room(tmp_path):
     """Slice 4 of the HA alignment: HA's water heater is water_heating, a function of its own beside heating; a port's
     begin on it is water_heating's, never heating's."""
@@ -350,9 +350,6 @@ def test_a_water_heater_heats_water_not_a_room(tmp_path):
     (tmp_path / 't' / 'port.llp').write_text(port)
     does = {r[0]: (r[1], r[2]) for r in ports.rows(ports.compiled(tmp_path / 't'))['does']}
     assert does == {'hot': ('begin', 'water_heating'), 'warm': ('begin', 'heating')}, does
-<<<<<<< HEAD
->>>>>>> 14ae4c7 (ontology: consumption (a quality) and water_heating (ha-alignment slice 4); HA's water heater leaf uncommented)
-=======
 
 
 def test_disarming_and_silencing_wait_for_a_yes(tmp_path):
@@ -377,15 +374,8 @@ def test_disarming_and_silencing_wait_for_a_yes(tmp_path):
         assert does[verb] in lasting and does[verb] not in mild, (verb, does[verb])
     for verb in ('arm', 'sound'):
         assert does[verb] in mild and does[verb] not in lasting, (verb, does[verb])
-<<<<<<< HEAD
-    assert ('guarding', 'function') not in {tuple(r) for r in got['above']} and ('end', 'function') in mild
->>>>>>> d7f5e8f (ontology: guarding (an alarm armed) and alarming (a siren) (ha-alignment slice 5); HA's alarm panel and siren leaves)
-=======
     above = {tuple(r) for r in got['above']}
     assert ('guarding', 'function') not in above and ('alarming', 'function') not in above and ('end', 'function') in mild
-<<<<<<< HEAD
->>>>>>> 65e22cb (alarming is an activity, as guarding: she never ends a sounding siren herself (claudia's review of slice 5))
-=======
 
 
 def test_recording_waits_for_a_yes_and_a_mower_pauses_as_a_vacuum(tmp_path):
@@ -413,4 +403,3 @@ def test_recording_waits_for_a_yes_and_a_mower_pauses_as_a_vacuum(tmp_path):
         assert does[verb] in lasting and does[verb] not in mild, (verb, does[verb])
     for verb in ('unrecord', 'mow_pause', 'mow_resume', 'vac_pause'):
         assert does[verb] in mild and does[verb] not in lasting, (verb, does[verb])
->>>>>>> 39d1516 (ontology: watching (a camera that records) and mowing (a robot mower) (ha-alignment slice 6); HA's camera and lawn mower leaves)
