@@ -1,6 +1,9 @@
+at(cooking,here) 1
+because(cooking,freshness,low) 1
 because(cooking,humidity,high) 1
 budget(wish,freshness,fair,eight) 1
 budget(wish,humidity,fair,eight) 1
+cause(freshness,low,cooking,here) 1
 cause(humidity,high,cooking,here) 1
 doing(begin,airing) 1
 doing(begin,dehumidifying) 1
@@ -13,13 +16,20 @@ pursuing(wish,freshness,fair) 1
 pursuing(wish,humidity,fair) 1
 waits_on(freshness,begin,airing) 1
 waits_on(humidity,begin,dehumidifying) 1
+walked(freshness,low) 1
+walked(humidity,high) 1
+want(draw,freshness,low,cooking,here) 1
+want(ease,freshness,low,cooking,here) 1
 want(ease,humidity,high,cooking,here) 1
 why(freshness,low) 1
 why(humidity,high) 1
 ---
+at(cooking,here) 1
+because(cooking,freshness,low) 1
 because(cooking,humidity,high) 1
 budget(wish,freshness,fair,eight) 1
 budget(wish,humidity,fair,eight) 1
+cause(freshness,low,cooking,here) 1
 cause(humidity,high,cooking,here) 1
 doing(begin,airing) 1
 level_is(freshness,here,low) 1
@@ -31,6 +41,10 @@ pursuing(wish,freshness,fair) 1
 pursuing(wish,humidity,fair) 1
 waits_on(freshness,begin,airing) 1
 waits_on(humidity,begin,airing) 1
+walked(freshness,low) 1
+walked(humidity,high) 1
+want(draw,freshness,low,cooking,here) 1
+want(ease,freshness,low,cooking,here) 1
 want(ease,humidity,high,cooking,here) 1
 why(freshness,low) 1
 why(humidity,high) 1

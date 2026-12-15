@@ -3,6 +3,15 @@ assert level_is(freshness,here,low)
 assert at(cooking,here)
 assert wish(freshness)
 run 60
+% a new question: what her director does not keep goes (devices/director/keeps.yaml), and the readings come again
+retract why(freshness,low)
+retract cause(freshness,low,cooking,here)
+retract because(cooking,freshness,low)
+retract want(draw,freshness,low,cooking,here)
+retract want(ease,freshness,low,cooking,here)
+retract walked(freshness,low)
+retract at(cooking,here)
+assert at(cooking,here)
 assert at(airing,here)
 assert done(begin,airing)
 run 80

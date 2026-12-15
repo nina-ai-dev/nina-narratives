@@ -1,4 +1,5 @@
 cause(light,high,sunshine,outside) 1
+walked(light,high) 1
 want(ease,light,high,sunshine,outside) 1
 want(oppose,light,high,sunshine,outside) 1
 want(shut_out,light,high,sunshine,outside) 1

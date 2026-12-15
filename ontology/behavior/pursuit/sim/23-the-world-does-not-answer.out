@@ -1,9 +1,11 @@
 at(airing,here) 1
+at(cooking,here) 1
 because(cooking,freshness,low) 1
 cause(freshness,low,cooking,here) 1
 given_up(wish,freshness,fair,stuck) 1
 level_is(freshness,here,low) 1
 step_wanted 1
+walked(freshness,low) 1
 want(draw,freshness,low,cooking,here) 1
 want(ease,freshness,low,cooking,here) 1
-why(freshness,low) 2
+why(freshness,low) 1

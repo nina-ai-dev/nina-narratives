@@ -1,4 +1,5 @@
 % NOTHING: humid, nothing known
 assert why(humidity,high)
+assert looking(humidity,high)
 run 40
 state

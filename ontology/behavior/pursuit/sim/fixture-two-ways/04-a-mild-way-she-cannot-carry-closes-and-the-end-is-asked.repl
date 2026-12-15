@@ -16,6 +16,8 @@ retract because(washing,noise,high)
 retract want(draw,noise,high,washing,here)
 retract want(oppose,noise,high,washing,here)
 assert unreachable(pause,washing)
+retract walked(noise,high)
+retract at(washing,here)
 assert at(washing,here)
 run 200
 state

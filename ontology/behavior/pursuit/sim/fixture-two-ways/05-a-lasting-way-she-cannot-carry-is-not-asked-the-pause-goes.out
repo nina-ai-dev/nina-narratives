@@ -1,3 +1,4 @@
+at(washing,here) 1
 because(washing,noise,high) 1
 budget(wish,noise,fair,eight) 1
 cause(noise,high,washing,here) 1
@@ -8,6 +9,7 @@ patience(wish,noise,fair,two) 1
 person_chooses 1
 pursuing(wish,noise,fair) 1
 waits_on(noise,pause,washing) 1
+walked(noise,high) 1
 want(draw,noise,high,washing,here) 1
 want(oppose,noise,high,washing,here) 1
 why(noise,high) 1

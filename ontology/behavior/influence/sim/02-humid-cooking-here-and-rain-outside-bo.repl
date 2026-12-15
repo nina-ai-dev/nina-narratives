@@ -1,5 +1,6 @@
 % humid, cooking here and rain outside: both
 assert why(humidity,high)
+assert looking(humidity,high)
 assert at(cooking,here)
 assert at(rain,outside)
 assert level_is(humidity,outside,high)

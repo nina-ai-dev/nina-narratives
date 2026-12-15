@@ -13,6 +13,10 @@ bwd minds(class, quality, level).         % while it goes on, the quality at tha
 bwd pushing(class, quality, level).
 % the functions that push a quality, in one order (facts.llp), for remedy's walk (every way of a look pooled once).
 % check.py fails on a function that pushes and is not on it, a fork or a loop.
+bwd pusher_first(quality, level, class).      % the walk of a why over what drives its quality to its level (facts)
+bwd pusher_next(quality, level, class, class).
+bwd pusher_last(quality, level, class).
+bwd pusher_none(quality, level).              % nothing drives the quality to that level: a why of it has no walk
 bwd opposer_first(class).
 bwd opposer_next(class, class).
 bwd opposer_last(class).
@@ -53,6 +57,10 @@ pred ahead(class, sphere) : influence.               % an edge: a D is newly pla
 pred ahead_unsaid(class) : influence.               % an edge: a D is planned or foretold, and nobody said where
 pred placed(class, sphere) : influence.              % where such a D is taken to be (her host keeps it so)
 pred cause(quality, level, class, sphere) : influence.     % an explanation: the occurrence, and where it goes on
+pred seeking_cause(quality, level, class) : influence.     % inside a beat: a why's walk, at a class that drives it there
+pred cause_at(quality, level, class) : influence.          % inside a beat: that class looked at for the why, once
+pred causes_looked(quality, level) : influence.            % a why's walk is over: what goes on that drives it was looked at
+pred walked(quality, level) : influence.                   % ... or a cause came with no why (a clash): its remedies may start
 pred carried(quality, level, sphere) : influence.          % an explanation: it is so in that sphere, and travels in
 pred want(way, quality, level, class, sphere) : influence. % inside a beat: one way of helping, still to be tried
 pred want_from(way, quality, level, sphere) : influence.
@@ -70,12 +78,29 @@ pred warning(class, quality, level) : influence.           % inside a beat: an a
 
 stage act {
   % ── why is it so? ──
+  % An occurrence told is the world's: one quality's why must not take it from another's (rules-run-on step 4,
+  % nina-controller's step4-local-answers.md). It is read, never spent, here; once per why and class comes from the
+  % why's walk over the classes that drive its quality to its level (pusher_first .. pusher_last, beside pushes):
+  % its looking, given wherever a why is (check.py), starts it at quiescence, after two lookings of one why are one;
+  % each class on it is looked at once (cause_at), and what goes on under it, here or where it travels in from, is
+  % the cause. Its end (causes_looked) is what lets a wish be blind (pursuit's way_blind), and its walked what lets
+  % the remedies of the quality start (remedy's start_remedies): never before it, so all its causes are pooled at once.
+  % Limits (accepted): one cause a class of the walk, so two told under one class (two washings) are one cause; and
+  % one under it told both here and elsewhere is the cause here.
+  %% (one look for the {Q} being {L})
+  looking_once [dyn] : looking(Q, L) * looking(Q, L) -o looking(Q, L).
+  %% (the walk steps on: the {J})
+  cause_step [dyn] : seeking_cause(Q, L, J) * pusher_next(Q, L, J, N) -o cause_at(Q, L, J) * seeking_cause(Q, L, N).
+  %% (the walk's last: the {J})
+  cause_step_last [dyn] : seeking_cause(Q, L, J) * pusher_last(Q, L, J) -o cause_at(Q, L, J) * causes_looked(Q, L) * walked(Q, L).
   %% {Q} is {L} here: a {C} is going on here.
-  local [dyn] : $why(Q, L) * at(C, here) * pushing(C, Q, L)
+  local [dyn] : cause_at(Q, L, J) * $why(Q, L) * $at(C, here) * above(C, J) * pushes(J, Q, L)
     -o cause(Q, L, C, here) * want(oppose, Q, L, C, here) * want(draw, Q, L, C, here) * want(ease, Q, L, C, here).
   %% {Q} is {L} here: a {C} is going on {S}.
-  far [dyn] : $why(Q, L) * at(C, S) * pushing(C, Q, L) * carries(Q, S, here)
+  far [dyn] : cause_at(Q, L, J) * $why(Q, L) * $at(C, S) * above(C, J) * pushes(J, Q, L) * carries(Q, S, here)
     -o cause(Q, L, C, S) * want(oppose, Q, L, C, S) * want(shut_out, Q, L, C, S) * want(ease, Q, L, C, S).
+  %% (what was looked for is found)
+  causes_found [dyn] : causes_looked(Q, L) * $cause(Q, L, C, S) -o ().
   %% {Q} is {L} here: it is {L} {S} too.
   through [dyn] : $why(Q, L) * level_is(Q, S, L) * carries(Q, S, here)
     -o carried(Q, L, S) * want_from(oppose, Q, L, S) * want_from(shut_out, Q, L, S).
@@ -83,13 +108,13 @@ stage act {
   % ── two occurrences: one makes what the other cannot bear ──
   %% The {D} is bad for the {C}.
   clash [dyn] : joined(C, D, here) * minding(C, Q, L) * pushing(D, Q, L)
-    -o cause(Q, L, D, here) * want(oppose, Q, L, D, here) * want(ease, Q, L, D, here).
+    -o cause(Q, L, D, here) * want(oppose, Q, L, D, here) * want(ease, Q, L, D, here) * walked(Q, L).
   %% The {D} is bad for the {C} (the two named the other way round).
   clash_back [dyn] : joined(D, C, here) * minding(C, Q, L) * pushing(D, Q, L)
-    -o cause(Q, L, D, here) * want(oppose, Q, L, D, here) * want(ease, Q, L, D, here).
+    -o cause(Q, L, D, here) * want(oppose, Q, L, D, here) * want(ease, Q, L, D, here) * walked(Q, L).
   %% The {D} {S} is bad for the {C} here.
   clash_far [dyn] : joined(C, D, S) * carries(Q, S, here) * minding(C, Q, L) * pushing(D, Q, L)
-    -o cause(Q, L, D, S) * want(oppose, Q, L, D, S) * want(shut_out, Q, L, D, S) * want(ease, Q, L, D, S).
+    -o cause(Q, L, D, S) * want(oppose, Q, L, D, S) * want(shut_out, Q, L, D, S) * want(ease, Q, L, D, S) * walked(Q, L).
 
   % ── what is coming ──
   % said of no place: a phenomenon (the weather, a hazard, a delivery) comes from outside; anything else is here
@@ -122,3 +147,12 @@ stage act {
 % what is coming, said of no place, and no phenomenon: here (the edge no stage rule took)
 %% A {D} is coming here.
 qui placed_here [dyn] : act * ahead_unsaid(D) -o act * ahead(D, here) * placed(D, here).
+
+% a why's walk over what drives its quality to its level: begun when the stage is quiet (two lookings of one why are
+% one by then), and stepped on by the stage's own rules; a class nothing told goes when the stage is quiet again
+%% Why is the {Q} {L}? I look at what drives it there.
+qui cause_walk [dyn] : act * looking(Q, L) * pusher_first(Q, L, J) -o act * seeking_cause(Q, L, J) @first.
+%% Why is the {Q} {L}? Nothing I know drives it there.
+qui cause_walk_none [dyn] : act * looking(Q, L) * pusher_none(Q, L) -o act * causes_looked(Q, L) * walked(Q, L) @first.
+%% (nothing of the {J} is going on)
+qui cause_not_at [dyn] : act * cause_at(Q, L, J) * pushes(J, Q, L) -o act.

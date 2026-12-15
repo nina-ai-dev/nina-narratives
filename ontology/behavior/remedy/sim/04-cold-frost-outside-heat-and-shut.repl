@@ -1,5 +1,6 @@
 % Frost makes it cold inside: choose to heat or shut the opening.
 assert why(temperature,low)
+assert looking(temperature,low)
 assert at(frost,outside)
 run 40
 state

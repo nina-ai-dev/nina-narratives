@@ -3,6 +3,7 @@
 %   binds the choice port masks choose_remedy, so only the first outcome below happens there)
 assert person_chooses
 assert why(humidity,high)
+assert looking(humidity,high)
 assert at(cooking,here)
 run 40
 assert became(humidity,here,fair)

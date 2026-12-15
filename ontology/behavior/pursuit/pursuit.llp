@@ -109,7 +109,7 @@ stage act {
   % a wish asks why by itself (her rules raise the question only for a level that is amiss whoever is there), and
   % is marked as not yet explained: "no cause known" is the mark still there when her rules have nothing more to say
   %% The {Q} is {L} now. Why is it so?
-  wish_look [dyn] : opening(Q) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * L <> M -o unexplained(Q, L) * why(Q, L) * wayless(Q).
+  wish_look [dyn] : opening(Q) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * L <> M -o unexplained(Q, L) * why(Q, L) * looking(Q, L) * wayless(Q).
   %% I know what makes the {Q} {L}: a {C}.
   % the first look found the cause; whether a way goes out is known only after the quiescence that pools it (her
   % remedy rules, her agency), and nothing in a stage comes after that: the look asks for a next step of the run
@@ -225,7 +225,7 @@ stage act {
   %% I go on with the {Q}: it has no way out.
   way_relook [dyn] : go_on(wish, Q, M) * $wayless(Q) -o relook(Q).
   %% I look again at the {Q}: why is it {L}?
-  way_again [dyn] : relook(Q) * $level_is(Q, here, L) -o why(Q, L) * unexplained(Q, L) * retrying(Q, L).
+  way_again [dyn] : relook(Q) * $level_is(Q, here, L) -o why(Q, L) * looking(Q, L) * unexplained(Q, L) * retrying(Q, L).
   %% (her rules have looked again)
   way_sought [dyn] : retrying(Q, L) * $cause(Q, L, C, S) * $because(C, Q, L) -o seeking(Q, L).
   %% (I go on: the {K} is out for the {Q})
@@ -345,9 +345,9 @@ qui stuck [dyn] : act * pursuing(A, Q, L) * round(A, Q, L) * budget(A, Q, L, B) 
     -o act * given_up(A, Q, L, stuck).
 %% I have spent what this was worth on the {Q}: I stop here, and say what I know.
 qui spent [dyn] : act * pursuing(A, Q, L) * round(A, Q, L) * budget(A, Q, L, zero) * patience(A, Q, L, P) -o act * given_up(A, Q, L, spent).
-% a wish still unexplained when her rules have nothing more to say
+% a wish still unexplained when her rules have nothing more to say (its why's walk is over: influence)
 %% Nothing I know explains the {Q} being {L}.
-qui way_blind [dyn] : act * unexplained(Q, L) * $pursuing(wish, Q, M) -o act * blind(Q, L) * looked(Q, L) * step_wanted.
+qui way_blind [dyn] : act * unexplained(Q, L) * causes_looked(Q, L) * $pursuing(wish, Q, M) -o act * blind(Q, L) * looked(Q, L) * step_wanted.
 %% Beginning a {K} works against the {Q}.
 qui way_against_offered [dyn] : act * against_way(D, K, Q) * applying(D, K) -o act * idea(D, K).
 % no way is left. Her rules are the same and nothing new came in, so looking once more would find the same: the stop

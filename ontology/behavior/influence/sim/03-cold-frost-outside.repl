@@ -1,5 +1,6 @@
 % cold, frost outside
 assert why(temperature,low)
+assert looking(temperature,low)
 assert at(frost,outside)
 run 40
 state

@@ -1,3 +1,4 @@
+at(washing,here) 2
 because(washing,humidity,high) 1
 because(washing,noise,high) 1
 cause(humidity,high,washing,here) 1
@@ -9,6 +10,9 @@ level_is(noise,here,high) 1
 person_chooses 1
 satisfied(wish,humidity,fair) 1
 satisfied(wish,noise,fair) 1
+walked(humidity,high) 1
+walked(noise,high) 1
+want(draw,humidity,high,washing,here) 1
 want(draw,noise,high,washing,here) 1
 want(oppose,noise,high,washing,here) 1
 why(humidity,high) 1
