@@ -1,0 +1,5 @@
+% a disruption is reported, a journey is coming: what threatens it is told at once, as harm is (A13)
+assert ahead(disruption,outside)
+assert coming(journey)
+run 40
+state

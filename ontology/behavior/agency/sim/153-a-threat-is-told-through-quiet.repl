@@ -1,0 +1,6 @@
+% the same while quiet is asked: it is said now all the same, as urgent (A13: no behaviour change from held's)
+assert quiet
+assert ahead(disruption,outside)
+assert coming(journey)
+run 40
+state
