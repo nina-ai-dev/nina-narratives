@@ -1,26 +1,31 @@
 % devices: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
-% One card for every kind of device. ON and OFF are the lighting's, as the lights card's were: the kind the world acts
-% on through this member today (HOME-MODEL.md §10 step 7). The other verbs reach any kind, so their class is the
-% function in general or the narrowest class every kind they reach shares; they are not hers (`hers: false`): an idea
-% of hers goes to the card of its own kind (air's airing, music's music), never to this one as well, which made it
-% ambiguous (nina-live's core tests, 2026-12-12). OPEN is held as a door's is (lasting): a blind and a door are one
-% verb here, and the safer one wins until the gate reads the subject's kind. Not here: reports. What the home does by
-% itself (vacant_off, mode_off, welcome) has no request; the world's register tells it from the readings.
+% One card for every kind of device, its verbs over Home Assistant's kinds (ontology/port/ha.llp): each verb's deed is
+% on the class of hers the called device's kind is (ON on a lamp is begin lighting, ON on a dehumidifier begin
+% dehumidifying), never one class for all (s-bc9a6dee, the devices card over kinds). Her host declares each device's
+% kind by its label (ha.llp known_as) as it discovers it; a device of no declared kind is declined, never guessed. ON
+% and OFF are hers too (her lighting ideas come here, as the lights card's did); its other verbs are not (`persons`):
+% an idea of hers goes to the card of its own kind (air's airing, music's music). Not here: reports. What the home does by itself (vacant_off, mode_off, welcome) has no request; the world's register
+% tells it from the readings.
 catalog devices_port 1.
-include "ontology/port/terms.llp".
+include "ontology/port/ha.llp".
 
-% its verbs that are deeds of hers
+% its verbs that are deeds of hers, each over the kinds Home Assistant's service of that name reaches
 % It observes no quality: presence comes to it as the world's occurrences (entered, vacated); the comfort reads the
 % presence level her host takes for the ontology.
 type devices_verb < offered {on off set stop open shut play pause}.
-does(on, begin, lighting).
-does(off, end, lighting).
-does(set, set, function).
-does(stop, end, shading).
-does(open, open, door).
-does(shut, shut, door).
-does(play, begin, play).
-does(pause, pause, play).
+does(on, begin, X) :- X : ha_light.          does(off, end, X) :- X : ha_light.
+does(on, begin, X) :- X : ha_fan.            does(off, end, X) :- X : ha_fan.
+does(on, begin, X) :- X : ha_switch.         does(off, end, X) :- X : ha_switch.
+does(on, begin, X) :- X : ha_humidifier.     does(off, end, X) :- X : ha_humidifier.
+does(on, begin, X) :- X : ha_climate.        does(off, end, X) :- X : ha_climate.
+does(on, begin, X) :- X : ha_media_player.   does(off, end, X) :- X : ha_media_player.
+does(set, set, X) :- X : ha_light.           does(set, set, X) :- X : ha_fan.
+does(set, set, X) :- X : ha_climate.         does(set, set, X) :- X : ha_humidifier.
+does(set, set, X) :- X : ha_cover.           does(set, set, X) :- X : ha_media_player.
+does(stop, end, X) :- X : ha_cover.
+does(open, open, X) :- X : ha_cover.         does(shut, shut, X) :- X : ha_cover.
+does(open, open, X) :- X : ha_valve.         does(shut, shut, X) :- X : ha_valve.
+does(play, begin, X) :- X : ha_media_player. does(pause, pause, X) :- X : ha_media_player.
 persons(set).
 persons(stop).
 persons(open).
