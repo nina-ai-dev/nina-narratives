@@ -25,9 +25,12 @@ events() {
   d=$(echo "$T/$1"/live.image.*/members/director)
   if [ -f "$d/rules.wire" ]; then grep -vc '^#' "$d/rules.wire"; else grep -c '^E ' "$d/ground.wire"; fi
 }
-k0=$(build base); e0=$(events base)
 F="$T/w/ontology/classes/facts.llp"
-printf 'sub_class(humidifying, function).\ntype ported < class {humidifying}.\n' >> "$F"
+# the base declares ported, empty: a director carried as rules carries its types, so the CONTROL differs from it
+# only by what the prune dropped (as events, a type is no event, and an undeclared ported was the same)
+printf 'type ported < class {}.\n' >> "$F"
+k0=$(build base); e0=$(events base)
+sed -i 's/^type ported < class {}\.$/sub_class(humidifying, function).\ntype ported < class {humidifying}./' "$F"
 k1=$(build control); e1=$(events control)
 mkdir -p "$T/reach"; printf 'W 2\nR is_a *ha_humidifier humidifying\n' > "$T/reach/port.rows"
 sed -i "s|^given: {ported: \[ports\]}|given: {ported: [ports, $T/reach]}|" "$T/w/workspaces/live/domains/composition.yaml"
