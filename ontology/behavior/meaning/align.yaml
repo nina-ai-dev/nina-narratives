@@ -50,6 +50,7 @@ class:
   heating: {iri: "https://saref.etsi.org/core/Function", match: broad, also: [{iri: "https://brickschema.org/schema/Brick#HVAC_Equipment", match: related}]}
   cooling: {iri: "https://saref.etsi.org/core/Function", match: broad, also: [{iri: "https://brickschema.org/schema/Brick#HVAC_Equipment", match: related}]}
   dehumidifying: {iri: "https://saref.etsi.org/core/Function", match: broad}
+  humidifying: {iri: "https://saref.etsi.org/core/Function", match: broad}
   lighting: {iri: "https://saref.etsi.org/core/Function", match: broad, also: [{iri: "https://brickschema.org/schema/Brick#Lighting_Equipment", match: related}]}
   shading: {iri: "https://saref.etsi.org/core/Function", match: broad}
   timer: {iri: "http://www.w3.org/2006/time#ProperInterval", match: related}

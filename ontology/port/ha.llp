@@ -40,7 +40,7 @@ type ha_climate_auto < ha_climate open.       is_a(X, climate) :- X : ha_climate
 % humidifier
 type ha_humidifier < ha_entity open.
 type ha_humidifier_dehumidifier < ha_humidifier open.   is_a(X, dehumidifying) :- X : ha_humidifier_dehumidifier.
-% slice 3, humidifying: type ha_humidifier_humidifier < ha_humidifier open.   is_a(X, humidifying) :- X : ha_humidifier_humidifier.
+type ha_humidifier_humidifier < ha_humidifier open.   is_a(X, humidifying) :- X : ha_humidifier_humidifier.
 
 % water_heater
 % slice 4, water_heating: type ha_water_heater < ha_entity open.   is_a(X, water_heating) :- X : ha_water_heater.

@@ -48,6 +48,8 @@ class(arrival). sub_class(arrival, activity). sub_class(arrival, arrive_action).
 class(coming_back). sub_class(coming_back, arrival).
 % somebody who came in is still there a while later and nobody has spoken: the occasion for small talk
 class(lingering). sub_class(lingering, activity).
+% a home function that raises the air's humidity: a humidifier. dehumidifying's counterpart
+class(humidifying). sub_class(humidifying, function).
 
 % ── properties ──
 % what goes on when a thing of this kind runs: a light fixture serves lighting, a fan airing, a player play. Stated of

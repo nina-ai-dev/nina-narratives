@@ -1,0 +1,5 @@
+% dry here, humidifying among the options: begun, humidity fair (ha-alignment slice 3)
+assert level_is(humidity,here,low)
+assert option(begin,humidifying)
+run 20
+state

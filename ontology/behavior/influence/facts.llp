@@ -8,14 +8,14 @@ pushes(play, noise, high).
 pushes(gathering, freshness, low).
 % what the home's functions do
 pushes(airing, freshness, high). pushes(heating, temperature, high). pushes(cooling, temperature, low).
-pushes(dehumidifying, humidity, low). pushes(lighting, light, high). pushes(shading, light, low).
+pushes(dehumidifying, humidity, low). pushes(humidifying, humidity, high). pushes(lighting, light, high). pushes(shading, light, low).
 % what the weather does, outside
 pushes(rain, humidity, high). pushes(sunshine, light, high). pushes(sunshine, temperature, high).
 pushes(heatwave, temperature, high). pushes(frost, temperature, low). pushes(storm, noise, high).
 % the walk of a why over what drives its quality to its level, once each (influence: local, far), one chain a
 % quality and level, its members the classes of pushes above; a pair nothing drives has none (check.py: each
 % chain against pushes, and every quality's trouble level has a chain or pusher_none)
-pusher_first(humidity, high, cooking). pusher_next(humidity, high, cooking, washing). pusher_next(humidity, high, washing, bathing). pusher_next(humidity, high, bathing, rain). pusher_last(humidity, high, rain).
+pusher_first(humidity, high, cooking). pusher_next(humidity, high, cooking, washing). pusher_next(humidity, high, washing, bathing). pusher_next(humidity, high, bathing, humidifying). pusher_next(humidity, high, humidifying, rain). pusher_last(humidity, high, rain).
 pusher_first(temperature, high, cooking). pusher_next(temperature, high, cooking, heating). pusher_next(temperature, high, heating, sunshine). pusher_next(temperature, high, sunshine, heatwave). pusher_last(temperature, high, heatwave).
 pusher_first(freshness, low, cooking). pusher_next(freshness, low, cooking, gathering). pusher_last(freshness, low, gathering).
 pusher_first(noise, high, washing). pusher_next(noise, high, washing, cleaning). pusher_next(noise, high, cleaning, play). pusher_next(noise, high, play, storm). pusher_last(noise, high, storm).
@@ -39,4 +39,4 @@ greeted(arrival). greeted(lingering).   % small talk: one remark, as plain as a 
 spoils(disruption, journey).
 % every function that pushes a quality, in one chain (influence.llp opposer_next: remedy's walk)
 opposer_first(airing). opposer_next(airing, heating). opposer_next(heating, cooling). opposer_next(cooling, dehumidifying).
-opposer_next(dehumidifying, lighting). opposer_next(lighting, shading). opposer_last(shading).
+opposer_next(dehumidifying, humidifying). opposer_next(humidifying, lighting). opposer_next(lighting, shading). opposer_last(shading).
