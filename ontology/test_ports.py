@@ -304,3 +304,18 @@ def test_a_kind_is_known_by_the_plugins_own_name_for_it(tmp_path):
     assert with_rows(labels, 'known_as(tuya_lamp, light).').startswith('refused'), 'a type name'
     assert with_rows(labels, 'known_as(lighting, light).').startswith('refused'), 'her own class'
     assert with_rows('known_as(X, light) :- X : tuya_lamp.').startswith('refused'), 'a label not declared'
+
+
+def test_a_humidifier_humidifies_and_a_dehumidifier_dries(tmp_path):
+    """Slice 3 of the HA alignment: HA's humidifier, by its device class, is humidifying or dehumidifying; a port's
+    begin on each is that class's. CONTROL: an unclassed humidifier has no leaf, so a port naming it is refused."""
+    port = ('catalog t_port 1.\ninclude "ontology/port/ha.llp".\ntype t_verb < offered {wet dry}.\n'
+            'does(wet, begin, X) :- X : ha_humidifier_humidifier.\ndoes(dry, begin, X) :- X : ha_humidifier_dehumidifier.\n')
+    (tmp_path / 't').mkdir()
+    (tmp_path / 't' / 'port.llp').write_text(port)
+    does = {r[0]: (r[1], r[2]) for r in ports.rows(ports.compiled(tmp_path / 't'))['does']}
+    assert does == {'wet': ('begin', 'humidifying'), 'dry': ('begin', 'dehumidifying')}, does
+    (tmp_path / 'u').mkdir()
+    (tmp_path / 'u' / 'port.llp').write_text(port.replace('ha_humidifier_humidifier', 'ha_humidifier_unclassed'))
+    with pytest.raises(ValueError):
+        ports.compiled(tmp_path / 'u')

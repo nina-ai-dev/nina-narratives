@@ -1,0 +1,5 @@
+% CONTROL: humid here, only humidifying among the options: it pushes the wrong way, nothing is begun
+assert level_is(humidity,here,high)
+assert option(begin,humidifying)
+run 20
+state
