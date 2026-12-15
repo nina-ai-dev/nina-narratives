@@ -1,0 +1,31 @@
+% routines: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% A routine is an automation_definition (a plan). Reading one back is no deed (PROPOSE, CHANGE: nothing is kept until
+% the yes). Keeping one arms it; turning it off disarms it; running it now arms it for one run: all mild, taken back
+% at a word. Forgetting one is lasting. Each of a routine's steps is still asked of its own card when its moment
+% comes, as role standing: a mild deed goes, a lasting one only on the consent the person gave when the routine was
+% kept (agency.llp, weigh_standing).
+catalog routines_port 1.
+include "ontology/port/terms.llp".
+
+% its verbs that are deeds of hers
+type routines_verb < offered {keep off forget run}.
+does(keep, arm, automation_definition).
+does(off, disarm, automation_definition).
+does(forget, retire, automation_definition).
+does(run, begin, automation_definition).   % one run, now: mild; each step is still asked of its card
+% its own: no deed of hers
+type routines_own < own {propose change list show}.
+% propose: a draft: read back only, nothing is kept until the yes
+% change: a draft: read back only, nothing is kept until the yes (KEEP revises it)
+type routines_slot < slot {run}.
+type routines_report < report {started skipped finished halted kept}.
+drafts(propose, keep).
+drafts(change, keep).
+gives(started, run).
+gives(skipped, run).
+gives(finished, run).
+gives(halted, run).
+gives(kept, run).
+% its notions, each tied to one class of hers
+type routines_notion < notion {routine}.
+stands_for(routine, exact, automation_definition).

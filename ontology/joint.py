@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """A domain and the ontology together: two programs, each on its own, and this script as the link between them, by the
-domain's bridge.yaml and intent.yaml (no Go, no model, no world: what the world says is given by hand). The steps are
-the domain's own, in joint.yaml beside its bridge. One script for every domain: none has a copy.
+domain's port and intent.yaml (no Go, no model, no world: what the world says is given by hand). The steps are
+the domain's own, in joint.yaml beside its port. One script for every domain: none has a copy.
 
     METISC=… ontology/joint.py devices/lights [-v]
 
 A step of joint.yaml is one of
-  ask: VERB, as: ROLE, slots: {slot: handle}   a request. Asked of the ontology as the bridge says; only when it lets it
+  ask: VERB, as: ROLE, slots: {slot: handle}   a request. Asked of the ontology as the port says; only when it lets it
                                                through do the domain's rules see its command (intent.yaml's map).
     with: [atom…]                              what the world says of it, to the ontology
     answer: go | held | doubt | turned_away | none, or own: no deed of hers (a question): she is not asked
@@ -19,7 +19,7 @@ A step of joint.yaml is one of
 and any of them may have  going: {class: n}    what the ontology remembers as going, after it (what is not named: 0).
 An ask or a beat may also say  fired: [RULE…]   every rule of the domain that fired in that beat, in order (a rule that
                                                changes what is on is followed by the two halves of the change).
-A done act is only sent, and noted when a reading shows it; with noted: in the bridge for its verb, at once.
+A done act is only sent, and noted when a reading shows it; with notes(..) in the port for its verb, at once.
 """
 import os
 import re
@@ -33,7 +33,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import units  # noqa: E402  (where a unit of hers is: units.py)
 sys.path.insert(0, str(HERE))
-import bridges  # noqa: E402
+import ports  # noqa: E402
 from weights import sample  # noqa: E402
 
 KEEP = 'going'
@@ -124,18 +124,24 @@ def left(atom):
     if not m or m.group(1) not in re.findall(r'left_to_domain\((\w+)\)\.', facts):
         return False
     src = '\n'.join(re.sub(r'%.*', '', p.read_text()) for p in map(Path, units.files(str(HERE))))
-    return m.group(2) in bridges.names(src, 'sphere') and m.group(3) in bridges.names(src, 'level')
+    return m.group(2) in names(src, 'sphere') and m.group(3) in names(src, 'level')
+
+
+def names(source, kind):
+    """The members of a type of the ontology, from its source."""
+    m = re.search(r'type %s \{([^}]*)\}' % kind, source)
+    return set(m.group(1).split()) if m else set()
 
 
 class Joint:
     def __init__(self, folder):
         folder = Path(folder).absolute()
         self.folder = folder.resolve()
-        self.b, self.intent = (bridges.words(self.folder / f) for f in ('bridge.yaml', 'intent.yaml'))
+        self.b, self.intent = ports.read(self.folder), ports.words(self.folder / 'intent.yaml')
         # A linked plugin includes ../shared and ../iface. In a separate
         # worktree its own sibling links may point at a differently named checkout.
         shared_root = folder.parent / 'shared' if folder.is_symlink() else None
-        self.domain = Program(self.folder / bridges.words(self.folder / 'domain.yaml')['program'], shared_root)
+        self.domain = Program(self.folder / ports.words(self.folder / 'domain.yaml')['program'], shared_root)
         self.onto = Program(HERE / 'sim' / 'world.llp', weighted=True)
         self.ends = self.intent.get('outcomes') or {}
         self.sent, self.fired, self.beat_fired = [], set(), None
@@ -186,7 +192,7 @@ class Joint:
         if o is None:
             internal = self.b.get('kind') in ('reads', 'replays') and verb in {v['verb'] for v in self.intent['verbs']}
             if verb not in (self.b.get('own') or {}) and not internal:
-                raise Failed('%s is no verb of the bridge' % verb)
+                raise Failed('%s is no verb of its port' % verb)
             return ('own',) + self.act(self.command(verb, s.get('slots') or {}))
         dk = '(%s,%s)' % (o['deed'], o['class'])
         _, new = self.tell(['asked' + dk, 'asker(%s)' % s['as']] + list(s.get('with') or []))
@@ -256,7 +262,7 @@ class Joint:
 def run(folder, steps=None):
     """→ [(what the step says, what is wrong)]."""
     j, out = Joint(folder), []
-    for s in steps if steps is not None else bridges.words(Path(folder) / 'joint.yaml')['steps']:
+    for s in steps if steps is not None else ports.words(Path(folder) / 'joint.yaml')['steps']:
         try:
             out.append((s.get('say', '?'), j.step(s)))
         except Failed as e:

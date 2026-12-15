@@ -1,0 +1,36 @@
+% devices: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% One card for every kind of device. ON and OFF are the lighting's, as the lights card's were: the kind the world acts
+% on through this member today (HOME-MODEL.md §10 step 7). The other verbs reach any kind, so their class is the
+% function in general or the narrowest class every kind they reach shares; they are not hers (`hers: false`): an idea
+% of hers goes to the card of its own kind (air's airing, music's music), never to this one as well, which made it
+% ambiguous (nina-live's core tests, 2026-12-12). OPEN is held as a door's is (lasting): a blind and a door are one
+% verb here, and the safer one wins until the gate reads the subject's kind. Not here: reports. What the home does by
+% itself (vacant_off, mode_off, welcome) has no request; the world's register tells it from the readings.
+catalog devices_port 1.
+include "ontology/port/terms.llp".
+
+% its verbs that are deeds of hers
+% It observes no quality: presence comes to it as the world's occurrences (entered, vacated); the comfort reads the
+% presence level her host takes for the ontology.
+type devices_verb < offered {on off set stop open shut play pause}.
+does(on, begin, lighting).
+does(off, end, lighting).
+does(set, set, function).
+does(stop, end, shading).
+does(open, open, door).
+does(shut, shut, door).
+does(play, begin, play).
+does(pause, pause, play).
+persons(set).
+persons(stop).
+persons(open).
+persons(shut).
+persons(play).
+persons(pause).
+% its notions, each tied to one class of hers
+type devices_notion < notion {light device door shade player}.
+stands_for(light, broad, lighting).
+stands_for(device, broad, function).
+stands_for(door, broad, door).
+stands_for(shade, broad, shading).
+stands_for(player, broad, play).

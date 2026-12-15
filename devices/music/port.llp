@@ -1,0 +1,32 @@
+% music: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% The taste stays the domain's own. Nothing is noted yet, only "sent". A done verb is no proof that music began: PLAY
+% while music plays is done too (the rule switch), and noted again it would be two musics going. The radio's own state
+% is what must tell it (confirms, not settled). The music also stops with no request (away).
+catalog music_port 1.
+include "ontology/port/terms.llp".
+
+% its verbs that are deeds of hers
+% Three verbs begin music. A person names the verb; for her own proposal, one that names no kind is a SOMETHING (her
+% taste chooses), and one that names a kind a PLAY. AGAIN repeats a person's last choice: hers only if she says so.
+type music_verb < offered {something play again stop louder quieter}.
+does(something, begin, music).
+does(play, begin, music).
+does(again, begin, music).
+does(stop, end, music).
+does(louder, raise, music).
+does(quieter, lower, music).
+type music_slot < slot {genre repeat offer mood}.
+type music_setting < setting {last}.
+type music_report < report {engage release moody}.
+% A command acknowledgement alone leaves playback unconfirmed.
+usual(something).
+type music_rule < command {mood_play}.
+fired_by(something, mood_play).
+told_by(play, genre, any).
+told_by(again, repeat, last).
+gives(engage, offer).
+gives(moody, mood).
+% its notions, each tied to one class of hers
+type music_notion < notion {music radio}.
+stands_for(music, exact, music).
+stands_for(radio, broad, music).

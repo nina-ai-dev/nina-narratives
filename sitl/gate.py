@@ -18,6 +18,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'ontology'))
+import ports  # noqa: E402
+
 ANSWERS = ('go', 'held', 'weigh', 'doubt', 'because', 'turned_away', 'propose', 'suggest', 'alert', 'review_lasting')
 
 
@@ -189,11 +192,8 @@ class Hers:
     proposals(k) reads her propose/suggest, takes them back and returns the requests that carry them out."""
 
     def __init__(self, live, director, workspace, cards, log, people, mode):
-        import yaml
         self.live, self.director, self.cards, self.log, self.people, self.mode = live, director, cards, log, people, mode
-        self.bridges = {}
-        for b in Path(workspace).glob('*/bridge.yaml'):
-            self.bridges[b.parent.name] = yaml.safe_load(b.read_text()) or {}
+        self.bridges = ports.of(workspace)
         self.pending = []          # atoms to tell the director at the next boundary
         self.frame = {}            # a report's frame (minutes ...) for the proposal it leads to
         self.register = []         # what goes on (RUNTIME 1.3): classes begun and not ended, from noted(begin|end, K)

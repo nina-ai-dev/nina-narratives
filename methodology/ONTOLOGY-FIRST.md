@@ -32,13 +32,13 @@ Three ways lead from a plugin to the world. Only the first is tied to the ontolo
 
 | Way | Tied to the ontology | How |
 |---|---|---|
-| A rule's command (`nina_home_do`, a domain's verb) | yes | the domain's `bridge.yaml`: offers, reports, observes |
+| A rule's command (`nina_home_do`, a domain's verb) | yes | the domain's `port.llp`: does, reports, measures |
 | A reading into her world (a line, a home event) | in part | comfort's `observes` names quality, sphere and level; a provider's own readings name none |
 | A tool her tasks call (`tuya_control`, `ha_*`, `prana_units`, Google's) | no | the dialogue gate records the call as her proposal and lets it pass (`dialoguegate.TaskCall`); nothing says which deed on which class it is |
 
 | Plugin | Kind | Rule's way | Its own tools | Readings | Adapter today |
 |---|---|---|---|---|---|
-| home-assistant | interface | lights, air, media, comfort, scenes, glow: bridged | `ha_*`: none | comfort: bridged | `ontology/bridge.yaml`: automations only |
+| home-assistant | interface | lights, air, media, comfort, scenes, glow: bridged | `ha_*`: none | comfort: bridged | `ontology/automations.yaml`: automations only |
 | google-services | interface | agenda: bridged | mail, media: none | - | `ontology.yaml`: entities (about half with a class), operations as read or write, no deed |
 | tuya | interface | `nina_home_do`: through the home's domains | `tuya_devices` read, `tuya_control` **writes, no deed** | temperature, humidity, battery: no quality | none |
 | prana | interface | `nina_home_do`: air | `prana_units` read | fans, outside temperature: no quality | none |

@@ -25,7 +25,7 @@ def feed():
 def atoms():
     """(member, the atom asked, its verb's deed and class, or reads) of every verb of every package: a row with no
     slot is asked as itself (devices: cmd(turn_on)), the others as their predicate on x."""
-    sk = of.bridges.skills(DEVICES)
+    sk = of.ports.skills(DEVICES)
     for d, verbs in sk.items():
         if isinstance(verbs, dict):
             for row in of.words(DEVICES / d / 'intent.yaml')['map']:

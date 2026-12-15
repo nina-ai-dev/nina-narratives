@@ -115,7 +115,7 @@ with its light) is as many of her devices, the second named by its entity's own 
 **capability** is what a device can be asked to do, read from the entity's supported features; an **act** is the
 asking.
 
-| capability | Home Assistant | acts | the deed (ontology/behavior/meaning/BRIDGES.md) |
+| capability | Home Assistant | acts | the deed (ontology/behavior/meaning/PORTS.md) |
 |---|---|---|---|
 | `power` | `turn_on`, `turn_off` | `turn_on`, `turn_off` | begin, end |
 | `level` | a number the domain sets: brightness, target temperature, target humidity, position, percentage, volume | `set` | set (a value: the payload) |

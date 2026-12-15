@@ -1,0 +1,20 @@
+% lights: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% Not here yet: confirms, the reading that shows a lamp was switched. The gate has only the words of a request, not
+% the lamp the rules chose (l1), so until that is settled a done verb is "sent", and nothing is noted of it. Not here:
+% reports. What the lights do by themselves (vacant_off, a scene's sweep) has no request; the world's register tells
+% it from the readings (RUNTIME step 2).
+catalog lights_port 1.
+include "ontology/port/terms.llp".
+
+% its verbs that are deeds of hers
+type lights_verb < offered {on off}.
+does(on, begin, lighting).
+does(off, end, lighting).
+% its notions, each tied to one class of hers
+type lights_notion < notion {lamp}.
+stands_for(lamp, broad, lighting).
+% what its sensors measure
+% What its ports measure. It has no light sensor: a lamp that is on is what makes light, not a measure of how light it
+% is. The home's mode is no quality.
+type lights_sensor < sensor {present}.
+measures(present, presence, here, high).

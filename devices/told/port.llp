@@ -1,0 +1,17 @@
+% told: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% Taking note of a statement and removing one are deeds on a statement; the relation, whom it is about and the value
+% are the call's own, kept by the world with who said it. She never notes her own word.
+catalog told_port 1.
+include "ontology/port/terms.llp".
+
+% its verbs that are deeds of hers
+type told_verb < offered {keep forget unlink}.
+does(keep, note, statement).
+does(forget, remove, statement).
+does(unlink, end, statement).   % one's own consent withdrawn: mild, for anybody
+persons(keep).
+persons(forget).
+persons(unlink).
+% its notions, each tied to one class of hers
+type told_notion < notion {told}.
+stands_for(told, broad, statement).

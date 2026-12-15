@@ -1,5 +1,5 @@
 # The timers and Nina's ontology together (ontology/joint.py says what a step is). What is expected is from the rules.
-# One slot is left free, so that which timer is taken is no choice. Nothing is noted (see bridge.yaml): going stays {}.
+# One slot is left free, so that which timer is taken is no choice. Nothing is noted (see port.llp): going stays {}.
 steps:
   - {say: "only one slot is free", world: ["-free(k2)", "-free(k3)", "-free(k4)", "-free(k5)", "-free(k6)"]}
   - {say: "a guest may set a timer", ask: SET, as: guest, slots: {}, answer: go, rule: "set[T=k1]", ends: done, going: {}}

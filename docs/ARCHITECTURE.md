@@ -32,7 +32,7 @@ events. The same rules run in two runtimes: the **SITL** here (a simulated house
 | **Ontology** | Nina's abstract knowledge in eight reasoning domains: classes, qualities, evidence, activity, influence, remedy, agency, meaning. Classes only, no individuals; every domain declares what would make it inconsistent | `ontology/` ([README](../ontology/README.md)) |
 | **Cognition** | generic behaviour derived from the books: situations, commitments, attention, social, curiosity, self-model, persona | `cognition/` (`aspects/` is the extraction by aspect) |
 | **Persona** | her own domains under her own director, with the ontology and no plugin: timers, music, habits, temperament, escalate | `workspaces/persona/` |
-| **Plugin domains** | a capability she can be given: Home Assistant (lights, air, media, comfort, scenes), Google (agenda) and communication. Each meets the ontology only through its `bridge.yaml` | `nina-ha-plugin`, `nina-google-plugin`, `nina-communication-plugin` (linked here as `devices/<pkg>`); listed in `nina-plugins` |
+| **Plugin domains** | a capability she can be given: Home Assistant (lights, air, media, comfort, scenes), Google (agenda) and communication. Each meets the ontology only through its port (`port.llp`) | `nina-ha-plugin`, `nina-google-plugin`, `nina-communication-plugin` (linked here as `devices/<pkg>`); listed in `nina-plugins` |
 | **Interfaces** | how members talk to each other (`members/`) and to the outside (`world/`: readings, belief ports, edges, commands with their receipts) | `interfaces/` ([README](../interfaces/README.md)) |
 | **Compositions** | which members run together under which director | `workspaces/live` (the one deployed catalog), `workspaces/persona`, `devices/` (the device half), `workspaces/home` and `workspaces/office` (research compositions for Volume I and II) |
 | **Runtimes** | the SITL here (`sitl/`); nina-live (Go: event log, semantic world, pi for open tasks, fsttm-live for her voice) and nina-ha-integration (the deployment) | `sitl/`, other repos ([RUNTIME.md](../RUNTIME.md)) |
@@ -49,7 +49,7 @@ events. The same rules run in two runtimes: the **SITL** here (a simulated house
 ### The ontology and the plugins
 
 A plugin domain knows its devices; the ontology knows what things are and what deeds do. They meet only through
-the plugin's `bridge.yaml`: its concepts (`ventilation` → class `airing`), its offers (a card verb → a deed on a class,
+the plugin's `port.llp`, checked by the compiler: its concepts (`ventilation` → class `airing`), its offers (a card verb → a deed on a class,
 `ON` → `begin airing`) and what its ports observe. `ontology/joint.py` checks each pair. The ontology answers a request
 with one of **go**, **held** (a lasting deed nothing speaks against), **doubted** (a person is asked), **turned away**
 or no answer (a decline). `ontology/RUNTIME.md` is the design for feeding it at runtime. Step 1 (watch only) is in the

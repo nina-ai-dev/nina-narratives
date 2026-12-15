@@ -1,0 +1,32 @@
+% situations: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% Cognition rule names and emitted reports (cognition/situations_domain.llp).
+catalog situations_port 1.
+include "ontology/port/terms.llp".
+
+% its verbs that are deeds of hers
+type situations_verb < offered {withdraw_disputed_caption publish_reviewed_account record_bounded_credit}.
+does(withdraw_disputed_caption, remove, record).
+does(publish_reviewed_account, publish, record).
+does(record_bounded_credit, add, entry).
+% its own: no deed of hers
+type situations_own < own {consider accept_report}.
+type situations_slot < slot {issue reason source reference task participant contribution}.
+type situations_command < command {withdraw_disputed_caption publish_reviewed_account record_bounded_credit consider accept_report}.
+type situations_report < report {accepted_report correction_due credited_contribution}.
+persons(withdraw_disputed_caption).
+runs(withdraw_disputed_caption, withdraw_disputed_caption).
+persons(publish_reviewed_account).
+runs(publish_reviewed_account, publish_reviewed_account).
+type situations_scope < slot {task channel}.
+approved_for(publish_reviewed_account, task, channel).
+persons(record_bounded_credit).
+runs(record_bounded_credit, record_bounded_credit).
+runs(consider, consider).
+runs(accept_report, accept_report).
+gives(accepted_report, issue).
+gives(accepted_report, reason).
+gives(accepted_report, source).
+gives(correction_due, reference).
+gives(credited_contribution, task).
+gives(credited_contribution, participant).
+gives(credited_contribution, contribution).

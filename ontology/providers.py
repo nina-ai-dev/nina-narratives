@@ -40,7 +40,7 @@ so a deed on it is that deed on lighting), else the nearest class of hers above 
 says how each was judged; her host does the same when it asks her rules (nina-live app/adapter.go).
 
 Checked against ontology/: a class, a deed and a quality exist; the deed applies to the class or one above it; every
-tool of plugin.yaml's module is named (host: only a tool its package's bridge names, readings: or told:); a skill it provides is one of hers (provides.yaml) and its classes are that
+tool of plugin.yaml's module is named (host: only a tool its package's host.yaml names, readings: or told:); a skill it provides is one of hers (provides.yaml) and its classes are that
 skill's; a reading of a quality has a way into her world (provides.yaml's carriers). What a plugin leaves untied is
 listed, never guessed. A thing it lets her hold (watch:) is one of its entities' classes or a class, read by one of
 its read tools, with its time, its yes and its variable; its edge is one of the ontology's edges, pred(class, sphere),
@@ -134,9 +134,9 @@ def applies(o, deed, cls):
 
 
 def host_tools(plugin_dir, mod):
-    """The tools its package's bridge names for her host (module.package's dir: bridge.yaml's readings: and told:)."""
+    """The tools its package names for her host (module.package's dir: host.yaml's readings: and told:)."""
     pkg = mod.get("package") or {}
-    path = os.path.join(plugin_dir, str(pkg.get("dir") or ""), "bridge.yaml")
+    path = os.path.join(plugin_dir, str(pkg.get("dir") or ""), "host.yaml")
     if not pkg.get("dir") or not os.path.exists(path):
         return set()
     b = yaml.safe_load(open(path)) or {}
@@ -281,7 +281,7 @@ def check(plugin_dir, o):
                 out.append(("tool " + t, "read: class %s is not in the ontology" % (v["read"],)))
         elif v == "host":
             if t not in host_tools(plugin_dir, mod):
-                out.append(("tool " + t, "host: not a tool its package's bridge names (readings: or told:)"))
+                out.append(("tool " + t, "host: not a tool its package's host.yaml names (readings: or told:)"))
         elif isinstance(v, dict) and ("deed" in v or (v.get("by") and v.get("deeds"))):
             pairs = [(v["deed"], v.get("class"))] if "deed" in v else [
                 (d.get("deed"), d.get("class") or v.get("class")) if isinstance(d, dict) else (d, v.get("class"))

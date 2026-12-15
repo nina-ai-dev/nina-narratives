@@ -1,0 +1,56 @@
+# metis rows — catalog curiosity_port v1; GENERATED, do not edit.
+W 1
+E offering offered does fits told_by usual persons filled runs fired_by approved_for
+E owning own passes drafts runs
+E replaying replayed replays
+E naming notion stands_for
+E reporting report reports gives raises shows proposes happened opens_wait
+E noting command notes
+E observing sensor measures
+T offered verb base
+T own verb open
+T replayed verb open
+T command - open
+T notion - base
+T report - open
+T sensor - base
+T curiosity_verb offered closed begin_research
+T curiosity_own own closed separate_idea_from_implementation
+T curiosity_command command closed begin_research separate_idea_from_implementation
+T curiosity_report report closed research_active topic_offer verified_source
+H approved_for
+H does
+h begin_research begin task
+H drafts
+H filled
+H fired_by
+H fits
+h begin_research
+H gives
+h verified_source reference
+h verified_source task
+H happened
+H measures
+H notes
+H opens_wait
+H passes
+h *own
+h separate_idea_from_implementation
+H persons
+h begin_research
+H proposes
+H raises
+H replays
+h *replayed
+H reports
+h *report
+h research_active
+h topic_offer
+h verified_source
+H runs
+h begin_research begin_research
+h separate_idea_from_implementation separate_idea_from_implementation
+H shows
+H stands_for
+H told_by
+H usual

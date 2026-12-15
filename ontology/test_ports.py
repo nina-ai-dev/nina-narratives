@@ -1,0 +1,88 @@
+"""Each thing a port can get wrong is found, by the compiler or by ports.check (the good port is the control)."""
+import copy
+import os
+import shutil
+import sys
+
+import pytest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import ports  # noqa: E402
+
+LIGHTS = os.path.join(HERE, 'testdata', 'lights', 'lights')   # the retired lights, frozen (testdata/lights/README.md)
+
+
+def compiled(tmp_path, *changes):
+    """What the compiler says of the lights' port, changed."""
+    shutil.copytree(LIGHTS, tmp_path / 'lights')
+    f = tmp_path / 'lights' / 'port.llp'
+    s = f.read_text()
+    for a, b in changes:
+        assert a in s, a
+        s = s.replace(a, b, 1)
+    f.write_text(s)
+    try:
+        return ports.compiled(f.parent)
+    except ValueError as e:
+        return str(e)
+
+
+def test_the_lights_port_is_right(tmp_path):
+    assert compiled(tmp_path) == open(os.path.join(LIGHTS, 'port.rows')).read()
+    assert ports.check(ports.read(LIGHTS), LIGHTS) == []
+
+
+@pytest.mark.parametrize('was, now, says', [
+    ('stands_for(lamp, broad, lighting)', 'stands_for(lamp, broad, chandelier)', "'chandelier' is not a class"),
+    ('stands_for(lamp, broad, lighting).', '', 'no row of stands_for'),
+    ('does(on, begin, lighting)', 'does(on, remove, lighting)', "'on' (type lights_verb) has no row of fits"),
+    ('does(on, begin, lighting).', '', "'on' (type lights_verb) has no row of does"),
+    ('does(on, begin, lighting).', 'does(on, begin, lighting). does(on, end, lighting).', "'on' (type lights_verb) has 2 rows of does"),
+    ('measures(present, presence,', 'measures(present, mode,', "'mode' is not a quality"),
+    ('measures(present, presence, here,', 'measures(present, presence, upstairs,', "'upstairs' is not a sphere"),
+    ('measures(present, presence, here, high)', 'measures(present, presence, here, cold)', "'cold' is not a level"),
+    ('does(on, begin, lighting).', 'does(on, begin, lighting). filled(on, device, lamp).', 'is not a'),
+])
+def test_the_compiler_finds_each_mistake(tmp_path, was, now, says):
+    got = compiled(tmp_path, (was, now))
+    assert says in got, got
+
+
+def wrong(edit, folder=LIGHTS):
+    b = copy.deepcopy(ports.read(LIGHTS))
+    edit(b)
+    return '; '.join(ports.check(b, folder))
+
+
+def test_what_stands_in_other_files_is_checked_too():
+    assert "its card has ['OFF']" in wrong(lambda b: b['offers'].pop('OFF'))
+    assert "its port ['DIM']" in wrong(lambda b: b['offers'].update(DIM={'deed': 'lower', 'class': 'lighting'}))
+    reading = {'quality': 'light', 'sphere': 'here', 'level': 'high'}
+    assert 'illuminance measures something' in wrong(lambda b: b['observes'].update(illuminance=reading))
+    assert "light_on: a device's own state" in wrong(lambda b: b['observes'].update(light_on=reading))
+
+
+def test_which_verb_her_proposal_means():
+    night = {'where': {'speed': 'night'}}
+
+    def why(**offers):
+        return '; '.join(ports.check({'kind': 'x', 'observes': {}, 'own': {}, 'offers': {
+            v: {'deed': 'set', 'class': 'airing', **o} for v, o in offers.items()}}, LIGHTS))
+    never = 'could never mean it'
+    assert why(A={'default': True}, B=night) == '' and why(A={}) == '' and why(A={'hers': False}, B={}) == ''   # the controls
+    assert 'the usual one is hers' in why(A={'default': True, **night}, B={})
+    assert 'the usual one is hers' in why(A={'default': True, 'hers': False})
+    assert 'told by the same' in why(A={'default': True}, B={'default': True})
+    assert 'told by the same' in why(A=night, B=night)
+    assert never in why(A={}, B=night)
+
+
+def test_the_order_is_the_one_written():
+    """A reader that takes the first that fits takes the first written: the rows themselves are sorted."""
+    assert list(ports.read(os.path.join(HERE, '..', 'devices', 'timers'))['offers'])[:2] == ['SET', 'ALARM']
+
+
+def test_every_domains_rows_are_its_ports():
+    for f in ports.everywhere():
+        assert (f / 'port.rows').read_text() == ports.compiled(f), f

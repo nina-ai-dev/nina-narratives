@@ -1,0 +1,58 @@
+# metis rows — catalog temperament_port v1; GENERATED, do not edit.
+W 1
+E offering offered does fits told_by usual persons filled runs fired_by approved_for
+E owning own passes drafts runs
+E replaying replayed replays
+E naming notion stands_for
+E reporting report reports gives raises shows proposes happened opens_wait
+E noting command notes
+E observing sensor measures
+T offered verb base
+T own verb open
+T replayed verb open
+T command - open
+T notion - base
+T report - open
+T sensor - base
+T temperament_verb offered closed mood
+T temperament_own own closed moment yourself
+T temperament_command command closed wish
+T temperament_report report closed held wished free
+T temperament_notion notion closed expressive_mood
+H approved_for
+H does
+h mood tune mood
+H drafts
+H filled
+H fired_by
+H fits
+h mood
+H gives
+h held temper
+h wished temper
+H happened
+H measures
+H notes
+H opens_wait
+H passes
+h *own
+h moment
+h yourself
+H persons
+h mood
+H proposes
+H raises
+H replays
+h *replayed
+H reports
+h *report
+h free
+h held
+h wished
+H runs
+h mood wish
+H shows
+H stands_for
+h expressive_mood broad mood
+H told_by
+H usual

@@ -1,0 +1,16 @@
+% attention: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% Cognition rule names and emitted reports (cognition/attention_domain.llp).
+catalog attention_port 1.
+include "ontology/port/terms.llp".
+
+% its own: no deed of hers
+type attention_own < own {enqueue save_topic withdraw}.
+type attention_slot < slot {task channel}.
+type attention_command < command {enqueue save_topic withdraw}.
+type attention_report < report {eligible_prompt uttered}.
+runs(enqueue, enqueue).
+runs(save_topic, save_topic).
+runs(withdraw, withdraw).
+gives(eligible_prompt, task).
+gives(eligible_prompt, channel).
+gives(uttered, task).

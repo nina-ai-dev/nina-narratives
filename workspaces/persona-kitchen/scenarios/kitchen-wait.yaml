@@ -1,6 +1,6 @@
 # The kitchen plugin reports a step that waits; her ontology turns the report into her own idea (a timer), its
 # director proposes it, and the link carries it out through the timers' card. Nobody asked for the timer: the deed is
-# hers (plugins/kitchen/bridge.yaml reports.wait_begun -> idea(begin,timer); joint.py's "a step that waits").
+# hers (plugins/kitchen/port.llp proposes(wait_begun, begin, timer); joint.py's "a step that waits").
 scenario: kitchen-wait
 cites: [B01-C06]
 workspace: ../domains

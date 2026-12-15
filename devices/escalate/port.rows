@@ -1,0 +1,52 @@
+# metis rows — catalog escalate_port v1; GENERATED, do not edit.
+W 1
+E offering offered does fits told_by usual persons filled runs fired_by approved_for
+E owning own passes drafts runs
+E replaying replayed replays
+E naming notion stands_for
+E reporting report reports gives raises shows proposes happened opens_wait
+E noting command notes
+E observing sensor measures
+T offered verb base
+T own verb open
+T replayed verb open
+T command - open
+T notion - base
+T report - open
+T sensor - base
+T escalate_verb offered closed escalate
+T escalate_report report closed done refused
+T escalate_notion notion closed open_task
+H approved_for
+H does
+h escalate begin task
+H drafts
+H filled
+H fired_by
+H fits
+h escalate
+H gives
+h done escalate_act
+h refused escalate_act
+H happened
+H measures
+H notes
+H opens_wait
+H passes
+h *own
+H persons
+h escalate
+H proposes
+H raises
+H replays
+h *replayed
+H reports
+h *report
+h done
+h refused
+H runs
+H shows
+H stands_for
+h open_task exact task
+H told_by
+H usual

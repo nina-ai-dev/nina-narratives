@@ -103,7 +103,7 @@ def test_a_plugins_own_class_is_under_one_of_hers():
 
 
 def test_a_host_tool_is_its_packages():
-    """host: a tool her host calls (its package's readings and told), never a task's: only one its bridge names."""
+    """host: a tool her host calls (its package's readings and told), never a task's: only one its host.yaml names."""
     global MAN
     keep = MAN
     try:
@@ -115,11 +115,11 @@ def test_a_host_tool_is_its_packages():
             yaml.safe_dump(MAN, open(os.path.join(d, "plugin.yaml"), "w"))
             yaml.safe_dump(dict(GOOD, tools=tools), open(os.path.join(d, "ontology.yaml"), "w"))
             os.makedirs(os.path.join(d, "rules"))
-            yaml.safe_dump(bridge, open(os.path.join(d, "rules", "bridge.yaml"), "w"))
+            yaml.safe_dump(bridge, open(os.path.join(d, "rules", "host.yaml"), "w"))
             assert [w for w, _ in providers.check(d, providers.ontology())[2]] == []
-            yaml.safe_dump({"readings": {"tool": "lamp_readings"}}, open(os.path.join(d, "rules", "bridge.yaml"), "w"))
-            assert [w for w, _ in providers.check(d, providers.ontology())[2]] == ["tool lamp_told"]  # CONTROL: not its bridge's
-            os.remove(os.path.join(d, "rules", "bridge.yaml"))
+            yaml.safe_dump({"readings": {"tool": "lamp_readings"}}, open(os.path.join(d, "rules", "host.yaml"), "w"))
+            assert [w for w, _ in providers.check(d, providers.ontology())[2]] == ["tool lamp_told"]  # CONTROL: not its package's
+            os.remove(os.path.join(d, "rules", "host.yaml"))
             assert [w for w, _ in providers.check(d, providers.ontology())[2]] == ["tool lamp_readings", "tool lamp_told"]  # CONTROL: no package
     finally:
         MAN = keep

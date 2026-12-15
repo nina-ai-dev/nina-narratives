@@ -1,0 +1,10 @@
+% ontology/port/terms: her words, for a plugin's port to be checked against: the classes, the deeds, the qualities and
+% the matches, and the port's own rows. A port file includes this one file and nothing else of hers.
+catalog onto_terms 1.
+layers (dyn ext).                       % what her files name; a port has no rule, so it uses neither
+stages (act remedies price_remedies).
+include "../classes/classes.llp".                include "../classes/facts.llp".
+include "../behavior/qualities/qualities.llp".   include "../behavior/qualities/facts.llp".
+include "../behavior/activity/activity.llp".     include "../behavior/activity/facts.llp".
+include "../behavior/meaning/meaning.llp".       include "../behavior/meaning/facts.llp".
+include "port.llp".

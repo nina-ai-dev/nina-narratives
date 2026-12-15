@@ -13,7 +13,7 @@ Python and is the reference; where this text and that script differ, the script 
 
 | Atom | Kind | Who gives it | From what exists today |
 |---|---|---|---|
-| `asked(deed, class)`, `asker(role)` | request, reading | the host, at the intent route (portlink `Ask`, metishome's gate) | the routed call's domain and verb, through `ontology/skills.yaml` or the plugin's `bridge.yaml` |
+| `asked(deed, class)`, `asker(role)` | request, reading | the host, at the intent route (portlink `Ask`, metishome's gate) | the routed call's domain and verb, through the domain's port (`port.rows`) |
 | `consented(deed, class)` | reading | the world contract, scoped to the act before it reaches the director | the contributors’ approval of the reviewed account and its audience (V02-C12-S5) |
 | `check(class)` | edge | not fed yet: the host would ask it of each occurrence still going, at an occasion (a rest begun, the part of the day turned) | a light still on when somebody went to rest |
 | `repeated(deed, class)` | edge | not fed yet: the habits' word that a person keeps asking this at a like moment | music asked for each morning |
@@ -129,7 +129,7 @@ speaker identification. Tasks lose every deed but `add` under today's rows: deci
 4. DONE (claudia): `pkg/ontolink` on metis-agent branch `ontolink`: the link in deeds and classes, on one
    director. `Ask`, `Confirm` (a person's yes to a doubted deed: that ticket only, for two minutes, for a role
    that may ask it), `Done` (`confirmed`, `sent`, anything else), `Confirmed`, `Tell`, `WaitOver`, `NextSlot`.
-   Tables and marks come from the director's image; bridges are `bridge.yaml` and `skills.yaml`. 14 tests.
+   Tables and marks come from the director's image; ports are `port.rows` (written from `port.llp`). 14 tests.
    `pkg/portlink` stays until the gate has moved; what each of its tests checks is mapped in the handback.
 5. metishome's gate calls `Ask` and `Done`.
 

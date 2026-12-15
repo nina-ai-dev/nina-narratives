@@ -1,0 +1,17 @@
+% escalate: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% An explicit goal from a person is needed. A proposal with only the class task gives the runner no goal.
+catalog escalate_port 1.
+include "ontology/port/terms.llp".
+
+% its verbs that are deeds of hers
+type escalate_verb < offered {escalate}.
+does(escalate, begin, task).
+type escalate_slot < slot {escalate_act}.
+type escalate_report < report {done refused}.
+% Admission and refusal are the runner's outcomes; a result comes separately.
+persons(escalate).
+gives(done, escalate_act).
+gives(refused, escalate_act).
+% its notions, each tied to one class of hers
+type escalate_notion < notion {open_task}.
+stands_for(open_task, exact, task).

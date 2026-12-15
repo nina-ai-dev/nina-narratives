@@ -1,0 +1,18 @@
+% persona: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% Cognition rule names and emitted reports (cognition/persona_domain.llp).
+catalog persona_port 1.
+include "ontology/port/terms.llp".
+
+% its verbs that are deeds of hers
+type persona_verb < offered {lower_night_ventilation}.
+does(lower_night_ventilation, lower, airing).
+% its own: no deed of hers
+type persona_own < own {quiet_expression reflect}.
+type persona_slot < slot {task}.
+type persona_command < command {lower_night_ventilation quiet_expression reflect}.
+type persona_report < report {notice_ready}.
+persons(lower_night_ventilation).
+runs(lower_night_ventilation, lower_night_ventilation).
+runs(quiet_expression, quiet_expression).
+runs(reflect, reflect).
+gives(notice_ready, task).

@@ -384,33 +384,22 @@ def main():
         bad |= not ok
         print(f"    {('caught' if want else 'let by') if ok else 'WRONG '}  {what}: {rule}" + (f" ({err[0][:100]})" if err else ""))
 
-    print("\n== 4. Nina's existing skills, as deeds on classes (each domain's bridge.yaml, else skills.yaml, against its intent.yaml)")
-    import bridges
-    skills = bridges.skills()
+    print("\n== 4. Nina's domains, each one's verbs as deeds on classes (its port, checked by the compiler; ports.py)")
+    import ports
     n_verbs = n_held = 0
-    for dom, m in skills.items():
-        ip = os.path.join(HERE, "..", "devices", dom, "intent.yaml")
-        verbs = [v["verb"] for v in bridges.words(ip)["verbs"]] if os.path.exists(ip) else None
-        if verbs is None:
-            print(f"  {dom:12} no intent.yaml found beside the composition"); bad = True; continue
-        if isinstance(m, str):
-            print(f"  {dom:12} {m}: {', '.join(verbs)}"); continue
-        wrong = [f"{v} is not mapped" for v in verbs if v not in m] + [f"{v} is not a verb of it" for v in m if v not in verbs]
-        held = []
-        for v, dk in m.items():
-            if dk == "reads":
-                continue
-            d, k = dk
-            if (d, k) not in got["applying"]:
-                wrong.append(f"{v}: {d} does not apply to {k}")
-            elif (d, k) in got["lastingly"]:
-                held.append(v)
-            elif (d, k) not in got["milding"]:
-                wrong.append(f"{v}: {d} {k} is not marked")
-            n_verbs += 1
-        n_held += len(held)
-        bad |= bool(wrong)
-        print(f"  {dom:12} {len(m):2} verbs" + (f"; held for a second look: {', '.join(held)}" if held else "") + (("; WRONG: " + "; ".join(wrong)) if wrong else ""))
+    for folder in ports.everywhere():
+        try:
+            b = ports.read(folder)
+            why = ports.check(b, folder)
+            if (folder / "port.rows").read_text() != ports.compiled(folder):
+                why.append("port.rows is not its port.llp: ontology/ports.py --write")
+        except (ValueError, OSError) as e:
+            b, why = {"offers": {}, "observes": {}}, [str(e)]
+        held = [v for v, o in b["offers"].items() if (o["deed"], o["class"]) in got["lastingly"]]
+        n_verbs, n_held, bad = n_verbs + len(b["offers"]), n_held + len(held), bad or bool(why)
+        print(f"  {folder.name:12} {b.get('kind') or '%2d deeds' % len(b['offers'])}" + (f"; held for a second look: {', '.join(held)}" if held else "")
+              + "".join(f"; observes {o['quality']} {o['sphere']} {o['level']} ({p})" for p, o in b["observes"].items())
+              + (("; WRONG: " + "; ".join(why)) if why else ""))
     print(f"  {n_verbs} verbs are deeds on classes; {n_held} of them are lasting")
     import providers   # her skills as interfaces (provides.yaml): each one's classes and deeds hers, each port row a skill's
     po = providers.ontology()
@@ -419,16 +408,6 @@ def main():
     print(f"  {len(po['skills'])} skills as interfaces (provides.yaml; providers.py --interface): "
           f"{sum(len(po['provides'].get(k) or []) for k in ('carriers', 'stocks', 'plans', 'occurrences', 'advice'))} port rows, each a skill's; "
           f"{len(po['judged'])} vocabulary classes judged as one of her {len(po['hers'])}" + (("; WRONG: " + "; ".join(tf)) if tf else ""))
-
-    src = "\n".join(open(p).read() for d in ORDER for p in sorted(glob.glob(units.path(HERE, d, "*.llp"))))
-    speaks = " ".join(re.search(r"catalog (\w+) (\d+)\.", open(os.path.join(HERE, "ontology.llp")).read()).groups())
-    match, _ = extents(HERE, ORDER, ["binds", "hints"], schema(HERE)[0])
-    for dom, b in bridges.of().items():
-        why = bridges.check(dom, b, os.path.join(HERE, "..", "devices", dom), {**got, **match}, set(types["class"]), set(pred),
-                            bridges.names(src, "quality"), bridges.names(src, "sphere"), speaks)
-        bad |= bool(why)
-        print(f"  {dom:12} bridge.yaml: " + ("WRONG: " + "; ".join(why) if why else "ok; observes " + (", ".join(
-            f"{o['quality']} {o['sphere']} {o['level']} ({p})" for p, o in (b.get("observes") or {}).items()) or "nothing")))
 
     print("\n== 5. meaning alignment")
     bad |= not check_alignment(SRC)

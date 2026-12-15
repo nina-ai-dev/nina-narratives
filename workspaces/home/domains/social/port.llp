@@ -1,0 +1,29 @@
+% social: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% Cognition rule names and emitted reports (cognition/social_domain.llp).
+catalog social_port 1.
+include "ontology/port/terms.llp".
+
+% its verbs that are deeds of hers
+type social_verb < offered {record_tentative_preference propose_hall_publication withdraw_disputed_attribution}.
+does(record_tentative_preference, add, record).
+does(propose_hall_publication, publish, record).
+does(withdraw_disputed_attribution, remove, entry).
+% its own: no deed of hers
+type social_own < own {take_addressed_turn}.
+type social_slot < slot {asset message participant channel task}.
+type social_command < command {record_tentative_preference propose_hall_publication withdraw_disputed_attribution take_addressed_turn}.
+type social_report < report {displayable_component reply_destination credit_repair}.
+persons(record_tentative_preference).
+runs(record_tentative_preference, record_tentative_preference).
+persons(propose_hall_publication).
+runs(propose_hall_publication, propose_hall_publication).
+persons(withdraw_disputed_attribution).
+runs(withdraw_disputed_attribution, withdraw_disputed_attribution).
+runs(take_addressed_turn, take_addressed_turn).
+gives(displayable_component, asset).
+gives(reply_destination, message).
+gives(reply_destination, participant).
+gives(reply_destination, channel).
+gives(credit_repair, task).
+gives(credit_repair, participant).
+gives(credit_repair, channel).

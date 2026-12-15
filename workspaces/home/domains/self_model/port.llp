@@ -1,0 +1,11 @@
+% self_model: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% Cognition rule names and emitted reports (cognition/self_model_domain.llp).
+catalog self_model_port 1.
+include "ontology/port/terms.llp".
+
+% its own: no deed of hers
+type self_model_own < own {restart_with_gap qualify_moon_knowledge}.
+type self_model_command < command {restart_with_gap qualify_moon_knowledge}.
+type self_model_report < report {restore_requested settings_restored}.
+runs(restart_with_gap, restart_with_gap).
+runs(qualify_moon_knowledge, qualify_moon_knowledge).

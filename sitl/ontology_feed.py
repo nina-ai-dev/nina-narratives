@@ -23,8 +23,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'ontology'))
-import bridges  # noqa: E402
-from bridges import words  # noqa: E402
+import ports  # noqa: E402
+from ports import words  # noqa: E402
 from weights import sample  # noqa: E402
 MEMORY = ('going',)
 ANSWERS = ('go', 'held', 'weigh', 'doubt', 'because', 'turned_away', 'propose', 'suggest', 'alert')
@@ -44,10 +44,10 @@ class Ambiguous(ValueError):
 
 
 class Skills:
-    """Each package's command atoms as deeds on classes (its bridge.yaml, else skills.yaml, through its intent.yaml)."""
+    """Each package's command atoms as deeds on classes (its port, through its intent.yaml)."""
 
     def __init__(self, packages):
-        self.spec, self.deeds, self.ends, self.exact = bridges.skills(packages), {}, {}, {}
+        self.spec, self.deeds, self.ends, self.exact = ports.skills(packages), {}, {}, {}
         for d, verbs in self.spec.items():
             f = Path(packages) / d / 'intent.yaml'
             if not isinstance(verbs, dict) or not f.is_file():

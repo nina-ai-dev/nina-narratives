@@ -1,0 +1,43 @@
+% commitments: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% Cognition rule names and emitted reports (cognition/commitments_domain.llp).
+catalog commitments_port 1.
+include "ontology/port/terms.llp".
+
+% its verbs that are deeds of hers
+type commitments_verb < offered {reconsider offer_unowned_removal propose_group_booking request_followup_record change_plan record_confirmed_plan}.
+does(reconsider, set, plan).
+does(offer_unowned_removal, remove, entry).
+does(propose_group_booking, set, appointment).
+does(request_followup_record, add, entry).
+does(change_plan, set, plan).
+does(record_confirmed_plan, add, appointment).
+% its own: no deed of hers
+type commitments_own < own {offer offer_conditional_invitation}.
+type commitments_slot < slot {task participant slot}.
+type commitments_command < command {reconsider offer_unowned_removal propose_group_booking request_followup_record change_plan record_confirmed_plan offer offer_conditional_invitation}.
+type commitments_report < report {reconsideration_offered conditional_invitation confirmed_guest active_plan followup_recorded}.
+persons(reconsider).
+runs(reconsider, reconsider).
+persons(offer_unowned_removal).
+runs(offer_unowned_removal, offer_unowned_removal).
+persons(propose_group_booking).
+runs(propose_group_booking, propose_group_booking).
+persons(request_followup_record).
+runs(request_followup_record, request_followup_record).
+persons(change_plan).
+runs(change_plan, change_plan).
+persons(record_confirmed_plan).
+runs(record_confirmed_plan, record_confirmed_plan).
+runs(offer, offer).
+runs(offer_conditional_invitation, offer_conditional_invitation).
+gives(reconsideration_offered, task).
+gives(conditional_invitation, task).
+gives(conditional_invitation, participant).
+proposes(conditional_invitation, invite, person).
+gives(confirmed_guest, task).
+gives(confirmed_guest, participant).
+gives(active_plan, task).
+gives(active_plan, slot).
+gives(followup_recorded, task).
+gives(followup_recorded, participant).
+happened(followup_recorded, add, entry).

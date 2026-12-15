@@ -1,4 +1,4 @@
-"""Every joint.yaml passes, and the check finds what is wrong: in a step, in a bridge, and in itself."""
+"""Every joint.yaml passes, and the check finds what is wrong: in a step, in a port, and in itself."""
 import copy
 import os
 import sys
@@ -7,7 +7,7 @@ import pytest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import bridges  # noqa: E402
+import ports  # noqa: E402
 import joint  # noqa: E402
 import slots  # noqa: E402
 
@@ -20,7 +20,7 @@ ALL = sorted(d for d in os.listdir(DEVICES) if os.path.isfile(os.path.join(DEVIC
 def test_the_domain_and_the_ontology_together(domain):
     out, j = joint.run(os.path.join(DEVICES, domain))
     assert out and [x for x in out if x[1]] == []
-    said = {s['ask'] for s in bridges.words(os.path.join(DEVICES, domain, 'joint.yaml'))['steps'] if 'ask' in s}
+    said = {s['ask'] for s in ports.words(os.path.join(DEVICES, domain, 'joint.yaml'))['steps'] if 'ask' in s}
     verbs = {v['verb'] for v in j.intent['verbs']} if j.b.get('kind') in ('reads', 'replays') else set()
     assert said >= set(j.b.get('offers') or {}) | verbs, 'a verb of its is never asked'
 
@@ -33,7 +33,7 @@ def test_unbound_persona_member_and_ontology(domain):
 
 
 def test_every_ported_domain_has_one():
-    assert [d for d in bridges.of(DEVICES) if d not in ALL] == []
+    assert [d for d in ports.of(DEVICES) if d not in ALL] == []
 
 
 ON = {'say': 'on', 'ask': 'ON', 'as': 'owner', 'slots': {'device': 'l1'}, 'answer': 'go', 'rule': 'light_on[L=l1]', 'ends': 'done', 'going': {}}
@@ -56,7 +56,7 @@ def test_the_right_step_is_right():
     ({'slots': {}}, 'no command of ON'),
     ({'ends': 'refused'}, 'ends done'),
     ({'going': {'lighting': '1'}}, 'going {}'),
-    ({'ask': 'DIM'}, 'no verb of the bridge'),
+    ({'ask': 'DIM'}, 'no verb of its port'),
     ({'nswer': 'go'}, 'the step itself'),
     ({'beat': 'true'}, 'the step itself'),
 ])
@@ -126,15 +126,14 @@ def test_only_a_reading_makes_it_known():
     assert 'going' in wrong(ON, {'say': 'reading', 'shown': 'false', 'going': {'lighting': '1'}})
 
 
-def test_a_bridge_with_its_verbs_crossed_is_found(monkeypatch):
-    real = bridges.words
+def test_a_port_with_its_verbs_crossed_is_found(monkeypatch):
+    real = ports.read
 
-    def crossed(path):
-        d = real(path)
-        if str(path).endswith('bridge.yaml'):
-            d['offers']['ON'], d['offers']['OFF'] = d['offers']['OFF'], d['offers']['ON']
+    def crossed(folder):
+        d = real(folder)
+        d['offers']['ON'], d['offers']['OFF'] = d['offers']['OFF'], d['offers']['ON']
         return d
-    monkeypatch.setattr(bridges, 'words', crossed)
+    monkeypatch.setattr(ports, 'read', crossed)
     assert 'going' in wrong(ON, {'say': 'reading', 'shown': 'true', 'going': {'lighting': '1'}})
 
 

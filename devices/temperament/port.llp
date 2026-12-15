@@ -1,0 +1,20 @@
+% temperament: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% An explicit expressive wish is tune(mood). The moment and return to one's own voice are local state.
+catalog temperament_port 1.
+include "ontology/port/terms.llp".
+
+% its verbs that are deeds of hers
+type temperament_verb < offered {mood}.
+does(mood, tune, mood).
+% its own: no deed of hers
+type temperament_own < own {moment yourself}.
+type temperament_slot < slot {temper}.
+type temperament_command < command {wish}.
+type temperament_report < report {held wished free}.
+persons(mood).
+runs(mood, wish).
+gives(held, temper).
+gives(wished, temper).
+% its notions, each tied to one class of hers
+type temperament_notion < notion {expressive_mood}.
+stands_for(expressive_mood, broad, mood).

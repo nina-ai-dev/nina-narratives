@@ -1,0 +1,40 @@
+% timers: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% Nothing is noted yet. She counts each timer that goes on, and a timer ends with no request (ring) or several at once
+% (CANCEL ends them all). With only the starts told, timers that are over would be going for ever. Until each end can
+% be told, a done verb is only "sent". A ring for a wait is told as over_for already, by the link's WaitOver.
+catalog timers_port 1.
+include "ontology/port/terms.llp".
+
+% its verbs that are deeds of hers
+% Four verbs begin a timer. A person names the verb; where tells them apart for her own proposal, which a wait's
+% minutes make a SET. REPEAT with a period alone (minutes) is a person's only: for her, minutes alone are a SET.
+type timers_verb < offered {set alarm repeat remind cancel cancel_all}.
+does(set, begin, timer).
+does(alarm, begin, timer).
+does(repeat, begin, timer).
+does(remind, begin, timer).
+does(cancel, end, timer).   % one: hers names it by its number
+does(cancel_all, end, timer).   % a person's only: all of them, never her proposal
+% its own: no deed of hers
+type timers_own < own {query}.
+type timers_slot < slot {minutes at every occasion number timer scene}.
+type timers_report < report {started armed rang cancelled kept}.
+% A per-slot lifetime with an end receipt is needed before noting starts.
+told_by(set, minutes, any).
+told_by(alarm, at, any).
+told_by(repeat, at, any).
+told_by(repeat, every, any).
+told_by(remind, occasion, any).
+told_by(cancel, number, any).
+persons(cancel_all).
+gives(started, timer).
+gives(armed, timer).
+gives(armed, scene).
+gives(rang, timer).
+gives(cancelled, timer).
+gives(kept, timer).
+% its notions, each tied to one class of hers
+type timers_notion < notion {timer alarm reminder}.
+stands_for(timer, exact, timer).
+stands_for(alarm, broad, timer).
+stands_for(reminder, broad, timer).

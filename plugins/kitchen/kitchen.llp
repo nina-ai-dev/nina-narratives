@@ -1,5 +1,5 @@
 % kitchen: a plugin domain for anything cooked in steps. It is a separate image from Nina's persona: it shares no
-% type with her ontology, and meets it only through its bridge (bridge.yaml), which says what each of its verbs is
+% type with her ontology, and meets it only through its port (port.llp), which says what each of its verbs is
 % as a deed on one of her classes, and what each of its reports means to her.
 % Its shape is schema.org's HowTo: the stages of an action (potential, active, completed, failed); a supply is
 % "consumed" (an atom a rule uses up and never gives back); a tool is "used (but not consumed)" (held while it goes

@@ -1,0 +1,69 @@
+# metis rows — catalog social_port v1; GENERATED, do not edit.
+W 1
+E offering offered does fits told_by usual persons filled runs fired_by approved_for
+E owning own passes drafts runs
+E replaying replayed replays
+E naming notion stands_for
+E reporting report reports gives raises shows proposes happened opens_wait
+E noting command notes
+E observing sensor measures
+T offered verb base
+T own verb open
+T replayed verb open
+T command - open
+T notion - base
+T report - open
+T sensor - base
+T social_verb offered closed record_tentative_preference propose_hall_publication withdraw_disputed_attribution
+T social_own own closed take_addressed_turn
+T social_command command closed record_tentative_preference propose_hall_publication withdraw_disputed_attribution take_addressed_turn
+T social_report report closed displayable_component reply_destination credit_repair
+H approved_for
+H does
+h propose_hall_publication publish record
+h record_tentative_preference add record
+h withdraw_disputed_attribution remove entry
+H drafts
+H filled
+H fired_by
+H fits
+h propose_hall_publication
+h record_tentative_preference
+h withdraw_disputed_attribution
+H gives
+h credit_repair channel
+h credit_repair participant
+h credit_repair task
+h displayable_component asset
+h reply_destination channel
+h reply_destination message
+h reply_destination participant
+H happened
+H measures
+H notes
+H opens_wait
+H passes
+h *own
+h take_addressed_turn
+H persons
+h propose_hall_publication
+h record_tentative_preference
+h withdraw_disputed_attribution
+H proposes
+H raises
+H replays
+h *replayed
+H reports
+h *report
+h credit_repair
+h displayable_component
+h reply_destination
+H runs
+h propose_hall_publication propose_hall_publication
+h record_tentative_preference record_tentative_preference
+h take_addressed_turn take_addressed_turn
+h withdraw_disputed_attribution withdraw_disputed_attribution
+H shows
+H stands_for
+H told_by
+H usual

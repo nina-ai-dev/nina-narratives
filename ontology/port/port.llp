@@ -1,0 +1,62 @@
+% ontology/port: what a plugin says of itself in her terms, in place of a bridge. Its port file names its verbs, its
+% reports and its sensors and gives these rows; the compiler checks them against her classes, deeds and qualities, and
+% `metisc --rows` writes them for her host (metis-runtime pkg/ontolink ReadPort). No rule is here, hers or the plugin's.
+% needs: classes activity qualities meaning
+catalog onto_port 1.
+
+% A verb is a deed of hers; or the plugin's own, a question or a step inside a procedure, easily taken back; or it asks
+% for an earlier request again, which is then judged as itself.
+type verb open.
+type offered < verb open.
+type own < verb open.
+type replayed < verb open.
+bwd does(verb, deed, class).          % the verb is this deed on this class: exactly one
+bwd fits(verb).                       % ... and the deed applies there, and is marked mild or lasting
+bwd passes(verb).                     % no deed of hers: she does not weigh it
+bwd replays(verb).
+fits(V) :- does(V, D, K), applying(D, K), milding(D, K).
+fits(V) :- does(V, D, K), applying(D, K), lastingly(D, K).
+passes(V) :- V : own.
+replays(V) :- V : replayed.
+
+% Several verbs may be one deed. For a proposal of her own, what tells this one from the others (`any`: it is there).
+type slot open.
+type setting {any} open.
+type shared {what}.                   % the names her own proposal may fill a slot from
+type command open.
+bwd told_by(verb, slot, setting).
+bwd usual(verb).                      % the one she means when nothing more is said
+bwd persons(verb).                    % a person's only: never her own proposal
+bwd filled(verb, slot, shared).       % her proposal's slot, from the shared name: without it she does not go
+bwd runs(verb, command).              % the command of the plugin's own rules, where her host runs them
+bwd fired_by(verb, command).          % a rule of the plugin's own that does it unasked: it is this deed, as hers
+bwd approved_for(verb, slot, slot).   % an approval holds for these two of its command's values, in their order
+bwd drafts(verb, verb).               % the first half of the deed it leads to: read back, done at the yes
+interface offering (offered) : one does fits may told_by may usual may persons may filled may runs may fired_by
+  may approved_for.
+interface owning (own) : passes may drafts may runs.
+interface replaying (replayed) : replays.
+
+% The plugin's notions, each tied to one class of hers as SKOS does.
+type notion open.
+bwd stands_for(notion, match, class).
+interface naming (notion) : one stands_for.
+
+% What its rules report, and what a done command is to her.
+type report open.
+type edge open.                       % the name of one of her atoms over a class: short, coming
+bwd reports(report).                  % every one of them: its host is told it, whether or not it is anything to her
+reports(R) :- R : report.
+bwd gives(report, slot).              % a value of her host's that comes with it
+bwd raises(report, edge, class).
+bwd shows(report, edge, class).       % ... as a reading, beside it
+bwd proposes(report, deed, class).    % her idea, when it comes
+bwd happened(report, deed, class).    % a deed that came about by itself
+bwd opens_wait(report).
+interface reporting (report) : reports may gives may raises may shows may proposes may happened may opens_wait.
+bwd notes(command, deed, class).      % done, it is this to her
+interface noting (command) : may notes.
+
+type sensor open.
+bwd measures(sensor, quality, sphere, level).   % true of the sensor means this level of the quality there
+interface observing (sensor) : one measures.

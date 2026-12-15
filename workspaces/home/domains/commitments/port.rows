@@ -1,0 +1,89 @@
+# metis rows — catalog commitments_port v1; GENERATED, do not edit.
+W 1
+E offering offered does fits told_by usual persons filled runs fired_by approved_for
+E owning own passes drafts runs
+E replaying replayed replays
+E naming notion stands_for
+E reporting report reports gives raises shows proposes happened opens_wait
+E noting command notes
+E observing sensor measures
+T offered verb base
+T own verb open
+T replayed verb open
+T command - open
+T notion - base
+T report - open
+T sensor - base
+T commitments_verb offered closed reconsider offer_unowned_removal propose_group_booking request_followup_record change_plan record_confirmed_plan
+T commitments_own own closed offer offer_conditional_invitation
+T commitments_command command closed reconsider offer_unowned_removal propose_group_booking request_followup_record change_plan record_confirmed_plan offer offer_conditional_invitation
+T commitments_report report closed reconsideration_offered conditional_invitation confirmed_guest active_plan followup_recorded
+H approved_for
+H does
+h change_plan set plan
+h offer_unowned_removal remove entry
+h propose_group_booking set appointment
+h reconsider set plan
+h record_confirmed_plan add appointment
+h request_followup_record add entry
+H drafts
+H filled
+H fired_by
+H fits
+h change_plan
+h offer_unowned_removal
+h propose_group_booking
+h reconsider
+h record_confirmed_plan
+h request_followup_record
+H gives
+h active_plan slot
+h active_plan task
+h conditional_invitation participant
+h conditional_invitation task
+h confirmed_guest participant
+h confirmed_guest task
+h followup_recorded participant
+h followup_recorded task
+h reconsideration_offered task
+H happened
+h followup_recorded add entry
+H measures
+H notes
+H opens_wait
+H passes
+h *own
+h offer
+h offer_conditional_invitation
+H persons
+h change_plan
+h offer_unowned_removal
+h propose_group_booking
+h reconsider
+h record_confirmed_plan
+h request_followup_record
+H proposes
+h conditional_invitation invite person
+H raises
+H replays
+h *replayed
+H reports
+h *report
+h active_plan
+h conditional_invitation
+h confirmed_guest
+h followup_recorded
+h reconsideration_offered
+H runs
+h change_plan change_plan
+h offer offer
+h offer_conditional_invitation offer_conditional_invitation
+h offer_unowned_removal offer_unowned_removal
+h propose_group_booking propose_group_booking
+h reconsider reconsider
+h record_confirmed_plan record_confirmed_plan
+h request_followup_record request_followup_record
+H shows
+H stands_for
+H told_by
+H usual

@@ -1,0 +1,18 @@
+% curiosity: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% Cognition rule names and emitted reports (cognition/curiosity_domain.llp).
+catalog curiosity_port 1.
+include "ontology/port/terms.llp".
+
+% its verbs that are deeds of hers
+type curiosity_verb < offered {begin_research}.
+does(begin_research, begin, task).
+% its own: no deed of hers
+type curiosity_own < own {separate_idea_from_implementation}.
+type curiosity_slot < slot {task reference}.
+type curiosity_command < command {begin_research separate_idea_from_implementation}.
+type curiosity_report < report {research_active topic_offer verified_source}.
+persons(begin_research).
+runs(begin_research, begin_research).
+runs(separate_idea_from_implementation, separate_idea_from_implementation).
+gives(verified_source, task).
+gives(verified_source, reference).

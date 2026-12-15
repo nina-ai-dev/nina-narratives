@@ -1,0 +1,11 @@
+% habits: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% The recalled request is evaluated again through the bridge of the domain that owns it.
+catalog habits_port 1.
+include "ontology/port/terms.llp".
+
+% Retrieval reports the recorded request to its own card. The history match authorizes no deed itself.
+% it asks for an earlier request again, which is then judged as itself
+type habits_again < replayed {again usual}.
+type habits_slot < slot {domain}.
+type habits_report < report {seeking replay}.
+gives(replay, domain).
