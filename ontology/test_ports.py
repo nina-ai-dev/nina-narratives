@@ -86,3 +86,72 @@ def test_the_order_is_the_one_written():
 def test_every_domains_rows_are_its_ports():
     for f in ports.everywhere():
         assert (f / 'port.rows').read_text() == ports.compiled(f), f
+
+
+ADAPTERS = os.path.join(HERE, 'testdata', 'adapters')   # two unrelated adapters as ports (testdata/adapters/README.md)
+
+
+def adapter_compiled(tmp_path, name, row):
+    """What the compiler says of an adapter's port with one row taken out."""
+    shutil.copytree(os.path.join(ADAPTERS, name), tmp_path / name)
+    f = tmp_path / name / 'port.llp'
+    s = f.read_text()
+    assert row in s, row
+    f.write_text(s.replace(row, '', 1))
+    try:
+        return ports.compiled(f.parent)
+    except ValueError as e:
+        return str(e)
+
+
+def test_two_unrelated_adapters_said_as_ports():
+    """The controls for the two tests below: each says what its ontology.yaml said, and nothing is wrong with it."""
+    tuya, kitchen = (ports.read(os.path.join(ADAPTERS, a)) for a in ('tuya', 'kitchen'))
+    assert tuya['offers']['on'] == {'deed': 'begin', 'class': 'function', 'cmd': 'tuya_control', 'by': {'action': 'on'}}
+    assert tuya['offers']['off']['by'] == {'action': 'off'} and tuya['offers']['lamp_dim']['class'] == 'lighting'
+    assert tuya['own']['docs_read']['reads'] == 'document' and tuya['signs'] == {'speed': 'airing'}
+    assert tuya['provides'] == {'home': ['lighting']}
+    assert kitchen['own']['kitchen_readings'].get('hosted') and kitchen['own']['kitchen_told'].get('hosted')
+    assert kitchen['own']['recipes_read']['reads'] == 'recipe'
+    assert kitchen['values'] == {'temperature': {'quality': 'temperature', 'sphere': 'here'}}
+    assert kitchen['observes']['at_hob']['level'] == 'high' and kitchen['provides'] == {'provisioning': ['recipe']}
+    for a, b in (('tuya', tuya), ('kitchen', kitchen)):
+        assert ports.check(b, os.path.join(ADAPTERS, a)) == [], a
+    # a port written before these rows (the lights) reads as before
+    assert not any(ports.read(LIGHTS)[k] for k in ('values', 'signs', 'provides'))
+
+
+@pytest.mark.parametrize('name, row, says', [
+    ('tuya', 'is_a(X, function) :- X : tuya_scenter.', 'individuals'),   # a kind of device with no class of hers
+    ('tuya', 'signs(speed, airing).', 'observing'),                       # a sensor that tells her world nothing
+    ('tuya', 'provides(home, lighting).', 'providing'),                   # a skill provided for nothing
+    ('kitchen', 'reads_as(temperature, temperature, here).', 'observing'),
+    ('kitchen', 'provides(provisioning, recipe).', 'providing'),
+])
+def test_a_port_missing_a_required_row_is_refused(tmp_path, name, row, says):
+    got = adapter_compiled(tmp_path, name, row)
+    assert not got.startswith('#') and says in got, got
+
+
+def mistaken(name, edit):
+    b = copy.deepcopy(ports.read(os.path.join(ADAPTERS, name)))
+    edit(b)
+    return '; '.join(ports.check(b, os.path.join(ADAPTERS, name)))
+
+
+def test_what_an_adapter_says_is_checked_too():
+    on, off = lambda b: b['offers']['on'], lambda b: b['offers']['off']
+    assert 'on: says its command\'s action, and runs no command' in mistaken('tuya', lambda b: on(b).pop('cmd'))
+    assert 'off: shares tuya_control with on, and no value' in mistaken('tuya', lambda b: off(b).pop('by'))
+    assert 'says the same for it as for another' in mistaken('tuya', lambda b: off(b).update(by={'action': 'on'}))
+    assert 'speed: tells her world in 2 ways' in mistaken('tuya', lambda b: (
+        b['values'].update(speed={'quality': 'temperature', 'sphere': 'here'}), b['tells']['speed'].append('reads_as')))
+    assert 'home: recipe is not that skill\'s' in mistaken('tuya', lambda b: b['provides']['home'].append('recipe'))
+    assert 'cooking: not one of her skills' in mistaken('tuya', lambda b: b['provides'].update(cooking=['recipe']))
+    own = lambda b: b['own']   # noqa: E731
+    assert 'one or the other' in mistaken('kitchen', lambda b: own(b)['kitchen_told'].update(reads='recipe'))
+    assert 'its host.yaml names no such tool' in mistaken('kitchen', lambda b: own(b)['recipes_read'].update(hosted=True))
+    assert 'temperature: temperature outside' not in mistaken('kitchen', lambda b: None)
+    noisy = {'quality': 'noise', 'sphere': 'here'}
+    assert 'temperature: noise here has no way into her world' in mistaken('kitchen', lambda b: b['values'].update(temperature=noisy))
+    assert 'at_hob: noise here has no way' in mistaken('kitchen', lambda b: b['observes']['at_hob'].update(noisy))

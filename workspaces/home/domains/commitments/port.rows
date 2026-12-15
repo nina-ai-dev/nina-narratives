@@ -1,13 +1,14 @@
 # metis rows — catalog commitments_port v1; GENERATED, do not edit.
 W 1
 E individuals individual is_a
-E offering offered does fits told_by usual persons filled runs fired_by approved_for
-E owning own passes drafts runs
+E offering offered does fits told_by usual persons filled runs fired_by approved_for by
+E owning own passes drafts runs reads hosted
 E replaying replayed replays
 E naming notion stands_for
 E reporting report reports gives raises shows proposes happened opens_wait
 E noting command notes
-E observing sensor measures
+E observing sensor tells measures reads_as signs
+E providing skill provides
 T individual class base
 T offered verb base
 T own verb open
@@ -16,11 +17,13 @@ T command - open
 T notion - base
 T report - open
 T sensor - base
+T skill - base
 T commitments_verb offered closed reconsider offer_unowned_removal propose_group_booking request_followup_record change_plan record_confirmed_plan
 T commitments_own own closed offer offer_conditional_invitation
 T commitments_command command closed reconsider offer_unowned_removal propose_group_booking request_followup_record change_plan record_confirmed_plan offer offer_conditional_invitation
 T commitments_report report closed reconsideration_offered conditional_invitation confirmed_guest active_plan followup_recorded
 H approved_for
+H by
 H does
 h change_plan set plan
 h offer_unowned_removal remove entry
@@ -50,6 +53,7 @@ h followup_recorded task
 h reconsideration_offered task
 H happened
 h followup_recorded add entry
+H hosted
 H is_a
 H measures
 H notes
@@ -67,7 +71,10 @@ h record_confirmed_plan
 h request_followup_record
 H proposes
 h conditional_invitation invite person
+H provides
 H raises
+H reads
+H reads_as
 H replays
 h *replayed
 H reports
@@ -87,6 +94,8 @@ h reconsider reconsider
 h record_confirmed_plan record_confirmed_plan
 h request_followup_record request_followup_record
 H shows
+H signs
 H stands_for
+H tells
 H told_by
 H usual

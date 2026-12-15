@@ -75,13 +75,17 @@ def rows(text):
 
 
 def read(folder):
-    """A domain's port: {domain, offers: {VERB: {deed, class, where, default, hers, takes, cmd, fired, approval_scope}},
-    own: {VERB: {effects, cmd, toward}}, reports, noted, concepts, observes, kind, readings, told}."""
+    """A domain's port: {domain, offers: {VERB: {deed, class, where, default, hers, takes, cmd, fired, approval_scope,
+    by}}, own: {VERB: {effects, cmd, toward, reads, hosted}}, reports, noted, concepts, observes, values, signs,
+    provides, kind, readings, told}. `tells`: each sensor's ways of telling her world (one is right).
+    A port written before a row was in her vocabulary has none of it."""
     folder = Path(folder)
     got = rows((folder / 'port.rows').read_text())
     spelt = {v.lower(): v for v in verbs_of(folder) or ()}
     at = lambda v: spelt.get(v, v)  # noqa: E731
-    b = {'domain': folder.name, 'offers': {}, 'own': {}, 'reports': {}, 'noted': {}, 'concepts': {}, 'observes': {}}
+    b = {'domain': folder.name, 'offers': {}, 'own': {}, 'reports': {}, 'noted': {}, 'concepts': {}, 'observes': {},
+         'values': {}, 'signs': {}, 'provides': {}, 'tells': {}}
+    got = {**{p: [] for p in ('by', 'reads', 'hosted', 'reads_as', 'signs', 'provides')}, **got}
     offers, own, reports = b['offers'], b['own'], b['reports']
     for v, d, k in got['does']:
         offers[at(v)] = {'deed': d, 'class': k}
@@ -105,6 +109,12 @@ def read(folder):
         offers[at(v)]['approval_scope'] = scope
     for v, w in got['drafts']:
         own[at(v)]['toward'] = at(w)
+    for v, slot, x in got['by']:
+        offers[at(v)].setdefault('by', {})[slot] = x
+    for v, k in got['reads']:
+        own[at(v)]['reads'] = k
+    for v, in got['hosted']:
+        own[at(v)]['hosted'] = True
     for r, in got['reports']:
         reports[r] = {}
     for r, slot in got['gives']:
@@ -124,6 +134,15 @@ def read(folder):
         b['concepts'][n] = {'match': m, 'class': k}
     for s, q, sphere, level in got['measures']:
         b['observes'][s] = {'quality': q, 'sphere': sphere, 'level': level}
+        b['tells'].setdefault(s, []).append('measures')
+    for s, q, sphere in got['reads_as']:
+        b['values'][s] = {'quality': q, 'sphere': sphere}
+        b['tells'].setdefault(s, []).append('reads_as')
+    for s, k in got['signs']:
+        b['signs'][s] = k
+        b['tells'].setdefault(s, []).append('signs')
+    for skill, k in got['provides']:
+        b['provides'].setdefault(skill, []).append(k)
     if (folder / 'host.yaml').is_file():
         b.update(words(folder / 'host.yaml'))
     return b
@@ -160,13 +179,59 @@ def check(b, folder):
                     % ((v,) + dk) for v in vs if not offers[v].get('where') and not offers[v].get('default')]
             told = [tuple(sorted((offers[v].get('where') or {}).items())) for v in vs]
             why += ['%s: told by the same as another' % v for v, t in zip(vs, told) if told.count(t) > 1]
-    if b['observes']:
+    if b['observes'] and (Path(folder) / 'domain.yaml').is_file():   # an adapter has no domain: its carriers, below
         d = words(Path(folder) / 'domain.yaml')
         reads = {x.get('port') for x in (d.get('beliefs') or {}).values() if isinstance(x, dict)}
         why += ['%s measures something, and the domain does not read that port (it reads %s)' % (p, sorted(reads))
                 for p in b['observes'] if p not in reads]
         why += ["%s: a device's own state is no measure of a quality" % p
                 for p in b['observes'] if p in ('on', 'unit_on', 'light_on', 'tv_on', 'reachable')]
+    return why + adapter(b, folder)
+
+
+def adapter(b, folder):
+    """What an adapter's rows say that the compiler cannot check: a tool's argument that tells verbs apart, a tool her
+    host calls, a sensor's one way of telling her world, and her skills it provides (provides.yaml)."""
+    why, offers, own = [], b['offers'], b.get('own') or {}
+    tools = {}
+    for v, o in offers.items():
+        if o.get('by') and not o.get('cmd'):
+            why.append('%s: says its command\'s %s, and runs no command' % (v, ', '.join(sorted(o['by']))))
+        if o.get('cmd'):
+            tools.setdefault(o['cmd'], []).append(v)
+    for c, vs in sorted(tools.items()):
+        if len(vs) < 2 or not any(offers[v].get('by') for v in vs):
+            continue
+        why += ['%s: shares %s with %s, and no value of its argument tells it apart' % (v, c, ', '.join(sorted(set(vs) - {v})))
+                for v in vs if not offers[v].get('by')]
+        said = [tuple(sorted(offers[v].get('by', {}).items())) for v in vs]
+        why += ['%s: %s\'s argument says the same for it as for another' % (v, c) for v, t in zip(vs, said)
+                if t and said.count(t) > 1]
+    hosts = {(words(Path(folder) / 'host.yaml').get(k) or {}).get('tool') for k in ('readings', 'told')} - {None} \
+        if (Path(folder) / 'host.yaml').is_file() else set()
+    for v, o in sorted(own.items()):
+        if o.get('hosted') and o.get('reads'):
+            why.append('%s: her host calls it, and her tasks read %s with it: one or the other' % (v, o['reads']))
+        if o.get('hosted') and (o.get('cmd') or v) not in hosts:
+            why.append('%s: her host calls it, and its host.yaml names no such tool (%s)' % (v, sorted(hosts) or 'none'))
+    why += ['%s: tells her world in %d ways (%s): one' % (s, len(w), ', '.join(w)) for s, w in sorted((b.get('tells') or {}).items())
+            if len(w) > 1]
+    fed = dict(b.get('values') or {})   # what reaches her world by a carrier: a value, and a true reading of no domain's
+    if not (Path(folder) / 'domain.yaml').is_file():
+        fed.update(b.get('observes') or {})
+    if fed or b.get('provides'):
+        sys.path.insert(0, str(HERE))
+        import providers
+        o = providers.ontology(str(HERE))
+        why += ['%s: %s %s has no way into her world yet (provides.yaml carriers)' % (s, r['quality'], r['sphere'])
+                for s, r in sorted(fed.items()) if (r['quality'], r['sphere']) not in o['carriers']]
+        for skill, ks in sorted(b['provides'].items()):
+            mine = (o['skills'].get(skill) or {}).get('classes')
+            if mine is None:
+                why.append('%s: not one of her skills (provides.yaml: %s)' % (skill, ', '.join(sorted(o['skills']))))
+                continue
+            why += ['%s: %s is not that skill\'s (%s)' % (skill, k, ', '.join(mine)) for k in ks
+                    if not ({k} | o['above'].get(k, set())) & set(mine)]
     return why
 
 

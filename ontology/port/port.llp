@@ -43,9 +43,13 @@ bwd fired_by(verb, command).          % a rule of the plugin's own that does it 
 bwd approved_for(verb, slot, slot).   % the two of its command's values an approval would be for, in their order
                                       % (recorded: no host reads it yet, so it limits no approval)
 bwd drafts(verb, verb).               % the first half of the deed it leads to: read back, done at the yes
+bwd by(verb, slot, setting).          % its command's argument has this value for this verb (several verbs, one tool:
+                                      % `tuya_control` with action on or off); told_by is the other way, her frame's
+bwd reads(verb, class).               % its own verb reads what there is of a class of hers: her tasks may read it
+bwd hosted(verb).                     % her host calls it, never a task (a package's readings or what it is told)
 interface offering (offered) : one does fits may told_by may usual may persons may filled may runs may fired_by
-  may approved_for.
-interface owning (own) : passes may drafts may runs.
+  may approved_for may by.
+interface owning (own) : passes may drafts may runs may reads may hosted.
 interface replaying (replayed) : replays.
 
 % The plugin's notions, each tied to one class of hers as SKOS does.
@@ -68,6 +72,18 @@ interface reporting (report) : reports may gives may raises may shows may propos
 bwd notes(command, deed, class).      % done, it is this to her
 interface noting (command) : may notes.
 
+% What its sensors tell her world, each in one of three ways (ports.py: one, never two).
 type sensor open.
 bwd measures(sensor, quality, sphere, level).   % true of the sensor means this level of the quality there
-interface observing (sensor) : one measures.
+bwd reads_as(sensor, quality, sphere).          % its value is the quality there, as a number (a temperature)
+bwd signs(sensor, class).                       % it is a sign that one of the class goes on (a fan's speed: airing)
+bwd tells(sensor).
+tells(S) :- measures(S, Q, P, L).
+tells(S) :- reads_as(S, Q, P).
+tells(S) :- signs(S, K).
+interface observing (sensor) : tells may measures may reads_as may signs.
+
+% Her skills it provides, and for which classes (provides.yaml has hers: ports.py checks the name and the classes).
+type skill open.
+bwd provides(skill, class).
+interface providing (skill) : provides.
