@@ -57,13 +57,25 @@ def rows(text):
         elif kind == 'h' and not rest[0].startswith('*'):
             pred.append(tuple(rest))
 
-    def klass(c):
-        t = c[1:]
+    def above(t):
         while t:
+            yield t
+            t = parent.get(t)
+
+    def klass(c):
+        for t in above(c[1:]):
             if t in isa:
                 return isa[t]
-            t = parent.get(t)
         raise ValueError('no class of hers for the members of %s: is_a says nothing of them' % c[1:])
+
+    def kinds_below(c):
+        """A base with no class of its own whose kinds each have one (a verb over several kinds of device, spec 21
+        §4): its rows are its kinds' rows, said again; read, they are each kind's (metis-runtime ontolink Kinds)."""
+        t = c[1:]
+        return not any(x in isa for x in above(t)) and any(t in above(k) for k in isa)
+
+    for p in out:
+        out[p] = [r for r in out[p] if not any(c.startswith('*') and kinds_below(c) for c in r)]
 
     def cell(r, i, c):
         if c.startswith('='):
@@ -87,8 +99,14 @@ def read(folder):
          'values': {}, 'signs': {}, 'provides': {}, 'tells': {}}
     got = {**{p: [] for p in ('by', 'reads', 'hosted', 'reaches', 'reads_as', 'signs', 'provides')}, **got}
     offers, own, reports = b['offers'], b['own'], b['reports']
-    for v, d, k in got['does']:
-        offers[at(v)] = {'deed': d, 'class': k}
+    for v, d, k in got['does']:   # a verb over several kinds of device has a deed on a class for each kind
+        o = offers.setdefault(at(v), {'deed': d, 'class': k})
+        if [d, k] != [o['deed'], o['class']] or 'kinds' in o:
+            kinds = o.setdefault('kinds', [[o['deed'], o['class']]] if o['class'] is not None else [])
+            if [d, k] not in kinds:
+                kinds.append([d, k])
+            o['deed'] = d if all(x[0] == d for x in kinds) else None
+            o['class'] = None   # the called device's kind says which, never one for all
     for v, in got['passes']:
         own[at(v)] = {'effects': 'state'}
     if got['replays']:

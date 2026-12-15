@@ -216,7 +216,8 @@ def test_every_leaf_of_has_tree_is_one_class_of_hers(tmp_path):
     device classes is a base with none. The interface individuals holds, and ports.rows reads every leaf's class."""
     got = ha_rows(tmp_path)
     leaves = sorted(x.split()[1] for x in got.splitlines() if x.startswith('T ha_') and x.split()[3] == 'open')
-    isa = sorted(x.split()[1][1:] for x in got.splitlines() if x.startswith('h *ha_'))
+    under = lambda pred: [x for x in got.split('\nH ' + pred + '\n', 1)[1].split('\nH ', 1)[0].splitlines()]  # noqa: E731
+    isa = sorted(x.split()[1][1:] for x in under('is_a') if x.startswith('h *ha_'))
     assert leaves == isa and len(leaves) > 30, (leaves, isa)
     bases = {x.split()[1] for x in got.splitlines() if x.startswith('T ha_') and x.split()[3] == 'base'}
     assert {'ha_entity', 'ha_climate', 'ha_cover', 'ha_switch', 'ha_media_player'} <= bases, bases
@@ -319,3 +320,22 @@ def test_a_humidifier_humidifies_and_a_dehumidifier_dries(tmp_path):
     (tmp_path / 'u' / 'port.llp').write_text(port.replace('ha_humidifier_humidifier', 'ha_humidifier_unclassed'))
     with pytest.raises(ValueError):
         ports.compiled(tmp_path / 'u')
+
+
+def test_the_devices_cards_verbs_are_each_kinds(tmp_path):
+    """The devices card over Home Assistant's kinds (s-bc9a6dee): ON is begin on the class of hers each kind is, never
+    one class for all; two unrelated kinds, a lamp (lighting) and a dehumidifier (dehumidifying). Each leaf is known
+    by its label, the entity's domain and its device class (ha.llp known_as). CONTROLS: a cover with no device class
+    has no label (it is declined, never guessed), and a climate unit, classed by its modes, none yet."""
+    card = os.path.join(os.path.dirname(HERE), 'devices', 'devices')
+    b = ports.read(card)
+    on = b['offers']['ON']
+    assert on['deed'] == 'begin' and on['class'] is None, on
+    assert ['begin', 'lighting'] in on['kinds'] and ['begin', 'dehumidifying'] in on['kinds'], on
+    got = ports.compiled(card)
+    known = got.split('\nH known_as\n', 1)[1].split('\nH ', 1)[0].splitlines()
+    assert 'h *ha_light light' in known and 'h *ha_humidifier_dehumidifier humidifier_dehumidifier' in known, known
+    labels = {r.split()[2] for r in known}
+    assert 'cover' not in labels and 'humidifier' not in labels, 'an unclassed cover or humidifier has no label'
+    assert not any(r.startswith('h *ha_climate') for r in known), 'climate waits for its modes'
+    assert ports.check(b, card) == []
