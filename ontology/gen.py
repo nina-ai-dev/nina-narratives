@@ -199,6 +199,13 @@ def check_ideas(got, expected):
     return all(proposed) and frozenset(m.groups() for m in proposed) in expected
 
 
+def either(*outcomes):
+    """A case that is chance by design: each seed concludes one of the outcomes named (sets of atoms), whichever."""
+    ok = lambda got: any(got == set(o) for o in outcomes)
+    ok.chance = True
+    return ok
+
+
 def activity():
     """Begin, end, begin again: every class; and what is short for what is coming, also two that are coming."""
     for k in K:
@@ -212,7 +219,9 @@ def activity():
         yield "%s is short, a %s is coming" % (s, c), "activity", ["short(%s)" % s, "coming(%s)" % c], "idea wanted_for", want
     for s in K:
         for c, d in itertools.combinations(users(s), 2):
-            yield "%s is short, a %s and a %s are coming" % (s, c, d), "activity", ["short(%s)" % s, "coming(%s)" % c, "coming(%s)" % d], "idea wanted_for", (lambda got: len(got) >= 2)
+            # one entry for the supply, wanted for one of the two: which one is chance (the case is chance by design)
+            yield "%s is short, a %s and a %s are coming" % (s, c, d), "activity", ["short(%s)" % s, "coming(%s)" % c, "coming(%s)" % d], "idea wanted_for", \
+                either({"idea(add,entry)", "wanted_for(%s,%s)" % (s, c)}, {"idea(add,entry)", "wanted_for(%s,%s)" % (s, d)})
 
 def security():
     """Her trust model: every demander asked with and without the person's own request; every channel's yes, always and
@@ -292,7 +301,7 @@ def one(case, weighted=False):
         seen = conclusions(run(world, atoms), set(names.split()))
     except Exception as e:
         return label, "ERROR %s" % str(e)[:160], False
-    if not weighted and len(set(seen)) > 1:
+    if not weighted and not getattr(want, "chance", False) and len(set(seen)) > 1:
         return label, "CHANCE: " + " | ".join(sorted({" ".join(sorted(a for a, _ in x)) or "nothing" for x in seen})), None
     for seed, result in enumerate(seen, 1):
         got = {a for a, _ in result}
