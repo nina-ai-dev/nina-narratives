@@ -45,7 +45,10 @@ measures(co2, freshness, here, low).
   `gives(report, slot)` is a value that comes with it.
 - **A done command** is only *sent*, until a reading shows it. `notes(command, deed, class)` only where done is done.
 - **`runs(verb, command)`**: the command of the plugin's own rules, where her host runs them (an installed package).
-- A verb that changes something outside is never `own`.
+- A verb that changes something outside is never `own`. No check knows it: whoever reviews the port does.
+- **`fired_by`, `approved_for`** are recorded, and no host reads them yet: an `approved_for` row limits no approval.
+- **Dropped with the bridges, on purpose:** a concept's spoken labels and a mapping's `cites`; nothing read either. A
+  port's source, where it has one, is a comment on its row.
 
 What the compiler says when it is wrong names the row:
 

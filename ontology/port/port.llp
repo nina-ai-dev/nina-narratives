@@ -29,8 +29,9 @@ bwd usual(verb).                      % the one she means when nothing more is s
 bwd persons(verb).                    % a person's only: never her own proposal
 bwd filled(verb, slot, shared).       % her proposal's slot, from the shared name: without it she does not go
 bwd runs(verb, command).              % the command of the plugin's own rules, where her host runs them
-bwd fired_by(verb, command).          % a rule of the plugin's own that does it unasked: it is this deed, as hers
-bwd approved_for(verb, slot, slot).   % an approval holds for these two of its command's values, in their order
+bwd fired_by(verb, command).          % a rule of the plugin's own that does it unasked (recorded: no host reads it yet)
+bwd approved_for(verb, slot, slot).   % the two of its command's values an approval would be for, in their order
+                                      % (recorded: no host reads it yet, so it limits no approval)
 bwd drafts(verb, verb).               % the first half of the deed it leads to: read back, done at the yes
 interface offering (offered) : one does fits may told_by may usual may persons may filled may runs may fired_by
   may approved_for.
