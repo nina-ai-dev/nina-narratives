@@ -103,7 +103,9 @@ stage serve {
   vacant_dark [dyn] : occurred(vacated) * $is(none, on, light) -o one.
   %% The home is set for {E}: I turn the lights off.
   mode_off [dyn] : occurred(E) * darkens(E) * $is(any, on, light) -o auto(turn_off).
-  %% The home is set for {E}, and no light is on.
+  % its subject is the world's selection less what the person excepted: "no light is on" was false when the excepted
+  % lights stayed on (claudia, H2/H3 review: "leave the kitchen lights on"); this is true with or without one
+  %% The home is set for {E}; the lights it darkens are off already.
   mode_dark [dyn] : occurred(E) * darkens(E) * $is(none, on, light) -o noticed(E).   % the person set it: told, as the deed would be
   %% Someone is back: I turn on what I had turned off.
   welcome [dyn] : occurred(entered) * $marked(any, turn_off) -o auto(turn_on).
