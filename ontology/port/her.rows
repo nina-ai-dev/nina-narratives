@@ -1,0 +1,36 @@
+# metis rows — catalog onto_her_port v1; GENERATED, do not edit.
+W 1
+E spans guard again_after
+E showing class shows_within nameless
+T class - closed thing agent person group service_agent place device opening window closure door lock supply food cleaner tool record plan appointment entry automation_definition statement occurrence activity guarding alarming watching function phenomenon procedure mowing cooking washing cleaning gathering meeting meal rest sleep play music viewing bathing task airing heating cooling dehumidifying humidifying water_heating lighting shading timer scene mood climate weather rain sunshine frost heatwave storm hazard smoke leak gas_hazard overheating arrival lingering coming_back work journey leg stop departure disruption ticket order parcel delivery recipe calendar document document_collection feed physical_object information unnamed_a unnamed_b unnamed_c
+T ported class closed standing_open
+T guard - closed alerts ideas
+H again_after
+h alerts ten_minutes
+h ideas two_hours
+H nameless
+h unnamed_a
+h unnamed_b
+h unnamed_c
+H shows_within
+h airing freshness quarter
+h airing humidity half_hour
+h airing temperature half_hour
+h alarming noise moment
+h cleaning noise moment
+h cooling consumption moment
+h cooling temperature half_hour
+h dehumidifying humidity hour
+h heating consumption moment
+h heating temperature hour
+h humidifying humidity hour
+h lighting light moment
+h mowing noise moment
+h music noise moment
+h opening noise moment
+h opening temperature half_hour
+h play noise moment
+h shading light moment
+h viewing noise moment
+h washing noise moment
+h water_heating consumption moment
