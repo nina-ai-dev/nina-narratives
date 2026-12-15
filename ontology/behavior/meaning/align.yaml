@@ -52,6 +52,8 @@ class:
   dehumidifying: {iri: "https://saref.etsi.org/core/Function", match: broad}
   humidifying: {iri: "https://saref.etsi.org/core/Function", match: broad}
   water_heating: {iri: "https://saref.etsi.org/core/Function", match: broad}
+  alarming: {iri: "https://saref.etsi.org/core/Function", match: broad}
+  guarding: {nina_only: "The home kept under watch, an alarm armed: an activity of hers (disarming lets people in), not a device function."}
   lighting: {iri: "https://saref.etsi.org/core/Function", match: broad, also: [{iri: "https://brickschema.org/schema/Brick#Lighting_Equipment", match: related}]}
   shading: {iri: "https://saref.etsi.org/core/Function", match: broad}
   timer: {iri: "http://www.w3.org/2006/time#ProperInterval", match: related}

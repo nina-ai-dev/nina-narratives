@@ -41,6 +41,9 @@ class(meeting). sub_class(meeting, gathering).
 % work she is asked to do, or hands to somebody
 class(task). sub_class(task, activity).
 class(procedure). disjoint(procedure, rest). sub_class(procedure, activity).
+% the home kept under watch: an alarm armed. An activity, not a function: disarming it lets people in, so its end is
+% lasting, which function's mild end would forbid (ha-alignment slice 5)
+class(guarding). sub_class(guarding, activity).
 class(action). disjoint(action, entity). sub_class(action, object). sub_class(action, occurrence).
 class(accept_action). sub_class(accept_action, action). sub_class(accept_action, allocate_action).
 class(tentative_accept_action). sub_class(tentative_accept_action, accept_action).

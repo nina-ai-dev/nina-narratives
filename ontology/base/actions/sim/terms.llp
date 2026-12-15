@@ -23,8 +23,8 @@ type class {absolute_humidity absolute_humidity_observation acceleration acceler
   exception_event execute_action exercise_action exhibition_event export_action extract_action festival film_action
   filter_action find_action flag_action follow_action force force_observation format_action frequency
   frequency_observation function game_availability_enumeration gathering generate_action generation give_action
-  grant_use_action hackathon how_to ignore_action illuminance illuminance_observation include_action index_action
-  inductance inductance_observation infer_action influence information information_entropy insert_action
+  grant_use_action guarding hackathon how_to ignore_action illuminance illuminance_observation include_action
+  index_action inductance inductance_observation infer_action influence information information_entropy insert_action
   install_action instantaneous_event intangible integer_value_observation interact_action interaction_counter
   intransitive_activity_action invalidation join_action language lease leave_action lend_action length
   length_observation like_action listen_action literary_event login_action lose_action luminance luminance_observation

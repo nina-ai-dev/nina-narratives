@@ -52,6 +52,8 @@ class(lingering). sub_class(lingering, activity).
 class(humidifying). sub_class(humidifying, function).
 % a home function that heats the home's water, not a room: a boiler's hot water, a water heater. It draws what the home consumes
 class(water_heating). sub_class(water_heating, function).
+% a home function that sounds an alarm: a siren. Stopped at a word, as any function (ha-alignment slice 5)
+class(alarming). sub_class(alarming, function).
 
 % ── properties ──
 % what goes on when a thing of this kind runs: a light fixture serves lighting, a fan airing, a player play. Stated of
