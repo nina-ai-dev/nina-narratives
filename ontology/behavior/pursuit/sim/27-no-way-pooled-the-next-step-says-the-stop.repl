@@ -1,7 +1,7 @@
 % the same, and her host gives the next step at once (next_step): the look is over, no way went out, her stop is said
-assert level_is(freshness,here,high)
-assert at(airing,here)
-assert wish(freshness)
+assert level_is(noise,here,high)
+assert at(storm,here)
+assert wish(noise)
 run 60
 assert next_step
 run 40

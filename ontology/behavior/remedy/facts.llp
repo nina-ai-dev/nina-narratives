@@ -4,6 +4,6 @@ draws(airing, outside).
 drawer_first(airing). drawer_last(airing).
 eases(lower, play, noise). eases(pause, procedure, noise).
 % every deed that eases, in one chain (remedy.llp easer_next: the walk)
-easer_first(lower). easer_next(lower, pause). easer_last(pause).
+easer_first(lower). easer_next(lower, pause). easer_next(pause, end). easer_last(end).
 guards(pause, cooking).
 shields(shut, opening, noise, outside). shields(shut, opening, noise, beside). shields(shut, opening, temperature, outside).
