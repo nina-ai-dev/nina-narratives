@@ -5,7 +5,14 @@
 % span's minutes are her host's rules.spans, as shows_within's are). "Not again" needs no negation: an edge a kept
 % token stands against is taken by its guard; one nothing stands against is taken up only when the stage is quiet
 % (qui: agency's consent_default idiom).
-% needs: classes qualities activity influence remedy
+% needs: classes qualities activity influence agency
+% An idea (any rule's idea(D, K)) becomes agency's fresh_idea(D, K) only when nothing stands against it: an offer of it
+% within its span (idea_offered: not again, whatever came of it), or her own doing of it (idea_carried: wanted again so
+% soon, something undid it, and she asks rather than does it again). A wish's ways make fresh_idea themselves (pursuit):
+% never guarded, as before. Her host marks what it did with an idea (carried_own, offer_made) and ends each mark when
+% its span is over (again_offer, again_carried). Waveb-guards-answers.md 1: one window, whatever came of the offer.
+% Each idea rule carries applying(D, K), as security's do: an idea is only ever of a deed that applies to its class,
+% and without it each grounded over every deed and every class.
 catalog onto_again 1.
 types (class quality level guard again_span).
 bwd again_after(guard, again_span).   % a guard's span (its minutes: her host's rules.spans; ten_minutes 10, two_hours 120)
@@ -14,12 +21,33 @@ namespace again produce (dyn).
 pred alerted(class, quality, level) : again.        % kept: an alert said; none again before again_alert
 pred alert_said_before(class, quality, level) : again. % inside a beat: the alert was said within its span: not again
 pred again_alert(class, quality, level) : again.    % an edge: her host: the alert's span is over
+pred idea_offered(deed, class) : again.     % kept: she offered it (a question, or words); not again before again_offer
+pred idea_carried(deed, class) : again.     % kept: she did it herself; wanted again before again_carried, she asks
+pred idea_left(deed, class) : again.        % inside a beat: offered within its span: not again
+pred offer_made(deed, class) : again.       % an edge: her host offered it to a person
+pred carried_own(deed, class) : again.      % an edge: her host carried it out, as her own
+pred again_offer(deed, class) : again.      % an edge: her host: the offer's span is over
+pred again_carried(deed, class) : again.    % an edge: her host: the doing's span is over
 
 stage act {
   %% I said it a little while ago that the {C} must not be left like this: not again yet.
   alert_again [dyn] : warning(C, Q, L) * $alerted(C, Q, L) -o alert_said_before(C, Q, L).
   %% The time I said it of the {C} is over: I say it again when it is so again.
   alert_over [dyn] : again_alert(C, Q, L) * alerted(C, Q, L) -o ().
+  %% I offered to {D} the {K} a little while ago: not again yet.
+  idea_again [dyn] : idea(D, K) * $idea_offered(D, K) * applying(D, K) -o idea_left(D, K).
+  %% I did {D} the {K} myself a little while ago, and it is wanted again: something undid it, so I ask rather than do it again.
+  idea_undone [dyn] : idea(D, K) * idea_carried(D, K) * applying(D, K) -o suggest(D, K).
+  %% I asked whether to {D} the {K}.
+  offer_kept [dyn] : offer_made(D, K) * applying(D, K) -o idea_offered(D, K).
+  %% I did {D} the {K} myself.
+  carried_kept [dyn] : carried_own(D, K) * applying(D, K) -o idea_carried(D, K).
+  %% The time I offered to {D} the {K} is over.
+  offer_over [dyn] : again_offer(D, K) * idea_offered(D, K) * applying(D, K) -o ().
+  %% The time I did {D} the {K} is over.
+  carried_over [dyn] : again_carried(D, K) * idea_carried(D, K) * applying(D, K) -o ().
 }
 %% The {C} must not be left like this: a person must hear of it.
 qui alert_first [dyn] : act * warning(C, Q, L) -o act * alert(C, Q, L) * alerted(C, Q, L).
+%% Nothing I said or did stands against it: an idea of mine to {D} the {K}.
+qui idea_first [dyn] : act * idea(D, K) * applying(D, K) -o act * fresh_idea(D, K).

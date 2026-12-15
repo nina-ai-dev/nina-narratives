@@ -1,0 +1,5 @@
+% CONTROL: the same idea while her offer of it is kept: left, not offered again
+assert idea_offered(begin,airing)
+assert idea(begin,airing)
+run 40
+state

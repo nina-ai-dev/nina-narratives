@@ -1,0 +1,5 @@
+asker(owner) 1
+held(remove,entry) 1
+idea_left(remove,entry) 1
+idea_offered(remove,entry) 1
+weigh(remove,entry) 1

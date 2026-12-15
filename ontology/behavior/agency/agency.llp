@@ -59,6 +59,7 @@ pred revoked(deed, class) : agency.    % a reading: there was a yes to this, and
 pred run_out(deed, class) : agency.      % not done: the yes has run out; ask again
 pred no_longer(deed, class) : agency.    % not done: the yes was taken back; do not ask again unprompted
 pred turned_away(deed, class) : agency.
+pred fresh_idea(deed, class) : agency.    % an idea nothing she said or did within its span stands against (behavior/again)
 pred propose(deed, class) : agency.       % her own idea, which she may carry out
 pred suggest(deed, class) : agency.       % her own idea, for a person to decide
 
@@ -115,9 +116,9 @@ stage act {
   %% {D} is not for a {R} to ask.
   bar [dyn] : asked(D, K) * applying(D, K) * $asker(R) * barred(R, D) -o turned_away(D, K).
   %% I {D} a {K}.
-  own [dyn] : idea(D, K) * allowed(nina, D) * milding(D, K) -o propose(D, K).
+  own [dyn] : fresh_idea(D, K) * allowed(nina, D) * milding(D, K) -o propose(D, K).
   %% I could {D} a {K}. A lasting change needs a second look (B01-C06).
-  own_lasting [dyn] : idea(D, K) * allowed(nina, D) * lastingly(D, K) -o propose(D, K) * review_lasting(nina, D, K).
+  own_lasting [dyn] : fresh_idea(D, K) * allowed(nina, D) * lastingly(D, K) -o propose(D, K) * review_lasting(nina, D, K).
   %% I weigh {D} for a {K}: the owner asked or there is a check (B01-C06).
   weigh_lasting [dyn] : review_lasting(R, D, K) * reviewable(R, D, K) -o weigh(D, K).
   %% I weigh {D} for a {K}: the person said yes to it when the routine was kept.
@@ -129,7 +130,7 @@ stage act {
   %% Shall I {D} a {K}? This lasting change needs a person to decide (B01-C06).
   own_doubted [dyn] : propose(D, K) * doubt(D, K) * lastingly(D, K) * allowed(nina, D) -o suggest(D, K).
   %% Shall I {D} a {K}? It is not mine to do.
-  own_barred [dyn] : idea(D, K) * applying(D, K) * barred(nina, D) -o suggest(D, K).
+  own_barred [dyn] : fresh_idea(D, K) * applying(D, K) * barred(nina, D) -o suggest(D, K).
 }
 
 % These links run after objections. The default covers requests without owner consent or an applicable check.

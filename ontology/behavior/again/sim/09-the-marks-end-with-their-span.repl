@@ -1,0 +1,10 @@
+% her host's marks, and their ends: an offer and a doing kept, each ended by its own edge; the idea is fresh again
+assert offer_made(begin,airing)
+assert carried_own(end,cooking)
+run 40
+assert again_offer(begin,airing)
+assert again_carried(end,cooking)
+run 40
+assert idea(begin,airing)
+run 40
+state

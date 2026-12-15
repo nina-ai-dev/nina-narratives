@@ -3,4 +3,4 @@ catalog onto_again_facts 1.
 type guard {alerts ideas}.
 type again_span {ten_minutes two_hours}.
 again_after(alerts, ten_minutes).
-again_after(ideas, two_hours).
+again_after(ideas, two_hours).    % both marks: idea_offered and idea_carried
