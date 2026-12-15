@@ -350,4 +350,30 @@ def test_a_water_heater_heats_water_not_a_room(tmp_path):
     (tmp_path / 't' / 'port.llp').write_text(port)
     does = {r[0]: (r[1], r[2]) for r in ports.rows(ports.compiled(tmp_path / 't'))['does']}
     assert does == {'hot': ('begin', 'water_heating'), 'warm': ('begin', 'heating')}, does
+<<<<<<< HEAD
 >>>>>>> 14ae4c7 (ontology: consumption (a quality) and water_heating (ha-alignment slice 4); HA's water heater leaf uncommented)
+=======
+
+
+def test_disarming_waits_for_a_yes_and_a_siren_stops_at_a_word(tmp_path):
+    """Slice 5 of the HA alignment: HA's alarm panel is guarding, an activity: arming it is mild, disarming it
+    lasting (it lets people in). HA's siren is alarming, a function: begun and ended at a word. CONTROL: guarding is
+    not under function, whose end is mild."""
+    import check
+    port = ('catalog t_port 1.\ninclude "ontology/port/ha.llp".\ntype t_verb < offered {arm disarm sound hush}.\n'
+            'does(arm, begin, X) :- X : ha_alarm_control_panel.\ndoes(disarm, end, X) :- X : ha_alarm_control_panel.\n'
+            'does(sound, begin, X) :- X : ha_siren.\ndoes(hush, end, X) :- X : ha_siren.\n')
+    (tmp_path / 't').mkdir()
+    (tmp_path / 't' / 'port.llp').write_text(port)
+    does = {r[0]: (r[1], r[2]) for r in ports.rows(ports.compiled(tmp_path / 't'))['does']}
+    assert does['disarm'] == ('end', 'guarding') and does['hush'] == ('end', 'alarming'), does
+    root = str(tmp_path / 'onto')
+    shutil.copytree(HERE, root, ignore=shutil.ignore_patterns('testdata', '__pycache__', 'trial', 'scenarios'))
+    bwd, _ = check.schema(root)
+    got, _ = check.extents(root, check.ORDER, ['lastingly', 'milding', 'above'], bwd)
+    lasting, mild = {tuple(r) for r in got['lastingly']}, {tuple(r) for r in got['milding']}
+    assert ('end', 'guarding') in lasting and ('end', 'guarding') not in mild
+    for verb in ('arm', 'sound', 'hush'):
+        assert does[verb] in mild and does[verb] not in lasting, (verb, does[verb])
+    assert ('guarding', 'function') not in {tuple(r) for r in got['above']} and ('end', 'function') in mild
+>>>>>>> d7f5e8f (ontology: guarding (an alarm armed) and alarming (a siren) (ha-alignment slice 5); HA's alarm panel and siren leaves)

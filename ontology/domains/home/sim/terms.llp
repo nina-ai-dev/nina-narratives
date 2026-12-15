@@ -1,12 +1,12 @@
 % ontology/domains/home alone: its own terms and those of other modules that it names, by type.
 % DERIVED by tools/terms.py: do not edit.
 catalog o3_home_terms 1.
-type class {activity air_handling_unit airing arrival arrive_action audio_visual_equipment bathing boiler cleaner
-  cleaning climate coming_back cooling dehumidifier dehumidifying delivery device fan function gas_hazard hazard
-  heat_pump heating humidifying intrusion lamp leak light_fixture lighting lingering mood music occurrence overheating
-  phenomenon physical_object play procedure projector radiator record robot_vacuum scene shading shading_equipment
-  smart_plug smoke space_heater speaker standing_open supply television timer tool unit_heater viewing
-  wall_air_conditioner washing water_heating weather}.
+type class {activity air_handling_unit airing alarming arrival arrive_action audio_visual_equipment bathing boiler
+  cleaner cleaning climate coming_back cooling dehumidifier dehumidifying delivery device fan function gas_hazard
+  hazard heat_pump heating humidifying intrusion lamp leak light_fixture lighting lingering mood music occurrence
+  overheating phenomenon physical_object play procedure projector radiator record robot_vacuum scene shading
+  shading_equipment smart_plug smoke space_heater speaker standing_open supply television timer tool unit_heater
+  viewing wall_air_conditioner washing water_heating weather}.
 type property {serves}.
 type value {}.
 type datatype {}.

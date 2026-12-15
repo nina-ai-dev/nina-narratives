@@ -9,7 +9,7 @@
 # occurrences, advice: each `skill:`). `ontology/providers.py --interface [SKILL]` prints each one whole.
 skills:
   home:
-    classes: [lighting, airing, heating, cooling, dehumidifying, humidifying, water_heating, shading, viewing, scene, mood, climate]
+    classes: [lighting, airing, heating, cooling, dehumidifying, humidifying, water_heating, alarming, guarding, shading, viewing, scene, mood, climate]
     port: "the home's interface (nina-household-plugin domains/iface; a module's nina_home_* tools)"
   agenda:
     classes: [appointment, entry]

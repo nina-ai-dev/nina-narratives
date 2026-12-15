@@ -27,6 +27,7 @@ class(automation_definition). sub_class(automation_definition, plan).
 class(statement). sub_class(statement, record). disjoint(statement, ticket).
 class(occurrence). sub_class(occurrence, thing). disjoint(occurrence, physical_object). disjoint(occurrence, place).
 class(activity). sub_class(activity, occurrence). disjoint(activity, function). disjoint(activity, phenomenon).
+class(guarding). sub_class(guarding, activity).
 class(function). sub_class(function, occurrence). disjoint(function, phenomenon).
 class(phenomenon). sub_class(phenomenon, occurrence).
 class(procedure). sub_class(procedure, activity). disjoint(procedure, rest).
@@ -49,6 +50,7 @@ class(cooling). sub_class(cooling, function).
 class(dehumidifying). sub_class(dehumidifying, function).
 class(humidifying). sub_class(humidifying, function).
 class(water_heating). sub_class(water_heating, function).
+class(alarming). sub_class(alarming, function).
 class(lighting). sub_class(lighting, function).
 class(shading). sub_class(shading, function).
 class(timer). sub_class(timer, function).

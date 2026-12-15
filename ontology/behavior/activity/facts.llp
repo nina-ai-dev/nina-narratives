@@ -50,6 +50,8 @@ mild(begin, play). mild(end, play). mild(pause, play). mild(resume, play). mild(
 mild(pause, procedure). mild(resume, procedure).
 mild(set, play). mild(tune, mood). mild(begin, task). mild(end, task).
 lasting(begin, procedure). lasting(end, procedure).
+% an alarm: arming it is mild, disarming it lets people in (ha-alignment slice 5)
+mild(begin, guarding). lasting(end, guarding).
 mild(add, supply). mild(add, record). lasting(remove, supply). lasting(remove, record).
 mild(open, opening). mild(shut, opening).
 % opening a closure (a door, a lock, a valve) is never mild; shutting one is

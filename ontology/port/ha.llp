@@ -83,8 +83,8 @@ type ha_media_player_unclassed < ha_media_player open.   is_a(X, play) :- X : ha
 
 % the new classes of §4, each with its slice
 % slice 6, mowing: type ha_lawn_mower < ha_entity open.   is_a(X, mowing) :- X : ha_lawn_mower.
-% slice 5, alarming: type ha_siren < ha_entity open.   is_a(X, alarming) :- X : ha_siren.
-% slice 5, guarding: type ha_alarm_control_panel < ha_entity open.   is_a(X, guarding) :- X : ha_alarm_control_panel.
+type ha_siren < ha_entity open.   is_a(X, alarming) :- X : ha_siren.
+type ha_alarm_control_panel < ha_entity open.   is_a(X, guarding) :- X : ha_alarm_control_panel.
 % slice 6, watching: type ha_camera < ha_entity open.   is_a(X, watching) :- X : ha_camera.
 
 % what a home keeps: plans, records, people and places
