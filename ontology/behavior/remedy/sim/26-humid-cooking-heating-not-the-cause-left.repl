@@ -1,0 +1,7 @@
+% CONTROL: humid from cooking, the heating running but no cause of it: only the cause is ended or eased, the heating is left
+assert why(humidity,high)
+assert looking(humidity,high)
+assert at(cooking,here)
+assert at(heating,here)
+run 40
+state

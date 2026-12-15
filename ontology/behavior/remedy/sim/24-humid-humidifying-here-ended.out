@@ -1,0 +1,7 @@
+at(humidifying,here) 1
+because(humidifying,humidity,high) 1
+cause(humidity,high,humidifying,here) 1
+idea(end,humidifying) 1
+walked(humidity,high) 1
+want(draw,humidity,high,humidifying,here) 1
+why(humidity,high) 1

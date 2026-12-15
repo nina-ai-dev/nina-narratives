@@ -1,0 +1,6 @@
+% warm, the heating running here: the cause is ended, no cooling begun against it (a function unrelated to the humidifier: the rule is on function)
+assert why(temperature,high)
+assert looking(temperature,high)
+assert at(heating,here)
+run 40
+state
