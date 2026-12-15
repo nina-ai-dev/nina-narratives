@@ -1,0 +1,12 @@
+% two wishes, one way out each at most: fresh air takes airing; damp air then ties to the airing that is out (way_wait_out_drawn),
+% and its remedies' own pick (dehumidifying) is its NEXT way, passed over (passed: not proposed, so not voiced as an idea
+% of hers beside a served wish; nina-controller, step 3)
+assert level_is(freshness,here,low)
+assert level_is(humidity,here,high)
+assert level_is(humidity,outside,fair)
+assert at(cooking,here)
+assert wish(freshness)
+run 60
+assert wish(humidity)
+run 60
+state

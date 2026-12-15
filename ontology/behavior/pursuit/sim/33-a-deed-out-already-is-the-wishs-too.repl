@@ -1,0 +1,11 @@
+% a deed is out already (for another wish: airing for damp air) and a wish whose way it is too is taken up: it waits
+% on the deed that is out (way_wait_out), and nothing more goes out (no second doing; no untaken left). Before, the new
+% proposal could be dropped (way_out_already) before the wish was tied to it: the wish stayed wayless and said its stop
+% at the next step while airing was out for it (main, seeds 1 2 3 6 of six; nina-controller's concern)
+assert doing(begin,airing)
+assert waits_on(humidity,begin,airing)
+assert level_is(freshness,here,low)
+assert at(cooking,here)
+assert wish(freshness)
+run 60
+state

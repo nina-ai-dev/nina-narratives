@@ -79,6 +79,7 @@ pred unexplained(quality, level) : pursuit.          % the wish is open and no c
 pred wayless(quality) : pursuit.                        % the wish has no way out for it
 pred waits_on(quality, deed, class) : pursuit.       % THE TIE: the wish waits on that deed
 pred wished(deed, class, quality) : pursuit.        % a way of the remedies taken by an open wish before it is offered
+pred passed(deed, class) : pursuit.                 % a proposal passed over: a way of a wish that waits on another deed (the next way, not now)
 pred untaken(quality, deed, class) : pursuit.       % the tie's deed is not out yet: it goes out (or is asked) once
 pred answered(quality, deed, class) : pursuit.       % the world has answered the deed, for that wish
 pred closed(deed, class, quality, closing) : pursuit. % that way is closed for that wish: not pooled again
@@ -163,6 +164,30 @@ stage act {
   %% To begin the {K} is for the {Q}: it draws from {S}, where it is {N}.
   way_wait_drawn [dyn] : wayless(Q) * $propose(begin, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * draws(K, S) * carries(Q, S, here)
       * $level_is(Q, S, N) * L <> N * applying(begin, K) -o waits_on(Q, begin, K) * untaken(Q, begin, K).
+  % a deed out already for another wish's (its waits_on: a deed that is done has none left, way_back) is this wish's too
+  %% The {K} is out already for the {P}: it is for the {Q} as well.
+  way_wait_out [dyn] : wayless(Q) * $doing(D, K) * $waits_on(P, D, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * tied(D, K, Q, L)
+      -o waits_on(Q, D, K).
+  %% The {K} is out already for the {P}: it draws from {S}, where it is {N}, for the {Q} as well.
+  way_wait_out_drawn [dyn] : wayless(Q) * $doing(begin, K) * $waits_on(P, begin, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * draws(K, S) * carries(Q, S, here)
+      * $level_is(Q, S, N) * L <> N * applying(begin, K) -o waits_on(Q, begin, K).
+  %% (the {K} is out already: nothing more goes out for the {Q})
+  untaken_out [dyn] : untaken(Q, D, K) * $doing(D, K) * way_of(D, K, Q) -o ().
+  % one way out per wish: while a wish waits on a deed, her remedies' other pick for it is its NEXT way (a relook pools
+  % again and finds it), not an idea of hers to voice now. Passed over, not dropped: links have no order, and the same
+  % proposal may be another wish's way, so a wish with none still ties to it (way_wait_passed) and it is carried
+  % (way_carry_passed). Mild deeds only: a lasting one goes her agency's way (own_doubted reads its propose).
+  %% (the {Q} waits on the {J}: the {K} is its next way, not now)
+  way_passed_over [dyn] : propose(D, K) * $waits_on(Q, E, J) * way_of(D, K, Q) * way_of(E, J, Q) * K <> J * milding(D, K) -o passed(D, K).
+  %% (the {Q} waits on the {K}: to {D} it is its next way, not now)
+  way_passed_over_deed [dyn] : propose(D, K) * $waits_on(Q, E, K) * way_of(D, K, Q) * way_of(E, K, Q) * D <> E * milding(D, K) -o passed(D, K).
+  %% To {D} the {K} is for the {Q}.
+  way_wait_passed [dyn] : wayless(Q) * $passed(D, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * tied(D, K, Q, L) -o waits_on(Q, D, K) * untaken(Q, D, K).
+  %% To begin the {K} is for the {Q}: it draws from {S}, where it is {N}.
+  way_wait_drawn_passed [dyn] : wayless(Q) * $passed(begin, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * draws(K, S) * carries(Q, S, here)
+      * $level_is(Q, S, N) * L <> N * applying(begin, K) -o waits_on(Q, begin, K) * untaken(Q, begin, K).
+  %% (the {K} is out already)
+  passed_out [dyn] : passed(D, K) * $doing(D, K) * applying(D, K) -o ().
   %% To {D} the {K} is for the {Q}, if they say yes.
   way_wait_asked [dyn] : wayless(Q) * $suggest(D, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * tied(D, K, Q, L) -o waits_on(Q, D, K) * untaken(Q, D, K).
   %% (a way is out for the {Q})
@@ -265,6 +290,8 @@ qui relative_unread [dyn] : act * toward(Q, B) * lacks(B, M) -o act * felt(Q, M)
 % quiescence, consent_default, and way_carry leaves it.)
 %% I {D} the {K}.
 qui way_carry [dyn] : act * propose(D, K) * milding(D, K) * untaken(Q, D, K) * way_of(D, K, Q) -o act * doing(D, K).
+%% I {D} the {K}.
+qui way_carry_passed [dyn] : act * passed(D, K) * milding(D, K) * untaken(Q, D, K) * way_of(D, K, Q) -o act * doing(D, K).
 %% Shall I {D} the {K}?
 qui way_ask [dyn] : act * suggest(D, K) * untaken(Q, D, K) * way_of(D, K, Q) -o act * asks(D, K).
 %% (the deed is over)

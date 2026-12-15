@@ -1,0 +1,13 @@
+% the other order: damp air takes dehumidifying or airing (her remedies' draw), then fresh air, whose only way is airing.
+% Airing goes out for fresh air either way: a proposal that is a way of the damp-air wish (airing is) is passed over, not
+% dropped, so fresh air still ties to it and it is carried (way_wait_passed, way_carry_passed). Two outcomes, by seed
+% (a rule that dropped it left fresh air tied and nothing out on seed 1)
+assert level_is(freshness,here,low)
+assert level_is(humidity,here,high)
+assert level_is(humidity,outside,fair)
+assert at(cooking,here)
+assert wish(humidity)
+run 60
+assert wish(freshness)
+run 60
+state
