@@ -229,3 +229,31 @@ def test_a_leaf_with_two_classes_is_refused(tmp_path):
     with pytest.raises(ValueError) as e:
         ha_rows(tmp_path, s.replace(row, row + '  is_a(X, cooling) :- X : ha_fan.'))
     assert "'ha_fan' gives 2 rows of is_a" in str(e.value), e.value
+
+
+CLOSURE_PORT = ('catalog t_port 1.\ninclude "ontology/port/ha.llp".\n'
+                'type t_verb < offered {open_garage shut_garage open_valve shut_valve open_window}.\n'
+                'does(open_garage, open, X) :- X : ha_cover_garage.\ndoes(shut_garage, shut, X) :- X : ha_cover_garage.\n'
+                'does(open_valve, open, X) :- X : ha_valve_water.\ndoes(shut_valve, shut, X) :- X : ha_valve_water.\n'
+                'does(open_window, open, X) :- X : ha_cover_window.\n')
+
+
+def test_open_waits_on_a_door_and_on_a_valve(tmp_path):
+    """Slice 2 of the HA alignment (closure): a garage door and a water valve, two unrelated kinds of HA's tree, are
+    under closure (the door by her class door, the valve directly). Opening either is lasting, so it waits for a yes, and
+    shutting it is mild: closure's rows only, no row of the door's or the valve's own. CONTROL: a window's open (an
+    opening, not a closure) is mild."""
+    import check
+    (tmp_path / 't').mkdir()
+    (tmp_path / 't' / 'port.llp').write_text(CLOSURE_PORT)
+    does = {r[0]: (r[1], r[2]) for r in ports.rows(ports.compiled(tmp_path / 't'))['does']}
+    assert does['open_valve'] == ('open', 'closure') and does['open_garage'] == ('open', 'door'), does
+    root = str(tmp_path / 'onto')
+    shutil.copytree(HERE, root, ignore=shutil.ignore_patterns('testdata', '__pycache__', 'trial', 'scenarios'))
+    bwd, _ = check.schema(root)
+    got, _ = check.extents(root, check.ORDER, ['lastingly', 'milding'], bwd)
+    lasting, mild = {tuple(r) for r in got['lastingly']}, {tuple(r) for r in got['milding']}
+    for verb in ('open_garage', 'open_valve'):
+        assert does[verb] in lasting and does[verb] not in mild, (verb, does[verb])
+    for verb in ('shut_garage', 'shut_valve', 'open_window'):
+        assert does[verb] in mild and does[verb] not in lasting, (verb, does[verb])
