@@ -1,0 +1,6 @@
+% CONTROL: loud here, only a light on: nothing known explains it (lighting pushes no noise)
+assert why(noise,high)
+assert looking(noise,high)
+assert at(lighting,here)
+run 40
+state

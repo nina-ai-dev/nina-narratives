@@ -1,0 +1,7 @@
+% loud here, music on and a siren sounding: both are named (ha-alignment slice 5: alarming)
+assert why(noise,high)
+assert looking(noise,high)
+assert at(music,here)
+assert at(alarming,here)
+run 40
+state

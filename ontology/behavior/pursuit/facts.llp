@@ -38,6 +38,7 @@ shows_within(airing, freshness, quarter). shows_within(airing, humidity, half_ho
 shows_within(cooling, temperature, half_hour). shows_within(heating, temperature, hour).
 shows_within(dehumidifying, humidity, hour). shows_within(humidifying, humidity, hour).
 shows_within(heating, consumption, moment). shows_within(cooling, consumption, moment). shows_within(water_heating, consumption, moment).
+shows_within(alarming, noise, moment).
 shows_within(lighting, light, moment). shows_within(shading, light, moment).
 shows_within(music, noise, moment). shows_within(play, noise, moment). shows_within(viewing, noise, moment).
 shows_within(cleaning, noise, moment). shows_within(washing, noise, moment).

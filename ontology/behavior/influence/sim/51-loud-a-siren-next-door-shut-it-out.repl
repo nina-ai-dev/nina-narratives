@@ -1,0 +1,6 @@
+% loud here, a siren sounding next door: noise carries in, so it is named, and shutting it out is a way
+assert why(noise,high)
+assert looking(noise,high)
+assert at(alarming,beside)
+run 40
+state
