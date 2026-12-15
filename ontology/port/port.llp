@@ -4,6 +4,16 @@
 % needs: classes activity qualities meaning
 catalog onto_port 1.
 
+% A thing of the plugin's own, under her classes (metis-lang spec 21 §3): a plugin puts its own kinds of thing under
+% `individual` and says once what class of hers each is (`type ha_fan < individual open. is_a(X, airing) :- X : ha_fan.`);
+% its verbs are then said over its kinds, and each verb's class is the called device's (metis-runtime ontolink). Here,
+% not in classes/: only a port includes this file, and her own programs (the director, the ontology's audit) keep a
+% closed `class`: an open type under it would leave them no table of events.
+type individual < class open.
+bwd is_a(individual, class).
+sub_class(X, K) :- is_a(X, K).
+interface individuals (individual) : one is_a.
+
 % A verb is a deed of hers; or the plugin's own, a question or a step inside a procedure, easily taken back; or it asks
 % for an earlier request again, which is then judged as itself.
 type verb open.
