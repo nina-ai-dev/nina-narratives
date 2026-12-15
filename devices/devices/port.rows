@@ -67,7 +67,7 @@ T ha_zone ha_entity open
 T ha_weather ha_entity open
 T ha_todo ha_entity open
 T devices_verb offered closed on off set stop open shut play pause
-T devices_notion notion closed light device door shade player
+T devices_notion notion closed light device door shade player climate fan dehumidifier heater cooler tv speaker window valve
 H approved_for
 H by
 H does
@@ -113,16 +113,15 @@ h on begin *ha_switch
 h on begin *ha_switch_outlet
 h on begin *ha_switch_switch
 h on begin *ha_switch_unclassed
-h open open *ha_cover
-h open open *ha_cover_awning
-h open open *ha_cover_blind
-h open open *ha_cover_curtain
-h open open *ha_cover_damper
+h open begin *ha_cover_damper
+h open end *ha_cover_awning
+h open end *ha_cover_blind
+h open end *ha_cover_curtain
+h open end *ha_cover_shade
+h open end *ha_cover_shutter
 h open open *ha_cover_door
 h open open *ha_cover_garage
 h open open *ha_cover_gate
-h open open *ha_cover_shade
-h open open *ha_cover_shutter
 h open open *ha_cover_window
 h open open *ha_valve
 h open open *ha_valve_gas
@@ -146,17 +145,12 @@ h set set *ha_climate_dry
 h set set *ha_climate_fan_only
 h set set *ha_climate_heat
 h set set *ha_climate_heat_cool
-h set set *ha_cover
 h set set *ha_cover_awning
 h set set *ha_cover_blind
 h set set *ha_cover_curtain
 h set set *ha_cover_damper
-h set set *ha_cover_door
-h set set *ha_cover_garage
-h set set *ha_cover_gate
 h set set *ha_cover_shade
 h set set *ha_cover_shutter
-h set set *ha_cover_window
 h set set *ha_fan
 h set set *ha_humidifier
 h set set *ha_humidifier_dehumidifier
@@ -167,31 +161,24 @@ h set set *ha_media_player_receiver
 h set set *ha_media_player_speaker
 h set set *ha_media_player_tv
 h set set *ha_media_player_unclassed
-h shut shut *ha_cover
-h shut shut *ha_cover_awning
-h shut shut *ha_cover_blind
-h shut shut *ha_cover_curtain
-h shut shut *ha_cover_damper
+h shut begin *ha_cover_awning
+h shut begin *ha_cover_blind
+h shut begin *ha_cover_curtain
+h shut begin *ha_cover_shade
+h shut begin *ha_cover_shutter
+h shut end *ha_cover_damper
 h shut shut *ha_cover_door
 h shut shut *ha_cover_garage
 h shut shut *ha_cover_gate
-h shut shut *ha_cover_shade
-h shut shut *ha_cover_shutter
 h shut shut *ha_cover_window
 h shut shut *ha_valve
 h shut shut *ha_valve_gas
 h shut shut *ha_valve_water
-h stop end *ha_cover
 h stop end *ha_cover_awning
 h stop end *ha_cover_blind
 h stop end *ha_cover_curtain
-h stop end *ha_cover_damper
-h stop end *ha_cover_door
-h stop end *ha_cover_garage
-h stop end *ha_cover_gate
 h stop end *ha_cover_shade
 h stop end *ha_cover_shutter
-h stop end *ha_cover_window
 H drafts
 H filled
 H fired_by
@@ -311,11 +298,20 @@ H runs
 H shows
 H signs
 H stands_for
+h climate broad climate
+h cooler broad cooling
+h dehumidifier broad dehumidifying
 h device broad function
 h door broad door
+h fan broad airing
+h heater broad heating
 h light broad lighting
 h player broad play
 h shade broad shading
+h speaker broad music
+h tv broad viewing
+h valve broad closure
+h window broad window
 H tells
 H told_by
 H usual
