@@ -18,6 +18,15 @@ of every class below it. So, at such a position:
              closed type) AND that say the same sentence (their %% line): one rule over a variable and a row each
              says the same. Rules that say different things are kept apart (what she says is the point of them):
              listed as such, never a candidate.
+  copies     rules of one shape whose predicates differ, one for one (got_warm, heat ~ got_humid, damp): the same
+             rules written again for another type, under other names. A pair keeps at least as many predicates as
+             it renames (two units: at least two); a family is reported when at least two pairs share one renaming (or one rule stands word
+             for word in two units), and not when it is two reported renamings at once. A candidate for one rule
+             over the type, the difference given as facts; or states of one thing, which are not types (listed all
+             the same: the person who keeps her ontology decides). Their sentences differ ({Q} in place of a name).
+
+A class is counted where a predicate's argument is declared `class` (an undeclared one: any argument that names a
+class); a predicate that shares a class's name (opening(Q), guarding(E, C)) names none.
 
 What reads the relation directly, past the tree (a flaw check, an existence test), is listed with each relation:
 a lift is meant for relations read only through it. The audit changes no file; a lift is applied by hand, and kept
@@ -35,6 +44,10 @@ import units as units_  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 ATOM = re.compile(r"\$?(\w+)\(([^()]*)\)")
 FACT = re.compile(r"^(\w+)\(([^()]*)\)\.$")
+
+
+DECL = re.compile(r"^(?:pred|bwd)\s+(\w+)\(([^()]*)\)")
+TOKEN = re.compile(r"\$|<>|-o|:-|[A-Za-z_][A-Za-z0-9_]*|\S")
 
 
 def strip(line):
@@ -125,6 +138,118 @@ def read(dirs, classes):
     return facts, inherited, direct, rules
 
 
+def declared(dirs):
+    """→ {predicate: [the type of each argument]} as her units declare them (pred, bwd); one declared twice with
+    other types is left out."""
+    out, seen = {}, set()
+    for p in units(dirs):
+        for s in statements(p):
+            m = DECL.match(s)
+            if not m:
+                continue
+            ts = [t.split()[-1] for t in args(m.group(2))]
+            if m.group(1) in out and out[m.group(1)] != ts:
+                seen.add(m.group(1))
+            out[m.group(1)] = ts
+    return {k: v for k, v in out.items() if k not in seen}
+
+
+def atoms(text):
+    """→ [(predicate, [args])] of a rule's text, in order; a bare lower-case name outside parentheses is an atom of no
+    arguments (on, idle, ok)."""
+    out, depth, cur = [], 0, None
+    toks = TOKEN.findall(text)
+    for i, t in enumerate(toks):
+        if t == "(":
+            depth += 1
+        elif t == ")":
+            depth -= 1
+        elif depth == 0 and re.match(r"[a-z_]", t):
+            cur = (t, [])
+            out.append(cur)
+        elif depth == 1 and cur is not None and re.match(r"[A-Za-z_]", t):
+            cur[1].append(t)
+    return out
+
+
+def named_classes(text, classes, decl):
+    """→ the classes a rule names in argument positions: where the argument is declared `class`, or, its predicate
+    undeclared, wherever the argument is a class's name."""
+    out = set()
+    for pred, xs in atoms(text):
+        ts = decl.get(pred)
+        for i, x in enumerate(xs):
+            if x in classes and (ts is None or (i < len(ts) and ts[i] == "class")):
+                out.add(x)
+    return out
+
+
+def shape_of(text):
+    """→ (its shape, its names): the rule with each lower-case name (a predicate, a constant) and each variable put
+    as a slot by first appearance, and the names in that order."""
+    toks, names, shape, slot, var = TOKEN.findall(text), [], [], {}, {}
+    for t in toks:
+        if re.match(r"[a-z_]", t):
+            slot.setdefault(t, "n%d" % len(slot))
+            names.append(t) if t not in names else None
+            shape.append(slot[t])
+        elif re.match(r"[A-Z]", t):
+            var.setdefault(t, "V%d" % len(var))
+            shape.append(var[t])
+        else:
+            shape.append(t)
+    return " ".join(shape), names
+
+
+def copies(rules, root):
+    """→ copies: [(units, the predicates renamed among them, [(rule a, rule b, constants renamed)])], most pairs first.
+    Two rules of one shape pair by position when they rename at least one predicate and keep at least as many as they
+    rename (across units, at least two), or stand word for word in two units. Within a pair of units, the renamed predicates join into one family
+    wherever a pair of rules renames them together (got_warm ~ got_humid with heat ~ damp); a family of one pair of
+    rules is left out."""
+    preds = lambda text: {p for p, _ in atoms(text)}
+    by = collections.defaultdict(list)
+    for name, text, path in rules:
+        shape, names = shape_of(text)
+        by[shape].append((name, os.path.relpath(path, os.path.join(root, "..")), names, preds(text)))
+    pairs_of = collections.defaultdict(list)            # (unit, unit) → [(renamed preds, a, b, constants)]
+    for rs in by.values():
+        for i in range(len(rs)):
+            for j in range(i + 1, len(rs)):
+                a, b = rs[i], rs[j]
+                if a[1] > b[1]:
+                    a, b = b, a
+                pairs = [(x, y) for x, y in zip(a[2], b[2]) if x != y]
+                pp = {x for p in pairs for x in p if x in a[3] | b[3]}
+                cc = sorted(tuple(sorted(p)) for p in pairs if p[0] not in a[3])
+                if not pp and (cc or a[1] == b[1]):
+                    continue                    # constants only: the section above; one unit: not a copy
+                if len(pp) // 2 > len(a[3] & b[3]) or (a[1] != b[1] and len(a[3] & b[3]) < 2):
+                    continue                    # more renamed than kept (across units: fewer than two kept): alike
+                                                # in form only
+                pairs_of[(a[1], b[1])].append((pp, (a[0], b[0]), cc))
+    out = []
+    for units_, ps in pairs_of.items():
+        parent = {}
+        def find(x):
+            while parent.setdefault(x, x) != x:
+                x = parent[x]
+            return x
+        for pp, _, _ in ps:
+            pp = sorted(pp)
+            for x in pp[1:]:
+                parent[find(x)] = find(pp[0])
+        fam = collections.defaultdict(list)
+        for pp, rr, cc in ps:
+            fam[find(min(pp)) if pp else ""].append((rr, cc))
+        for root_, members in fam.items():
+            if len(members) < 2 and root_:
+                continue
+            names = sorted(x for x in parent if find(x) == root_) if root_ else []
+            out.append((units_, names, members))
+    return sorted(out, key=lambda x: (-len(x[2]), x[0], x[1]))
+
+
 def sentences(dirs):
     """→ {(path, rule): its %% sentence}."""
     out = {}
@@ -212,15 +337,29 @@ def audit(root=HERE, dirs=None):
                 lines.append("           %-22s %-30s %-34s %s" % (name, " ".join(named), path, said_[:60]))
     if not n:
         lines.append("  none")
+    lines.append("rules that differ only in the predicates they name (copies for another type):")
+    fams = copies(rules, root)
+    for (ua, ub), names, ps in fams:
+        counts["copies"] += 1
+        lines.append("  %d pairs  %s  %s" % (len(ps), ua if ua == ub else ua + " | " + ub,
+                                            " ~ ".join(names) if names else "word for word"))
+        for (an, bn), cc in ps[:4]:
+            lines.append("           %-26s %-26s %s" % (an, bn, ", ".join("%s ~ %s" % c for c in cc)))
+        if len(ps) > 4:
+            lines.append("           and %d more" % (len(ps) - 4))
+    if not fams:
+        lines.append("  none")
     lines.append("rules that name a class of hers:")
+    decl = declared(dirs)
     for name, text, path in rules:
-        named = sorted({t for t in tok.findall(text) if t in classes})
+        named = sorted(named_classes(text, classes, decl))
         if named:
             lines.append("  %-22s %-30s %s" % (name, " ".join(named), os.path.relpath(path, os.path.join(root, ".."))))
             counts["named"] += 1
     lines.append("%d rules name a class of hers; %d rules are candidates (one sentence), %d kept (they say different "
-                 "things); %d rows redundant, %d liftable, %d near" % (counts["named"], counts["rules"], counts["kept"],
-                                                                      counts["redundant"], counts["lift"], counts["near"]))
+                 "things); %d families of copies; %d rows redundant, %d liftable, %d near" % (
+                     counts["named"], counts["rules"], counts["kept"], counts["copies"], counts["redundant"],
+                     counts["lift"], counts["near"]))
     return lines, counts
 
 
