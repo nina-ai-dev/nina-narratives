@@ -176,7 +176,7 @@ def remedy():
             elif (q, "outside", "here") in f("carries"):
                 if out == l:
                     transported = opposing | shields(q, "outside")
-                elif out:
+                elif out and (q,) in f("airborne"):  # air drawn in brings only what travels with it (R11)
                     occurrence |= {("begin", j) for j, sp in f("draws") if sp == "outside" and applying("begin", j)}
             choices = [candidates for candidates in (occurrence, transported) if candidates]
             expected = {frozenset(outcome) for outcome in itertools.product(*choices)}
