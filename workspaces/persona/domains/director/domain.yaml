@@ -4,3 +4,4 @@ voice: line
 program: director.llp
 host: nina_world.host:director
 clock: {beats: 1}
+carried: rules   # its rules, not the events they ground to: a class of hers costs a fact row, not its events (metis-lang spec/21 §5)

@@ -20,7 +20,11 @@ build() {
     || { echo "prune_check: $1: build failed"; cat "$T/$1.log"; exit 1; }
   awk '$1 == "member" && $2 == "director" {print $4}' "$T/$1/live.build"
 }
-events() { grep -c '^E ' "$T/$1"/live.image.*/members/director/ground.wire; }
+# the director's size: its events when carried as events, its lines (rules and fact rows) when carried as rules
+events() {
+  d=$(echo "$T/$1"/live.image.*/members/director)
+  if [ -f "$d/rules.wire" ]; then grep -vc '^#' "$d/rules.wire"; else grep -c '^E ' "$d/ground.wire"; fi
+}
 k0=$(build base); e0=$(events base)
 F="$T/w/ontology/classes/facts.llp"
 printf 'sub_class(humidifying, function).\ntype ported < class {humidifying}.\n' >> "$F"
@@ -28,9 +32,9 @@ k1=$(build control); e1=$(events control)
 mkdir -p "$T/reach"; printf 'W 2\nR is_a *ha_humidifier humidifying\n' > "$T/reach/port.rows"
 sed -i "s|^given: {ported: \[ports\]}|given: {ported: [ports, $T/reach]}|" "$T/w/workspaces/live/domains/composition.yaml"
 k2=$(build converse); e2=$(events converse)
-echo "as it is  $k0 $e0 events"
-echo "CONTROL   $k1 $e1 events"
-echo "CONVERSE  $k2 $e2 events"
+echo "as it is  $k0 $e0 (events, or lines when carried as rules)"
+echo "CONTROL   $k1 $e1"
+echo "CONVERSE  $k2 $e2"
 [ "$k0" = "$k1" ] && [ "$e0" = "$e1" ] || { echo "prune_check: CONTROL: a class no port reaches moved her director"; exit 1; }
 [ "$k2" != "$k0" ] && [ "$e2" -gt "$e0" ] || { echo "prune_check: CONVERSE: a class a port reaches did not grow it"; exit 1; }
 echo "prune_check: ok"
