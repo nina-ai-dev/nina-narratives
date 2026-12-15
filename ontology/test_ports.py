@@ -282,3 +282,25 @@ def test_open_and_closed_two_kinds_each():
     assert 'phenomenon' in above('standing_open') and 'occurrence' in above('standing_open')
     facts = open(os.path.join(HERE, 'behavior', 'activity', 'facts.llp')).read()
     assert 'ends_by(standing_open, shut, closure).' in facts and 'without(rest, standing_open).' in facts
+
+
+def test_a_kind_is_known_by_the_plugins_own_name_for_it(tmp_path):
+    """known_as: the plugin's own name for one of its kinds, as its discovery says it of a device (a tuya category, a
+    Home Assistant domain), so her host declares each device by its kind (metis-runtime ontolink Bridge.KnownAs). Per
+    kind, as is_a is; two unrelated kinds, the lamp and the scenter, each with its own label. CONTROLS: said of the
+    type's name, not of its members, it is refused (a type is no individual); so is a label on her own class, and a
+    label the port did not declare."""
+    def with_rows(*rows):
+        shutil.copytree(os.path.join(ADAPTERS, 'tuya'), tmp_path / 'tuya', dirs_exist_ok=True)
+        f = tmp_path / 'tuya' / 'port.llp'
+        f.write_text(open(os.path.join(ADAPTERS, 'tuya', 'port.llp')).read() + '\n'.join(rows) + '\n')
+        try:
+            return ports.compiled(f.parent)
+        except ValueError as e:
+            return 'refused: ' + str(e)
+    labels = 'type tuya_label < label {light diffuser}.'
+    got = with_rows(labels, 'known_as(X, light) :- X : tuya_lamp.', 'known_as(X, diffuser) :- X : tuya_scenter.')
+    assert 'h *tuya_lamp light' in got and 'h *tuya_scenter diffuser' in got, got
+    assert with_rows(labels, 'known_as(tuya_lamp, light).').startswith('refused'), 'a type name'
+    assert with_rows(labels, 'known_as(lighting, light).').startswith('refused'), 'her own class'
+    assert with_rows('known_as(X, light) :- X : tuya_lamp.').startswith('refused'), 'a label not declared'
