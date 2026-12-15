@@ -4,6 +4,10 @@
   ontology/ports.py --write [FOLDER...]   port.llp -> port.rows, by `metisc --rows` ($METISC); every domain here by default
   ontology/ports.py --check [FOLDER...]   exit 1 when a port.rows is not its port.llp's, or a port does not fit its domain
 
+With no folder, her own port too: port/her.llp -> port/her.rows, what her host reads of her words (a span's minutes,
+what a deed shows within, her nameless members), never from her sources (s-30d5fdc4 X2). It is no plugin's: written
+and compared, and nothing of a domain is checked against it.
+
 A domain's folder has port.llp (written by hand, checked by the compiler against her classes, deeds and qualities),
 port.rows (generated; what her host and these tools read) and intent.yaml. The tools of a plugin's own module that its
 host calls (readings, told) are in host.yaml. metis-runtime pkg/ontolink reads the same three."""
@@ -255,9 +259,12 @@ def adapter(b, folder):
     return why
 
 
-def compiled(folder):
-    """port.llp's rows, or a ValueError with what the compiler says."""
-    r = subprocess.run([os.environ.get('METISC', 'metisc'), '--rows', str(Path(folder) / 'port.llp')], text=True,
+HER = HERE / 'port' / 'her.llp'
+
+
+def compiled(folder, llp=None):
+    """port.llp's rows (or llp's), or a ValueError with what the compiler says."""
+    r = subprocess.run([os.environ.get('METISC', 'metisc'), '--rows', str(llp or Path(folder) / 'port.llp')], text=True,
                        capture_output=True, env={**os.environ, 'METIS_HOME': str(ROOT)})
     if r.returncode:
         raise ValueError('; '.join(x for x in r.stderr.splitlines() if not x.startswith('warning')))
@@ -286,7 +293,23 @@ def main(args):
             why = [str(e)]
         bad += bool(why)
         print('%-28s %s' % (f.name, '; '.join(why) or 'ok'))
+    if not args[1:]:
+        bad += her(args[0] == '--write')
     sys.exit(1 if bad else 0)
+
+
+def her(write):
+    """Her own port's rows: written, or compared with port/her.rows. → 1 when they differ or do not compile."""
+    out = HER.with_suffix('.rows')
+    try:
+        now = compiled(HER.parent, HER)
+        if write:
+            out.write_text(now)
+        why = [] if out.read_text() == now else ['her.rows is not her.llp\'s: ontology/ports.py --write']
+    except (ValueError, OSError) as e:
+        why = [str(e)]
+    print('%-28s %s' % ('her (port/her.llp)', '; '.join(why) or 'ok'))
+    return bool(why)
 
 
 if __name__ == '__main__':

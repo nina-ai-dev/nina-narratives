@@ -1,0 +1,23 @@
+% ontology/port/her.llp: what her host reads of her own words, as rows of a port (metisc --rows), never from her sources
+% (nina-narratives s-30d5fdc4 X2). Not a plugin's port: port.llp's interfaces are not here, her units are, whole. Its rows: her.rows, written and checked by ontology/ports.py, shipped beside the
+% director's image. No rule of hers is changed by it: the units are hers as written, read here only for their rows.
+catalog onto_her_port 1.
+layers (dyn ext).
+stages (act remedies price_remedies).
+include "../classes/classes.llp".                include "../classes/facts.llp".
+include "../behavior/qualities/qualities.llp".   include "../behavior/qualities/facts.llp".
+include "../behavior/activity/activity.llp".     include "../behavior/activity/facts.llp".
+include "../behavior/meaning/meaning.llp".       include "../behavior/meaning/facts.llp".
+include "../behavior/influence/influence.llp".   include "../behavior/influence/facts.llp".
+include "../behavior/remedy/remedy.llp".         include "../behavior/remedy/facts.llp".
+include "../behavior/agency/agency.llp".         include "../behavior/agency/facts.llp".
+include "../behavior/again/again.llp".           include "../behavior/again/facts.llp".
+include "../behavior/pursuit/pursuit.llp".       include "../behavior/pursuit/facts.llp".
+
+% The nameless members of occurrence: a closed type holds a few free ones, each bound to the words a person or her
+% search gives it for as long as they stand (nina-live core/pursuit.go unnamed).
+bwd nameless(class).
+nameless(unnamed_a). nameless(unnamed_b). nameless(unnamed_c).
+
+interface spans (guard) : again_after.
+interface showing (class) : may shows_within may nameless.
