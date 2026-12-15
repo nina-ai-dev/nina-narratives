@@ -1,0 +1,4 @@
+asker(owner) 1
+go(begin,lighting) 1
+still(lighting,beside) 1
+still(lighting,here) 1

@@ -1,0 +1,5 @@
+% her own idea to begin a timer while another runs: a timer is loose (no device keeps it), so it is proposed
+assert going(timer)
+assert idea(begin,timer)
+run 40
+state

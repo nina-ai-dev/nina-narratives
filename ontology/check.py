@@ -162,7 +162,7 @@ BAD = [  # (the flaw, the domain whose knowledge gets the row, the row)
     ("flaw_cycle", "classes", "sub_class(thing, cooking)."), ("flaw_class", "classes", "sub_class(service_agent, device)."),
     ("flaw_level", "qualities", "opposite(fair, fair)."), ("flaw_carry", "qualities", "carries(noise, here, here)."),
     ("flaw_rank", "evidence", "outranks(assumed, sensed)."), ("flaw_peer", "evidence", "peer(sensed, forecast)."),
-    ("flaw_mark", "activity", "lasting(pause, cooking)."), ("flaw_undo", "activity", "undoes(set, set)."), ("flaw_start", "activity", "steady(begin)."), ("flaw_again", "activity", "piles(begin)."), ("flaw_back", "activity", "final(begin)."),
+    ("flaw_mark", "activity", "lasting(pause, cooking)."), ("flaw_undo", "activity", "undoes(set, set)."), ("flaw_start", "activity", "steady(begin)."), ("flaw_kept", "activity", "loose(lighting)."), ("flaw_again", "activity", "piles(begin)."), ("flaw_back", "activity", "final(begin)."),
     ("flaw_order", "activity", "precedes(cleaning, cooking)."),
     ("flaw_supply", "activity", "uses_up(cooking, music)."), ("flaw_user", "activity", "uses_up(food, cleaner)."), ("flaw_ends_by", "activity", "ends_by(door, shut, closure)."),
     ("flaw_push", "influence", "pushes(cooking, temperature, low)."), ("flaw_self", "influence", "pushes(gathering, noise, high)."),

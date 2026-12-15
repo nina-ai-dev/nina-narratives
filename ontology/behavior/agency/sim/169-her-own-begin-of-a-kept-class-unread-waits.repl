@@ -1,0 +1,5 @@
+% control for 168: her own idea to begin the airing, and the world has said nothing of it here (no going_on, no still):
+% airing is kept by a device, so she waits for the world's row and proposes nothing
+assert idea(begin,airing)
+run 40
+state

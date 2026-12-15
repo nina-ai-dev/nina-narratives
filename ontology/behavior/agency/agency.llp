@@ -119,16 +119,23 @@ stage act {
   %% I {D} a {K}.
   own [dyn] : idea(D, K) * allowed(nina, D) * milding(D, K) * steady(D) -o propose(D, K).
   %% I {D} a {K}: none goes on here.
-  own_start [dyn] : idea(D, K) * allowed(nina, D) * milding(D, K) * starts(D) * $still(K, here) -o propose(D, K).
+  own_start [dyn] : idea(D, K) * allowed(nina, D) * milding(D, K) * starts(D) * kept(K) * $still(K, here) -o propose(D, K).
+  %% I {D} a {K}.
+  own_start_loose [dyn] : idea(D, K) * allowed(nina, D) * milding(D, K) * starts(D) * loose(K) -o propose(D, K).
   %% I could {D} a {K}. A lasting change needs a second look (B01-C06).
   own_lasting [dyn] : idea(D, K) * allowed(nina, D) * lastingly(D, K) * steady(D) -o propose(D, K) * review_lasting(nina, D, K).
   %% I could {D} a {K}: none goes on here. A lasting change needs a second look (B01-C06).
-  own_lasting_start [dyn] : idea(D, K) * allowed(nina, D) * lastingly(D, K) * starts(D) * $still(K, here)
+  own_lasting_start [dyn] : idea(D, K) * allowed(nina, D) * lastingly(D, K) * starts(D) * kept(K) * $still(K, here)
+    -o propose(D, K) * review_lasting(nina, D, K).
+  %% I could {D} a {K}. A lasting change needs a second look (B01-C06).
+  own_lasting_start_loose [dyn] : idea(D, K) * allowed(nina, D) * lastingly(D, K) * starts(D) * loose(K)
     -o propose(D, K) * review_lasting(nina, D, K).
   %% (a {K} goes on here already: there is nothing to {D})
-  own_already [dyn] : idea(D, K) * starts(D) * $going_on(K, here) -o ().
+  own_already [dyn] : idea(D, K) * starts(D) * kept(K) * $going_on(K, here) -o ().
   %% Everything {K} {S}: each kind of it going on there, asked for itself.
-  sweep [dyn] : $asked_all(D, K, S) * there(J, S) * $going_on(J, S) * above(J, K) * applying(D, J) -o asked(D, J).
+  sweep [dyn] : $asked_all(D, K, S) * there(J, S) * stops(D) * $going_on(J, S) * above(J, K) * applying(D, J) -o asked(D, J).
+  %% Everything {K} {S}: each kind of it that is still there, asked for itself.
+  sweep_start [dyn] : $asked_all(D, K, S) * there(J, S) * starts(D) * $still(J, S) * above(J, K) * applying(D, J) -o asked(D, J).
   %% I weigh {D} for a {K}: the owner asked or there is a check (B01-C06).
   weigh_lasting [dyn] : review_lasting(R, D, K) * reviewable(R, D, K) -o weigh(D, K).
   %% I weigh {D} for a {K}: the person said yes to it when the routine was kept.

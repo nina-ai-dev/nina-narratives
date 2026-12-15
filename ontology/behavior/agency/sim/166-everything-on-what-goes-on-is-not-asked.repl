@@ -1,0 +1,9 @@
+% everything on here: the dryer goes on already, so it is not asked; the still lamp is
+assert asker(owner)
+assert still(lighting,here)
+assert going_on(dehumidifying,here)
+assert there(lighting,here)
+assert there(dehumidifying,here)
+assert asked_all(begin,occurrence,here)
+run 60
+state

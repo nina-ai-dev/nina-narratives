@@ -1,0 +1,9 @@
+% all the lights on here: the lamp is still, so it is asked and goes; the lamp beside is not swept
+assert asker(owner)
+assert still(lighting,here)
+assert still(lighting,beside)
+assert there(lighting,here)
+assert there(lighting,beside)
+assert asked_all(begin,lighting,here)
+run 60
+state

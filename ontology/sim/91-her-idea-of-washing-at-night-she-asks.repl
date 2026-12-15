@@ -1,6 +1,4 @@
 % her own idea to start the washing at night: something speaks against it, so she asks and does not do it
-% the world: no washing goes on here (its family: going_on | still)
-assert still(washing,here)
 assert idea(begin,washing)
 assert part(night)
 run 40

@@ -1,6 +1,4 @@
 % control: the same by day: nothing speaks against it, she does it
-% the world: no washing goes on here (its family: going_on | still)
-assert still(washing,here)
 assert idea(begin,washing)
 assert part(day)
 run 40

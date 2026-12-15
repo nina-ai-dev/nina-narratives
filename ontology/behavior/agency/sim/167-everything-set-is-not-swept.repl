@@ -1,0 +1,7 @@
+% everything set here: set neither starts nor stops, so her rules sweep nothing, and her host asks for each kind
+assert asker(owner)
+assert going_on(lighting,here)
+assert there(lighting,here)
+assert asked_all(set,occurrence,here)
+run 60
+state
