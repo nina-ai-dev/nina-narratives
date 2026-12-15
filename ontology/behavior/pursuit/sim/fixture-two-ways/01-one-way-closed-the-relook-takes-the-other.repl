@@ -1,0 +1,10 @@
+% the washing is noisy and has two ways that ease it (the fixture): pausing it, and ending it (lasting). They said no
+% to the end, so that way is closed for the wish; every way of a look is pooled, so the look takes the other and the
+% pause goes out (on main's remedy, one way a look by draw: the pause on 1 seed of 12, no way out on the rest)
+assert person_chooses
+assert level_is(noise,here,high)
+assert at(washing,here)
+assert closed(end,washing,noise,refused)
+assert wish(noise)
+run 200
+state

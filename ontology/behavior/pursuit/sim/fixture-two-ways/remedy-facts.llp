@@ -1,0 +1,14 @@
+% A FIXTURE, not her knowledge (as evaluation/loop/member/fixture-lasting.llp): remedy/facts.llp as it is, with the
+% washing given a second, lasting way for the noise and one for the damp it makes (ending it), and that deed on the walk's
+% chain. In her tables no class has two easing deeds for one quality, so a walk never meets two there. Keep the rest in
+% step with remedy/facts.llp.
+catalog pursuit_fixture_remedy_facts 1.
+draws(airing, outside).
+% every function that draws, in one chain (remedy.llp drawer_next: the walk)
+drawer_first(airing). drawer_last(airing).
+eases(lower, play, noise). eases(pause, procedure, noise).
+eases(end, procedure, noise). eases(end, procedure, humidity).
+% every deed that eases, in one chain (remedy.llp easer_next: the walk)
+easer_first(lower). easer_next(lower, pause). easer_next(pause, end). easer_last(end).
+guards(pause, cooking).
+shields(shut, opening, noise, outside). shields(shut, opening, noise, beside). shields(shut, opening, temperature, outside).

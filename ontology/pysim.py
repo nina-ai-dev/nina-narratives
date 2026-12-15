@@ -122,6 +122,11 @@ def main():
         if not n:
             print("  (no traces: its relations are checked by ontology/check.py and through the domains that need it)")
         total, failed = total + n, failed + bad
+        if d in ORDER:  # a unit's fixtures beside its traces (sim/<fixture>/world.llp: facts that are not her knowledge)
+            for sub in sorted(glob.glob(os.path.join(folder, "*", "world.llp"))):
+                print(f"{d} {os.path.basename(os.path.dirname(sub))} (a fixture):")
+                n, bad = run(os.path.dirname(sub), update)
+                total, failed = total + n, failed + bad
     print(f"\n{total} traces, {len(SEEDS)} seeds each: {'ALL PASS' if not failed else str(failed) + ' FAIL'}")
     return 1 if failed else 0
 

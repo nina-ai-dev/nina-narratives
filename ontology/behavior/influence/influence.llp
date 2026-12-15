@@ -11,6 +11,11 @@ types (class quality level sphere deed daypart).
 bwd pushes(class, quality, level).        % while it goes on, it drives the quality towards the level, where it is
 bwd minds(class, quality, level).         % while it goes on, the quality at that level is bad for it
 bwd pushing(class, quality, level).
+% the functions that push a quality, in one order (facts.llp), for remedy's walk (every way of a look pooled once).
+% check.py fails on a function that pushes and is not on it, a fork or a loop.
+bwd opposer_first(class).
+bwd opposer_next(class, class).
+bwd opposer_last(class).
 bwd minding(class, quality, level).
 bwd objection(deed, class, class, quality, level).
 bwd can_object(deed, class).

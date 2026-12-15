@@ -248,6 +248,38 @@ def gate(domain, row):
         shutil.rmtree(tmp)
 
 
+def chain_faults(members, first, nxt, last):
+    """An order to walk (remedy easer_next, drawer_next; influence opposer_next): each member once, from its one first to its one
+    last; a member missing, a fork (two nexts, or two before one), or a loop is a fault."""
+    faults = []
+    succ, pred = {}, {}
+    for a, b in nxt:
+        if a in succ:
+            faults.append(f"{a} has two nexts ({succ[a]}, {b})")
+        if b in pred:
+            faults.append(f"{b} comes after two ({pred[b]}, {a})")
+        succ[a], pred[b] = b, a
+    if len(first) != 1 or len(last) != 1:
+        faults.append(f"first {sorted(first)}, last {sorted(last)} (one each)")
+        return faults
+    (f,), (l,) = first, last
+    seen, at = [], f
+    while at is not None and at not in seen:
+        seen.append(at)
+        at = succ.get(at)
+    if at is not None:
+        faults.append(f"a loop at {at}")
+    elif seen[-1] != l:
+        faults.append(f"the walk ends at {seen[-1]}, not at its last {l}")
+    missing = sorted(set(members) - set(seen))
+    if missing:
+        faults.append("not on it: " + ", ".join(missing))
+    stray = sorted(set(seen) - set(members))
+    if stray:
+        faults.append("on it and no member: " + ", ".join(stray))
+    return faults
+
+
 def main():
     if sys.argv[1:2] == ["alignment"]:
         return 0 if check_alignment(SRC) else 1
@@ -290,7 +322,9 @@ def main():
 
     print("\n== 3. what is left open")
     got, _ = extents(root, ORDER, ["applying", "milding", "lastingly", "allowed", "barred", "beats", "peers", "above", "can_object",
-                                   "way_of", "shows_within"], bwd)
+                                   "way_of", "shows_within", "easer_first", "easer_next", "easer_last", "opposer_first",
+                                   "opposer_next", "opposer_last", "drawer_first", "drawer_next", "drawer_last", "eases",
+                                   "pushing", "draws"], bwd)
     # every way of a wish has its time (pursuit facts.llp, shows_within): a way with none is never told done
     timed = {(k, q) for k, q, _ in got["shows_within"]}
     untimed = sorted({(k, q) for _, k, q in got["way_of"]} - timed)
@@ -299,6 +333,16 @@ def main():
     print(f"  ways of a wish with no time to show (shows_within): {len(untimed)} of {len(got['way_of'])}" + "".join(f"\n    {k} {q}" for k, q in untimed)
           + (f"\n  a time for what is no way: {', '.join(f'{k} {q}' for k, q in spare)}" if spare else ""))
     types = type_terms(root)
+    # the three orders the remedy walk goes by (every way of a look pooled once): each a chain over its table's members
+    one = lambda n: {x for (x,) in got[n]}
+    functions = {a for a, b in got["above"] if b == "function"}
+    for name, members, first, nxt, last in [
+            ("easer_next", sorted({d for d, _, _ in got["eases"]}), one("easer_first"), got["easer_next"], one("easer_last")),
+            ("opposer_next", sorted({k for k, _, _ in got["pushing"] if k in functions}), one("opposer_first"), got["opposer_next"], one("opposer_last")),
+            ("drawer_next", sorted({k for k, _ in got["draws"]}), one("drawer_first"), got["drawer_next"], one("drawer_last"))]:
+        faults = chain_faults(members, first, nxt, last)
+        bad |= bool(faults)
+        print(f"  the walk's order {name}: {len(members)} members, " + ("a chain" if not faults else "FAULTS: " + "; ".join(faults)))
     leaf = [k for k in types["class"] if not any(a != k and b == k for a, b in got["above"])]
     un = sorted((d, k) for d, k in got["applying"] if k in leaf and (d, k) not in got["milding"] | got["lastingly"])
     print(f"  classes {len(types['class'])} ({len(leaf)} with nothing under them), deeds {len(types['deed'])}, qualities {len(types['quality'])}")

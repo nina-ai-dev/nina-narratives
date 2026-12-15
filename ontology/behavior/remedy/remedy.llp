@@ -18,6 +18,15 @@ bwd against(class, quality, level).        % a function that pushes the quality 
 bwd flaw_ease(deed, class, quality).       % a deed that sets it going cannot lessen it
 bwd flaw_shield(deed, class, quality).     % nothing is kept out of here from here
 bwd flaw_draw(class).                      % only a function draws
+% the walk's orders, each beside the table it orders: the deeds that ease and the functions that draw (facts.llp), the
+% functions that push a quality (influence opposer_next); each a chain, so a walk visits each once (every way of a
+% look is pooled). check.py fails on one missing, a fork or a loop.
+bwd easer_first(deed).
+bwd easer_next(deed, deed).
+bwd easer_last(deed).
+bwd drawer_first(class).
+bwd drawer_next(class, class).
+bwd drawer_last(class).
 
 easing(D, K, Q) :- above(K, J), eases(D, J, Q).
 guarding(D, K) :- above(K, J), guards(D, J).
@@ -52,6 +61,11 @@ pred remedy_selected(deed, class) : remedy_choice.
 pred remedy_idle : remedy_choice.
 pred remedy_pick : remedy_choice.
 pred remedy_picked : remedy_choice.
+pred remedy_phase(way) : remedy_choice.            % the walk: which way's turn it is (ease, oppose, draw)
+pred remedy_easing(deed) : remedy_choice.          % the walk over the deeds that ease: where it is
+pred remedy_opposing(class) : remedy_choice.       % the walk over the functions that push a quality
+pred remedy_drawing(class) : remedy_choice.        % the walk over the functions that draw
+pred remedy_scanned : remedy_choice.               % every way of the cause is pooled: it is priced
 
 stage act {
   %% There is a way to help with the {C}.
@@ -84,23 +98,51 @@ stage act {
 
 % Finish collecting causes in act. Pool just the current cause's options in remedies,
 % price the completed pool in remedy_pick, and combine identical deeds before returning to agency.
+% Every way of the cause is pooled, once: one walk per cause, a way at a time (ease, oppose, draw), only where the
+% cause wants that way, each step one member of its order (easer_next, opposer_next, drawer_next). A take is a rule of
+% the stage, so it goes first; where there is nothing to take, or the way is not wanted, the walk steps on by a link,
+% at quiescence. Each rule of the walk is joined over the walk, the cause and one table: no product of deed and class.
+% Shutting out stays one way a look.
 weight w_remedy(deed, class).
 %% All the causes with a way of helping are known.
 qui start_remedies [dyn] : act * $remedy_pending(T, Q, L, C, S) * remedy_cause(T, Q, L, C, S) -o remedies * remedy_idle.
 stage remedies {
   %% Consider ways of helping with {Q} being {L}.
   open_cause [dyn] : remedy_idle * remedy_pending(T, Q, L, C, S) * remedy_cause(T, Q, L, C, S)
-    -o remedy_active(T, Q, L, C, S).
-  %% A {K} pushes {Q} the other way.
-  by_opposing [dyn] : remedy_work(oppose, T, Q, L, C, S) * $remedy_active(T, Q, L, C, S)
-    * remedy_opportunity(oppose, T, Q, L, C, S) * against(K, Q, L) * applying(begin, K) -o remedy_option(begin, K).
-  %% A {K} draws from {S}, where {Q} is better.
-  by_drawing [dyn] : remedy_work(draw, named, Q, L, C, here) * $remedy_active(named, Q, L, C, here)
-    * remedy_opportunity(draw, named, Q, L, C, here) * draws(K, S) * carries(Q, S, here)
-    * $level_is(Q, S, M) * L <> M * applying(begin, K) -o remedy_option(begin, K).
+    -o remedy_active(T, Q, L, C, S) * remedy_phase(ease).
+  %% (the deeds that would ease it)
+  ease_wanted [dyn] : remedy_phase(ease) * $remedy_work(ease, named, Q, L, C, S) * $remedy_active(named, Q, L, C, S)
+    * remedy_cause(named, Q, L, C, S) * easer_first(E) -o remedy_easing(E).
   %% {E} the {C} itself.
-  by_easing [dyn] : remedy_work(ease, named, Q, L, C, S) * $remedy_active(named, Q, L, C, S)
-    * remedy_opportunity(ease, named, Q, L, C, S) * easing(E, C, Q) * applying(E, C) -o remedy_option(E, C).
+  by_easing [dyn] : remedy_easing(E) * $remedy_work(ease, named, Q, L, C, S) * $remedy_active(named, Q, L, C, S)
+    * remedy_opportunity(ease, named, Q, L, C, S) * easing(E, C, Q) * applying(E, C) * easer_next(E, N)
+    -o remedy_option(E, C) * remedy_easing(N).
+  %% {E} the {C} itself.
+  by_easing_last [dyn] : remedy_easing(E) * $remedy_work(ease, named, Q, L, C, S) * $remedy_active(named, Q, L, C, S)
+    * remedy_opportunity(ease, named, Q, L, C, S) * easing(E, C, Q) * applying(E, C) * easer_last(E)
+    -o remedy_option(E, C) * remedy_phase(oppose).
+  %% (the functions that would push it back)
+  oppose_wanted [dyn] : remedy_phase(oppose) * $remedy_work(oppose, T, Q, L, C, S) * $remedy_active(T, Q, L, C, S)
+    * remedy_cause(T, Q, L, C, S) * opposer_first(K) -o remedy_opposing(K).
+  %% A {K} pushes {Q} the other way.
+  by_opposing [dyn] : remedy_opposing(K) * $remedy_work(oppose, T, Q, L, C, S) * $remedy_active(T, Q, L, C, S)
+    * remedy_opportunity(oppose, T, Q, L, C, S) * against(K, Q, L) * applying(begin, K) * opposer_next(K, N)
+    -o remedy_option(begin, K) * remedy_opposing(N).
+  %% A {K} pushes {Q} the other way.
+  by_opposing_last [dyn] : remedy_opposing(K) * $remedy_work(oppose, T, Q, L, C, S) * $remedy_active(T, Q, L, C, S)
+    * remedy_opportunity(oppose, T, Q, L, C, S) * against(K, Q, L) * applying(begin, K) * opposer_last(K)
+    -o remedy_option(begin, K) * remedy_phase(draw).
+  %% (the functions that would draw it from elsewhere)
+  draw_wanted [dyn] : remedy_phase(draw) * $remedy_work(draw, named, Q, L, C, here) * $remedy_active(named, Q, L, C, here)
+    * remedy_cause(named, Q, L, C, here) * drawer_first(K) -o remedy_drawing(K).
+  %% A {K} draws from {S}, where {Q} is better.
+  by_drawing [dyn] : remedy_drawing(K) * $remedy_work(draw, named, Q, L, C, here) * $remedy_active(named, Q, L, C, here)
+    * remedy_opportunity(draw, named, Q, L, C, here) * draws(K, S) * carries(Q, S, here)
+    * $level_is(Q, S, M) * L <> M * applying(begin, K) * drawer_next(K, N) -o remedy_option(begin, K) * remedy_drawing(N).
+  %% A {K} draws from {S}, where {Q} is better.
+  by_drawing_last [dyn] : remedy_drawing(K) * $remedy_work(draw, named, Q, L, C, here) * $remedy_active(named, Q, L, C, here)
+    * remedy_opportunity(draw, named, Q, L, C, here) * draws(K, S) * carries(Q, S, here)
+    * $level_is(Q, S, M) * L <> M * applying(begin, K) * drawer_last(K) -o remedy_option(begin, K) * remedy_scanned.
   %% {E} a {K} to keep out what comes from {S}.
   by_shutting [dyn] : remedy_work(shut_out, T, Q, L, C, S) * $remedy_active(T, Q, L, C, S)
     * remedy_opportunity(shut_out, T, Q, L, C, S) * shields(E, K, Q, S) * applying(E, K) -o remedy_option(E, K).
@@ -109,14 +151,35 @@ stage remedies {
   %% More than one cause points to the same deed: {E} a {K} once.
   merge_remedies [dyn] : remedy_selected(E, K) * remedy_selected(E, K) * applying(E, K) -o remedy_selected(E, K).
 }
+% the walk steps on where there is nothing to take, or the way is not wanted (links: at quiescence, after every take)
+%% (no deed eases it)
+qui ease_unwanted [dyn] : remedies * remedy_phase(ease) -o remedies * remedy_phase(oppose).
+%% (no other deed eases it)
+qui ease_on [dyn] : remedies * remedy_easing(E) * easer_next(E, N) -o remedies * remedy_easing(N).
+%% (the deeds that ease are seen)
+qui ease_over [dyn] : remedies * remedy_easing(E) * easer_last(E) -o remedies * remedy_phase(oppose).
+%% (nothing is wanted to push it back)
+qui oppose_unwanted [dyn] : remedies * remedy_phase(oppose) -o remedies * remedy_phase(draw).
+%% (no other function pushes it back)
+qui oppose_on [dyn] : remedies * remedy_opposing(K) * opposer_next(K, N) -o remedies * remedy_opposing(N).
+%% (the functions that push it back are seen)
+qui oppose_over [dyn] : remedies * remedy_opposing(K) * opposer_last(K) -o remedies * remedy_phase(draw).
+%% (nothing is wanted to draw it)
+qui draw_unwanted [dyn] : remedies * remedy_phase(draw) -o remedies * remedy_scanned.
+%% (no other function draws it)
+qui draw_on [dyn] : remedies * remedy_drawing(K) * drawer_next(K, N) -o remedies * remedy_drawing(N).
+%% (every way of the cause is pooled)
+qui draw_over [dyn] : remedies * remedy_drawing(K) * drawer_last(K) -o remedies * remedy_scanned.
 %% The current cause's options are ready to price.
-qui price_remedy [dyn] : remedies * $remedy_active(T, Q, L, C, S) * remedy_cause(T, Q, L, C, S)
+qui price_remedy [dyn] : remedies * remedy_scanned * $remedy_active(T, Q, L, C, S) * remedy_cause(T, Q, L, C, S)
   -o price_remedies * remedy_pick.
 stage price_remedies {
   %% {E} a {K}, of the ways that would help.
   choose_remedy [dyn] : remedy_option(E, K) * remedy_pick * applying(E, K) -o remedy_selected(E, K) * remedy_picked @w w_remedy(E, K).
   %% The other ways of helping with this cause are passed over.
   drop_option [dyn] : remedy_option(E, K) * $remedy_picked * applying(E, K) -o ().
+  %% (the ways of helping with this cause are all seen)
+  work_seen [dyn] : remedy_work(W, T, Q, L, C, S) * $remedy_active(T, Q, L, C, S) * remedy_cause(T, Q, L, C, S) -o ().
 }
 %% No candidate had a positive price. Discard its options without offering a deed.
 qui unpriced_remedy [dyn] : price_remedies * remedy_pick -o price_remedies * remedy_picked.
