@@ -6,6 +6,7 @@ doing(begin,airing) 1
 level_is(freshness,here,low) 1
 patience(wish,freshness,fair,one) 1
 pursuing(wish,freshness,fair) 1
+still(airing,here) 1
 waits_on(freshness,begin,airing) 1
 walked(freshness,low) 1
 want(draw,freshness,low,cooking,here) 1

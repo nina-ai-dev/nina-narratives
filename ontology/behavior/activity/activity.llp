@@ -17,6 +17,8 @@ bwd settles(deed).                % done again, nothing more happens (wot: idemp
 bwd piles(deed).                  % done again, it does more: never twice on a guess
 bwd restores(deed).               % no deed takes it back: it is put back to what the world had before it
 bwd final(deed).                  % nothing takes it back
+bwd starts(deed).                 % its class goes on after it where it did not: so already where it goes on
+bwd steady(deed).                 % any other deed: what goes on there now does not make it so already
 bwd mild(deed, class).            % marked: easily taken back
 bwd lasting(deed, class).         % marked: not taken back; such a deed waits for a second look
 bwd milding(deed, class).
@@ -32,6 +34,7 @@ bwd uses_up(class, class).        % an occurrence of the first class consumes a 
 bwd using(class, class).
 bwd flaw_mark(deed, class).       % marked both ways
 bwd flaw_undo(deed).              % a deed that undoes itself
+bwd flaw_start(deed).             % a deed that starts and is steady
 bwd flaw_again(deed).             % it settles and piles
 bwd flaw_back(deed).              % taken back in two ways, or taken back and final
 bwd flaw_without(class, class).   % what is not expected is of a class that is never an occurrence, or is the occasion itself
@@ -48,6 +51,7 @@ ahead_of(X, Z) :- precedes(X, Y), ahead_of(Y, Z).
 using(K, S) :- above(K, J), uses_up(J, S).
 flaw_mark(D, K) :- milding(D, K), lastingly(D, K).
 flaw_undo(D) :- undoes(D, D).
+flaw_start(D) :- starts(D), steady(D).
 undoing(D, E) :- undoes(D, E).
 undoing(D, E) :- undoes(E, D).
 flaw_again(D) :- settles(D), piles(D).

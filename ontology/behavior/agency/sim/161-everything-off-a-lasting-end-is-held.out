@@ -1,0 +1,6 @@
+asker(owner) 1
+go(end,lighting) 1
+going_on(lighting,here) 1
+going_on(washing,here) 1
+held(end,washing) 1
+weigh(end,washing) 1

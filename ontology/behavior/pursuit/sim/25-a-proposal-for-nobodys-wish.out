@@ -3,6 +3,7 @@ because(cooking,freshness,low) 1
 cause(freshness,low,cooking,here) 1
 level_is(freshness,here,low) 1
 propose(begin,airing) 1
+still(airing,here) 1
 walked(freshness,low) 1
 want(draw,freshness,low,cooking,here) 1
 want(ease,freshness,low,cooking,here) 1

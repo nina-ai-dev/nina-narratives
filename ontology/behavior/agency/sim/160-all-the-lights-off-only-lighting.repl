@@ -1,0 +1,9 @@
+% all the lights off here: the lamp goes, the dryer going on beside it is not asked
+assert asker(owner)
+assert going_on(lighting,here)
+assert going_on(dehumidifying,here)
+assert there(lighting,here)
+assert there(dehumidifying,here)
+assert asked_all(end,lighting,here)
+run 60
+state

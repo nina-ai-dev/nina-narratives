@@ -1,0 +1,8 @@
+% everything off here: cooking goes on by a person's word (at, no device): the sweep never asks it; the lamp goes
+assert asker(owner)
+assert at(cooking,here)
+assert going_on(lighting,here)
+assert there(lighting,here)
+assert asked_all(end,occurrence,here)
+run 60
+state

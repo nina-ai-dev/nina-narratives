@@ -52,6 +52,11 @@ flaw_dire(K) :- dire(K), never(K, phenomenon).
 namespace influence produce (dyn).
 type way {oppose draw ease shut_out}.
 pred at(class, sphere) : influence.                  % a reading: such an occurrence goes on in that sphere
+% the world's, exactly one of for each class a port acts on and each place with a device of that kind (the sphere is
+% that place as the question sees it); read with $, never taken: at above is a copy for one rule to take
+pred going_on(class, sphere) : influence.            % a reading: such an occurrence goes on there now
+pred still(class, sphere) : influence.               % a reading: nothing of it goes on there now
+family going(class, sphere) (going_on still).   % for every (J, S) with a row, exactly one
 pred joined(class, class, sphere) : influence.       % an edge: a C here and a D in that sphere now go on together
 pred ahead(class, sphere) : influence.               % an edge: a D is newly planned or foretold in that sphere
 pred ahead_unsaid(class) : influence.               % an edge: a D is planned or foretold, and nobody said where

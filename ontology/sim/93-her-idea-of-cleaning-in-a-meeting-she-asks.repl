@@ -1,4 +1,6 @@
 % her own idea to clean where a meeting goes on: she asks
+% the world: no cleaning goes on here (its family: going_on | still)
+assert still(cleaning,here)
 assert idea(begin,cleaning)
 assert at(meeting,here)
 run 40

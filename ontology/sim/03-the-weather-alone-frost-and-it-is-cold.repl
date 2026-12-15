@@ -1,4 +1,6 @@
 % Frost makes it cold inside: she proposes heating or shutting the opening.
+% the world: no heating goes on here (its family: going_on | still)
+assert still(heating,here)
 assert became(temperature,here,low)
 assert at(frost,outside)
 run 40

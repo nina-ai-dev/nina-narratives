@@ -2,6 +2,9 @@
 % Airing goes out for fresh air either way: a proposal that is a way of the damp-air wish (airing is) is passed over, not
 % dropped, so fresh air still ties to it and it is carried (way_wait_passed, way_carry_passed). Two outcomes, by seed
 % (a rule that dropped it left fresh air tied and nothing out on seed 1)
+% the world: no airing or dehumidifying goes on here (its family: going_on | still)
+assert still(airing,here)
+assert still(dehumidifying,here)
 assert level_is(freshness,here,low)
 assert level_is(humidity,here,high)
 assert level_is(humidity,outside,fair)

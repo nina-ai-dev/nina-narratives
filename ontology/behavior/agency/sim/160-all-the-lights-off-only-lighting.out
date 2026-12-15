@@ -1,0 +1,4 @@
+asker(owner) 1
+go(end,lighting) 1
+going_on(dehumidifying,here) 1
+going_on(lighting,here) 1

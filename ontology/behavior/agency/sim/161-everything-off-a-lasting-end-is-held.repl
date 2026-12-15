@@ -1,0 +1,9 @@
+% everything off here: the washing's end is lasting, so it is held for a second look while the lamp goes
+assert asker(owner)
+assert going_on(lighting,here)
+assert going_on(washing,here)
+assert there(lighting,here)
+assert there(washing,here)
+assert asked_all(end,occurrence,here)
+run 60
+state

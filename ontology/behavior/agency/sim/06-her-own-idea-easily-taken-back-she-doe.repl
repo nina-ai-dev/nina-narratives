@@ -1,4 +1,6 @@
 % her own idea, easily taken back: she does it
+% the world: no airing goes on here (its family: going_on | still)
+assert still(airing,here)
 assert idea(begin,airing)
 run 40
 state

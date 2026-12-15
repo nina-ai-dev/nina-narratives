@@ -1,4 +1,6 @@
 % ... her host says the deed is done and the reading is fair: the base case, and the pursuit's budget and patience go with it
+% the world: no airing goes on here (its family: going_on | still)
+assert still(airing,here)
 assert level_is(freshness,here,low)
 assert at(cooking,here)
 assert wish(freshness)

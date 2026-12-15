@@ -1,0 +1,5 @@
+% her own idea to begin the airing, and the airing goes on here already: nothing to propose
+assert going_on(airing,here)
+assert idea(begin,airing)
+run 40
+state

@@ -14,6 +14,8 @@ patience(wish,freshness,fair,two) 1
 patience(wish,humidity,fair,two) 1
 pursuing(wish,freshness,fair) 1
 pursuing(wish,humidity,fair) 1
+still(airing,here) 1
+still(dehumidifying,here) 1
 waits_on(freshness,begin,airing) 1
 waits_on(humidity,begin,airing) 1
 walked(freshness,low) 1
@@ -39,6 +41,8 @@ patience(wish,freshness,fair,two) 1
 patience(wish,humidity,fair,two) 1
 pursuing(wish,freshness,fair) 1
 pursuing(wish,humidity,fair) 1
+still(airing,here) 1
+still(dehumidifying,here) 1
 waits_on(freshness,begin,airing) 1
 waits_on(humidity,begin,airing) 1
 walked(freshness,low) 1

@@ -1,0 +1,9 @@
+% everything off here: a leak goes on, and no deed ends it, so it is never asked; the lamp goes
+assert asker(owner)
+assert going_on(lighting,here)
+assert going_on(leak,here)
+assert there(lighting,here)
+assert there(leak,here)
+assert asked_all(end,occurrence,here)
+run 60
+state

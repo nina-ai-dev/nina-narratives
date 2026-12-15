@@ -1,0 +1,9 @@
+% everything off here: the heating is still, so nothing ends it; the lamp goes
+assert asker(owner)
+assert going_on(lighting,here)
+assert still(heating,here)
+assert there(lighting,here)
+assert there(heating,here)
+assert asked_all(end,occurrence,here)
+run 60
+state

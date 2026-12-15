@@ -1,4 +1,6 @@
 % a member that keeps its state: a wish said as wish(Q) finds its way itself (her remedy rules pool it, her agency makes the mild deed hers, the wish waits on it: the tie) and the deed goes out
+% the world: no airing goes on here (its family: going_on | still)
+assert still(airing,here)
 assert level_is(freshness,here,low)
 assert at(cooking,here)
 assert wish(freshness)

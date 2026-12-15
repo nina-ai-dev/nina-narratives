@@ -1,4 +1,6 @@
 % the deed is out and the world silent; a round of her model's that learned something is progress, counted in place: one budget and one patience token, never told again
+% the world: no airing goes on here (its family: going_on | still)
+assert still(airing,here)
 assert level_is(freshness,here,low)
 assert at(cooking,here)
 assert wish(freshness)

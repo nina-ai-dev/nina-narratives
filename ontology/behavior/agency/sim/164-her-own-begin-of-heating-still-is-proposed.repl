@@ -1,0 +1,5 @@
+% her own idea to begin the heating, and none goes on here: she proposes it
+assert still(heating,here)
+assert idea(begin,heating)
+run 40
+state

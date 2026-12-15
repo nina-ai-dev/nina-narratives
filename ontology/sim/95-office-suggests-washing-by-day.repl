@@ -1,4 +1,6 @@
 % her idea to start washing by day becomes a suggestion in the office
+% the world: no washing goes on here (its family: going_on | still)
+assert still(washing,here)
 assert office_consent
 assert idea(begin,washing)
 assert part(day)

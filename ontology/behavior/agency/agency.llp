@@ -27,6 +27,8 @@ reviewable(R, D, K) :- allowed(R, D), lastingly(D, K), can_object(D, K).
 namespace agency produce (dyn).
 pred asker(role) : agency.               % a reading: the role of whoever asks
 pred asked(deed, class) : agency.         % an edge: a request
+pred asked_all(deed, class, sphere) : agency. % an edge: a request for every K going on in that sphere ("everything off here")
+pred there(class, sphere) : agency.       % a reading, the world's: one copy for the question, for each class a port acts on there
 pred mentioned(deed, class) : agency.     % an edge: the person's words name the deed, and were not a request for it
 pred saying(force) : agency.              % a reading: what the person's turn was (its interpreter's word for it)
 pred left(deed, class) : agency.          % not done: nobody asked for it
@@ -115,9 +117,18 @@ stage act {
   %% {D} is not for a {R} to ask.
   bar [dyn] : asked(D, K) * applying(D, K) * $asker(R) * barred(R, D) -o turned_away(D, K).
   %% I {D} a {K}.
-  own [dyn] : idea(D, K) * allowed(nina, D) * milding(D, K) -o propose(D, K).
+  own [dyn] : idea(D, K) * allowed(nina, D) * milding(D, K) * steady(D) -o propose(D, K).
+  %% I {D} a {K}: none goes on here.
+  own_start [dyn] : idea(D, K) * allowed(nina, D) * milding(D, K) * starts(D) * $still(K, here) -o propose(D, K).
   %% I could {D} a {K}. A lasting change needs a second look (B01-C06).
-  own_lasting [dyn] : idea(D, K) * allowed(nina, D) * lastingly(D, K) -o propose(D, K) * review_lasting(nina, D, K).
+  own_lasting [dyn] : idea(D, K) * allowed(nina, D) * lastingly(D, K) * steady(D) -o propose(D, K) * review_lasting(nina, D, K).
+  %% I could {D} a {K}: none goes on here. A lasting change needs a second look (B01-C06).
+  own_lasting_start [dyn] : idea(D, K) * allowed(nina, D) * lastingly(D, K) * starts(D) * $still(K, here)
+    -o propose(D, K) * review_lasting(nina, D, K).
+  %% (a {K} goes on here already: there is nothing to {D})
+  own_already [dyn] : idea(D, K) * starts(D) * $going_on(K, here) -o ().
+  %% Everything {K} {S}: each kind of it going on there, asked for itself.
+  sweep [dyn] : $asked_all(D, K, S) * there(J, S) * $going_on(J, S) * above(J, K) * applying(D, J) -o asked(D, J).
   %% I weigh {D} for a {K}: the owner asked or there is a check (B01-C06).
   weigh_lasting [dyn] : review_lasting(R, D, K) * reviewable(R, D, K) -o weigh(D, K).
   %% I weigh {D} for a {K}: the person said yes to it when the routine was kept.
@@ -138,6 +149,10 @@ stage act {
 % and the host releases it (the user, 2026-12-12: no consent mechanism of the office's own).
 %% I say what I have to say about the {K}.
 qui tell_now [dyn] : act * telling(U, K) -o act * say_now(K).
+%% (the {J} {S} was not for this question)
+qui sweep_rest [dyn] : act * there(J, S) -o act.
+%% (everything {K} {S} was asked)
+qui sweep_over [dyn] : act * asked_all(D, K, S) -o act.
 %% I need fresh consent to {D} a {K}: I have no check for this lasting change (B01-C06).
 qui consent_default [dyn] : act * review_lasting(R, D, K) * allowed(R, D) * lastingly(D, K) -o act * doubt(D, K).
 %% I need consent to {D} a {K} here: a suggestion is not a vote (notes/volume-02-setting.md). It is asked as every held deed is (security).

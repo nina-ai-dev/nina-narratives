@@ -35,6 +35,11 @@ undoes(begin, end). undoes(pause, resume). undoes(raise, lower). undoes(add, rem
 restores(set). restores(tune). restores(revise).
 undoes(arm, disarm). undoes(install, retire). undoes(note, remove).
 final(publish). final(invite). final(tell).
+% what goes on there now makes a deed so already: begin, where its class goes on (the world's going_on | still)
+starts(begin).
+steady(end). steady(pause). steady(resume). steady(raise). steady(lower). steady(add). steady(remove). steady(set).
+steady(tune). steady(open). steady(shut). steady(publish). steady(invite). steady(tell). steady(note). steady(install).
+steady(revise). steady(arm). steady(disarm). steady(retire). steady(reserve). steady(release).
 % asked again with no outcome seen (a lost reply, a routine's step retried): what may simply be asked again
 settles(begin). settles(end). settles(pause). settles(resume). settles(set). settles(tune). settles(open). settles(shut).
 settles(remove). settles(note). settles(install). settles(revise). settles(arm). settles(disarm). settles(retire).

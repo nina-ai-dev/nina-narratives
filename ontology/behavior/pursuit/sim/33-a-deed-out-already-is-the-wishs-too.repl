@@ -2,6 +2,8 @@
 % on the deed that is out (way_wait_out), and nothing more goes out (no second doing; no untaken left). Before, the new
 % proposal could be dropped (way_out_already) before the wish was tied to it: the wish stayed wayless and said its stop
 % at the next step while airing was out for it (main, seeds 1 2 3 6 of six; nina-controller's concern)
+% the world: no airing goes on here (its family: going_on | still)
+assert still(airing,here)
 assert doing(begin,airing)
 assert waits_on(humidity,begin,airing)
 assert level_is(freshness,here,low)

@@ -1,0 +1,9 @@
+% everything off here: a lamp and a dryer going on are each asked for themselves, and both go
+assert asker(owner)
+assert going_on(lighting,here)
+assert going_on(dehumidifying,here)
+assert there(lighting,here)
+assert there(dehumidifying,here)
+assert asked_all(end,occurrence,here)
+run 60
+state

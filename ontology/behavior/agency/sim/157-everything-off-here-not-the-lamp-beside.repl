@@ -1,0 +1,9 @@
+% everything off here: a lamp on beside (the hall) is not swept; the dryer here goes
+assert asker(owner)
+assert going_on(dehumidifying,here)
+assert going_on(lighting,beside)
+assert there(dehumidifying,here)
+assert there(lighting,beside)
+assert asked_all(end,occurrence,here)
+run 60
+state

@@ -1,0 +1,8 @@
+% the lamp and the dryer go on, and nobody asked for everything: nothing is asked
+assert asker(owner)
+assert going_on(lighting,here)
+assert going_on(dehumidifying,here)
+assert there(lighting,here)
+assert there(dehumidifying,here)
+run 60
+state

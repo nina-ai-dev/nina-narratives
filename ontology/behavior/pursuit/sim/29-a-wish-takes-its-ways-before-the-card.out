@@ -8,6 +8,7 @@ level_is(humidity,outside,fair) 1
 patience(wish,humidity,fair,two) 1
 person_chooses 1
 pursuing(wish,humidity,fair) 1
+still(dehumidifying,here) 1
 waits_on(humidity,begin,dehumidifying) 1
 walked(humidity,high) 1
 want(ease,humidity,high,cooking,here) 1
