@@ -1,0 +1,36 @@
+#!/bin/sh
+# The prune on her real director (metis-lang spec 21 §11; s-bc9a6dee ha-alignment slice 0a). In a worktree of HEAD:
+#   as it is:  the live image's director key;
+#   CONTROL:   a class under ported, under function, that no port reaches (humidifying): the SAME director key;
+#   CONVERSE:  the same, and a rows file that reaches it: a different key, and more events.
+# METISC: the compiler (default: metisc on PATH). Exit 0 when all three hold.
+set -eu
+M=${METISC:-metisc}
+ROOT=$(git rev-parse --show-toplevel)
+T=$(mktemp -d)
+trap 'git -C "$ROOT" worktree remove --force "$T/w" >/dev/null 2>&1; rm -rf "$T"' EXIT
+git -C "$ROOT" worktree add -q --detach "$T/w" HEAD
+# the worktree's plugin links are relative to the checkout: point them at the checkout's
+for l in $(cd "$ROOT" && git ls-files -s | awk '$1 == "120000" {print $4}'); do
+  ln -sfn "$(readlink -f "$ROOT/$l")" "$T/w/$l"
+done
+build() {
+  rm -rf "$T/$1"
+  ( cd "$T/w/workspaces/live/domains" && METIS_HOME="$T/w" "$M" build . -o "$T/$1" ) > "$T/$1.log" 2>&1 \
+    || { echo "prune_check: $1: build failed"; cat "$T/$1.log"; exit 1; }
+  awk '$1 == "member" && $2 == "director" {print $4}' "$T/$1/live.build"
+}
+events() { grep -c '^E ' "$T/$1"/live.image.*/members/director/ground.wire; }
+k0=$(build base); e0=$(events base)
+F="$T/w/ontology/classes/facts.llp"
+printf 'sub_class(humidifying, function).\ntype ported < class {humidifying}.\n' >> "$F"
+k1=$(build control); e1=$(events control)
+mkdir -p "$T/reach"; printf 'W 2\nR is_a *ha_humidifier humidifying\n' > "$T/reach/port.rows"
+sed -i "s|^given: {ported: \[ports\]}|given: {ported: [ports, $T/reach]}|" "$T/w/workspaces/live/domains/composition.yaml"
+k2=$(build converse); e2=$(events converse)
+echo "as it is  $k0 $e0 events"
+echo "CONTROL   $k1 $e1 events"
+echo "CONVERSE  $k2 $e2 events"
+[ "$k0" = "$k1" ] && [ "$e0" = "$e1" ] || { echo "prune_check: CONTROL: a class no port reaches moved her director"; exit 1; }
+[ "$k2" != "$k0" ] && [ "$e2" -gt "$e0" ] || { echo "prune_check: CONVERSE: a class a port reaches did not grow it"; exit 1; }
+echo "prune_check: ok"
