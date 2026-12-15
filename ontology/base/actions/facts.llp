@@ -44,6 +44,9 @@ class(procedure). disjoint(procedure, rest). sub_class(procedure, activity).
 % the home kept under watch: an alarm armed. An activity, not a function: disarming it lets people in, so its end is
 % lasting, which function's mild end would forbid (ha-alignment slice 5)
 class(guarding). sub_class(guarding, activity).
+% an alarm sounding: a siren. An activity, as guarding: she never ends it herself (a wish for quiet does not stop
+% an alarm), a person's word does (ha-alignment slice 5, claudia's review)
+class(alarming). sub_class(alarming, activity).
 class(action). disjoint(action, entity). sub_class(action, object). sub_class(action, occurrence).
 class(accept_action). sub_class(accept_action, action). sub_class(accept_action, allocate_action).
 class(tentative_accept_action). sub_class(tentative_accept_action, accept_action).

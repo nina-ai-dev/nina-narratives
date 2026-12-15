@@ -44,5 +44,5 @@ greeted(arrival). greeted(lingering).   % small talk: one remark, as plain as a 
 spoils(disruption, journey).
 % every function that pushes a quality, in one chain (influence.llp opposer_next: remedy's walk)
 opposer_first(airing). opposer_next(airing, heating). opposer_next(heating, cooling). opposer_next(cooling, dehumidifying).
-opposer_next(dehumidifying, humidifying). opposer_next(humidifying, water_heating). opposer_next(water_heating, alarming).
-opposer_next(alarming, lighting). opposer_next(lighting, shading). opposer_last(shading).
+opposer_next(dehumidifying, humidifying). opposer_next(humidifying, water_heating). opposer_next(water_heating, lighting).
+opposer_next(lighting, shading). opposer_last(shading).
