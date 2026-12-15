@@ -5,3 +5,4 @@ voice: line
 clock: {beats: 1}
 host: nina_world.host:office_director   # the runtime's world host (interfaces/README.md)
 world: {in: [], out: [consented]}
+carried: rules   # its rules, not the events they ground to: a class of hers costs a fact row, not its events (metis-lang spec/21 §5)
