@@ -1,0 +1,5 @@
+% CONTROL: "cancel it" on the timers, asked alone: a timer fills nothing of its own, so with nothing before them she says so (T4)
+assert bare(end)
+assert called_on(timer)
+run 40
+state

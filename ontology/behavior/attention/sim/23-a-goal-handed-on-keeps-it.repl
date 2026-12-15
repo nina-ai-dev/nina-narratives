@@ -1,0 +1,5 @@
+% "send her a message" handed to her task: a bare deed on a task: the words go on as they are, for the task's own call to fill (T4)
+assert bare(begin)
+assert called_on(task)
+run 40
+state

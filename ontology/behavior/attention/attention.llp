@@ -30,6 +30,8 @@ bwd reaches(deed, class).          % the deed, done on something else, has a K a
 bwd fits(deed, class).             % words that name the deed can be about a K: it is done on a K, or reaches one
 fits(D, K) :- applying(D, K).
 fits(D, K) :- reaches(D, K).
+bwd carries_it(class).             % a deed on a K hands "it" on: whoever does it fills it by a deed of its own (adhoc-to-rules T4)
+carries_it(task).                  % a goal handed to her task: its own call (a message sent, an invitation) takes what is before them
 
 % How much a thing deserves to be before them, by what it is and how it was drawn: its plugin's weight, as the
 % person's preferences set it (her host binds it; the SITL's weights.py gives the base).
@@ -57,6 +59,8 @@ pred meant(deed, class) : attention.      % the thing the words did not name
 pred ask_meant(deed, class) : attention.  % it could be the thing before them, drawn a while ago: she asks whether
 pred which(deed, class) : attention.      % two of a kind it could be: she asks which
 pred no_thing(deed) : attention.          % nothing before them it could be done to: she says so
+pred called_on(class) : attention.        % a reading, with bare: the class of the deed called (its card's offer)
+pred it_carried(deed, class) : attention. % "it" stays in the words handed on, for the K's own deed to fill
 
 stage act {
   % ── where attention goes ──
@@ -81,6 +85,9 @@ stage act {
   it_then [dyn] : bare(D) * $attending(K) * $single * $long_ago * fits(D, K) -o ask_meant(D, K).
   %% Two of them it could be: which {K} do you mean?
   it_which [dyn] : bare(D) * $attending(K) * $rivalled * fits(D, K) -o which(D, K).
+  % her host asks this alone (bare and called_on, no attending), before what is before them is looked for
+  %% I hand the words on as they are: the {K} fills what they did not name by its own {D}.
+  carry [dyn] : bare(D) * $called_on(K) * carries_it(K) -o it_carried(D, K).
 }
 % What is left of the words when nothing before them took them.
 %% I do not know what to {D}: tell me which.
