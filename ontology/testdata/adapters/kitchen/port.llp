@@ -1,0 +1,17 @@
+% the kitchen package's readings, in port rows (ontology/port/port.llp).
+catalog kitchen_readings_port 1.
+include "ontology/port/terms.llp".
+
+% tools: kitchen_readings, kitchen_told: host (its host.yaml names them); recipes_read: {read: recipe}
+type kitchen_own < own {kitchen_readings kitchen_told recipes_read}.
+hosted(kitchen_readings). hosted(kitchen_told).
+reads(recipes_read, recipe).
+
+% readings: temperature: {quality: temperature, sphere: here}; at_hob: someone is there
+type kitchen_sensor < sensor {temperature at_hob}.
+reads_as(temperature, temperature, here).
+measures(at_hob, presence, here, high).
+
+% provides: {provisioning: [recipe]}
+type kitchen_skill < skill {provisioning}.
+provides(provisioning, recipe).

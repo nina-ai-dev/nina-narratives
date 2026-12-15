@@ -1,13 +1,14 @@
 # metis rows — catalog music_port v1; GENERATED, do not edit.
 W 1
 E individuals individual is_a
-E offering offered does fits told_by usual persons filled runs fired_by approved_for
-E owning own passes drafts runs
+E offering offered does fits told_by usual persons filled runs fired_by approved_for by
+E owning own passes drafts runs reads hosted
 E replaying replayed replays
 E naming notion stands_for
 E reporting report reports gives raises shows proposes happened opens_wait
 E noting command notes
-E observing sensor measures
+E observing sensor tells measures reads_as signs
+E providing skill provides
 T individual class base
 T offered verb base
 T own verb open
@@ -16,11 +17,13 @@ T command - open
 T notion - base
 T report - open
 T sensor - base
+T skill - base
 T music_verb offered closed something play again stop louder quieter
 T music_report report closed engage release moody
 T music_rule command closed mood_play
 T music_notion notion closed music radio
 H approved_for
+H by
 H does
 h again begin music
 h louder raise music
@@ -43,6 +46,7 @@ H gives
 h engage offer
 h moody mood
 H happened
+H hosted
 H is_a
 H measures
 H notes
@@ -51,7 +55,10 @@ H passes
 h *own
 H persons
 H proposes
+H provides
 H raises
+H reads
+H reads_as
 H replays
 h *replayed
 H reports
@@ -61,9 +68,11 @@ h moody
 h release
 H runs
 H shows
+H signs
 H stands_for
 h music exact music
 h radio broad music
+H tells
 H told_by
 h again repeat last
 h play genre any
