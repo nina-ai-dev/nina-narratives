@@ -38,6 +38,9 @@ class(smoke). sub_class(smoke, hazard).
 % without it (activity: without), and what ends it is the closure's shut (activity: ends_by). A window open is not
 % this: it is airing going on (HA alignment §4.10, claudia's shape, decision 6)
 class(standing_open). disjoint(standing_open, hazard). disjoint(standing_open, weather). sub_class(standing_open, phenomenon).
+% somebody getting in who should not (HA's glass_break and tamper): a word of the vocabulary under hazard, not a class
+% of hers (HA alignment decision 4)
+class(intrusion). sub_class(intrusion, hazard).
 % somebody comes in after nobody was there (a presence sensor's word for it, or a device's): what somebody does, and
 % the occasion for a word of hers. She does not know who: that is said, not sensed
 class(arrival). sub_class(arrival, activity). sub_class(arrival, arrive_action).
@@ -56,3 +59,11 @@ property(serves). domain(serves, physical_object). kinds_hold(serves, air_handli
   kinds_hold(serves, radiator, heating). kinds_hold(serves, shading_equipment, shading).
   kinds_hold(serves, space_heater, heating). kinds_hold(serves, unit_heater, heating).
   kinds_hold(serves, wall_air_conditioner, cooling). object_property(serves). range(serves, occurrence).
+% Home Assistant's consumer kinds (HA alignment slice 8): what each serves. A speaker serves music, nearer than its
+% equipment's play. A heat pump serves heating and cooling, in no order: it is judged as neither, and the deed must say
+% which (as a climate unit by its modes)
+kinds_hold(serves, smart_plug, function). kinds_hold(serves, speaker, music). kinds_hold(serves, television, viewing).
+  kinds_hold(serves, projector, viewing). kinds_hold(serves, robot_vacuum, cleaning).
+  kinds_hold(serves, dehumidifier, dehumidifying). kinds_hold(serves, air_purifier, airing).
+  kinds_hold(serves, heat_pump, heating). kinds_hold(serves, heat_pump, cooling).
+  kinds_hold(serves, doorbell, arrival).

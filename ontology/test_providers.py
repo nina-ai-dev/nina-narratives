@@ -259,3 +259,28 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             f()
     print("ok")
+
+
+def judged_by_her_table():
+    """{class: what her table classes/above.tsv judges it as}, read as nina-live's classOf reads it (core/judged.go:
+    what it serves first, else what is above it; a row of two says nothing)."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
+    import cut
+    here = os.path.dirname(os.path.abspath(__file__))
+    t = cut.table(open(os.path.join(here, 'classes', 'above.tsv')).read())
+    return {c: cut.judged(up, sv) for c, (up, sv) in t.items()}
+
+
+def test_has_consumer_kinds_are_judged_as_her_classes():
+    """HA alignment slice 8: Home Assistant's consumer kinds in the vocabulary, each judged as one class of hers. Two
+    unrelated kinds: a speaker serves music (nearer than its equipment's play), a robot vacuum cleaning; a garage door
+    is a door. CONTROLS: a heat pump serves heating and cooling in no order, and a gas valve is both a closure and a
+    device: neither is judged, and a deed naming one must say which."""
+    j = judged_by_her_table()
+    want = {'speaker': 'music', 'robot_vacuum': 'cleaning', 'garage_door': 'door', 'curtain': 'shading',
+            'television': 'viewing', 'dehumidifier': 'dehumidifying', 'air_purifier': 'airing', 'smart_plug': 'function',
+            'audio_visual_equipment': 'play'}
+    assert {k: j.get(k) for k in want} == want
+    assert j['heat_pump'] is None and j['gas_valve'] is None, (j['heat_pump'], j['gas_valve'])
+    # the kinds whose class comes in a later slice are not in the vocabulary yet
+    assert not {'lawn_mower', 'siren', 'alarm_panel', 'security_camera'} & set(j)

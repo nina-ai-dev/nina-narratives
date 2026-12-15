@@ -8,6 +8,9 @@ class(access_panel). sub_class(access_panel, barrier_asset).
 % a door and a lock are not openings like a window: what they let in is people (the user, 2026-12-01)
 class(door). disjoint(door, lock). disjoint(door, opening). sub_class(door, barrier_asset). sub_class(door, closure).
 class(partition). sub_class(partition, barrier_asset).
+% HA's covers that are doors (HA alignment slice 8)
+class(garage_door). sub_class(garage_door, door).
+class(gate). sub_class(gate, door).
 class(window). sub_class(window, barrier_asset). sub_class(window, opening).
 class(architecture_area). sub_class(architecture_area, information).
 class(architecture_capacity). sub_class(architecture_capacity, information).

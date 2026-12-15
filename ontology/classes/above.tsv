@@ -115,6 +115,7 @@ air_loop	thing
 air_plenum	device	
 air_pressure_sensor_point	information	
 air_pressure_setpoint	information	
+air_purifier	device	airing
 air_quality	thing	
 air_quality_sensor_point	information	
 air_static_pressure_sensor_point	information	
@@ -329,6 +330,7 @@ average_specific_impulse	thing
 average_supply_air_flow_sensor_point	information	
 average_vacuum_thrust	thing	
 average_zone_air_temperature_sensor_point	information	
+awning	device	shading
 azimuth	thing	
 b2_b2_c_contract	thing	
 b2_b_contract	thing	
@@ -592,7 +594,7 @@ chilled_water_differential_temperature_sensor_point	information
 chilled_water_flow_sensor_point	information	
 chilled_water_flow_setpoint	information	
 chilled_water_gauge_pressure_sensor_point	information	
-chilled_water_isolation_valve	device	
+chilled_water_isolation_valve	closure device	
 chilled_water_loop	thing	
 chilled_water_meter	device	
 chilled_water_pump	device	
@@ -735,7 +737,7 @@ condenser_water_bypass_valve	device
 condenser_water_circulator_pump	device	
 condenser_water_flow_sensor_point	information	
 condenser_water_flow_setpoint	information	
-condenser_water_isolation_valve	device	
+condenser_water_isolation_valve	closure device	
 condenser_water_loop	thing	
 condenser_water_pump	device	
 condenser_water_system	thing	
@@ -961,6 +963,7 @@ current_ratio_setpoint	information
 current_sensor_point	information	
 current_total_harmonic_distortion	thing	
 curtailment_override_command_point	information	
+curtain	device	shading
 curvature	thing	
 curvature_from_radius	thing	
 customer	agent	
@@ -1091,6 +1094,7 @@ deg_c_growing_cereal_unit	thing
 deg_c_unit	thing	
 degree_of_dissociation	thing	
 dehumidification_start_stop_status_point	information	
+dehumidifier	device	dehumidifying
 dehumidify_command_point	information	
 deidentification	thing	
 deionised_water_conductivity_sensor_point	information	
@@ -1255,6 +1259,7 @@ domestic_water_loop	thing
 donate_action	occurrence	
 donor_density	thing	
 donor_ionization_energy	thing	
+doorbell	device	arrival
 dose_equivalent	thing	
 dose_equivalent_quality_factor	thing	
 dose_equivalent_rate	thing	
@@ -1804,17 +1809,19 @@ game_server	thing
 game_server_status	thing	
 gap_energy	thing	
 garage	place	
+garage_door	door	
 garden_store	agent	
 gas	thing	
 gas_distribution	device	
 gas_leak_rate	thing	
 gas_meter	device	
-gas_pressure_regulator_valve	device	
+gas_pressure_regulator_valve	closure device	
 gas_sensor_point	information	
 gas_station	agent	
 gas_system	thing	
-gas_valve	device	
+gas_valve	closure device	
 gasoline	thing	
+gate	door	
 gated_residence_community	place	
 gateway	device	
 gauge_pressure	thing	
@@ -1925,6 +1932,7 @@ heat_exchanger_system_enable_status_point	information
 heat_flow_rate	thing	
 heat_flow_rate_per_area	thing	
 heat_flux_density	thing	
+heat_pump	device	cooling heating
 heat_pump_air_source_condensing_unit	device	
 heat_pump_condensing_unit	device	
 heat_pump_ground_source_condensing_unit	device	
@@ -2177,6 +2185,7 @@ interval_scale	thing
 intinsic_carrier_density	thing	
 intransitive_activity_action	occurrence	
 intrinsic_carrier_density	thing	
+intrusion	hazard	
 intrusion_detection_equipment	device	
 intrusion_detection_system	thing	
 invalidation	occurrence	
@@ -2220,7 +2229,7 @@ isentropic_compressibility	thing
 isentropic_exponent	thing	
 isolation_damper	device	
 isolation_switch	device	
-isolation_valve	device	
+isolation_valve	closure device	
 isothermal_compressibility	thing	
 isothermal_moisture_capacity	thing	
 it_nonprofit_type	thing	
@@ -2929,7 +2938,7 @@ national_scale	thing
 natural_gas	thing	
 natural_gas_boiler	device	heating
 natural_gas_flow_sensor_point	information	
-natural_gas_seismic_shutoff_valve	device	
+natural_gas_seismic_shutoff_valve	closure device	
 natural_gas_temperature_sensor_point	information	
 natural_gas_usage_sensor_point	information	
 natural_logarithmic_median_information_flow	thing	
@@ -3533,6 +3542,7 @@ prohibition	thing
 prohibition_unviolated	thing	
 prohibition_violated	thing	
 project	agent	
+projector	device	viewing
 propagation_coefficient	thing	
 proper_interval	thing	
 property_affordance	thing	
@@ -3910,7 +3920,9 @@ risk_level	thing
 risk_mitigation_measure	thing	
 river_body_of_water	place	
 rng_pseudonymisation	thing	
+robot_vacuum	device	cleaning
 role	thing	
+roller_blind	device	shading
 roof	physical_object	
 roof_level	place	
 roofing_contractor	agent	
@@ -4072,6 +4084,7 @@ short_cycle_alarm_point	information
 short_range_order_parameter	thing	
 short_story	information	
 shower_room	place	
+shutter	device	shading
 sibling_relation	thing	
 signal_detection_threshold	thing	
 signal_strength	thing	
@@ -4094,6 +4107,7 @@ small_data_volume	thing
 small_scale_of_data_subjects	thing	
 small_scale_processing	thing	
 small_study_room	place	
+smart_plug	device	function
 sme_organisation	agent	
 smoke_alarm_point	information	
 smoke_detection_alarm_point	information	
@@ -4143,6 +4157,7 @@ spatial_coordinates_operand	thing
 spatial_operand	thing	
 spatial_summation_function	thing	
 speakable_specification	thing	
+speaker	device	music
 special_announcement	information	
 special_category_personal_data	information	
 specialty	thing	
@@ -4427,6 +4442,7 @@ technical_standard	thing
 technology	thing	
 telecommunication_room	place	
 telephone_type	thing	
+television	device	viewing
 television_channel	thing	
 television_station	agent	
 temperature	thing	

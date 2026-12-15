@@ -7890,6 +7890,27 @@ class(usage_profile). domain_union(has_timestamp, usage_profile). sub_class(usag
 class(web_thing). domain_includes(description, web_thing). domain_includes(title, web_thing).
   sub_class(web_thing, thing).
 
+% Home Assistant's consumer kinds (HA alignment slice 8, s-bc9a6dee steps/ha-alignment.md §5): each under its
+% equipment; what it serves is stated in domains/home. A kind whose class of hers comes in a later slice waits for it,
+% never a nearest class: lawn_mower (mowing, 6), siren (alarming, 5), alarm_panel (guarding, 5), security_camera
+% (watching, 6); humidifier and water_heater are here already and serve nothing until slices 3 and 4.
+class(curtain). sub_class(curtain, shading_equipment).
+class(shutter). sub_class(shutter, shading_equipment).
+class(awning). sub_class(awning, shading_equipment).
+class(roller_blind). sub_class(roller_blind, blind).
+class(smart_plug). sub_class(smart_plug, electrical_equipment).
+class(speaker). sub_class(speaker, audio_visual_equipment).
+class(television). sub_class(television, audio_visual_equipment).
+class(projector). sub_class(projector, audio_visual_equipment).
+class(robot_vacuum). sub_class(robot_vacuum, appliance).
+class(dehumidifier). sub_class(dehumidifier, hvac_equipment).
+class(air_purifier). sub_class(air_purifier, hvac_equipment).
+class(heat_pump). sub_class(heat_pump, hvac_equipment).
+class(doorbell). sub_class(doorbell, access_control_equipment).
+% the shut-off valves are closures: opened to let a flow through, so opening one waits (revisor). Not every valve:
+% a radiator, mixing or regulating valve sets a flow and shuts nothing off (water_valve's kinds among them)
+sub_class(isolation_valve, closure). sub_class(gas_valve, closure). sub_class(natural_gas_seismic_shutoff_valve, closure).
+
 % ── properties ──
 property(accomplishes). inverse(accomplishes, is_accomplished_by). object_property(accomplishes).
   range(accomplishes, device_task).
