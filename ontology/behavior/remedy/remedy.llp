@@ -146,6 +146,11 @@ stage remedies {
   %% {E} a {K} to keep out what comes from {S}.
   by_shutting [dyn] : remedy_work(shut_out, T, Q, L, C, S) * $remedy_active(T, Q, L, C, S)
     * remedy_opportunity(shut_out, T, Q, L, C, S) * shields(E, K, Q, S) * applying(E, K) -o remedy_option(E, K).
+  % a function going on here already is no way of beginning it (R13, adhoc-to-rules; plagiator 12-15: her rules
+  % proposed to begin the airing while the unit's fans ran, and her host's carry was refused as so already). Dropped
+  % in the walk's own stage, before the pool is priced (a link): never chosen over a way that is not going
+  %% The {K} is going on here already: beginning it is no way.
+  going_already [dyn] : remedy_option(begin, K) * $at(K, here) * applying(begin, K) -o ().
   %% The same way could help this cause.
   merge_remedy_options [dyn] : remedy_option(E, K) * remedy_option(E, K) * applying(E, K) -o remedy_option(E, K).
   %% More than one cause points to the same deed: {E} a {K} once.

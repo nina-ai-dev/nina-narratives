@@ -1,0 +1,8 @@
+% Humid from cooking, dry air outside, and the airing going on here already (the unit's fans on): beginning it is no
+% way; dehumidifying is the one way chosen (R13). CONTROL: remedy 02, the same with no airing going, may begin it.
+assert why(humidity,high)
+assert at(cooking,here)
+assert at(airing,here)
+assert level_is(humidity,outside,low)
+run 40
+state

@@ -1,0 +1,9 @@
+at(airing,here) 1
+budget(wish,freshness,fair,eight) 1
+level_is(freshness,here,low) 1
+looked(freshness,low) 1
+patience(wish,freshness,fair,two) 1
+pursuing(wish,freshness,fair) 1
+step_wanted 1
+wayless(freshness) 1
+why(freshness,low) 1

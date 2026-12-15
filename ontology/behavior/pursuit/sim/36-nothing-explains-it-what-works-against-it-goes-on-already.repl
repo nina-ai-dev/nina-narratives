@@ -1,0 +1,8 @@
+% nothing known explains the air being stale, and the airing that works against it is going on here already (the
+% unit's fans on): it is not begun again (R13); the wish has looked and has no way out. CONTROL: trace 31, nothing
+% going on, sends what works against it out.
+assert level_is(freshness,here,low)
+assert wish(freshness)
+assert at(airing,here)
+run 60
+state
