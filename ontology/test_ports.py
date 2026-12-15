@@ -355,10 +355,11 @@ def test_a_water_heater_heats_water_not_a_room(tmp_path):
 =======
 
 
-def test_disarming_waits_for_a_yes_and_a_siren_stops_at_a_word(tmp_path):
+def test_disarming_and_silencing_wait_for_a_yes(tmp_path):
     """Slice 5 of the HA alignment: HA's alarm panel is guarding, an activity: arming it is mild, disarming it
-    lasting (it lets people in). HA's siren is alarming, a function: begun and ended at a word. CONTROL: guarding is
-    not under function, whose end is mild."""
+    lasting (it lets people in). HA's siren is alarming, an activity too: sounding it is mild, stopping it a person's
+    word (she never ends an alarm on a wish for quiet; claudia's review). CONTROL: neither is under function, whose
+    end is mild."""
     import check
     port = ('catalog t_port 1.\ninclude "ontology/port/ha.llp".\ntype t_verb < offered {arm disarm sound hush}.\n'
             'does(arm, begin, X) :- X : ha_alarm_control_panel.\ndoes(disarm, end, X) :- X : ha_alarm_control_panel.\n'
@@ -372,8 +373,14 @@ def test_disarming_waits_for_a_yes_and_a_siren_stops_at_a_word(tmp_path):
     bwd, _ = check.schema(root)
     got, _ = check.extents(root, check.ORDER, ['lastingly', 'milding', 'above'], bwd)
     lasting, mild = {tuple(r) for r in got['lastingly']}, {tuple(r) for r in got['milding']}
-    assert ('end', 'guarding') in lasting and ('end', 'guarding') not in mild
-    for verb in ('arm', 'sound', 'hush'):
+    for verb in ('disarm', 'hush'):
+        assert does[verb] in lasting and does[verb] not in mild, (verb, does[verb])
+    for verb in ('arm', 'sound'):
         assert does[verb] in mild and does[verb] not in lasting, (verb, does[verb])
+<<<<<<< HEAD
     assert ('guarding', 'function') not in {tuple(r) for r in got['above']} and ('end', 'function') in mild
 >>>>>>> d7f5e8f (ontology: guarding (an alarm armed) and alarming (a siren) (ha-alignment slice 5); HA's alarm panel and siren leaves)
+=======
+    above = {tuple(r) for r in got['above']}
+    assert ('guarding', 'function') not in above and ('alarming', 'function') not in above and ('end', 'function') in mild
+>>>>>>> 65e22cb (alarming is an activity, as guarding: she never ends a sounding siren herself (claudia's review of slice 5))
