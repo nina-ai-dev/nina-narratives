@@ -1,0 +1,7 @@
+% CONTROL: loud, a siren and music here: the music is lowered, the siren is left
+assert why(noise,high)
+assert looking(noise,high)
+assert at(alarming,here)
+assert at(music,here)
+run 60
+state

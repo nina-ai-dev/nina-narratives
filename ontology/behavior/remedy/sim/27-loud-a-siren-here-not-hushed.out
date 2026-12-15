@@ -1,0 +1,7 @@
+at(alarming,here) 1
+cause(noise,high,alarming,here) 1
+walked(noise,high) 1
+want(draw,noise,high,alarming,here) 1
+want(ease,noise,high,alarming,here) 1
+want(oppose,noise,high,alarming,here) 1
+why(noise,high) 1
