@@ -92,8 +92,8 @@ stage act {
   % ── a goal not reached, with nothing to explain: the function that drives the quality there ──
   %% {Q} is wanted {M} here: a {K} drives it there.
   reach [dyn] : below(Q, M) * above(K, function) * pushing(K, Q, M) * applying(begin, K) -o idea(begin, K) * because(K, Q, M).
-  %% The {C} must not be left like this: a person must hear of it.
-  warn [dyn] : at_risk(C, Q, L) * minding(C, Q, L) * above(C, J) * grave(J, Q, L) -o alert(C, Q, L).
+  %% The {C} must not be left like this: a person must hear of it (said once in its span: behavior/again).
+  warn [dyn] : at_risk(C, Q, L) * minding(C, Q, L) * above(C, J) * grave(J, Q, L) -o warning(C, Q, L).
 }
 
 % Finish collecting causes in act. Pool just the current cause's options in remedies,

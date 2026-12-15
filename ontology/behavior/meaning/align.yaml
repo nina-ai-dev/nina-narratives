@@ -241,3 +241,9 @@ draw:
   named: {nina_only: "What draws attention to a thing: a person named it in words."}
   told: {nina_only: "What draws attention to a thing: she spoke of it on her own (a message she read out, a reading she gave)."}
   shown: {nina_only: "What draws attention to a thing: she showed it on her screen unasked (the stage, a card)."}
+guard:
+  alerts: {nina_only: "What an again-guard keeps from being said twice in its span: an alert of her rules."}
+  ideas: {nina_only: "What an again-guard keeps from being offered twice in its span: an idea of hers."}
+again_span:
+  ten_minutes: {iri: "http://www.w3.org/2006/time#Duration", match: broad}
+  two_hours: {iri: "http://www.w3.org/2006/time#Duration", match: broad}

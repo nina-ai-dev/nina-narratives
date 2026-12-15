@@ -1,0 +1,3 @@
+alert(cooking,humidity,high) 1
+alerted(cooking,humidity,high) 1
+alerted(cooking,presence,low) 1

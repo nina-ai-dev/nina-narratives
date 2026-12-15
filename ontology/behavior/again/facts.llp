@@ -1,0 +1,6 @@
+catalog onto_again_facts 1.
+% The again-guards' spans, as nina-live core/loop.go had them (alertAgain 10 min, ideaAgain 2 h).
+type guard {alerts ideas}.
+type again_span {ten_minutes two_hours}.
+again_after(alerts, ten_minutes).
+again_after(ideas, two_hours).

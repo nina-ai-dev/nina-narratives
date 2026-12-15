@@ -14,3 +14,4 @@ include "policy/security/security.llp".     include "policy/security/facts.llp".
 include "behavior/pursuit/pursuit.llp".       include "behavior/pursuit/facts.llp".    % the recursion of her loop: base case, budget, progress (LOOP.md)
 include "behavior/pursuit/answer.llp".        % ... and a person's yes or no to a deed a wish waits on
 include "behavior/attention/attention.llp".   include "behavior/attention/facts.llp".  % what is before them, and what a bare "it" means (nina-live docs/design/card-gestures.md)
+include "behavior/again/again.llp".           include "behavior/again/facts.llp".      % what is said or offered once in a span, not again (wave B again-guards)

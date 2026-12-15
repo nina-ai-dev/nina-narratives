@@ -1,0 +1,7 @@
+% its span over (her host's edge): the next warning is said again
+assert alerted(cooking,presence,low)
+assert again_alert(cooking,presence,low)
+run 40
+assert warning(cooking,presence,low)
+run 40
+state

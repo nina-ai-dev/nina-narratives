@@ -1,0 +1,4 @@
+% a warning, nothing said of it before: it is said, and kept as said
+assert warning(cooking,presence,low)
+run 40
+state
