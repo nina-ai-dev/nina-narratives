@@ -301,7 +301,7 @@ def kept_text(folders):
     kept = set()
     for f in folders:
         p = Path(f) / 'port.rows'
-        if not p.is_file():
+        if not p.is_file() or 'testdata' in p.parts:   # a test's port is no device of hers
             continue
         name, parent, isa, typed = None, {}, {}, []
         for line in p.read_text().splitlines():

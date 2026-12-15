@@ -73,6 +73,7 @@ T ha_zone ha_entity open
 T ha_weather ha_entity open
 T ha_todo ha_entity open
 T devices_verb offered closed on off set stop open shut play pause sound silence arm disarm
+T devices_sensor sensor closed window_open
 T devices_notion notion closed light device door shade player climate fan dehumidifier humidifier heater cooler tv speaker window valve water_heater siren alarm
 H approved_for
 H by
@@ -331,6 +332,7 @@ h *report
 H runs
 H shows
 H signs
+h window_open airing
 H stands_for
 h alarm broad guarding
 h climate broad climate
@@ -351,5 +353,6 @@ h valve broad closure
 h water_heater broad water_heating
 h window broad window
 H tells
+h window_open
 H told_by
 H usual
