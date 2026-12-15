@@ -2,6 +2,7 @@
 # (nina-live rules.keep: rules-run-on step 3, nina-controller's steps/step3-design.md). The pursuit unit's own state
 # (ontology/behavior/pursuit) and the marks of a look still there at a step's end, and what goes on; everything else
 # a question leaves is taken away after it as before, and the readings come again with each question. Not kept: a
-# way passed over (passed) and a tie's one-use token (untaken): a relook pools them again. Keeping everything is the
-# end state, not this step: her other units rely on the wipe.
-keeps: [pursuing, budget, patience, awaits, serves, waits_on, doing, asks, closed, answered, wayless, unexplained, opening, relook, retrying, seeking, blind, looked, going]
+# way passed over (passed) and a tie's one-use token (untaken): a relook pools them again. Whose question an asks is
+# (asked_for) is kept with it: when that wish is over, the question passes to another that waits on the deed.
+# Keeping everything is the end state, not this step: her other units rely on the wipe.
+keeps: [pursuing, budget, patience, awaits, serves, waits_on, doing, asks, asked_for, closed, answered, wayless, unexplained, opening, relook, retrying, seeking, blind, looked, going]

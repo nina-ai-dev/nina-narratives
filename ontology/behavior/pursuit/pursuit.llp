@@ -93,6 +93,8 @@ pred blind(quality, level) : pursuit.                % no cause is known: what w
 pred against_way(deed, class, quality) : pursuit.    % a way against the level, for that wish, not yet offered
 pred doing(deed, class) : pursuit.                   % out: a deed of hers
 pred asks(deed, class) : pursuit.                    % out: a deed that is a person's to decide, asked of them
+pred asked_for(quality, deed, class) : pursuit.      % whose wish the question is for (one question, one wish at a time)
+pred asks_free(quality, deed, class) : pursuit.      % its wish is over: the question passes to another, or goes
 pred done(deed, class) : pursuit.                    % an edge: the deed was carried out and has had its time
 pred refusal(deed, class) : pursuit.                 % their no, for each wish that waited on the deed
 
@@ -263,6 +265,18 @@ stage act {
   wish_untaken_gone [dyn] : untaken(Q, D, K) * $given_up(wish, Q, M, H) * way_of(D, K, Q) -o ().
   %% (a deed that did not go out goes with it)
   wish_untaken_done [dyn] : untaken(Q, D, K) * $satisfied(wish, Q, M) * way_of(D, K, Q) -o ().
+  % a question outlives no wish: it passes to another wish that waits on the deed (its tie, which a question keeps:
+  % one question, kept), or it goes (wish_asks_gone, a link: the pass goes first)
+  %% (the question was for the {Q})
+  wish_asks_free_gone [dyn] : asks(D, K) * asked_for(Q, D, K) * $given_up(wish, Q, M, H) * way_of(D, K, Q) -o asks_free(Q, D, K).
+  %% (the question was for the {Q})
+  wish_asks_free_done [dyn] : asks(D, K) * asked_for(Q, D, K) * $satisfied(wish, Q, M) * way_of(D, K, Q) -o asks_free(Q, D, K).
+  %% Shall I {D} the {K}? It is for the {R} now.
+  wish_asks_passed [dyn] : asks_free(Q, D, K) * $waits_on(R, D, K) * R <> Q * $pursuing(wish, R, M) * way_of(D, K, Q) * way_of(D, K, R) -o asks(D, K) * asked_for(R, D, K).
+  %% (whose question it was goes with the answer)
+  asked_answered [dyn] : asked_for(Q, D, K) * $doing(D, K) * way_of(D, K, Q) -o ().
+  %% (whose question it was goes with the answer)
+  asked_refused [dyn] : asked_for(Q, D, K) * $refusal(D, K) * way_of(D, K, Q) -o ().
   %% (I have stopped on the {Q})
   wish_rests_stopped [dyn] : wayless(Q) * $given_up(wish, Q, M, H) -o ().
   %% (the {Q} was as they wanted when I looked)
@@ -293,11 +307,13 @@ qui way_carry [dyn] : act * propose(D, K) * milding(D, K) * untaken(Q, D, K) * w
 %% I {D} the {K}.
 qui way_carry_passed [dyn] : act * passed(D, K) * milding(D, K) * untaken(Q, D, K) * way_of(D, K, Q) -o act * doing(D, K).
 %% Shall I {D} the {K}?
-qui way_ask [dyn] : act * suggest(D, K) * untaken(Q, D, K) * way_of(D, K, Q) -o act * asks(D, K).
+qui way_ask [dyn] : act * suggest(D, K) * untaken(Q, D, K) * way_of(D, K, Q) -o act * asks(D, K) * asked_for(Q, D, K).
 %% (the deed is over)
 qui way_over [dyn] : act * doing(D, K) * done(D, K) * applying(D, K) -o act.
 %% (the answer is taken)
 qui way_refusal_over [dyn] : act * refusal(D, K) * applying(D, K) -o act.
+%% (nobody else waits on the {K}: the question goes)
+qui wish_asks_gone [dyn] : act * asks_free(Q, D, K) * way_of(D, K, Q) -o act.
 % ── the member's own round: a deed done for a wish that is still open brought nothing for THAT wish ──
 %% I did {D} the {K}, and the {Q} is still {L}.
 qui world_round [dyn] : act * answered(Q, D, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * way_for(D, K, Q, L)
