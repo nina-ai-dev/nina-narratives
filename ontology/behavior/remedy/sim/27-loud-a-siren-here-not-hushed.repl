@@ -1,0 +1,6 @@
+% loud, a siren sounding here: it is named, and she never ends it herself (its end is a person's word: an activity, not a function; ha-alignment slice 5)
+assert why(noise,high)
+assert looking(noise,high)
+assert at(alarming,here)
+run 40
+state
