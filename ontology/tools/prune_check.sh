@@ -1,7 +1,7 @@
 #!/bin/sh
 # The prune on her real director (metis-lang spec 21 §11; s-bc9a6dee ha-alignment slice 0a). In a worktree of HEAD:
 #   as it is:  the live image's director key;
-#   CONTROL:   a class under ported, under function, that no port reaches (humidifying): the SAME director key;
+#   CONTROL:   a class under ported, under function, that no port reaches (prune_probe): the SAME director key;
 #   CONVERSE:  the same, and a rows file that reaches it: a different key, and more events.
 # METISC: the compiler (default: metisc on PATH). Exit 0 when all three hold.
 set -eu
@@ -26,13 +26,16 @@ events() {
   if [ -f "$d/rules.wire" ]; then grep -vc '^#' "$d/rules.wire"; else grep -c '^E ' "$d/ground.wire"; fi
 }
 F="$T/w/ontology/classes/facts.llp"
-# the base declares ported, empty: a director carried as rules carries its types, so the CONTROL differs from it
-# only by what the prune dropped (as events, a type is no event, and an undeclared ported was the same)
-printf 'type ported < class {}.\n' >> "$F"
+# The probe: a class of no one's (never one of hers: a slice may make humidifying hers), under function, and under
+# ported. ported is her source's when facts.llp declares it (slice 7: standing_open); else the base declares it,
+# empty: a director carried as rules carries its types, so the CONTROL then differs from it only by the probe
+P=prune_probe
+grep -q '^type ported < class {' "$F" || printf 'type ported < class {}.\n' >> "$F"
 k0=$(build base); e0=$(events base)
-sed -i 's/^type ported < class {}\.$/sub_class(humidifying, function).\ntype ported < class {humidifying}./' "$F"
+sed -i "s/^type ported < class {/type ported < class { $P/" "$F"
+printf 'sub_class(%s, function).\n' "$P" >> "$F"
 k1=$(build control); e1=$(events control)
-mkdir -p "$T/reach"; printf 'W 2\nR is_a *ha_humidifier humidifying\n' > "$T/reach/port.rows"
+mkdir -p "$T/reach"; printf 'W 2\nR is_a *ha_probe %s\n' "$P" > "$T/reach/port.rows"
 sed -i "s|^given: {ported: \[ports\]}|given: {ported: [ports, $T/reach]}|" "$T/w/workspaces/live/domains/composition.yaml"
 k2=$(build converse); e2=$(events converse)
 echo "as it is  $k0 $e0 (events, or lines when carried as rules)"
