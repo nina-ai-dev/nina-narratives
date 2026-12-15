@@ -43,11 +43,18 @@ class Ambiguous(ValueError):
     """One command atom is two different deeds in the ontology's terms: never guessed."""
 
 
+def template(atom):
+    """→ (its predicate, its arguments: a constant as itself, a slot ({device:unit}) as None)."""
+    pred, _, rest = atom.replace(' ', '').partition('(')
+    rest = rest[:-1] if rest.endswith(')') else rest
+    return pred, [None if a.startswith('{') else a for a in rest.split(',')] if rest else []
+
+
 class Skills:
     """Each package's command atoms as deeds on classes (its port, through its intent.yaml)."""
 
     def __init__(self, packages):
-        self.spec, self.deeds, self.ends, self.exact = ports.skills(packages), {}, {}, {}
+        self.spec, self.rows, self.ends = ports.skills(packages), {}, {}
         for d, verbs in self.spec.items():
             f = Path(packages) / d / 'intent.yaml'
             if not isinstance(verbs, dict) or not f.is_file():
@@ -55,19 +62,20 @@ class Skills:
             # its outcome predicates, in its own words (music says ok and no): predicate -> done | refused
             self.ends[d] = words(f).get('outcomes') or {}
             for row in words(f).get('map') or []:
-                pred = re.split(r'[({]', row['atom'])[0]
+                pred, args = template(row['atom'])
                 what = verbs.get(row['verb'])
                 what = tuple(what) if isinstance(what, list) else what
-                self.deeds.setdefault((d, pred), {})[row['verb']] = what
-                if '{' not in row['atom']:            # a row with no slot names its atom exactly (kitchen: cmd(start))
-                    self.exact.setdefault((d, row['atom'].replace(' ', '')), {})[row['verb']] = what
+                self.rows.setdefault((d, pred), []).append((args, row['verb'], what))
 
     def of(self, member, atom):
-        """(deed, class), or `reads` / `replays`, or None when nothing says what it is."""
+        """(deed, class), or `reads` / `replays`, or None when nothing says what it is. An atom is the row whose
+        template it fills: the same predicate, and each of the row's constants in its place (cmd_air(on, {device})
+        is not cmd_air(off, {device})); a slot is any argument."""
         if isinstance(self.spec.get(member), str):
             return self.spec[member]
-        exact = self.exact.get((member, atom.replace(' ', '')))
-        known = set((exact or self.deeds.get((member, atom.split('(')[0]), {})).values())
+        pred, args = template(atom)
+        known = {what for want, _, what in self.rows.get((member, pred), [])
+                 if len(want) == len(args) and all(w is None or w == a for w, a in zip(want, args))}
         if len(known) > 1:
             raise Ambiguous('%s %s: %s' % (member, atom, sorted(map(str, known))))
         return known.pop() if known else None

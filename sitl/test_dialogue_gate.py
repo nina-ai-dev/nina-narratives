@@ -99,8 +99,8 @@ def test_sitl_dispute_replays(scene, tmp_path):
         assert verdicts == ['committed', 'clarify'] and last['verdict']['reason'].startswith('the same words')
         assert [c['proposal']['args']['intent'] for c in claims] == ['ON', 'OFF']
         assert claims[0]['turn']['id'] == last['turn']['id']
-        assert [u['atom'] for u in result['utterances']] == ['cmd_air_on(ua)']
-        refused, = [a for a in result['acts'] if a['member'] == 'air' and a['rule'] == 'which_air_on']
+        assert [u['atom'] for u in result['utterances']] == ['cmd_air(on,ua)']
+        refused, = [a for a in result['acts'] if a['member'] == 'air' and a['rule'] == 'which_air']
         assert refused['k'] < next(r['k'] for r in rows if r.get('dialogue') == last)
         assert not any(c['member'] == 'air' for c in result['commands'])
     else:
