@@ -30,21 +30,47 @@ def verbs_of(folder):
 
 
 def rows(text):
-    """{predicate: its rows}, without those that stand for members yet to come (`*type`), in the order the port names
-    what each is about (the rows come sorted; a reader that takes the first that fits takes the first written)."""
+    """{predicate: its rows}, in the order the port names what each is about (the rows come sorted; a reader that takes
+    the first that fits takes the first written). A row over members yet to come (`*type`) stands for every member of
+    the type: is_a's (`*ha_fan airing`) say what class of hers each of the plugin's device types is, and a cell `*t`
+    elsewhere is read as that class (its own is_a, else its parent's; none is an error). A row whose first cell is
+    such a member says nothing of a verb, a notion or a sensor, and is left out. `W 2` (a cell `=i`) is read too."""
     lines = [x for x in text.splitlines() if not x.startswith('#')]
-    if not lines or lines[0] != 'W 1':
+    if not lines or lines[0] not in ('W 1', 'W 2'):
         raise ValueError('no port: its first line is not `W 1` (metisc --rows)')
-    out, pred, at = {}, None, {}
+    out, pred, at, parent, isa = {}, None, {}, {}, {}
     for line in lines[1:]:
         kind, *rest = line.split()
         if kind == 'T':
+            if len(rest) > 1 and rest[1] != '-':
+                parent[rest[0]] = rest[1]
             for c in rest[3:]:
                 at.setdefault(c, len(at))
         elif kind == 'H':
             pred = out.setdefault(rest[0], [])
+            name = rest[0]
+        elif kind == 'h' and name == 'is_a' and rest[0].startswith('*'):
+            t = rest[0][1:]
+            if isa.get(t, rest[1]) != rest[1]:
+                raise ValueError('is_a: a %s is both %s and %s: her ontology asks for one' % (t, isa[t], rest[1]))
+            isa[t] = rest[1]
         elif kind == 'h' and not rest[0].startswith('*'):
             pred.append(tuple(rest))
+
+    def klass(c):
+        t = c[1:]
+        while t:
+            if t in isa:
+                return isa[t]
+            t = parent.get(t)
+        raise ValueError('no class of hers for the members of %s: is_a says nothing of them' % c[1:])
+
+    def cell(r, i, c):
+        if c.startswith('='):
+            return cell(r, int(c[1:]), r[int(c[1:])])
+        return klass(c) if c.startswith('*') else c
+
+    out = {p: [tuple(cell(r, i, c) for i, c in enumerate(r)) for r in rs] for p, rs in out.items()}
     return {p: sorted(r, key=lambda x: at.get(x[0], 0)) for p, r in out.items()}   # stable: else as they came
 
 
