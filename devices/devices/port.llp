@@ -21,10 +21,20 @@ does(on, begin, X) :- X : ha_climate.        does(off, end, X) :- X : ha_climate
 does(on, begin, X) :- X : ha_media_player.   does(off, end, X) :- X : ha_media_player.
 does(set, set, X) :- X : ha_light.           does(set, set, X) :- X : ha_fan.
 does(set, set, X) :- X : ha_climate.         does(set, set, X) :- X : ha_humidifier.
-does(set, set, X) :- X : ha_cover.           does(set, set, X) :- X : ha_media_player.
-does(stop, end, X) :- X : ha_cover.
-does(open, open, X) :- X : ha_cover.         does(shut, shut, X) :- X : ha_cover.
-does(open, open, X) :- X : ha_valve.         does(shut, shut, X) :- X : ha_valve.
+does(set, set, X) :- X : ha_media_player.
+% a cover is what its kind does: a blind shut begins shading and open ends it; a damper open begins airing; a door,
+% a gate, a window and a valve are opened and shut. A door or a window is not set nor stopped (her ontology).
+does(shut, begin, X) :- X : ha_cover_awning.   does(open, end, X) :- X : ha_cover_awning.   does(stop, end, X) :- X : ha_cover_awning.   does(set, set, X) :- X : ha_cover_awning.
+does(shut, begin, X) :- X : ha_cover_blind.   does(open, end, X) :- X : ha_cover_blind.   does(stop, end, X) :- X : ha_cover_blind.   does(set, set, X) :- X : ha_cover_blind.
+does(shut, begin, X) :- X : ha_cover_curtain.   does(open, end, X) :- X : ha_cover_curtain.   does(stop, end, X) :- X : ha_cover_curtain.   does(set, set, X) :- X : ha_cover_curtain.
+does(shut, begin, X) :- X : ha_cover_shade.   does(open, end, X) :- X : ha_cover_shade.   does(stop, end, X) :- X : ha_cover_shade.   does(set, set, X) :- X : ha_cover_shade.
+does(shut, begin, X) :- X : ha_cover_shutter.   does(open, end, X) :- X : ha_cover_shutter.   does(stop, end, X) :- X : ha_cover_shutter.   does(set, set, X) :- X : ha_cover_shutter.
+does(open, begin, X) :- X : ha_cover_damper.   does(shut, end, X) :- X : ha_cover_damper.   does(set, set, X) :- X : ha_cover_damper.
+does(open, open, X) :- X : ha_cover_door.   does(shut, shut, X) :- X : ha_cover_door.
+does(open, open, X) :- X : ha_cover_garage.   does(shut, shut, X) :- X : ha_cover_garage.
+does(open, open, X) :- X : ha_cover_gate.   does(shut, shut, X) :- X : ha_cover_gate.
+does(open, open, X) :- X : ha_cover_window.   does(shut, shut, X) :- X : ha_cover_window.
+does(open, open, X) :- X : ha_valve.   does(shut, shut, X) :- X : ha_valve.
 does(play, begin, X) :- X : ha_media_player. does(pause, pause, X) :- X : ha_media_player.
 persons(set).
 persons(stop).
@@ -32,10 +42,19 @@ persons(open).
 persons(shut).
 persons(play).
 persons(pause).
-% its notions, each tied to one class of hers
-type devices_notion < notion {light device door shade player}.
+% its notions, each tied to one class of hers: the person's words for the kinds its verbs reach (its `kind` slot's)
+type devices_notion < notion {light device door shade player climate fan dehumidifier heater cooler tv speaker window valve}.
 stands_for(light, broad, lighting).
 stands_for(device, broad, function).
 stands_for(door, broad, door).
 stands_for(shade, broad, shading).
 stands_for(player, broad, play).
+stands_for(climate, broad, climate).
+stands_for(fan, broad, airing).
+stands_for(dehumidifier, broad, dehumidifying).
+stands_for(heater, broad, heating).
+stands_for(cooler, broad, cooling).
+stands_for(tv, broad, viewing).
+stands_for(speaker, broad, music).
+stands_for(window, broad, window).
+stands_for(valve, broad, closure).
