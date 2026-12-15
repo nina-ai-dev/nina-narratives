@@ -66,6 +66,7 @@ pred arose(class, sphere) : influence.                % an edge: such an occurre
 pred harm(class, sphere) : influence.                 % harm there: a person must hear of it now (agency: told as urgent)
 pred came(class, sphere) : influence.                 % such an occasion there: she has a plain word for it (agency: told as plain)
 pred alert(class, quality, level) : influence.             % a person must hear of it, whatever else is done
+pred warning(class, quality, level) : influence.           % inside a beat: an alert her rules have; said, unless said within its span (behavior/again)
 
 stage act {
   % ── why is it so? ──

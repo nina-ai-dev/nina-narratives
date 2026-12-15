@@ -1,0 +1,5 @@
+% CONTROL: the same warning while it is kept as said: not said again
+assert alerted(cooking,presence,low)
+assert warning(cooking,presence,low)
+run 40
+state

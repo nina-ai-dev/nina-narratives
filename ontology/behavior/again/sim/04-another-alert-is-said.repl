@@ -1,0 +1,5 @@
+% another alert than the one kept is said: the guard is per alert
+assert alerted(cooking,presence,low)
+assert warning(cooking,humidity,high)
+run 40
+state

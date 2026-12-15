@@ -1,0 +1,25 @@
+% ontology/behavior/again: what she says or offers once in a span, and not again before it is over (wave B, the
+% again-guards: nina-live core/loop.go's alertAgain and ideaAgain were her host's maps; nina-controller's
+% steps/waveb-guards-answers.md). Her rules have no clock: what was said leaves a kept token (devices/director/
+% keeps.yaml), and her host, which stamps when it saw it, tells again_*(..) when its span is over (again_after: the
+% span's minutes are her host's rules.spans, as shows_within's are). "Not again" needs no negation: an edge a kept
+% token stands against is taken by its guard; one nothing stands against is taken up only when the stage is quiet
+% (qui: agency's consent_default idiom).
+% needs: classes qualities activity influence remedy
+catalog onto_again 1.
+types (class quality level guard again_span).
+bwd again_after(guard, again_span).   % a guard's span (its minutes: her host's rules.spans; ten_minutes 10, two_hours 120)
+
+namespace again produce (dyn).
+pred alerted(class, quality, level) : again.        % kept: an alert said; none again before again_alert
+pred alert_said_before(class, quality, level) : again. % inside a beat: the alert was said within its span: not again
+pred again_alert(class, quality, level) : again.    % an edge: her host: the alert's span is over
+
+stage act {
+  %% I said it a little while ago that the {C} must not be left like this: not again yet.
+  alert_again [dyn] : warning(C, Q, L) * $alerted(C, Q, L) -o alert_said_before(C, Q, L).
+  %% The time I said it of the {C} is over: I say it again when it is so again.
+  alert_over [dyn] : again_alert(C, Q, L) * alerted(C, Q, L) -o ().
+}
+%% The {C} must not be left like this: a person must hear of it.
+qui alert_first [dyn] : act * warning(C, Q, L) -o act * alert(C, Q, L) * alerted(C, Q, L).
