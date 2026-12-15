@@ -12,7 +12,13 @@ catalog onto_port 1.
 type individual < class open.
 bwd is_a(individual, class).
 sub_class(X, K) :- is_a(X, K).
-interface individuals (individual) : one is_a.
+% The plugin's own name for one of its kinds, as its discovery says it of a device (a Home Assistant domain, a tuya
+% category): her host declares each device it learns by it (metis-runtime ontolink Bridge.KnownAs, Link.Device), never
+% by a guess. Its labels are its own (`type tuya_label < label {light}.`), each said per kind, as is_a is:
+% `known_as(X, light) :- X : tuya_light.` A label names one kind.
+type label open.
+bwd known_as(individual, label).
+interface individuals (individual) : one is_a may known_as.
 
 % A verb is a deed of hers; or the plugin's own, a question or a step inside a procedure, easily taken back; or it asks
 % for an earlier request again, which is then judged as itself.
