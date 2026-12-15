@@ -41,5 +41,5 @@ shows_within(heating, consumption, moment). shows_within(cooling, consumption, m
 shows_within(alarming, noise, moment).
 shows_within(lighting, light, moment). shows_within(shading, light, moment).
 shows_within(music, noise, moment). shows_within(play, noise, moment). shows_within(viewing, noise, moment).
-shows_within(cleaning, noise, moment). shows_within(washing, noise, moment).
+shows_within(cleaning, noise, moment). shows_within(washing, noise, moment). shows_within(mowing, noise, moment).
 shows_within(opening, noise, moment). shows_within(opening, temperature, half_hour).

@@ -5,7 +5,7 @@ pushes(washing, humidity, high). pushes(washing, noise, high).
 pushes(bathing, humidity, high).
 pushes(cleaning, noise, high).
 pushes(play, noise, high).
-pushes(alarming, noise, high).
+pushes(alarming, noise, high). pushes(mowing, noise, high).
 pushes(gathering, freshness, low).
 % what the home's functions do
 pushes(airing, freshness, high). pushes(heating, temperature, high). pushes(cooling, temperature, low).
@@ -22,7 +22,7 @@ pushes(heatwave, temperature, high). pushes(frost, temperature, low). pushes(sto
 pusher_first(humidity, high, cooking). pusher_next(humidity, high, cooking, washing). pusher_next(humidity, high, washing, bathing). pusher_next(humidity, high, bathing, humidifying). pusher_next(humidity, high, humidifying, rain). pusher_last(humidity, high, rain).
 pusher_first(temperature, high, cooking). pusher_next(temperature, high, cooking, heating). pusher_next(temperature, high, heating, sunshine). pusher_next(temperature, high, sunshine, heatwave). pusher_last(temperature, high, heatwave).
 pusher_first(freshness, low, cooking). pusher_next(freshness, low, cooking, gathering). pusher_last(freshness, low, gathering).
-pusher_first(noise, high, washing). pusher_next(noise, high, washing, cleaning). pusher_next(noise, high, cleaning, play). pusher_next(noise, high, play, alarming). pusher_next(noise, high, alarming, storm). pusher_last(noise, high, storm).
+pusher_first(noise, high, washing). pusher_next(noise, high, washing, cleaning). pusher_next(noise, high, cleaning, play). pusher_next(noise, high, play, alarming). pusher_next(noise, high, alarming, mowing). pusher_next(noise, high, mowing, storm). pusher_last(noise, high, storm).
 pusher_first(freshness, high, airing). pusher_last(freshness, high, airing).
 pusher_first(temperature, low, cooling). pusher_next(temperature, low, cooling, frost). pusher_last(temperature, low, frost).
 pusher_first(humidity, low, dehumidifying). pusher_last(humidity, low, dehumidifying).

@@ -4,7 +4,7 @@
 # ground rules (the attention rules range over all of them), so the other upper classes (intangible,
 # temporal_entity) are not here: what stands under them is judged as a `thing`, and no rule of hers speaks of it.
 thing agent person group service_agent place device opening window closure door lock supply food cleaner tool record
-plan appointment entry automation_definition statement occurrence activity guarding alarming function phenomenon procedure
+plan appointment entry automation_definition statement occurrence activity guarding alarming watching function phenomenon procedure mowing
 cooking washing cleaning gathering meeting meal rest sleep play music viewing bathing task airing heating
 cooling dehumidifying humidifying water_heating lighting shading timer scene mood climate weather rain sunshine frost heatwave storm
 hazard smoke leak gas_hazard overheating arrival lingering coming_back work journey leg stop departure

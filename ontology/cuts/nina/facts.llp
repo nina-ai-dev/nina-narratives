@@ -29,9 +29,11 @@ class(occurrence). sub_class(occurrence, thing). disjoint(occurrence, physical_o
 class(activity). sub_class(activity, occurrence). disjoint(activity, function). disjoint(activity, phenomenon).
 class(guarding). sub_class(guarding, activity).
 class(alarming). sub_class(alarming, activity).
+class(watching). sub_class(watching, activity).
 class(function). sub_class(function, occurrence). disjoint(function, phenomenon).
 class(phenomenon). sub_class(phenomenon, occurrence).
 class(procedure). sub_class(procedure, activity). disjoint(procedure, rest).
+class(mowing). sub_class(mowing, procedure).
 class(cooking). sub_class(cooking, procedure).
 class(washing). sub_class(washing, procedure).
 class(cleaning). sub_class(cleaning, procedure).

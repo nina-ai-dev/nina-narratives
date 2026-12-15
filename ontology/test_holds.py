@@ -11,7 +11,9 @@ NEEDS_CONSENT = {('begin', 'cooking'), ('begin', 'procedure'), ('end', 'cleaning
            # a closure (ha-alignment slice 2): opening one is lasting, so a door, a lock and a valve all ask
            ('open', 'closure'),
            # disarming an alarm lets people in (ha-alignment slice 5); arming it is mild
-           ('end', 'guarding'), ('end', 'alarming'), ('remove', 'appointment'), ('remove', 'cleaner'),
+           ('end', 'guarding'), ('end', 'alarming'),
+           # recording people asks; a mower begins and ends as any procedure, with a yes (ha-alignment slice 6)
+           ('begin', 'watching'), ('begin', 'mowing'), ('end', 'mowing'), ('remove', 'appointment'), ('remove', 'cleaner'),
            ('remove', 'entry'), ('remove', 'food'), ('remove', 'plan'), ('remove', 'record'), ('remove', 'supply'),
            ('set', 'plan'), ('set', 'appointment'),
            ('publish', 'record'), ('publish', 'entry'), ('publish', 'plan'), ('publish', 'appointment'),
@@ -52,4 +54,5 @@ def test_every_unchecked_lasting_deed_asks_for_consent():
     assert {row for row in lasting if row[0] == 'owner'} <= weighed
     assert {(d, k) for r, d, k in weighed if r != 'owner'} == {
         ('begin', 'washing'), ('begin', 'cleaning'),
+        ('begin', 'mowing'),   # a procedure as cleaning is: weighed the same (ha-alignment slice 6)
     }

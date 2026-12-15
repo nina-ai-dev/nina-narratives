@@ -383,4 +383,34 @@ def test_disarming_and_silencing_wait_for_a_yes(tmp_path):
 =======
     above = {tuple(r) for r in got['above']}
     assert ('guarding', 'function') not in above and ('alarming', 'function') not in above and ('end', 'function') in mild
+<<<<<<< HEAD
 >>>>>>> 65e22cb (alarming is an activity, as guarding: she never ends a sounding siren herself (claudia's review of slice 5))
+=======
+
+
+def test_recording_waits_for_a_yes_and_a_mower_pauses_as_a_vacuum(tmp_path):
+    """Slice 6 of the HA alignment: HA's camera is watching, an activity: recording (begin) is lasting, stopping it
+    mild. HA's lawn mower is mowing, a procedure: it pauses and resumes at a word and waits for a yes to begin, the
+    rows of procedure on two unrelated kinds (a vacuum's cleaning and a mower's mowing). CONTROL: recording is not
+    mild."""
+    import check
+    port = ('catalog t_port 1.\ninclude "ontology/port/ha.llp".\n'
+            'type t_verb < offered {record unrecord mow mow_pause mow_resume vac vac_pause}.\n'
+            'does(record, begin, X) :- X : ha_camera.\ndoes(unrecord, end, X) :- X : ha_camera.\n'
+            'does(mow, begin, X) :- X : ha_lawn_mower.\ndoes(mow_pause, pause, X) :- X : ha_lawn_mower.\n'
+            'does(mow_resume, resume, X) :- X : ha_lawn_mower.\n'
+            'does(vac, begin, X) :- X : ha_vacuum.\ndoes(vac_pause, pause, X) :- X : ha_vacuum.\n')
+    (tmp_path / 't').mkdir()
+    (tmp_path / 't' / 'port.llp').write_text(port)
+    does = {r[0]: (r[1], r[2]) for r in ports.rows(ports.compiled(tmp_path / 't'))['does']}
+    assert does['record'] == ('begin', 'watching') and does['mow'] == ('begin', 'mowing'), does
+    root = str(tmp_path / 'onto')
+    shutil.copytree(HERE, root, ignore=shutil.ignore_patterns('testdata', '__pycache__', 'trial', 'scenarios'))
+    bwd, _ = check.schema(root)
+    got, _ = check.extents(root, check.ORDER, ['lastingly', 'milding'], bwd)
+    lasting, mild = {tuple(r) for r in got['lastingly']}, {tuple(r) for r in got['milding']}
+    for verb in ('record', 'mow', 'vac'):
+        assert does[verb] in lasting and does[verb] not in mild, (verb, does[verb])
+    for verb in ('unrecord', 'mow_pause', 'mow_resume', 'vac_pause'):
+        assert does[verb] in mild and does[verb] not in lasting, (verb, does[verb])
+>>>>>>> 39d1516 (ontology: watching (a camera that records) and mowing (a robot mower) (ha-alignment slice 6); HA's camera and lawn mower leaves)

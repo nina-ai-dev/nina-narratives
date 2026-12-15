@@ -54,6 +54,8 @@ lasting(begin, procedure). lasting(end, procedure).
 mild(begin, guarding). lasting(end, guarding).
 % a siren: sounding it is mild, stopping it is a person's word
 mild(begin, alarming). lasting(end, alarming).
+% a camera: recording people waits for a yes; stopping it is mild (ha-alignment slice 6)
+lasting(begin, watching). mild(end, watching).
 mild(add, supply). mild(add, record). lasting(remove, supply). lasting(remove, record).
 mild(open, opening). mild(shut, opening).
 % opening a closure (a door, a lock, a valve) is never mild; shutting one is
