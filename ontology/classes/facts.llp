@@ -5,10 +5,10 @@ catalog onto_classes_facts 2.
 type class { thing agent person group service_agent place device opening window closure door lock supply food cleaner
   tool record plan appointment entry automation_definition statement occurrence activity function phenomenon procedure
   cooking washing cleaning gathering meeting meal rest sleep play music viewing bathing task airing heating cooling
-  dehumidifying humidifying lighting shading timer scene mood climate weather rain sunshine frost heatwave storm
-  hazard smoke leak gas_hazard overheating arrival lingering coming_back work journey leg stop departure disruption
-  ticket order parcel delivery recipe calendar document document_collection feed physical_object information unnamed_a
-  unnamed_b unnamed_c}.
+  dehumidifying humidifying water_heating lighting shading timer scene mood climate weather rain sunshine frost
+  heatwave storm hazard smoke leak gas_hazard overheating arrival lingering coming_back work journey leg stop
+  departure disruption ticket order parcel delivery recipe calendar document document_collection feed physical_object
+  information unnamed_a unnamed_b unnamed_c}.
 % classes only a plugin's port brings: an image whose composition says given: {ported: [ports]} keeps
 % those a port reaches, and drops the rest with every row naming them (metis-lang spec 21 §11)
 type ported < class { standing_open}.
@@ -58,6 +58,7 @@ sub_class(heating, function).
 sub_class(cooling, function).
 sub_class(dehumidifying, function).
 sub_class(humidifying, function).
+sub_class(water_heating, function).
 sub_class(lighting, function).
 sub_class(shading, function).
 sub_class(timer, function).

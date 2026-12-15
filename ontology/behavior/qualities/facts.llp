@@ -1,5 +1,5 @@
 catalog onto_qualities_facts 1.
-type quality {temperature humidity light noise freshness presence}.
+type quality {temperature humidity light noise freshness presence consumption}.
 type level {low fair high}.
 type sphere {here beside outside}.      % the place in question; next to it indoors; outdoors
 opposite(low, high).
@@ -8,6 +8,9 @@ opposite(low, high).
 % humidity stays known.
 left_to_domain(humidity).
 amiss(temperature, high). amiss(temperature, low). amiss(freshness, low).
+% what the home draws (electricity, gas, water as one; HA's power, energy and meter sensors): too much is amiss,
+% too little never is. It is here only: carried in from nowhere (ha-alignment slice 4)
+amiss(consumption, high).
 trouble(low). trouble(high).
 carries(temperature, outside, here). carries(humidity, outside, here). carries(light, outside, here).
 carries(noise, outside, here). carries(noise, beside, here).
