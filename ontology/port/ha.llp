@@ -26,7 +26,9 @@ type ha_light < ha_entity open.               is_a(X, lighting) :- X : ha_light.
 type ha_fan < ha_entity open.                 is_a(X, airing) :- X : ha_fan.
 type ha_vacuum < ha_entity open.              is_a(X, cleaning) :- X : ha_vacuum.
 
-% climate: one kind per hvac_mode (a unit's class is its mode's)
+% climate: one kind per what a unit can do, by hvac_modes (the modes it supports, fixed), never by hvac_mode (a state
+% that changes, or off): heat alone is heating, cool alone cooling, dry alone dehumidifying, fan_only alone airing;
+% heat and cool together, or heat_cool or auto, is climate (claudia's review of slice 1)
 type ha_climate < ha_entity open.
 type ha_climate_heat < ha_climate open.       is_a(X, heating) :- X : ha_climate_heat.
 type ha_climate_cool < ha_climate open.       is_a(X, cooling) :- X : ha_climate_cool.
