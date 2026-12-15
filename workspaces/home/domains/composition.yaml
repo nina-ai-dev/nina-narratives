@@ -6,3 +6,4 @@ direct: home_director
 planner: attention
 response: 2
 world: {out: [], in: []}
+given: {ported: [ports]}   # metis-lang spec 21 §11: a class under ported is kept only if some member's port reaches it
