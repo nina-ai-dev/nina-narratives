@@ -314,9 +314,9 @@ qui relative_unread [dyn] : act * toward(Q, B) * lacks(B, M) -o act * felt(Q, M)
 % (only a deed a wish waits on: an idea of hers for nobody's wish stays her agency's proposal, as before. A mild one
 % is done: nothing stops at "I would". A lasting one is hers only by a yes: her agency turns it into a suggestion at
 % quiescence, consent_default, and way_carry leaves it.)
-%% I {D} the {K}.
+%% I will {D} the {K}.
 qui way_carry [dyn] : act * propose(D, K) * milding(D, K) * untaken(Q, D, K) * way_of(D, K, Q) -o act * doing(D, K).
-%% I {D} the {K}.
+%% I will {D} the {K}.
 qui way_carry_passed [dyn] : act * passed(D, K) * milding(D, K) * untaken(Q, D, K) * way_of(D, K, Q) -o act * doing(D, K).
 %% Shall I {D} the {K}?
 qui way_ask [dyn] : act * suggest(D, K) * untaken(Q, D, K) * way_of(D, K, Q) -o act * asks(D, K) * asked_for(Q, D, K).

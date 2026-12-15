@@ -12,7 +12,7 @@ namespace pursuit_answer produce (dyn).
 pred declined(deed, class) : pursuit_answer.         % an edge: a person's no (the choice port's reading)
 
 stage act {
-  %% You said yes: I {D} the {K}.
+  %% You said yes: I will {D} the {K}.
   way_agreed [dyn] : asks(D, K) * chosen(D, K, Q, L) * way_for(D, K, Q, L) -o doing(D, K).
   %% You said no: I leave the {K}.
   way_declined [dyn] : asks(D, K) * declined(D, K) * applying(D, K) -o refusal(D, K).

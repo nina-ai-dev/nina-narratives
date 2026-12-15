@@ -280,6 +280,36 @@ def chain_faults(members, first, nxt, last):
     return faults
 
 
+# a done form of a deed: her sentence for doing(D, K) is an intention her host may still not carry (it is said as done
+# only from the member's carry, loopSayDone: rules-run-on step 4, A1, "I turned on the dehumidifier" when it was not)
+DONE = re.compile(r"\b(began|begun|ended|paused|stopped|started|turned|switched|opened|closed|shut|lowered|raised|"
+                  r"did|done|has|have|had|\w+ed)\b", re.I)
+INTENT = re.compile(r"\b(will|am to|shall|going to)\b", re.I)
+
+
+def doing_sentences(root):
+    """The %% sentence of every rule that concludes doing(...): it says an intention, never a done form → faults."""
+    faults = []
+    for f in sorted(glob.glob(os.path.join(root, "**", "*.llp"), recursive=True)):
+        said, text = None, ""
+        for line in open(f):
+            st = line.strip()
+            if st.startswith("%%"):
+                said, text = st[2:].strip(), ""
+                continue
+            if not st or st.startswith("%"):
+                continue
+            text += " " + re.sub(r"%.*", "", st)
+            if not text.rstrip().endswith("."):
+                continue
+            if "-o" in text and re.search(r"\bdoing\(", text.split("-o", 1)[1]):
+                name = text.split("[", 1)[0].split()[-1] if "[" in text else text.split(":", 1)[0].split()[-1]
+                if said is None or not INTENT.search(said) or DONE.search(said.replace("{D}", "").replace("{K}", "")):
+                    faults.append(f"{os.path.relpath(f, root)} {name}: {said!r}")
+            said, text = None, ""
+    return faults
+
+
 def main():
     if sys.argv[1:2] == ["alignment"]:
         return 0 if check_alignment(SRC) else 1
@@ -343,6 +373,10 @@ def main():
         faults = chain_faults(members, first, nxt, last)
         bad |= bool(faults)
         print(f"  the walk's order {name}: {len(members)} members, " + ("a chain" if not faults else "FAULTS: " + "; ".join(faults)))
+    # what she says of a deed her rules conclude she does is what she means to do (A1, step 4)
+    faults = doing_sentences(root)
+    bad |= bool(faults)
+    print("  a doing said as an intention, never as done: " + ("yes" if not faults else "NO: " + "; ".join(faults)))
     leaf = [k for k in types["class"] if not any(a != k and b == k for a, b in got["above"])]
     un = sorted((d, k) for d, k in got["applying"] if k in leaf and (d, k) not in got["milding"] | got["lastingly"])
     print(f"  classes {len(types['class'])} ({len(leaf)} with nothing under them), deeds {len(types['deed'])}, qualities {len(types['quality'])}")
