@@ -1,0 +1,10 @@
+% the unified window (waveb-guards-answers.md 1): offered, and the person asked for it themselves; advised again within
+% its span it is not offered again, whatever came of the offer (before, her host offered it again once it was not open)
+assert offer_made(remove,entry)
+run 40
+assert asked(remove,entry)
+assert asker(owner)
+run 40
+assert idea(remove,entry)
+run 40
+state

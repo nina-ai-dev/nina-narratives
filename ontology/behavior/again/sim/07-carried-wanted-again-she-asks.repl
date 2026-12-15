@@ -1,0 +1,5 @@
+% she did it herself a little while ago, and it is wanted again: something undid it, so she asks (suggest), not does
+assert idea_carried(begin,airing)
+assert idea(begin,airing)
+run 40
+state
