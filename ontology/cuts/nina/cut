@@ -3,7 +3,7 @@
 # that says, of every other class, which of these it is. Every class more costs her image about two in a hundred
 # ground rules (the attention rules range over all of them), so the other upper classes (intangible,
 # temporal_entity) are not here: what stands under them is judged as a `thing`, and no rule of hers speaks of it.
-thing agent person group service_agent place device opening window door lock supply food cleaner tool record
+thing agent person group service_agent place device opening window closure door lock supply food cleaner tool record
 plan appointment entry automation_definition statement occurrence activity function phenomenon procedure
 cooking washing cleaning gathering meeting meal rest sleep play music viewing bathing task airing heating
 cooling dehumidifying lighting shading timer scene mood climate weather rain sunshine frost heatwave storm

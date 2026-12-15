@@ -2,8 +2,8 @@
 % never the same thing. DERIVED by ontology/tools/cut.py from ontology3 (the list cuts/nina/cut, the
 % vocabulary's statements): do not edit. A class, and why it is so, is kept in ontology3's modules.
 catalog onto_classes_facts 2.
-type class { thing agent person group service_agent place device opening window door lock supply food cleaner tool
-  record plan appointment entry automation_definition statement occurrence activity function phenomenon procedure
+type class { thing agent person group service_agent place device opening window closure door lock supply food cleaner
+  tool record plan appointment entry automation_definition statement occurrence activity function phenomenon procedure
   cooking washing cleaning gathering meeting meal rest sleep play music viewing bathing task airing heating cooling
   dehumidifying lighting shading timer scene mood climate weather rain sunshine frost heatwave storm hazard smoke leak
   gas_hazard overheating arrival lingering coming_back work journey leg stop departure disruption ticket order parcel
@@ -17,8 +17,9 @@ sub_class(place, thing).
 sub_class(device, physical_object). disjoint(device, parcel). disjoint(device, supply).
 sub_class(opening, physical_object). disjoint(opening, parcel).
 sub_class(window, opening).
-sub_class(door, physical_object). disjoint(door, lock). disjoint(door, opening). disjoint(door, parcel).
-sub_class(lock, physical_object). disjoint(lock, opening). disjoint(lock, parcel).
+sub_class(closure, physical_object). disjoint(closure, opening).
+sub_class(door, closure). disjoint(door, lock). disjoint(door, parcel).
+sub_class(lock, closure). disjoint(lock, parcel).
 sub_class(supply, physical_object).
 sub_class(food, supply).
 sub_class(cleaner, supply).

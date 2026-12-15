@@ -11,8 +11,9 @@ class(place). sub_class(place, thing).
 class(device). sub_class(device, physical_object). disjoint(device, parcel). disjoint(device, supply).
 class(opening). sub_class(opening, physical_object). disjoint(opening, parcel).
 class(window). sub_class(window, opening).
-class(door). sub_class(door, physical_object). disjoint(door, lock). disjoint(door, opening). disjoint(door, parcel).
-class(lock). sub_class(lock, physical_object). disjoint(lock, opening). disjoint(lock, parcel).
+class(closure). sub_class(closure, physical_object). disjoint(closure, opening).
+class(door). sub_class(door, closure). disjoint(door, lock). disjoint(door, parcel).
+class(lock). sub_class(lock, closure). disjoint(lock, parcel).
 class(supply). sub_class(supply, physical_object).
 class(food). sub_class(food, supply).
 class(cleaner). sub_class(cleaner, supply).

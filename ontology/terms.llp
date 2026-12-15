@@ -116,8 +116,8 @@ type class {about_page absolute_activity absolute_humidity absolute_humidity_obs
   chilled_water_thermal_energy_storage_tank chilled_water_thermal_expansion_tank chilled_water_valve chiller
   chiller_plant choice choose_action chromaticity church cinema circuit_breaker circulation circulator_pump citation
   citizen city city_hall civic_structure claim claim_review classroom cleaner cleaning cleaning_room client climate
-  climate_control_room clinic clip cloak_room close_limit_point closest_approach_radius clothing_store cloud_location
-  cloudage co co2 co2_alarm_point co2_alarm_sensitivity_parameter_point co2_concentration
+  climate_control_room clinic clip cloak_room close_limit_point closest_approach_radius closure clothing_store
+  cloud_location cloudage co co2 co2_alarm_point co2_alarm_sensitivity_parameter_point co2_concentration
   co2_differential_sensor_point co2_equivalent co2_level_sensor_point co2_sensor_point co2_setpoint co_concentration
   co_differential_sensor_point co_level_sensor_point co_sensor_point coat_rack code code_of_conduct
   coefficient_of_heat_transfer coefficient_of_performance coercivity coffee_table coherence_length coil cold_deck

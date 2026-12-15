@@ -6,7 +6,7 @@ class(architectural_asset). sub_class(architectural_asset, asset).
 class(barrier_asset). sub_class(barrier_asset, architectural_asset).
 class(access_panel). sub_class(access_panel, barrier_asset).
 % a door and a lock are not openings like a window: what they let in is people (the user, 2026-12-01)
-class(door). disjoint(door, lock). disjoint(door, opening). sub_class(door, barrier_asset).
+class(door). disjoint(door, lock). disjoint(door, opening). sub_class(door, barrier_asset). sub_class(door, closure).
 class(partition). sub_class(partition, barrier_asset).
 class(window). sub_class(window, barrier_asset). sub_class(window, opening).
 class(architecture_area). sub_class(architecture_area, information).
@@ -291,7 +291,9 @@ class(point_of_interest). sub_class(point_of_interest, information).
 class(zone_interface). disjoint(zone_interface, building_element). disjoint(zone_interface, place).
   sub_class(zone_interface, intangible).
 class(opening). sub_class(opening, physical_object).
-class(lock). disjoint(lock, opening). sub_class(lock, physical_object).
+class(lock). disjoint(lock, opening). sub_class(lock, closure).
+% what keeps a thing or a person out or in, and is opened to let it through: a door, a lock, a valve (HA's valves are is_a closure). Opening one is lasting, shutting it mild (behavior/activity). Not an opening: a window lets in air and light, mild both ways
+class(closure). disjoint(closure, opening). sub_class(closure, physical_object).
 
 % ── properties ──
 property(accommodation_category). domain_includes(accommodation_category, accommodation).

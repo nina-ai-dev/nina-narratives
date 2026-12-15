@@ -14,6 +14,7 @@ class:
   device: {iri: "https://saref.etsi.org/core/Device", match: close, also: [{iri: "https://brickschema.org/schema/Brick#Equipment", match: close}]}
   opening: {nina_only: "An opening the home can act on without the access semantics of a door or lock."}
   window: {iri: "http://www.wikidata.org/entity/Q35473", match: close}
+  closure: {nina_only: "What keeps a thing or a person out or in and is opened to let it through: a door, a lock, a valve. Its access semantics (opening is lasting, shutting mild) are hers; no standard class groups a door with a valve."}
   door: {iri: "http://www.wikidata.org/entity/Q36794", match: close}
   lock: {iri: "https://saref.etsi.org/core/Device", match: broad}
   supply: {iri: "https://saref.etsi.org/core/Commodity", match: broad}
