@@ -144,7 +144,10 @@ def extents(root, domains, names, bwd):
         for n in names) + "}\n"
     p = write(root, "audit_case.llp", program(root, domains, extra))
     wire = sh(METISC, "--wire", p)
+    # a program the compiler grounds no wire for is an error, never relations that hold nothing (an open type with no
+    # members is refused by --wire, and --diagnostics does not list it: every flaw then read as absent)
     err = [l for l in sh(METISC, "--diagnostics", p).splitlines() if l.startswith("error")]
+    err += [l for l in wire.splitlines() if l.startswith("error") and l not in err]
     os.remove(p)
     got = {n: set() for n in names}
     for n, args in re.findall(r"o got_(\w+)\(([^)]*)\) 1", wire):
@@ -342,12 +345,14 @@ def main():
     names = [n for n in bwd if n.startswith("flaw_")]
     bad |= bool(found) or bool(err)
     print(f"  {len(names)} kinds of flaw; found in the knowledge as it stands: {sum(map(len, found.values()))}" + "".join(f"\n    {n}: {v}" for n, v in found.items()))
+    if err:
+        print("  the audit does not compile, so no flaw can be read: " + err[0][:160])
     print("  one bad row for each, to see that it is caught:")
     for flaw, d, row in BAD:
-        got, _ = flaws(with_row(tmp, "bad-" + flaw, d, row), bwd)
+        got, e = flaws(with_row(tmp, "bad-" + flaw, d, row), bwd)
         hit = got.get(flaw)
         bad |= not hit
-        print(f"    {'caught' if hit else 'MISSED'}  {row:42} {flaw}{hit[0] if hit else ''}")
+        print(f"    {'caught' if hit else 'UNREAD' if e else 'MISSED'}  {row:42} {flaw}{hit[0] if hit else ''}")
     print("  flaws with no bad row tried:", sorted(set(names) - {f for f, _, _ in BAD}) or "none")
 
     print("\n== 3. what is left open")
