@@ -1,0 +1,8 @@
+% rest here, music next door, and a why of the noise being high: the clash and the why's walk each end in walked,
+% which is held once (walked_once), as a looking is
+assert joined(rest,music,beside)
+assert at(music,beside)
+assert why(noise,high)
+assert looking(noise,high)
+run 60
+state

@@ -89,6 +89,8 @@ stage act {
   % one under it told both here and elsewhere is the cause here.
   %% (one look for the {Q} being {L})
   looking_once [dyn] : looking(Q, L) * looking(Q, L) -o looking(Q, L).
+  %% (one walk's end for the {Q} being {L})
+  walked_once [dyn] : walked(Q, L) * walked(Q, L) -o walked(Q, L).
   %% (the walk steps on: the {J})
   cause_step [dyn] : seeking_cause(Q, L, J) * pusher_next(Q, L, J, N) -o cause_at(Q, L, J) * seeking_cause(Q, L, N).
   %% (the walk's last: the {J})
