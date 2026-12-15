@@ -1,0 +1,9 @@
+% CONTROL: "It's warm in here; I'd like it cooler": the warmth is amiss to them; her rules take the wish up, and the
+% question why it is warm goes on (no moot)
+assert pursuing(question,temperature,high)
+assert budget(question,temperature,high,six)
+assert patience(question,temperature,high,two)
+assert level_is(temperature,here,high)
+assert toward(temperature,less)
+run 40
+state

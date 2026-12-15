@@ -1,0 +1,9 @@
+% the same on another type: "It's dry in here; I'd like it drier still" (humidity low, less): the question why it is
+% dry ends, moot
+assert pursuing(question,humidity,low)
+assert budget(question,humidity,low,six)
+assert patience(question,humidity,low,two)
+assert level_is(humidity,here,low)
+assert toward(humidity,less)
+run 40
+state

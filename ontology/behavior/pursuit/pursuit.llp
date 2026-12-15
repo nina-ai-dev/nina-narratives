@@ -139,6 +139,10 @@ stage act {
   relative_read [dyn] : toward(Q, B) * lacks(B, M) * $level_is(Q, here, M) -o pursue(wish, Q, fair).
   %% The {Q} reads {L} here already: that way is beyond where I bring it.
   relative_beyond [dyn] : toward(Q, B) * past(B, L) * $level_is(Q, here, L) -o beyond(Q, L).
+  % a level the person wants past is not amiss to them: a question why it is so ends, and nothing is said of it
+  % (flip blocker 15: "It's warm in here; I'd like it even warmer" asked why it was warm, and gave the question up)
+  %% You want the {Q} past {L}: why it is so is no question.
+  beyond_unasked [dyn] : $beyond(Q, L) * pursuing(question, Q, L) -o given_up(question, Q, L, moot) * pursuit_over(question, Q, L).
   %% That is enough: the {Q} is right for you as it is now.
   enough [dyn] : toward(Q, enough) * pursuing(wish, Q, L) -o satisfied(wish, Q, L) * felt(Q, fair) * pursuit_over(wish, Q, L).
   % ── open words: what her model supposes of an occurrence explains as a rule's knowledge does, and is graded ──

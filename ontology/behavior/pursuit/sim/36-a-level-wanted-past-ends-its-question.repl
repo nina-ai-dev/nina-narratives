@@ -1,0 +1,9 @@
+% "It's warm in here; I'd like it even warmer": the statement asked why it is warm; wanting it warmer still says the
+% warmth is not amiss to them (beyond), and the question ends, moot, with nothing said of it (flip blocker 15)
+assert pursuing(question,temperature,high)
+assert budget(question,temperature,high,six)
+assert patience(question,temperature,high,two)
+assert level_is(temperature,here,high)
+assert toward(temperature,more)
+run 40
+state
