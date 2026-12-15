@@ -7,7 +7,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 METISC = os.environ.get('METISC') or str(HERE / '../../perotheia-packages/metis-lang/src/metisc')
 NEEDS_CONSENT = {('begin', 'cooking'), ('begin', 'procedure'), ('end', 'cleaning'), ('end', 'cooking'), ('end', 'procedure'),
-           ('end', 'washing'), ('open', 'door'), ('open', 'lock'), ('remove', 'appointment'), ('remove', 'cleaner'),
+           ('end', 'washing'), ('open', 'door'), ('open', 'lock'),
+           # a closure (ha-alignment slice 2): opening one is lasting, so a door, a lock and a valve all ask
+           ('open', 'closure'), ('remove', 'appointment'), ('remove', 'cleaner'),
            ('remove', 'entry'), ('remove', 'food'), ('remove', 'plan'), ('remove', 'record'), ('remove', 'supply'),
            ('set', 'plan'), ('set', 'appointment'),
            ('publish', 'record'), ('publish', 'entry'), ('publish', 'plan'), ('publish', 'appointment'),
