@@ -1,0 +1,6 @@
+% loud here, the mower going outside: noise carries in, the mowing is named (ha-alignment slice 6)
+assert why(noise,high)
+assert looking(noise,high)
+assert at(mowing,outside)
+run 40
+state

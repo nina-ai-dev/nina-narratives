@@ -1,0 +1,7 @@
+at(mowing,outside) 1
+cause(noise,high,mowing,outside) 1
+walked(noise,high) 1
+want(ease,noise,high,mowing,outside) 1
+want(oppose,noise,high,mowing,outside) 1
+want(shut_out,noise,high,mowing,outside) 1
+why(noise,high) 1

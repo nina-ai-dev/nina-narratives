@@ -4,6 +4,9 @@ catalog o3_home_facts 1.
 % ── classes, each under its parent ──
 class(washing). sub_class(washing, procedure).
 class(cleaning). sub_class(cleaning, procedure).
+% the lawn mown: a robot mower, a procedure as a vacuum's cleaning is (paused and resumed at a word, begun and ended
+% with a yes). Loud, outside (ha-alignment slice 6)
+class(mowing). sub_class(mowing, procedure).
 class(bathing). sub_class(bathing, activity).
 class(airing). sub_class(airing, function).
 class(heating). sub_class(heating, function).

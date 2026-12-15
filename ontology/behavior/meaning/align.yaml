@@ -53,6 +53,8 @@ class:
   humidifying: {iri: "https://saref.etsi.org/core/Function", match: broad}
   water_heating: {iri: "https://saref.etsi.org/core/Function", match: broad}
   alarming: {nina_only: "An alarm sounding, a siren: an activity of hers whose end is a person's word, not a device function she may stop."}
+  watching: {nina_only: "The home watched and recorded by a camera: an activity of hers whose begin asks (recording people), not a device function."}
+  mowing: {nina_only: "The lawn mown by a robot mower: a procedure of hers as cleaning is (paused and resumed at a word, begun and ended with a yes)."}
   guarding: {nina_only: "The home kept under watch, an alarm armed: an activity of hers (disarming lets people in), not a device function."}
   lighting: {iri: "https://saref.etsi.org/core/Function", match: broad, also: [{iri: "https://brickschema.org/schema/Brick#Lighting_Equipment", match: related}]}
   shading: {iri: "https://saref.etsi.org/core/Function", match: broad}

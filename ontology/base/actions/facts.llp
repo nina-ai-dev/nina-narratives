@@ -47,6 +47,9 @@ class(guarding). sub_class(guarding, activity).
 % an alarm sounding: a siren. An activity, as guarding: she never ends it herself (a wish for quiet does not stop
 % an alarm), a person's word does (ha-alignment slice 5, claudia's review)
 class(alarming). sub_class(alarming, activity).
+% the home watched and recorded: a camera that records. Recording people waits for a yes, stopping it does not
+% (ha-alignment slice 6)
+class(watching). sub_class(watching, activity).
 class(action). disjoint(action, entity). sub_class(action, object). sub_class(action, occurrence).
 class(accept_action). sub_class(accept_action, action). sub_class(accept_action, allocate_action).
 class(tentative_accept_action). sub_class(tentative_accept_action, accept_action).

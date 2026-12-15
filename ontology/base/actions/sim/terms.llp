@@ -51,7 +51,7 @@ type class {absolute_humidity absolute_humidity_observation acceleration acceler
   usage use_action user_blocks user_checkins user_comments user_downloads user_interaction user_likes user_page_visits
   user_plays user_plus_ones user_tweets velocity velocity_observation view_action viewing visual_arts_event voltage
   voltage_observation volume volume_flow_rate volume_flow_rate_observation volume_observation vote_action want_action
-  watch_action watermark_action wear_action weather win_action work write_action}.
+  watch_action watching watermark_action wear_action weather win_action work write_action}.
 type property {access_code action_accessibility_requirement action_option action_process action_status any_of aq
   at_time attendee attendees attributed_to available_from available_through away_team beneficiary_bank borrower
   broadcast_of_event candidate changed_by comment_text comment_time competitor component course_mode course_schedule
