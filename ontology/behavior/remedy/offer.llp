@@ -15,7 +15,7 @@ bwd offer_case(quality, level).
 bwd offerable(deed, class, quality, level).
 offer_case(Q, L) :- remedy_cause(T, Q, L, C, S).
 offerable(begin, K, Q, L) :- offer_case(Q, L), against(K, Q, L), applying(begin, K).
-offerable(begin, K, Q, L) :- remedy_cause(named, Q, L, C, here), draws(K, S), carries(Q, S, here), applying(begin, K).
+offerable(begin, K, Q, L) :- remedy_cause(named, Q, L, C, here), draws(K, S), airborne(Q), carries(Q, S, here), applying(begin, K).
 offerable(E, C, Q, L) :- remedy_cause(named, Q, L, C, S), easing(E, C, Q), applying(E, C).
 offerable(E, K, Q, L) :- offer_case(Q, L), shields(E, K, Q, S), applying(E, K).
 
@@ -26,7 +26,7 @@ other_source(named, beside). other_source(named, outside).
 other_source(transport, beside). other_source(transport, outside).
 bwd local_offer(deed, class, quality, level, class).
 local_offer(begin, K, Q, L, C) :- remedy_cause(named, Q, L, C, here), against(K, Q, L), applying(begin, K).
-local_offer(begin, K, Q, L, C) :- remedy_cause(named, Q, L, C, here), draws(K, S), carries(Q, S, here), applying(begin, K).
+local_offer(begin, K, Q, L, C) :- remedy_cause(named, Q, L, C, here), draws(K, S), airborne(Q), carries(Q, S, here), applying(begin, K).
 local_offer(E, C, Q, L, C) :- remedy_cause(named, Q, L, C, here), easing(E, C, Q), applying(E, C).
 local_offer(E, K, Q, L, C) :- remedy_cause(named, Q, L, C, here), shields(E, K, Q, here), applying(E, K).
 

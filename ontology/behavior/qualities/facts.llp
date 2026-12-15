@@ -11,3 +11,4 @@ amiss(temperature, high). amiss(temperature, low). amiss(freshness, low).
 trouble(low). trouble(high).
 carries(temperature, outside, here). carries(humidity, outside, here). carries(light, outside, here).
 carries(noise, outside, here). carries(noise, beside, here).
+airborne(temperature). airborne(humidity). airborne(freshness).   % air drawn in brings these, never light or noise (R11)

@@ -1,0 +1,6 @@
+% dim here, fair outside, airing among the options: airing is not begun (silent): light does not come in with the air (R11)
+assert level_is(light,here,low)
+assert level_is(light,outside,fair)
+assert option(begin,airing)
+run 20
+state

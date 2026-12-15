@@ -47,7 +47,7 @@ remedy_cause(named, Q, L, C, S) :- pushing(C, Q, L), carries(Q, S, here).
 remedy_cause(transport, Q, L, occurrence, S) :- carries(Q, S, here), opp(L, M).
 remedy_cause(transport, Q, fair, occurrence, S) :- carries(Q, S, here).
 remedy_opportunity(oppose, T, Q, L, C, S) :- remedy_cause(T, Q, L, C, S), against(K, Q, L), applying(begin, K).
-remedy_opportunity(draw, named, Q, L, C, here) :- remedy_cause(named, Q, L, C, here), draws(K, S), carries(Q, S, here), applying(begin, K).
+remedy_opportunity(draw, named, Q, L, C, here) :- remedy_cause(named, Q, L, C, here), draws(K, S), airborne(Q), carries(Q, S, here), applying(begin, K).
 remedy_opportunity(ease, named, Q, L, C, S) :- remedy_cause(named, Q, L, C, S), easing(E, C, Q), applying(E, C).
 remedy_opportunity(shut_out, T, Q, L, C, S) :- remedy_cause(T, Q, L, C, S), shields(E, K, Q, S), applying(E, K).
 
@@ -137,11 +137,11 @@ stage remedies {
     * remedy_cause(named, Q, L, C, here) * drawer_first(K) -o remedy_drawing(K).
   %% A {K} draws from {S}, where {Q} is better.
   by_drawing [dyn] : remedy_drawing(K) * $remedy_work(draw, named, Q, L, C, here) * $remedy_active(named, Q, L, C, here)
-    * remedy_opportunity(draw, named, Q, L, C, here) * draws(K, S) * carries(Q, S, here)
+    * remedy_opportunity(draw, named, Q, L, C, here) * draws(K, S) * airborne(Q) * carries(Q, S, here)
     * $level_is(Q, S, M) * L <> M * applying(begin, K) * drawer_next(K, N) -o remedy_option(begin, K) * remedy_drawing(N).
   %% A {K} draws from {S}, where {Q} is better.
   by_drawing_last [dyn] : remedy_drawing(K) * $remedy_work(draw, named, Q, L, C, here) * $remedy_active(named, Q, L, C, here)
-    * remedy_opportunity(draw, named, Q, L, C, here) * draws(K, S) * carries(Q, S, here)
+    * remedy_opportunity(draw, named, Q, L, C, here) * draws(K, S) * airborne(Q) * carries(Q, S, here)
     * $level_is(Q, S, M) * L <> M * applying(begin, K) * drawer_last(K) -o remedy_option(begin, K) * remedy_scanned.
   %% {E} a {K} to keep out what comes from {S}.
   by_shutting [dyn] : remedy_work(shut_out, T, Q, L, C, S) * $remedy_active(T, Q, L, C, S)

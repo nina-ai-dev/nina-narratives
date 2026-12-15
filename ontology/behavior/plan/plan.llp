@@ -43,7 +43,7 @@ stage act {
     -o level_is(Q, here, fair) * at(K, here) * did(begin, K).
   %% Begin a {K}: it brings {Q} in from {S}, where it is {M}, better than {L} here.
   % better: L has an opposite X (it is high or low) and M is neither L nor X (it is fair)
-  draw [dyn] : option(begin, K) * applying(begin, K) * draws(K, S) * carries(Q, S, here) * $level_is(Q, S, M)
+  draw [dyn] : option(begin, K) * applying(begin, K) * draws(K, S) * airborne(Q) * carries(Q, S, here) * $level_is(Q, S, M)
     * level_is(Q, here, L) * opp(L, X) * L <> M * X <> M -o level_is(Q, here, M) * at(K, here) * did(begin, K).
   %% Lower the {K}: lowering it eases {Q}, which it pushes {L}; it goes on.
   lower [dyn] : option(lower, K) * applying(lower, K) * easing(lower, K, Q) * $at(K, here) * pushing(K, Q, L)

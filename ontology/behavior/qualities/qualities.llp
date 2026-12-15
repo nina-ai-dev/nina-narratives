@@ -11,6 +11,7 @@ bwd opp(level, level).
 bwd amiss(quality, level).                % a level that wants an explanation whoever is there
 bwd trouble(level).                       % a level that is not fair: a person's question of it is a question
 bwd carries(quality, sphere, sphere).     % the quality travels from the first sphere into the second
+bwd airborne(quality).                    % the quality travels with the air: drawing air in brings it (R11: not light, not noise)
 bwd left_to_domain(quality).              % a domain of the home decides about it and advises: she raises no question,
                                           % and nothing of hers may mind it (the two flaws below and in influence)
 bwd flaw_left(quality, level).            % left to a domain, and yet a question of hers

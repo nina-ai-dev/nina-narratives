@@ -1,0 +1,3 @@
+level_is(noise,here,high) 1
+level_is(noise,outside,fair) 1
+option(begin,airing) 1

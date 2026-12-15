@@ -39,7 +39,7 @@ bwd way_for(deed, class, quality, level).     % the deed is a way for the qualit
 % (what her offer unit calls offerable, and what works against the level whatever makes it so; stated from her remedy
 % unit's tables, so that this unit needs no more than remedy)
 way_for(begin, K, Q, L) :- against(K, Q, L), applying(begin, K).
-way_for(begin, K, Q, L) :- remedy_cause(named, Q, L, C, here), draws(K, S), carries(Q, S, here), applying(begin, K).
+way_for(begin, K, Q, L) :- remedy_cause(named, Q, L, C, here), draws(K, S), airborne(Q), carries(Q, S, here), applying(begin, K).
 way_for(E, C, Q, L) :- remedy_cause(named, Q, L, C, S), easing(E, C, Q), applying(E, C).
 way_for(E, K, Q, L) :- remedy_cause(T, Q, L, C, S), shields(E, K, Q, R), applying(E, K).
 bwd tied(deed, class, quality, level).        % the tie's own test: a way by what the deed is (against it; easing what pushes it; shutting it out)
@@ -165,14 +165,14 @@ stage act {
   %% To {D} the {K} is for the {Q}.
   way_wait [dyn] : wayless(Q) * $propose(D, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * tied(D, K, Q, L) -o waits_on(Q, D, K) * untaken(Q, D, K).
   %% To begin the {K} is for the {Q}: it draws from {S}, where it is {N}.
-  way_wait_drawn [dyn] : wayless(Q) * $propose(begin, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * draws(K, S) * carries(Q, S, here)
+  way_wait_drawn [dyn] : wayless(Q) * $propose(begin, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * draws(K, S) * airborne(Q) * carries(Q, S, here)
       * $level_is(Q, S, N) * L <> N * applying(begin, K) -o waits_on(Q, begin, K) * untaken(Q, begin, K).
   % a deed out already for another wish's (its waits_on: a deed that is done has none left, way_back) is this wish's too
   %% The {K} is out already for the {P}: it is for the {Q} as well.
   way_wait_out [dyn] : wayless(Q) * $doing(D, K) * $waits_on(P, D, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * tied(D, K, Q, L)
       -o waits_on(Q, D, K).
   %% The {K} is out already for the {P}: it draws from {S}, where it is {N}, for the {Q} as well.
-  way_wait_out_drawn [dyn] : wayless(Q) * $doing(begin, K) * $waits_on(P, begin, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * draws(K, S) * carries(Q, S, here)
+  way_wait_out_drawn [dyn] : wayless(Q) * $doing(begin, K) * $waits_on(P, begin, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * draws(K, S) * airborne(Q) * carries(Q, S, here)
       * $level_is(Q, S, N) * L <> N * applying(begin, K) -o waits_on(Q, begin, K).
   %% (the {K} is out already: nothing more goes out for the {Q})
   untaken_out [dyn] : untaken(Q, D, K) * $doing(D, K) * way_of(D, K, Q) -o ().
@@ -187,7 +187,7 @@ stage act {
   %% To {D} the {K} is for the {Q}.
   way_wait_passed [dyn] : wayless(Q) * $passed(D, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * tied(D, K, Q, L) -o waits_on(Q, D, K) * untaken(Q, D, K).
   %% To begin the {K} is for the {Q}: it draws from {S}, where it is {N}.
-  way_wait_drawn_passed [dyn] : wayless(Q) * $passed(begin, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * draws(K, S) * carries(Q, S, here)
+  way_wait_drawn_passed [dyn] : wayless(Q) * $passed(begin, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * draws(K, S) * airborne(Q) * carries(Q, S, here)
       * $level_is(Q, S, N) * L <> N * applying(begin, K) -o waits_on(Q, begin, K) * untaken(Q, begin, K).
   %% (the {K} is out already)
   passed_out [dyn] : passed(D, K) * $doing(D, K) * applying(D, K) -o ().

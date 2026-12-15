@@ -1,0 +1,6 @@
+% loud here, quiet outside, airing among the options: airing is not begun (silent): quiet does not come in with the air (R11)
+assert level_is(noise,here,high)
+assert level_is(noise,outside,fair)
+assert option(begin,airing)
+run 20
+state
