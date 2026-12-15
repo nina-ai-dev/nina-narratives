@@ -59,7 +59,7 @@ class(sunshine). sub_class(sunshine, weather).
 class(frost). sub_class(frost, weather).
 class(heatwave). sub_class(heatwave, weather).
 class(storm). sub_class(storm, weather).
-class(hazard). sub_class(hazard, phenomenon). disjoint(hazard, weather).
+class(hazard). sub_class(hazard, phenomenon). disjoint(hazard, standing_open). disjoint(hazard, weather).
 class(smoke). sub_class(smoke, hazard).
 class(leak). sub_class(leak, hazard).
 class(gas_hazard). sub_class(gas_hazard, hazard).
@@ -96,6 +96,7 @@ class(feed). sub_class(feed, record). disjoint(feed, order). disjoint(feed, plan
 class(physical_object). sub_class(physical_object, thing). disjoint(physical_object, place).
 class(information). sub_class(information, thing). disjoint(information, occurrence).
   disjoint(information, physical_object). disjoint(information, place).
+class(standing_open). sub_class(standing_open, phenomenon). disjoint(standing_open, weather).
 class(unnamed_a). sub_class(unnamed_a, occurrence).
 class(unnamed_b). sub_class(unnamed_b, occurrence).
 class(unnamed_c). sub_class(unnamed_c, occurrence).

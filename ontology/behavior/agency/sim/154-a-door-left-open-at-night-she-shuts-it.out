@@ -1,0 +1,4 @@
+at(standing_open,here) 1
+out_of_place(standing_open,rest) 1
+part(night) 1
+propose(shut,closure) 1

@@ -1,0 +1,6 @@
+% somebody went to rest and a door is left open: the same hunch, by the occasion
+assert going(rest)
+assert at(standing_open,here)
+assert check(standing_open)
+run 40
+state

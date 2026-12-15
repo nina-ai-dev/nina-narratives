@@ -33,6 +33,11 @@ class(overheating). sub_class(overheating, hazard).
 class(gas_hazard). sub_class(gas_hazard, hazard).
 class(leak). sub_class(leak, hazard).
 class(smoke). sub_class(smoke, hazard).
+% a door, a gate or a lock left open: what its contact sensor says (HA's binary door, garage_door, lock), told as an
+% occurrence going on where it is (at(standing_open, here)). Not harm: nothing is wrong by day. At night a rest goes
+% without it (activity: without), and what ends it is the closure's shut (activity: ends_by). A window open is not
+% this: it is airing going on (HA alignment §4.10, claudia's shape, decision 6)
+class(standing_open). disjoint(standing_open, hazard). disjoint(standing_open, weather). sub_class(standing_open, phenomenon).
 % somebody comes in after nobody was there (a presence sensor's word for it, or a device's): what somebody does, and
 % the occasion for a word of hers. She does not know who: that is said, not sensed
 class(arrival). sub_class(arrival, activity). sub_class(arrival, arrive_action).

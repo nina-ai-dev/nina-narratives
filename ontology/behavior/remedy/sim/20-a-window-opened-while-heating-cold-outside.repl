@@ -1,0 +1,8 @@
+% a window opened (its contact: airing goes on) while heating, and it is cold outside: what it draws in undoes the
+% heating; her idea is to end the airing
+assert at(heating,here)
+assert at(airing,here)
+assert level_is(temperature,outside,low)
+assert joined(airing,heating,here)
+run 40
+state

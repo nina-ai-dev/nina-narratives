@@ -1,0 +1,5 @@
+at(airing,here) 1
+at(heating,here) 1
+because(airing,temperature,low) 1
+idea(end,airing) 1
+level_is(temperature,outside,low) 1

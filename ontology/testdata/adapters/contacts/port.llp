@@ -1,0 +1,22 @@
+% contacts: a home's openings and closures as Home Assistant says them (ontology/port/ha.llp), in port rows
+% (HA alignment slice 7, §4.10 open and closed). Two kinds each way, unrelated:
+% - airing: a window's contact signs it (a window open is airing going on), and a fan does it;
+% - standing_open: a lock's contact and a garage door's contact sign it (left open), and what shuts each is its own
+%   verb on its own class of hers, both closures (her row ends_by(standing_open, shut, closure) says which deed ends it).
+catalog contacts_port 1.
+include "ontology/port/ha.llp".
+
+% kinds: HA's own leaves (ha_fan airing, ha_lock lock, ha_cover_garage door)
+type contacts_verb < offered {on off lock close}.
+does(on, begin, X) :- X : ha_fan.
+does(off, end, X) :- X : ha_fan.
+does(lock, shut, X) :- X : ha_lock.
+does(close, shut, X) :- X : ha_cover_garage.
+type contacts_command < command {fan_turn_on fan_turn_off lock_lock cover_close}.
+runs(on, fan_turn_on). runs(off, fan_turn_off). runs(lock, lock_lock). runs(close, cover_close).
+
+% readings: binary sensors (HA's device classes window, lock, garage_door): each signs an occurrence of hers
+type contacts_sensor < sensor {window_contact lock_contact garage_contact}.
+signs(window_contact, airing).
+signs(lock_contact, standing_open).
+signs(garage_contact, standing_open).

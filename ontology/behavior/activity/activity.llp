@@ -26,6 +26,8 @@ bwd precedes(class, class).       % one step: usually the first, then the second
 bwd ahead_of(class, class).
 bwd expects(daypart, class).      % in that part of the day, take such an occurrence to be going on
 bwd without(class, class).        % while an occurrence of the first goes on, one of the second is not expected to
+bwd ends_by(class, deed, class).  % such an occurrence is ended by that deed on that class (a door left open: shut on the closure)
+bwd ending(class, deed, class).   % what ends such an occurrence: its own end, where end applies, or what ends_by says
 bwd uses_up(class, class).        % an occurrence of the first class consumes a supply of the second
 bwd using(class, class).
 bwd flaw_mark(deed, class).       % marked both ways
@@ -36,6 +38,7 @@ bwd flaw_without(class, class).   % what is not expected is of a class that is n
 bwd flaw_order(class).            % a class that comes before itself
 bwd flaw_supply(class, class).    % what is used up is of a class that is never a supply
 bwd flaw_user(class, class).      % what uses it up is of a class that is never an occurrence
+bwd flaw_ends_by(class, deed, class).   % what is ended so is never an occurrence, or the deed makes no sense on that class
 
 applying(D, K) :- above(K, J), applies(D, J).
 milding(D, K) :- above(K, J), mild(D, J).
@@ -56,6 +59,11 @@ flaw_without(J, K) :- without(J, K), above(K, J).
 flaw_order(K) :- ahead_of(K, K).
 flaw_supply(K, S) :- uses_up(K, S), never(S, supply).
 flaw_user(K, S) :- uses_up(K, S), never(K, occurrence).
+% what ends an occurrence: the end of it, or, where it is a state of a thing (a door left open), a deed on the thing.
+% Said once, as a row, and read by every rule that would end it (unmet, unmet_hour)
+ending(K, end, K) :- applying(end, K).
+ending(K, D, C) :- ends_by(K, D, C).
+flaw_ends_by(K, D, C) :- ends_by(K, D, C), never(K, occurrence).
 
 namespace activity produce (dyn).
 pred noted(deed, class) : activity.    % an edge: it was done (only what happened is noted)
@@ -91,9 +99,9 @@ stage act {
   wait_over [dyn] : over_for(K) * $going(K) * applying(resume, K) -o idea(resume, K).
   % ── an expectation unmet (the hunch): what goes on although the occasion goes without it ──
   %% The {K} is still on while a {R} goes on: it could end.
-  unmet [dyn] : check(K) * $going(R) * above(R, J) * without(J, I) * above(K, I) * applying(end, K) -o idea(end, K) * out_of_place(K, J).
+  unmet [dyn] : check(K) * $going(R) * above(R, J) * without(J, I) * above(K, I) * ending(K, D, C) -o idea(D, C) * out_of_place(K, J).
   %% The {K} is still on, and at this hour a {J} is expected: it could end.
-  unmet_hour [dyn] : check(K) * $part(P) * expects(P, J) * without(J, I) * above(K, I) * applying(end, K) -o idea(end, K) * out_of_place(K, J).
+  unmet_hour [dyn] : check(K) * $part(P) * expects(P, J) * without(J, I) * above(K, I) * ending(K, D, C) -o idea(D, C) * out_of_place(K, J).
   %% To {D} a {K} keeps being asked at such a moment: it could be a routine.
   habit [dyn] : repeated(D, K) * applying(D, K) * applying(install, automation_definition) -o idea(install, automation_definition) * of_habit(D, K).
   %% A {C} is coming and the {S} is short: an entry for it is wanted on a list (which list, and the item, are the frame's).
