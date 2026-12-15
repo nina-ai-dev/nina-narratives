@@ -19,7 +19,7 @@ T report - open
 T sensor - base
 T skill - base
 T tuya_device individual base
-T tuya_scenter tuya_device open
+T tuya_fan tuya_device open
 T tuya_lamp tuya_device open
 T tuya_verb offered closed lamp_dim on off
 T tuya_command command closed tuya_control lamp_dim
@@ -32,8 +32,8 @@ h off action off
 h on action on
 H does
 h lamp_dim set *tuya_lamp
-h off end *tuya_scenter
-h on begin *tuya_scenter
+h off end *tuya_fan
+h on begin *tuya_fan
 H drafts
 H filled
 H fired_by
@@ -45,8 +45,8 @@ H gives
 H happened
 H hosted
 H is_a
+h *tuya_fan airing
 h *tuya_lamp lighting
-h *tuya_scenter function
 H measures
 H notes
 H opens_wait

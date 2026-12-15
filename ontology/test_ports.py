@@ -107,7 +107,7 @@ def adapter_compiled(tmp_path, name, row):
 def test_two_unrelated_adapters_said_as_ports():
     """The controls for the two tests below: each says what its ontology.yaml said, and nothing is wrong with it."""
     tuya, kitchen = (ports.read(os.path.join(ADAPTERS, a)) for a in ('tuya', 'kitchen'))
-    assert tuya['offers']['on'] == {'deed': 'begin', 'class': 'function', 'cmd': 'tuya_control', 'by': {'action': 'on'}}
+    assert tuya['offers']['on'] == {'deed': 'begin', 'class': 'airing', 'cmd': 'tuya_control', 'by': {'action': 'on'}}
     assert tuya['offers']['off']['by'] == {'action': 'off'} and tuya['offers']['lamp_dim']['class'] == 'lighting'
     assert tuya['own']['docs_read']['reads'] == 'document' and tuya['signs'] == {'speed': 'airing'}
     assert tuya['provides'] == {'home': ['lighting']}
@@ -122,7 +122,7 @@ def test_two_unrelated_adapters_said_as_ports():
 
 
 @pytest.mark.parametrize('name, row, says', [
-    ('tuya', 'is_a(X, function) :- X : tuya_scenter.', 'individuals'),   # a kind of device with no class of hers
+    ('tuya', 'is_a(X, airing) :- X : tuya_fan.', 'individuals'),   # a kind of device with no class of hers
     ('tuya', 'signs(speed, airing).', 'observing'),                       # a sensor that tells her world nothing
     ('tuya', 'provides(home, lighting).', 'providing'),                   # a skill provided for nothing
     ('kitchen', 'reads_as(temperature, temperature, here).', 'observing'),

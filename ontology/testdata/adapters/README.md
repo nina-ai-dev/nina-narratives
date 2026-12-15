@@ -4,7 +4,7 @@
 `reads_as`, `signs`, `provides`; s-bc9a6dee O3) on two unrelated plugins:
 
 - **tuya**, the example of `ontology/providers.py`: two kinds of device of its own, each under one class of hers by its
-  `is_a` (a scenter is a `function`, a lamp is `lighting`); one tool for several verbs, told apart by the value of
+  `is_a` (a fan is `airing`, a lamp is `lighting`: a class her ontology has, never a nearest one); one tool for several verbs, told apart by the value of
   its `action` argument; a sign of an occurrence (a fan's speed: `airing`); her `home` skill for lighting.
 - **kitchen**, the kitchen package's readings: tools her host calls and never a task (named in its `host.yaml`), a read
   of a class of hers (recipes), a value reading (the kitchen's temperature), a true reading (someone at the hob), and
