@@ -129,7 +129,7 @@ def causes():
         want = set()
         if (k, q, l) in pushing and (s == "here" or (q, s, "here") in f("carries")):
             want = {"cause(%s,%s,%s,%s)" % (q, l, k, s)}
-        yield "%s is %s here, a %s is going on %s" % (q, l, k, s), "influence", ["why(%s,%s)" % (q, l), "at(%s,%s)" % (k, s)], "cause carried", want
+        yield "%s is %s here, a %s is going on %s" % (q, l, k, s), "influence", ["why(%s,%s)" % (q, l), "looking(%s,%s)" % (q, l), "at(%s,%s)" % (k, s)], "cause carried", want
 
 def clash():
     """Two occurrences together: any pair, any sphere; when both are here, in whichever order the host names them."""
@@ -180,13 +180,13 @@ def remedy():
                     occurrence |= {("begin", j) for j, sp in f("draws") if sp == "outside" and applying("begin", j)}
             choices = [candidates for candidates in (occurrence, transported) if candidates]
             expected = {frozenset(outcome) for outcome in itertools.product(*choices)}
-            question = [f"why({q},{l})", f"at({k},{s})"]
+            question = [f"why({q},{l})", f"looking({q},{l})", f"at({k},{s})"]
             if out:
                 question.append(f"level_is({q},outside,{out})")
             yield (f"why is {q} {l}: a {k} {s}, outside {out}", "all", question, "propose suggest idea",
                    lambda got, expected=expected: check_ideas(got, expected))
     yield ("washing makes it humid and disturbs somebody resting", "all",
-           ["why(humidity,high)", "at(washing,here)", "joined(rest,washing,here)"],
+           ["why(humidity,high)", "looking(humidity,high)", "at(washing,here)", "joined(rest,washing,here)"],
            "propose suggest idea", {"propose(begin,dehumidifying)", "propose(pause,washing)"})
 
 
@@ -291,7 +291,7 @@ def pursuit():
                     base + ["level_is(%s,here,fair)" % q, "gained%s,moved)" % p], names, {"satisfied%s)" % p}
             else:  # ... and for a question: her influence rules find the cause in the same beat
                 yield "a question explained: budget %s, patience %s" % (b, pt), "pursuit", \
-                    base + [read, "why(%s,%s)" % (q, hi), "at(cooking,here)"], names, {"satisfied%s)" % p}
+                    base + [read, "why(%s,%s)" % (q, hi), "looking(%s,%s)" % (q, hi), "at(cooking,here)"], names, {"satisfied%s)" % p}
 
 FAMILIES = [agency, own, evidence, causes, clash, foresee, weigh, remedy, activity, security, pursuit]
 

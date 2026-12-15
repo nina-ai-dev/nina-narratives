@@ -376,8 +376,12 @@ def main():
             for a, b in re.findall(r"^(?:assert|#init) why\((\w+),(\w+)\)", part, re.M):
                 if not re.search(r"^(?:assert|#init) looking\(%s,%s\)" % (a, b), part, re.M):
                     lookless.append(f"{os.path.relpath(f, root)}: why({a},{b})")
+    # ... and gen.py's cases (a line that gives a why gives its looking)
+    for i, line in enumerate(open(os.path.join(root, "gen.py")), 1):
+        if re.search(r"\bwhy\(", line) and not line.lstrip().startswith("#") and "looking(" not in line:
+            lookless.append(f"gen.py:{i}: a why with no looking")
     bad |= bool(lookless)
-    print("  every why given with its looking (rules and traces): " + ("yes" if not lookless else "NO: " + "; ".join(lookless)))
+    print("  every why given with its looking (rules, traces, gen.py's cases): " + ("yes" if not lookless else "NO: " + "; ".join(lookless)))
     leaf = [k for k in types["class"] if not any(a != k and b == k for a, b in got["above"])]
     un = sorted((d, k) for d, k in got["applying"] if k in leaf and (d, k) not in got["milding"] | got["lastingly"])
     print(f"  classes {len(types['class'])} ({len(leaf)} with nothing under them), deeds {len(types['deed'])}, qualities {len(types['quality'])}")
