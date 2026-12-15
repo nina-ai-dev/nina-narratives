@@ -3,5 +3,6 @@ display: the director
 line: "the director: the person's intents to the cards"
 voice: line
 program: director.llp
+carried: rules   # 251 rules, not the 62,772 events they ground to (metis-lang spec/21 §5)
 host: nina_world.host:director   # the runtime's: so the ontology can be asked between ticks (sitl/gate.py)
 clock: {beats: 1}

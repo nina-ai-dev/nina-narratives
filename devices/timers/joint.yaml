@@ -3,10 +3,11 @@
 steps:
   - {say: "only one slot is free", world: ["-free(k2)", "-free(k3)", "-free(k4)", "-free(k5)", "-free(k6)"]}
   - {say: "a guest may set a timer", ask: SET, as: guest, slots: {}, answer: go, rule: "set[T=k1]", ends: done, going: {}}
-  - {say: "no slot is free: the host says so", world: [+full]}
-  - {say: "so an alarm is refused", ask: ALARM, as: owner, slots: {}, answer: go, rule: set_full, ends: refused, going: {}}
-  - {say: "its time comes", world: ["-full", "+due(k1)"]}
+  - {say: "its time comes", world: ["+due(k1)"]}
   - {say: "it rings with no request, and she is not told it ended", beat: true, rule: "ring[T=k1]", going: {}}
+  - {say: "an alarm, at a clock time", ask: ALARM, as: owner, slots: {}, answer: go, rule: "set[T=k1]", ends: done, going: {}}
+  - {say: "its time comes", world: ["+due(k1)"]}
+  - {say: "it rings", beat: true, rule: "ring[T=k1]", going: {}}
   - {say: "a service is barred; the timers are never asked", ask: SET, as: service, slots: {}, answer: turned_away, rule: none, ends: none, going: {}}
   - {say: "one that comes back", ask: REPEAT, as: owner, slots: {}, answer: go, rule: "every_set[T=k1]", ends: done, going: {}}
   - {say: "its time comes", world: ["+due(k1)"]}

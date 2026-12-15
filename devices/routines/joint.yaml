@@ -18,9 +18,7 @@ steps:
   - {say: "the routine leaves it alone", beat: true, rule: "step_yielded[R=r1]", going: {}}
   - {say: "the next step is a wait", world: ["+pause(r1)"]}
   - {say: "it waits", beat: true, rule: "wait[R=r1]", going: {}}
-  - {say: "another routine's moment comes while no slot is free: the host says so", world: [+full, +moment]}
-  - {say: "it does not start, and that is told", beat: true, rule: start_full, going: {}}
-  - {say: "the wait is over", world: [-full, "+wake(r1)"]}
+  - {say: "the wait is over", world: ["+wake(r1)"]}
   - {say: "it goes on", beat: true, rule: "resume[R=r1]", going: {}}
   - {say: "no step is left", world: ["+finish(r1)"]}
   - {say: "it is finished, and its slot is free", beat: true, rule: "finish[R=r1]", going: {}}

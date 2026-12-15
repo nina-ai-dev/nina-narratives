@@ -48,31 +48,40 @@ class Failed(Exception):
 
 
 class Program:
-    """One program, from its own #init lines on; its state goes on from one beat to the next."""
+    """One program, from its own start on (the wire's I line: an #init over a type is each of its members, which the
+    compiler counts out); its state goes on from one beat to the next. Who is there is the program's own #member lines."""
 
     def __init__(self, path, shared_root=None, *, weighted=False):
         self.path, self.state, self.atoms, self.makes = Path(path).resolve(), Counter(), None, {}
+        self.lines = None
         self.weighted = weighted
         self.env = dict(os.environ, METIS_CATALOG=str(self.path.parent))
         if shared_root is not None and not self.env.get('METIS_HOME'):
             self.env['METIS_HOME'] = str(shared_root)
-        for a, n in re.findall(r'^#init (.+?)(?: (\d+))?\s*(?:%.*)?$', self.path.read_text(), re.M):
-            self.state[a.replace(' ', '')] += int(n or 1)
+        self.there = re.findall(r'^#member .*$', self.path.read_text(), re.M)
+        start = next((x.split()[1:] for x in self.wire() if x.startswith('I ')), [])
+        self.state.update({a: int(n) for a, n in zip(start[::2], start[1::2])})
+
+    def wire(self):
+        """The ground program's lines ([]: it has none; known() says so when a step needs them)."""
+        if self.lines is None:
+            r = subprocess.run([METISC, '--wire', str(self.path)], capture_output=True, text=True, timeout=60,
+                               env=self.env)
+            self.lines = [] if r.returncode else r.stdout.splitlines()
+        return self.lines
 
     def known(self):
         """Every ground atom some rule uses or makes. Any other is a slip (a wrong word, a wrong type): nothing would
         ever read it, and a step with it would pass and say nothing."""
         if self.atoms is None:
-            r = subprocess.run([METISC, '--wire', str(self.path)], capture_output=True, text=True, timeout=60,
-                               env=self.env)
-            lines = [x for x in r.stdout.splitlines() if x.startswith('E ')]
+            lines = [x for x in self.wire() if x.startswith('E ')]
             for x in lines:   # E n n n NAME ; c atoms used ; o atoms made ; p atoms read
                 head, *parts = x.split(' ; ')
                 made = [q[2:] for q in parts if q.startswith('o ')]
                 self.makes[head.split()[-1]] = set(made[0].split()[::2]) if made else set()
             events = '\n'.join(lines)
             self.atoms = set(re.findall(r'(?<![\w\[])[a-z]\w*(?:\([^()]*\))?', events))
-            if r.returncode or not events:
+            if not events:
                 raise Failed('%s: no ground events' % self.path.name)
         return self.atoms
 
@@ -87,6 +96,7 @@ class Program:
         try:
             with os.fdopen(fd, 'w') as f:
                 f.write('catalog joint_case 1.\nprovenance text "one beat" "2026-12-01".\ninclude "%s".\n' % self.path.name)
+                f.writelines(x + '\n' for x in self.there)
                 f.writelines('#init %s %d\n' % (a, n) for a, n in sorted((self.state + Counter(atoms)).items()))
                 f.write('#steps 200\n#seeds 1\n')
             r = subprocess.run([METISC, '--run', case], capture_output=True, text=True, timeout=60,

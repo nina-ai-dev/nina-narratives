@@ -3,6 +3,7 @@ display: the timers
 line: "timers: countdowns and alarms, ones that come back, and reminders for when the home goes away, to night or back home; cancel one by its number, or all"
 voice: line
 program: timers.llp
+carried: rules   # a timer for each one set (metis-lang spec/21 §5)
 host: nina_world.host:timers   # the runtime's world host (interfaces/README.md): SITL sitl/nina_world, nina-live its own
 intent: {spec: intent.yaml}
 clock: {beats: 1, period: 1}
