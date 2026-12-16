@@ -20,7 +20,7 @@ bwd final(deed).                  % nothing takes it back
 bwd starts(deed).                 % its class goes on after it where it did not: so already where it goes on
 bwd steady(deed).                 % any other deed: what goes on there now does not make it so already
 bwd stops(deed).                  % it ends what goes on: where nothing of its class goes on, there is nothing to do
-bwd kept(class).                  % a device keeps it in a place: the world says whether it goes on there (kept.llp)
+bwd device_kept(class).           % a device keeps it in a place: the world says whether it goes on there (not plan's kept)
 bwd loose(class).                 % no device keeps it (a timer, a scene): many may go on at once (kept.llp)
 bwd mild(deed, class).            % marked: easily taken back
 bwd lasting(deed, class).         % marked: not taken back; such a deed waits for a second look
@@ -56,7 +56,7 @@ using(K, S) :- above(K, J), uses_up(J, S).
 flaw_mark(D, K) :- milding(D, K), lastingly(D, K).
 flaw_undo(D) :- undoes(D, D).
 flaw_start(D) :- starts(D), steady(D).
-flaw_kept(K) :- kept(K), loose(K).
+flaw_kept(K) :- device_kept(K), loose(K).
 undoing(D, E) :- undoes(D, E).
 undoing(D, E) :- undoes(E, D).
 flaw_again(D) :- settles(D), piles(D).

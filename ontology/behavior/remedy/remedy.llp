@@ -124,18 +124,18 @@ pred alone_over(quality, level) : remedy_choice.             % both walks are ov
 qui alone_start [dyn] : act * uncaused(Q, L) * $why(Q, L) * opposer_first(K) -o act * alone_at(Q, L, K).
 stage act {
   %% A {K} here pushes {Q} back from {L}: it could begin.
-  alone_oppose [dyn] : alone_at(Q, L, K) * against(K, Q, L) * kept(K) * $still(K, here) * applying(begin, K) * opposer_next(K, N)
+  alone_oppose [dyn] : alone_at(Q, L, K) * against(K, Q, L) * device_kept(K) * $still(K, here) * applying(begin, K) * opposer_next(K, N)
     -o advice(begin, K) * because(K, Q, L) * alone_found(Q, L) * alone_at(Q, L, N).
   %% A {K} here pushes {Q} back from {L}: it could begin.
-  alone_oppose_last [dyn] : alone_at(Q, L, K) * against(K, Q, L) * kept(K) * $still(K, here) * applying(begin, K) * opposer_last(K)
+  alone_oppose_last [dyn] : alone_at(Q, L, K) * against(K, Q, L) * device_kept(K) * $still(K, here) * applying(begin, K) * opposer_last(K)
     * drawer_first(F) -o advice(begin, K) * because(K, Q, L) * alone_found(Q, L) * alone_drawing(Q, L, F).
   %% A {K} here draws {Q} from {S}, where it is otherwise: it could begin.
   alone_draw [dyn] : alone_drawing(Q, L, K) * draws(K, S) * airborne(Q) * carries(Q, S, here) * $level_is(Q, S, M) * L <> M
-    * kept(K) * $still(K, here) * applying(begin, K) * drawer_next(K, N)
+    * device_kept(K) * $still(K, here) * applying(begin, K) * drawer_next(K, N)
     -o advice(begin, K) * because(K, Q, L) * alone_found(Q, L) * alone_drawing(Q, L, N).
   %% A {K} here draws {Q} from {S}, where it is otherwise: it could begin.
   alone_draw_last [dyn] : alone_drawing(Q, L, K) * draws(K, S) * airborne(Q) * carries(Q, S, here) * $level_is(Q, S, M) * L <> M
-    * kept(K) * $still(K, here) * applying(begin, K) * drawer_last(K)
+    * device_kept(K) * $still(K, here) * applying(begin, K) * drawer_last(K)
     -o advice(begin, K) * because(K, Q, L) * alone_found(Q, L) * alone_over(Q, L).
   %% (advised once for {Q} being {L})
   alone_once [dyn] : alone_found(Q, L) * alone_found(Q, L) -o alone_found(Q, L).

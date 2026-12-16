@@ -55,7 +55,7 @@ interface aims (aim) : may host_aim.
 interface marks (pursuit_mark) : may opens.
 interface values (level) : may right_level may lacks may past.
 interface spheres (sphere) : may own_sphere.
-% kept: her occurrences a device keeps (activity's kept block, generated from the plugins' ports): in every place the
+% device_kept: her occurrences a device keeps (named apart from plan's kept, a record kept) (activity's kept block, generated from the plugins' ports): in every place the
 % world knows, each is going_on or still (influence: family going). Her host reads it here (metis-runtime ontolink
 % Tables.Kept) and states the family for it (nina-live core/going.go; nina s-bc9a6dee, abstract rooms).
-interface showing (class) : may shows_within may nameless may sub_class may kept.
+interface showing (class) : may shows_within may nameless may sub_class may device_kept.

@@ -330,8 +330,8 @@ def kept_text(folders):
                 line = ''
             line = (line + ' ' + x).strip()
         return out + ([line] if line else [])
-    return BEGIN + '\n'.join(['% kept: an occurrence some device keeps in a place (a port\'s verb acts on it through a device type)'] +
-                     facts('kept', kept & occ) +
+    return BEGIN + '\n'.join(['% device_kept: an occurrence some device keeps in a place (a port\'s verb acts on it through a device type)'] +
+                     facts('device_kept', kept & occ) +
                      ['% loose: an occurrence no device keeps (a skill\'s: a timer, a scene)'] +
                      facts('loose', occ - kept)) + '\n' + END
 

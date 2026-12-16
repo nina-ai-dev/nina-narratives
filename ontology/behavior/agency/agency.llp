@@ -119,13 +119,13 @@ stage act {
   %% I {D} a {K}.
   own [dyn] : idea(D, K) * allowed(nina, D) * milding(D, K) * steady(D) -o propose(D, K).
   %% I {D} a {K}: none goes on here.
-  own_start [dyn] : idea(D, K) * allowed(nina, D) * milding(D, K) * starts(D) * kept(K) * $still(K, here) -o propose(D, K).
+  own_start [dyn] : idea(D, K) * allowed(nina, D) * milding(D, K) * starts(D) * device_kept(K) * $still(K, here) -o propose(D, K).
   %% I {D} a {K}.
   own_start_loose [dyn] : idea(D, K) * allowed(nina, D) * milding(D, K) * starts(D) * loose(K) -o propose(D, K).
   %% I could {D} a {K}. A lasting change needs a second look (B01-C06).
   own_lasting [dyn] : idea(D, K) * allowed(nina, D) * lastingly(D, K) * steady(D) -o propose(D, K) * review_lasting(nina, D, K).
   %% I could {D} a {K}: none goes on here. A lasting change needs a second look (B01-C06).
-  own_lasting_start [dyn] : idea(D, K) * allowed(nina, D) * lastingly(D, K) * starts(D) * kept(K) * $still(K, here)
+  own_lasting_start [dyn] : idea(D, K) * allowed(nina, D) * lastingly(D, K) * starts(D) * device_kept(K) * $still(K, here)
     -o propose(D, K) * review_lasting(nina, D, K).
   %% I could {D} a {K}. A lasting change needs a second look (B01-C06).
   own_lasting_start_loose [dyn] : idea(D, K) * allowed(nina, D) * lastingly(D, K) * starts(D) * loose(K)
@@ -159,7 +159,7 @@ stage act {
 % no way takes such an idea as its way first (pursuit's way_so_already), and only what is left is hers to drop
 % (nina-controller, 2026-12-16: R13 holds only for her own begin).
 %% (a {K} goes on here already: there is nothing to {D})
-qui own_already [dyn] : act * idea(D, K) * starts(D) * kept(K) * $going_on(K, here) -o act.
+qui own_already [dyn] : act * idea(D, K) * starts(D) * device_kept(K) * $going_on(K, here) -o act.
 %% I say what I have to say about the {K}.
 qui tell_now [dyn] : act * telling(U, K) -o act * say_now(K).
 %% (the {J} {S} was not for this question)
