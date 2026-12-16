@@ -72,11 +72,13 @@ T ha_person ha_entity open
 T ha_zone ha_entity open
 T ha_weather ha_entity open
 T ha_todo ha_entity open
-T devices_verb offered closed on off set stop open shut play pause
-T devices_notion notion closed light device door shade player climate fan dehumidifier humidifier heater cooler tv speaker window valve
+T devices_verb offered closed on off set stop open shut play pause sound silence arm disarm
+T devices_notion notion closed light device door shade player climate fan dehumidifier humidifier heater cooler tv speaker window valve water_heater siren alarm
 H approved_for
 H by
 H does
+h arm arm *ha_alarm_control_panel
+h disarm disarm *ha_alarm_control_panel
 h off end *ha_climate
 h off end *ha_climate_auto
 h off end *ha_climate_cool
@@ -99,6 +101,7 @@ h off end *ha_switch
 h off end *ha_switch_outlet
 h off end *ha_switch_switch
 h off end *ha_switch_unclassed
+h off end *ha_water_heater
 h on begin *ha_climate
 h on begin *ha_climate_auto
 h on begin *ha_climate_cool
@@ -121,6 +124,7 @@ h on begin *ha_switch
 h on begin *ha_switch_outlet
 h on begin *ha_switch_switch
 h on begin *ha_switch_unclassed
+h on begin *ha_water_heater
 h open begin *ha_cover_damper
 h open end *ha_cover_awning
 h open end *ha_cover_blind
@@ -170,6 +174,7 @@ h set set *ha_media_player_receiver
 h set set *ha_media_player_speaker
 h set set *ha_media_player_tv
 h set set *ha_media_player_unclassed
+h set set *ha_water_heater
 h shut begin *ha_cover_awning
 h shut begin *ha_cover_blind
 h shut begin *ha_cover_curtain
@@ -183,6 +188,8 @@ h shut shut *ha_cover_window
 h shut shut *ha_valve
 h shut shut *ha_valve_gas
 h shut shut *ha_valve_water
+h silence end *ha_siren
+h sound begin *ha_siren
 h stop end *ha_cover_awning
 h stop end *ha_cover_blind
 h stop end *ha_cover_curtain
@@ -192,6 +199,8 @@ H drafts
 H filled
 H fired_by
 H fits
+h arm
+h disarm
 h off
 h on
 h open
@@ -199,6 +208,8 @@ h pause
 h play
 h set
 h shut
+h silence
+h sound
 h stop
 H gives
 H happened
@@ -252,6 +263,7 @@ h *ha_water_heater water_heating
 h *ha_weather weather
 h *ha_zone place
 H known_as
+h *ha_alarm_control_panel alarm_control_panel
 h *ha_automation automation
 h *ha_calendar calendar
 h *ha_cover_awning cover_awning
@@ -278,6 +290,7 @@ h *ha_person person
 h *ha_scene scene
 h *ha_schedule schedule
 h *ha_script script
+h *ha_siren siren
 h *ha_switch_outlet switch_outlet
 h *ha_switch_switch switch_switch
 h *ha_switch_unclassed switch
@@ -286,6 +299,7 @@ h *ha_todo todo
 h *ha_vacuum vacuum
 h *ha_valve_gas valve_gas
 h *ha_valve_water valve_water
+h *ha_water_heater water_heater
 h *ha_weather weather
 h *ha_zone zone
 H measures
@@ -294,11 +308,15 @@ H opens_wait
 H passes
 h *own
 H persons
+h arm
+h disarm
 h open
 h pause
 h play
 h set
 h shut
+h silence
+h sound
 h stop
 H proposes
 H provides
@@ -314,6 +332,7 @@ H runs
 H shows
 H signs
 H stands_for
+h alarm broad guarding
 h climate broad climate
 h cooler broad cooling
 h dehumidifier broad dehumidifying
@@ -325,9 +344,11 @@ h humidifier broad humidifying
 h light broad lighting
 h player broad play
 h shade broad shading
+h siren broad alarming
 h speaker broad music
 h tv broad viewing
 h valve broad closure
+h water_heater broad water_heating
 h window broad window
 H tells
 H told_by

@@ -1,0 +1,5 @@
+% CONTROL: a guest asks the alarm disarmed: turned away (agency bars disarm to a guest; the user, 2026-12-16)
+assert asked(disarm,guarding)
+assert asker(guest)
+run 40
+state

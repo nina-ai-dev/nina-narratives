@@ -12,13 +12,17 @@ verbs:
   - {verb: STOP, meaning: "stop a blind or a door that moves"}
   - {verb: PLAY, meaning: "play on a player"}
   - {verb: PAUSE, meaning: "pause a player"}
+  - {verb: SOUND, meaning: "sound a siren"}
+  - {verb: SILENCE, meaning: "silence a siren that sounds"}
+  - {verb: ARM, meaning: "arm an alarm"}
+  - {verb: DISARM, meaning: "disarm an alarm"}
   - {verb: SET, meaning: "set a level, a mode or a setting to a value: brightness, temperature, position, speed, volume, a colour, a mode (what, value)"}
 slots:
   device: string
   room: string
   floor: string
   home: string
-  kind: {enum: [light, climate, fan, humidifier, dehumidifier, shade, door, water_heater, player, switch]}
+  kind: {enum: [light, climate, fan, humidifier, dehumidifier, shade, door, water_heater, player, switch, siren, alarm]}
   except: string
   what: string
   value: string
@@ -26,7 +30,8 @@ guidance: |
   Name the thing as the person does: `device` for one device or setting ("kitchen ceiling light"), `room` or
   `floor` for all of a room's or a floor's, `home: "yes"` for the whole home. `kind` keeps only the devices of that
   kind ("the lights": light): light, climate, fan, humidifier, dehumidifier, shade, door, water_heater, player,
-  switch. `except` lists what is left out ("all but the bedroom"). SET says `what` as the
+  switch, siren, alarm. A siren is sounded and silenced (SOUND, SILENCE), an alarm armed and disarmed (ARM, DISARM),
+  never turned on or off. `except` lists what is left out ("all but the bedroom"). SET says `what` as the
   device has it (brightness, temperature, position, percentage, volume, hvac_mode, colour) and the `value`.
 examples:
   - ["turn on the kitchen ceiling light", {"intent":"ON","device":"kitchen ceiling light"}]
@@ -35,6 +40,8 @@ examples:
   - ["all the lights on", {"intent":"ON","home":"yes","kind":"light"}]
   - ["set the bedroom thermostat to 21", {"intent":"SET","device":"bedroom thermostat","what":"temperature","value":"21"}]
   - ["close the blinds in the bedroom", {"intent":"SHUT","room":"bedroom","kind":"shade"}]
+  - ["turn the alarm off", {"intent":"DISARM","home":"yes","kind":"alarm"}]
+  - ["stop the siren", {"intent":"SILENCE","home":"yes","kind":"siren"}]
 outcomes: {done: done, auto: done, refused: refused, unreached: failed, noticed: done, freed: done}
 map:
   - {verb: "ON", atom: "cmd(turn_on)", act: turn_on}
@@ -45,3 +52,10 @@ map:
   - {verb: PLAY, atom: "cmd(play)", act: play}
   - {verb: PAUSE, atom: "cmd(pause)", act: pause}
   - {verb: SET, atom: "cmd(set)", act: set}
+# a siren's and an alarm's verbs are their own (who may ask them is not who may turn a thing on: the card's port), and
+# the world carries them as it carries ON and OFF: its acts are the semantic world's (metis-worlds home.Acts), and the
+# provider says what turning a siren or an alarm on and off is (Home Assistant: siren.turn_on, alarm_arm_away)
+  - {verb: SOUND, atom: "cmd(turn_on)", act: turn_on}
+  - {verb: SILENCE, atom: "cmd(turn_off)", act: turn_off}
+  - {verb: ARM, atom: "cmd(turn_on)", act: turn_on}
+  - {verb: DISARM, atom: "cmd(turn_off)", act: turn_off}

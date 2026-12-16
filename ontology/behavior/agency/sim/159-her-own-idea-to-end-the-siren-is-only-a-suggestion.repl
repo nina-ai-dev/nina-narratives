@@ -1,0 +1,4 @@
+% CONTROL: a sounding siren is never ended by her own idea (lasting: she suggests it, a person decides)
+assert idea(end,alarming)
+run 40
+state

@@ -341,6 +341,35 @@ def test_the_devices_cards_verbs_are_each_kinds(tmp_path):
     assert ports.check(b, card) == []
 
 
+def test_the_card_reaches_a_water_heater_a_siren_and_an_alarm():
+    """The devices card over slices 4 and 5's leaves (nina-controller, 2026-12-16). A water heater is on, off and set as
+    a climate is (two unrelated kinds, one verb: SET is set on climate and on water_heating), and her own ideas may
+    reach it. A siren is sounded and silenced, an alarm armed and disarmed: their own verbs, each a person's
+    (persons), never ON or OFF, and each on its own HA kind only, never on a parent (ha_entity). The alarm's deeds
+    are guarding's own, arm and disarm, which agency bars to a guest (the user, 2026-12-16). CONTROL: ON reaches no
+    siren and no alarm, and no verb of the card's is a person's on a water heater's ON."""
+    card = os.path.join(os.path.dirname(HERE), 'devices', 'devices')
+    b = ports.read(card)
+    off = b['offers']
+    assert ['begin', 'water_heating'] in off['ON']['kinds'] and ['end', 'water_heating'] in off['OFF']['kinds'], off['ON']
+    assert ['set', 'water_heating'] in off['SET']['kinds'] and ['set', 'climate'] in off['SET']['kinds'], off['SET']
+    one = {v: (off[v]['deed'], off[v]['class']) for v in ('SOUND', 'SILENCE', 'ARM', 'DISARM')}
+    assert one == {'SOUND': ('begin', 'alarming'), 'SILENCE': ('end', 'alarming'), 'ARM': ('arm', 'guarding'),
+                   'DISARM': ('disarm', 'guarding')}, one
+    rows = ports.rows(ports.compiled(card))
+    persons = {r[0] for r in rows['persons']}
+    assert {'sound', 'silence', 'arm', 'disarm'} <= persons and not {'on', 'off'} & persons, persons
+    for v in ('ON', 'OFF'):
+        assert not any(k[1] in ('alarming', 'guarding') for k in off[v]['kinds']), (v, off[v])
+    known = ports.compiled(card).split('\nH known_as\n', 1)[1].split('\nH ', 1)[0].splitlines()
+    for leaf, label in (('ha_water_heater', 'water_heater'), ('ha_siren', 'siren'),
+                        ('ha_alarm_control_panel', 'alarm_control_panel')):
+        assert 'h *%s %s' % (leaf, label) in known, (leaf, known)
+    stands = {r[0]: r[2] for r in rows['stands_for']}
+    assert stands['water_heater'] == 'water_heating' and stands['siren'] == 'alarming' and stands['alarm'] == 'guarding'
+    assert ports.check(b, card) == []
+
+
 def test_a_water_heater_heats_water_not_a_room(tmp_path):
     """Slice 4 of the HA alignment: HA's water heater is water_heating, a function of its own beside heating; a port's
     begin on it is water_heating's, never heating's."""
@@ -359,12 +388,12 @@ def test_disarming_and_silencing_wait_for_a_yes(tmp_path):
     end is mild."""
     import check
     port = ('catalog t_port 1.\ninclude "ontology/port/ha.llp".\ntype t_verb < offered {arm disarm sound hush}.\n'
-            'does(arm, begin, X) :- X : ha_alarm_control_panel.\ndoes(disarm, end, X) :- X : ha_alarm_control_panel.\n'
+            'does(arm, arm, X) :- X : ha_alarm_control_panel.\ndoes(disarm, disarm, X) :- X : ha_alarm_control_panel.\n'
             'does(sound, begin, X) :- X : ha_siren.\ndoes(hush, end, X) :- X : ha_siren.\n')
     (tmp_path / 't').mkdir()
     (tmp_path / 't' / 'port.llp').write_text(port)
     does = {r[0]: (r[1], r[2]) for r in ports.rows(ports.compiled(tmp_path / 't'))['does']}
-    assert does['disarm'] == ('end', 'guarding') and does['hush'] == ('end', 'alarming'), does
+    assert does['disarm'] == ('disarm', 'guarding') and does['hush'] == ('end', 'alarming'), does
     root = str(tmp_path / 'onto')
     shutil.copytree(HERE, root, ignore=shutil.ignore_patterns('testdata', '__pycache__', 'trial', 'scenarios'))
     bwd, _ = check.schema(root)

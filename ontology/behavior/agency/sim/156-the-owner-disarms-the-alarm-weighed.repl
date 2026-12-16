@@ -1,0 +1,5 @@
+% the owner asks the alarm disarmed: lasting, their own request weighs it
+assert asked(disarm,guarding)
+assert asker(owner)
+run 40
+state

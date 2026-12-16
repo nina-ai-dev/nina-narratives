@@ -50,8 +50,11 @@ mild(begin, play). mild(end, play). mild(pause, play). mild(resume, play). mild(
 mild(pause, procedure). mild(resume, procedure).
 mild(set, play). mild(tune, mood). mild(begin, task). mild(end, task).
 lasting(begin, procedure). lasting(end, procedure).
-% an alarm: arming it is mild, disarming it lets people in (ha-alignment slice 5)
-mild(begin, guarding). lasting(end, guarding).
+% an alarm: armed and disarmed, its own deeds (as an automation's): arming it is mild, disarming it lets people in
+% (ha-alignment slice 5). Not begin and end: who may arm or disarm is not who may begin or end (agency bars arm and
+% disarm to a guest, a service, a routine and her own idea; the user, 2026-12-16), so its begin and end stay unmarked
+% and are never carried out
+applies(arm, guarding). applies(disarm, guarding). mild(arm, guarding). lasting(disarm, guarding).
 % a siren: sounding it is mild, stopping it is a person's word
 mild(begin, alarming). lasting(end, alarming).
 % a camera: recording people waits for a yes; stopping it is mild (ha-alignment slice 6)
