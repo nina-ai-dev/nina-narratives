@@ -127,3 +127,35 @@ def test_copies_under_other_names_are_one_family():
     assert not any({"cmd_a", "cmd_b"} & set(f[1]) for f in fams), "\n".join(lines)            # CONTROL: alike in form only
     assert not any(l.lstrip().startswith("opens ") for l in lines), "\n".join(lines)          # CONTROL: opening(R) names no class
     assert n["copies"] >= 1
+
+
+MARKS = """catalog probe 1.
+types (class).
+type mark {looked retrying}.
+bwd opens(mark).
+opens(looked). opens(retrying).
+pred looked(class) : probe.
+pred retrying(class) : probe.
+pred over(class) : probe.
+stage act {
+  %% A look that was not over goes with it.
+  looked_done [dyn] : looked(R) * $over(R) -o ().
+  %% A look that was not over goes with it.
+  retry_done [dyn] : retrying(R) * $over(R) -o ().
+}
+"""
+
+
+def test_a_predicate_a_type_lists_is_no_constant():
+    # her port lists names of her predicates in types (host_word, pursuit_mark: s-30d5fdc4 X3): two rules over two
+    # such predicates are copies for another type, never rules that differ in a constant of the type (CONTROL: the
+    # constants of a type are still told apart, test_each_way_of_saying_a_thing_twice_is_caught's one and two)
+    d = tempfile.mkdtemp()
+    shutil.copytree(os.path.join(HERE, "classes"), os.path.join(d, "classes"))
+    os.makedirs(os.path.join(d, "probe"))
+    open(os.path.join(d, "probe", "probe.llp"), "w").write(MARKS)
+    try:
+        lines, n = lift.audit(d)
+    finally:
+        shutil.rmtree(d)
+    assert n["rules"] == 0 and not any("§mark" in l for l in lines), "\n".join(lines)

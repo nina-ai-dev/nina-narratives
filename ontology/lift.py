@@ -312,6 +312,11 @@ def audit(root=HERE, dirs=None):
     tok = re.compile(r"\b[a-z_][a-z0-9_]*\b")
     said = sentences(dirs)
     member = closed(dirs)                     # a constant of a closed type → its type (classes are one such type)
+    # a predicate's name is never one of a type's constants here, though a type may list it (her port's host_word,
+    # pursuit_mark: the names of hers her host reads): rules over two such predicates are copies for another type
+    # (below), not rules that differ in a constant
+    preds = {m.group(1) for p in units(dirs) for st in statements(p) for m in [DECL.match(st)] if m}
+    member = {x: t for x, t in member.items() if x not in preds}
     for c in classes:
         member.setdefault(c, "class")
     for name, text, path in rules:
