@@ -218,11 +218,13 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
     proj = Projector(m, families)
     beat_s, horizon = float(sc.get('beat_s', 5)), float(sc['horizon_s'])
     script = discovery(m, 0.0)
+    kind_of = {}   # a discovered device's kind (uid -> light): a request about it is about that kind (a card over kinds)
     for e in sc.get('script') or []:
         e = dict(e)
         if e.get('kind') == 'discovered' and e.get('from'):     # a provider's home from a file: {home, states}: what it
             found = json.loads((base / e.pop('from')).read_text())   # found, then its first reading of every state
             e['home'] = found['home']
+            kind_of.update({d['uid']: d['kind'] for d in found['home'].get('devices') or [] if d.get('uid') and d.get('kind')})
             script.append(e)
             script += [{'at': e['at'], 'kind': 'ha_state', 'ha': st} for st in found.get('states') or []]
             continue
@@ -540,6 +542,11 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                             focused = ev['member']
                             log.write(json.dumps({'subject': fo.get('Subject'), 'member': ev['member'], 'atom': ev['atom'],
                                                   'k': k}, sort_keys=True) + '\n')
+                            # the kind of what the world named, when its members are of one kind: a verb over kinds (the
+                            # devices card) is a deed on that kind's class, so the gate and the feed ask it on that class
+                            kinds = {kind_of.get(x) for x in (fo.get('Subject') or {}).get('members') or ()} - {None}
+                            if len(kinds) == 1 and not ev['subject'].get('kind'):
+                                ev = dict(ev, subject=dict(ev['subject'], kind=kinds.pop()))
                         if ev['member'] == 'scenes':
                             scene_except = ev.get('except')
                         person_cmds.append(ev)
