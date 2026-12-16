@@ -130,8 +130,6 @@ stage act {
   %% I could {D} a {K}. A lasting change needs a second look (B01-C06).
   own_lasting_start_loose [dyn] : idea(D, K) * allowed(nina, D) * lastingly(D, K) * starts(D) * loose(K)
     -o propose(D, K) * review_lasting(nina, D, K).
-  %% (a {K} goes on here already: there is nothing to {D})
-  own_already [dyn] : idea(D, K) * starts(D) * kept(K) * $going_on(K, here) -o ().
   %% Everything {K} {S}: each kind of it going on there, asked for itself.
   sweep [dyn] : $asked_all(D, K, S) * there(J, S) * stops(D) * $going_on(J, S) * above(J, K) * applying(D, J) -o asked(D, J).
   %% Everything {K} {S}: each kind of it that is still there, asked for itself.
@@ -154,6 +152,11 @@ stage act {
 % The office doubts every lasting deed, a person's request or her own idea. It has no consent of its own: the
 % held deed is asked through security's one protocol (confirm_asked(D, K, rules)), whose yes is consented(D, K),
 % and the host releases it (the user, 2026-12-12: no consent mechanism of the office's own).
+% her own begin of what goes on here already (R13) is no proposal. At quiescence, not in the stage: a wish that has
+% no way takes such an idea as its way first (pursuit's way_so_already), and only what is left is hers to drop
+% (nina-controller, 2026-12-16: R13 holds only for her own begin).
+%% (a {K} goes on here already: there is nothing to {D})
+qui own_already [dyn] : act * idea(D, K) * starts(D) * kept(K) * $going_on(K, here) -o act.
 %% I say what I have to say about the {K}.
 qui tell_now [dyn] : act * telling(U, K) -o act * say_now(K).
 %% (the {J} {S} was not for this question)

@@ -167,6 +167,16 @@ stage act {
   %% To begin the {K} is for the {Q}: it draws from {S}, where it is {N}.
   way_wait_drawn [dyn] : wayless(Q) * $propose(begin, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * draws(K, S) * airborne(Q) * carries(Q, S, here)
       * $level_is(Q, S, N) * L <> N * applying(begin, K) -o waits_on(Q, begin, K) * untaken(Q, begin, K).
+  % a deed that goes on here already (the world's going_on) is no proposal of her own (agency's own_already, R13), and
+  % yet it is a way for a wish that has none: the wish takes it, its tie as above, and her host finds it so already
+  % (reached at once: carried, nothing sent). Mild deeds only, as her own begin.
+  %% To {D} the {K} is for the {Q}: it goes on here already.
+  way_so_already [dyn] : idea(D, K) * allowed(nina, D) * milding(D, K) * starts(D) * kept(K) * $going_on(K, here)
+      * $wayless(Q) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * tied(D, K, Q, L) -o propose(D, K).
+  %% To begin the {K} is for the {Q}: it goes on here already, and it draws from {S}, where it is {N}.
+  way_so_already_drawn [dyn] : idea(begin, K) * allowed(nina, begin) * milding(begin, K) * kept(K) * $going_on(K, here)
+      * $wayless(Q) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * draws(K, S) * airborne(Q) * carries(Q, S, here)
+      * $level_is(Q, S, N) * L <> N -o propose(begin, K).
   % a deed out already for another wish's (its waits_on: a deed that is done has none left, way_back) is this wish's too
   %% The {K} is out already for the {P}: it is for the {Q} as well.
   way_wait_out [dyn] : wayless(Q) * $doing(D, K) * $waits_on(P, D, K) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * tied(D, K, Q, L)

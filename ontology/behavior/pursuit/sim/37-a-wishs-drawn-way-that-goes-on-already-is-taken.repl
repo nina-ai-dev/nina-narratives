@@ -1,0 +1,13 @@
+% the damp's way is drawn (better air outside) and the airing goes on here already: the wish takes it as its way
+% (way_so_already_drawn) and the deed goes out; TestAWishsDeedThatIsSoAlreadyIsCarried in nina-live is this case
+% its other way, the dehumidifying, was closed (unreachable here, as in the nina-live test)
+% the world: the airing goes on here (its family: going_on | still)
+assert going_on(airing,here)
+assert still(dehumidifying,here)
+assert closed(begin,dehumidifying,humidity,unreachable)
+assert level_is(humidity,here,high)
+assert level_is(humidity,outside,fair)
+assert at(cooking,here)
+assert wish(humidity)
+run 60
+state

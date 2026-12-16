@@ -1,0 +1,10 @@
+% a wish whose way goes on here already (the airing runs): her own begin would not be proposed (R13, agency's
+% own_already), and yet it is the wish's way: the wish takes it (way_so_already) and the deed goes out, for her host to
+% find so already (nina-controller, 2026-12-16)
+% the world: the airing goes on here (its family: going_on | still)
+assert going_on(airing,here)
+assert level_is(freshness,here,low)
+assert at(cooking,here)
+assert wish(freshness)
+run 60
+state
