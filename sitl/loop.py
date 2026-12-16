@@ -214,6 +214,7 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
             model = L.IntentModel(llm, L.cards_prompt(live))
     utterances, heard = [], []
     arisings, quiet_on = [], False                     # the script's occasions (kind arose) and its quiet (kind quiet)
+    near_on = None                                     # somebody near her (kind near): None, not known (no reading)
     proj = Projector(m, families)
     beat_s, horizon = float(sc.get('beat_s', 5)), float(sc['horizon_s'])
     script = discovery(m, 0.0)
@@ -511,14 +512,17 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                     if ev.get('kind') == 'quiet':               # somebody asked for quiet, or let her speak again:
                         quiet_on = bool(ev.get('asked', True))  # {kind: quiet, asked: true|false} (YAML reads 'on' as a bool)
                         continue
+                    if ev.get('kind') == 'near':                # whether somebody is near her (her radar): {kind: near,
+                        near_on = bool(ev.get('someone', True))  # someone: true|false}; false is the world's nobody_near
+                        continue
                     if ev.get('kind') in ('arose', 'noted'):     # an occasion here, or what is going on: her ontology's
                         if onto is None:
                             raise ValueError('%s: the scenario needs ontology: true' % ev['kind'])
                         if ev['kind'] == 'noted':               # e.g. {deed: begin, what: meeting}: noted(begin,meeting)
                             onto.noted(['noted(%s,%s)' % (ev['deed'], ev['what'])])
                             continue
-                        rec = onto.arose(ev['what'], quiet_on)
-                        arisings.append({'k': k, 'at': ev.get('at'), 'what': ev['what'], 'quiet': quiet_on,
+                        rec = onto.arose(ev['what'], quiet_on, also=['nobody_near'] if near_on is False else [])
+                        arisings.append({'k': k, 'at': ev.get('at'), 'what': ev['what'], 'quiet': quiet_on, 'near': near_on,
                                          'said': rec.get('said'), 'kept': rec.get('kept'), 'fired': rec.get('fired'),
                                          'why': rec.get('why')})
                         continue
