@@ -49,6 +49,22 @@ def test_the_provider_says_what_each_thing_is_and_gives_no_name():
     assert not any('handle' in x for x in h['floors'] + h['rooms'] + h['devices'])     # the names are the world's
 
 
+
+def test_a_windows_contact_reads_window_open():
+    """As the plugin's discovery (nina-ha-plugin TestAWindowsContactReadsWindowOpen): a binary_sensor of device class
+    window is a sensor of its room that reads window_open, never ordered. CONTROL: a door's contact is unmodelled."""
+    reg = {'areas': [{'area_id': 'kitchen', 'name': 'Kitchen'}],
+           'devices': [{'id': 'w', 'area_id': 'kitchen', 'name': 'Kitchen window'}, {'id': 'd', 'area_id': 'kitchen', 'name': 'Back door'}],
+           'entities': [{'id': 'e-w', 'entity_id': 'binary_sensor.kitchen_window', 'device_id': 'w'},
+                        {'id': 'e-d', 'entity_id': 'binary_sensor.back_door', 'device_id': 'd'}],
+           'states': [{'entity_id': 'binary_sensor.kitchen_window', 'state': 'off', 'attributes': {'device_class': 'window'}},
+                      {'entity_id': 'binary_sensor.back_door', 'state': 'off', 'attributes': {'device_class': 'door'}}]}
+    p = D.discover(reg)
+    [d] = p['home']['devices']
+    assert (d['entity'], d['kind'], d['read']) == ('binary_sensor.kitchen_window', 'sensor', {'window_open': {'on': 'on', 'off': 'off'}})
+    assert (d['can'], d['modes'], d['levels']) == ([], {}, {})
+    assert {u['entity'] for u in p['unmodelled']} == {'binary_sensor.back_door'}
+
 def test_the_world_names_the_house(tmp_path):
     loop = Loop(home('house'), tmp_path)
     found = loop.discover()['found']

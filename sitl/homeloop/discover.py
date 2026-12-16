@@ -95,7 +95,8 @@ def discover(reg, source='ha'):
     def add_device(e, said, area_id, device_id):
         k, dom = kind(e), domain(e)
         can, levels, modes = K.features(dom, attrs(e))
-        d = {'uid': e['id'], 'name': said, 'kind': k, 'entity': e['entity_id'], 'can': can, 'read': K.read(dom, can),
+        d = {'uid': e['id'], 'name': said, 'kind': k, 'entity': e['entity_id'], 'can': can,
+             'read': K.read(dom, can, attrs(e).get('device_class')),
              'levels': {n: {'min': lv['min'], 'max': lv['max'], 'from': K.FROM.get(n, n), **({'takes': lv['takes']} if lv.get('takes') else {})}
                         for n, lv in levels.items()},
              'modes': {n: {'options': md['options'] or [], 'from': K.FROM.get(n, n)} for n, md in modes.items()},

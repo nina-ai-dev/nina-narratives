@@ -8,7 +8,8 @@ KINDS = ('light', 'climate', 'fan', 'humidifier', 'dehumidifier', 'shade', 'door
 CAPABILITIES = ('power', 'level', 'mode', 'motion', 'halt', 'playback')      # a setting has: value
 # the kind's common word, for a device named exactly as its room
 WORD = {'light': 'light', 'climate': 'climate', 'fan': 'fan', 'humidifier': 'humidifier', 'dehumidifier': 'dehumidifier',
-        'shade': 'shade', 'door': 'door', 'water_heater': 'water_heater', 'player': 'player', 'switch': 'switch'}
+        'shade': 'shade', 'door': 'door', 'water_heater': 'water_heater', 'player': 'player', 'switch': 'switch',
+        'sensor': 'sensor'}
 # a domain whose entity is a setting when it is of the config category
 SETTING_DOMAINS = ('number', 'select', 'switch')
 # a cover that lets someone in is a door (a lasting deed); the others shade
@@ -23,6 +24,8 @@ def kind_of(domain, device_class):
         return 'dehumidifier' if device_class == 'dehumidifier' else 'humidifier'
     if domain == 'media_player':
         return 'player'
+    if domain == 'binary_sensor':     # a window's contact: read, never carried (window_open); no other contact yet
+        return 'sensor' if device_class == 'window' else None
     return domain if domain in KINDS else None
 
 
@@ -168,10 +171,13 @@ def readings(domain, state, caps):
 FAMILIES = (('ok', 'missing'), ('is_on', 'is_off'), ('open', 'shut'), ('playing', 'paused', 'idle'))
 
 
-def read(domain, caps):
+def read(domain, caps, device_class=None):
     """How the entity's state is read, as its provider tells the world (metis-worlds home.DDevice.Read): variable →
-    Home Assistant's state → the value ('*': any other state)."""
+    Home Assistant's state → the value ('*': any other state). A window's contact reads window_open, the sensor the
+    devices port names (signs(window_open, airing))."""
     out = {}
+    if domain == 'binary_sensor' and device_class == 'window':
+        out['window_open'] = {'on': 'on', 'off': 'off'}
     if 'power' in caps:
         out['power'] = {**{s: 'off' for s in OFF.get(domain, ('off',))}, '*': 'on'}
     if 'motion' in caps:
