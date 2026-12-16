@@ -100,6 +100,10 @@ def _entity(e):
             a['device_class'] = e['device_class']
     elif d == 'binary_sensor':
         a['device_class'] = e.get('device_class', 'occupancy')
+    if d in ('climate', 'humidifier', 'water_heater'):     # what its own sensor measures, when it has one
+        for key in ('current_temperature', 'current_humidity'):
+            if e.get(key) is not None:
+                a[key] = e[key]
     if f:
         a['supported_features'] = f
     return e.get('state', state), a

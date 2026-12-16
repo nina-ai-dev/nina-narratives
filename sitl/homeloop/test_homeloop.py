@@ -65,6 +65,22 @@ def test_a_windows_contact_reads_window_open():
     assert (d['can'], d['modes'], d['levels']) == ([], {}, {})
     assert {u['entity'] for u in p['unmodelled']} == {'binary_sensor.back_door'}
 
+def test_a_thermostat_measures_its_room():
+    """As the plugin's discovery (nina-ha-plugin TestAThermostatMeasuresItsRoom, and the reference home thermostat,
+    which both read): a climate whose state reports current_temperature and current_humidity declares them as what it
+    measures of its room; its target stays its level. CONTROLS: a thermostat that reports none declares none; the
+    boiler's water is never its room's; the bedroom's thermometer stays the room's own reading."""
+    p = D.discover(home('thermostat').registries())
+    by = {d['entity']: d for d in p['home']['devices']}
+    assert by['climate.heating']['measures'] == {'temperature': 'current_temperature', 'humidity': 'current_humidity'}
+    assert by['climate.heating']['levels']['temperature']['from'] == 'temperature'
+    assert by['climate.bedroom_heating']['measures'] == {'temperature': 'current_temperature'}
+    assert 'measures' not in by['climate.hall_heating']
+    assert 'measures' not in by['water_heater.boiler']
+    rooms = {r['name']: r for r in p['home']['rooms']}
+    assert rooms['Bedroom']['temperature'] == 'sensor.bedroom_thermometer' and 'temperature' not in rooms['Living room']
+
+
 def test_the_world_names_the_house(tmp_path):
     loop = Loop(home('house'), tmp_path)
     found = loop.discover()['found']

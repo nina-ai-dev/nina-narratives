@@ -24,6 +24,14 @@ AIR = {'temperature': 'temperature', 'humidity': 'humidity'}     # a sensor's de
 
 ROOM_READS = ('presence', 'temperature', 'humidity')     # a room's own readings, the world's to read
 
+# what an entity measures of the area it is in, by Home Assistant's own entity model (a room variable → the state
+# attribute), as the plugin's discovery (nina-ha-plugin discover roomMeasures): a climate's current_temperature and
+# current_humidity, a humidifier's current_humidity. Its target of the same quantity is a level, its setting. A water
+# heater's current_temperature is its water's: none. Declared only where its state reports it; the world reads it as
+# the room's where the room has no sensor of its own (metis-worlds home: DDevice.Measures).
+ROOM_MEASURES = {'climate': {'temperature': 'current_temperature', 'humidity': 'current_humidity'},
+                 'humidifier': {'humidity': 'current_humidity'}}
+
 
 def discover(reg, source='ha'):
     home = {'source': source, 'floors': [], 'rooms': [], 'devices': []}
@@ -101,6 +109,10 @@ def discover(reg, source='ha'):
                         for n, lv in levels.items()},
              'modes': {n: {'options': md['options'] or [], 'from': K.FROM.get(n, n)} for n, md in modes.items()},
              'words': [w for w in [attrs(e).get('friendly_name')] if w], 'settings': []}
+        ms = {q: at for q, at in ROOM_MEASURES.get(dom, {}).items()
+              if isinstance(attrs(e).get(at), (int, float)) and not isinstance(attrs(e).get(at), bool)}
+        if ms:
+            d['measures'] = ms
         if area_id in rooms:
             d['room'] = area_id
         home['devices'].append(d)

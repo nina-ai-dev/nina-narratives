@@ -1,0 +1,12 @@
+# A made-up flat whose living room has a thermostat and no thermometer (the Fire, 2026-12-16: comfort said "no
+# thermometer", and a thermostat's target was read as the room's temperature). The thermostat measures its room
+# (current_temperature, current_humidity: declared as its measures); its target is its setting. The bedroom has a
+# thermometer of its own and a thermostat that measures too: the world's rule keeps the thermometer's. The hall's
+# thermostat reports no measure; the boiler's current_temperature is its water's, never the utility room's.
+areas: [Living room, Bedroom, Hall, Utility]
+devices:
+  - {name: Heating, area: Living room, entities: [{domain: climate, temperature: [7, 30], hvac_modes: [heat], current_temperature: 18, current_humidity: 40}]}
+  - {name: Bedroom heating, area: Bedroom, entities: [{domain: climate, temperature: [7, 30], hvac_modes: [heat], current_temperature: 23}]}
+  - {name: Bedroom thermometer, area: Bedroom, entities: [{domain: sensor, device_class: temperature, value: '17'}]}
+  - {name: Hall heating, area: Hall, entities: [{domain: climate, temperature: [7, 30], hvac_modes: [heat]}]}
+  - {name: Boiler, area: Utility, entities: [{domain: water_heater, temperature: [30, 75], current_temperature: 55}]}
