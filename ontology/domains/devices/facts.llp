@@ -94,7 +94,8 @@ class(transfer_switch). kind_holds(has_associated_tag, transfer_switch, equipmen
 class(transformer). kind_holds(has_associated_tag, transformer, equipment_tag).
   kind_holds(has_associated_tag, transformer, transformer_tag). sub_class(transformer, electrical_equipment).
 class(elevator). kind_holds(has_associated_tag, elevator, elevator_tag).
-  kind_holds(has_associated_tag, elevator, equipment_tag). sub_class(elevator, device).
+  kind_holds(has_associated_tag, elevator, equipment_tag). range_includes(carried_by, elevator).
+  sub_class(elevator, device).
 class(fire_safety_equipment). kind_holds(has_associated_tag, fire_safety_equipment, equipment_tag).
   kind_holds(has_associated_tag, fire_safety_equipment, fire_tag).
   kind_holds(has_associated_tag, fire_safety_equipment, safety_tag). sub_class(fire_safety_equipment, device).

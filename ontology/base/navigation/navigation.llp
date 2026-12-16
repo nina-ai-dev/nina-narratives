@@ -1,0 +1,6 @@
+% ontology/base/navigation: the ways between places: points, directed passages, links between storeys, landmarks, exits.
+% Its terms and what is stated of them are in facts.llp; the rules that read them are the logic member's, over
+% the four abstract types an instance completes (sim/world.llp: this module alone).
+% needs: logic agents core places records
+catalog o3_navigation 1.
+types (class property value datatype).

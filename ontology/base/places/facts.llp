@@ -1,4 +1,5 @@
-% ontology/base/places: sites, buildings, storeys, rooms, zones, regions, geometry. Each term it declares, and what is stated of it.
+% ontology/base/places: sites, buildings, storeys, rooms, zones, regions, geometry. Each term it declares, and what
+% is stated of it.
 catalog o3_places_facts 1.
 
 % ── classes, each under its parent ──
@@ -75,7 +76,9 @@ class(accommodation). sub_class(accommodation, place).
 class(camping_pitch). sub_class(camping_pitch, accommodation).
 class(house). sub_class(house, accommodation).
 class(single_family_residence). sub_class(single_family_residence, house).
-class(room). sub_class(room, accommodation). sub_class(room, architecture).
+% a room is a space (BOT): a hallway, a lobby, a stairwell, an entrance and a toilet are rooms here, so each is a
+% space; a corridor is a hallway
+class(room). sub_class(room, accommodation). sub_class(room, architecture). sub_class(room, space).
 class(atrium). sub_class(atrium, room).
 class(auditorium). sub_class(auditorium, room).
 class(back_office). sub_class(back_office, room).
@@ -139,11 +142,12 @@ class(office). sub_class(office, room).
 class(office_landscape). sub_class(office_landscape, office).
 class(office_room). sub_class(office_room, office).
 class(phone_booth). sub_class(phone_booth, office).
-class(personal_hygiene). sub_class(personal_hygiene, room).
-class(disabled_toilet). sub_class(disabled_toilet, personal_hygiene).
-class(sauna). sub_class(sauna, personal_hygiene).
-class(shower_room). sub_class(shower_room, personal_hygiene).
-class(toilet). sub_class(toilet, personal_hygiene).
+% the rooms one washes in (a toilet, a shower room): not the care of oneself, nor a product for it
+class(personal_hygiene_room). sub_class(personal_hygiene_room, room).
+class(disabled_toilet). sub_class(disabled_toilet, personal_hygiene_room).
+class(sauna). sub_class(sauna, personal_hygiene_room).
+class(shower_room). sub_class(shower_room, personal_hygiene_room).
+class(toilet). sub_class(toilet, personal_hygiene_room).
 class(reception). sub_class(reception, room).
 class(recording_room). sub_class(recording_room, room).
 class(recreational_room). sub_class(recreational_room, room).

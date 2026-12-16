@@ -11,6 +11,8 @@ include "base/agents/agents.llp".
 include "base/agents/facts.llp".
 include "base/core/core.llp".
 include "base/core/facts.llp".
+include "base/navigation/navigation.llp".
+include "base/navigation/facts.llp".
 include "base/observation/observation.llp".
 include "base/observation/facts.llp".
 include "base/places/places.llp".

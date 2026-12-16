@@ -1,0 +1,156 @@
+# Finding one's way in a place: an office, a home. The field's entities and how they relate, before any provider
+# (methodology/ONTOLOGY-FIRST.md). Derived on 2026-12-16 from the draft mapper plugin's field, read as text, over BOT
+# (what lies in what), IndoorGML 2.0 (a network of points and directed passages beside the zones) and GeoSPARQL
+# (shapes, kept apart: no way is concluded from one). Each class is a class of the united vocabulary
+# (ontology/base/places, ontology/base/navigation); what follows from the rows is behavior/wayfinding.
+# Its kinds of place are classes, not entities: a corridor is a `hallway`, a lift's shaft an `elevator_shaft`, and a
+# room, a hallway, a lobby, a stairwell, an entrance, a toilet are each a `space`. Individuals are the world's.
+field: wayfinding
+classes: [navigable_point, meeting_point, checkpoint, evacuation_point, exit_point, assembly_point, passage,
+          escape_passage, vertical_link, landmark, orientation_cue, access_audience]      # new; the others exist
+
+entities:
+  # ── what lies in what (BOT) ──
+  site:
+    class: site
+    fields: [name, aliases, timezone]
+    links: {address: address, coordinates: coordinates}
+  building:
+    class: building
+    fields: [name, aliases]
+    links: {part_of: site}
+  storey:
+    class: storey
+    fields: [name, aliases, ordinal]                # ordinal: 0 is the one at the ground, whatever it is called there
+    links: {part_of: building, plan: floor_plan}
+  space:
+    class: space                                    # or any class under it: room, office, hallway, lobby, stairwell, toilet
+    key: "its premises and a permanent id: its number is a name, and two buildings may each have a 214"
+    fields: [name, aliases, capacity]
+    links: {part_of: [storey, space], adjacent_zone: space, open_to: audience}
+    # adjacent_zone: they share a wall. No way through follows from it
+  grounds:
+    class: place                                    # a yard, a car park (parking_facility)
+    fields: [name, aliases, sheltered]
+    links: {part_of: site}
+  portal:
+    class: zone_interface                           # the boundary one goes through; the door in it is a thing
+    fields: [kind]
+    links: {interface_of: [space, grounds], barrier: door}
+  door:
+    class: door
+    fields: [clear_width]
+
+  # ── the network beside it (IndoorGML): topology only ──
+  point:
+    class: navigable_point
+    key: "its premises and a permanent id, the one on its sign or code"
+    fields: [name]
+    links: {in_zone: [space, storey, grounds], at_portal: portal}     # in_zone: exactly one, the nearest
+  meeting_point:
+    class: meeting_point
+    fields: [name, staffed_hours]
+    links: {in_zone: [space, grounds]}
+  checkpoint:
+    class: checkpoint
+    fields: [name]
+    links: {in_zone: [space, grounds]}
+  exit:
+    class: exit_point
+    fields: [name]
+    links: {in_zone: [space, storey, grounds], at_portal: portal}
+  assembly_point:
+    class: assembly_point
+    fields: [name]
+    links: {in_zone: grounds}
+  passage:
+    class: passage
+    key: "its own id: two passages may join the same two points"
+    fields: [kind, seconds, metres, step_free, state]
+    # ONE direction, starts_at to ends_at: the way back is another passage, stated or not there.
+    # kind: walk, door, stairs, ramp, lift, outdoor, bridge. state: passable, blocked, unsure (behavior/wayfinding's
+    # family: one of the three; nobody has looked is unsure). How well a passage is attested is the grounds', not its state
+    links: {starts_at: point, ends_at: point, via_portal: portal, by_link: vertical_link, open_to: audience}
+  escape_passage:
+    class: escape_passage                           # a passage an evacuation plan's arrow marks, with a passage's fields and links
+    fields: [kind, seconds, metres, step_free, state]
+    links: {starts_at: point, ends_at: [point, exit, assembly_point], via_portal: portal, by_link: vertical_link}
+    from: {plan: "an arrow on an evacuation plan; it is a route out only where its end leads to an exit or an assembly point (evacuates)"}
+  vertical_link:
+    class: vertical_link                            # a lift or a stair between its landings; each way between two is a passage by it
+    fields: [name, kind]
+    links: {has_landing: point, carried_by: [lift, stairwell]}
+  lift:
+    class: elevator
+    fields: [name]
+  stairwell:
+    class: stairwell
+    fields: [name]
+    links: {part_of: [storey, building]}
+
+  # ── what one finds the way by ──
+  landmark:
+    class: landmark
+    fields: [sign, description]
+    links: {seen_from: point}
+  cue:
+    class: orientation_cue
+    fields: [text, turn, side]                      # turn and side hold only for one who came by cue_after
+    links: {cue_at: point, cue_after: passage, cue_for: passage, cue_landmark: landmark}
+  audience:
+    class: access_audience                          # an office's: visitor, escorted visitor, employee, authorised staff; a home's: resident, guest
+    fields: [name]
+
+  # ── who and what is looked for: where they are to be found, never where they were seen ──
+  host:
+    class: person
+    fields: [name]
+    links: {assigned_office: space, works_for: unit, meets_visitors_at: meeting_point}
+  unit:
+    class: department
+    fields: [name, aliases]
+    links: {occupies: space, meets_visitors_at: meeting_point}
+  equipment:
+    class: device
+    fields: [name]
+    links: {installed_in: space, served_at: point}
+  meeting:
+    class: appointment
+    fields: [start, end]
+    links: {at: space, meets_visitors_at: meeting_point}
+
+  # ── the map and its grounds ──
+  address:
+    class: address
+    fields: [street, locality, postcode, region, country]
+  coordinates:
+    class: geo_coordinates
+    fields: [latitude, longitude, elevation, accuracy]
+  shape:
+    class: geo_shape                                # an annotation of a place or a passage: no way is read off it
+    fields: [kind, coordinates, accuracy]           # kind: point, line, polygon
+    links: {of: [space, grounds, passage], on: floor_plan}
+  floor_plan:
+    class: floor_plan
+    fields: [revision, scale]
+    links: {of: storey}
+  map:
+    class: map
+    fields: [revision, published]
+    links: {of: site}
+  report:
+    class: statement                                # what somebody says of the place: evidence, not the map
+    fields: [about, text, said_at, until]
+    links: {by: [host, unit]}
+
+operations:
+  find_place: read
+  list_places: read
+  find_way: read
+  report: {deed: note, class: statement}
+
+open:
+  - "A person's observed or estimated place is left out: it needs their own opt-in (methodology/OFFICE-SENSING.md). assigned_office and meets_visitors_at stay."
+  - "Whether a changed map may be published, and to whom a place is told, are rules of hers, not fields."
+  - "The staff's tool (surveys, proposals, estimates, revisions under review) is its own: none of it is an entity here."
+  - "assigned_office, meets_visitors_at, occupies, installed_in, served_at are the field's links, not yet properties of the vocabulary."

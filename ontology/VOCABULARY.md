@@ -5,8 +5,8 @@ provenance ("we will never keep them backward compatible and consistent"), split
 contradictions verified on the one tree and its relations.
 
 A term is a plain name (`person`, `sensor_point`, `temperature`, `deg_c_unit`), declared once, in the module of its
-domain; one tree of classes under one top; no contradiction allowed. 12,035 terms (5,021 classes, 2,524 properties,
-4,456 values, 34 datatypes) and 78,625 statements, in 17 modules, kept by hand. It was written from 19 published
+domain; one tree of classes under one top; no contradiction allowed. 12,088 terms (5,057 classes, 2,541 properties,
+4,456 values, 34 datatypes) and 78,810 statements, in 18 modules, kept by hand. It was written from 19 published
 vocabularies (`NOTICE.md` names them, as their licences ask) and from the classes of her own ontology
 (`../ontology/classes`), and keeps no record of which term came from where. No image includes it yet, and no rule
 of hers reads it yet: "Her own classes" below says where that stands.
@@ -26,6 +26,7 @@ entity); a lower one never knows.
 | | `quantities` | kinds of quantity, units, prefixes, systems of units, dimensions |
 | | `observation` | sensors and actuators, observations, samples, what is observed and what it is observed of |
 | | `places` | sites, buildings, storeys, rooms, zones, regions, geometry |
+| | `navigation` | the ways between places: points, directed passages, links between storeys, landmarks, exits |
 | | `agents` | people, groups, organizations, roles, membership, contact details |
 | | `actions` | what is done and what happens, who did what |
 | | `records` | documents, datasets, catalogs, creative works, media |

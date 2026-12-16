@@ -45,10 +45,10 @@ class(temperature). class(temporal_entity). class(temporal_position). class(ther
 class(thing). class(time). class(torque). class(transmittance). class(tvoc). class(tvoc_concentration). class(unit).
 class(voltage). class(voltage_angle). class(voltage_imbalance). class(volume). class(volume_flow_rate). class(water).
 class(wet_bulb_temperature). class(wind_direction). class(zenith_angle). class(zone_air). datatype(any_uri).
-datatype(string). property(broader). property(consumes). property(controls). property(deployed_system).
-property(description). property(detects). property(for_property). property(has_area). property(has_deployment).
-property(has_feature_kind). property(has_function). property(has_input). property(has_manufacturer).
-property(has_model). property(has_output). property(has_point). property(has_property).
+datatype(string). property(broader). property(carried_by). property(consumes). property(controls).
+property(deployed_system). property(description). property(detects). property(for_property). property(has_area).
+property(has_deployment). property(has_feature_kind). property(has_function). property(has_input).
+property(has_manufacturer). property(has_model). property(has_output). property(has_point). property(has_property).
 property(has_property_of_interest). property(has_property_value). property(has_quantity_kind). property(has_state).
 property(has_state_of_interest). property(has_state_value). property(has_sub_system). property(has_substance).
 property(has_tag). property(has_timestamp). property(hosts). property(implemented_by). property(implements).

@@ -1,0 +1,72 @@
+% ontology/base/navigation: the ways between places: points, directed passages, links between storeys, landmarks,
+% exits. Each term it declares, and what is stated of it.
+catalog o3_navigation_facts 1.
+
+% ── classes, each under its parent ──
+% where one stands and chooses the way on (IndoorGML: a node of the network). It lies in a zone and is none: a room
+% one can stand in has points, and a room with none is simply not mapped yet
+class(navigable_point). disjoint(navigable_point, building). disjoint(navigable_point, site).
+  disjoint(navigable_point, space). disjoint(navigable_point, storey). sub_class(navigable_point, place).
+% where an escape may end: out of the building, or gathered
+class(evacuation_point). sub_class(evacuation_point, navigable_point).
+class(assembly_point). sub_class(assembly_point, evacuation_point).
+class(exit_point). sub_class(exit_point, evacuation_point).
+% a point one goes on from only once somebody has let one through (a reception desk, a gate)
+class(checkpoint). sub_class(checkpoint, navigable_point).
+% where a visitor is met, whatever room the one who meets them sits in
+class(meeting_point). sub_class(meeting_point, navigable_point).
+% one way from one point to the next, in ONE direction (an IndoorGML transition): the way back is another passage,
+% and exists only if it is stated. Two zones that touch (adjacent_zone) state none: a shared wall is no way through
+class(passage). card(passage, ends_at, exactly_1). card(passage, starts_at, exactly_1).
+  disjoint(passage, zone_interface). sub_class(passage, intangible).
+% a passage an evacuation plan's arrow marks, towards an exit. That it does lead to one is concluded
+% (behavior/wayfinding: evacuates), never assumed
+class(escape_passage). sub_class(escape_passage, passage).
+% what joins landings on several storeys (a lift, a stair): each ride or flight, one way, is a passage by it, so one
+% lift out of order stops several passages and removes none
+class(vertical_link). disjoint(vertical_link, passage). sub_class(vertical_link, intangible).
+% what one finds the way by: anything that is seen and known again (a sofa, a sign, a stairwell), so under no upper
+% class of its own
+class(landmark). sub_class(landmark, thing).
+% what is said to somebody at a point about the passage to take. Left and right hold only for one who came by the
+% passage it names (cue_after)
+class(orientation_cue). sub_class(orientation_cue, statement).
+% those a way or a place is open to (a visitor, a guest, who works or lives there): each place names its own
+class(access_audience). sub_class(access_audience, audience).
+
+% ── properties ──
+property(in_zone). domain(in_zone, navigable_point). functional(in_zone). object_property(in_zone).
+  range(in_zone, place). sub_property(in_zone, contained_in_place).
+% the point is on one side of that boundary (a doorway has one on each side)
+property(at_portal). domain(at_portal, navigable_point). object_property(at_portal). range(at_portal, zone_interface).
+property(starts_at). domain(starts_at, passage). functional(starts_at). object_property(starts_at).
+  range(starts_at, navigable_point).
+property(ends_at). domain(ends_at, passage). functional(ends_at). object_property(ends_at).
+  range(ends_at, navigable_point).
+property(via_portal). domain(via_portal, passage). object_property(via_portal). range(via_portal, zone_interface).
+property(by_link). domain(by_link, passage). functional(by_link). object_property(by_link).
+  range(by_link, vertical_link).
+property(has_landing). domain(has_landing, vertical_link). object_property(has_landing).
+  range(has_landing, navigable_point).
+% what one goes up or down in: a device (a lift) or a room (a stairwell)
+property(carried_by). domain(carried_by, vertical_link). object_property(carried_by).
+  range_includes(carried_by, stairwell).
+% one can get from the first to the second, over any number of passages. Not symmetric: a one-way exit leads out and
+% not in
+property(leads_to). domain(leads_to, navigable_point). object_property(leads_to). range(leads_to, navigable_point).
+  transitive(leads_to).
+% one passage leads from the first to the second
+property(next_point). object_property(next_point). sub_property(next_point, leads_to).
+property(seen_from). domain(seen_from, landmark). object_property(seen_from). range(seen_from, navigable_point).
+property(cue_at). domain(cue_at, orientation_cue). functional(cue_at). object_property(cue_at).
+  range(cue_at, navigable_point).
+% the passage one has just come by: with none said, the cue holds from anywhere and names no side
+property(cue_after). domain(cue_after, orientation_cue). functional(cue_after). object_property(cue_after).
+  range(cue_after, passage).
+property(cue_for). domain(cue_for, orientation_cue). functional(cue_for). object_property(cue_for).
+  range(cue_for, passage).
+property(cue_landmark). domain(cue_landmark, orientation_cue). object_property(cue_landmark).
+  range(cue_landmark, landmark).
+% said of a passage or a place. With none said, nobody is known to be let in: it is not open to all
+property(open_to). domain_union(open_to, passage). domain_union(open_to, place). object_property(open_to).
+  range(open_to, access_audience).

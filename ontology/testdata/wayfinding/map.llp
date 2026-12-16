@@ -1,0 +1,48 @@
+% An invented office (two buildings, each with a room 214) and an invented home: the instance of wayfinding's abstract
+% types that test_wayfinding.py loads. No place here is anybody's.
+% The office: the reception (g) and the two landings (l1) are joined by a lift and by a stair, each way a passage. The
+% garden exit of mill opens outwards only; the yard is where people gather. birch shares a wall with reception's
+% building and no passage says one can go through it.
+catalog onto_wayfinding_map 1.
+type zone {office_site mill mill_g mill_l1 reception green_hall cedar_214 barn barn_g birch_214 yard
+           home ground_floor hall kitchen living_room porch}.
+type point {desk lift_g lift_l1 cedar_door garden_exit yard_tree birch_door
+            hall_mat kitchen_table sofa front_step}.
+type passage {desk_to_lift lift_to_desk lift_up lift_down stairs_up stairs_down to_cedar from_cedar
+              desk_to_garden garden_to_yard yard_to_birch wrong_arrow
+              hall_to_kitchen kitchen_to_hall kitchen_to_living living_to_hall hall_to_step step_to_hall}.
+
+part_of(mill, office_site). part_of(barn, office_site). part_of(yard, office_site).
+part_of(mill_g, mill). part_of(mill_l1, mill). part_of(barn_g, barn).
+part_of(reception, mill_g). part_of(green_hall, mill_l1). part_of(cedar_214, mill_l1). part_of(birch_214, barn_g).
+in_zone(desk, reception). in_zone(lift_g, mill_g). in_zone(lift_l1, green_hall). in_zone(cedar_door, cedar_214).
+in_zone(garden_exit, mill_g). in_zone(yard_tree, yard). in_zone(birch_door, birch_214).
+ends_escape(garden_exit). ends_escape(yard_tree).
+
+starts_at(desk_to_lift, desk).          ends_at(desk_to_lift, lift_g).
+starts_at(lift_to_desk, lift_g).        ends_at(lift_to_desk, desk).
+starts_at(lift_up, lift_g).             ends_at(lift_up, lift_l1).
+starts_at(lift_down, lift_l1).          ends_at(lift_down, lift_g).
+starts_at(stairs_up, lift_g).           ends_at(stairs_up, lift_l1).
+starts_at(stairs_down, lift_l1).        ends_at(stairs_down, lift_g).
+starts_at(to_cedar, lift_l1).           ends_at(to_cedar, cedar_door).
+starts_at(from_cedar, cedar_door).      ends_at(from_cedar, lift_l1).
+starts_at(desk_to_garden, desk).        ends_at(desk_to_garden, garden_exit).
+starts_at(garden_to_yard, garden_exit). ends_at(garden_to_yard, yard_tree).
+starts_at(yard_to_birch, yard_tree).    ends_at(yard_to_birch, birch_door).
+starts_at(wrong_arrow, desk).           ends_at(wrong_arrow, birch_door).
+% the evacuation plan's arrows: down the stair (never the lift), past the desk, out, and to the yard; and one read wrong
+escape(from_cedar). escape(stairs_down). escape(lift_to_desk). escape(desk_to_garden). escape(garden_to_yard).
+escape(wrong_arrow).
+
+part_of(ground_floor, home). part_of(porch, home).
+part_of(hall, ground_floor). part_of(kitchen, ground_floor). part_of(living_room, ground_floor).
+in_zone(hall_mat, hall). in_zone(kitchen_table, kitchen). in_zone(sofa, living_room). in_zone(front_step, porch).
+ends_escape(front_step).
+starts_at(hall_to_kitchen, hall_mat).        ends_at(hall_to_kitchen, kitchen_table).
+starts_at(kitchen_to_hall, kitchen_table).   ends_at(kitchen_to_hall, hall_mat).
+starts_at(kitchen_to_living, kitchen_table). ends_at(kitchen_to_living, sofa).
+starts_at(living_to_hall, sofa).             ends_at(living_to_hall, hall_mat).
+starts_at(hall_to_step, hall_mat).           ends_at(hall_to_step, front_step).
+starts_at(step_to_hall, front_step).         ends_at(step_to_hall, hall_mat).
+escape(kitchen_to_hall). escape(living_to_hall). escape(hall_to_step).

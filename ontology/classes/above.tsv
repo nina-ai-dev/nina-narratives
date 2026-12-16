@@ -26,6 +26,7 @@ acceptable_use_policy	thing
 acceptor_density	thing	
 acceptor_ionization_energy	thing	
 access_action	occurrence	
+access_audience	thing	
 access_control_equipment	device	
 access_control_method	thing	
 access_control_zone	place	
@@ -246,6 +247,7 @@ artery	thing
 article	information	
 ask_action	occurrence	
 ask_public_news_article	information	
+assembly_point	place	
 assertion	thing	
 assess_action	occurrence	
 assessment	thing	
@@ -567,6 +569,7 @@ check_in_action	occurrence
 check_out_action	occurrence	
 check_valve	device	
 checkout_page	information	
+checkpoint	place	
 chemical_affinity	thing	
 chemical_consumption_per_mass	thing	
 chemical_potential	thing	
@@ -1585,11 +1588,13 @@ equivalent_molar	thing
 erase_action	occurrence	
 error	occurrence	
 error_report	information	
+escape_passage	thing	
 establish_contractual_agreement	thing	
 ethernet_port	device	
 ethernet_switch	device	
 eu_energy_efficiency_enumeration	thing	
 eula	thing	
+evacuation_point	place	
 evaluation_of_individuals	thing	
 evaluation_scoring	thing	
 evaporative_heat_exchanger	device	
@@ -1635,6 +1640,7 @@ exhaust_damper	device
 exhaust_fan	device	airing
 exhibition_event	occurrence	
 exhibition_room	place	
+exit_point	place	
 expansion_ratio	thing	
 expectation_status	thing	
 expected	thing	
@@ -2271,6 +2277,7 @@ lamp	physical_object	lighting
 landau_ginzburg_number	thing	
 lande_g_factor	thing	
 landform	place	
+landmark	thing	
 landmarks_or_historical_buildings	place	
 language	thing	
 lapse_rate	thing	
@@ -2754,6 +2761,7 @@ medium_temperature_hot_water_differential_pressure_load_shed_setpoint	informatio
 medium_temperature_hot_water_differential_pressure_load_shed_status_point	information	
 medium_temperature_hot_water_differential_pressure_sensor_point	information	
 medium_temperature_hot_water_differential_pressure_setpoint	information	
+meeting_point	place	
 meeting_room	place	
 melting_point	thing	
 member	agent	
@@ -2942,6 +2950,7 @@ natural_gas_seismic_shutoff_valve	closure device
 natural_gas_temperature_sensor_point	information	
 natural_gas_usage_sensor_point	information	
 natural_logarithmic_median_information_flow	thing	
+navigable_point	place	
 nda	thing	
 nearly_global_scale	thing	
 necessity	thing	
@@ -3162,6 +3171,7 @@ organization_role	thing
 organizational_collaboration	agent	
 organizational_unit	agent	
 organize_action	occurrence	
+orientation_cue	statement	
 osmolality	thing	
 osmotic_coefficient	thing	
 osmotic_concentration	thing	
@@ -3241,6 +3251,7 @@ particulate_matter	thing
 particulate_matter_sensor_point	information	
 partition	physical_object	
 party_collection	agent	
+passage	thing	
 passive_chilled_beam	device	
 passive_right	thing	
 passively_involved	thing	
@@ -3285,7 +3296,7 @@ personal_data	information
 personal_data_audit	thing	
 personal_data_handling	thing	
 personal_data_process	thing	
-personal_hygiene	place	
+personal_hygiene_room	place	
 personal_name	information	
 personal_profile_document	document	
 personal_space	place	
@@ -4760,6 +4771,7 @@ ventilation_air_system	thing
 ventilation_rate_per_floor_area	thing	
 verification	thing	
 verified_data	information	
+vertical_link	thing	
 vertical_velocity	thing	
 vessel	thing	
 veterinary_care	agent	

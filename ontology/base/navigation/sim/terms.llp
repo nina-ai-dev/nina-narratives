@@ -1,0 +1,10 @@
+% ontology/base/navigation alone: its own terms and those of other modules that it names, by type.
+% DERIVED by tools/terms.py: do not edit.
+catalog o3_navigation_terms 1.
+type class {access_audience assembly_point audience building checkpoint escape_passage evacuation_point exit_point
+  intangible landmark meeting_point navigable_point orientation_cue passage place site space stairwell statement
+  storey thing vertical_link zone_interface}.
+type property {at_portal by_link carried_by contained_in_place cue_after cue_at cue_for cue_landmark ends_at
+  has_landing in_zone leads_to next_point open_to seen_from starts_at via_portal}.
+type value {}.
+type datatype {}.

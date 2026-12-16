@@ -1,0 +1,5 @@
+% ontology/base/navigation alone: the declarations of the other modules' terms that it names (their own modules
+% make them when all are loaded together). DERIVED by tools/terms.py: do not edit.
+catalog o3_navigation_named 1.
+class(audience). class(building). class(intangible). class(place). class(site). class(space). class(stairwell).
+class(statement). class(storey). class(thing). class(zone_interface). property(contained_in_place).
