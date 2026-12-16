@@ -80,7 +80,9 @@ class Skills:
         is not cmd_air(off, {device})); a slot is any argument. kind: the request's kind of device, in its card's
         words (its subject's `kind`: light), where the card has kinds: the deed its verbs do on that kind's class
         (ON on a light is begin lighting); a kind its verbs do not reach, or that the card has no word for, is
-        declined (None), never guessed."""
+        declined (None), never guessed. A verb over kinds asked with no kind is declined too: its deed has no class
+        until the device's kind is known (the kind comes from the world's device: loop.py kind_named, as nina-live's
+        core/kinds.go reads it from the resolved device), and her rules are never asked on no class."""
         if isinstance(self.spec.get(member), str):
             return self.spec[member]
         pred, args = template(atom)
@@ -90,7 +92,8 @@ class Skills:
             cls = self.notions[member].get(kind)
             known = {dk for v, _ in rows for dk in self.kinds.get((member, v), ()) if cls and dk[1] == cls}
         else:
-            known = {what for _, what in rows}
+            over = bool(self.notions.get(member))
+            known = {what for _, what in rows if not (over and isinstance(what, tuple) and what[1] is None)}
         if len(known) > 1:
             raise Ambiguous('%s %s: %s' % (member, atom, sorted(map(str, known))))
         return known.pop() if known else None

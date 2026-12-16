@@ -39,7 +39,10 @@ def test_every_command_atom_is_one_deed_or_a_question():
     s, seen = of.Skills(DEVICES), 0
     for d, pred, entry in atoms():
         got = s.of(d, pred)
-        assert got == (tuple(entry) if isinstance(entry, list) else entry), (d, pred)
+        want = tuple(entry) if isinstance(entry, list) else entry
+        if isinstance(want, tuple) and want[1] is None and s.notions.get(d):
+            want = None  # a verb over kinds asked with no kind: declined (its class is the device's kind's)
+        assert got == want, (d, pred)
         seen += 1
     assert seen >= 41
 
@@ -293,3 +296,25 @@ def test_mild_task_dispatch_respects_enforce_permissions(mode, role, origin, goe
     request = {'member': 'escalate', 'atom': 'cmd_escalate(escalate)', 'role': role, 'origin': origin}
     assert bool(gate.request(0, request)) is goes_now
     assert len(gate.queue) == 1
+
+
+def test_a_verb_over_kinds_with_no_kind_is_declined(feed):
+    """A say from an utterance names a device, not its kind (metis-releaser, the release gate: reading-a and reading-b
+    asked the director asked(begin, None), refused as no_answer). With no kind, a verb over kinds (ON on the devices
+    card) has no class: declined (None), never asked on no class. CONTROLS: with the device's kind it is begin
+    lighting; a verb of that card with a class of its own (SOUND: begin alarming) needs no kind."""
+    assert feed.skills.of('devices', 'cmd(turn_on)') is None
+    assert feed.skills.of('devices', 'cmd(turn_on)', 'light') == ('begin', 'lighting')
+    assert feed.skills.of('devices', 'cmd(sound)') == ('begin', 'alarming')
+
+
+def test_the_kind_is_the_named_devices():
+    """The kind a request carries is the world's: the discovered kind of the devices it named, when one; several
+    kinds, or a device of no known kind, give none (and the card's verb is declined)."""
+    import loop
+    kind_of = {'bay_lamp': 'light', 'cove_lamp': 'light', 'hall_door': 'door'}
+    assert loop.kind_named(['bay_lamp'], kind_of) == 'light'
+    assert loop.kind_named(['bay_lamp', 'cove_lamp'], kind_of) == 'light'
+    assert loop.kind_named(['bay_lamp', 'hall_door'], kind_of) is None
+    assert loop.kind_named(['bay_lamp', 'unknown'], kind_of) is None
+    assert loop.kind_named([], kind_of) is None

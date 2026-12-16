@@ -135,6 +135,16 @@ def edge_of(ev, edges, capabilities):
     return None
 
 
+def kind_named(members, kind_of):
+    """The kind of the devices the world named (members: their uids; kind_of: each discovered device's kind, in its
+    card's words), when they are of one kind; else None. A verb over kinds (the devices card) is a deed on that kind's
+    class: the kind is the world's, read from the device named, never from the words that named it (nina-live
+    core/kinds.go: each resolved device's label). Devices of several kinds, or one whose kind is not known: None, and
+    the card's verb is declined (ontology_feed.Skills.of), never asked on no class."""
+    kinds = {kind_of.get(x) for x in members or ()}
+    return kinds.pop() if len(kinds) == 1 and None not in kinds else None
+
+
 def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, llm=None, answers=None, card_answers=None, voice_records=None, dialogue_tape=None, recover_steering=True):
     sc = scenario if scenario is not None else yaml.safe_load(Path(scenario_path).read_text())
     base = Path(scenario_path).parent
@@ -544,9 +554,9 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                                                   'k': k}, sort_keys=True) + '\n')
                             # the kind of what the world named, when its members are of one kind: a verb over kinds (the
                             # devices card) is a deed on that kind's class, so the gate and the feed ask it on that class
-                            kinds = {kind_of.get(x) for x in (fo.get('Subject') or {}).get('members') or ()} - {None}
-                            if len(kinds) == 1 and not ev['subject'].get('kind'):
-                                ev = dict(ev, subject=dict(ev['subject'], kind=kinds.pop()))
+                            kind = kind_named((fo.get('Subject') or {}).get('members'), kind_of)
+                            if kind and not ev['subject'].get('kind'):
+                                ev = dict(ev, subject=dict(ev['subject'], kind=kind))
                         if ev['member'] == 'scenes':
                             scene_except = ev.get('except')
                         person_cmds.append(ev)
