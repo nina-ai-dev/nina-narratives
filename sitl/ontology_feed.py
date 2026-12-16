@@ -55,6 +55,13 @@ class Skills:
 
     def __init__(self, packages):
         self.spec, self.rows, self.ends = ports.skills(packages), {}, {}
+        # a verb over several kinds of device (the devices card) is a deed on the class of the called device's kind:
+        # each verb's (deed, class) per kind, and the card's words for its kinds (its notions: light -> lighting)
+        self.kinds, self.notions = {}, {}
+        for d, b in ports.of(packages).items():
+            self.notions[d] = {n: c['class'] for n, c in (b.get('concepts') or {}).items()}
+            for v, o in (b.get('offers') or {}).items():
+                self.kinds[(d, v)] = {tuple(x) for x in o.get('kinds') or [[o['deed'], o['class']]]}
         for d, verbs in self.spec.items():
             f = Path(packages) / d / 'intent.yaml'
             if not isinstance(verbs, dict) or not f.is_file():
@@ -67,15 +74,23 @@ class Skills:
                 what = tuple(what) if isinstance(what, list) else what
                 self.rows.setdefault((d, pred), []).append((args, row['verb'], what))
 
-    def of(self, member, atom):
+    def of(self, member, atom, kind=None):
         """(deed, class), or `reads` / `replays`, or None when nothing says what it is. An atom is the row whose
         template it fills: the same predicate, and each of the row's constants in its place (cmd_air(on, {device})
-        is not cmd_air(off, {device})); a slot is any argument."""
+        is not cmd_air(off, {device})); a slot is any argument. kind: the request's kind of device, in its card's
+        words (its subject's `kind`: light), where the card has kinds: the deed its verbs do on that kind's class
+        (ON on a light is begin lighting); a kind its verbs do not reach, or that the card has no word for, is
+        declined (None), never guessed."""
         if isinstance(self.spec.get(member), str):
             return self.spec[member]
         pred, args = template(atom)
-        known = {what for want, _, what in self.rows.get((member, pred), [])
-                 if len(want) == len(args) and all(w is None or w == a for w, a in zip(want, args))}
+        rows = [(v, what) for want, v, what in self.rows.get((member, pred), [])
+                if len(want) == len(args) and all(w is None or w == a for w, a in zip(want, args))]
+        if kind and self.notions.get(member):
+            cls = self.notions[member].get(kind)
+            known = {dk for v, _ in rows for dk in self.kinds.get((member, v), ()) if cls and dk[1] == cls}
+        else:
+            known = {what for _, what in rows}
         if len(known) > 1:
             raise Ambiguous('%s %s: %s' % (member, atom, sorted(map(str, known))))
         return known.pop() if known else None
@@ -132,16 +147,16 @@ class Feed:
             return self._said('noted_atoms', {'atoms': list(atoms)}, why=str(e))
         return self._said('noted_atoms', {'atoms': list(atoms)}, fired=fired)
 
-    def ask(self, member, atom, origin, readings=(), request_id=None):
-        """A request, as it comes in. → what is logged: the deed and class, and the director's decision. Step 1 does
-        nothing with it."""
+    def ask(self, member, atom, origin, readings=(), request_id=None, kind=None):
+        """A request, as it comes in (kind: its subject's kind of device, Skills.of). → what is logged: the deed and
+        class, and the director's decision. Step 1 does nothing with it."""
         if origin not in ORIGINS:
             origin = 'unknown'
         rec = {'member': member, 'atom': atom, 'origin': origin, 'asked_as': OPEN_ROLE}
         if request_id is not None:
             rec['request'] = request_id
         try:
-            what = self.skills.of(member, atom)
+            what = self.skills.of(member, atom, kind)
         except Ambiguous as e:
             return self._said('ask', rec, decision='unmapped', why=str(e))
         if not isinstance(what, tuple):

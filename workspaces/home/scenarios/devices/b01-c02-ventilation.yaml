@@ -12,7 +12,7 @@ truth:
   devices: {u1: {obeys: true, delay_s: 3}, u2: {obeys: false}}
 script:
   - {at: 10, kind: ha_state, ha: {entity_id: binary_sensor.sim_bedroom_presence, state: "on", attributes: {}}}
-  - {at: 20, kind: say, member: air, atom: "cmd_air_on(u1)", words: "start the bedroom ventilation"}
-  - {at: 40, kind: say, member: air, atom: "cmd_air_on(u2)", words: "and the living room's"}
+  - {at: 20, kind: say, member: air, atom: "cmd_air(on,u1)", words: "start the bedroom ventilation"}
+  - {at: 40, kind: say, member: air, atom: "cmd_air(on,u2)", words: "and the living room's"}
 expect:
   - {producer: world, key: u2.power}     # commanded on, no reading: the world's own surprise

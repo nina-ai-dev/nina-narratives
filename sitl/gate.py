@@ -79,7 +79,7 @@ class Gate:
 
     def _deed(self, p):
         try:
-            what = self.skills.of(p['member'], p['atom'])
+            what = self.skills.of(p['member'], p['atom'], (p.get('subject') or {}).get('kind'))
         except ValueError as e:                      # one atom, two deeds: never guessed
             return None, 'ambiguous: %s' % e
         return (what, None) if isinstance(what, tuple) else (None, what)

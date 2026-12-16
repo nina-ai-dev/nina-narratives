@@ -641,7 +641,8 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
                     request_id = '%s:%d:say%d' % (run_id, k, i)
                     payload = None
                     if onto:
-                        asked = onto.ask(p['member'], p['atom'], p.get('origin', 'voice'), request_id=request_id)
+                        asked = onto.ask(p['member'], p['atom'], p.get('origin', 'voice'), request_id=request_id,
+                                         kind=(p.get('subject') or {}).get('kind'))
                         onto.open.append((k, asked))
                         payload = {'ontology_request': request_id}
                     elif gate:                                 # the gate links the act that carries it out to the request

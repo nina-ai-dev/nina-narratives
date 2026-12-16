@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ontology_feed as of  # noqa: E402
@@ -43,10 +44,17 @@ def test_every_command_atom_is_one_deed_or_a_question():
     assert seen >= 41
 
 
-def test_on_and_off_are_verbs_not_booleans(feed):
-    """YAML reads a plain ON as true: every ON and OFF was unmapped when the files were read that way."""
-    for d, on, off, cls in (('devices', 'cmd(turn_on)', 'cmd(turn_off)', 'lighting'), ('air', 'cmd_air(on,x)', 'cmd_air(off,x)', 'airing')):
-        assert feed.skills.of(d, on) == ('begin', cls) and feed.skills.of(d, off) == ('end', cls)
+def test_on_and_off_are_verbs_not_booleans(feed, tmp_path):
+    """YAML reads a plain ON as true: every ON and OFF was unmapped when the files were read that way. The devices
+    card is over kinds (s-bc9a6dee): its ON and OFF are asked on a light, its subject's kind, as a person's "the
+    lights" names it (the lights card it replaced was lighting's only)."""
+    for d, on, off, cls, kind in (('devices', 'cmd(turn_on)', 'cmd(turn_off)', 'lighting', 'light'),
+                                  ('air', 'cmd_air(on,x)', 'cmd_air(off,x)', 'airing', None)):
+        assert feed.skills.of(d, on, kind) == ('begin', cls) and feed.skills.of(d, off, kind) == ('end', cls)
+    # CONTROL: read as YAML reads it, a plain ON is no verb; ports.words keeps it one
+    (tmp_path / 'v.yaml').write_text('verb: ON\n')
+    assert yaml.safe_load((tmp_path / 'v.yaml').read_text())['verb'] is True
+    assert of.words(tmp_path / 'v.yaml')['verb'] == 'ON'
 
 
 def test_one_predicate_is_as_many_deeds_as_its_rows_constants(feed):
@@ -79,16 +87,57 @@ def test_an_unknown_atom_and_package_are_unmapped_and_questions_are_not_asked(fe
     assert feed.ask('habits', 'anything', 'voice')['decision'] == 'replays'
 
 
+def asked(skills):
+    """(member, atom, kind) of every verb that is a deed: a card over kinds (a verb of it has no one class: the
+    devices card) asked on each kind of device each verb reaches, in the card's words (light, door); the others
+    without a kind, a slot as x (atoms())."""
+    for d, verbs in of.ports.skills(DEVICES).items():
+        if not isinstance(verbs, dict):
+            continue
+        over = any(isinstance(w, list) and w[1] is None for w in verbs.values())
+        for row in of.words(DEVICES / d / 'intent.yaml')['map']:
+            a = re.sub(r'\{[^{}]*\}', 'x', row['atom'].replace(' ', ''))
+            if not isinstance(verbs[row['verb']], list):
+                continue
+            if not over:
+                yield d, a, None
+                continue
+            for n, c in sorted(skills.notions[d].items()):
+                if any(k[1] == c for k in skills.kinds[(d, row['verb'])]):
+                    yield d, a, n
+
+
 def test_every_skill_gets_an_answer(feed):
-    """Mild deeds go. An explicit owner request supplies consent for Agenda REMOVE, forgetting a routine, and opening a door."""
-    got = {}
-    for d, pred, entry in atoms():
-        if isinstance(entry, list):
-            got[(d, pred)] = (feed.ask(d, pred, 'voice')['decision'], tuple(entry))
-    assert {k: v for k, v in got.items() if v[0] not in ('go', 'held_nothing_against')} == {}
-    held = sorted(k for k, v in got.items() if v[0] == 'held_nothing_against')   # opening a door: it lets people in
-    assert held == [('agenda', 'cmd_remove(my_tasks)'), ('agenda', 'cmd_remove(x)'), ('devices', 'cmd(open)'),
-                    ('routines', 'cmd_routine(retire)'), ('told', 'cmd_told(forget,x)')]
+    """Mild deeds go. An explicit owner request supplies consent for Agenda REMOVE, forgetting a routine, opening a
+    door or a valve, and silencing a siren or disarming an alarm. A verb over kinds is asked on each kind it reaches
+    (ON on a light is begin lighting): asked with no kind it is a deed on no class, and nothing answers it."""
+    got = {(d, a, n): feed.ask(d, a, 'voice', kind=n)['decision'] for d, a, n in asked(feed.skills)}
+    assert len([k for k in got if k[2]]) >= 50                                  # the devices card's verbs, by kind
+    assert {k: v for k, v in got.items() if v not in ('go', 'held_nothing_against')} == {}
+    held = sorted((k for k, v in got.items() if v == 'held_nothing_against'), key=str)   # a door lets people in
+    assert held == [('agenda', 'cmd_remove(my_tasks)', None), ('agenda', 'cmd_remove(x)', None),
+                    ('devices', 'cmd(disarm)', 'alarm'), ('devices', 'cmd(open)', 'door'),
+                    ('devices', 'cmd(open)', 'valve'), ('devices', 'cmd(silence)', 'siren'),
+                    ('routines', 'cmd_routine(retire)', None), ('told', 'cmd_told(forget,x)', None)]
+    # CONTROL: a kind the verb does not reach, or no word of the card's, is declined, never guessed
+    assert feed.ask('devices', 'cmd(turn_on)', 'voice', kind='window')['decision'] == 'unmapped'
+    assert feed.ask('devices', 'cmd(turn_on)', 'voice', kind='lamp')['decision'] == 'unmapped'
+
+
+def test_a_scenarios_say_is_a_command_of_its_card():
+    """Every person's command a scenario over the home's devices scripts is a row of its card's intent map (a lift
+    renames its atoms: b01-c02's cmd_air_on(u1) stayed when air's became cmd_air(on, u1), and nothing took it)."""
+    s, seen = of.Skills(DEVICES), 0
+    for f in sorted((ROOT / 'workspaces').glob('*/scenarios/**/*.yaml')):
+        sc = yaml.safe_load(f.read_text())
+        if not isinstance(sc, dict) or (f.parent / str(sc.get('workspace'))).resolve() != DEVICES.resolve():
+            continue
+        for ev in sc.get('script') or []:
+            if isinstance(ev, dict) and ev.get('kind') == 'say' and ev.get('atom'):
+                assert s.of(ev['member'], ev['atom']) is not None, (f.name, ev['atom'])
+                seen += 1
+    assert seen >= 2
+    assert s.of('air', 'cmd_air_on(u1)') is None                       # CONTROL: the atom before the air lift
 
 
 def test_the_origin_is_kept_and_the_rules_never_see_it(feed):
