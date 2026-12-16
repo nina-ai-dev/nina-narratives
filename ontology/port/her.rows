@@ -1,7 +1,7 @@
 # metis rows — catalog onto_her_port v1; GENERATED, do not edit.
 W 1
 E spans guard again_after
-E showing class shows_within nameless
+E showing class shows_within nameless sub_class
 T class - closed thing agent person group service_agent place device opening window closure door lock supply food cleaner tool record plan appointment entry automation_definition statement occurrence activity guarding alarming watching function phenomenon procedure mowing cooking washing cleaning gathering meeting meal rest sleep play music viewing bathing task airing heating cooling dehumidifying humidifying water_heating lighting shading timer scene mood climate weather rain sunshine frost heatwave storm hazard smoke leak gas_hazard overheating arrival lingering coming_back work journey leg stop departure disruption ticket order parcel delivery recipe calendar document document_collection feed physical_object information unnamed_a unnamed_b unnamed_c
 T ported class closed standing_open
 T guard - closed alerts ideas
@@ -34,3 +34,94 @@ h shading light moment
 h viewing noise moment
 h washing noise moment
 h water_heating consumption moment
+H sub_class
+h activity occurrence
+h agent thing
+h airing function
+h alarming activity
+h appointment plan
+h arrival activity
+h automation_definition plan
+h bathing activity
+h calendar record
+h cleaner supply
+h cleaning procedure
+h climate function
+h closure physical_object
+h coming_back arrival
+h cooking procedure
+h cooling function
+h dehumidifying function
+h delivery phenomenon
+h departure phenomenon
+h device physical_object
+h disruption phenomenon
+h document record
+h document_collection record
+h door closure
+h entry record
+h feed record
+h food supply
+h frost weather
+h function occurrence
+h gas_hazard hazard
+h gathering activity
+h group agent
+h guarding activity
+h hazard phenomenon
+h heating function
+h heatwave weather
+h humidifying function
+h information thing
+h journey activity
+h leak hazard
+h leg journey
+h lighting function
+h lingering activity
+h lock closure
+h meal gathering
+h meeting gathering
+h mood function
+h mowing procedure
+h music play
+h occurrence thing
+h opening physical_object
+h order record
+h overheating hazard
+h parcel physical_object
+h person agent
+h phenomenon occurrence
+h physical_object thing
+h place thing
+h plan record
+h play activity
+h procedure activity
+h rain weather
+h recipe record
+h record information
+h rest activity
+h scene function
+h service_agent agent
+h shading function
+h sleep rest
+h smoke hazard
+h standing_open phenomenon
+h statement record
+h stop place
+h storm weather
+h sunshine weather
+h supply physical_object
+h task activity
+h ticket record
+h timer function
+h tool physical_object
+h unnamed_a occurrence
+h unnamed_b occurrence
+h unnamed_c occurrence
+h viewing play
+h washing procedure
+h watching activity
+h water_heating function
+h weather phenomenon
+h window opening
+h work activity

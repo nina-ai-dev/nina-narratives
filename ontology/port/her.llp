@@ -1,5 +1,5 @@
 % ontology/port/her.llp: what her host reads of her own words, as rows of a port (metisc --rows), never from her sources
-% (nina-narratives s-30d5fdc4 X2). Not a plugin's port: port.llp's interfaces are not here, her units are, whole. Its rows: her.rows, written and checked by ontology/ports.py, shipped beside the
+% (nina-narratives s-30d5fdc4 X2). sub_class: her class tree, one step up, for her link (metis-runtime ontolink Tables.Above). Not a plugin's port: port.llp's interfaces are not here, her units are, whole. Its rows: her.rows, written and checked by ontology/ports.py, shipped beside the
 % director's image. No rule of hers is changed by it: the units are hers as written, read here only for their rows.
 catalog onto_her_port 1.
 layers (dyn ext).
@@ -20,4 +20,4 @@ bwd nameless(class).
 nameless(unnamed_a). nameless(unnamed_b). nameless(unnamed_c).
 
 interface spans (guard) : again_after.
-interface showing (class) : may shows_within may nameless.
+interface showing (class) : may shows_within may nameless may sub_class.
