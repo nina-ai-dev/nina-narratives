@@ -28,7 +28,7 @@ families:
     - unit_in
     - running
     - stopped
-    - mode
+    - preset
     - heater_on
     - heater_off
     - winter_on
@@ -49,7 +49,7 @@ families:
     events:
     - chilled
     owned:
-    - mode
+    - preset
     - heater_on
     - heater_off
     - winter_on

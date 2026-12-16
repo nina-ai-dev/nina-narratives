@@ -94,8 +94,8 @@ class Projector:
                          ('heater_off', not d['Heater']), ('winter_on', d['Winter']), ('winter_off', not d['Winter']),
                          ('unit_ok', d['OK']), ('unit_missing', not d['OK'])):
                 r['%s(%s)' % (k, u)] = v
-            for mode in ('normal', 'night', 'boost'):           # the unit's preset: mode(U, M), one M true
-                r['mode(%s,%s)' % (u, mode)] = (d.get('Preset') or 'normal') == mode
+            for mode in ('normal', 'night', 'boost'):           # the unit's preset: preset(U, M), one M true
+                r['preset(%s,%s)' % (u, mode)] = (d.get('Preset') or 'normal') == mode
             out = d.get('Outside')
             cold = hysteresis(prev.get('out_' + u), out, *self._th('outside_cold_c', [8, 10]), above=False)
             ocls = 'out_unknown' if cold is None else 'cold_out' if cold else 'mild_out'
