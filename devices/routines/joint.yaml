@@ -10,28 +10,28 @@ steps:
   - {say: "is refused, with its reason", ask: PROPOSE, as: owner, slots: {}, answer: own, rule: propose_unsound, ends: refused, going: {}}
   - {say: "a routine's moment comes", world: [-unsound, +moment]}
   - {say: "it starts, with no request", beat: true, rule: "start[R=r1]", going: {}}
-  - {say: "a step's card answered done", world: ["+step_ok(r1)"]}
+  - {say: "a step's card answered done", world: ["+reported(step_ok,r1)"]}
   - {say: "the step is told", beat: true, rule: "step[R=r1]", going: {}}
-  - {say: "the next step's card refused", world: ["+step_no(r1)"]}
+  - {say: "the next step's card refused", world: ["+reported(step_no,r1)"]}
   - {say: "that is told, and the run goes on", beat: true, rule: "step_refused[R=r1]", going: {}}
-  - {say: "a person had just set the next by hand", world: ["+step_hand(r1)"]}
+  - {say: "a person had just set the next by hand", world: ["+reported(step_hand,r1)"]}
   - {say: "the routine leaves it alone", beat: true, rule: "step_yielded[R=r1]", going: {}}
-  - {say: "the next step is a wait", world: ["+pause(r1)"]}
+  - {say: "the next step is a wait", world: ["+reported(pause,r1)"]}
   - {say: "it waits", beat: true, rule: "wait[R=r1]", going: {}}
-  - {say: "the wait is over", world: ["+wake(r1)"]}
+  - {say: "the wait is over", world: ["+reported(wake,r1)"]}
   - {say: "it goes on", beat: true, rule: "resume[R=r1]", going: {}}
-  - {say: "no step is left", world: ["+finish(r1)"]}
+  - {say: "no step is left", world: ["+reported(finish,r1)"]}
   - {say: "it is finished, and its slot is free", beat: true, rule: "finish[R=r1]", going: {}}
   - {say: "a moment whose test does not hold", world: [+moment]}
   - {say: "it starts", beat: true, rule: "start[R=r1]", going: {}}
-  - {say: "the host read the world: the test did not hold", world: ["+unmet(r1)"]}
+  - {say: "the host read the world: the test did not hold", world: ["+reported(unmet,r1)"]}
   - {say: "it does not go on", beat: true, rule: "test_unmet[R=r1]", going: {}}
-  - {say: "after a restart the host has a run that was waiting", world: ["+held(r1)"]}
+  - {say: "after a restart the host has a run that was waiting", world: ["+reported(held,r1)"]}
   - {say: "it carries on", beat: true, rule: "restore[R=r1]", going: {}}
-  - {say: "its routine is turned off while it waits", world: ["+stop(r1)"]}
+  - {say: "its routine is turned off while it waits", world: ["+reported(stop,r1)"]}
   - {say: "the run is stopped", beat: true, rule: "stop_waiting[R=r1]", going: {}}
-  - {say: "a wake for a run that is over", world: ["+wake(r1)"]}
-  - {say: "is dropped", beat: true, rule: "resume_gone[R=r1]", going: {}}
+  - {say: "a wake for a run that is over", world: ["+reported(wake,r1)"]}
+  - {say: "is dropped", beat: true, rule: "gone[E=wake,R=r1]", going: {}}
   # the deeds on a definition: not marked mild or lasting in the agency yet, so no one is let through (the policy is not made)
   - {say: "the routine named is one she keeps", world: [+known]}
   - {say: "the owner's yes keeps one: mild, it is turned off at a word", ask: KEEP, as: owner, slots: {}, answer: go, rule: arm, ends: done, going: {}}

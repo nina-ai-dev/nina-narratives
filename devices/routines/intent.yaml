@@ -57,14 +57,14 @@ spoken:
   examples:
     - ["what routines do I have", {"intent":"LIST"}, "Two: the morning kitchen light, and the evening lights."]
 map:
-  - {verb: PROPOSE, atom: "cmd_propose", act: routines}
-  - {verb: KEEP, atom: "cmd_arm", act: routines}
-  - {verb: OFF, atom: "cmd_disarm", act: routines}
-  - {verb: CHANGE, atom: "cmd_revise", act: routines}
-  - {verb: FORGET, atom: "cmd_retire", act: routines}
-  - {verb: RUN, atom: "cmd_run", act: routines}
-  - {verb: LIST, atom: "cmd_list", act: routines}
-  - {verb: SHOW, atom: "cmd_show", act: routines}
+  - {verb: PROPOSE, atom: "cmd_routine(propose)", act: routines}
+  - {verb: KEEP, atom: "cmd_routine(arm)", act: routines}
+  - {verb: OFF, atom: "cmd_routine(disarm)", act: routines}
+  - {verb: CHANGE, atom: "cmd_routine(revise)", act: routines}
+  - {verb: FORGET, atom: "cmd_routine(retire)", act: routines}
+  - {verb: RUN, atom: "cmd_routine(run)", act: routines}
+  - {verb: LIST, atom: "cmd_routine(list)", act: routines}
+  - {verb: SHOW, atom: "cmd_routine(show)", act: routines}
 outcomes: {done: done, refused: refused, said: done}
 handles:
   run:

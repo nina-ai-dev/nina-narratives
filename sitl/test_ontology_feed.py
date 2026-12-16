@@ -88,7 +88,7 @@ def test_every_skill_gets_an_answer(feed):
     assert {k: v for k, v in got.items() if v[0] not in ('go', 'held_nothing_against')} == {}
     held = sorted(k for k, v in got.items() if v[0] == 'held_nothing_against')   # opening a door: it lets people in
     assert held == [('agenda', 'cmd_remove(my_tasks)'), ('agenda', 'cmd_remove(x)'), ('devices', 'cmd(open)'),
-                    ('routines', 'cmd_retire'), ('told', 'cmd_forget(x)')]
+                    ('routines', 'cmd_routine(retire)'), ('told', 'cmd_told(forget,x)')]
 
 
 def test_the_origin_is_kept_and_the_rules_never_see_it(feed):

@@ -24,25 +24,23 @@ pred under_way(run) : routine_state.
 pred waiting(run) : routine_state.            % for a time, or for a change: the world's schedule or one of its watches wakes it
 
 pred moment : routine_state.                  % the host: a routine's moment came (which routine: the payload)
-pred unmet(run) : routine_state.              % the host: the routine's test did not hold (which reading: the payload)
-pred step_ok(run) : routine_state.            % the host: a step's card answered done
-pred step_no(run) : routine_state.            % the host: a step's card refused (its own rules, or the agency)
-pred step_hand(run) : routine_state.          % the host: a person had just set that by hand: the step left it alone
-pred step_lost(run) : routine_state.          % the host: the card answered done and the world did not see it happen
-pred pause(run) : routine_state.              % the host: the run's next step is a wait
-pred wake(run) : routine_state.               % the host: the wait is over
-pred finish(run) : routine_state.             % the host: no step is left
-pred stop(run) : routine_state.               % the host: its routine was turned off or forgotten
-pred held(run) : routine_state.               % the host, after a restart: a run that was waiting
+% what the host reports of a run, one predicate over the report (the lifting audit: unmet ~ step_ok ~ … ~ held were one
+% notion written ten times): unmet, the routine's test did not hold (which reading: the payload); step_ok, a step's
+% card answered done; step_no, it refused (its own rules, or the agency); step_hand, a person had just set that by
+% hand: the step left it alone; step_lost, the card answered done and the world did not see it happen; pause, the
+% run's next step is a wait; wake, the wait is over; finish, no step is left; stop, its routine was turned off or
+% forgotten; held, after a restart: a run that was waiting
+type run_report {unmet step_ok step_no step_hand step_lost pause wake finish stop held}.
+pred reported(run_report, run) : routine_state.
+bwd late(run_report).                         % a report that may come after its run is over: nothing to do then
+late(wake). late(stop). late(step_ok). late(step_no). late(step_hand). late(step_lost). late(finish).
 
-pred cmd_propose : routine_state.             % a routine in the person's words, read back before it is kept (the payload)
-pred cmd_arm : routine_state.                 % keep it and turn it on: the person's yes to what was read back
-pred cmd_disarm : routine_state.              % turn it off; it is kept
-pred cmd_revise : routine_state.              % change it: read back again
-pred cmd_retire : routine_state.              % forget it
-pred cmd_run : routine_state.                 % run it now
-pred cmd_list : routine_state.                % which routines there are
-pred cmd_show : routine_state.                % what one does, and when it last ran
+% a person's command, one predicate over its verb (the lifting audit: cmd_routine(arm) ~ cmd_routine(disarm) ~ … ~ cmd_routine(show)): propose, a
+% routine in the person's words, read back before it is kept (the payload); arm, keep it and turn it on: the person's
+% yes to what was read back; disarm, turn it off, it is kept; revise, change it: read back again; retire, forget it;
+% run, run it now; list, which routines there are; show, what one does, and when it last ran
+type routines_cmd {propose arm disarm revise retire run list show}.
+pred cmd_routine(routines_cmd) : routine_state.
 pred sound : routine_state.                   % the host: the proposal names cards, verbs and variables that are here
 pred unsound : routine_state.                 % the host: it names something that is not
 pred known : routine_state.                   % the host: the routine named is one she keeps
@@ -65,79 +63,67 @@ pred kept(run) : routine_state.
 
 stage serve {
   %% Here is the routine as I understood it. Say yes and I keep it.
-  propose [dyn] : cmd_propose * $sound -o done(routines).
+  propose [dyn] : cmd_routine(propose) * $sound -o done(routines).
   %% I can't make a routine of that: it names something that is not here.
-  propose_unsound [dyn] : cmd_propose * $unsound -o refused(routines).
+  propose_unsound [dyn] : cmd_routine(propose) * $unsound -o refused(routines).
   %% I keep the routine, and it is on.
-  arm [dyn] : cmd_arm * $known -o done(routines).
+  arm [dyn] : cmd_routine(arm) * $known -o done(routines).
   %% I have no such routine to turn on.
-  arm_unknown [dyn] : cmd_arm * $unknown -o refused(routines).
+  arm_unknown [dyn] : cmd_routine(arm) * $unknown -o refused(routines).
   %% The routine is off. I keep it.
-  disarm [dyn] : cmd_disarm * $known -o done(routines).
+  disarm [dyn] : cmd_routine(disarm) * $known -o done(routines).
   %% I have no such routine to turn off.
-  disarm_unknown [dyn] : cmd_disarm * $unknown -o refused(routines).
+  disarm_unknown [dyn] : cmd_routine(disarm) * $unknown -o refused(routines).
   %% Here is the routine as it would be now. Say yes and I change it.
-  revise [dyn] : cmd_revise * $known * $sound -o done(routines).
+  revise [dyn] : cmd_routine(revise) * $known * $sound -o done(routines).
   %% I can't change it to that: it names something that is not here.
-  revise_unsound [dyn] : cmd_revise * $known * $unsound -o refused(routines).
+  revise_unsound [dyn] : cmd_routine(revise) * $known * $unsound -o refused(routines).
   %% I have no such routine to change.
-  revise_unknown [dyn] : cmd_revise * $unknown -o refused(routines).
+  revise_unknown [dyn] : cmd_routine(revise) * $unknown -o refused(routines).
   %% I forget the routine.
-  retire [dyn] : cmd_retire * $known -o done(routines).
+  retire [dyn] : cmd_routine(retire) * $known -o done(routines).
   %% I have no such routine to forget.
-  retire_unknown [dyn] : cmd_retire * $unknown -o refused(routines).
+  retire_unknown [dyn] : cmd_routine(retire) * $unknown -o refused(routines).
   %% Here are the routines.
-  list [dyn] : cmd_list -o said(routines).
+  list [dyn] : cmd_routine(list) -o said(routines).
   %% Here is what the routine does.
-  show [dyn] : cmd_show * $known -o said(routines).
+  show [dyn] : cmd_routine(show) * $known -o said(routines).
   %% I have no such routine.
-  show_unknown [dyn] : cmd_show * $unknown -o refused(routines).
+  show_unknown [dyn] : cmd_routine(show) * $unknown -o refused(routines).
 
   %% I run the routine now: {R}.
-  run_now [dyn] : cmd_run * $known * free(R) -o under_way(R) * started(R) * done(routines).
+  run_now [dyn] : cmd_routine(run) * $known * free(R) -o under_way(R) * started(R) * done(routines).
   %% I have no such routine to run.
-  run_unknown [dyn] : cmd_run * $unknown -o refused(routines).
+  run_unknown [dyn] : cmd_routine(run) * $unknown -o refused(routines).
 
   %% Its moment came: routine {R} starts.
   start [dyn] : moment * free(R) -o under_way(R) * started(R).
   %% Routine {R} did not go on: what it asks of the world did not hold.
-  test_unmet [dyn] : unmet(R) * under_way(R) -o free(R) * skipped(R).
+  test_unmet [dyn] : reported(unmet, R) * under_way(R) -o free(R) * skipped(R).
   %% Routine {R} did a step.
-  step [dyn] : step_ok(R) * $under_way(R) -o did(R).
+  step [dyn] : reported(step_ok, R) * $under_way(R) -o did(R).
   %% A step of routine {R} was refused. It goes on with the next.
-  step_refused [dyn] : step_no(R) * $under_way(R) -o declined(R).
+  step_refused [dyn] : reported(step_no, R) * $under_way(R) -o declined(R).
   %% Routine {R} left a step alone: a person had just set that by hand.
-  step_yielded [dyn] : step_hand(R) * $under_way(R) -o yielded(R).
+  step_yielded [dyn] : reported(step_hand, R) * $under_way(R) -o yielded(R).
   %% A step of routine {R} was done, and the world did not see it happen.
-  step_unseen [dyn] : step_lost(R) * $under_way(R) -o unseen(R).
+  step_unseen [dyn] : reported(step_lost, R) * $under_way(R) -o unseen(R).
   %% Routine {R} waits.
-  wait [dyn] : pause(R) * under_way(R) -o waiting(R) * waited(R).
+  wait [dyn] : reported(pause, R) * under_way(R) -o waiting(R) * waited(R).
   %% Routine {R} goes on.
-  resume [dyn] : wake(R) * waiting(R) -o under_way(R) * resumed(R).
+  resume [dyn] : reported(wake, R) * waiting(R) -o under_way(R) * resumed(R).
   %% Routine {R} is finished.
-  finish [dyn] : finish(R) * under_way(R) -o free(R) * finished(R).
+  finish [dyn] : reported(finish, R) * under_way(R) -o free(R) * finished(R).
   %% Routine {R} is stopped.
-  stop_running [dyn] : stop(R) * under_way(R) -o free(R) * halted(R).
+  stop_running [dyn] : reported(stop, R) * under_way(R) -o free(R) * halted(R).
   %% Routine {R} is stopped while it waited.
-  stop_waiting [dyn] : stop(R) * waiting(R) -o free(R) * halted(R).
+  stop_waiting [dyn] : reported(stop, R) * waiting(R) -o free(R) * halted(R).
 
   %% Routine {R} carries on after a restart.
-  restore [dyn] : held(R) * free(R) -o waiting(R) * kept(R).
+  restore [dyn] : reported(held, R) * free(R) -o waiting(R) * kept(R).
 
   %% Routine {R} was over already.
-  resume_gone [fallback] : wake(R) * $free(R) -o ().
-  %% Routine {R} was over already.
-  stop_waiting_gone [fallback] : stop(R) * $free(R) -o ().
-  %% Routine {R} was over already.
-  step_gone [fallback] : step_ok(R) * $free(R) -o ().
-  %% Routine {R} was over already.
-  step_no_gone [fallback] : step_no(R) * $free(R) -o ().
-  %% Routine {R} was over already.
-  step_hand_gone [fallback] : step_hand(R) * $free(R) -o ().
-  %% Routine {R} was over already.
-  step_lost_gone [fallback] : step_lost(R) * $free(R) -o ().
-  %% Routine {R} was over already.
-  finish_gone [fallback] : finish(R) * $free(R) -o ().
+  gone [fallback] : reported(E, R) * late(E) * $free(R) -o ().
 }
 
 #init free(R) 1
