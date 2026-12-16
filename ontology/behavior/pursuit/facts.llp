@@ -8,8 +8,9 @@ type left {zero one two three four five six seven eight}.
 % What a round brought: something was learned that bears on it (said by a person, found by her own search), the
 % quality itself moved, a deed for it was done and seen done; or a person was asked, and their answer is awaited.
 type gain {learned moved acted asked}.
-% Why she stops short of the base case: the budget is spent, or round after round brought nothing (stuck).
-type halt {spent stuck}.
+% Why she stops short of the base case: the budget is spent, or round after round brought nothing (stuck); a question
+% stops moot when the wish on its quality has brought it to another level (pursuit.llp, question_moot).
+type halt {spent stuck moot}.
 
 after(eight, seven). after(seven, six). after(six, five). after(five, four). after(four, three). after(three, two). after(two, one). after(one, zero).
 % The budget a pursuit is given when it is taken up, in rounds: a round is one step of her agent loop (one look, one

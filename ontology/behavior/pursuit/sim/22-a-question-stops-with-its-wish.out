@@ -1,0 +1,3 @@
+given_up(question,humidity,high,stuck) 1
+given_up(wish,humidity,fair,stuck) 1
+pursuing(wish,humidity,fair) 1

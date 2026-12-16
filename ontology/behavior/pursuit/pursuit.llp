@@ -134,6 +134,20 @@ stage act {
   %% To get there I first have to know why the {P} is {M}: I look into that.
   raise_question [dyn] : raise(P, M, Q, L) * $pursuing(wish, Q, L) * budget(wish, Q, L, B) * after(B, C) * after(C, D) * after(D, E) * bears(question, R)
       -o pursuing(question, P, M) * budget(question, P, M, three) * patience(question, P, M, R) * budget(wish, Q, L, E) * serves(P, M, Q, L).
+  % ── a question outlives no wish (rules-run-on step 5: her director kept pursuing(question, …) after the wish on its
+  % quality was met, cases 12, 22b, 23 and 24): a question ends with the wish on its quality, or with the wish it was
+  % raised for (serves). Met, why it was so is moot (her host says nothing of it); given up, the question stops as
+  % the wish did, and her host says what it says of a question that stopped.
+  %% The {Q} is {M} now, as was wanted: why it was {L} no longer matters.
+  question_moot [dyn] : pursuing(question, Q, L) * $satisfied(wish, Q, M) * L <> M -o given_up(question, Q, L, moot) * pursuit_over(question, Q, L).
+  %% I stopped on the {Q}: I stop asking why it is {L} too.
+  question_with_wish [dyn] : pursuing(question, Q, L) * $given_up(wish, Q, M, H) -o given_up(question, Q, L, H) * pursuit_over(question, Q, L).
+  %% (the question was for that wish: it goes with it)
+  question_served_met [dyn] : pursuing(question, P, M) * serves(P, M, Q, L) * $satisfied(wish, Q, L) -o given_up(question, P, M, moot) * pursuit_over(question, P, M).
+  %% (the question was for that wish: it stops with it)
+  question_served_gone [dyn] : pursuing(question, P, M) * serves(P, M, Q, L) * $given_up(wish, Q, L, H) -o given_up(question, P, M, H) * pursuit_over(question, P, M).
+  %% (whose question it was goes with the question)
+  serves_over [dyn] : serves(P, M, Q, L) * $given_up(question, P, M, H) -o ().
   % ── open words: a relative word is a direction; the level it means follows from what is read ──
   %% To you the {Q} is {M} here now: I bring it to where it is right for you.
   relative [dyn] : toward(Q, B) * lacks(B, M) * $level_is(Q, here, fair) -o felt(Q, M).

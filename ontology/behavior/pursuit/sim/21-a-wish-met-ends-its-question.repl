@@ -1,0 +1,11 @@
+% rules-run-on step 5 (cases 12, 22b, 23, 24): "it's damp" took up why (a question), "I'd like it drier" a wish. The
+% kitchen dries: the wish is met, and why it was high no longer matters: the question ends with it (moot), nothing kept
+assert pursuing(question,humidity,high)
+assert budget(question,humidity,high,five)
+assert patience(question,humidity,high,two)
+assert pursuing(wish,humidity,fair)
+assert budget(wish,humidity,fair,eight)
+assert patience(wish,humidity,fair,two)
+assert level_is(humidity,here,fair)
+run 40
+state

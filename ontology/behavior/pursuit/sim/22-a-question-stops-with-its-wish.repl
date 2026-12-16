@@ -1,0 +1,13 @@
+% a question raised for a wish (serves) whose wish is given up: the question stops as the wish did, and whose
+% question it was goes with it
+assert pursuing(question,humidity,high)
+assert budget(question,humidity,high,three)
+assert patience(question,humidity,high,two)
+assert serves(humidity,high,humidity,fair)
+assert pursuing(wish,humidity,fair)
+assert budget(wish,humidity,fair,five)
+assert patience(wish,humidity,fair,two)
+assert given_up(wish,humidity,fair,stuck)
+assert pursuit_over(wish,humidity,fair)
+run 40
+state

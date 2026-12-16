@@ -1,0 +1,10 @@
+% the control of 21: the kitchen still reads high, the wish open: the question stands (and so does the wish)
+assert pursuing(question,humidity,high)
+assert budget(question,humidity,high,five)
+assert patience(question,humidity,high,two)
+assert pursuing(wish,humidity,fair)
+assert budget(wish,humidity,fair,eight)
+assert patience(wish,humidity,fair,two)
+assert level_is(humidity,here,high)
+run 40
+state
