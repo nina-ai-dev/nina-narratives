@@ -27,7 +27,15 @@ right_level(fair).
 bwd own_sphere(sphere).
 own_sphere(here).
 
+% Her marks that say a wish's pursuit has looked already (no way out, a look's mark): her host takes the wish as open
+% by them (nina-live core/member.go memberHeld), never by their names. Each is a predicate of her pursuit unit whose
+% first argument is the quality.
+type pursuit_mark {wayless relook unexplained looked seeking retrying blind}.
+bwd opens(pursuit_mark).
+opens(wayless). opens(relook). opens(unexplained). opens(looked). opens(seeking). opens(retrying). opens(blind).
+
 interface spans (guard) : again_after.
+interface marks (pursuit_mark) : may opens.
 interface values (level) : may right_level may lacks may past.
 interface spheres (sphere) : may own_sphere.
 interface showing (class) : may shows_within may nameless may sub_class.

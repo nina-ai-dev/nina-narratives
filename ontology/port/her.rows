@@ -1,6 +1,7 @@
 # metis rows — catalog onto_her_port v1; GENERATED, do not edit.
 W 1
 E spans guard again_after
+E marks pursuit_mark opens
 E values level right_level lacks past
 E spheres sphere own_sphere
 E showing class shows_within nameless sub_class
@@ -9,6 +10,7 @@ T ported class closed standing_open
 T level - closed low fair high
 T sphere - closed here beside outside
 T guard - closed alerts ideas
+T pursuit_mark - closed wayless relook unexplained looked seeking retrying blind
 H again_after
 h alerts ten_minutes
 h ideas two_hours
@@ -19,6 +21,14 @@ H nameless
 h unnamed_a
 h unnamed_b
 h unnamed_c
+H opens
+h blind
+h looked
+h relook
+h retrying
+h seeking
+h unexplained
+h wayless
 H own_sphere
 h here
 H past
