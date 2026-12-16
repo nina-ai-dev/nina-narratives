@@ -21,9 +21,9 @@ steps:
   - {say: "or shut", ask: "SHUT", as: owner, class: shading, slots: {device: garden awning}, answer: go, rule: "no_such[A=shut]", ends: refused, going: {}}
   - {say: "or played", ask: "PLAY", as: owner, class: music, slots: {device: garden speaker}, answer: go, rule: "no_such[A=play]", ends: refused, going: {}}
   - {say: "or paused", ask: "PAUSE", as: owner, class: music, slots: {device: garden speaker}, answer: go, rule: "no_such[A=pause]", ends: refused, going: {}}
-  - {say: "a siren sounded: the devices refuse, and it is carried as an ON", ask: "SOUND", as: owner, class: alarming, slots: {device: garden siren}, answer: go, rule: "no_such[A=turn_on]", ends: refused, going: {}}
-  - {say: "silencing it is held (a person's word), and the devices refuse", ask: "SILENCE", as: owner, class: alarming, slots: {device: garden siren}, answer: held, rule: "no_such[A=turn_off]", ends: refused, going: {}}
-  - {say: "an alarm armed: mild, the devices refuse", ask: "ARM", as: owner, class: guarding, slots: {device: garden alarm}, answer: go, rule: "no_such[A=turn_on]", ends: refused, going: {}}
-  - {say: "disarming it is held (it lets people in), and the devices refuse", ask: "DISARM", as: owner, class: guarding, slots: {device: garden alarm}, answer: held, rule: "no_such[A=turn_off]", ends: refused, going: {}}
+  - {say: "a siren sounded: the devices refuse, its own act (never an ON)", ask: "SOUND", as: owner, class: alarming, slots: {device: garden siren}, answer: go, rule: "no_such[A=sound]", ends: refused, going: {}}
+  - {say: "silencing it is held (a person's word), and the devices refuse", ask: "SILENCE", as: owner, class: alarming, slots: {device: garden siren}, answer: held, rule: "no_such[A=silence]", ends: refused, going: {}}
+  - {say: "an alarm armed: mild, the devices refuse", ask: "ARM", as: owner, class: guarding, slots: {device: garden alarm}, answer: go, rule: "no_such[A=arm]", ends: refused, going: {}}
+  - {say: "disarming it is held (it lets people in), and the devices refuse", ask: "DISARM", as: owner, class: guarding, slots: {device: garden alarm}, answer: held, rule: "no_such[A=disarm]", ends: refused, going: {}}
   - {say: "CONTROL: a guest's disarm is turned away; the devices are never asked", ask: "DISARM", as: guest, class: guarding, slots: {device: garden alarm}, answer: turned_away, rule: none, ends: none, going: {}}
   - {say: "nothing happens by itself", beat: true, rule: none, going: {}}

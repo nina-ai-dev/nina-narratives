@@ -20,7 +20,8 @@ stages (serve).
 % Home Assistant's own vocabularies, the same in every home (a composition's types are one namespace: `kind` is the
 % director's, an `act` every package's own)
 type device_kind {light climate fan humidifier dehumidifier shade door water_heater player switch}.
-type home_act {turn_on turn_off open shut stop play pause set}.
+type home_act {turn_on turn_off open shut stop play pause set sound silence arm disarm}.  % metis-worlds home.Acts: a siren
+% is only sounded and silenced, an alarm only armed and disarmed, and no other act reaches either (its ownActs)
 type home_scope {none device setting room floor home}.
 type device_state {on open playing paused}.
 % what the world sees happen that this package takes (the world says more: turned_off, opened, … are not taken here)

@@ -53,9 +53,9 @@ map:
   - {verb: PAUSE, atom: "cmd(pause)", act: pause}
   - {verb: SET, atom: "cmd(set)", act: set}
 # a siren's and an alarm's verbs are their own (who may ask them is not who may turn a thing on: the card's port), and
-# the world carries them as it carries ON and OFF: its acts are the semantic world's (metis-worlds home.Acts), and the
-# provider says what turning a siren or an alarm on and off is (Home Assistant: siren.turn_on, alarm_arm_away)
-  - {verb: SOUND, atom: "cmd(turn_on)", act: turn_on}
-  - {verb: SILENCE, atom: "cmd(turn_off)", act: turn_off}
-  - {verb: ARM, atom: "cmd(turn_on)", act: turn_on}
-  - {verb: DISARM, atom: "cmd(turn_off)", act: turn_off}
+# so are the world's acts for them (metis-worlds home.Acts: ON never reaches a siren or an alarm, SOUND and ARM nothing
+# else); the provider says what each is (Home Assistant: siren.turn_on, alarm_arm_away, alarm_disarm)
+  - {verb: SOUND, atom: "cmd(sound)", act: sound}
+  - {verb: SILENCE, atom: "cmd(silence)", act: silence}
+  - {verb: ARM, atom: "cmd(arm)", act: arm}
+  - {verb: DISARM, atom: "cmd(disarm)", act: disarm}
