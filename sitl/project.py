@@ -80,14 +80,14 @@ class Projector:
         home = None if not sensed else any(p == 'occupied' for p in sensed)
         r['someone_home'], r['nobody_home'], r['home_unsensed'] = home is True, home is False, home is None
         if prev.get('home') is True and home is False:
-            ev.append('left_home')
+            ev.append('home_edge(left_home)')
         if prev.get('home') is False and home is True:
-            ev.append('came_home')
+            ev.append('home_edge(came_home)')
         prev['home'] = home
         sun = bool(state.get('SunUp'))
         r['day'], r['night'] = sun, not sun
         if sun and prev.get('sun') is False:
-            ev.append('dawn')
+            ev.append('home_edge(dawn)')
         prev['sun'] = sun
         for u, d in (state.get('Units') or {}).items():
             for k, v in (('running', d['Running']), ('stopped', not d['Running']), ('heater_on', d['Heater']),
