@@ -115,7 +115,7 @@ def test_every_skill_gets_an_answer(feed):
     assert len([k for k in got if k[2]]) >= 50                                  # the devices card's verbs, by kind
     assert {k: v for k, v in got.items() if v not in ('go', 'held_nothing_against')} == {}
     held = sorted((k for k, v in got.items() if v == 'held_nothing_against'), key=str)   # a door lets people in
-    assert held == [('agenda', 'cmd_remove(my_tasks)', None), ('agenda', 'cmd_remove(x)', None),
+    assert held == [('agenda', 'cmd_agenda(remove,my_tasks)', None), ('agenda', 'cmd_agenda(remove,x)', None),
                     ('devices', 'cmd(disarm)', 'alarm'), ('devices', 'cmd(open)', 'door'),
                     ('devices', 'cmd(open)', 'valve'), ('devices', 'cmd(silence)', 'siren'),
                     ('routines', 'cmd_routine(retire)', None), ('told', 'cmd_told(forget,x)', None)]
