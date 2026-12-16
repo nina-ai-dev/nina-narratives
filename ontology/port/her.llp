@@ -19,5 +19,15 @@ include "../behavior/pursuit/pursuit.llp".       include "../behavior/pursuit/fa
 bwd nameless(class).
 nameless(unnamed_a). nameless(unnamed_b). nameless(unnamed_c).
 
+% Her words' values, for her host (s-30d5fdc4 X3): the level she brings a quality to, and the sphere a word of a person
+% is of when it names none. Her rules say them as constants (pursue(wish, Q, fair), level_is(Q, here, L)); her host
+% reads them here, never as its own words. What a bent word says of a level is her pursuit's lacks and past, whole.
+bwd right_level(level).
+right_level(fair).
+bwd own_sphere(sphere).
+own_sphere(here).
+
 interface spans (guard) : again_after.
+interface values (level) : may right_level may lacks may past.
+interface spheres (sphere) : may own_sphere.
 interface showing (class) : may shows_within may nameless may sub_class.

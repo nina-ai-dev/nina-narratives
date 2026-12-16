@@ -1,17 +1,31 @@
 # metis rows — catalog onto_her_port v1; GENERATED, do not edit.
 W 1
 E spans guard again_after
+E values level right_level lacks past
+E spheres sphere own_sphere
 E showing class shows_within nameless sub_class
 T class - closed thing agent person group service_agent place device opening window closure door lock supply food cleaner tool record plan appointment entry automation_definition statement occurrence activity guarding alarming watching function phenomenon procedure mowing cooking washing cleaning gathering meeting meal rest sleep play music viewing bathing task airing heating cooling dehumidifying humidifying water_heating lighting shading timer scene mood climate weather rain sunshine frost heatwave storm hazard smoke leak gas_hazard overheating arrival lingering coming_back work journey leg stop departure disruption ticket order parcel delivery recipe calendar document document_collection feed physical_object information unnamed_a unnamed_b unnamed_c
 T ported class closed standing_open
+T level - closed low fair high
+T sphere - closed here beside outside
 T guard - closed alerts ideas
 H again_after
 h alerts ten_minutes
 h ideas two_hours
+H lacks
+h less high
+h more low
 H nameless
 h unnamed_a
 h unnamed_b
 h unnamed_c
+H own_sphere
+h here
+H past
+h less low
+h more high
+H right_level
+h fair
 H shows_within
 h airing freshness quarter
 h airing humidity half_hour
