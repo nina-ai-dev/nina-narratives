@@ -3,3 +3,4 @@ causes_looked(temperature,low) 1
 still(heating,here) 1
 suggest(begin,heating) 1
 walked(temperature,low) 1
+why(temperature,low) 1

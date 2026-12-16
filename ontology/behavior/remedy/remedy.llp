@@ -121,7 +121,7 @@ pred alone_drawing(quality, level, class) : remedy_choice.   % ... then over wha
 pred alone_found(quality, level) : remedy_choice.            % something there was advised
 pred alone_over(quality, level) : remedy_choice.             % both walks are over
 %% {Q} is {L} here and nothing I know explains it: I look at what here pushes it back.
-qui alone_start [dyn] : act * uncaused(Q, L) * $why(Q, L) * opposer_first(K) -o act * alone_at(Q, L, K).
+qui alone_start [dyn] : act * uncaused(Q, L) * noticed(Q, L) * $why(Q, L) * opposer_first(K) -o act * alone_at(Q, L, K) @first.
 stage act {
   %% A {K} here pushes {Q} back from {L}: it could begin.
   alone_oppose [dyn] : alone_at(Q, L, K) * against(K, Q, L) * device_kept(K) * $still(K, here) * applying(begin, K) * opposer_next(K, N)
@@ -148,10 +148,21 @@ qui alone_to_draw [dyn] : act * alone_at(Q, L, K) * opposer_last(K) * drawer_fir
 qui alone_draw_on [dyn] : act * alone_drawing(Q, L, K) * drawer_next(K, N) -o act * alone_drawing(Q, L, N).
 %% (what draws it is seen)
 qui alone_draw_over [dyn] : act * alone_drawing(Q, L, K) * drawer_last(K) -o act * alone_over(Q, L).
-%% {Q} being {L} is answered by what is advised: no question is left for the model (once every advice is one).
-qui alone_answered [dyn] : act * alone_over(Q, L) * alone_found(Q, L) * why(Q, L) -o act @first.
+% the advice is offered beside her question, not in its place: her notice of a level amiss stays a question taken up
+% (core edgequestion, sensing: a temperature edge to high is a question, and with the network down its pursuit waits)
+%% (what is advised for {Q} being {L} is offered; the question stays)
+qui alone_advised [dyn] : act * alone_over(Q, L) * alone_found(Q, L) -o act @first.
 %% Nothing here pushes {Q} back from {L}: it stays a question.
 qui alone_none [dyn] : act * alone_over(Q, L) -o act.
+% only her own notice is advised on (nina-controller, 2026-12-16): a person's why, a wish's (its lift's or its round's),
+% a wanted level's miss or over, carry no mark and stay their question; once the walk is over and the reading alone
+% did not take it (a cause explains it), its mark goes
+%% (her notice of {Q} being {L} is done with)
+qui noticed_over [dyn] : act * noticed(Q, L) * $walked(Q, L) -o act.
+% a why that is not her notice (a person's, a goal's), walked and with nothing found: theirs, left as the question it is
+% (once alone_start, a marked link, has had its turn)
+%% (nothing I know explains the {Q} being {L}: it stays their question)
+qui alone_theirs [dyn] : act * uncaused(Q, L) -o act.
 
 % Finish collecting causes in act. Pool just the current cause's options in remedies,
 % price the completed pool in remedy_pick, and combine identical deeds before returning to agency.

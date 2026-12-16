@@ -1,0 +1,6 @@
+% a person asks why it is stale, airing there and still, nothing known explains it: no advice, their why stays a question (the reading alone is her own notice's only; CONTROL 28)
+assert level_is(freshness,here,low)
+assert asked_why(freshness,low)
+assert still(airing,here)
+run 400
+state

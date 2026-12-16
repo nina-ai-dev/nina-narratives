@@ -1,0 +1,5 @@
+causes_looked(temperature,high) 1
+level_is(temperature,here,high) 1
+still(cooling,here) 1
+walked(temperature,high) 1
+why(temperature,high) 1

@@ -34,6 +34,7 @@ pred wanted(quality, sphere, level) : qualities.     % a goal: somebody wants it
                                                      % The world keeps the degree and who set it; the rules the level
 pred below(quality, level) : qualities.              % for one beat: it is fair here, and that level is wanted
 pred asked_why(quality, level) : qualities.          % an edge: a person asks why it is so here, at the level their words carry
+pred noticed(quality, level) : qualities.            % the why is her own notice of a level amiss (remedy's reading alone takes it)
 pred reads_fair(quality) : qualities.                % their why, where it reads fair here: nothing to explain
 pred level_said(quality, sphere, level) : qualities.     % an edge: a person says it is so there, now
 pred level_word(quality, sphere, level) : qualities. % their word, kept: it stands until a reading of it moves after it
@@ -41,7 +42,7 @@ pred read_anew(quality, sphere) : qualities.         % an edge: a reading of it 
 
 stage act {
   %% {Q} is {L} here: why?
-  notice [dyn] : became(Q, here, L) * amiss(Q, L) -o why(Q, L) * looking(Q, L).
+  notice [dyn] : became(Q, here, L) * amiss(Q, L) -o why(Q, L) * looking(Q, L) * noticed(Q, L).
   % A goal makes a level a question as amiss does, for whoever set it. Three cases, so each reading is one question:
   %% {Q} is {L} here, and {M} is wanted: why?
   miss [dyn] : became(Q, here, L) * $wanted(Q, here, M) * opp(L, M) -o why(Q, L) * looking(Q, L).

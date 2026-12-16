@@ -1,0 +1,6 @@
+% a person asks why it is warm, cooling there and still, nothing known explains it: no advice, their why stays a question (an unrelated quality and function; CONTROL 21)
+assert level_is(temperature,here,high)
+assert asked_why(temperature,high)
+assert still(cooling,here)
+run 400
+state
