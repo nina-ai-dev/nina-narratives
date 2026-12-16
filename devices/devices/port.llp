@@ -12,7 +12,7 @@ include "ontology/port/ha.llp".
 % its verbs that are deeds of hers, each over the kinds Home Assistant's service of that name reaches
 % It observes no quality: presence comes to it as the world's occurrences (entered, vacated); the comfort reads the
 % presence level her host takes for the ontology.
-type devices_verb < offered {on off set stop open shut play pause}.
+type devices_verb < offered {on off set stop open shut play pause sound silence arm disarm}.
 does(on, begin, X) :- X : ha_light.          does(off, end, X) :- X : ha_light.
 does(on, begin, X) :- X : ha_fan.            does(off, end, X) :- X : ha_fan.
 does(on, begin, X) :- X : ha_switch.         does(off, end, X) :- X : ha_switch.
@@ -22,6 +22,13 @@ does(on, begin, X) :- X : ha_media_player.   does(off, end, X) :- X : ha_media_p
 does(set, set, X) :- X : ha_light.           does(set, set, X) :- X : ha_fan.
 does(set, set, X) :- X : ha_climate.         does(set, set, X) :- X : ha_humidifier.
 does(set, set, X) :- X : ha_media_player.
+% a water heater as a climate: on, off and its temperature set (water_heating, a function: her own ideas too)
+does(on, begin, X) :- X : ha_water_heater.   does(off, end, X) :- X : ha_water_heater.   does(set, set, X) :- X : ha_water_heater.
+% a siren is sounded and silenced, its own verbs and never ON and OFF, which are hers: only at a person's word (a wish
+% for quiet never ends an alarm; ha-alignment slice 5)
+does(sound, begin, X) :- X : ha_siren.   does(silence, end, X) :- X : ha_siren.
+% an alarm panel is armed and disarmed (guarding's own deeds): only at a person's word, and a guest's is refused
+does(arm, arm, X) :- X : ha_alarm_control_panel.   does(disarm, disarm, X) :- X : ha_alarm_control_panel.
 % a cover is what its kind does: a blind shut begins shading and open ends it; a damper open begins airing; a door,
 % a gate, a window and a valve are opened and shut. A door or a window is not set nor stopped (her ontology).
 does(shut, begin, X) :- X : ha_cover_awning.   does(open, end, X) :- X : ha_cover_awning.   does(stop, end, X) :- X : ha_cover_awning.   does(set, set, X) :- X : ha_cover_awning.
@@ -42,8 +49,12 @@ persons(open).
 persons(shut).
 persons(play).
 persons(pause).
+persons(sound).
+persons(silence).
+persons(arm).
+persons(disarm).
 % its notions, each tied to one class of hers: the person's words for the kinds its verbs reach (its `kind` slot's)
-type devices_notion < notion {light device door shade player climate fan dehumidifier humidifier heater cooler tv speaker window valve}.
+type devices_notion < notion {light device door shade player climate fan dehumidifier humidifier heater cooler tv speaker window valve water_heater siren alarm}.
 stands_for(light, broad, lighting).
 stands_for(device, broad, function).
 stands_for(door, broad, door).
@@ -59,3 +70,6 @@ stands_for(tv, broad, viewing).
 stands_for(speaker, broad, music).
 stands_for(window, broad, window).
 stands_for(valve, broad, closure).
+stands_for(water_heater, broad, water_heating).
+stands_for(siren, broad, alarming).
+stands_for(alarm, broad, guarding).

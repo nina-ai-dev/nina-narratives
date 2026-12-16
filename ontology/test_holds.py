@@ -11,7 +11,7 @@ NEEDS_CONSENT = {('begin', 'cooking'), ('begin', 'procedure'), ('end', 'cleaning
            # a closure (ha-alignment slice 2): opening one is lasting, so a door, a lock and a valve all ask
            ('open', 'closure'),
            # disarming an alarm lets people in (ha-alignment slice 5); arming it is mild
-           ('end', 'guarding'), ('end', 'alarming'),
+           ('disarm', 'guarding'), ('end', 'alarming'),
            # recording people asks; a mower begins and ends as any procedure, with a yes (ha-alignment slice 6)
            ('begin', 'watching'), ('begin', 'mowing'), ('end', 'mowing'), ('remove', 'appointment'), ('remove', 'cleaner'),
            ('remove', 'entry'), ('remove', 'food'), ('remove', 'plan'), ('remove', 'record'), ('remove', 'supply'),

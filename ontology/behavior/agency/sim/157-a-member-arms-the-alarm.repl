@@ -1,0 +1,5 @@
+% a member asks the alarm armed: mild, done
+assert asked(arm,guarding)
+assert asker(member)
+run 40
+state

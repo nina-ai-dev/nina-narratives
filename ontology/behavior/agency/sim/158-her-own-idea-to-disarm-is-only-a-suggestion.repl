@@ -1,0 +1,4 @@
+% her own idea to disarm the alarm: not hers to do, only suggested
+assert idea(disarm,guarding)
+run 40
+state
