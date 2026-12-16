@@ -22,6 +22,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'ontology'))
 import ports  # noqa: E402
 
 ANSWERS = ('go', 'held', 'weigh', 'doubt', 'because', 'turned_away', 'propose', 'suggest', 'alert', 'review_lasting')
+FACTS = Path(__file__).resolve().parents[1] / 'ontology' / 'behavior' / 'activity' / 'facts.llp'
+# What reports a class going on in the SITL's world, by the ports that act on its devices (air: a unit running is
+# airing, its heater heating; lights: lighting; a TV: viewing): nina-live reads the same from the ports (core/going.go).
+SIGNS = (('Units', 'Running', 'airing'), ('Units', 'Heater', 'heating'), ('Lights', 'Lit', 'lighting'),
+         ('TVs', 'On', 'viewing'))
+
+
+def device_kept(facts=FACTS):
+    """Her table of the classes a device keeps (activity's generated block: device_kept(K))."""
+    return sorted(set(re.findall(r'\bdevice_kept\((\w+)\)\.', facts.read_text())))
 
 
 class Marks:
@@ -202,6 +212,8 @@ class Hers:
         self.levels = {}           # quality -> the level last seen, for its edges
         self.start_hour = 19.0     # the scenario's clock: seconds from this hour of the day
         self.outside = {}          # the weather's levels outside (the scenario's `outside`): readings with each edge
+        self.kept = device_kept()  # the classes a device keeps: the world's family going(class, sphere) is stated for them
+        self.family = set()        # its rows standing in the director now: going_on(K,here) | still(K,here)
 
     def heard(self, k, member, produced):
         """A member's fired rule produced these atoms this beat: its reports and its done verbs, in her terms."""
@@ -263,6 +275,21 @@ class Hers:
                 self.log({'hers': 'edge', 'k': k, 'became': [q, 'here', lv], 'going': list(self.register)})
             self.levels[q] = lv
         self.now_part = self.part(t)
+        self.going(k, state)
+
+    def going(self, k, state):
+        """The world's family going(class, sphere), as nina-live's host states it (core/going.go): in her here, each class
+        a device keeps is still unless a device's reading there reports it going on. Its rows stand in the director (her
+        rules read them with $, at any later beat: a person's yes to an offer is one), and only a change is put."""
+        on = {c for sec, field, c in SIGNS for d in (state.get(sec) or {}).values() if d and d.get(field)}
+        rows = {('going_on(%s,here)' if c in on else 'still(%s,here)') % c for c in self.kept}
+        if rows == self.family:
+            return
+        change = ['-%s 1' % a for a in sorted(self.family - rows)] + ['+%s 1' % a for a in sorted(rows - self.family)]
+        if not self.live.take(self.director, change, by='world'):
+            raise RuntimeError('hers: the director took nothing')
+        self.family = rows
+        self.log({'hers': 'going', 'k': k, 'on': sorted(on & set(self.kept))})
 
     def tell(self, k):
         """At most one thing a beat into the director: a report's atoms, else one world edge with its readings."""

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 from dialogue_gate import DialogueGate, said
 from loop import run, replay
@@ -74,6 +75,20 @@ def test_observation_leaves_evidence_free_and_a_new_floor_turn_one_is_distinct()
     assert gate.judge(observation)['reason'] == "no person's turn"
 
 
+def test_her_begin_of_airing_waits_where_airing_goes_on(tmp_path):
+    """CONTROL of dialogue-steering-observation: the world's family going(class, sphere) stands in her director as
+    nina-live's host states it (sitl/gate.py Hers.going). With the living room's unit running, airing goes on here, so
+    her own begin of it is dropped (R13); the same story with the unit stopped proposes it."""
+    path = SCENARIOS / 'dialogue-steering-observation.yaml'
+    sc = yaml.safe_load(path.read_text())
+    sc['script'] = [{'at': 2, 'kind': 'ha_state', 'ha': {'entity_id': 'fan.sim_living_%s_fan' % f, 'state': 'on',
+                                                         'attributes': {}}} for f in ('supply', 'extract')] + sc['script']
+    result = run(path, out_dir=tmp_path, storage=tmp_path / 'workspace', scenario=sc)
+    rows = [json.loads(line) for line in (tmp_path / result['run'] / 'events.jsonl').read_text().splitlines()]
+    assert any(r.get('hers') == 'going' and 'airing' in r['on'] for r in rows)
+    assert not any(r.get('hers') == 'propose' and r.get('class') == 'airing' for r in rows)
+
+
 @pytest.mark.parametrize('scene', ['dialogue-wrong-step', 'dialogue-steering-observation', 'dialogue-two-ventilation-requests', 'dialogue-guest'])
 def test_sitl_dispute_replays(scene, tmp_path):
     result = run(SCENARIOS / f'{scene}.yaml', out_dir=tmp_path, storage=tmp_path / 'workspace')
@@ -93,6 +108,7 @@ def test_sitl_dispute_replays(scene, tmp_path):
         assert event['role'] == event['origin'] == 'nina'
         assert any(a['member'] == 'temperament' and a['rule'] == 'relax_free' for a in result['acts'])
         assert len([r for r in rows if r.get('async_answer') and r['accepted']]) == 1
+        assert any(r.get('hers') == 'going' and r['on'] == [] for r in rows)     # the world: nothing airs here
         assert any(r.get('hers') == 'propose' and r.get('class') == 'airing' for r in rows)
         assert not any(u.get('member') == 'temperament' for u in result['utterances'])
     elif scene == 'dialogue-two-ventilation-requests':
