@@ -1,0 +1,8 @@
+% a wish for the temperature, cold here, while a person's call switched the heating on: the wish waits on that deed
+% (called_for_wish), and her own proposal of the same deed does not go out again (way_out_already): one doing
+assert still(heating,here)
+assert level_is(temperature,here,low)
+assert wish(temperature)
+assert called(begin,heating)
+run 60
+state

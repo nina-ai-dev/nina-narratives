@@ -1,0 +1,9 @@
+budget(wish,temperature,fair,eight) 1
+doing(begin,heating) 1
+level_is(temperature,here,low) 1
+patience(wish,temperature,fair,two) 1
+pursuing(wish,temperature,fair) 1
+still(heating,here) 1
+waits_on(temperature,begin,heating) 1
+walked(temperature,low) 1
+why(temperature,low) 1

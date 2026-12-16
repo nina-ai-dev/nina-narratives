@@ -1,0 +1,5 @@
+% a deed out already (hers, for a wish), and a person's call carries the same: nothing new, one doing (called_held)
+assert doing(begin,heating)
+assert called(begin,heating)
+run 60
+state

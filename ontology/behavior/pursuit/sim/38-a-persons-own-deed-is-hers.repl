@@ -1,0 +1,6 @@
+% step 6, slice 1 (one carrier): a person's own call carried a deed out (the voice switched the heating on). It is
+% hers as any deed out: doing(begin, heating) (called_doing), whose receipt her host wrote and whose done it tells once
+% after its span. Before, the voice's deed was nobody's: no doing, no done (step 5 case 20)
+assert called(begin,heating)
+run 60
+state

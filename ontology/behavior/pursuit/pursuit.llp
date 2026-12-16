@@ -23,7 +23,8 @@
 % left the stop is said at once. No quality, class or deed is named: every rule is over her own tables.
 %
 % In (edges her host or a person gives): pursue(A, Q, L); wish(Q); round, gained; raise; toward; supposed;
-%   done(D, K) (a deed was carried out and has had its time); a person's yes and no (answer.llp).
+%   done(D, K) (a deed was carried out and has had its time); called(D, K) (a person's own call carried a deed out:
+%   it is hers to see through, once); a person's yes and no (answer.llp).
 % Out (her host's to act on or say): satisfied; given_up; go_on; awaits; felt; beyond; doing(D, K); asks(D, K).
 % needs: classes qualities activity influence remedy agency
 catalog onto_pursuit 2.
@@ -96,6 +97,7 @@ pred asks(deed, class) : pursuit.                    % out: a deed that is a per
 pred asked_for(quality, deed, class) : pursuit.      % whose wish the question is for (one question, one wish at a time)
 pred asks_free(quality, deed, class) : pursuit.      % its wish is over: the question passes to another, or goes
 pred done(deed, class) : pursuit.                    % an edge: the deed was carried out and has had its time
+pred called(deed, class) : pursuit.                  % an edge: a person's own call carried the deed out (the voice's, a panel's)
 pred refusal(deed, class) : pursuit.                 % their no, for each wish that waited on the deed
 pred unreachable(deed, class) : pursuit.             % an edge: her host has no route that carries the deed (nothing went out)
 
@@ -284,6 +286,14 @@ stage act {
   wish_blind_gone [dyn] : blind(Q, L) * $given_up(wish, Q, M, H) -o ().
   %% (what I did not know about the {Q} goes with it)
   wish_blind_done [dyn] : blind(Q, L) * $satisfied(wish, Q, M) -o ().
+  % ONE CARRIER (step 6, slice 1): a deed a person's own call carried out is hers as any deed out: its receipt, her
+  % doing (called_doing, a link), done once after its span. Out already, it is nothing new; a wish with no way out
+  % that it is a way for waits on it (and nothing more goes out for it)
+  %% (the {K} is out already)
+  called_held [dyn] : called(D, K) * $doing(D, K) * applying(D, K) -o ().
+  %% To {D} the {K}, as was asked, is for the {Q}.
+  called_for_wish [dyn] : $called(D, K) * wayless(Q) * $pursuing(wish, Q, M) * $level_is(Q, here, L) * tied(D, K, Q, L)
+      -o waits_on(Q, D, K).
   %% (the {K} is out already)
   way_out_already [dyn] : propose(D, K) * $doing(D, K) * applying(D, K) -o ().
   %% (the {K} is asked already)
@@ -340,6 +350,9 @@ qui relative_unread [dyn] : act * toward(Q, B) * lacks(B, M) -o act * felt(Q, M)
 % (only a deed a wish waits on: an idea of hers for nobody's wish stays her agency's proposal, as before. A mild one
 % is done: nothing stops at "I would". A lasting one is hers only by a yes: her agency turns it into a suggestion at
 % quiescence, consent_default, and way_carry leaves it.)
+% a deed a person's call carried out is out (above): first, so that no proposal of hers carries it again
+%% I am to see the {K} through, as the person asks.
+qui called_doing [dyn] : act * called(D, K) * applying(D, K) -o act * doing(D, K) @first.
 %% I will {D} the {K}.
 qui way_carry [dyn] : act * propose(D, K) * milding(D, K) * untaken(Q, D, K) * way_of(D, K, Q) -o act * doing(D, K).
 %% I will {D} the {K}.
