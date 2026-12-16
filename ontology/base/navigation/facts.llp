@@ -7,10 +7,8 @@ catalog o3_navigation_facts 1.
 % one can stand in has points, and a room with none is simply not mapped yet
 class(navigable_point). disjoint(navigable_point, building). disjoint(navigable_point, site).
   disjoint(navigable_point, space). disjoint(navigable_point, storey). sub_class(navigable_point, place).
-% where an escape may end: out of the building, or gathered
-class(evacuation_point). sub_class(evacuation_point, navigable_point).
-class(assembly_point). sub_class(assembly_point, evacuation_point).
-class(exit_point). sub_class(exit_point, evacuation_point).
+% a way out of a building or a storey: a door to the street, to the grounds or to a stair. Nothing more is meant by it
+class(exit_point). sub_class(exit_point, navigable_point).
 % a point one goes on from only once somebody has let one through (a reception desk, a gate)
 class(checkpoint). sub_class(checkpoint, navigable_point).
 % where a visitor is met, whatever room the one who meets them sits in
@@ -19,9 +17,6 @@ class(meeting_point). sub_class(meeting_point, navigable_point).
 % and exists only if it is stated. Two zones that touch (adjacent_zone) state none: a shared wall is no way through
 class(passage). card(passage, ends_at, exactly_1). card(passage, starts_at, exactly_1).
   disjoint(passage, zone_interface). sub_class(passage, intangible).
-% a passage an evacuation plan's arrow marks, towards an exit. That it does lead to one is concluded
-% (behavior/wayfinding: evacuates), never assumed
-class(escape_passage). sub_class(escape_passage, passage).
 % what joins landings on several storeys (a lift, a stair): each ride or flight, one way, is a passage by it, so one
 % lift out of order stops several passages and removes none
 class(vertical_link). disjoint(vertical_link, passage). sub_class(vertical_link, intangible).

@@ -1,5 +1,5 @@
 % ontology/behavior/wayfinding: what follows from a place's points and passages (base/navigation says what they are): in
-% which places a point lies and which passages lead out; and the states a passage can be in.
+% which places a point lies; and the states a passage can be in.
 % It names no place and no term: a zone, a point, a passage are ABSTRACT types, and an instance (a home's, an office's:
 % its published map) completes them with its members and their rows. sim/ has an invented office and an invented home.
 % A passage has ONE direction: the way back is another passage. Zones that touch state none, so nothing here reads that
@@ -15,29 +15,18 @@ bwd part_of(zone, zone).            % the zone lies in the other (a room in its 
 bwd in_zone(point, zone).           % the nearest zone the point lies in
 bwd starts_at(passage, point).
 bwd ends_at(passage, point).
-bwd ends_escape(point).             % an exit, an assembly point (base/navigation: evacuation_point)
-bwd escape(passage).                % an evacuation plan's arrow marks it
-interface points (point) : one in_zone may ends_escape.
-interface passages (passage) : one starts_at one ends_at may escape.
+interface points (point) : one in_zone.
+interface passages (passage) : one starts_at one ends_at.
 
 % ── what follows, whatever state the passages are in ──
-% Right-recursive, one stated step and then the rest. Each is one row for a point or a passage (a place: for each place
-% it is part of): which point leads to which is not here, for that is every point with every other.
+% Right-recursive, one stated step and then the rest. Each is one row for a point (a place: for each place it is part
+% of). Which point leads to which is not here, for that is every point with every other: the world's route answers it.
 bwd lies_in(zone, zone).            % part_of, over any number of steps
 lies_in(Z, Y) :- part_of(Z, Y).
 lies_in(Z, X) :- part_of(Z, Y), lies_in(Y, X).
 bwd placed_in(point, zone).         % the point lies there: its own zone, and each that zone lies in
 placed_in(P, Z) :- in_zone(P, Z).
 placed_in(P, Y) :- in_zone(P, Z), lies_in(Z, Y).
-bwd leads_out(point).               % an escape ends here, or the marked passages lead from here to where one does
-leads_out(P) :- ends_escape(P).
-leads_out(P) :- starts_at(T, P), escape(T), ends_at(T, Q), leads_out(Q).
-% AN EVACUATION ROUTE, passage by passage: a marked passage whose end leads to an exit or an assembly point. One that is
-% marked and is not here leads nowhere (a way that stops, an arrow read into a room with no other): whoever checks a map
-% lists the marked ones that are missing (escape without evacuates). No rule can say it: nothing concludes from what is
-% absent. It does not say the arrow is the RIGHT way: an arrow away from the exit, where another leads back, is here too.
-bwd evacuates(passage).
-evacuates(T) :- escape(T), ends_at(T, Q), leads_out(Q).
 
 % ── flaws: none may hold of a map that is published ──
 bwd flaw_inside_itself(zone).       % a place that lies in itself

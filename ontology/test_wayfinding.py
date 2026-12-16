@@ -16,9 +16,7 @@ sys.path.insert(0, HERE)
 import check  # noqa: E402  (where the compiler is)
 import model  # noqa: E402
 
-OUT = {"evacuates": "passage", "leads_out": "point", "flaw_inside_itself": "zone", "flaw_nowhere": "passage"}
-ARROWS = {"from_cedar", "stairs_down", "lift_to_desk", "desk_to_garden", "garden_to_yard",
-          "kitchen_to_hall", "living_to_hall", "hall_to_step"}
+OUT = {"flaw_inside_itself": "zone", "flaw_nowhere": "passage"}
 
 
 def said(tmp_path, extra="", gone=(), state="passable"):
@@ -47,25 +45,9 @@ def said(tmp_path, extra="", gone=(), state="passable"):
     return got
 
 
-def test_an_escape_route_leads_to_an_exit_or_an_assembly_point(tmp_path):
+def test_the_flaws_fire_only_on_a_flawed_map(tmp_path):
     got = said(tmp_path)
-    assert got["evacuates"] == ARROWS                       # not wrong_arrow: marked, and it leads nowhere
-    assert "birch_door" not in got["leads_out"]             # a shared wall, and no passage back: no way out is claimed
-    assert not got["flaw_inside_itself"] and not got["flaw_nowhere"]
-    # CONTROL: the home's step is no exit: its arrows lead nowhere, and the office's are as they were
-    got = said(tmp_path, gone=["ends_escape(front_step)."])
-    assert got["evacuates"] == ARROWS - {"kitchen_to_hall", "living_to_hall", "hall_to_step"}
-
-
-def test_a_passage_goes_one_way(tmp_path):
-    # the yard leads into the garden only if somebody says so: with no exit at the yard, garden_to_yard leads nowhere
-    got = said(tmp_path, gone=["ends_escape(yard_tree)."])
-    assert "garden_to_yard" not in got["evacuates"] and "desk_to_garden" in got["evacuates"]
-
-
-def test_a_ring_ends_and_the_flaws_fire(tmp_path):
-    ring = said(tmp_path, "escape(hall_to_kitchen). escape(kitchen_to_living).")
-    assert ring["evacuates"] == ARROWS | {"hall_to_kitchen", "kitchen_to_living"}
+    assert not got["flaw_inside_itself"] and not got["flaw_nowhere"]         # CONTROL: the map as it is
     assert said(tmp_path, "part_of(home, kitchen).")["flaw_inside_itself"] == {"home", "ground_floor", "kitchen"}
     got = said(tmp_path, "starts_at(lift_up, lift_l1).", gone=["starts_at(lift_up, lift_g)."])
     assert got["flaw_nowhere"] == {"lift_up"}
@@ -106,7 +88,9 @@ def test_the_rooms_are_spaces_and_the_field_names_classes_of_the_tree():
     v = vocabulary()
     for c in ("room", "hallway", "lobby", "stairwell", "entrance", "toilet", "office"):
         assert "space" in above(v, c), c
-    assert {"evacuation_point", "navigable_point", "place"} <= above(v, "exit_point")
+    assert {"navigable_point", "place"} <= above(v, "exit_point")
+    for gone in ("escape_passage", "evacuation_point", "assembly_point"):      # no emergency sense (the user, 2026-12-16)
+        assert (gone,) not in v["class"], gone
     assert "space" not in above(v, "navigable_point")                       # CONTROL: a point is in a space and is none
     field = yaml.safe_load(open(os.path.join(HERE, "fields/wayfinding.yaml")))
     named = {e["class"] for e in field["entities"].values()} | set(field["classes"])
@@ -114,3 +98,4 @@ def test_the_rooms_are_spaces_and_the_field_names_classes_of_the_tree():
     links = [(n, t) for n, e in field["entities"].items() for x in e.get("links", {}).values() for t in (x if isinstance(x, list) else [x])]
     assert [x for x in links if x[1] not in field["entities"]] == []
     assert ("corridor",) not in v["class"] and ("personal_hygiene",) not in v["class"]   # one word each
+    assert "person" not in named                                                 # a team's area, never a person

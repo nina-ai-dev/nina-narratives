@@ -6,8 +6,8 @@
 # Its kinds of place are classes, not entities: a corridor is a `hallway`, a lift's shaft an `elevator_shaft`, and a
 # room, a hallway, a lobby, a stairwell, an entrance, a toilet are each a `space`. Individuals are the world's.
 field: wayfinding
-classes: [navigable_point, meeting_point, checkpoint, evacuation_point, exit_point, assembly_point, passage,
-          escape_passage, vertical_link, landmark, orientation_cue, access_audience]      # new; the others exist
+classes: [navigable_point, meeting_point, checkpoint, exit_point, passage, vertical_link, landmark, orientation_cue,
+          access_audience]                                  # new; the others exist
 
 entities:
   # ── what lies in what (BOT) ──
@@ -59,10 +59,6 @@ entities:
     class: exit_point
     fields: [name]
     links: {in_zone: [space, storey, grounds], at_portal: portal}
-  assembly_point:
-    class: assembly_point
-    fields: [name]
-    links: {in_zone: grounds}
   passage:
     class: passage
     key: "its own id: two passages may join the same two points"
@@ -71,11 +67,7 @@ entities:
     # kind: walk, door, stairs, ramp, lift, outdoor, bridge. state: passable, blocked, unsure (behavior/wayfinding's
     # family: one of the three; nobody has looked is unsure). How well a passage is attested is the grounds', not its state
     links: {starts_at: point, ends_at: point, via_portal: portal, by_link: vertical_link, open_to: audience}
-  escape_passage:
-    class: escape_passage                           # a passage an evacuation plan's arrow marks, with a passage's fields and links
-    fields: [kind, seconds, metres, step_free, state]
-    links: {starts_at: point, ends_at: [point, exit, assembly_point], via_portal: portal, by_link: vertical_link}
-    from: {plan: "an arrow on an evacuation plan; it is a route out only where its end leads to an exit or an assembly point (evacuates)"}
+    from: {plan: "a way a floor plan shows (an arrow, an opening): the plan is its evidence", walk: "a line staff walked"}
   vertical_link:
     class: vertical_link                            # a lift or a stair between its landings; each way between two is a passage by it
     fields: [name, kind]
@@ -101,15 +93,11 @@ entities:
     class: access_audience                          # an office's: visitor, escorted visitor, employee, authorised staff; a home's: resident, guest
     fields: [name]
 
-  # ── who and what is looked for: where they are to be found, never where they were seen ──
-  host:
-    class: person
-    fields: [name]
-    links: {assigned_office: space, works_for: unit, meets_visitors_at: meeting_point}
+  # ── what is looked for: a team's area, never a person ──
   unit:
-    class: department
+    class: department                               # a team: "this part of floor 2 is team Bravo"
     fields: [name, aliases]
-    links: {occupies: space, meets_visitors_at: meeting_point}
+    links: {occupies: [space, storey], meets_visitors_at: meeting_point}
   equipment:
     class: device
     fields: [name]
@@ -141,7 +129,7 @@ entities:
   report:
     class: statement                                # what somebody says of the place: evidence, not the map
     fields: [about, text, said_at, until]
-    links: {by: [host, unit]}
+    links: {by: unit}
 
 operations:
   find_place: read
@@ -150,7 +138,7 @@ operations:
   report: {deed: note, class: statement}
 
 open:
-  - "A person's observed or estimated place is left out: it needs their own opt-in (methodology/OFFICE-SENSING.md). assigned_office and meets_visitors_at stay."
+  - "No person is in the field, by name or by place: a team is an attribute of an area (occupies), and a listing names a team and its area or meeting point."
   - "Whether a changed map may be published, and to whom a place is told, are rules of hers, not fields."
   - "The staff's tool (surveys, proposals, estimates, revisions under review) is its own: none of it is an entity here."
-  - "assigned_office, meets_visitors_at, occupies, installed_in, served_at are the field's links, not yet properties of the vocabulary."
+  - "meets_visitors_at, occupies, installed_in, served_at are the field's links, not yet properties of the vocabulary."

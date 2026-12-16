@@ -247,7 +247,6 @@ artery	thing
 article	information	
 ask_action	occurrence	
 ask_public_news_article	information	
-assembly_point	place	
 assertion	thing	
 assess_action	occurrence	
 assessment	thing	
@@ -1588,13 +1587,11 @@ equivalent_molar	thing
 erase_action	occurrence	
 error	occurrence	
 error_report	information	
-escape_passage	thing	
 establish_contractual_agreement	thing	
 ethernet_port	device	
 ethernet_switch	device	
 eu_energy_efficiency_enumeration	thing	
 eula	thing	
-evacuation_point	place	
 evaluation_of_individuals	thing	
 evaluation_scoring	thing	
 evaporative_heat_exchanger	device	
