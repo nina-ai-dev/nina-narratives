@@ -34,7 +34,24 @@ type pursuit_mark {wayless relook unexplained looked seeking retrying blind}.
 bwd opens(pursuit_mark).
 opens(wayless). opens(relook). opens(unexplained). opens(looked). opens(seeking). opens(retrying). opens(blind).
 
+% The host contract: her conclusions and readings her host acts on by name. Her rules decide whether; her host does
+% what (nina-live core/contract.go hostContract). The check runs both ways: a name her host acts on that is not here,
+% and one here that no host handles, fail nina-live's TestTheHostContractIsHerPorts. Her aims pick what her host does
+% for a pursuit (act for a wish, search for a question): they are dispatch too.
+type host_word {pursuing budget patience awaits waits_on serves satisfied given_up doing asks propose suggest guessed
+  go say_now going coming at level_is became felt why supposed wanted_for offered alerted}.
+bwd host_reads(host_word).
+host_reads(pursuing). host_reads(budget). host_reads(patience). host_reads(awaits). host_reads(waits_on).
+host_reads(serves). host_reads(satisfied). host_reads(given_up). host_reads(doing). host_reads(asks).
+host_reads(propose). host_reads(suggest). host_reads(guessed). host_reads(go). host_reads(say_now).
+host_reads(going). host_reads(coming). host_reads(at). host_reads(level_is). host_reads(became). host_reads(felt).
+host_reads(why). host_reads(supposed). host_reads(wanted_for). host_reads(offered). host_reads(alerted).
+bwd host_aim(aim).
+host_aim(wish). host_aim(question).
+
 interface spans (guard) : again_after.
+interface contract (host_word) : may host_reads.
+interface aims (aim) : may host_aim.
 interface marks (pursuit_mark) : may opens.
 interface values (level) : may right_level may lacks may past.
 interface spheres (sphere) : may own_sphere.

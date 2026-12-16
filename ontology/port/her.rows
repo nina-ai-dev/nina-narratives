@@ -1,6 +1,8 @@
 # metis rows — catalog onto_her_port v1; GENERATED, do not edit.
 W 1
 E spans guard again_after
+E contract host_word host_reads
+E aims aim host_aim
 E marks pursuit_mark opens
 E values level right_level lacks past
 E spheres sphere own_sphere
@@ -10,10 +12,42 @@ T ported class closed standing_open
 T level - closed low fair high
 T sphere - closed here beside outside
 T guard - closed alerts ideas
+T aim - closed wish question
 T pursuit_mark - closed wayless relook unexplained looked seeking retrying blind
+T host_word - closed pursuing budget patience awaits waits_on serves satisfied given_up doing asks propose suggest guessed go say_now going coming at level_is became felt why supposed wanted_for offered alerted
 H again_after
 h alerts ten_minutes
 h ideas two_hours
+H host_aim
+h question
+h wish
+H host_reads
+h alerted
+h asks
+h at
+h awaits
+h became
+h budget
+h coming
+h doing
+h felt
+h given_up
+h go
+h going
+h guessed
+h level_is
+h offered
+h patience
+h propose
+h pursuing
+h satisfied
+h say_now
+h serves
+h suggest
+h supposed
+h waits_on
+h wanted_for
+h why
 H lacks
 h less high
 h more low
