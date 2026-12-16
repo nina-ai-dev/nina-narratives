@@ -4096,6 +4096,7 @@ shutter	device	shading
 sibling_relation	thing	
 signal_detection_threshold	thing	
 signal_strength	thing	
+signature	record	
 single_family_residence	place	
 single_sign_on	thing	
 singular_data_volume	thing	

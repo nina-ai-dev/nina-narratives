@@ -1,0 +1,48 @@
+# A visitor's signature at reception: the office's plain privacy document, read and signed before the badge and before
+# Nina gives the way (subject s-9e82adeb; the visitor flow of s-e5c5ec2d's steps/user-decisions.md, point 4). The
+# field's entities and how they relate, before any provider (methodology/ONTOLOGY-FIRST.md). Its terms are DPV's
+# (policy/privacy: consent, its statuses, the consent record, the visitor, the notice, the legal basis, storage) and
+# the records' (document, and the signature added for it). Each class is a class of the united vocabulary.
+# A signed record stays on the premises and is deleted when it expires. Individuals are the world's.
+field: visitor-consent
+classes: [signature]                                 # new; the others exist
+
+entities:
+  document:
+    class: document                                  # the text the visitor reads: the office's, one version of it
+    key: "its digest (sha256 of the exact text shown): a changed word is another document"
+    fields: [title, version, language, text, sha256, valid_from]
+    links: {by: controller, basis: basis, retention: retention}
+  basis:
+    class: legal_basis                               # consent, or legitimate_interest: the office says which
+    fields: [kind]
+  controller:
+    class: data_controller                           # the office that keeps the record
+    fields: [name, contact]
+  retention:
+    class: storage_duration                          # how long a record is kept, the office's setting
+    fields: [days]
+  visitor:
+    class: visitor
+    fields: [name, organisation]                     # as written by the visitor, and only what the document asks
+  signature:
+    class: signature
+    fields: [kind, mark, signed_at]                  # kind: drawn, typed, ticked; mark: the drawing or the text
+    links: {signs: document, by: visitor}
+  record:
+    class: consent_record
+    key: "its own id, made at signing"
+    fields: [signed_at, expires, status]             # status: consent_given, consent_withdrawn, consent_expired (DPV)
+    links: {document: document, signature: signature, visitor: visitor, controller: controller}
+
+operations:
+  show_document: read                                # the current version, to read before signing
+  sign: {deed: add, class: record}                   # the visitor's own act, on the kiosk or their phone
+  withdraw: {deed: remove, class: record}            # the visitor's own act: their record goes
+  list_records: read                                 # staff only, the office's own screen
+
+open:
+  - "Which basis: for a visitor log, legitimate interest is the usual one, and then signing says the visitor has read the notice; with consent, a visitor may refuse and still be let in another way. The office decides; the field holds either."
+  - "What is kept of a person: a name as written, an organisation; no photograph, no identity number, no host. Whether the drawn mark is kept, or only that one was made, is the office's choice."
+  - "Deleted at expiry: the record, its signature and the visitor's entry together, by the host, with no deed of hers. Nothing leaves the premises."
+  - "The badge is issued apart; the record says nothing of it."

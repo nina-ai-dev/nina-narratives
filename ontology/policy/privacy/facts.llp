@@ -790,7 +790,7 @@ class(data_breach_notification). sub_class(data_breach_notification, security_in
 class(records_of_activities). sub_class(records_of_activities, organisational_measure).
 class(data_breach_record). sub_class(data_breach_record, records_of_activities).
 class(data_processing_record). sub_class(data_processing_record, records_of_activities).
-class(consent_record). sub_class(consent_record, data_processing_record).
+class(consent_record). domain_includes(expires, consent_record). sub_class(consent_record, data_processing_record).
 class(consent_receipt). sub_class(consent_receipt, consent_record).
 class(data_transfer_record). sub_class(data_transfer_record, data_processing_record).
 class(ropa). sub_class(ropa, data_processing_record).
@@ -1081,8 +1081,8 @@ property(is_exercised_at). domain_includes(is_exercised_at, active_right).
 property(is_implemented_by_entity). domain_includes(is_implemented_by_entity, right_exercise_activity).
   range_includes(is_implemented_by_entity, agent).
 property(is_implemented_using_technology). range_includes(is_implemented_using_technology, technology).
-property(is_indicated_at_time).
-property(is_indicated_by). range_includes(is_indicated_by, agent).
+property(is_indicated_at_time). domain_includes(is_indicated_at_time, signature).
+property(is_indicated_by). domain_includes(is_indicated_by, signature). range_includes(is_indicated_by, agent).
 property(is_mitigated_by_measure). domain_includes(is_mitigated_by_measure, risk).
   range_includes(is_mitigated_by_measure, risk_mitigation_measure).
   sub_property(is_mitigated_by_measure, has_technical_organisational_measure).

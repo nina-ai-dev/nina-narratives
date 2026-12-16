@@ -3,7 +3,7 @@
 catalog o3_privacy_named 1.
 class(agent). class(authority). class(deterrence). class(duty). class(information). class(intangible).
 class(legal_entity). class(patient). class(place). class(processing). class(recommendation). class(rule).
-class(service). class(third_country). property(has_agent). property(has_country). property(has_data).
-property(has_frequency). property(has_location). property(has_page). property(has_permission).
+class(service). class(signature). class(third_country). property(expires). property(has_agent). property(has_country).
+property(has_data). property(has_frequency). property(has_location). property(has_page). property(has_permission).
 property(has_prohibition). property(has_recipient). property(has_representative). property(has_rule).
 property(has_service_consumer). property(has_service_provider). property(has_severity). property(has_status).

@@ -4,6 +4,10 @@ catalog o3_records_facts 1.
 % ── classes, each under its parent ──
 class(information). disjoint(information, intangible). sub_class(information, thing).
 class(record). sub_class(record, information).
+% the mark by which somebody accepts a document as they read it: a name drawn on a screen, a name typed, a box
+% ticked. It says who accepted which text and when; it is no cryptographic key, and it proves nothing more than the
+% record around it
+class(signature). disjoint(signature, document). sub_class(signature, record).
 class(document_collection). disjoint(document_collection, calendar). disjoint(document_collection, document).
   disjoint(document_collection, entry). disjoint(document_collection, plan). disjoint(document_collection, statement).
   sub_class(document_collection, collection). sub_class(document_collection, record).
@@ -931,8 +935,8 @@ property(seasons). domain_includes(seasons, radio_series). domain_includes(seaso
 property(serves_dataset). domain(serves_dataset, data_service). object_property(serves_dataset).
   range(serves_dataset, dataset).
 property(sha1). datatype_property(sha1). domain(sha1, document).
-property(sha256). domain_includes(sha256, media_object). range_data_includes(sha256, text).
-  sub_property(sha256, description).
+property(sha256). domain_includes(sha256, document). domain_includes(sha256, media_object).
+  range_data_includes(sha256, text). sub_property(sha256, description).
 property(shared_content). domain_includes(shared_content, social_media_posting).
   range_includes(shared_content, creative_work).
 property(shipping_destination). domain_includes(shipping_destination, delivery_time_settings).
@@ -1068,6 +1072,10 @@ property(workload). range_data_includes(workload, energy_magnitude). range_inclu
 property(yield). domain_includes(yield, how_to). range_data_includes(yield, text).
   range_includes(yield, quantitative_value).
 property(has_page). inverse(has_page, topic). object_property(has_page). range(has_page, document).
+% the exact document the signature accepts: one version of it, known by its digest (sha256)
+property(signs). domain(signs, signature). functional(signs). object_property(signs). range(signs, document).
+property(has_signature). domain_includes(has_signature, record). object_property(has_signature).
+  range(has_signature, signature).
 
 % ── values ──
 value(consent_controls_classes). member(concept_scheme, consent_controls_classes).
