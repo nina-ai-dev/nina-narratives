@@ -58,9 +58,10 @@ persons(disarm).
 type devices_sensor < sensor {window_open}.
 signs(window_open, airing).
 % its notions, each tied to one class of hers: the person's words for the kinds its verbs reach (its `kind` slot's)
-type devices_notion < notion {light device door shade player climate fan dehumidifier humidifier heater cooler tv speaker window valve water_heater siren alarm}.
+type devices_notion < notion {light device switch door shade player climate fan dehumidifier humidifier heater cooler tv speaker window valve water_heater siren alarm}.
 stands_for(light, broad, lighting).
 stands_for(device, broad, function).
+stands_for(switch, broad, function).          % a switch, an outlet: what it drives is no class of hers (ha.llp ha_switch)
 stands_for(door, broad, door).
 stands_for(shade, broad, shading).
 stands_for(player, broad, play).

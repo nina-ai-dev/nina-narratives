@@ -87,6 +87,17 @@ def test_an_unknown_atom_and_package_are_unmapped_and_questions_are_not_asked(fe
     assert feed.ask('habits', 'anything', 'voice')['decision'] == 'replays'
 
 
+def test_a_switch_is_turned_on_by_its_kind(feed):
+    """"the switches on": the card's kind slot names switch, and its port's notion says what a switch is (a function
+    of hers: what it drives is no class, ha.llp ha_switch), so ON and OFF on a switch are her deeds and go. CONTROL:
+    a switch is not set nor opened (no verb of the card does that on a function), declined, never guessed."""
+    assert feed.skills.of('devices', 'cmd(turn_on)', 'switch') == ('begin', 'function')
+    assert feed.skills.of('devices', 'cmd(turn_off)', 'switch') == ('end', 'function')
+    assert feed.ask('devices', 'cmd(turn_on)', 'voice', kind='switch')['decision'] == 'go'
+    assert feed.skills.of('devices', 'cmd(set)', 'switch') is None
+    assert feed.ask('devices', 'cmd(open)', 'voice', kind='switch')['decision'] == 'unmapped'
+
+
 def asked(skills):
     """(member, atom, kind) of every verb that is a deed: a card over kinds (a verb of it has no one class: the
     devices card) asked on each kind of device each verb reaches, in the card's words (light, door); the others

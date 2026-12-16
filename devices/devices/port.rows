@@ -74,7 +74,7 @@ T ha_weather ha_entity open
 T ha_todo ha_entity open
 T devices_verb offered closed on off set stop open shut play pause sound silence arm disarm
 T devices_sensor sensor closed window_open
-T devices_notion notion closed light device door shade player climate fan dehumidifier humidifier heater cooler tv speaker window valve water_heater siren alarm
+T devices_notion notion closed light device switch door shade player climate fan dehumidifier humidifier heater cooler tv speaker window valve water_heater siren alarm
 H approved_for
 H by
 H does
@@ -348,6 +348,7 @@ h player broad play
 h shade broad shading
 h siren broad alarming
 h speaker broad music
+h switch broad function
 h tv broad viewing
 h valve broad closure
 h water_heater broad water_heating
