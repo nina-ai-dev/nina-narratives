@@ -80,9 +80,10 @@ class Skills:
         is not cmd_air(off, {device})); a slot is any argument. kind: the request's kind of device, in its card's
         words (its subject's `kind`: light), where the card has kinds: the deed its verbs do on that kind's class
         (ON on a light is begin lighting); a kind its verbs do not reach, or that the card has no word for, is
-        declined (None), never guessed. A verb over kinds asked with no kind is declined too: its deed has no class
+        declined (None), never guessed. A verb over kinds asked with no kind is UNKINDED: its deed has no class
         until the device's kind is known (the kind comes from the world's device: loop.py kind_named, as nina-live's
-        core/kinds.go reads it from the resolved device), and her rules are never asked on no class."""
+        core/kinds.go reads it from the resolved device); her rules are never asked on no class, and the gate refuses
+        it, as nina-live refuses a device whose kind is undeclared (gate.py request)."""
         if isinstance(self.spec.get(member), str):
             return self.spec[member]
         pred, args = template(atom)
@@ -93,10 +94,17 @@ class Skills:
             known = {dk for v, _ in rows for dk in self.kinds.get((member, v), ()) if cls and dk[1] == cls}
         else:
             over = bool(self.notions.get(member))
-            known = {what for _, what in rows if not (over and isinstance(what, tuple) and what[1] is None)}
+            unkinded = {what for _, what in rows if over and isinstance(what, tuple) and what[1] is None}
+            known = {what for _, what in rows} - unkinded
+            if unkinded and not known:
+                return UNKINDED
         if len(known) > 1:
             raise Ambiguous('%s %s: %s' % (member, atom, sorted(map(str, known))))
         return known.pop() if known else None
+
+
+# a verb over kinds asked with no kind (Skills.of): refused by the gate, as nina-live refuses an undeclared kind
+UNKINDED = 'unkinded'
 
 
 class Director:
@@ -163,7 +171,7 @@ class Feed:
         except Ambiguous as e:
             return self._said('ask', rec, decision='unmapped', why=str(e))
         if not isinstance(what, tuple):
-            return self._said('ask', rec, decision={'reads': 'reads', 'replays': 'replays'}.get(what, 'unmapped'))
+            return self._said('ask', rec, decision={'reads': 'reads', 'replays': 'replays', UNKINDED: UNKINDED}.get(what, 'unmapped'))
         rec.update(deed=what[0], **{'class': what[1]})
         question = ['asked(%s,%s)' % what, 'asker(%s)' % OPEN_ROLE]
         try:

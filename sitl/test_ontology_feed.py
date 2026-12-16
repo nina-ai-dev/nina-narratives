@@ -41,7 +41,7 @@ def test_every_command_atom_is_one_deed_or_a_question():
         got = s.of(d, pred)
         want = tuple(entry) if isinstance(entry, list) else entry
         if isinstance(want, tuple) and want[1] is None and s.notions.get(d):
-            want = None  # a verb over kinds asked with no kind: declined (its class is the device's kind's)
+            want = of.UNKINDED  # a verb over kinds asked with no kind: its class is the device's kind's
         assert got == want, (d, pred)
         seen += 1
     assert seen >= 41
@@ -301,9 +301,10 @@ def test_mild_task_dispatch_respects_enforce_permissions(mode, role, origin, goe
 def test_a_verb_over_kinds_with_no_kind_is_declined(feed):
     """A say from an utterance names a device, not its kind (metis-releaser, the release gate: reading-a and reading-b
     asked the director asked(begin, None), refused as no_answer). With no kind, a verb over kinds (ON on the devices
-    card) has no class: declined (None), never asked on no class. CONTROLS: with the device's kind it is begin
-    lighting; a verb of that card with a class of its own (SOUND: begin alarming) needs no kind."""
-    assert feed.skills.of('devices', 'cmd(turn_on)') is None
+    card) has no class: unkinded, never asked on no class. CONTROLS: with the device's kind it is begin lighting; a
+    verb of that card with a class of its own (SOUND: begin alarming) needs no kind."""
+    assert feed.skills.of('devices', 'cmd(turn_on)') == of.UNKINDED
+    assert feed.ask('devices', 'cmd(turn_on)', 'voice')['decision'] == of.UNKINDED
     assert feed.skills.of('devices', 'cmd(turn_on)', 'light') == ('begin', 'lighting')
     assert feed.skills.of('devices', 'cmd(sound)') == ('begin', 'alarming')
 
@@ -318,3 +319,18 @@ def test_the_kind_is_the_named_devices():
     assert loop.kind_named(['bay_lamp', 'hall_door'], kind_of) is None
     assert loop.kind_named(['bay_lamp', 'unknown'], kind_of) is None
     assert loop.kind_named([], kind_of) is None
+
+
+
+@pytest.mark.parametrize(("mode", "goes"), [("enforce", False), ("shadow", True)])
+def test_a_verb_over_kinds_on_a_device_of_no_kind_is_refused(mode, goes):
+    """ON on the devices card with no kind (the device named is of no known kind) is refused by the gate, as nina-live
+    refuses an undeclared kind (core/kinds.go), never let go ungated nor asked on no class; shadow lets it go and says
+    so. CONTROL: the same request with the device's kind is asked of her rules (queued), not refused."""
+    gate = Gate(None, 'director', of.Skills(DEVICES), ROOT, mode, lambda _: None, {})
+    request = {'member': 'devices', 'atom': 'cmd(turn_on)', 'role': 'owner', 'origin': 'voice', 'subject': {}}
+    assert bool(gate.request(0, request)) is goes
+    assert gate.decisions[-1]['decision'] == of.UNKINDED and not gate.queue
+    kinded = dict(request, subject={'kind': 'light'})
+    gate.request(1, kinded)
+    assert len(gate.queue) == 1 and gate.queue[0]['cls'] == 'lighting'

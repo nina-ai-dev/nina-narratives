@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'ontology'))
 import ports  # noqa: E402
+from ontology_feed import UNKINDED  # noqa: E402  (Skills.of: a verb over kinds asked with no kind)
 
 ANSWERS = ('go', 'held', 'weigh', 'doubt', 'because', 'turned_away', 'propose', 'suggest', 'alert', 'review_lasting')
 FACTS = Path(__file__).resolve().parents[1] / 'ontology' / 'behavior' / 'activity' / 'facts.llp'
@@ -102,6 +103,13 @@ class Gate:
     def request(self, k, p):
         """A request at beat k. -> the requests that go now."""
         deed, why = self._deed(p)
+        if why == UNKINDED:      # a verb over kinds on a device of no known kind: refused, never guessed (nina-live
+            rec = {'kind': 'ask', 'k': k, 'member': p['member'], 'atom': p['atom'], 'deed': None, 'class': None,  # kinds.go)
+                   'asker': self._role(p), 'mark': None, 'decision': UNKINDED, 'mode': self.mode, 'concluded': [],
+                   'acted': 'went (shadow)' if self.mode == 'shadow' else 'refused (unkinded: the device named is of no known kind)'}
+            self.decisions.append(rec)
+            self.log({'gate': rec})
+            return [p] if self.mode == 'shadow' else []
         if deed is None:
             self.log({'gate': 'pass', 'k': k, 'member': p['member'], 'atom': p['atom'], 'why': why})
             return [p]
