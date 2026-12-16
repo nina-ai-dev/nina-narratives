@@ -166,10 +166,13 @@ def remedy():
                     if prop == q and "function" in UP[j] and (level, l) in opp and applying("begin", j)}
         easing = {(e, k) for e, j, prop in f("eases")
                   if prop == q and j in UP[k] and applying(e, k)}
+        ends = "function" in UP[k] and applying("end", k)   # 40d9b17: a function that is the cause is ended (easer end)
+        if ends:
+            easing |= {("end", k)}
         for out in L + [None]:
             if s != "here" and out:
                 continue
-            occurrence = opposing | easing
+            occurrence = (set() if ends else opposing) | easing   # end_first: nothing begun against a cause ended
             transported = set()
             if s != "here":
                 occurrence |= shields(q, s)
