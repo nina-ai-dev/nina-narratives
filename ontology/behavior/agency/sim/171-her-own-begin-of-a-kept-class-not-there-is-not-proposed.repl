@@ -1,0 +1,5 @@
+% CONTROL for 170: a class a device keeps (lighting) is begun only where it is still; with the world silent on it
+% (no lamp here, or not read), her idea is not proposed. Loose is the routine's, not every class's.
+assert idea(begin,lighting)
+run 40
+state

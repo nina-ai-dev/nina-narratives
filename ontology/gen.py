@@ -100,6 +100,12 @@ def own():
         elif allowed("nina", d) and lasting(d, k):
             verdict = "propose" if objected(d, k, K) else "suggest"
             want = {"%s(%s)" % (verdict, a)}
+        if (d,) in f("starts") and (k,) in f("device_kept"):
+            # her begin reads the world (R13, abstract rooms): a class some device keeps is, here, exactly one of
+            # going_on and still. Still, her idea is weighed as any; going on already, it is dropped (own_already).
+            yield "her idea: %s a %s, still here" % (d, k), "agency", ["idea(%s)" % a, "still(%s,here)" % k], "propose suggest go held", want
+            yield "her idea: %s a %s, going on here" % (d, k), "agency", ["idea(%s)" % a, "going_on(%s,here)" % k], "propose suggest go held", set()
+            continue
         yield "her idea: %s a %s" % (d, k), "agency", ["idea(%s)" % a], "propose suggest go held", want
     # A lasting idea is suggested if the check is missing or there is a current objection.
     for d, k in itertools.product(D, K):
@@ -184,12 +190,16 @@ def remedy():
             choices = [candidates for candidates in (occurrence, transported) if candidates]
             expected = {frozenset(outcome) for outcome in itertools.product(*choices)}
             question = [f"why({q},{l})", f"looking({q},{l})", f"at({k},{s})"]
+            # what she would begin is there and not going (R13: her begin of a class a device keeps reads still)
+            question += sorted({f"still({j},here)" for d, j in occurrence | transported
+                                if (d,) in f("starts") and (j,) in f("device_kept")})
             if out:
                 question.append(f"level_is({q},outside,{out})")
             yield (f"why is {q} {l}: a {k} {s}, outside {out}", "all", question, "propose suggest idea",
                    lambda got, expected=expected: check_ideas(got, expected))
     yield ("washing makes it humid and disturbs somebody resting", "all",
-           ["why(humidity,high)", "looking(humidity,high)", "at(washing,here)", "joined(rest,washing,here)"],
+           ["why(humidity,high)", "looking(humidity,high)", "at(washing,here)", "joined(rest,washing,here)",
+            "still(dehumidifying,here)"],
            "propose suggest idea", {"propose(begin,dehumidifying)", "propose(pause,washing)"})
 
 
