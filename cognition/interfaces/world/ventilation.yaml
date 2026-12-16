@@ -28,9 +28,7 @@ families:
     - unit_in
     - running
     - stopped
-    - normal_mode
-    - night_mode
-    - boost_mode
+    - mode
     - heater_on
     - heater_off
     - winter_on
@@ -51,9 +49,7 @@ families:
     events:
     - chilled
     owned:
-    - normal_mode
-    - night_mode
-    - boost_mode
+    - mode
     - heater_on
     - heater_off
     - winter_on
