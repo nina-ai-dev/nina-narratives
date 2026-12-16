@@ -1,0 +1,9 @@
+% CONTROL of 41: "it's warm in here; make it cooler" (toward less, away from high): a wish of her rules to bring it
+% to fair (relative_read), and the question why it is warm goes on: nothing is beyond
+assert level_is(temperature,here,high)
+assert pursuing(question,temperature,high)
+assert budget(question,temperature,high,three)
+assert patience(question,temperature,high,two)
+assert toward(temperature,less)
+run 40
+state

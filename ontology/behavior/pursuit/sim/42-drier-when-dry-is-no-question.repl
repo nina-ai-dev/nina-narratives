@@ -1,0 +1,9 @@
+% the other side and another quality: "it's dry in here; make it even drier" (toward less, past low): the question on
+% the dryness ends moot, as 41's on the warmth
+assert level_is(humidity,here,low)
+assert pursuing(question,humidity,low)
+assert budget(question,humidity,low,three)
+assert patience(question,humidity,low,two)
+assert toward(humidity,less)
+run 40
+state

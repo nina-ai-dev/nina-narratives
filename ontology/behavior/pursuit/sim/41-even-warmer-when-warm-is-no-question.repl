@@ -1,0 +1,10 @@
+% "it's warm in here; I'd like it even warmer" (step 5 case 15): the statement started the person's why-question on
+% the warmth; the wish goes past how it reads (toward more, past high: relative_beyond), so it is their own request,
+% and the question ends moot (beyond_unasked): nothing of it goes round to be given up stuck
+assert level_is(temperature,here,high)
+assert pursuing(question,temperature,high)
+assert budget(question,temperature,high,three)
+assert patience(question,temperature,high,two)
+assert toward(temperature,more)
+run 40
+state

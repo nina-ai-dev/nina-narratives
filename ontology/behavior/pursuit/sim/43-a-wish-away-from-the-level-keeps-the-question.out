@@ -1,0 +1,7 @@
+budget(question,temperature,high,three) 1
+budget(wish,temperature,fair,eight) 1
+level_is(temperature,here,high) 1
+patience(question,temperature,high,two) 1
+patience(wish,temperature,fair,two) 1
+pursuing(question,temperature,high) 1
+pursuing(wish,temperature,fair) 1

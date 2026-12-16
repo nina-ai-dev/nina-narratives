@@ -1,0 +1,3 @@
+beyond(humidity,low) 1
+given_up(question,humidity,low,moot) 1
+level_is(humidity,here,low) 1

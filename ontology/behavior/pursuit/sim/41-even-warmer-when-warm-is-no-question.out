@@ -1,0 +1,3 @@
+beyond(temperature,high) 1
+given_up(question,temperature,high,moot) 1
+level_is(temperature,here,high) 1
