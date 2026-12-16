@@ -24,8 +24,8 @@ type music_setting < setting {last}.
 type music_report < report {engage release moody}.
 % A command acknowledgement alone leaves playback unconfirmed.
 usual(something).
-type music_rule < command {mood_play}.
-fired_by(something, mood_play).
+type music_rule < command {mood_on}.
+fired_by(something, mood_on).
 told_by(play, genre, any).
 told_by(again, repeat, last).
 gives(engage, offer).

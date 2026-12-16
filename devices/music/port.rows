@@ -21,7 +21,7 @@ T skill - base
 T music_player individual open
 T music_verb offered closed something play again stop louder quieter
 T music_report report closed engage release moody
-T music_rule command closed mood_play
+T music_rule command closed mood_on
 T music_notion notion closed music radio
 H approved_for
 H by
@@ -35,7 +35,7 @@ h stop end *music_player
 H drafts
 H filled
 H fired_by
-h something mood_play
+h something mood_on
 H fits
 h again
 h louder

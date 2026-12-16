@@ -177,7 +177,7 @@ def test_two_requests_are_never_mixed_up(feed):
 def test_each_package_says_it_in_its_own_words(feed):
     said = feed.skills.ends
     assert said['music'] == {'ok': 'done', 'no': 'refused'} and said['air']['done'] == 'done'
-    assert ends(feed, [('music', 'cmd_play(g1)')], {}, {'ok(music)': 1}) == [('ended', 'sent')]
+    assert ends(feed, [('music', 'cmd_take(g1)')], {}, {'ok(music)': 1}) == [('ended', 'sent')]
 
 
 def test_only_the_world_receipt_for_the_request_notes_it_once(feed):

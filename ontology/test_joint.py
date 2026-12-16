@@ -105,11 +105,12 @@ def test_a_step_may_say_every_rule_that_fired_in_its_beat_in_order():
 
 
 def test_one_offer_takes_anothers_place_in_one_beat_and_the_rule_names_only_what_is_wanted():
-    # the taste's rules (devices/taste_domain.llp): switch says what is wanted; what was on gives way; the wanted takes over
+    # the taste's rules (devices/taste_domain.llp): retake (output_domain.llp) says what is wanted; what was on gives
+    # way; the wanted takes over
     j = joint.Joint(os.path.join(DEVICES, 'music'))
-    assert j.act('cmd_play(jazz)') == ('play[O=jazz]', 'done')
-    assert j.act('cmd_play(rock)') == ('switch[O=rock]', 'done')
-    assert j.beat_fired == ['switch[O=rock]', 'give_way[A=jazz]', 'take_over[O=rock]']
+    assert j.act('cmd_take(jazz)') == ('take[O=jazz]', 'done')
+    assert j.act('cmd_take(rock)') == ('retake[O=rock]', 'done')
+    assert j.beat_fired == ['retake[O=rock]', 'give_way[A=jazz]', 'take_over[O=rock]']
     st = j.domain.state
     assert st['active(rock)'] == 1 and st['on'] == 1 and not st['active(jazz)']
     assert not any(a.startswith(('changing', 'between', 'next_on(')) for a in st)       # nothing left in the middle

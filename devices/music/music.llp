@@ -20,12 +20,9 @@ include "../shared/home_world.llp".
 include "../iface/home.llp".
 include "../shared/offers.llp".   % the genres (gx: the person's own words)
 include "../taste_domain.llp".
+include "../output_domain.llp".   % a genre by name, louder and softer: an output's, lifted
+include "../output_mood.llp".     % on with the home's mood, and changing with it
 
-pred cmd_play(offer) : home.           % by name (the person's words in the payload)
-pred cmd_louder : home.
-pred cmd_quieter : home.
-pred louder : home.
-pred quieter : home.
 pred whisper : home.
 pred video_started : home.             % the host: a video with its sound began on one of her screens
 pred video_ended : home.               % ... and none plays with its sound any more
@@ -35,27 +32,13 @@ pred hush : home.                      % the host: pause the radio
 pred back : home.                      % the host: the radio again where it paused
 pred silent : home.                    % the host: no player on this machine. It puts silent where idle stood, and idle back
                                        % when there is one: no rule that plays fires without idle or on
-pred mood_pick(mood, offer) : home.    % the host: what each mood would play now (the taste, in the mood's tags)
-pred moody(mood) : home.
 
 stage serve {
-  %% I put on {O}.
-  play [dyn] : cmd_play(O) * idle -o active(O) * on * engage(O, asked) * ok.
-  %% I switch to {O}.
-  switch [dyn] : cmd_play(O) * on -o changing * next_on(O) * engage(O, asked) * ok.
-  %% Louder.
-  up [dyn] : cmd_louder * $active(O) * $on -o louder * ok.
-  %% Softer.
-  down [dyn] : cmd_quieter * $active(O) * $on -o quieter * ok.
-  %% Nothing is playing.
-  vol_none [dyn] : cmd_louder * $idle -o no.
-  %% Nothing is playing.
-  vol_none2 [dyn] : cmd_quieter * $idle -o no.
 
   % ── no player on this machine (nina-home, 2026-12-09: "I switch to jazz (Anon.FM)", and nothing played): said so,
   % and no station is named over silence ──
   %% There is no music player on this machine, so no music can play here. (A player is named in her settings: music.mpd.)
-  play_mute [dyn] : cmd_play(O) * $silent -o no.
+  play_mute [dyn] : cmd_take(O) * $silent -o no.
   %% There is no music player on this machine, so no music can play here. (A player is named in her settings: music.mpd.)
   something_mute [dyn] : cmd_something * $silent -o no.
   %% There is no music player on this machine, so no music can play here. (A player is named in her settings: music.mpd.)
@@ -63,9 +46,7 @@ stage serve {
   %% There is no music player on this machine, so no music can play here. (A player is named in her settings: music.mpd.)
   off_mute [dyn] : cmd_off * $silent -o no.
   %% There is no music player on this machine, so no music can play here. (A player is named in her settings: music.mpd.)
-  up_mute [dyn] : cmd_louder * $silent -o no.
-  %% There is no music player on this machine, so no music can play here. (A player is named in her settings: music.mpd.)
-  down_mute [dyn] : cmd_quieter * $silent -o no.
+  step_mute [dyn] : cmd_step(S) * $silent -o no.
   %% A video is playing; there is no radio here to pause.
   yield_mute [dyn] : video_started * $silent -o ().
 
@@ -84,12 +65,6 @@ stage serve {
   resume_none [dyn] : video_ended * $idle * hushed -o audible.
   %% The video is over; no radio waited.
   resume_free [dyn] : video_ended * $audible -o ().
-
-  % ── the home's mood, a level of the world (the scenes conclude it), expressed once per change (moodseen) ──
-  %% For a {M} mood: {O}.
-  mood_play [dyn] : $home_mood(yes, M) * moodseen(X) * othermood(X, M) * idle * $mood_pick(M, O) -o moodseen(M) * active(O) * on * engage(O, of_mood) * moody(M).
-  %% The mood turns {M}: {O}.
-  mood_switch [dyn] : $home_mood(yes, M) * moodseen(X) * othermood(X, M) * on * $mood_pick(M, O) -o moodseen(M) * changing * next_on(O) * engage(O, of_mood) * moody(M).
 
   % ── the home's mode, a level of the world, swept once per change (swept) ──
   %% Good night: the music fades to a whisper.

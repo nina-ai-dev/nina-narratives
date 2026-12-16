@@ -24,8 +24,8 @@ monitors:
   - id: mood-carries-music
     scene: B04-C01
     member: music
-    words: "The episode reaches music rule mood_play."
-    require: {rule: mood_play, by: 15}
+    words: "The episode reaches music rule mood_on."
+    require: {rule: mood_on, by: 15}
 expect:
   - {monitor: music-choice, absent: true}
   - {monitor: mood-carries-music, absent: true}
