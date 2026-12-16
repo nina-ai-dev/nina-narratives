@@ -35,9 +35,9 @@ spoken:
   examples:
     - ["I'm Ana", {"intent":"KEEP","about":"me","relation":"named","value":"Ana"}, "Nice to meet you, Ana."]
 map:
-  - {verb: KEEP, atom: "cmd_keep({relation:relation})", act: keep}
-  - {verb: FORGET, atom: "cmd_forget({relation:relation})", act: forget}
-  - {verb: UNLINK, atom: "cmd_unlink(device)", act: forget}
+  - {verb: KEEP, atom: "cmd_told(keep,{relation:relation})", act: keep}
+  - {verb: FORGET, atom: "cmd_told(forget,{relation:relation})", act: forget}
+  - {verb: UNLINK, atom: "cmd_told(unlink,device)", act: forget}
 outcomes: {said: done, refused: refused}
 handles:
   relation:
