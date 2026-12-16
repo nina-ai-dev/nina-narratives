@@ -94,8 +94,49 @@ def test_the_image_is_one_for_every_home_and_names_none():
         assert word not in src, word
     r = subprocess.run([metisc(), '--wire', str(HERE / 'home_devices.llp')], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
-    events = sum(1 for line in r.stdout.splitlines() if line.startswith('E'))
-    assert events == 74 == image()['events']   # 70, and the two rules of a dark mode (step 7)
+    events = [line for line in r.stdout.splitlines() if line.startswith('E')]
+    acts = home_acts(src)
+    assert by_act(events, acts) == [], 'a rule over an act is not one event for each of home_act'
+    # a rule over an act is one event for each act (its world's, metis-worlds home.Acts), and the rest are the
+    # rules of no act: 18 (a dark mode's two among them, step 7). With 8 acts that was 74; the siren's and the
+    # alarm's own four (2639374) made it 102.
+    over = {rule_of(e) for e in events if act_of(e)}
+    assert len(events) == len(over) * len(acts) + 18 == image()['events']
+
+
+def home_acts(src):
+    """The constants of the card's closed type home_act."""
+    return re.search(r'^type home_act \{([^}]*)\}\.', src, re.M).group(1).split()
+
+
+def rule_of(event):
+    return event.split()[4].split('[')[0]
+
+
+def act_of(event):
+    m = re.search(r'\[(?:[^]]*,)?A=(\w+)', event.split()[4])
+    return m and m.group(1)
+
+
+def by_act(events, acts):
+    """The rules over an act whose events are not exactly one for each act: (rule, the acts it has)."""
+    got = {}
+    for e in events:
+        if act_of(e):
+            got.setdefault(rule_of(e), []).append(act_of(e))
+    return [(r, a) for r, a in sorted(got.items()) if sorted(a) != sorted(acts)]
+
+
+def test_a_rule_over_an_act_is_one_event_for_each_act():
+    """CONTROL for the count above: an act missing from the type, or one the rules have that the type lacks, is a
+    rule out of step (the count is derived, so a wrong set of acts must not pass unseen)."""
+    src = (HERE / 'home_devices.llp').read_text()
+    r = subprocess.run([metisc(), '--wire', str(HERE / 'home_devices.llp')], capture_output=True, text=True)
+    events = [line for line in r.stdout.splitlines() if line.startswith('E')]
+    acts = home_acts(src)
+    assert {'sound', 'silence', 'arm', 'disarm', 'turn_on'} <= set(acts)
+    assert by_act(events, acts) == []
+    assert by_act(events, [a for a in acts if a != 'disarm']) and by_act(events, acts + ['ring'])
 
 
 @pytest.mark.parametrize('name', HOMES)
