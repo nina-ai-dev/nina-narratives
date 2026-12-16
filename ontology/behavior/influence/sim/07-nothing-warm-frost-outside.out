@@ -1,5 +1,6 @@
 at(frost,outside) 1
 causes_looked(temperature,high) 1
 level_is(temperature,outside,low) 1
+uncaused(temperature,high) 1
 walked(temperature,high) 1
 why(temperature,high) 1

@@ -1,0 +1,8 @@
+% CONTROL, a cause known: cold from frost, heating there: the cause's remedy (heat, or shut the opening), never the reading-alone advice
+assert became(temperature,here,low)
+assert at(frost,outside)
+assert at(airing,here)
+assert going_on(airing,here)
+assert still(heating,here)
+run 400
+state

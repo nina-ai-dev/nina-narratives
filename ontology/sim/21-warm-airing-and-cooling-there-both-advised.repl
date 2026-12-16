@@ -1,0 +1,7 @@
+% warm, nothing known, airing and cooling both there: each that pushes it back is advised (the walk is over the functions, no warm copy)
+assert became(temperature,here,high)
+assert level_is(temperature,outside,low)
+assert still(airing,here)
+assert still(cooling,here)
+run 400
+state

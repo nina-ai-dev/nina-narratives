@@ -1,0 +1,8 @@
+% CONTROL, a cause known: warm, the heating going: the cause's remedy (end it, or draw the cooler air), never the reading-alone advice
+assert became(temperature,here,high)
+assert at(heating,here)
+assert going_on(heating,here)
+assert level_is(temperature,outside,low)
+assert still(airing,here)
+run 400
+state

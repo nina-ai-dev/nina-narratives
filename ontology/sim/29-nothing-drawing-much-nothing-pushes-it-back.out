@@ -1,0 +1,5 @@
+causes_looked(consumption,high) 1
+still(airing,here) 1
+still(heating,here) 1
+walked(consumption,high) 1
+why(consumption,high) 1

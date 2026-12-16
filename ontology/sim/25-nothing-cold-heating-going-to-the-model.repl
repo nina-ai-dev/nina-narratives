@@ -1,0 +1,6 @@
+% CONTROL, NOTHING advised: cold, the heating going already: nothing to begin (comfort's cold_heating); the why stays
+assert became(temperature,here,low)
+assert at(heating,here)
+assert going_on(heating,here)
+run 400
+state

@@ -146,6 +146,9 @@ stage act {
   own_doubted [dyn] : propose(D, K) * doubt(D, K) * lastingly(D, K) * allowed(nina, D) -o suggest(D, K).
   %% Shall I {D} a {K}? It is not mine to do.
   own_barred [dyn] : idea(D, K) * applying(D, K) * barred(nina, D) -o suggest(D, K).
+  % advice on a reading alone (remedy's alone): nothing known explains it, so it is never hers to do, only to offer
+  %% Shall I {D} a {K}? Nothing I know explains it, so you decide.
+  advised [dyn] : advice(D, K) * applying(D, K) -o suggest(D, K).
 }
 
 % These links run after objections. The default covers requests without owner consent or an applicable check.

@@ -1,4 +1,5 @@
 at(lighting,here) 1
 causes_looked(consumption,high) 1
+uncaused(consumption,high) 1
 walked(consumption,high) 1
 why(consumption,high) 1

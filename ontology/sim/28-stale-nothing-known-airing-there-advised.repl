@@ -1,0 +1,5 @@
+% stale here and nothing known explains it, airing there and still: advised (a quality unrelated to temperature: the rule is on the level and the function)
+assert became(freshness,here,low)
+assert still(airing,here)
+run 400
+state

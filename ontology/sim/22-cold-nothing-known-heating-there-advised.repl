@@ -1,0 +1,5 @@
+% cold here and nothing known explains it, heating there and still: advised (comfort's cold_heat: a unit's heater signs heating; a quality unrelated to the warm one above)
+assert became(temperature,here,low)
+assert still(heating,here)
+run 400
+state

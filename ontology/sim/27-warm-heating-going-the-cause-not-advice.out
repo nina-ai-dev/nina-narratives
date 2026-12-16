@@ -1,0 +1,19 @@
+at(heating,here) 1
+because(heating,temperature,high) 1
+cause(temperature,high,heating,here) 1
+going_on(heating,here) 1
+level_is(temperature,outside,low) 1
+propose(end,heating) 1
+still(airing,here) 1
+walked(temperature,high) 1
+why(temperature,high) 1
+---
+at(heating,here) 1
+because(heating,temperature,high) 1
+cause(temperature,high,heating,here) 1
+going_on(heating,here) 1
+level_is(temperature,outside,low) 1
+propose(begin,airing) 1
+still(airing,here) 1
+walked(temperature,high) 1
+why(temperature,high) 1

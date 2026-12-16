@@ -1,3 +1,4 @@
 causes_looked(humidity,high) 1
+uncaused(humidity,high) 1
 walked(humidity,high) 1
 why(humidity,high) 1

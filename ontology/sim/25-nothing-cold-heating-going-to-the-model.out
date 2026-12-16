@@ -1,0 +1,5 @@
+at(heating,here) 1
+causes_looked(temperature,low) 1
+going_on(heating,here) 1
+walked(temperature,low) 1
+why(temperature,low) 1

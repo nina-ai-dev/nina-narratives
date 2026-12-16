@@ -1,0 +1,6 @@
+% warm here and nothing known explains it, cooler outside, airing there and still: advised, for a person to decide (comfort's warm_start, warm_no_unit; nina-controller 2026-12-16)
+assert became(temperature,here,high)
+assert level_is(temperature,outside,low)
+assert still(airing,here)
+run 400
+state

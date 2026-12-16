@@ -1,0 +1,6 @@
+% CONTROL, NOTHING advised: drawing much here, nothing known, and nothing pushes consumption back: the why stays, the model's question
+assert became(consumption,here,high)
+assert still(airing,here)
+assert still(heating,here)
+run 400
+state

@@ -2,5 +2,5 @@
 assert why(humidity,high)
 assert looking(humidity,high)
 assert at(humidifying,here)
-run 40
+run 60
 state

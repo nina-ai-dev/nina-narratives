@@ -1,0 +1,7 @@
+% cold, nothing known, the unit runs (airing going) and its heater is off: heating advised, airing left (comfort's cold_heat)
+assert became(temperature,here,low)
+assert at(airing,here)
+assert going_on(airing,here)
+assert still(heating,here)
+run 400
+state

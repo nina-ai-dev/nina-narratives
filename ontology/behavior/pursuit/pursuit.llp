@@ -114,6 +114,8 @@ stage act {
   % the first look found the cause; whether a way goes out is known only after the quiescence that pools it (her
   % remedy rules, her agency), and nothing in a stage comes after that: the look asks for a next step of the run
   wish_explained [dyn] : unexplained(Q, L) * $cause(Q, L, C, S) -o looked(Q, L) * step_wanted.
+  %% (a wish's own: what works against it is looked for as a way of the wish, not as advice)
+  wish_not_alone [dyn] : uncaused(Q, L) * $unexplained(Q, L) -o ().
   %% (a way is out for the {Q})
   looked_way [dyn] : looked(Q, L) * step_wanted * $waits_on(Q, D, K) * way_of(D, K, Q) -o ().
   % the next step: no way went out after the look: the look is over, and her stop is said (no_way)

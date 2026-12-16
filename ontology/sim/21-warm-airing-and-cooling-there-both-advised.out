@@ -1,0 +1,9 @@
+because(airing,temperature,high) 1
+because(cooling,temperature,high) 1
+causes_looked(temperature,high) 1
+level_is(temperature,outside,low) 1
+still(airing,here) 1
+still(cooling,here) 1
+suggest(begin,airing) 1
+suggest(begin,cooling) 1
+walked(temperature,high) 1

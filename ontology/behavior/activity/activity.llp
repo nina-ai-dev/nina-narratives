@@ -94,6 +94,7 @@ pred out_of_place(class, class) : activity.   % a K going on while a J goes on o
 pred repeated(deed, class) : activity. % an edge: the person keeps asking this at a like moment (the habits' word)
 pred of_habit(deed, class) : activity. % which habit a routine is suggested from
 pred idea(deed, class) : activity.     % something worth doing; who may do it is another matter
+pred advice(deed, class) : activity.   % worth doing on a reading alone, nothing known explains it: a person's to decide
 pred weigh(deed, class) : activity.    % a question: is there anything against this deed now?
 pred doubt(deed, class) : activity.    % yes
 
