@@ -1,0 +1,39 @@
+catalog onto_dialogue_facts 1.
+% ISO 24617-2's communicative functions this home's turns are read as, with the tree above them (Annex F, F.3.1:
+% the general-purpose functions, whole; F.3.2.5 and F.3.2.3: of the own-communication and the social-obligations
+% dimensions, the ones the interpreter's words name). The names are the standard's, in snake case.
+type function {
+  question propositional_question check_question set_question choice_question test_question
+  inform answer confirm disconfirm agreement disagreement correction
+  offer promise address_request accept_request decline_request address_suggest accept_suggest decline_suggest
+  request instruct suggest address_offer accept_offer decline_offer
+  self_error retraction init_goodbye
+}.
+broader(propositional_question, question). broader(check_question, propositional_question).
+broader(set_question, question). broader(choice_question, question). broader(test_question, question).
+broader(answer, inform). broader(confirm, answer). broader(disconfirm, answer).
+broader(agreement, inform). broader(disagreement, inform). broader(correction, disagreement).
+broader(promise, offer).
+broader(accept_request, address_request). broader(decline_request, address_request).
+broader(accept_suggest, address_suggest). broader(decline_suggest, address_suggest).
+broader(instruct, request). broader(address_offer, instruct).
+broader(accept_offer, address_offer). broader(decline_offer, address_offer).
+broader(retraction, self_error).
+% ISO 8.5: the qualifier attribute conditionality, of an action-discussion function; its default is unconditional.
+type conditionality {conditional unconditional}.
+% What the person's turn was, as its one interpreter (the voice) names it with each call (its argument "act"): its
+% words, and what each is in the standard. A request is ISO's Request ("to make the addressee feel obliged to perform
+% a certain action ... conditional on A's consent"); a condition ("if it freezes, close the window") is that request,
+% conditional. A question and a supposition ("would it be warmer if…": what would happen, not that it happen) are
+% questions. A statement is an Inform ("also goes by the names statement and assertion"), and so is a report of
+% somebody else's words: the standard has no function for reported speech (its content is attributed to somebody
+% else, which PROV says, not ISO). A withdrawal ("…no, leave it") is a Retraction ("to withdraw something he just
+% said within the same turn"). A farewell is an initial goodbye. A step is no function of the person's: the call is
+% the interpreter's own step toward what was asked (agency: own_step).
+type force {request question supposition condition withdrawal report farewell statement step}.
+turn_is(request, request). qualified(request, unconditional).
+turn_is(condition, request). qualified(condition, conditional).
+turn_is(question, question). turn_is(supposition, question).
+turn_is(statement, inform). turn_is(report, inform).
+turn_is(withdrawal, retraction).
+turn_is(farewell, init_goodbye).

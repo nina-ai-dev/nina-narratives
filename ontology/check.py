@@ -20,7 +20,7 @@ import units  # noqa: E402  (where a unit is: ontology/units.py)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = HERE
-ORDER = "classes qualities evidence activity influence remedy agency meaning security pursuit attention again".split()
+ORDER = "classes qualities evidence activity influence remedy dialogue agency meaning security pursuit attention again".split()
 HEAD = "catalog sim 1.\nlayers (dyn).\nstages (act).\n"
 
 
@@ -65,7 +65,7 @@ def check_alignment(root):
     import yaml
 
     terms = type_terms(root)
-    terms["relation"] = ("ahead", "coming", "over_for", "noted", "wanted", "settles", "piles", "undoes", "consented", "lapsed", "revoked", "may", "barred", "owed")
+    terms["relation"] = ("ahead", "coming", "over_for", "noted", "wanted", "settles", "piles", "undoes", "consented", "lapsed", "revoked", "may", "barred", "owed", "requested", "unquoted")
     path = Path(units.path(str(root), "meaning", "align.yaml"))
     try:
         table = yaml.safe_load(path.read_text())
@@ -82,7 +82,7 @@ def check_alignment(root):
                 and row["match"] in terms["match"])
 
     failures = [f"unknown alignment group {name}" for name in sorted(set(table) - set(terms))]
-    mapped = local = 0
+    mapped = local = cited = 0
     for name, expected in terms.items():
         rows = table.get(name, {})
         if not isinstance(rows, dict):
@@ -93,12 +93,15 @@ def check_alignment(root):
             row = rows.get(term)
             if isinstance(row, dict) and set(row) == {"nina_only"} and isinstance(row["nina_only"], str) and row["nina_only"].strip():
                 local += 1
+            elif isinstance(row, dict) and set(row) == {"cites", "match"} and isinstance(row["cites"], str) and row["cites"].strip() \
+                    and row["match"] in terms["match"]:
+                cited += 1   # a standard that publishes no IRIs (ISO 24617-2): its data category, by name
             elif isinstance(row, dict) and set(row) - {"also"} == {"iri", "match"} and good(row) and all(
                     isinstance(more, dict) and set(more) == {"iri", "match"} and good(more) for more in row.get("also", [])):
                 mapped += 1 + len(row.get("also", []))   # also: the same term in further vocabularies (WoT, Brick, ODRL, DPV)
             else:
-                failures.append(f"{name}.{term}: needs an absolute IRI and SKOS match, or a nina_only reason")
-    print(f"  alignment: {mapped} external mappings, {local} local terms, {len(failures)} findings")
+                failures.append(f"{name}.{term}: needs an absolute IRI and SKOS match, a standard cited by name, or a nina_only reason")
+    print(f"  alignment: {mapped} external mappings, {cited} cited by name, {local} local terms, {len(failures)} findings")
     for failure in failures:
         print(f"    {failure}")
     return not failures
@@ -172,6 +175,7 @@ BAD = [  # (the flaw, the domain whose knowledge gets the row, the row)
     ("flaw_left", "qualities", "amiss(humidity, high)."), ("flaw_minded", "influence", "minds(sleep, humidity, high)."),
     ("flaw_grave", "influence", "grave(cooking, temperature, high)."),
     ("flaw_may", "agency", "barred(owner, begin)."), ("flaw_force", "agency", "waits(question)."), ("flaw_dire", "influence", "dire(cooking)."), ("flaw_without", "activity", "without(rest, sleep)."), ("flaw_match", "meaning", "hints(exact)."),
+    ("flaw_function", "dialogue", "broader(question, check_question)."),
     ("flaw_via", "security", "mute(room)."), ("flaw_grant", "security", "withheld(one_person, read)."),
 ]
 

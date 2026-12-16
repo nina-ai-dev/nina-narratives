@@ -1,0 +1,11 @@
+% The dialogue domain alone, with only what it needs. Load it with `metis ontology/behavior/dialogue/sim/world.llp`, or
+% run the trace scripts beside it (ontology/pysim.py dialogue).
+catalog onto_dialogue_sim 1.
+layers (dyn).
+stages (act).
+include "../../../classes/classes.llp".
+include "../../../classes/facts.llp".
+include "../../activity/activity.llp".
+include "../../activity/facts.llp".
+include "../dialogue.llp".
+include "../facts.llp".

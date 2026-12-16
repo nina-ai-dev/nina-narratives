@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import units  # noqa: E402  (where a unit is: ontology/units.py)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ORDER = "classes qualities evidence activity influence remedy agency meaning security pursuit attention again".split()
+ORDER = "classes qualities evidence activity influence remedy dialogue agency meaning security pursuit attention again".split()
 SEEDS = (1, 2, 3)
 
 

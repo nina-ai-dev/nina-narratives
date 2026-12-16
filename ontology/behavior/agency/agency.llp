@@ -1,7 +1,7 @@
 % ontology/behavior/agency: who may do what, and what becomes of an idea of her own. She acts on her ideas herself, with no yes
 % from a person for a mild deed. An explicit owner request supplies consent at home; an objection can still hold it.
 % Sources merged: schema.org Role, PROV-O (acting on behalf of somebody), FOAF (person, group; "knows" grants nothing).
-% needs: classes activity influence
+% needs: classes activity influence dialogue
 catalog onto_agency 2.
 types (role deed class force urgency).
 bwd free(role).                   % may do any deed
@@ -16,11 +16,15 @@ bwd tells(force).                 % said so, the person tells how something is: 
 bwd noting(deed).                 % the deed that takes note of what is told
 bwd own_step(force).              % said so, the call is the interpreter's own step toward what was asked: no words of the person's name its deed
 bwd flaw_force(force).            % idle and waiting at once
+bwd leaving(function).             % a turn of a function under it asks for no deed
+bwd deferring(conditionality).     % a request so qualified depends on something not yet known
 
 allowed(R, D) :- may(R, D).
 allowed(R, D) :- free(R), applies(D, K).
 flaw_may(R, D) :- allowed(R, D), barred(R, D).
 flaw_force(F) :- leaves(F), waits(F).
+leaves(F) :- turn_is(F, G), under(G, H), leaving(H).
+waits(F) :- qualified(F, C), deferring(C).
 reviewable(owner, D, K) :- lastingly(D, K).
 reviewable(R, D, K) :- allowed(R, D), lastingly(D, K), can_object(D, K).
 
@@ -79,6 +83,8 @@ stage act {
   step [dyn] : mentioned(D, K) * applying(D, K) * $saying(F) * own_step(F) * milding(D, K) -o asked(D, K).
   %% To {D} a {K} is a step of mine toward what you asked, and you did not ask for it: may I?
   step_lasting [dyn] : mentioned(D, K) * applying(D, K) * $saying(F) * own_step(F) * lastingly(D, K) -o held(D, K) * doubt(D, K).
+  %% You did not ask me in your own words to {D} the {K}: shall I?
+  unheard [dyn] : mentioned(D, K) * applying(D, K) * ~requested(D, K) -o held(D, K) * doubt(D, K).
   %% To {D} a {K} waits: what was said makes it depend on something I do not know yet.
   defer [dyn] : mentioned(D, K) * applying(D, K) * $saying(F) * waits(F) -o deferred(D, K).
   % ── asked again; for a while; taken back. Each becomes a request like any other, so who may and what is lasting

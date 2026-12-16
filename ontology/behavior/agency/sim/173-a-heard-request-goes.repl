@@ -1,0 +1,7 @@
+% CONTROL for 172: the same request with the person's words heard ("play some jazz"): asked, with the reading
+% requested beside it, and begun at once
+assert asked(begin,play)
+assert requested(begin,play)
+assert asker(owner)
+run 40
+state

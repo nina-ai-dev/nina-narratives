@@ -153,15 +153,52 @@ role:
   service: {iri: "https://schema.org/Role", match: broad, also: [{iri: "http://www.w3.org/ns/odrl/2/Party", match: broad}]}
   standing: {nina_only: "A step of a routine the person asked her to keep: it asks when its moment comes, on that yes."}
 force:
-  request: {nina_only: "The person's turn asks for the deed (a directive)."}
-  question: {nina_only: "The person's turn asks about it; it is answered in words."}
-  supposition: {nina_only: "The person's turn asks what would happen, not for it to happen."}
-  condition: {nina_only: "The person's turn makes the deed depend on something not known yet."}
-  withdrawal: {nina_only: "The person's turn takes the deed back."}
-  report: {nina_only: "The person's turn tells what somebody else said or wrote."}
-  farewell: {nina_only: "The person's turn only ends the conversation."}
-  statement: {nina_only: "The person's turn tells how something is (an assertive); it asks for nothing."}
+# The interpreter's words for a turn, as dialogue reads them (ISO 24617-2: the standard publishes no IRIs; a row cites
+# its data category by name).
+  request: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /request/", match: exact}
+  question: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /question/", match: exact}
+  supposition: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /question/", match: narrow}
+  condition: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /request/", match: narrow}
+  withdrawal: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /retraction/", match: exact}
+  report: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /inform/", match: narrow}
+  farewell: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /initGoodbye/", match: close}
+  statement: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /inform/", match: exact}
   step: {nina_only: "No turn of the person's: the interpreter's own step toward what was asked, a deed the person's words do not name."}
+function:
+# ISO 24617-2's communicative functions (dialogue), by the name of their data category.
+  question: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /question/", match: exact}
+  propositional_question: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /propositionalQuestion/", match: exact}
+  check_question: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /checkQuestion/", match: exact}
+  set_question: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /setQuestion/", match: exact}
+  choice_question: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /choiceQuestion/", match: exact}
+  test_question: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /testQuestion/", match: exact}
+  inform: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /inform/", match: exact}
+  answer: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /answer/", match: exact}
+  confirm: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /confirm/", match: exact}
+  disconfirm: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /disconfirm/", match: exact}
+  agreement: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /agreement/", match: exact}
+  disagreement: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /disagreement/", match: exact}
+  correction: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /correction/", match: exact}
+  offer: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /offer/", match: exact}
+  promise: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /promise/", match: exact}
+  address_request: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /addressRequest/", match: exact}
+  accept_request: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /acceptRequest/", match: exact}
+  decline_request: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /declineRequest/", match: exact}
+  address_suggest: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /addressSuggest/", match: exact}
+  accept_suggest: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /acceptSuggest/", match: exact}
+  decline_suggest: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /declineSuggest/", match: exact}
+  request: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /request/", match: exact}
+  instruct: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /instruct/", match: exact}
+  suggest: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /suggest/", match: exact}
+  address_offer: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /addressOffer/", match: exact}
+  accept_offer: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /acceptOffer/", match: exact}
+  decline_offer: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /declineOffer/", match: exact}
+  self_error: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /selfError/", match: exact}
+  retraction: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /retraction/", match: exact}
+  init_goodbye: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), Annex F /initGoodbye/", match: exact}
+conditionality:
+  conditional: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), 8.5 and Annex F /conditional/", match: exact}
+  unconditional: {cites: "ISO 24617-2 (2nd ed., DIS 2019-09-11), 8.5 and Annex F /unconditional/", match: exact}
 urgency:
   urgent: {nina_only: "What she has to tell cannot wait: said at once, whoever asked for quiet."}
   plain: {nina_only: "What she has to tell can wait while quiet is asked."}
@@ -186,6 +223,8 @@ relation:
   revoked: {iri: "https://w3id.org/dpv#ConsentWithdrawn", match: close}
   piles: {iri: "https://www.w3.org/2019/wot/td#isIdempotent", match: related}
   undoes: {iri: "https://schema.org/UndoAction", match: related}
+  requested: {iri: "http://www.w3.org/ns/prov#wasDerivedFrom", match: related, also: [{iri: "http://www.w3.org/ns/prov#wasQuotedFrom", match: related}]}
+  unquoted: {iri: "http://www.w3.org/ns/prov#wasAttributedTo", match: related}
 # security (2026-12-11): DPV 2.3's Recipient for whom a deed gives something; ODRL 2.2's common actions read,
 # annotate and modify for the leave given. Where a demand for a yes comes from, the channel of a turn and how she tells
 # people apart are her own.

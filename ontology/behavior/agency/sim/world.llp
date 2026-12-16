@@ -11,5 +11,7 @@ include "../../activity/activity.llp".
 include "../../activity/facts.llp".
 include "../../influence/influence.llp".
 include "../../influence/facts.llp".
+include "../../dialogue/dialogue.llp".
+include "../../dialogue/facts.llp".
 include "../agency.llp".
 include "../facts.llp".

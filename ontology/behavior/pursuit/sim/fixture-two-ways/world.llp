@@ -15,6 +15,8 @@ include "../../../influence/facts.llp".
 include "../../../remedy/remedy.llp".
 include "remedy-facts.llp".
 include "../../../remedy/offer.llp".
+include "../../../dialogue/dialogue.llp".
+include "../../../dialogue/facts.llp".
 include "../../../agency/agency.llp".
 include "../../../agency/facts.llp".
 include "../../pursuit.llp".

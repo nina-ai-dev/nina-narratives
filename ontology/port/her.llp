@@ -10,6 +10,7 @@ include "../behavior/activity/activity.llp".     include "../behavior/activity/f
 include "../behavior/meaning/meaning.llp".       include "../behavior/meaning/facts.llp".
 include "../behavior/influence/influence.llp".   include "../behavior/influence/facts.llp".
 include "../behavior/remedy/remedy.llp".         include "../behavior/remedy/facts.llp".
+include "../behavior/dialogue/dialogue.llp".       include "../behavior/dialogue/facts.llp".
 include "../behavior/agency/agency.llp".         include "../behavior/agency/facts.llp".
 include "../behavior/again/again.llp".           include "../behavior/again/facts.llp".
 include "../behavior/pursuit/pursuit.llp".       include "../behavior/pursuit/facts.llp".

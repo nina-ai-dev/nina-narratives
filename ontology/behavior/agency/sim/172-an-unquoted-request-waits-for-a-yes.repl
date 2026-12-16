@@ -1,0 +1,9 @@
+% a request the interpreter made with no words of the person's heard turn (case 7: "The air is fresh now.", and it
+% asked for music): its link tells it as a mention with the reading unquoted, and though beginning the play is mild,
+% it waits for the person's yes (unheard: ~requested is unquoted)
+assert mentioned(begin,play)
+assert saying(request)
+assert unquoted(begin,play)
+assert asker(owner)
+run 40
+state

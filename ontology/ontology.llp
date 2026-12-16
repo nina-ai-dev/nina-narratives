@@ -8,6 +8,7 @@ include "behavior/activity/activity.llp".     include "behavior/activity/facts.l
 include "behavior/influence/influence.llp".   include "behavior/influence/facts.llp".
 include "behavior/remedy/remedy.llp".         include "behavior/remedy/facts.llp".
 include "behavior/remedy/offer.llp".          % the remedy choice offered to a person (inert without person_chooses)
+include "behavior/dialogue/dialogue.llp".     include "behavior/dialogue/facts.llp".   % what a turn is (ISO 24617-2) and where its reading comes from (PROV-O)
 include "behavior/agency/agency.llp".         include "behavior/agency/facts.llp".
 include "behavior/meaning/meaning.llp".       include "behavior/meaning/facts.llp".
 include "policy/security/security.llp".     include "policy/security/facts.llp".   % her trust model: privacy, the one confirmation protocol (SECURITY.md)

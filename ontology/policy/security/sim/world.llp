@@ -11,6 +11,8 @@ include "../../../behavior/activity/activity.llp".
 include "../../../behavior/activity/facts.llp".
 include "../../../behavior/influence/influence.llp".
 include "../../../behavior/influence/facts.llp".
+include "../../../behavior/dialogue/dialogue.llp".
+include "../../../behavior/dialogue/facts.llp".
 include "../../../behavior/agency/agency.llp".
 include "../../../behavior/agency/facts.llp".
 include "../security.llp".

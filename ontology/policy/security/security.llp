@@ -4,7 +4,7 @@
 % confirmation protocol every demander goes through: no plugin, provider or office rule keeps a yes of its own.
 % Sources merged: DPV 2.3 (consent requested, given, refused, withdrawn; recipient), ODRL (permission, prohibition,
 % duty), NIST SP 800-162 (the place of the authority check), PROV-O (her event log is the audit).
-% needs: classes activity agency
+% needs: classes activity dialogue agency
 catalog onto_security 1.
 types (role deed class demander via sense audience grant).
 bwd answers(via).               % a turn from here may answer a confirmation
@@ -24,7 +24,6 @@ authorized(R, D) :- allowed(R, D).
 namespace security produce (dyn).
 pred telling_apart(sense) : security.            % a reading: how she tells people apart (the binding's)
 pred confirm_asked(deed, class, demander) : security.   % an edge: a yes is demanded for this deed (its call held by her host)
-pred requested(deed, class) : security.          % a reading: a person asked for exactly this deed in their own turn
 pred ask_person(deed, class, demander) : security.      % she asks, on every device, and waits
 pred confirm_given(deed, class, via) : security.    % an edge: a yes, and where it came from
 pred confirm_always(deed, class, via) : security.   % an edge: "always": a yes for this and the next ones
@@ -46,7 +45,7 @@ stage act {
   % lasting deed, and lastingly is within applying). Without it each rule grounded over every deed and every class,
   % 1,886 pairs where 194 apply (methodology/HOME-MODEL.md §8; ontology/audit.py shows it).
   %% You asked me to {D} a {K} yourself: that is your yes.
-  by_request [dyn] : confirm_asked(D, K, W) * requested(D, K) * applying(D, K) -o release(D, K).
+  by_request [dyn] : confirm_asked(D, K, W) * $requested(D, K) * applying(D, K) -o release(D, K).
   %% The owner is here (their phone is near): in the office, that is the yes to {D} a {K} (the maintainer, 2026-12-07).
   by_owner_near [dyn] : confirm_asked(D, K, rules) * $owner_near * $office_consent * applying(D, K) -o consented(D, K).
   %% Yes: I {D} the {K}.

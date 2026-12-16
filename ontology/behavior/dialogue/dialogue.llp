@@ -1,0 +1,37 @@
+% ontology/behavior/dialogue: what a person's turn is, as its one interpreter reads it, and where that reading comes from.
+% Sources merged: ISO 24617-2 (2nd edition, the DIS of 2019-09-11; Annex F, the data categories for its core
+% concepts) for what a turn does, its communicative function; W3C PROV-O (Recommendation 2013-04-30) for where a
+% reading comes from. Nothing else.
+% ISO 24617-2's general-purpose functions form a tree (8.3.2: "the mother-daughter relation reflects increasing
+% specialization; sisters are mutually exclusive alternatives"); broader(F, G) is its "Broader concept", and the
+% functions of other dimensions this home hears stand beside the tree, each under its own. The qualifier
+% conditionality (8.5) is said of an action-discussion function: conditional or, by default, unconditional.
+% The interpreter (the voice) names a turn with a word of its own (force); what each word IS is stated here, in the
+% standard's terms. Words that are no communicative function of the person's (the interpreter's own step toward
+% what was asked) have none.
+% Provenance (PROV-O). A reading is an entity the interpreter generated (prov:wasAttributedTo it, a
+% prov:SoftwareAgent). It comes from the person's turn only through a quotation: words the interpreter gives as its
+% evidence, found in the transcript of the turn as it was heard (prov:wasQuotedFrom; the reading is then
+% prov:wasDerivedFrom the heard turn). A misheard quote is the interpreter's quality, not the rules': a quote found
+% is taken as heard. A reading with no quote found has no derivation from the turn: it is the interpreter's alone.
+% So a request has two readings, one family over the deed and its class: requested(D, K), the person's own words
+% asked for D on K (a quote heard); unquoted(D, K), the interpreter said so with none. The host (her link) gives
+% one of them with every request the interpreter makes, and nothing else does: ~requested(D, K) is unquoted(D, K).
+% A call that is not the interpreter's (a button, a routine, a task's step) has neither: no row of the family.
+% needs: classes activity
+catalog onto_dialogue 1.
+types (function force conditionality deed class).
+bwd broader(function, function).          % ISO 24617-2 Annex F, "Broader concept": G is the broader function of F
+bwd under(function, function).            % F is G, or lies under it (the tree, read down from G)
+bwd turn_is(force, function).            % the interpreter's word F names a turn of that function
+bwd qualified(force, conditionality).     % ... and of that conditionality (ISO 8.5; unconditional unless said)
+bwd flaw_function(function).              % a function under itself through another: a circle in the tree
+
+under(F, F) :- F : function.
+under(F, H) :- broader(F, G), under(G, H).
+flaw_function(F) :- broader(F, G), under(G, F).
+
+namespace dialogue produce (dyn).
+pred requested(deed, class) : dialogue.   % a reading, the link's: the person's heard words asked for the deed on the class
+pred unquoted(deed, class) : dialogue.    % ... or: the interpreter said they did, and gave no words of the heard turn for it
+family provenance(deed, class) (requested unquoted).

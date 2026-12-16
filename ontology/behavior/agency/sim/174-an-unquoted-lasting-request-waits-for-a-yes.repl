@@ -1,0 +1,8 @@
+% the lasting side of 172: an unquoted request for a lasting deed (a procedure begun) is held for the yes the same way,
+% one question, with no second look of its own
+assert mentioned(begin,procedure)
+assert saying(request)
+assert unquoted(begin,procedure)
+assert asker(owner)
+run 40
+state
