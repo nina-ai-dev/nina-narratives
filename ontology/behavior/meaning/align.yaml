@@ -235,6 +235,7 @@ gain:
 halt:
   spent: {nina_only: "She stops: what the pursuit was worth is spent."}
   stuck: {nina_only: "She stops: the last rounds brought nothing."}
+  moot: {nina_only: "She stops asking why: the wish on its quality has brought it to another level, so the reason no longer matters."}
 bent:
   more: {nina_only: "A relative wish for more of a quality: a direction, never a level."}
   less: {nina_only: "A relative wish for less of a quality."}
