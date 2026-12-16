@@ -599,10 +599,12 @@ class(makeup_water_valve). kind_holds(has_associated_tag, makeup_water_valve, eq
   kind_holds(has_associated_tag, makeup_water_valve, valve_tag).
   kind_holds(has_associated_tag, makeup_water_valve, water_tag). sub_class(makeup_water_valve, hvac_valve).
   sub_class(makeup_water_valve, water_valve).
+% the shut-off valves are closures: opened to let a flow through, so opening one waits (revisor). Not every valve:
+% a radiator, mixing or regulating valve sets a flow and shuts nothing off (water_valve's kinds among them)
 class(isolation_valve). kind_holds(has_associated_tag, isolation_valve, equipment_tag).
   kind_holds(has_associated_tag, isolation_valve, isolation_tag).
-  kind_holds(has_associated_tag, isolation_valve, valve_tag). sub_class(isolation_valve, hvac_equipment).
-  sub_class(isolation_valve, valve).
+  kind_holds(has_associated_tag, isolation_valve, valve_tag). sub_class(isolation_valve, closure).
+  sub_class(isolation_valve, hvac_equipment). sub_class(isolation_valve, valve).
 class(chilled_water_isolation_valve). kind_holds(has_associated_tag, chilled_water_isolation_valve, chilled_tag).
   kind_holds(has_associated_tag, chilled_water_isolation_valve, equipment_tag).
   kind_holds(has_associated_tag, chilled_water_isolation_valve, isolation_tag).
@@ -1299,7 +1301,7 @@ class(backflow_preventer_valve). kind_holds(has_associated_tag, backflow_prevent
   sub_class(backflow_preventer_valve, check_valve).
 class(gas_valve). kind_holds(has_associated_tag, gas_valve, equipment_tag).
   kind_holds(has_associated_tag, gas_valve, gas_tag). kind_holds(has_associated_tag, gas_valve, valve_tag).
-  sub_class(gas_valve, valve).
+  sub_class(gas_valve, closure). sub_class(gas_valve, valve).
 class(gas_pressure_regulator_valve). kind_holds(has_associated_tag, gas_pressure_regulator_valve, gas_tag).
   kind_holds(has_associated_tag, gas_pressure_regulator_valve, pressure_tag).
   kind_holds(has_associated_tag, gas_pressure_regulator_valve, regulator_tag).
@@ -1325,7 +1327,7 @@ class(natural_gas_seismic_shutoff_valve).
   kind_holds(has_associated_tag, natural_gas_seismic_shutoff_valve, seismic_tag).
   kind_holds(has_associated_tag, natural_gas_seismic_shutoff_valve, shutoff_tag).
   kind_holds(has_associated_tag, natural_gas_seismic_shutoff_valve, valve_tag).
-  sub_class(natural_gas_seismic_shutoff_valve, valve).
+  sub_class(natural_gas_seismic_shutoff_valve, closure). sub_class(natural_gas_seismic_shutoff_valve, valve).
 class(pressure_reducing_valve). kind_holds(has_associated_tag, pressure_reducing_valve, pressure_tag).
   kind_holds(has_associated_tag, pressure_reducing_valve, reducing_tag).
   kind_holds(has_associated_tag, pressure_reducing_valve, valve_tag). sub_class(pressure_reducing_valve, valve).
@@ -7889,7 +7891,6 @@ class(device_task). only(device_task, broader, device_task). only(device_task, n
 class(usage_profile). domain_union(has_timestamp, usage_profile). sub_class(usage_profile, intangible).
 class(web_thing). domain_includes(description, web_thing). domain_includes(title, web_thing).
   sub_class(web_thing, thing).
-
 % Home Assistant's consumer kinds (HA alignment slice 8, s-bc9a6dee steps/ha-alignment.md §5): each under its
 % equipment; what it serves is stated in domains/home. A kind whose class of hers comes in a later slice waits for it,
 % never a nearest class: lawn_mower (mowing, 6), siren (alarming, 5), alarm_panel (guarding, 5), security_camera
@@ -7904,12 +7905,13 @@ class(television). sub_class(television, audio_visual_equipment).
 class(projector). sub_class(projector, audio_visual_equipment).
 class(robot_vacuum). sub_class(robot_vacuum, appliance).
 class(dehumidifier). sub_class(dehumidifier, hvac_equipment).
+% An air purifier serves nothing of hers yet: airing draws the outside's air, and a purifier draws none (claudia); it
+% waits for a class of its own.
 class(air_purifier). sub_class(air_purifier, hvac_equipment).
 class(heat_pump). sub_class(heat_pump, hvac_equipment).
+% A doorbell serves nothing: it is a sign of an arrival (a port's signs), not a thing commanded. As an air purifier, it
+% is judged as a device, which takes no deed as such
 class(doorbell). sub_class(doorbell, access_control_equipment).
-% the shut-off valves are closures: opened to let a flow through, so opening one waits (revisor). Not every valve:
-% a radiator, mixing or regulating valve sets a flow and shuts nothing off (water_valve's kinds among them)
-sub_class(isolation_valve, closure). sub_class(gas_valve, closure). sub_class(natural_gas_seismic_shutoff_valve, closure).
 
 % ── properties ──
 property(accomplishes). inverse(accomplishes, is_accomplished_by). object_property(accomplishes).
