@@ -8,8 +8,8 @@ ports:
   someone_home: {world_port: someone_home, keys: [],     levels: {household: {at: [0.3, 0.7], names: [nobody_home, unsure_home, someone_home]}}}
 edges:                           # asserted by the host for one beat, on the edge named, from the level change
   - {pred: entered(room),  when: {kind: presence_edge, edge: entered}}
-  - {pred: came_home,      when: {kind: presence_edge, edge: came_home}}
-  - {pred: left_home,      when: {kind: presence_edge, edge: left_home}}
+  - {pred: "home_edge(edge)", when: {kind: presence_edge, edge: came_home}, args: [edge]}
+  - {pred: "home_edge(edge)", when: {kind: presence_edge, edge: left_home}, args: [edge]}
 commands: {}
 receipts: {via: none}
 freshness: {feed_down: forget}   # the radar's "off" decays only while the feed is up (semantic-world DESIGN §4)
@@ -31,6 +31,4 @@ families:
     - suggest
     - welcomed
     events:
-    - left_home
-    - came_home
-    - dawn
+    - home_edge   # home_edge(left_home | came_home | dawn)
