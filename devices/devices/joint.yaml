@@ -5,20 +5,20 @@
 steps:
   - {say: "the kitchen ceiling light can be turned on, answers and is off",
      world: ["+able(any,turn_on)", "+reach(any,turn_on)", "+fits(any,turn_on)", "+settled(no,turn_on)"]}
-  - {say: "the owner turns it on; it is only sent", ask: "ON", as: owner, slots: {device: kitchen ceiling light}, answer: go, rule: "go[A=turn_on]", ends: done, going: {}}
+  - {say: "the owner turns it on; it is only sent", ask: "ON", as: owner, class: lighting, slots: {device: kitchen ceiling light}, answer: go, rule: "go[A=turn_on]", ends: done, going: {}}
   - {say: "a reading shows it is on; now it is known", shown: true, going: {lighting: 1}}
   - {say: "the world says it is on", world: ["-settled(no,turn_on)", "+settled(yes,turn_on)"], going: {lighting: 1}}
-  - {say: "it is on already; she lets it through, the devices refuse, and nothing more is known", ask: "ON", as: owner, slots: {device: kitchen ceiling light}, answer: go, rule: "already[A=turn_on]", ends: refused, going: {lighting: 1}}
-  - {say: "a service is barred from it; the devices are never asked", ask: "OFF", as: service, slots: {device: kitchen ceiling light}, answer: turned_away, rule: none, ends: none, going: {lighting: 1}}
+  - {say: "it is on already; she lets it through, the devices refuse, and nothing more is known", ask: "ON", as: owner, class: lighting, slots: {device: kitchen ceiling light}, answer: go, rule: "already[A=turn_on]", ends: refused, going: {lighting: 1}}
+  - {say: "a service is barred from it; the devices are never asked", ask: "OFF", as: service, class: lighting, slots: {device: kitchen ceiling light}, answer: turned_away, rule: none, ends: none, going: {lighting: 1}}
   - {say: "it can be turned off", world: ["+able(any,turn_off)", "+reach(any,turn_off)", "+fits(any,turn_off)", "+settled(no,turn_off)"], going: {lighting: 1}}
-  - {say: "the owner turns it off; it is only sent", ask: "OFF", as: owner, slots: {device: kitchen ceiling light}, answer: go, rule: "go[A=turn_off]", ends: done, going: {lighting: 1}}
+  - {say: "the owner turns it off; it is only sent", ask: "OFF", as: owner, class: lighting, slots: {device: kitchen ceiling light}, answer: go, rule: "go[A=turn_off]", ends: done, going: {lighting: 1}}
   - {say: "a reading shows it is off", shown: true, going: {}}
   - {say: "a thing she does not know", world: ["+scope(yes,none)"]}
-  - {say: "the devices refuse it", ask: "ON", as: owner, slots: {device: garden fountain}, answer: go, rule: "no_such[A=turn_on]", ends: refused, going: {}}
-  - {say: "nor can it be set", ask: "SET", as: owner, slots: {device: garden fountain}, answer: go, rule: "no_such[A=set]", ends: refused, going: {}}
+  - {say: "the devices refuse it", ask: "ON", as: owner, class: function, slots: {device: garden fountain}, answer: go, rule: "no_such[A=turn_on]", ends: refused, going: {}}
+  - {say: "nor can it be set", ask: "SET", as: owner, class: heating, slots: {device: garden heater}, answer: go, rule: "no_such[A=set]", ends: refused, going: {}}
   - {say: "or stopped", ask: "STOP", as: owner, slots: {device: garden fountain}, answer: go, rule: "no_such[A=stop]", ends: refused, going: {}}
-  - {say: "opening is held (a door lets people in), nothing speaks against it, and the devices refuse", ask: "OPEN", as: owner, slots: {device: garden fountain}, answer: held, rule: "no_such[A=open]", ends: refused, going: {}}
-  - {say: "or shut", ask: "SHUT", as: owner, slots: {device: garden fountain}, answer: go, rule: "no_such[A=shut]", ends: refused, going: {}}
-  - {say: "or played", ask: "PLAY", as: owner, slots: {device: garden fountain}, answer: go, rule: "no_such[A=play]", ends: refused, going: {}}
-  - {say: "or paused", ask: "PAUSE", as: owner, slots: {device: garden fountain}, answer: go, rule: "no_such[A=pause]", ends: refused, going: {}}
+  - {say: "opening is held (a door lets people in), nothing speaks against it, and the devices refuse", ask: "OPEN", as: owner, class: door, slots: {device: garden gate}, answer: held, rule: "no_such[A=open]", ends: refused, going: {}}
+  - {say: "or shut", ask: "SHUT", as: owner, class: shading, slots: {device: garden awning}, answer: go, rule: "no_such[A=shut]", ends: refused, going: {}}
+  - {say: "or played", ask: "PLAY", as: owner, class: music, slots: {device: garden speaker}, answer: go, rule: "no_such[A=play]", ends: refused, going: {}}
+  - {say: "or paused", ask: "PAUSE", as: owner, class: music, slots: {device: garden speaker}, answer: go, rule: "no_such[A=pause]", ends: refused, going: {}}
   - {say: "nothing happens by itself", beat: true, rule: none, going: {}}

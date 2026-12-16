@@ -38,7 +38,7 @@ from weights import sample  # noqa: E402
 
 KEEP = 'going'
 SAYS = ('propose', 'suggest', 'alert', 'doubt', 'go', 'held', 'turned_away')
-KEYS = {'say', 'ask', 'as', 'slots', 'with', 'answer', 'rule', 'ends', 'world', 'shown', 'beat', 'tell', 'says', 'going',
+KEYS = {'say', 'ask', 'as', 'class', 'slots', 'with', 'answer', 'rule', 'ends', 'world', 'shown', 'beat', 'tell', 'says', 'going',
         'fired'}
 METISC = os.environ.get('METISC') or str(HERE / '../../perotheia-packages/metis-lang/src/metisc')
 
@@ -194,7 +194,18 @@ class Joint:
             if verb not in (self.b.get('own') or {}) and not internal:
                 raise Failed('%s is no verb of its port' % verb)
             return ('own',) + self.act(self.command(verb, s.get('slots') or {}))
-        dk = '(%s,%s)' % (o['deed'], o['class'])
+        deed, cls = o['deed'], o['class']
+        if cls is None:
+            # a verb over kinds (the devices card over kinds): its deed is on the class of hers the called device's kind
+            # is, as its host declares it by the device's label; the step says that class, and the port's kinds give its deed
+            mine = [d for d, k in o.get('kinds') or [] if k == s.get('class')]
+            if not mine:
+                raise Failed('%s is a verb over kinds %s: the step says the class of what it calls (class:)'
+                             % (verb, sorted(k for _, k in o.get('kinds') or [])))
+            deed, cls = mine[0], s['class']
+        elif 'class' in s and s['class'] != cls:
+            raise Failed('%s is on %s, not %s' % (verb, cls, s['class']))
+        dk = '(%s,%s)' % (deed, cls)
         _, new = self.tell(['asked' + dk, 'asker(%s)' % s['as']] + list(s.get('with') or []))
         answer = ('turned_away' if new['turned_away' + dk] else 'doubt' if new['doubt' + dk] else 'go' if new['go' + dk]
                   else 'held' if new['held' + dk] and new['weigh' + dk] else 'none')

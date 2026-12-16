@@ -195,3 +195,21 @@ def test_the_asks_check_finds_what_it_should(asks, found):
 
 def test_the_rules_of_a_domain_are_read():
     assert {'left_repeating', 'left_unclear', 'left_theirs'} <= slots.rules(os.path.join(DEVICES, 'agenda'))
+
+
+def test_a_verb_over_kinds_asks_the_class_of_what_it_calls():
+    """The devices card's verbs are over kinds (ON begins lighting on a lamp, dehumidifying on a dehumidifier): its
+    joint steps say the class of the device called, and the port's kinds give the deed (OPEN on a gate is open door,
+    on an awning end shading). CONTROL: a step that says no class, or one the verb does not reach, is a failure,
+    never asked as asked(begin,None)."""
+    card = os.path.join(DEVICES, 'devices')
+    steps = copy.deepcopy(ports.words(os.path.join(card, 'joint.yaml'))['steps'][:2])
+    out, _ = joint.run(card, steps)
+    assert [w for _, w in out] == [[], []], out
+    for cls, says in ((None, 'the step says the class of what it calls'), ('guarding', 'the step says the class')):
+        bad = copy.deepcopy(steps)
+        bad[1].pop('class')
+        if cls:
+            bad[1]['class'] = cls
+        out, _ = joint.run(card, bad)
+        assert out[1][1] and out[1][1][0].startswith('FAILED: ON is a verb over kinds') and says in out[1][1][0], out
