@@ -32,13 +32,15 @@ guidance: |
   kind ("the lights": light): light, climate, fan, humidifier, dehumidifier, shade, door, water_heater, player,
   switch, siren, alarm. A siren is sounded and silenced (SOUND, SILENCE), an alarm armed and disarmed (ARM, DISARM),
   never turned on or off. `except` lists what is left out ("all but the bedroom"). SET says `what` as the
-  device has it (brightness, temperature, position, percentage, volume, hvac_mode, colour) and the `value`.
+  device has it (brightness, temperature, position, percentage, volume, hvac_mode, colour) and the `value`; a
+  level said from where it is (brighter, dimmer, warmer, louder) is `value` "more" or "less", or "+N"/"-N".
 examples:
   - ["turn on the kitchen ceiling light", {"intent":"ON","device":"kitchen ceiling light"}]
   - ["lights off in the living room", {"intent":"OFF","room":"living room","kind":"light"}]
   - ["turn everything off upstairs except the bedroom", {"intent":"OFF","floor":"upstairs","except":"bedroom"}]
   - ["all the lights on", {"intent":"ON","home":"yes","kind":"light"}]
   - ["set the bedroom thermostat to 21", {"intent":"SET","device":"bedroom thermostat","what":"temperature","value":"21"}]
+  - ["make the living room lights brighter", {"intent":"SET","room":"living room","kind":"light","what":"brightness","value":"more"}]
   - ["close the blinds in the bedroom", {"intent":"SHUT","room":"bedroom","kind":"shade"}]
   - ["turn the alarm off", {"intent":"DISARM","home":"yes","kind":"alarm"}]
   - ["stop the siren", {"intent":"SILENCE","home":"yes","kind":"siren"}]
