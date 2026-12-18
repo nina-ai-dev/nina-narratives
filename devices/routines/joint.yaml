@@ -13,7 +13,9 @@ steps:
   - {say: "a step's card answered done", world: ["+reported(step_ok,r1)"]}
   - {say: "the step is told", beat: true, rule: "step[R=r1]", going: {}}
   - {say: "the next step's card refused", world: ["+reported(step_no,r1)"]}
-  - {say: "that is told, and the run goes on", beat: true, rule: "step_refused[R=r1]", going: {}}
+  - {say: "that is told, and the run ends there: its slot is free", beat: true, rule: "step_refused[R=r1]", going: {}}
+  - {say: "its moment comes again", world: [+moment]}
+  - {say: "it starts again", beat: true, rule: "start[R=r1]", going: {}}
   - {say: "a person had just set the next by hand", world: ["+reported(step_hand,r1)"]}
   - {say: "the routine leaves it alone", beat: true, rule: "step_yielded[R=r1]", going: {}}
   - {say: "the next step is a wait", world: ["+reported(pause,r1)"]}

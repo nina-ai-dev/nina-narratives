@@ -102,8 +102,8 @@ stage serve {
   test_unmet [dyn] : reported(unmet, R) * under_way(R) -o free(R) * skipped(R).
   %% Routine {R} did a step.
   step [dyn] : reported(step_ok, R) * $under_way(R) -o did(R).
-  %% A step of routine {R} was refused. It goes on with the next.
-  step_refused [dyn] : reported(step_no, R) * $under_way(R) -o declined(R).
+  %% A step of routine {R} was refused. The routine stops there: what came after it is not done.
+  step_refused [dyn] : reported(step_no, R) * under_way(R) -o free(R) * declined(R).
   %% Routine {R} left a step alone: a person had just set that by hand.
   step_yielded [dyn] : reported(step_hand, R) * $under_way(R) -o yielded(R).
   %% A step of routine {R} was done, and the world did not see it happen.
