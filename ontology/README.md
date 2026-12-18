@@ -14,6 +14,7 @@ in the metis shell (metispy). Level 1 of it runs in the home director (`devices/
 | `behavior/remedy` | what would help, derived from what things do | classes, qualities, activity, influence |
 | `behavior/agency` | who may do what; what becomes of her own ideas | classes, activity |
 | `behavior/meaning` | how a concept from outside is tied to a class | classes |
+| `behavior/pick` | a value only the person can choose, asked by her rules: the world counts the values, a card asks; one is no card, none is said (choice-cards; not yet linked into her images: no rule of hers asks one yet) | classes |
 
 ## One tree
 

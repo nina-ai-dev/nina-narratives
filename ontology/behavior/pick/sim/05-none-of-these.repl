@@ -1,0 +1,7 @@
+% several, and the person chooses none of them: declined, not taken
+assert ask_pick(person,group)
+assert candidates(person,group,several_candidates)
+run 40
+assert pick_none(person,group)
+run 40
+state

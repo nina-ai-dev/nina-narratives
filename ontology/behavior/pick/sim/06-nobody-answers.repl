@@ -1,0 +1,7 @@
+% several, and nobody answers in time: unanswered, not taken
+assert ask_pick(person,group)
+assert candidates(person,group,several_candidates)
+run 40
+assert pick_lapsed(person,group)
+run 40
+state

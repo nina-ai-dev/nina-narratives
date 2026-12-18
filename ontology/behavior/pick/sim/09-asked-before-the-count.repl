@@ -1,0 +1,4 @@
+% CONTROL: asked, and the world has not counted yet: nothing opens, the ask waits
+assert ask_pick(person,group)
+run 40
+state

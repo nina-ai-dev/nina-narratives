@@ -1,0 +1,5 @@
+% CONTROL: an answer with no pick open (answered already, or never asked) is not taken
+assert picked(person,group)
+assert pick_none(person,group)
+run 40
+state

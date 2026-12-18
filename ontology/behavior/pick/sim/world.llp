@@ -1,0 +1,9 @@
+% The pick domain alone, with only what it needs. Load it with `metis ontology/behavior/pick/sim/world.llp`, or run the
+% trace scripts beside it (ontology/pysim.py pick).
+catalog onto_pick_sim 1.
+layers (dyn).
+stages (act).
+include "../../../classes/classes.llp".
+include "../../../classes/facts.llp".
+include "../pick.llp".
+include "../facts.llp".

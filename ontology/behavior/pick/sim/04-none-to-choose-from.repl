@@ -1,0 +1,5 @@
+% no value: nothing to choose from
+assert ask_pick(person,group)
+assert candidates(person,group,no_candidate)
+run 40
+state
