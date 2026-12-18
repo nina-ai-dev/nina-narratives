@@ -1,6 +1,6 @@
 % a mail word to a person with no point named, several mail addresses on file: she asks which (a card)
-assert sending(mail,person)
-assert unaddressed(mail,person)
+assert sending(by_mail,person)
+assert unaddressed(by_mail,person)
 assert candidates(mail_address,person,several_candidates)
 run 40
 state

@@ -1,6 +1,6 @@
-% several phone numbers, nobody answers: the word waits, not sent and not addressed
-assert sending(phone_chat,person)
-assert unaddressed(phone_chat,person)
+% several phone numbers, nobody answers: the word waits, not sent and not addressed_point
+assert sending(by_phone,person)
+assert unaddressed(by_phone,person)
 assert candidates(phone_number,person,several_candidates)
 run 40
 assert pick_lapsed(phone_number,person)

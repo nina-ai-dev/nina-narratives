@@ -1,2 +1,2 @@
 candidates(mail_address,person,several_candidates) 1
-sending(mail,person) 1
+sending(by_mail,person) 1

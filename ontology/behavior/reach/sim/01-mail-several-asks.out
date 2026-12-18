@@ -1,2 +1,2 @@
-asked_point(mail,person) 1
+asked_point(by_mail,person) 1
 picking(mail_address,person) 1

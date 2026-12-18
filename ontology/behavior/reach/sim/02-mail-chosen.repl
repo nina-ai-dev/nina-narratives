@@ -1,6 +1,6 @@
-% several, and the person chooses one: addressed, the word may go to it
-assert sending(mail,person)
-assert unaddressed(mail,person)
+% several, and the person chooses one: addressed_point, the word may go to it
+assert sending(by_mail,person)
+assert unaddressed(by_mail,person)
 assert candidates(mail_address,person,several_candidates)
 run 40
 assert picked(mail_address,person)

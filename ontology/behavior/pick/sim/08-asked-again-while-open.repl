@@ -1,9 +1,9 @@
 % asked again while the card is open: one card, and one answer takes it
-assert ask_pick(member,group)
-assert candidates(member,group,several_candidates)
+assert ask_pick(group_member,group)
+assert candidates(group_member,group,several_candidates)
 run 40
-assert ask_pick(member,group)
+assert ask_pick(group_member,group)
 run 40
-assert picked(member,group)
+assert picked(group_member,group)
 run 40
 state

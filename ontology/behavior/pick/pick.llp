@@ -15,24 +15,24 @@
 % Out: picking (her host opens the card); pick_sole, pick_empty, pick_taken, pick_declined, pick_unanswered.
 % needs: classes
 catalog onto_pick 1.
-types (class slot).
+types (class pick_slot).
 type pick_count {no_candidate one_candidate several_candidates}.
-% what is picked: a slot. A unit that asks a pick names its own slots under it (behavior/reach: an agent's contact point
-% for a channel); member is the plain one, which of a group's members.
-type slot {member}.
+% what is picked: a slot (pick_slot). A unit that asks a pick names its own slots under it (behavior/reach: contact_kind, an agent's contact point
+% for a channel); group_member is the plain one, which of a group's members.
+type pick_slot {group_member}.
 
 namespace pick produce (dyn).
-pred ask_pick(slot, class) : pick.                    % an edge: a value of a class for a thing, only the person's to choose
-pred candidates(slot, class, pick_count) : pick.     % an edge: the world's count of the values there are for it
-pred picking(slot, class) : pick.                     % the card is open
-pred pick_sole(slot, class) : pick.                   % one value: no card, it is the value
-pred pick_empty(slot, class) : pick.                  % no value: nothing to choose from
-pred picked(slot, class) : pick.                      % an edge: the person chose one (the value rides beside)
-pred pick_none(slot, class) : pick.                   % an edge: the person chose none of them
-pred pick_lapsed(slot, class) : pick.                 % an edge: nobody answered in time
-pred pick_taken(slot, class) : pick.                  % the person's choice, for her rules to weigh
-pred pick_declined(slot, class) : pick.               % the person chose none: what needed it is not done
-pred pick_unanswered(slot, class) : pick.             % nobody chose: what needed it waits for them again
+pred ask_pick(pick_slot, class) : pick.                    % an edge: a value of a class for a thing, only the person's to choose
+pred candidates(pick_slot, class, pick_count) : pick.     % an edge: the world's count of the values there are for it
+pred picking(pick_slot, class) : pick.                     % the card is open
+pred pick_sole(pick_slot, class) : pick.                   % one value: no card, it is the value
+pred pick_empty(pick_slot, class) : pick.                  % no value: nothing to choose from
+pred picked(pick_slot, class) : pick.                      % an edge: the person chose one (the value rides beside)
+pred pick_none(pick_slot, class) : pick.                   % an edge: the person chose none of them
+pred pick_lapsed(pick_slot, class) : pick.                 % an edge: nobody answered in time
+pred pick_taken(pick_slot, class) : pick.                  % the person's choice, for her rules to weigh
+pred pick_declined(pick_slot, class) : pick.               % the person chose none: what needed it is not done
+pred pick_unanswered(pick_slot, class) : pick.             % nobody chose: what needed it waits for them again
 
 stage act {
   %% Which {V} of the {K}? I ask them: it is theirs to choose.

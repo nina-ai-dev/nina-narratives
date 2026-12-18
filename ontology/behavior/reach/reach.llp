@@ -7,33 +7,33 @@
 % the word does not go; nobody answered, it waits for them.
 % No individuals: which agent, which address rides beside the atom (as behavior/attention). The world says what LLP
 % cannot test: that the deed named no point (unaddressed), and how many points the agent has (pick's candidates).
-% In (edges): sending (her host: a word of hers going on a channel to a K), unaddressed. Out: addressed (it may go to
+% In (edges): sending (her host: a word of hers going on a channel to a K), unaddressed. Out: addressed_point (it may go to
 % the point beside it), unreachable_on, unsent, unaddressed_still.
 % needs: classes pick
 catalog onto_reach 1.
-types (class slot channel).
-type channel {mail phone_chat}.                        % mail; a phone number's chat (WhatsApp, a text)
-type contact_point < slot {mail_address phone_number}.
-bwd point_on(channel, slot).                           % the contact point a channel goes to
-point_on(mail, mail_address).
-point_on(phone_chat, phone_number).
+types (class pick_slot reach_channel).
+type reach_channel {by_mail by_phone}.               % by mail; by a phone number (WhatsApp, a text)
+type contact_kind < pick_slot {mail_address phone_number}.
+bwd point_on(reach_channel, pick_slot).   % the contact point a channel goes to
+point_on(by_mail, mail_address).
+point_on(by_phone, phone_number).
 
 namespace reach produce (dyn).
-pred sending(channel, class) : reach.                  % an edge: a word of hers goes on a channel to a K
-pred unaddressed(channel, class) : reach.              % an edge: the deed named no point of the K
-pred asked_point(channel, class) : reach.              % she asked which point
-pred addressed(channel, class) : reach.                % the point is known (it rides beside): the word may go
-pred unreachable_on(channel, class) : reach.           % the K has no point for the channel
-pred unsent(channel, class) : reach.                   % the person chose none: the word does not go
-pred unaddressed_still(channel, class) : reach.        % nobody chose: the word waits for them
+pred sending(reach_channel, class) : reach.                  % an edge: a word of hers goes on a channel to a K
+pred unaddressed(reach_channel, class) : reach.              % an edge: the deed named no point of the K
+pred asked_point(reach_channel, class) : reach.              % she asked which point
+pred addressed_point(reach_channel, class) : reach.                % the point is known (it rides beside): the word may go
+pred unreachable_on(reach_channel, class) : reach.           % the K has no point for the channel
+pred unsent(reach_channel, class) : reach.                   % the person chose none: the word does not go
+pred unaddressed_still(reach_channel, class) : reach.        % nobody chose: the word waits for them
 
 stage act {
   %% Which of the {K}'s addresses should I use? It is yours to choose.
   ask_point [dyn] : sending(C, K) * unaddressed(C, K) * $point_on(C, S) -o asked_point(C, K) * ask_pick(S, K).
   %% It goes to the address you chose.
-  point_taken [dyn] : asked_point(C, K) * pick_taken(S, K) * $point_on(C, S) -o addressed(C, K).
+  point_taken [dyn] : asked_point(C, K) * pick_taken(S, K) * $point_on(C, S) -o addressed_point(C, K).
   %% The {K} has one address for it: it goes there.
-  point_sole [dyn] : asked_point(C, K) * pick_sole(S, K) * $point_on(C, S) -o addressed(C, K).
+  point_sole [dyn] : asked_point(C, K) * pick_sole(S, K) * $point_on(C, S) -o addressed_point(C, K).
   %% I have no address of the {K} to send it to.
   point_none [dyn] : asked_point(C, K) * pick_empty(S, K) * $point_on(C, S) -o unreachable_on(C, K).
   %% You chose none of the addresses: I do not send it.

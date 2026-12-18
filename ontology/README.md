@@ -14,8 +14,8 @@ in the metis shell (metispy). Level 1 of it runs in the home director (`devices/
 | `behavior/remedy` | what would help, derived from what things do | classes, qualities, activity, influence |
 | `behavior/agency` | who may do what; what becomes of her own ideas | classes, activity |
 | `behavior/meaning` | how a concept from outside is tied to a class | classes |
-| `behavior/pick` | a value only the person can choose (a slot of a thing), asked by her rules: the world counts the values, a card asks; one is no card, none is said (choice-cards; not yet linked into her images) | classes |
-| `behavior/reach` | a word of hers to an agent goes to a contact point of the channel the deed uses (mail address, phone number): with none named she asks a pick; one is taken, none is said (not yet linked into her images) | classes pick |
+| `behavior/pick` | a value only the person can choose (a slot of a thing), asked by her rules: the world counts the values, a card asks; one is no card, none is said (choice-cards) | classes |
+| `behavior/reach` | a word of hers to an agent goes to a contact point of the channel the deed uses (mail address, phone number): with none named she asks a pick; one is taken, none is said | classes pick |
 
 ## One tree
 

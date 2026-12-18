@@ -1,6 +1,6 @@
 % none on file: she cannot reach them that way, and says so
-assert sending(mail,person)
-assert unaddressed(mail,person)
+assert sending(by_mail,person)
+assert unaddressed(by_mail,person)
 assert candidates(mail_address,person,no_candidate)
 run 40
 state

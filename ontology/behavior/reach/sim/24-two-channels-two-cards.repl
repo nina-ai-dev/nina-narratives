@@ -1,9 +1,9 @@
 % CONTROL: a mail and a chat to the same person at once: one card each, and the mail choice addresses only the mail
-assert sending(mail,person)
-assert unaddressed(mail,person)
+assert sending(by_mail,person)
+assert unaddressed(by_mail,person)
 assert candidates(mail_address,person,several_candidates)
-assert sending(phone_chat,person)
-assert unaddressed(phone_chat,person)
+assert sending(by_phone,person)
+assert unaddressed(by_phone,person)
 assert candidates(phone_number,person,several_candidates)
 run 40
 assert picked(mail_address,person)

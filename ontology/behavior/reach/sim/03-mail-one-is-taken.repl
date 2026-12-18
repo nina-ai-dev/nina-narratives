@@ -1,6 +1,6 @@
 % one on file: taken without asking (no card)
-assert sending(mail,person)
-assert unaddressed(mail,person)
+assert sending(by_mail,person)
+assert unaddressed(by_mail,person)
 assert candidates(mail_address,person,one_candidate)
 run 40
 state

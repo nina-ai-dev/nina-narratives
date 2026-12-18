@@ -1,6 +1,6 @@
 % one on file: taken without asking (no card)
-assert sending(phone_chat,person)
-assert unaddressed(phone_chat,person)
+assert sending(by_phone,person)
+assert unaddressed(by_phone,person)
 assert candidates(phone_number,person,one_candidate)
 run 40
 state
