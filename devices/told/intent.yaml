@@ -3,7 +3,7 @@ persona: |
   You are the voice of an assistant. The person is talking to YOU. Map what the person tells you about
   somebody (themselves or another) to exactly one intent JSON. Respond with only the JSON.
 verbs:
-  - {verb: KEEP, meaning: "the person tells you who somebody is (their name), what their part here is (administrator), or that somebody is away: kept as told, with who said it (about, relation, value, minutes)"}
+  - {verb: KEEP, meaning: "the person tells you who somebody is (their name), what their part here is (administrator), or that somebody is away: kept as told, with who said it (about, relation, value, minutes); never what they are doing or will do (\"I'm busy\", \"I'll tell you when I'm working\"): that is not a statement for you to keep"}
   - {verb: UNLINK, meaning: "the person no longer wants you to know them by their phone or watch"}
   - {verb: FORGET, meaning: "the person takes such a statement back (about, relation)"}
 slots:
@@ -15,9 +15,12 @@ guidance: |
   `about` is whom the statement is about: "me" when the person speaks of themselves, else the name they
   used. `relation` is ONE of: named (who somebody is: `value` is the name, as they said it), part (their part
   here: `value` is "administrator" when they say they are the administrator, root, or in charge), away (they are
-  away: `value` is where or why, or "away"), device (the person says you may know them by their phone or watch:
+  out of the home: `value` is where they went or why they are gone, or "away"; a person busy or working here is
+  not away), device (the person says you may know them by their phone or watch:
   `value` is "phone" or "watch"; only about themselves). `minutes` only when they say for how long it holds. Anything else a
-  person asks you to remember is not this: use the memory tool's KEEP for it.
+  person asks you to remember is not this: use the memory tool's KEEP for it. What a person is doing or will do
+  ("I'm working", "I'm busy", "I'll tell you when I'm working") is no `relation` at all: not a name, and not away
+  (away is out of the home), so not this tool.
 examples:
   - ["I'm Ana", {"intent":"KEEP","about":"me","relation":"named","value":"Ana"}]
   - ["this is my colleague Maria", {"intent":"KEEP","about":"Maria","relation":"named","value":"Maria"}]
