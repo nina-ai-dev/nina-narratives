@@ -44,6 +44,13 @@ pred skipped(offer) : taste.
 pred cmd_something : taste.       % "something" (idle), "something else" (active)
 pred cmd_again : taste.           % "again", "the usual"
 pred cmd_off : taste.
+% The output's own state, whoever changed it (her, a hand on its switch, another app on its player): its host watches it
+% and asserts exactly one of the two at every beat, swapped when the output changes. going: it plays, it is lit (or
+% she has it on: her deed before the output answers); still: it does not. A closed pair, read with $ (no negation in
+% Metis): idle and active are what her rules did, going and still what the output does (nina-controller, 2026-12-18:
+% "is on" is the output's own state, so what was started outside her can be stopped by her).
+pred going : taste.
+pred still : taste.
 
 % why this offer: what the host is to start of it, so that no host reads a rule's name for it (adhoc-to-rules U1)
 type engaged_as {asked favoured another last_time to_begin of_mood}.
@@ -74,8 +81,10 @@ stage serve {
   again_on [dyn] : cmd_again * $active(O) * $on -o no.
   %% I turn it off.
   off [dyn] : cmd_off * active(O) * on -o idle * release * ok.
+  %% I turn it off.
+  off_outside [dyn] : cmd_off * $idle * $going -o release * ok.
   %% Nothing is on.
-  off_none [dyn] : cmd_off * $idle -o no.
+  off_none [dyn] : cmd_off * $idle * $still -o no.
 
   %% You kept {O} on: I'll remember you like it.
   learn [dyn] : kept(O) * $active(O) * $on -o learned(O).
