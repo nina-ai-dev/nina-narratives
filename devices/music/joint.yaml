@@ -2,6 +2,8 @@
 # Nothing is noted (see port.llp): going stays {}.
 steps:
   - {say: "louder with nothing playing is refused, and nothing switches (CONTROL: the lifted step guards an idle output)", ask: LOUDER, as: owner, slots: {}, answer: go, rule: "step_idle[S=up]", ends: refused, going: {}}
+  - {say: "the player is still: its host says so at every beat (taste_domain.llp's going | still)", world: ["+still"]}
+  - {say: "the player is still: its host says so at every beat (taste_domain.llp's going | still)", world: ["+still"]}
   - {say: "so is stopping nothing", ask: STOP, as: owner, slots: {}, answer: go, rule: off_none, ends: refused, going: {}}
   - {say: "a guest may start jazz; it is only sent", ask: PLAY, as: guest, slots: {genre: jazz}, answer: go, rule: "take[O=jazz]", ends: done, going: {}}
   - {say: "rock instead is done too: a second begin of the one music, so done cannot be noted. The rule names what is wanted; the jazz gives way and the rock takes over in the same beat", ask: PLAY, as: owner, slots: {genre: rock}, answer: go, rule: "retake[O=rock]", fired: ["retake[O=rock]", "give_way[A=jazz]", "take_over[O=rock]"], ends: done, going: {}}
