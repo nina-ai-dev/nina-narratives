@@ -1,0 +1,8 @@
+% several mail addresses, and the person chooses none: the word does not go
+assert sending(mail,person)
+assert unaddressed(mail,person)
+assert candidates(mail_address,person,several_candidates)
+run 40
+assert pick_none(mail_address,person)
+run 40
+state

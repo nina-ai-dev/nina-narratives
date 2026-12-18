@@ -1,0 +1,6 @@
+% none on file: she cannot reach them that way, and says so
+assert sending(phone_chat,person)
+assert unaddressed(phone_chat,person)
+assert candidates(phone_number,person,no_candidate)
+run 40
+state

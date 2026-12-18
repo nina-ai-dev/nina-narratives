@@ -1,5 +1,5 @@
-% which person of the group: the world has several: the card is open, nothing taken yet
-assert ask_pick(person,group)
-assert candidates(person,group,several_candidates)
+% which member of the group: the world has several: the card is open, nothing taken yet
+assert ask_pick(member,group)
+assert candidates(member,group,several_candidates)
 run 40
 state

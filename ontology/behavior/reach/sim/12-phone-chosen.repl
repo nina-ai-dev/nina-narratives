@@ -1,0 +1,8 @@
+% several, and the person chooses one: addressed, the word may go to it
+assert sending(phone_chat,person)
+assert unaddressed(phone_chat,person)
+assert candidates(phone_number,person,several_candidates)
+run 40
+assert picked(phone_number,person)
+run 40
+state

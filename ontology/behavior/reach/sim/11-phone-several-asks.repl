@@ -1,0 +1,6 @@
+% a phone word to a person with no point named, several phone numbers on file: she asks which (a card)
+assert sending(phone_chat,person)
+assert unaddressed(phone_chat,person)
+assert candidates(phone_number,person,several_candidates)
+run 40
+state

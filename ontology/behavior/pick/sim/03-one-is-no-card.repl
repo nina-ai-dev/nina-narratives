@@ -1,5 +1,5 @@
 % one value: no card, nothing to choose
-assert ask_pick(person,group)
-assert candidates(person,group,one_candidate)
+assert ask_pick(member,group)
+assert candidates(member,group,one_candidate)
 run 40
 state

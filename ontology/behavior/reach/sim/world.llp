@@ -1,0 +1,11 @@
+% The reach domain with only what it needs. Load it with `metis ontology/behavior/reach/sim/world.llp`, or run the
+% trace scripts beside it (ontology/pysim.py reach).
+catalog onto_reach_sim 1.
+layers (dyn).
+stages (act).
+include "../../../classes/classes.llp".
+include "../../../classes/facts.llp".
+include "../../pick/pick.llp".
+include "../../pick/facts.llp".
+include "../reach.llp".
+include "../facts.llp".

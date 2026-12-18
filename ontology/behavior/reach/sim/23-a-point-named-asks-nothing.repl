@@ -1,0 +1,5 @@
+% CONTROL: the deed named the point (no unaddressed): nothing is asked
+assert sending(mail,person)
+assert candidates(mail_address,person,several_candidates)
+run 40
+state
