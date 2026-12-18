@@ -1,0 +1,6 @@
+% her answer sent back to the group where she was addressed (nina-live 532403c, Pascal's lib 2026-12-18): that
+% message is its provenance, so it goes at once
+assert confirm_asked(tell,group,plugin)
+assert requested(tell,group)
+run 40
+state

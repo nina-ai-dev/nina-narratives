@@ -1,0 +1,4 @@
+% CONTROL: a send that is no reply to whoever wrote (another person, another chat): nothing requested it, she asks
+assert confirm_asked(tell,person,plugin)
+run 40
+state

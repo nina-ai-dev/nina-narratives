@@ -1,0 +1,7 @@
+% CONTROL: someone in a group says yes to her question whether to send: not theirs to give from there, she still
+% waits (a stranger in the group cannot make her write to a person)
+assert confirm_asked(tell,person,plugin)
+run 40
+assert confirm_given(tell,person,group_chat)
+run 40
+state

@@ -1,0 +1,6 @@
+% her send back to the person whose own message she answers, where they wrote it (nina-live 29346a0): their
+% message is its provenance (requested), so it goes at once, with no question
+assert confirm_asked(tell,person,plugin)
+assert requested(tell,person)
+run 40
+state

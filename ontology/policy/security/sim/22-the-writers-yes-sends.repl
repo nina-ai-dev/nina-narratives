@@ -1,0 +1,7 @@
+% the person she asked answers yes in their own direct chat (Pascal, 2026-12-17: told outside the plugin's call, it
+% sends: nina-live 3187f07)
+assert confirm_asked(tell,person,plugin)
+run 40
+assert confirm_given(tell,person,direct)
+run 40
+state

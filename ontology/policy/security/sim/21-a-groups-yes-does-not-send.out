@@ -1,0 +1,2 @@
+ask_person(tell,person,plugin) 1
+not_theirs(tell,person,group_chat) 1
