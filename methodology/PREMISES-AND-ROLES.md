@@ -1,99 +1,133 @@
-# Premises and roles: Nina is not a house
+# One Nina, many skills: no premises, no roles
 
-**Proposal for the maintainer's review (2026-12-04).** Nina, the persona, is attached to no premises. A plugin binds
-her to a place and gives her a role there:
-- the Home Assistant plugin binds her to a **house**, as its housekeeper;
-- the Office Worker plugin binds her to an **office**, as its community organizer (the person-facing words are
-  "communication assistant").
+**Decided by the maintainer, 2026-12-19.** This replaces the proposal of 2026-12-04 ("Premises and roles: Nina is
+not a house"), which had a plugin *bind* her to a place and give her a role there (housekeeper, community organizer).
+That model is withdrawn: it was an experiment, and its remains are cut from the documents and the code.
 
-Today she is a house by default. On the office machine, with no Home Assistant, she still proposes house tasks when
-someone in the office talks to her.
+The maintainer's words:
 
-## What ties her to a house today
+> generic Nina should have no binding, neither home, neither office, neither suite. So it just starts when we add the
+> home plugin. It should be loaded, but no role should be assigned. The home plugin is just ability to manage the home
+> automation devices and some skills. If you add office worker on top of home, this brings just some skills how to
+> work with the Google Suite documents. […] The principle thinks that there is no predefined role in director.
+> Neither role is needed, It's all same person but different skill. We need home skill in Office to check the
+> thermostats and other devices, and we need Office skill at home to manipulate the documents.
 
-| Layer | Where | The house assumption |
-|---|---|---|
-| Her charter | nina-live `prompts/nina.md` ("You are Nina, the voice of this home. You live in the house…"), `prompts/voice.md` (three roles: "the person in the home"; `HOME` lines; "the home's cards": air, lights, media, scenes, comfort; Home Assistant task tools) | Every turn starts from a house. Line 79's "guests from several communities, in at least five languages" reads like the office's |
-| Her composition | nina-narratives `devices/composition.yaml` (`name: home`; capacity `shared/home_map.llp`; `iface/home.llp`; HA's lights, air, media, comfort, scenes and glow next to her own timers, music, habits, temperament and escalate) | The deployed composition is the house. The office machine runs it too (acasa `live/nina-pero.yaml` takes the main catalog; its comment says it will move "once nina-live takes its members from the workspace") |
-| The premise-free core | nina-narratives `workspaces/persona` (timers, music, habits, temperament, escalate: what Docker ships) | Still uses the house's capacity (`shared/home_map.llp`) and interface (`iface/home.llp`) |
-| Her world | nina-live `{{home}}` (`homeLine` from the home map), the semantic world's `home` adapter, `HOME` lines | One map, a house's rooms |
-| Her routines | timers' reminders "for leaving, bedtime, coming back"; habits; quiet hours after 22:00 | A household's day |
-| Who asks | origin, not role; "everybody asks as the owner" (the decision of 2026-12-01, until a security ontology) | A household with one owner. An office has many people who come and go |
-| Book II | nina-narratives `workspaces/office` (seven cognition specialists, `office_director`, the studio map, twelve chapter fixtures) | Encoded and checked, but **never deployed**: it isn't a plugin, and no machine runs it |
+> office-worker ships 30 domains, and some are identical copies of hers - This is exactly the point. We need to base
+> on the skills, not on the roles.
+
+And on the questions asked: Book II's cognition specialists, "I would put this in Nina own personality"; moods, "The
+mood is hers, not household"; who may say yes, "authoritative answer is always the person who's speaking"; and "Her
+personality from her activities."
 
 ## The model
 
-**The persona is the core.** Her character, temperament, timers, music, habits, escalation, memory and continuity
-belong to her wherever she is. Her composition is `workspaces/persona`, with no premises.
+**One person.** Nina is the same person wherever she runs: her character, her moods, her temperament, her memory and
+continuity, and her cognition (Book II's specialists: situations, commitments, social, curiosity, self-model,
+attention) are hers, in her own composition, on every machine. Nothing installed changes who she is.
 
-**A premises plugin binds her.** It is a plugin that declares `binds:` in its `plugin.yaml`. It carries:
+**Her personality comes from her activities.** What she is like grows from what she does: the skills she uses, the
+deeds she carries out, the conversations she has, the habits she forms. Her self-model, her curiosity and her habits
+read her own record of activity. No role, charter fragment or premises sets them.
 
-| Override | What the plugin brings | House (HA plugin) | Office (Office Worker plugin) |
-|---|---|---|---|
-| **1. Role and charter** | A charter fragment appended to her core charter: who she is here, what she cares about, what she never offers | Housekeeper: the house's comfort, devices, routines | Community organizer: the people who come and go, introductions, the shared calendar, follow-ups, events; **never device or house tasks** |
-| **2. Members** | The specialists joining her composition (certified, as the plugin's own image beside hers through `ontolink`) | lights, air, media, comfort, scenes, glow | situations, commitments, attention, social, curiosity, self_model, and the office's persona unit |
-| **3. Director overlay** | Which deeds may be proposed unprompted, the planner, the routing | the house's director routing (today's `director`) | `office_director` (reminder proposals, research offers, utterance receipts) |
-| **4. Premises map** | Rooms and places for `{{premises}}` (today `{{home}}`) and the world | HA discovery's map | `world/office.map.json` (the studio) |
-| **5. Principals** | Who asks, and with what standing | the household: an owner, family, guests | the community: members, visitors, the office manager. A visitor's request isn't an owner's (until the security ontology: the default is consent, and no deed on someone else's things) |
-| **6. Day and quiet hours** | Routines, reminder kinds, quiet hours | leaving, bedtime, coming back; quiet after 22:00 | arrivals, meetings, lunch, end of day; quiet outside opening hours |
-| **7. Initiative** | What she may bring up herself (NOTE turns) | air, temperature, devices left on | who's new, a pending introduction, today's events, an unanswered request |
-| **8. Escalation** | Who she turns to | the household (WhatsApp) | the office manager or the community channel (Communicator) |
-| **9. Task tools** | Which plugin tools her tasks see in this role (through the per-run tools hook, `tasks.Catalog`) | Home Assistant's reads | Google (the office account), Communicator; no Home Assistant |
+**Plugins bring skills.** A plugin adds abilities to her and nothing else:
+- tools (her voice's and her tasks'), and the cards that show them;
+- its own rules as a package (`module.package`), loaded into her running gate at install and taken out at uninstall
+  (the path kitchen's rules already take: nina-live `packageAgain`);
+- at most a short note in her prompt saying what the skill lets her do while it is installed, never "who you are
+  here".
 
-**Sensors aren't premises.** Tuya (`kind: endpoints`, no rules) gives readings. Each reading is bound to a room of
-the **active** premises map (the office's kitchen and office room). On the office machine she can answer "how warm is
-the kitchen?" without being a housekeeper.
+A plugin brings no composition, no director image, no charter, no role, no premises, no list of other plugins she may
+use. Installing, turning on, turning off or uninstalling one takes effect while she runs, with no restart.
 
-**One premises per deployment in this release.** The machine's config names its role (`role: office` or
-`role: house`). The installed plugin with that `binds:` is the active binding, and another premises plugin, if
-installed, stays dormant. A Nina bound to two places at once (a pocket Nina moving between home and office) comes
-later. It needs per-premises memory and the director to know where she is.
+**Her place is what her devices say.** Rooms and devices come from whichever device providers are installed (Home
+Assistant, Tuya, Prana), each discovering what it reaches. With none installed there is no map, and she is no less
+herself. A thermostat in an office and a document at home are the same skills in different rooms.
 
-### `plugin.yaml` sketch
+**The person speaking is the authority.** A held deed's question is answered by whoever answers it, on her card or
+in words; that answer counts. There are no principals, no standings, no administrator or owner whose yes alone counts,
+and no "owner's phone is near". The security ontology with roles stays in the catalogue, undeployed, until her voice
+can tell one person from another.
 
-```yaml
-name: office-worker
-kind: knowledge                  # rules only: no process, no tools
-binds:
-  premises: office
-  role: community-organizer      # the person-facing word: "communication assistant"
-  charter: charter/office.md     # appended to her core charter
-  composition: domains/composition.yaml   # its members, capacity, interface and director (certified image)
-  map: world/office.map.json
-  principals: principals.yaml    # community, visitors, manager
-  day: day.yaml                  # routines, reminder kinds, quiet hours
-  initiative: initiative.yaml    # what she may bring up
-  escalate: {channel: communication}
-  tasks: {plugins: [google-services, communication]}
-fixtures: scenarios/             # Book II's twelve chapter fixtures: the plugin's certification
-```
+**Her day is hers.** Quiet hours and the day's occasions are her settings, the same wherever she runs. Her moods are
+hers. She escalates on whatever channel she has (a messaging plugin installed).
 
-The Home Assistant plugin gets the same `binds:` block for the house, moved out of her core charter and the
-composition.
+**Safety stays in her rules.** Every installed plugin's tools are hers. What keeps a deed safe is what already judges
+it: her consent rules over the deed and its class, whoever asks, and the plugin's own refusals. No plugin is kept from
+starting, and no tool is kept from her, by a place.
 
-## Work
+## What is cut
 
-| # | What | Who | Where |
-|---|---|---|---|
-| 1 | **Office Worker plugin.** `workspaces/office` becomes the `nina-office-worker` repo: the manifest above, the office charter (from Book II), principals, day, initiative; its composition built and certified as its own image; the twelve fixtures green | Codex (rules and prototypes) | new repo, plus the marketplace (`nina-plugins`) |
-| 2 | **A premise-free core.** `workspaces/persona` without `home_map`/`iface/home`: a generic place capacity and interface that a premises plugin fills. The house's capacity and interface move into the HA plugin | Codex | nina-narratives, nina-ha-plugin |
-| 3 | **The charter split.** `prompts/nina.md` and `voice.md` become the core (no house); the house parts move into the HA plugin's `charter/house.md`; `{{home}}` becomes `{{premises}}`, and `HOME` lines become `PLACE` (or keep the label and change its meaning) | claudia | nina-live, nina-ha-plugin |
-| 4 | **Binding in nina-live.** Read `binds:`; the role from config; assemble her charter, composition (core plus the plugin's certified image through `ontolink`), map, principals, day, initiative, escalation and the task catalog from the active binding; a rules-only (`kind: knowledge`) plugin loaded with no process | claudia | nina-live |
-| 5 | **Tuya readings bound to rooms** of the active map | claudia | nina-live, tuya |
-| 6 | **The office machine:** `role: office`, the Office Worker plugin installed, Home Assistant not installed; a silent check that she offers office work and never house tasks, and answers the kitchen's temperature | claudia | acasa `live/nina-pero.yaml`, the office machine |
+| The old model's part | Where it went |
+|---|---|
+| `binds:` in a plugin's manifest (premises, role, called, charter, map, fallback_map, composition, principals, day, initiative, moods, escalate, tasks) | removed from every plugin and from the manifest reader |
+| Choosing a binding at her start; "several plugins bind her, none chosen"; a restart to take a place | removed: nothing binds |
+| A director image per premises (office-worker's 30 domains, several byte-identical copies of hers) | one composition, hers; its office-only cognition domains join her own personality; the copies are deleted |
+| Role and charter fragments (house.md, office.md; "housekeeper", "community organizer", "communication assistant") | removed: one charter, hers |
+| The office's director overlay (`office_director`) | removed: a package proposes deeds only in its own field |
+| The premises map (a house by discovery, the studio's fixed map) | her device providers' discovery; a fixed map only as a test's world |
+| Principals and standing; "only the administrator's yes counts"; the owner near | removed: the person speaking answers |
+| Day, initiative and moods per premises | hers (day and quiet hours in her settings; moods in her own composition); a package may bring up things in its own field |
+| `tasks: {plugins, refuse}` and the premises' gate on plugins and tools | removed: every installed plugin's tools are hers; her consent rules judge deeds |
+| Her config's `role:` and the harness's `PREMISES=` | removed |
+| Certifying a premises image | only her own image is certified |
 
-Status (2026-12-05): 2 is on main (nina-narratives d5b7b53, nina-ha-plugin b108b7f; certified: the persona image
-a95a0a5d5b89, every other image unchanged, 37 scenarios the same). Follow-up: the persona's timers, music, habits and
-temperament are copies of devices/' members with `: home` read as `: place`. When the house provides the place
-interface, devices/ links them again, so one copy of each rule remains.
+## The plugins after the cut
 
-Order: 1 and 2 (Codex) in parallel with 3 and 4 (claudia); then 5 and 6. Pascal keeps `role: house` throughout, and
-must behave exactly as today.
+| plugin | after |
+|---|---|
+| home-assistant, tuya, prana | unchanged: device providers, the home's skills |
+| office-worker | retired: nothing of its own is left. Its 30 domains are 12 byte-identical copies of hers, 9 near-copies, and Book II's cognition (now hers); the Google Suite documents themselves are google-services' tools. A package of document skills comes back only if one is written |
+| household | retired: its home interface and map slots (`iface/home`, `shared/home_map`, `home_world`, `live_map`) move into her own composition, which already links them; its moods.yaml and initiative.yaml were read by no code (her moods are nina-live `catalog/character.yaml` and her temperament's); its day's quiet hours become her setting |
+| the others | unchanged |
 
-## Decisions for the maintainer
+## The work
 
-1. Approve the model: the persona as a premise-free core, and premises plugins (`binds:`) giving her a role, one per
-   deployment for now.
-2. The office role's words: "community organizer" in her own rules and charter, and "communication assistant" to people.
-3. A visitor in the office asks with less standing than the owner. This is the first step away from "everybody asks
-   as the owner" (2026-12-01), scoped to the office.
+From a sweep of every repository (2026-12-19). Each phase lands on main with its tests; her start stops reading
+`binds:` only once no plugin needs it, so nothing ships half-cut. Her composition changes, so her image's goldens move
+with phase 1 (nina-narratives' goldens, nina-live's build, the shipped image), and certification is nina-controller's.
+
+**Phase 1, her one composition (nina-narratives).**
+- Her composition is her devices' domains plus Book II's cognition (situations, commitments, social, curiosity,
+  self-model, attention, aspects, capacity), as `workspaces/live` already is; packaging ships it in place of
+  `workspaces/persona` (nina-live `packaging/tree.sh`). `place_mode`/`place_mood` "supplied by the active premises" are
+  hers.
+- The home's interface and map slots become her own files in `devices/` (today symlinks into nina-household-plugin);
+  nina-ha-plugin's links repointed to them.
+- The deployed rules lose whose-yes-counts: `office_consent`, `consent_office(_idea)`, `by_owner_near`, `not_theirs`,
+  the "I am the administrator" intent (`devices/told`). The security ontology's roles (agency `owner member guest`,
+  `free`, `may`, `barred`) stay in the catalogue, undeployed, until her voice tells people apart.
+- `workspaces/office`, `workspaces/home`'s director, `sitl/certify.sh`'s office images retired.
+
+**Phase 2, her start (nina-live).**
+- `app/binding.go` removed (the `Binds` reader, choosing a binding, the premises' image and its certification check,
+  the plugin and tool gates, `Premises`, `premisesOf`, `quietAt`, `ownMap`'s premises map); config `role:` removed.
+- Her charter: `prompts/premises.md` folded into `personas/nina/persona.md` and `prompts/voice.md`; every
+  `{{premises.*}}` slot and `charterSlots` removed (`{{skills}}`, a skill's charter, stays).
+- Her store: `choice`, `binder`, `refuses`, `premisesRefuse`, `notStarted`, `takePlace`, "its rules take effect at her
+  next start" removed; a plugin's package loaded live as kitchen's is.
+- Authority: the person speaking answers. `Cfg.Everybody`/`Trusted`, `Administrator`, `asksAs`, `ErrNotTheirs`,
+  `ConfirmOwnerNear`, the `owner_near` consent path removed (`core/told.go`, `yes.go`, `confirm.go`, `gate.go`,
+  `quiet.go`, `deed.go`; taps and choices in `cardview.go`, `which.go`). metis-runtime's role plumbing is the security
+  ontology's and stays.
+- Her day: `Cfg.Quiet` from her settings (no premises' quiet hours); `GreetAfter`/`SmallTalkAfter` (set only by the
+  office's day) **to decide**: hers, or removed.
+- A persona's attire no longer follows premises (office: work, house: weekend) **to decide**: the persona's own
+  default and the person's choice, or from her activity.
+- `scripts/harness/office.sh`: `PREMISES=` and `role:` removed; its office world stays as a world file.
+- Their tests (binding, charter, premises choice, personas' attire, plugintest, told's administrator, `ErrNotTheirs`).
+
+**Phase 3, the plugins and her screens.**
+- nina-household-plugin and nina-office-worker retired: out of the marketplace (`nina-plugins` marketplace.json: their
+  entries, the `office` group, home-assistant's "the home the Household plugin binds"), the repos archived.
+- The five persona plugins: their `{{premises.*}}` slots removed.
+- nina-kiosk: "not started by her premises" and the premises choice note removed from her Plugins card (and their two
+  unit tests).
+
+**Phase 4, the tests and the documents.**
+- nina-testing: release-check's premises stages become one Nina with every plugin; S5d's administrator cases and the
+  office-worker sunny test retired; the integration workflow stops checking out the two retired plugins.
+- Documents: nina-live README, packaging notes, `docs/design/channels.md`, `near-phone.md`; nina-narratives README,
+  `docs/ARCHITECTURE.md`, `SECURITY.md`, `CONSENT.md`, `RUNTIME.md`, `SKILLS-AND-PROVIDERS.md`, `OFFICE-SENSING.md`;
+  the Nina skill guides (`role/`, `release/`, `persona-testing/`, `plugin-writing/`, `sitl-catalog/`, `SKILL.md`: "home
+  and office companion").
