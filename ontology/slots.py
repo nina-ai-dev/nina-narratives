@@ -100,10 +100,11 @@ def check_asks(path):
 
 def intents(root):
     """Every intent.yaml the catalog composes or ships (its devices, workspaces, the SITL's home loop and its
-    plugins), and the plugins and office checked out beside it; one path per file (devices/ links the plugins')."""
+    plugins), and the plugins and the household's image checked out beside it; one path per file (devices/ links
+    the plugins')."""
     seen, out = set(), []
     pats = ['devices/*/intent.yaml', 'workspaces/*/domains/*/intent.yaml', 'sitl/*/intent.yaml', 'plugins/*/intent.yaml',
-            '../nina-*-plugin/domains/*/intent.yaml', '../nina-office-worker/domains/*/intent.yaml']
+            '../nina-*-plugin/domains/*/intent.yaml', '../nina-household-plugin/image/domains/*/intent.yaml']
     for p in pats:
         for f in sorted(glob.glob(os.path.join(root, p))):
             r = os.path.realpath(f)

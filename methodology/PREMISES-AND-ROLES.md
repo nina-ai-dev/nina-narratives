@@ -168,7 +168,7 @@ Landed on main, each with its tests:
   Her store takes the widest image by herself on install, on, off and uninstall.
 - **The household's image** (phase 3): nina-household-plugin afca123, `image/`, from nina-office-worker byte for
   byte (v-3e491305c18f), with its chapter fixtures and its certification; `skill:` in its plugin.yaml (0.3.0).
-- **The `personality` plugin** (phase 3): the nina-office-worker repository (it keeps its name), 0.6.0. Its image
+- **The `personality` plugin** (phase 3): nina-personality-plugin (the nina-office-worker repository, renamed on 2026-12-19; GitHub sends the old address on), 0.6.0. Its image
   is `workspaces/personality` built where it ships: v-1fa01df01646 there, v-5f781c394ca2 here, the same rules
   (every member's compiled program is the same; the five core members' source keys take in where a file was read
   from).
@@ -180,7 +180,7 @@ Landed on main, each with its tests:
   off until turned on. Turned on, her mood decides how far she goes: its sociability against her temperament
   file's thresholds (`catalog/persona.yaml` `engage:`): a greeting in every mood but sleep, one remark to somebody
   who stays in the sociable ones (wake, lively, cozy, playful). The lengths of time are that file's. The
-  personality plugin has no day file (nina-office-worker 728aa43). An older plugin's `arrivals` still turns it on
+  personality plugin has no day file (nina-personality-plugin 728aa43). An older plugin's `arrivals` still turns it on
   when the switch was never touched (the harness's office fixture).
 
 Three things are not as the plan below says, each for a reason:

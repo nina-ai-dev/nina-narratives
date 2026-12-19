@@ -3,7 +3,7 @@
 
 def incarnation(workspace):
     """Which incarnation a composition is: its own name (composition.yaml), not the folder it was checked out in
-    (the Office Worker's repository is nina-office-worker, its composition office)."""
+    (the household's image is in nina-household-plugin's image/, its composition office)."""
     import yaml
     try:
         return (yaml.safe_load((workspace / 'composition.yaml').read_text()) or {}).get('name') or workspace.parent.name
