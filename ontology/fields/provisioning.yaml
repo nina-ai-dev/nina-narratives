@@ -19,14 +19,30 @@ entities:
   recipe:
     class: recipe
     key: "the provider's id"
-    fields: [name, author, kind, servings, minutes, steps, picture, link]
-    links: {needs: ingredient, by: service_agent}
-    from: {cookidoo: "recipes, search, recipe: id, name | title, ingredients", bring: "name, author, type, images, links (no ingredients)"}
+    fields: [name, author, kind, servings, minutes, steps, picture, link, cuisine, source, kept]   # source: page, person
+    links: {needs: ingredient, by: service_agent}                                                 # link: the page's
+    from: {cookidoo: "recipes, search, recipe: id, name | title, ingredients", bring: "name, author, type, images, links (no ingredients)",
+           own: "a recipe page found by her web search, its text read by a model (only the page's own content)"}
   ingredient:
     class: food
-    fields: [name, quantity, unit]
+    fields: [text, name, quantity, unit, grams, staple]   # text: the line as written; quantity+unit: schema.org
+    links: {of: recipe}                                   # QuantitativeValue, normalized underneath (grams for matching,
+    from: {cookidoo: "recipe.ingredients", own: "a page's recipeIngredient lines, parsed", grocy: "a recipe's positions"}
+  # ── the home kitchen (s-e9fa3bef, docs/design/KITCHEN.md): what is in, roughly, and where ──
+  food_item:
+    class: food                                     # what is in: one per thing, not per package
+    fields: [name, level, count, good_until, note, used]   # level: values.level; count only where people count;
+    links: {kept_in: store}                         # good_until only when said; used: her observation after cooking
+    from: {own: "the plugin's store (plugins-data/kitchen)", grocy: "stock: product, amount (count), below min (low)"}
+  store:
+    class: storage                                  # fridge, freezer, cupboard by default; a person may add one
+    fields: [name]
+    from: {own: "the plugin's stores", grocy: "locations"}
+  nutrition:
+    class: nutrition_information                    # an estimate, never advice: calories per serving and per recipe,
+    fields: [calories, per_serving, basis, partial] # basis: how it was reached; partial: lines that did not parse
     links: {of: recipe}
-    from: {cookidoo: "recipe.ingredients"}
+    from: {own: "the ingredients' grams by an open energy table"}
   week_plan:
     class: plan
     fields: [day]
@@ -63,6 +79,12 @@ entities:
     links: {by: carrier}
     from: {atoship: "rates"}
 
+# a home's words for how much is in, never a number (unknown is no level, never guessed); low and out are the stock's
+# short (provides.yaml stocks:, as the provider's read names it), some and plenty are it back
+values:
+  level: [plenty, some, low, out]
+  staples: [salt, pepper, oil, water, sugar]        # the default a home is taken to have; never on the list by itself
+
 operations:
   list_lists: read
   list_items: read
@@ -73,6 +95,16 @@ operations:
   recipe_to_list: {deed: add, class: entry}        # a recipe's ingredients put on the list: one deed, many entries
   read_week_plan: read
   plan_meal: {deed: set, class: plan}              # lasting: it replaces what was agreed (activity: set plan)
+  read_stock: read                                 # what is in, by store; what runs short
+  note_level: {deed: set, class: supply}           # the person's report ("we're out of eggs"): mild (activity: set supply)
+  keep_recipe: {deed: add, class: record}          # a recipe found, kept: mild
+  forget_recipe: {deed: remove, class: record}     # lasting, like any record removed
+  read_page: read                                  # a recipe from a page's address
+  compare_recipes: read                            # up to three versions side by side
+  ideas: read                                      # what can be cooked from what is in, each with what it lacks
+  estimate: read                                   # calories: an estimate with its basis, never advice
+  # used: cooking a recipe to its end lowers its non-staple ingredients one level; her observation, held as likely
+  # (said "may be low"), never a deed
   list_orders: read
   track_parcel: read
   compare_rates: read

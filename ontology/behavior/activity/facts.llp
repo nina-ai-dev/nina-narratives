@@ -26,6 +26,9 @@ applies(add, group). lasting(add, group).
 % change would leave one more going(mood) that nothing ends
 applies(tune, mood).
 applies(add, supply). applies(remove, supply). applies(add, record). applies(remove, record).
+% the person's report of how much of a supply is in (a level: plenty, some, low, out; s-e9fa3bef): their word about
+% their own kitchen, said again when it changes: mild
+applies(set, supply). mild(set, supply).
 applies(open, opening). applies(shut, opening).
 % a closure (a door, a lock, a valve): opened to let a thing or a person through
 applies(open, closure). applies(shut, closure).

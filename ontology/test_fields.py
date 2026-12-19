@@ -33,3 +33,21 @@ def test_the_visitors_signature():
     assert "person" not in named(f)                                     # a visitor, as DPV names one: no other person
     # CONTROL: a class nobody declared is caught
     assert ("visitor_badge",) not in v["class"]
+
+
+def test_the_home_kitchens_terms():
+    """The kitchen (s-e9fa3bef): what is in is food in a store (a place), at a level of a home's words; the person's
+    report of it is a mild set on a supply; a kept recipe forgotten is lasting, as any record removed."""
+    v = vocabulary()
+    f = yaml.safe_load(open(os.path.join(HERE, "fields", "provisioning.yaml")))
+    e, ops = f["entities"], f["operations"]
+    assert f["values"]["level"] == ["plenty", "some", "low", "out"]                 # no number, no "unknown"
+    assert "supply" in above(v, e["food_item"]["class"]) and "place" in above(v, e["store"]["class"])
+    assert e["food_item"]["links"]["kept_in"] == "store"
+    assert ops["note_level"] == {"deed": "set", "class": "supply"}
+    facts = open(os.path.join(HERE, "behavior", "activity", "facts.llp")).read()
+    assert "applies(set, supply). mild(set, supply)." in facts
+    assert "lasting(remove, record)" in facts and ops["forget_recipe"] == {"deed": "remove", "class": "record"}
+    # CONTROLS: a shop is no store of a home's (store in her vocabulary is a business), and buying is no operation
+    assert "place" not in above(v, "store")
+    assert not [o for o in ops if "buy" in o or "order" in o.split("_")]
