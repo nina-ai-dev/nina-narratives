@@ -83,7 +83,7 @@ her; an image is taken by loading her rules again.
 | image | members | certified in | runs when |
 |---|---|---|---|
 | her core (`persona`) | timers, music, habits, temperament, escalate | nina-narratives `workspaces/persona` | always: what the others are built on |
-| her personality | her core, and Book II: situations, commitments, attention, social, curiosity, self_model, persona | the personality plugin (today's nina-office-worker), its own `certify.sh`. **A new image, certified once**: today Book II is certified only together with the household's members | by default: the plugin ships in her release, as her own persona plugin does (nina-live `packaging/tree.sh`), and a newer one is taken from the marketplace |
+| her personality (`personality`) | her core, and Book II: situations, commitments, attention, social, curiosity, self_model, persona | nina-narratives `workspaces/personality` (built 2026-12-19: v-5f781c394ca2; her core's five members linked, her cognition's seven, the planner attention, no home in it), shipped by the `personality` plugin | by default: the plugin ships in her release, as her own persona plugin does (nina-live `packaging/tree.sh`), and a newer one is taken from the marketplace |
 | the household's | her personality, and devices, air, comfort, scenes, agenda, glow, routines, told: how she behaves with a home's devices | today's `office` image, already certified (nina-office-worker `domains`): the same twenty members | household is installed |
 
 **Home and household.** The home is what there is: rooms and devices, found by the device plugins (Home Assistant,
@@ -185,9 +185,10 @@ administrator stay in the images, never reached (nobody is told to be one), unti
 - Their tests (binding, charter, premises choice, personas' attire, plugintest, told's administrator, `ErrNotTheirs`).
 
 **Phase 3, the plugins and her screens.**
-- The personality plugin: a composition of her core's five members and Book II's seven under one director (the
-  cognition alone already builds: nina-narratives `workspaces/home`), certified once in the plugin's repository;
-  packaging ships it beside her persona plugin; her store shows it as hers, with an upgrade and no uninstall.
+- The `personality` plugin: its composition is nina-narratives `workspaces/personality` (her core's five members and
+  Book II's seven under one director; it builds, 2026-12-19), certified with the catalog (`sitl/certify.sh`), where
+  her cognition's rules are; the plugin ships the built image; packaging puts it beside her persona plugin; her
+  store shows it as hers, with an upgrade and no uninstall.
 - The device plugins (home-assistant, tuya, prana) ask for household in the marketplace: installing one brings it.
 - nina-household-plugin and nina-office-worker kept as plugins: their `binds:` blocks become `skill:` blocks
   (composition; the household's day and initiative); their charters, principals, moods and role words removed; their

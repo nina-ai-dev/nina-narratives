@@ -1,0 +1,13 @@
+# Her personality: her core's own domains and her cognition (Book II) under one director, the planner attention, and
+# no home in it (nina-narratives methodology/PREMISES-AND-ROLES.md: "keep personality into plugin. is default into
+# Nina and can be upgraded", the maintainer, 2026-12-19).
+name: personality
+capacity: shared/place_capacity.llp
+interfaces: [iface/place.llp, interfaces/members/reminders.llp, interfaces/members/research.llp]
+specialists: [timers, music, habits, temperament, escalate, situations, commitments, attention, social, curiosity, self_model, persona]
+direct: director
+planner: attention
+response: 2
+world: {out: [ask_timers, ask_music, ask_habits, ask_temperament, ask_escalate], in: []}
+person: [ask_timers, ask_music, ask_habits, ask_temperament, ask_escalate]
+given: {ported: [ports]}   # metis-lang spec 21 §11: a class under ported is kept only if some member's port reaches it
