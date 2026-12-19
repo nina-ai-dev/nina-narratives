@@ -11,5 +11,5 @@ edges:
     lifetime: consumed  # the gate keeps it with one question and retracts any unused reading
 commands: {}
 receipts: {via: none}
-consumers: [director, household_director]   # her personality's director, the household's
+consumers: [director, household_director, office_director]   # her personality's director, the household's, and the office workspace's until Book II is ported
 capability: community_media
