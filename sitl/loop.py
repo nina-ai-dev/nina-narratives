@@ -387,7 +387,12 @@ def run(scenario_path, seed=None, out_dir=None, *, scenario=None, storage=None, 
 
             dialogue = DialogueGate(run_id, roles, record_claim, valid_card, enqueue_submission)
             if sc.get('voice'):
-                voice = V.Voice(vc.get('model'), gate=dialogue, addressees=addressees,
+                # her release's voice setup (the user, 2026-12-19: "the same as release"): the scenario's voice: setup:,
+                # or SITL_VOICE_SETUP for every scenario; `release` names sitl/voice/setup-personality.json
+                setup = vc.get('setup') or os.environ.get('SITL_VOICE_SETUP')
+                if setup == 'release':
+                    setup = ROOT / 'sitl/voice/setup-personality.json'
+                voice = V.Voice(vc.get('model'), gate=dialogue, addressees=addressees, setup=setup and (ROOT / setup),
                                 scripted=vc.get('scripted'), replay=dialogue_tape and dialogue_tape['voice'].copy())
                 speaker = V.Person(name, t0.get('persona', ''), vc.get('person_model', V.PERSON_MODEL),
                                    t0.get('lines') or (), replay=dialogue_tape and dialogue_tape['person'].copy())

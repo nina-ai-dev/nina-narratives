@@ -65,6 +65,7 @@ type out struct {
 	Landed  int      `json:"landed,omitempty"`   // steered messages the run took up
 	Left    int      `json:"leftover,omitempty"` // steered after its last request: not heard, cleared
 	Blocked []string `json:"blocked,omitempty"`
+	Stubbed []string `json:"stubbed,omitempty"` // her tools outside the SITL that the run called (herTools)
 	Ms      int64    `json:"ms"`
 	Err     string   `json:"error,omitempty"`
 	OK      bool     `json:"ok,omitempty"`
@@ -91,7 +92,29 @@ After "choose" or "tell_home", say what was requested, never that it is done: yo
 and it tells you in NEWS. NEWS from the home is what the home did; tell the person in a few words only if it matters
 to them, and never contradict it.`
 
+// herSetup is her release's own voice setup (sitl/voice/setup-personality.json: fsttm-live's FSTTM_SETUP_FILE from a
+// throwaway Nina): her system instruction and every tool declaration as her voice gets them (the user, 2026-12-19:
+// "Init toolchain should be the same as release"). With -setup, the SITL's voice is given these, not its own.
+type herSetup struct {
+	System string `json:"system"`
+	Tools  []struct {
+		Name        string         `json:"name"`
+		Description string         `json:"description"`
+		Parameters  map[string]any `json:"parametersJsonSchema"`
+	} `json:"tools"`
+}
+
+// systemOf: her release's system instruction when a setup is given, else the SITL's own.
+func systemOf(s *herSetup) string {
+	if s != nil {
+		return s.System
+	}
+	return system
+}
+
 type voice struct {
+	setup     *herSetup
+	stubbed   []string // her tools the SITL does not simulate, called this run (answered so, never done)
 	mu        sync.Mutex
 	home      []string
 	open      *card
@@ -266,6 +289,9 @@ func proposalTool(name, description string, parameters map[string]any) agent.Age
 }
 
 func (v *voice) tools() []agent.AgentTool {
+	if v.setup != nil {
+		return v.herTools()
+	}
 	param := func(key string) map[string]any {
 		return map[string]any{"type": "object", "properties": map[string]any{key: map[string]string{"type": "string"}}, "required": []string{key, "evidence"}}
 	}
@@ -275,21 +301,68 @@ func (v *voice) tools() []agent.AgentTool {
 	}, v.cards...)
 }
 
+// herTools: her release's tools as declared. Her rules' cards (home_*) and choose are proposals to the dialogue gate,
+// as in her runtime; a card her release does not carry (an older composition's) is declared as cardTools does. Every
+// other tool of hers (her notes, lists, calendar, the web...) is outside the SITL: its call is recorded and answered
+// that nothing was done, so a run never counts it as a deed.
+func (v *voice) herTools() []agent.AgentTool {
+	var out []agent.AgentTool
+	have := map[string]bool{}
+	for _, t := range v.setup.Tools {
+		have[t.Name] = true
+		params := t.Parameters
+		if params == nil {
+			params = map[string]any{"type": "object", "properties": map[string]any{}}
+		}
+		encoded, _ := json.Marshal(params)
+		name := t.Name
+		if name == "choose" || strings.HasPrefix(name, "home_") {
+			out = append(out, agent.AgentTool{Name: name, Description: t.Description, Parameters: schema(string(encoded)), ExecutionMode: agent.ToolSequential,
+				Execute: func(_ context.Context, _ string, _ map[string]any, _ agent.ToolUpdateFunc) (agent.AgentToolResult, error) {
+					return agent.AgentToolResult{Content: ai.ContentList{ai.TextContent{Text: "Interpretation submitted; wait for the home's verdict."}}}, nil
+				}})
+			continue
+		}
+		out = append(out, agent.AgentTool{Name: name, Description: t.Description, Parameters: schema(string(encoded)), ExecutionMode: agent.ToolSequential,
+			Execute: func(_ context.Context, _ string, _ map[string]any, _ agent.ToolUpdateFunc) (agent.AgentToolResult, error) {
+				v.mu.Lock()
+				v.stubbed = append(v.stubbed, name)
+				v.mu.Unlock()
+				return agent.AgentToolResult{Content: ai.ContentList{ai.TextContent{Text: name + " is not part of this simulation: nothing was done."}}}, nil
+			}})
+	}
+	for _, c := range v.cards {
+		if !have["home_"+c.Name] && !have[c.Name] {
+			c.Name = "home_" + c.Name
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
 func (v *voice) beforeToolCall(_ context.Context, call agent.BeforeToolCallContext) *agent.BeforeToolCallResult {
 	v.mu.Lock()
 	defer v.mu.Unlock()
+	name := call.ToolCall.Name
+	if v.setup != nil && name != "choose" && !strings.HasPrefix(name, "home_") {
+		return nil // not a proposal: her tool outside the SITL (herTools)
+	}
+	acts := map[string]bool{"evidence": true, "also": true, "act": true, "said_to": true}
 	args := map[string]any{}
 	for k, arg := range call.Args {
-		if k != "evidence" && k != "also" {
+		if !acts[k] {
 			args[k] = arg
 		}
 	}
-	name := call.ToolCall.Name
+	name = strings.TrimPrefix(name, "home_") // her card's tool is home_<member>: the gate and the home name the member
 	also := call.Args["also"]
 	if also == nil {
 		also = []string{}
 	}
 	p := map[string]any{"turn": v.turn, "kind": "request", "tool": name, "args": args, "evidence": call.Args["evidence"], "also": also}
+	if a, ok := call.Args["act"]; ok {
+		p["act"], p["said_to"] = a, call.Args["said_to"]
+	}
 	if name == "choose" {
 		p["kind"] = "answer"
 		p["option"] = args["option"]
@@ -316,14 +389,27 @@ func (v *voice) beforeToolCall(_ context.Context, call agent.BeforeToolCallConte
 func main() {
 	model := flag.String("model", defaultModel, "provider/model in pi's catalog (OpenRouter requires an explicit model)")
 	gateFD := flag.Int("gate-fd", -1, "inherited dialogue gate socket")
+	setupFile := flag.String("setup", "", "her release's voice setup (sitl/voice/setup-personality.json): her system instruction and tools")
 	flag.Parse()
+	var setup *herSetup
+	if *setupFile != "" {
+		b, err := os.ReadFile(*setupFile)
+		if err == nil {
+			setup = &herSetup{}
+			err = json.Unmarshal(b, setup)
+		}
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "voice: setup %s: %v\n", *setupFile, err)
+			os.Exit(2)
+		}
+	}
 	prov, id, _ := strings.Cut(*model, "/")
 	m := ai.GetModel(prov, id)
 	if prov == "ollama" && id != "" {
 		m = &ai.Model{
 			ID: id, Name: id, Api: "openai-completions", Provider: "ollama",
 			BaseURL: "http://127.0.0.1:11434/v1", Input: []string{"text"},
-			ContextWindow: 8192, MaxTokens: 1536,
+			ContextWindow: 32768, MaxTokens: 1536, // her setup alone is ~13k tokens; the server's context is 32k
 			Compat: json.RawMessage(`{"supportsDeveloperRole":false,"supportsStore":false}`),
 		}
 	}
@@ -359,7 +445,7 @@ func main() {
 	pipe := os.NewFile(uintptr(fd), "dialogue-gate")
 	defer pipe.Close()
 	send, recv := json.NewEncoder(pipe), json.NewDecoder(pipe)
-	v := &voice{judge: func(p map[string]any) (map[string]string, error) {
+	v := &voice{setup: setup, judge: func(p map[string]any) (map[string]string, error) {
 		if err := send.Encode(p); err != nil {
 			return nil, err
 		}
@@ -370,7 +456,7 @@ func main() {
 	timeout := 45000
 	maxTokens := 1536
 	v.ag = agent.NewAgent(agent.AgentOptions{
-		InitialState: &agent.AgentState{SystemPrompt: system, Model: m, Tools: v.tools(), ThinkingLevel: "low"},
+		InitialState: &agent.AgentState{SystemPrompt: systemOf(setup), Model: m, Tools: v.tools(), ThinkingLevel: "low"},
 		GetApiKey:    func(string) string { return key },
 		StreamFn:     stream,
 		TimeoutMs:    timeout,
@@ -468,7 +554,7 @@ func main() {
 			r.Op = "hear"
 		}
 		v.mu.Lock()
-		said, models, v.block, responseError = nil, nil, nil, ""
+		said, models, v.block, v.stubbed, responseError = nil, nil, nil, nil, ""
 		v.turn = ""
 		if r.Op == "hear" {
 			v.turn = r.Turn
@@ -516,7 +602,7 @@ func main() {
 			v.ag.WaitForIdle()
 			cancel()
 			v.mu.Lock()
-			o := out{Say: strings.Join(said, " "), Models: models, Err: responseError, Blocked: v.block, Ms: time.Since(t0).Milliseconds()}
+			o := out{Say: strings.Join(said, " "), Models: models, Err: responseError, Blocked: v.block, Stubbed: v.stubbed, Ms: time.Since(t0).Milliseconds()}
 			v.mu.Unlock()
 			if err != nil {
 				o.Err = scrub(err.Error())

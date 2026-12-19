@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 
 
 class Voice:
-    def __init__(self, model=None, env=None, *, gate, addressees, replay=None, scripted=None):
+    def __init__(self, model=None, env=None, *, gate, addressees, replay=None, scripted=None, setup=None):
         self.gate, self.addressees = gate, list(addressees)
         self.replay, self.scripted, self.tape = replay, scripted, []
         self.pending, self.count, self.at = [], 0, 0
@@ -29,6 +29,8 @@ class Voice:
                 cmd = [str(HERE / 'voice' / 'voice'), '-gate-fd', str(child.fileno())]
                 if model:
                     cmd += ['-model', model]
+                if setup:                               # her release's voice setup (sitl/voice/setup-*.json)
+                    cmd += ['-setup', str(setup)]
                 self.p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                           pass_fds=(child.fileno(),), text=True, env=env)
             finally:

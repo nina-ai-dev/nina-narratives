@@ -76,3 +76,50 @@ func TestGoogleToolContinuationKeepsItsModel(t *testing.T) {
 		}
 	}
 }
+
+// With her release's setup, her card tools (home_*) go to the dialogue gate under the member's name, their Acts fields
+// kept out of the intent; her other tools never reach the gate and are answered as not simulated (CONTROL: without a
+// setup, the SITL's own tools are declared).
+func TestHerReleaseSetupsToolsAreHers(t *testing.T) {
+	s := &herSetup{System: "her charter"}
+	for _, n := range []string{"home_timers", "keep_in_mind", "choose"} {
+		s.Tools = append(s.Tools, struct {
+			Name        string         `json:"name"`
+			Description string         `json:"description"`
+			Parameters  map[string]any `json:"parametersJsonSchema"`
+		}{Name: n, Description: n, Parameters: map[string]any{"type": "object", "properties": map[string]any{}}})
+	}
+	var got []map[string]any
+	v := &voice{setup: s, turn: "u1", judge: func(p map[string]any) (map[string]string, error) {
+		got = append(got, p)
+		return map[string]string{"outcome": "committed"}, nil
+	}}
+	names := map[string]bool{}
+	for _, tl := range v.tools() {
+		names[tl.Name] = true
+	}
+	if !names["home_timers"] || !names["keep_in_mind"] || !names["choose"] || names["tell_home"] || systemOf(s) != "her charter" {
+		t.Fatalf("her tools: %v", names)
+	}
+	args := map[string]any{"intent": "SET", "minutes": 5, "act": "request", "said_to": "you", "evidence": "five minutes", "also": []string{}}
+	if r := v.beforeToolCall(context.Background(), agent.BeforeToolCallContext{ToolCall: ai.ToolCall{Name: "home_timers"}, Args: args}); r != nil {
+		t.Fatalf("committed, yet blocked: %v", r)
+	}
+	if len(got) != 1 || got[0]["tool"] != "timers" || got[0]["act"] != "request" {
+		t.Fatalf("the proposal: %v", got)
+	}
+	if _, ok := got[0]["args"].(map[string]any)["act"]; ok {
+		t.Fatal("Acts fields leaked into the intent")
+	}
+	if r := v.beforeToolCall(context.Background(), agent.BeforeToolCallContext{ToolCall: ai.ToolCall{Name: "keep_in_mind"}, Args: map[string]any{"words": "x"}}); r != nil || len(got) != 1 {
+		t.Fatalf("her tool outside the SITL reached the gate: %v %v", r, got)
+	}
+	plain := &voice{}
+	pn := map[string]bool{}
+	for _, tl := range plain.tools() {
+		pn[tl.Name] = true
+	}
+	if !pn["tell_home"] || pn["keep_in_mind"] || systemOf(nil) != system {
+		t.Fatalf("CONTROL: the SITL's own tools without a setup: %v", pn)
+	}
+}
