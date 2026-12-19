@@ -36,6 +36,12 @@ and sensors. But we cannot split personality without sacrificing consistency."
 And, the cost seen (her personality in her own image would move her golden with every fix to it): "My best solution
 is to keep personality into plugin. is default into Nina and can be upgraded. test purposes and fixing."
 
+And on where the household's rules live (2026-12-19, night): "ventilation, comfort and scene rules live in the Home
+Assistant plugin's repository; -- it's wrong place, because we have two configuration: the Home Assistance, which
+provides host topology and access to devices, or small Tuya and Prana plugins, which provides access to devices and
+also serves as home topology through their bindings to rule. those two separate home abstraction, and household
+should bring on top the behavior and management." The personality plugin's name: `personality`.
+
 And on the questions asked first: Book II's cognition specialists, "I would put this in Nina own personality"; moods, "The
 mood is hers, not household"; who may say yes, "authoritative answer is always the person who's speaking"; and "Her
 personality from her activities."
@@ -139,8 +145,8 @@ starting, and no tool is kept from her, by a place.
 | plugin | after |
 |---|---|
 | home-assistant, tuya, prana | unchanged: device providers, the home's skills |
-| office-worker | **becomes the personality plugin**: Book II whole, its own certified image apart from her core's, shipped with her by default and upgraded from the marketplace. Its role, charter, principals, arrivals timers and plugin gate removed; its name and its marketplace line changed to say what it is (the name is the maintainer's to give). It cannot be uninstalled, only upgraded: she has one personality |
-| household | **kept: how she behaves with a home's devices.** The marketplace entry that brings the household's image (the twenty members: her personality and the household's rules). Its rules live in three places today, all certified into that one image, and stay where they are: lights, routines, glow and what she was told in nina-narratives; the ventilation, comfort and scenes in nina-ha-plugin (they are general over any provider's units, so they are the household's, not Home Assistant's); the interface in the plugin itself. The plugin itself holds no rules today: the home's interface and map slots (linked into the image when it is built; they stay where they are), its day (the routines at sleep and wake, the reminder occasions) and its initiative (read by no code yet). Its role, charter and principals removed; moods.yaml removed (her moods are hers: nina-live `catalog/character.yaml`, her temperament's); its quiet hours become her setting. **Not so today, the first work of phase 2:** installing it does not bring the home's image; her config's catalog decides (a source build has the home's image, a release has hers) |
+| office-worker | **becomes the `personality` plugin**: Book II whole, its own certified image apart from her core's, shipped with her by default and upgraded from the marketplace. Its role, charter, principals, arrivals timers and plugin gate removed; its name `personality` (the maintainer's), its marketplace line saying what it is. It cannot be uninstalled, only upgraded: she has one personality |
+| household | **kept: how she behaves with a home's devices.** The marketplace entry that brings the household's image (the twenty members: her personality and the household's rules). Its rules: the ventilation, a room's comfort and the scenes in the plugin (`domains/`, from nina-ha-plugin on 2026-12-19: nina-household-plugin 402c23d, the images unchanged), beside the home's interface; lights, routines, glow and what she was told still in nina-narratives `devices`, all certified into that one image. Their ports are written in Home Assistant's tree of device kinds (her ontology's `port/ha.llp`): a port over any provider's units is work to come. Besides its rules the plugin holds: the home's interface and map slots (linked into the image when it is built; they stay where they are), its day (the routines at sleep and wake, the reminder occasions) and its initiative (read by no code yet). Its role, charter and principals removed; moods.yaml removed (her moods are hers: nina-live `catalog/character.yaml`, her temperament's); its quiet hours become her setting. **Not so today, the first work of phase 2:** installing it does not bring the home's image; her config's catalog decides (a source build has the home's image, a release has hers) |
 | the others | unchanged |
 
 ## The work
