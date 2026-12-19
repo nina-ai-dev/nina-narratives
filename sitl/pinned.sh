@@ -28,7 +28,12 @@ for spec in METIS_LANG:metis-lang METISPY:metispy METIS_CATALOG:metis-catalog ME
   echo "$repo $(git -C "$dst" rev-parse --short HEAD)"
 done
 P="$PINNED/perotheia-packages"
-[ -x "$P/metis-lang/src/metisc" ] || make -s -C "$P/metis-lang/src" metisc
+# metisc is rebuilt when its pin moved: a binary from an older pin parses an older language (2026-12-19: a 12-02
+# metisc kept under the 12-16 pin failed every live scenario with "parse error: 21:12: expected '{'")
+rev=$(git -C "$P/metis-lang" rev-parse HEAD)
+if [ ! -x "$P/metis-lang/src/metisc" ] || [ "$(cat "$P/metis-lang/src/.metisc-rev" 2>/dev/null)" != "$rev" ]; then
+  make -s -C "$P/metis-lang/src" metisc && echo "$rev" > "$P/metis-lang/src/.metisc-rev"
+fi
 if [ ! -x "$PINNED/venv/bin/python" ]; then
   python3 -m venv "$PINNED/venv"
   "$PINNED/venv/bin/pip" install -q PyYAML==6.0.3 pytest==9.1.1 numpy==2.5.4 aiohttp==3.14.5
