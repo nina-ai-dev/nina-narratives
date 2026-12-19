@@ -8,7 +8,7 @@ include "../director_domain.llp".
 include "../capacity.llp".
 % level 1 of her ontology (ontology/): what there is, what does what to what, who may do what. Its rules run in the
 % director's act stage; its questions and readings come from the semantic world.
-include "../../../../ontology/ontology.llp".
+include "ontology/ontology.llp".
 type kind {ask_timers ask_music ask_habits ask_temperament ask_escalate reminder_offer uttered topic_offer}.
 planner(attention).
 specialist(timers).
