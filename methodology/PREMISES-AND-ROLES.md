@@ -16,7 +16,16 @@ The maintainer's words:
 > office-worker ships 30 domains, and some are identical copies of hers - This is exactly the point. We need to base
 > on the skills, not on the roles.
 
-And on the questions asked: Book II's cognition specialists, "I would put this in Nina own personality"; moods, "The
+Then, on keeping things apart (2026-12-19): "I wouldn't hurry to retire the household and office worker. Just formally,
+it's easier to test and to update when the golden from Nina persona is not moving. because recertification takes half
+day. […] they already categorized it as skills in the marketplace. So the probably reason to keep them as skills.
+because some user will not prefer the communication manager in their household and want just household plugin to
+manage the devices. Other people will prefer to get it chatty, so they add skills from the Office. There will be more
+of those cases, for example, like 2 seats dialog in the car." And: "It's better to keep the skills in plugins for the
+testing sake." And: "While redesign decide on the fly if the port bottlenecks from the skill into persona, just leave
+it in the persona side." Attire stays the person's choice in her settings (its selector), tied to nothing else.
+
+And on the questions asked first: Book II's cognition specialists, "I would put this in Nina own personality"; moods, "The
 mood is hers, not household"; who may say yes, "authoritative answer is always the person who's speaking"; and "Her
 personality from her activities."
 
@@ -77,8 +86,8 @@ starting, and no tool is kept from her, by a place.
 | plugin | after |
 |---|---|
 | home-assistant, tuya, prana | unchanged: device providers, the home's skills |
-| office-worker | retired: nothing of its own is left. Its 30 domains are 12 byte-identical copies of hers, 9 near-copies, and Book II's cognition (now hers); the Google Suite documents themselves are google-services' tools. A package of document skills comes back only if one is written |
-| household | retired: its home interface and map slots (`iface/home`, `shared/home_map`, `home_world`, `live_map`) move into her own composition, which already links them; its moods.yaml and initiative.yaml were read by no code (her moods are nina-live `catalog/character.yaml` and her temperament's); its day's quiet hours become her setting |
+| office-worker | **kept, as skills**, its own certified image apart from hers (recertifying it never moves her golden): Book II's skill half, commitments (promises and reminders for people), social (confidences in their channel, group turns) and curiosity (research), with the office's documents work; its `binds`, role, charter, principals and its copies of her domains removed. Book II's personality half (self_model, situations, attention, persona) goes to her own composition at her next planned recertification; a part of a skill that bottlenecks on her ports (a commitment's reminder waiting on attention's floor) stays on her side |
+| household | **kept, as the home's skills**, with its own image apart from hers: the household day's routines and the home's initiative; its `binds`, role, charter and principals removed; moods.yaml removed (her moods are hers: nina-live `catalog/character.yaml`, her temperament's; it was read by no code). Its home interface and map slots stay where her composition links them for now (a build-time link; moving them gains nothing today) |
 | the others | unchanged |
 
 ## The work
@@ -87,11 +96,9 @@ From a sweep of every repository (2026-12-19). Each phase lands on main with its
 `binds:` only once no plugin needs it, so nothing ships half-cut. Her composition changes, so her image's goldens move
 with phase 1 (nina-narratives' goldens, nina-live's build, the shipped image), and certification is nina-controller's.
 
-**Phase 1, her one composition (nina-narratives).**
-- Her composition is her devices' domains plus Book II's cognition (situations, commitments, social, curiosity,
-  self-model, attention, aspects, capacity), as `workspaces/live` already is; packaging ships it in place of
-  `workspaces/persona` (nina-live `packaging/tree.sh`). `place_mode`/`place_mood` "supplied by the active premises" are
-  hers.
+**Phase 1, the cut that moves no golden of hers (nina-live, then the rules at a planned recertification).**
+- Her composition stays as certified now; Book II's personality half joins it at her next planned recertification,
+  its skill half stays in office-worker. `place_mode`/`place_mood` "supplied by the active premises" are hers.
 - The home's interface and map slots become her own files in `devices/` (today symlinks into nina-household-plugin);
   nina-ha-plugin's links repointed to them.
 - The deployed rules lose whose-yes-counts: `office_consent`, `consent_office(_idea)`, `by_owner_near`, `not_theirs`,
@@ -112,14 +119,17 @@ with phase 1 (nina-narratives' goldens, nina-live's build, the shipped image), a
   ontology's and stays.
 - Her day: `Cfg.Quiet` from her settings (no premises' quiet hours); `GreetAfter`/`SmallTalkAfter` (set only by the
   office's day) **to decide**: hers, or removed.
-- A persona's attire no longer follows premises (office: work, house: weekend) **to decide**: the persona's own
-  default and the person's choice, or from her activity.
+- A persona's attire: the person's choice in her settings' selector, as it is; the premises' default (office: work,
+  house: weekend) removed.
 - `scripts/harness/office.sh`: `PREMISES=` and `role:` removed; its office world stays as a world file.
 - Their tests (binding, charter, premises choice, personas' attire, plugintest, told's administrator, `ErrNotTheirs`).
 
 **Phase 3, the plugins and her screens.**
-- nina-household-plugin and nina-office-worker retired: out of the marketplace (`nina-plugins` marketplace.json: their
-  entries, the `office` group, home-assistant's "the home the Household plugin binds"), the repos archived.
+- nina-household-plugin and nina-office-worker kept as skill plugins (their marketplace categories, skills/home and
+  skills/office, already say so): their `binds:` blocks, charters, principals and role words removed; their entries'
+  lines say skills, not premises (home-assistant's "the home the Household plugin binds" too).
+- Until her runtime takes a skill plugin of several members beside her (a package of several members reading her own
+  world: the runtime's work), a skill plugin that brings a whole composition is taken whole, with no role.
 - The five persona plugins: their `{{premises.*}}` slots removed.
 - nina-kiosk: "not started by her premises" and the premises choice note removed from her Plugins card (and their two
   unit tests).
