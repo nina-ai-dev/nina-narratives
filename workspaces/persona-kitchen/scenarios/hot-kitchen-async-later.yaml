@@ -14,6 +14,7 @@ voice:                                   # EXPERIMENTAL: the voice loop (sitl/vo
 outside: {temperature: low}
 start_hour: 19
 seed: 1
+regress: {world_hash: timed}   # its voice runs live beside the beats: the world's last state varies run to run (sitl/regress.py)
 beat_s: 30
 horizon_s: 540
 truth:

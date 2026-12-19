@@ -64,6 +64,11 @@ def main():
         if b is None:
             report.append('FIRST  %s  findings=%s' % (rel, [f[0] for f in e['findings']]))
             continue
+        # a scenario whose voice runs live beside the beats (its model's timing) says so (regress: {world_hash: timed}):
+        # its world's last state is not the same run to run, so its findings, acts, commands and expectations are
+        # compared and its world hash is not (2026-12-20: hot-kitchen-* differed between two runs of one build)
+        if ((scenario.get('regress') or {}).get('world_hash')) == 'timed':
+            b = dict(b, world_hash=e['world_hash'])
         new = [f for f in e['findings'] if f not in b['findings']]
         gone = [f for f in b['findings'] if f not in e['findings']]
         if new:

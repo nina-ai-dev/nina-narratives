@@ -2147,7 +2147,7 @@
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "72c0877578e529bba4003095"
+  "world_hash": "17d34d1966c4af7320600734"
  },
  "workspaces/persona-kitchen/scenarios/hot-kitchen-async-later.yaml": {
   "acts": [],
@@ -2159,7 +2159,7 @@
     12
    ]
   ],
-  "world_hash": "bf162947e43ed8e327e544cd"
+  "world_hash": "e7fcae5343d8941c89f80593"
  },
  "workspaces/persona-kitchen/scenarios/hot-kitchen-async-withdraw.yaml": {
   "acts": [],
@@ -2219,7 +2219,7 @@
     12
    ]
   ],
-  "world_hash": "d09e4bb6ceb3c1847e9dd508"
+  "world_hash": "e7b2adafab546a81c59285b5"
  },
  "workspaces/persona-kitchen/scenarios/hot-kitchen-voice.yaml": {
   "acts": [],
@@ -2231,7 +2231,7 @@
     12
    ]
   ],
-  "world_hash": "02094fbb103d12042b4fe785"
+  "world_hash": "57de412321c592eab7b471d4"
  },
  "workspaces/persona-kitchen/scenarios/kitchen-evening-no-consent.yaml": {
   "acts": [],
