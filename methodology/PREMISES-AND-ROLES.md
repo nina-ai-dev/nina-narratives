@@ -206,10 +206,27 @@ in the image her own five are the place's variants (`workspaces/persona`), in th
 (`devices/`), and the cognition's entry files differ in a few studio words (the office's fixtures). One source for
 both comes with phase 5.
 
-Still to do in phases 2 and 3: her charter without `{{premises.*}}`; `DefaultAttire` without premises; the store's and the kiosk's words; packaging the
-personality plugin with her (upgrade, no uninstall); the device plugins asking for household; the marketplace
-entries, with the release. Until the release the marketplace offers office-worker 0.5.0 and household 0.2.0 at
-their pinned commits.
+- **Her charter is hers** (phase 2): nina-live 97d2ca7. A plugin with `skill:` brings no charter, so her own slots
+  (`prompts/premises.md`) are her charter wherever she is; their cards name every card a skill may give her
+  (devices, air, comfort, scenes, glow, timers, agenda, routines, told, music, habits) and her start leaves out those
+  she was not given. The slots (`{{premises.*}}`) stay as the way an older plugin's charter fills them.
+- **Her personality ships with her** (phase 3): nina-live 3eb8c61. The release tree carries the plugin at
+  `PIN_PERSONALITY` in `/opt/nina/plugins/personality`, and the package's config lists it `shipped: true`: a later
+  version installed from her marketplace runs in its place (she starts again with it), uninstalling it brings hers
+  back, and the plugin itself cannot be uninstalled (Off on her Plugins card leaves her own five). tree.sh refuses a
+  personality image of another ontology than her core image's. An account from an older package keeps its
+  nina.yaml, so it gets the plugin only from the marketplace.
+- **A device plugin brings household** (phase 3): nina-live 78ed323. A marketplace entry's `brings:` names the
+  plugins an install brings along; her store installs each from the same marketplace when it is not there. The
+  entries get it at the release.
+- **Her store and her Plugins card** (phase 3): nina-kiosk 04c1881; no "not started" of a premises', and the note
+  above the list says which of two unrelated images she runs.
+
+Still to do in phases 2 and 3: the marketplace entries, with the release (personality at nina-personality-plugin;
+tuya, prana and home-assistant with `brings: [household]`; office-worker's entry retired). Until the release the
+marketplace offers office-worker 0.5.0 and household 0.2.0 at their pinned commits. `DefaultAttire` still reads the
+running image's name (a persona plugin with a work attire wears it by default when the household's image, named
+`office`, runs); the user left the attire as it is (the person's selector), so it waits for phase 5's rename.
 
 **Phase 1, authority (nina-live).** The person speaking answers: see "Authority" under phase 2; it comes first
 because it is the smallest cut and the one every other test leans on. The rules that name an owner or an
