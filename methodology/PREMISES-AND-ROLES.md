@@ -173,7 +173,15 @@ Landed on main, each with its tests:
   (every member's compiled program is the same; the five core members' source keys take in where a file was read
   from).
 - **The harness**: `office.sh` writes no `role:`; its office fixture is the last office-worker's own files over the
-  household's image.
+  household's image; `SKILLS="personality household"` lists the new plugins as they ship. Run so on a
+  release-shaped config: with both, "her rules: household's image", and a typed "Turn on the studio light" went
+  through its devices card to the provider; with personality alone, a timer was set by its timers card.
+- **Greeting is her own setting** (phase 2): nina-live e3f7eea, nina-kiosk ac1cac7. A switch on her Settings card,
+  off until turned on. Turned on, her mood decides how far she goes: its sociability against her temperament
+  file's thresholds (`catalog/persona.yaml` `engage:`): a greeting in every mood but sleep, one remark to somebody
+  who stays in the sociable ones (wake, lively, cozy, playful). The lengths of time are that file's. The
+  personality plugin has no day file (nina-office-worker 728aa43). An older plugin's `arrivals` still turns it on
+  when the switch was never touched (the harness's office fixture).
 
 Three things are not as the plan below says, each for a reason:
 
@@ -198,9 +206,7 @@ in the image her own five are the place's variants (`workspaces/persona`), in th
 (`devices/`), and the cognition's entry files differ in a few studio words (the office's fixtures). One source for
 both comes with phase 5.
 
-Still to do in phases 2 and 3: greeting and small talk as her own setting (today the personality's day.yaml keeps
-the office's arrival timers; the household's day has none, so nobody is greeted at home, as before); her charter
-without `{{premises.*}}`; `DefaultAttire` without premises; the store's and the kiosk's words; packaging the
+Still to do in phases 2 and 3: her charter without `{{premises.*}}`; `DefaultAttire` without premises; the store's and the kiosk's words; packaging the
 personality plugin with her (upgrade, no uninstall); the device plugins asking for household; the marketplace
 entries, with the release. Until the release the marketplace offers office-worker 0.5.0 and household 0.2.0 at
 their pinned commits.
