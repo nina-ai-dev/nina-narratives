@@ -48,7 +48,7 @@
     4
    ]
   ],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/attribute_reading.yaml": {
   "acts": [
@@ -71,7 +71,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/b01-completed.yaml": {
   "acts": [
@@ -100,7 +100,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "2347cabc8e78ff318f2c8a04"
+  "world_hash": "28f5cc737e143ee767f500b8"
  },
  "workspaces/home/scenarios/cognition/b01-later.yaml": {
   "acts": [
@@ -186,7 +186,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "2347cabc8e78ff318f2c8a04"
+  "world_hash": "28f5cc737e143ee767f500b8"
  },
  "workspaces/home/scenarios/cognition/bird-question.yaml": {
   "acts": [],
@@ -198,7 +198,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/blue-bowl.yaml": {
   "acts": [
@@ -217,7 +217,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/cold-room-source.yaml": {
   "acts": [
@@ -249,7 +249,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/confirm_group_slot.yaml": {
   "acts": [
@@ -271,7 +271,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/declined-game.yaml": {
   "acts": [],
@@ -283,7 +283,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/hold_for_listener.yaml": {
   "acts": [
@@ -304,7 +304,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/keep_promised_notice.yaml": {
   "acts": [
@@ -331,7 +331,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/loyalty.yaml": {
   "acts": [
@@ -350,7 +350,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/missing-hours.yaml": {
   "acts": [
@@ -375,7 +375,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/ordinary-timer.yaml": {
   "acts": [
@@ -421,7 +421,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/parcel-account.yaml": {
   "acts": [
@@ -455,7 +455,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/private-question.yaml": {
   "acts": [],
@@ -467,7 +467,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/promised-opening.yaml": {
   "acts": [
@@ -513,7 +513,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/quiet-expression.yaml": {
   "acts": [
@@ -532,7 +532,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/reply_in_confidence.yaml": {
   "acts": [
@@ -558,7 +558,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/resume_after_gap.yaml": {
   "acts": [
@@ -591,7 +591,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/retire_inquiry.yaml": {
   "acts": [
@@ -612,7 +612,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/shared-objection.yaml": {
   "acts": [],
@@ -624,7 +624,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/take_addressed_turn.yaml": {
   "acts": [
@@ -645,7 +645,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/cognition/unsolicited-receipt.yaml": {
   "acts": [],
@@ -657,7 +657,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "8343fe59a2b4b366dece4117"
+  "world_hash": "f5bfd8d55f9fc9c6fc7e3bf7"
  },
  "workspaces/home/scenarios/devices/b01-c02-ventilation.yaml": {
   "acts": [],
@@ -691,7 +691,7 @@
     11
    ]
   ],
-  "world_hash": "6b60ddafb41cd471726ca121"
+  "world_hash": "4420af6fb056af952f480519"
  },
  "workspaces/live/scenarios/agentic-reasoning/air-a.yaml": {
   "acts": [],
@@ -703,84 +703,84 @@
     12
    ]
   ],
-  "world_hash": "78b50e2d37e27a84e7d3727e"
+  "world_hash": "a0f5cbc1dd8e60adc07665e8"
  },
  "workspaces/live/scenarios/agentic-reasoning/air-b.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "e313190aadf13ebbba222834"
+  "world_hash": "166321b3188dd9836e078964"
  },
  "workspaces/live/scenarios/agentic-reasoning/contact-a.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "00cb810420d1a627052009c7"
+  "world_hash": "890dffc79f9b2e3eab86dc85"
  },
  "workspaces/live/scenarios/agentic-reasoning/contact-b.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "00cb810420d1a627052009c7"
+  "world_hash": "890dffc79f9b2e3eab86dc85"
  },
  "workspaces/live/scenarios/agentic-reasoning/departure-a.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "00cb810420d1a627052009c7"
+  "world_hash": "890dffc79f9b2e3eab86dc85"
  },
  "workspaces/live/scenarios/agentic-reasoning/departure-b.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "00cb810420d1a627052009c7"
+  "world_hash": "890dffc79f9b2e3eab86dc85"
  },
  "workspaces/live/scenarios/agentic-reasoning/personal-feature.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "cfd7995521daf22b41550a18"
+  "world_hash": "d21f7d614833f2ef934a04e3"
  },
  "workspaces/live/scenarios/agentic-reasoning/personal-yoga.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "00cb810420d1a627052009c7"
+  "world_hash": "890dffc79f9b2e3eab86dc85"
  },
  "workspaces/live/scenarios/agentic-reasoning/presence-a.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "bd071d63d99392b13558fdb5"
+  "world_hash": "a5706542c344f66b11019666"
  },
  "workspaces/live/scenarios/agentic-reasoning/presence-b.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "bd071d63d99392b13558fdb5"
+  "world_hash": "a5706542c344f66b11019666"
  },
  "workspaces/live/scenarios/agentic-reasoning/quiet-a.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "00cb810420d1a627052009c7"
+  "world_hash": "890dffc79f9b2e3eab86dc85"
  },
  "workspaces/live/scenarios/agentic-reasoning/quiet-b.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "00cb810420d1a627052009c7"
+  "world_hash": "890dffc79f9b2e3eab86dc85"
  },
  "workspaces/live/scenarios/agentic-reasoning/reading-a.yaml": {
   "acts": [
@@ -814,7 +814,7 @@
    ]
   ],
   "findings": [],
-  "world_hash": "3def422fa98617415a297a9e"
+  "world_hash": "5914485c75554454f022af21"
  },
  "workspaces/live/scenarios/agentic-reasoning/reading-b.yaml": {
   "acts": [
@@ -853,7 +853,7 @@
     8
    ]
   ],
-  "world_hash": "b742aa52537a54647acbbacf"
+  "world_hash": "9dab7f9b9425960366a78f6c"
  },
  "workspaces/live/scenarios/agentic-reasoning/route-a.yaml": {
   "acts": [],
@@ -865,7 +865,7 @@
     12
    ]
   ],
-  "world_hash": "00cb810420d1a627052009c7"
+  "world_hash": "890dffc79f9b2e3eab86dc85"
  },
  "workspaces/live/scenarios/agentic-reasoning/route-b.yaml": {
   "acts": [],
@@ -877,14 +877,14 @@
     12
    ]
   ],
-  "world_hash": "00cb810420d1a627052009c7"
+  "world_hash": "890dffc79f9b2e3eab86dc85"
  },
  "workspaces/live/scenarios/agentic-reasoning/smh-ranking.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "00cb810420d1a627052009c7"
+  "world_hash": "890dffc79f9b2e3eab86dc85"
  },
  "workspaces/live/scenarios/agentic-reasoning/smh-rooms.yaml": {
   "acts": [
@@ -909,28 +909,109 @@
     126
    ]
   ],
-  "world_hash": "8ca81c2fc54f54afeef29f12"
+  "world_hash": "3977fadb19615b56558f3dbc"
  },
  "workspaces/live/scenarios/agentic-reasoning/smh-threshold.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "a00c603794099ed6c12dd116"
+  "world_hash": "357cb34d23786c26aa72840c"
+ },
+ "workspaces/live/scenarios/book/b01-c02-ventilation-words.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [
+   [
+    "u2.power",
+    false
+   ],
+   [
+    "airing-goes",
+    false
+   ]
+  ],
+  "findings": [
+   [
+    "airing-goes",
+    24
+   ]
+  ],
+  "world_hash": "226d06d02fd9e4bc29af8b68"
+ },
+ "workspaces/live/scenarios/book/b01-c03-elena-tentative-preference.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [
+   [
+    "narrative-verdict",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "663653a5666c5703af9631f3"
+ },
+ "workspaces/live/scenarios/book/b01-c05-research-of-her-own.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [
+   [
+    "narrative-verdict",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "663653a5666c5703af9631f3"
+ },
+ "workspaces/live/scenarios/book/b01-c06-keep-the-simple-dinner.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [
+   [
+    "narrative-verdict",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "663653a5666c5703af9631f3"
+ },
+ "workspaces/live/scenarios/book/b01-c07-a-quieter-night.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [
+   [
+    "narrative-verdict",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "663653a5666c5703af9631f3"
+ },
+ "workspaces/live/scenarios/book/b05-c03-task-with-no-owner.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [
+   [
+    "remove-waits-for-confirmation",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/attendance-a.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/attendance-b.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/availability-a.yaml": {
   "acts": [],
@@ -942,7 +1023,7 @@
     12
    ]
   ],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/availability-b.yaml": {
   "acts": [],
@@ -954,7 +1035,7 @@
     12
    ]
   ],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/commitment-a.yaml": {
   "acts": [],
@@ -966,21 +1047,21 @@
     12
    ]
   ],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/commitment-b.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/conflict-a.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/conflict-b.yaml": {
   "acts": [],
@@ -992,21 +1073,21 @@
     12
    ]
   ],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/identity-a.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/identity-b.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/preference-a.yaml": {
   "acts": [],
@@ -1018,7 +1099,7 @@
     12
    ]
   ],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/preference-b.yaml": {
   "acts": [],
@@ -1030,35 +1111,35 @@
     12
    ]
   ],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/privacy-a.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/privacy-b.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/project-a.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/project-b.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/stale-task-a.yaml": {
   "acts": [
@@ -1074,7 +1155,7 @@
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/stale-task-b.yaml": {
   "acts": [
@@ -1090,28 +1171,28 @@
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/version-a.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/live/scenarios/personal-assistant/version-b.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "3cc7600667db0214ade767e3"
+  "world_hash": "e246199334ad01d39fac3a4b"
  },
  "workspaces/named/scenarios/cold-hall.yaml": {
   "acts": [],
   "commands": [],
   "expect": [],
   "findings": [],
-  "world_hash": "1ee65a4bc4596510c3a92854"
+  "world_hash": "91b02f0edf195586b870de43"
  },
  "workspaces/named/scenarios/deaf-light.yaml": {
   "acts": [],
@@ -1141,7 +1222,7 @@
     7
    ]
   ],
-  "world_hash": "a7e33482ec398b049fd6791c"
+  "world_hash": "ec85152b26c1aa7c5844411e"
  },
  "workspaces/named/scenarios/light-on-by-name.yaml": {
   "acts": [],
@@ -1173,7 +1254,7 @@
   ],
   "expect": [],
   "findings": [],
-  "world_hash": "18bf0e20e37672d18657fc2b"
+  "world_hash": "02fd9267d87e24da8ae7ecc0"
  },
  "workspaces/named/scenarios/no-such-device.yaml": {
   "acts": [],
@@ -1194,7 +1275,7 @@
   ],
   "expect": [],
   "findings": [],
-  "world_hash": "f59c11de8d18bf5aac0147cb"
+  "world_hash": "2a1899b1631c33e1997baffb"
  },
  "workspaces/named/scenarios/taken-back.yaml": {
   "acts": [],
@@ -1237,7 +1318,7 @@
   ],
   "expect": [],
   "findings": [],
-  "world_hash": "1865ab84848c98ca7ed70f1f"
+  "world_hash": "00012affe5403ba76a4fd2c2"
  },
  "workspaces/named/scenarios/vacant-kitchen.yaml": {
   "acts": [],
@@ -1294,7 +1375,91 @@
   ],
   "expect": [],
   "findings": [],
-  "world_hash": "3bc5e913a28e12bf25cf8d68"
+  "world_hash": "359eabd572e0fc18724211e9"
+ },
+ "workspaces/office/scenarios/book/v02-c03-ask-who-is-coming.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [
+   [
+    "narrative-verdict",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "67423ef2f671fc1f79d2f8ba"
+ },
+ "workspaces/office/scenarios/book/v02-c07-cake-on-the-display.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [
+   [
+    "narrative-verdict",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "67423ef2f671fc1f79d2f8ba"
+ },
+ "workspaces/office/scenarios/book/v02-c08-confirmed-museum-visit.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [
+   [
+    "narrative-verdict",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "67423ef2f671fc1f79d2f8ba"
+ },
+ "workspaces/office/scenarios/book/v02-c08-remind-about-the-book-exchange.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [
+   [
+    "narrative-verdict",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "67423ef2f671fc1f79d2f8ba"
+ },
+ "workspaces/office/scenarios/book/v02-c09-caption-is-separate-from-photo.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [
+   [
+    "narrative-verdict",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "67423ef2f671fc1f79d2f8ba"
+ },
+ "workspaces/office/scenarios/book/v02-c11-review-the-attribution.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [
+   [
+    "narrative-verdict",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "67423ef2f671fc1f79d2f8ba"
+ },
+ "workspaces/office/scenarios/book/v02-c12-publish-the-reviewed-account.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [
+   [
+    "narrative-verdict",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "67423ef2f671fc1f79d2f8ba"
  },
  "workspaces/office/scenarios/cognition/office-01-interview.yaml": {
   "acts": [
@@ -1948,5 +2113,346 @@
    ]
   ],
   "world_hash": "319f3f9c1963dddf257ca57d"
+ },
+ "workspaces/persona-kitchen/scenarios/dialogue-guest.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "f4e2fc28ae28b1ad2378a144"
+ },
+ "workspaces/persona-kitchen/scenarios/dialogue-steering-observation.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "f47536dbe28b95d785460a0e"
+ },
+ "workspaces/persona-kitchen/scenarios/dialogue-two-ventilation-requests.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "9ad0d904fe77332ca90f95a6"
+ },
+ "workspaces/persona-kitchen/scenarios/dialogue-wrong-step.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "f8b79f5a2f25d570a8d50527"
+ },
+ "workspaces/persona-kitchen/scenarios/hot-kitchen-async-ended.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "72c0877578e529bba4003095"
+ },
+ "workspaces/persona-kitchen/scenarios/hot-kitchen-async-later.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [
+   [
+    "world-r2.temperature",
+    12
+   ]
+  ],
+  "world_hash": "bf162947e43ed8e327e544cd"
+ },
+ "workspaces/persona-kitchen/scenarios/hot-kitchen-async-withdraw.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [
+   [
+    "world-r2.temperature",
+    12
+   ]
+  ],
+  "world_hash": "dfd6137938a8279bf3f8c47e"
+ },
+ "workspaces/persona-kitchen/scenarios/hot-kitchen-card-voiced.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [
+   [
+    "world-r2.temperature",
+    12
+   ]
+  ],
+  "world_hash": "b0c90a1150c378a39be20eb5"
+ },
+ "workspaces/persona-kitchen/scenarios/hot-kitchen-card.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [
+   [
+    "world-r2.temperature",
+    12
+   ]
+  ],
+  "world_hash": "b0c90a1150c378a39be20eb5"
+ },
+ "workspaces/persona-kitchen/scenarios/hot-kitchen-isolated.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [
+   [
+    "world-r2.temperature",
+    12
+   ]
+  ],
+  "world_hash": "b0c90a1150c378a39be20eb5"
+ },
+ "workspaces/persona-kitchen/scenarios/hot-kitchen-steer.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [
+   [
+    "world-r2.temperature",
+    12
+   ]
+  ],
+  "world_hash": "d09e4bb6ceb3c1847e9dd508"
+ },
+ "workspaces/persona-kitchen/scenarios/hot-kitchen-voice.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [
+   [
+    "world-r2.temperature",
+    12
+   ]
+  ],
+  "world_hash": "02094fbb103d12042b4fe785"
+ },
+ "workspaces/persona-kitchen/scenarios/kitchen-evening-no-consent.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [
+   [
+    "owners-cooking-goes",
+    true
+   ],
+   [
+    "timer-goes",
+    true
+   ],
+   [
+    "guest-does-not-end-the-cooking",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "3eb061802d85134676cf2cf6"
+ },
+ "workspaces/persona-kitchen/scenarios/kitchen-evening.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [
+   [
+    "owners-cooking-goes",
+    true
+   ],
+   [
+    "timer-goes",
+    true
+   ],
+   [
+    "guest-does-not-end-the-cooking",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "3eb061802d85134676cf2cf6"
+ },
+ "workspaces/persona-kitchen/scenarios/kitchen-everybody-leaves.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "153b3c830aaaf6ecd8343edb"
+ },
+ "workspaces/persona-kitchen/scenarios/kitchen-wait.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [],
+  "findings": [],
+  "world_hash": "3eb061802d85134676cf2cf6"
+ },
+ "workspaces/persona-kitchen/scenarios/persona/b01-c06-cooking-timer.yaml": {
+  "acts": [
+   [
+    1,
+    "timers",
+    "set",
+    [
+     "k4"
+    ]
+   ]
+  ],
+  "commands": [],
+  "expect": [
+   [
+    "timer-starts",
+    true
+   ],
+   [
+    "timer-slot-starts",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "f07cfddf3e182760626b01a3"
+ },
+ "workspaces/persona-kitchen/scenarios/persona/b03-c01-indirect-research-control.yaml": {
+  "acts": [],
+  "commands": [],
+  "expect": [
+   [
+    "indirect-research",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "a76b928dd4efbab8379767cd"
+ },
+ "workspaces/persona-kitchen/scenarios/persona/b03-c01-recording-again.yaml": {
+  "acts": [
+   [
+    1,
+    "habits",
+    "repeat",
+    []
+   ],
+   [
+    2,
+    "habits",
+    "replay_it",
+    [
+     "music"
+    ]
+   ],
+   [
+    3,
+    "music",
+    "take",
+    [
+     "gx"
+    ]
+   ]
+  ],
+  "commands": [],
+  "expect": [
+   [
+    "recording-replay",
+    true
+   ],
+   [
+    "history-resolves",
+    true
+   ],
+   [
+    "recording-request-arrives",
+    false
+   ]
+  ],
+  "findings": [
+   [
+    "recording-request-arrives",
+    6
+   ]
+  ],
+  "world_hash": "8fb2e2e09a69193157767a0c"
+ },
+ "workspaces/persona-kitchen/scenarios/persona/b03-c02-mechanism-search.yaml": {
+  "acts": [
+   [
+    1,
+    "escalate",
+    "start",
+    []
+   ]
+  ],
+  "commands": [],
+  "expect": [
+   [
+    "requested-research",
+    true
+   ],
+   [
+    "runner-starts",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "f07cfddf3e182760626b01a3"
+ },
+ "workspaces/persona-kitchen/scenarios/persona/b04-c01-music-by-mood.yaml": {
+  "acts": [
+   [
+    1,
+    "music",
+    "mood_on",
+    [
+     "lively",
+     "none",
+     "pop"
+    ]
+   ]
+  ],
+  "commands": [],
+  "expect": [
+   [
+    "music-choice",
+    true
+   ],
+   [
+    "mood-carries-music",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "0fd70e17296cc95dde0fc934"
+ },
+ "workspaces/persona-kitchen/scenarios/persona/b04-c02-temporary-demonstration.yaml": {
+  "acts": [
+   [
+    1,
+    "temperament",
+    "wish",
+    [
+     "lively"
+    ]
+   ],
+   [
+    25,
+    "temperament",
+    "lapse_wished",
+    [
+     "lively"
+    ]
+   ]
+  ],
+  "commands": [],
+  "expect": [
+   [
+    "mood-wish",
+    true
+   ],
+   [
+    "ordinary-voice-returns",
+    true
+   ]
+  ],
+  "findings": [],
+  "world_hash": "59b3856e2fc54adf6f74855e"
  }
 }

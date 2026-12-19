@@ -106,6 +106,8 @@ jobs:
           cd nina-narratives
           bad=$(find . -xtype l -not -path './.git/*' -not -path '*/build/*')
           [ -z "$bad" ] || { echo "dangling links:"; echo "$bad"; exit 1; }
+      - name: Nina's toolchain, metisc and the semantic world as nina-live main ships them (sitl/toolchain-check.sh)
+        run: bash nina-narratives/sitl/toolchain-check.sh
       - name: quick checks, before the long certification (her adapters' checker, ontology/providers.py)
         run: cd nina-narratives && ../venv/bin/python -m pytest -q ontology/test_providers.py
       - name: certify (sitl/certify.sh)
