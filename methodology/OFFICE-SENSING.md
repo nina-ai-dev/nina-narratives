@@ -121,9 +121,10 @@ The phases are what makes a greeting sensible: an arrival in `opening` is the da
 - Parameters and counts live in her data directory on the machine, never in a repository. This file carries priors
   only.
 
-## 4. From signals to ports (office-worker contracts)
+## 4. From signals to ports (the office image's contracts)
 
-The model's outputs become world beliefs; a premises' contract quantises them into the levels her rules read. Rules
+The office image's contracts are the household plugin's since 2026-12-19 (nina-household-plugin `image/contracts`, the
+image still named office). The model's outputs become world beliefs; an image's contract quantises them into the levels her rules read. Rules
 never see a probability or a device. `contracts/presence.yaml` version 2:
 
 | port | key | from | levels (at) | edges |
@@ -147,8 +148,8 @@ What each may be used for:
   the recipients who are here), whom an invitation at lunch concerns. She does not say a person's name from sensing
   alone: a name is used once that person has spoken to her or introduced themselves in this visit.
 - `near(P)`: only that the person may be addressed quietly.
-- None of these gives a role, a permission or an approval. (The owner's paired phone near her, `owner_near`, stays
-  what it is: a decision of its own.)
+- None of these gives a role, a permission or an approval. (The owner's paired phone near her, `owner_near`, is no
+  consent any more: the runtime's path was removed on 2026-12-19; the person speaking answers.)
 - `unsure`: rules that need `someone` wait; nothing is said on a guess.
 
 ### 4.1 At work: the low-noise hours

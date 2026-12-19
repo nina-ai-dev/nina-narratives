@@ -2,7 +2,9 @@
 
 Status (2026-12-11): the rules of `ontology/policy/security` are written, composed into `ontology.llp` and checked with
 the rest (`ontology/check.py`; `ontology/pysim.py security`: 14 traces; `ontology/gen.py security`: 236 generated
-cases). Her binding (nina-live) does not use them yet. Authority and safety are deliberate stubs. Where a turn comes
+cases). nina-live does not use them yet. Authority and safety are deliberate stubs: since nina-live e108031
+(2026-12-19) the person speaking answers a held deed's question, with no owner, administrator or principals (her
+voice cannot tell people apart; methodology/PREMISES-AND-ROLES.md). Where a turn comes
 from is the type `via` (the office has its own `channel`: its rooms and threads).
 
 ## Purpose
@@ -109,9 +111,10 @@ The office's consent goes the same way, and only this way (the user, 2026-12-12:
 consent mechanism of its own). `consent_office` doubts every lasting deed, a request or her own idea, and the deed
 is held; her host asks it as `confirm_asked(D, K, rules)`, as it asks every held call (the rules do not ask it a
 second time); the yes becomes agency's `consented`, and the host releases the waiting request on it (the runtime's
-`Yes`, the administrator's only where the premises say so). The owner's phone near her is one answer of the
-protocol in the office (`by_owner_near`, the maintainer's 2026-12-07 decision), as a person's own request is
-(`by_request`). No approval reading releases a deed in her rules and no office yes is kept: an always to her rules is
+`Yes`, whoever gives it: since nina-live e108031 no premises and no administrator restrict it). The owner's phone near
+her was one answer of the protocol in the office (`by_owner_near`, the maintainer's 2026-12-07 decision); the runtime
+no longer supplies it (the `owner_near` consent path removed, 2026-12-19), and the rule stays in the images, unreached,
+until a planned recertification removes it. A person's own request is still one (`by_request`). No approval reading releases a deed in her rules and no office yes is kept: an always to her rules is
 that one yes. Her voice has no "yes" tool any more.
 
 ## What remains to build

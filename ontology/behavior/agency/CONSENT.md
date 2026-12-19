@@ -1,5 +1,10 @@
 # Lasting deeds and fresh consent
 
+> Deployed (nina-live e108031, 2026-12-19): whoever is speaking answers a held deed's question, and that yes counts;
+> there is no owner, office or administrator in the runtime. The owner and office distinctions below are the
+> catalog's rules for the books' scenes; in the deployed images they stay unreached until a planned recertification
+> removes them (methodology/PREMISES-AND-ROLES.md).
+
 The maintainer’s December 2 decision treats an explicit owner request as consent at home. A current objection
 still requires fresh consent. Nina’s own ideas, indirect plugin or task-runner proposals and other askers need
 an applicable check that finds no objection, or fresh consent. The office requires consent for every lasting deed.
