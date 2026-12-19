@@ -156,6 +156,55 @@ From a sweep of every repository (2026-12-19). Each phase lands on main with its
 the plugins' manifests and data, the tests and the documents. What moves a golden is gathered in phase 5, done at a
 planned recertification (nina-controller's).
 
+### Where it stands (2026-12-19)
+
+Landed on main, each with its tests:
+
+- **Authority** (phase 1): nina-live e108031. The person speaking answers.
+- **Which image runs** (phase 2): nina-live 29efca2, 12bffed. Of the installed plugins that bring a composition, the
+  one whose members contain every other's; nothing in her config chooses (`role:` is no longer read, said once in
+  her log). A plugin's `skill: {composition, day}` is read; `binds:` is read as the same thing until no plugin has
+  one. The gate on other plugins and their tools is gone, and with it "its rules take effect at her next start".
+  Her store takes the widest image by herself on install, on, off and uninstall.
+- **The household's image** (phase 3): nina-household-plugin afca123, `image/`, from nina-office-worker byte for
+  byte (v-3e491305c18f), with its chapter fixtures and its certification; `skill:` in its plugin.yaml (0.3.0).
+- **The `personality` plugin** (phase 3): the nina-office-worker repository (it keeps its name), 0.6.0. Its image
+  is `workspaces/personality` built where it ships: v-1fa01df01646 there, v-5f781c394ca2 here, the same rules
+  (every member's compiled program is the same; the five core members' source keys take in where a file was read
+  from).
+- **The harness**: `office.sh` writes no `role:`; its office fixture is the last office-worker's own files over the
+  household's image.
+
+Three things are not as the plan below says, each for a reason:
+
+1. **Taking an image is still a start of her process.** She does it by herself a few seconds after the store
+   changes, so nobody restarts her; an image taken inside the running process needs her core's home opened again in
+   place, which is work to come.
+2. **Two images of which neither contains the other**: the second is not refused at install. The larger runs and
+   her Plugins card says which, and how to run the other (turn the first off). Refusing an install for what another
+   plugin holds would leave the person unable to try it.
+3. **The household keeps `binds:`, its charter and its principals** beside `skill:`, read only by a nina-core from
+   before `skill:` (0.7 and older), which would otherwise lose its home's map and day on upgrading the plugin
+   alone. They go when no such core is in use. Its moods.yaml stays as data: what a mood means for a home's devices
+   is the household's, the moods are hers.
+
+A fact found on the way: **a released Nina has only her core's five members.** A source build's catalog is the
+home's thirteen (the house on Pascal runs that), so the home's device rules, what she was told, her routines and
+her agenda card reached a released Nina only through the office's image. They are the household's now: installing
+it brings them.
+
+Her personality's members and the same members inside the household's image are not the same files: with no home
+in the image her own five are the place's variants (`workspaces/persona`), in the household's they are the home's
+(`devices/`), and the cognition's entry files differ in a few studio words (the office's fixtures). One source for
+both comes with phase 5.
+
+Still to do in phases 2 and 3: greeting and small talk as her own setting (today the personality's day.yaml keeps
+the office's arrival timers; the household's day has none, so nobody is greeted at home, as before); her charter
+without `{{premises.*}}`; `DefaultAttire` without premises; the store's and the kiosk's words; packaging the
+personality plugin with her (upgrade, no uninstall); the device plugins asking for household; the marketplace
+entries, with the release. Until the release the marketplace offers office-worker 0.5.0 and household 0.2.0 at
+their pinned commits.
+
 **Phase 1, authority (nina-live).** The person speaking answers: see "Authority" under phase 2; it comes first
 because it is the smallest cut and the one every other test leans on. The rules that name an owner or an
 administrator stay in the images, never reached (nobody is told to be one), until phase 5.
