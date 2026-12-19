@@ -132,7 +132,7 @@ starting, and no tool is kept from her, by a place.
 | Choosing a binding at her start by her config's `role:`; "several plugins bind her, none chosen"; a restart to take a place | removed: nothing binds. The widest installed image runs, taken while she runs; two that do not contain each other: the second refused at install |
 | A director image per premises (office-worker's 30 domains, several byte-identical copies of hers) | an image per layer, not per place (three images, above). The copies go with the runtime's packages of several members |
 | Role and charter fragments (house.md, office.md; "housekeeper", "community organizer", "communication assistant") | removed: one charter, hers |
-| The office's director overlay (`office_director`) | stays inside the office's image until that image becomes packages; then a package proposes deeds only in its own field |
+| The office's director overlay (`office_director`) | the household's director (`household_director`, 2026-12-19) until that image becomes packages; then a package proposes deeds only in its own field |
 | The premises map (a house by discovery, the studio's fixed map) | her device providers' discovery; a fixed map only as a test's world |
 | Principals and standing; "only the administrator's yes counts"; the owner near | removed: the person speaking answers |
 | Day, initiative and moods per premises | quiet hours: her setting. Moods: hers. A skill's own occasions and what it may bring up in its own field: its data (`day`, `initiative`), read whichever other skills are installed |
@@ -281,11 +281,11 @@ administrator stay in the images, never reached (nobody is told to be one), unti
   and office companion").
 
 **Phase 5, at a planned recertification (the goldens move; nina-controller certifies).**
-- The household's twenty-member image loses its office words (its name `office`, `office_director`), which stay
-  until then so that its golden does not move.
+- Done early (2026-12-19, the user: "clean up the naming"; nina-household-plugin ed32550): the household's
+  twenty-member image is named `household`, its director `household_director`. Its golden moved; her core's did not.
 - The deployed rules lose whose-yes-counts: `office_consent`, `consent_office(_idea)`, `by_owner_near`, `not_theirs`,
   the "I am the administrator" intent (`devices/told`). The security ontology's roles (agency `owner member guest`,
   `free`, `may`, `barred`) stay in the catalogue, undeployed, until her voice tells people apart.
 - `place_mode`/`place_mood` "supplied by the active premises" become hers.
 - With the runtime's packages of several members: the household's rules become a package beside her; the copies,
-  `office_director`, and nina-narratives' `workspaces/office` and `workspaces/home` images go.
+  `household_director`, and nina-narratives' `workspaces/office` and `workspaces/home` images go.

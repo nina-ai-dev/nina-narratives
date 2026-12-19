@@ -154,8 +154,9 @@ or worktrees, never in a shared one another agent is testing in.
   runtime takes a package of one member only. With packages of several members reading her world, the household
   becomes a package beside her and combines with another skill's; the copies go.
 - **A start to take an image.** A change of the widest image restarts her process; an in-process swap is to come.
-- **Office words in the household's image** (its name `office`, `office_director`, the consent rules naming an
-  owner): kept so that its golden does not move, removed at a planned recertification.
+- **Office words in the household's image**: its name and its director's are household's since 2026-12-19
+  (nina-household-plugin ed32550); the consent rules naming an owner (`office_consent`, her ontology's) go at a
+  planned recertification, since her core image moves with them.
 - **The ontology is not yet tested against the narrative** beyond the book scenarios with `decides` monitors.
 - **`workspaces/live` does not load in the Python SITL** (a source-key mismatch for the cognition members); only
   nina-live runs it. `workspaces/home` and `workspaces/office` are research compositions, not certified images.
