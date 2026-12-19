@@ -67,7 +67,7 @@ type ha_valve_water < ha_valve open.   is_a(X, closure) :- X : ha_valve_water.
 type ha_valve_gas < ha_valve open.     is_a(X, closure) :- X : ha_valve_gas.
 
 % switch: HA says no more than on and off. A switch HA makes another kind (switch_as_x) is that kind's, and a plugin
-% that knows what a switch drives puts its own type under ha_switch with that class (nina-ha-plugin air's heater).
+% that knows what a switch drives puts its own type under ha_switch with that class (air's heater: nina-household-plugin domains/air).
 type ha_switch < ha_entity open.
 type ha_switch_outlet < ha_switch open.       is_a(X, function) :- X : ha_switch_outlet.
 type ha_switch_switch < ha_switch open.       is_a(X, function) :- X : ha_switch_switch.
