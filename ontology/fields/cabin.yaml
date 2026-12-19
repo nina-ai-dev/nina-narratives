@@ -1,0 +1,149 @@
+# Research field. Reuse classes in the united vocabulary. An entity name describes
+# a role in this field. Concrete people, measurements and vehicles belong to a world.
+field: cabin
+classes: []     # no extension to the compiled class tree
+domains:
+  vehicle: [vehicle, cabin, zone, physical_seat, door, window, device, sensor, actuator]
+  occupants: [person, visit, assignment, identification]
+  profiles: [preference, requirement]
+  environment: [observation, condition, activity]
+  journey: [journey, situation]
+  services: [capability, request, proposal, result]
+  permissions: [permission]
+
+entities:
+  vehicle:
+    class: vehicle
+    key: "provider scope and vehicle reference"
+    fields: [configuration_revision]
+  cabin:
+    class: space
+    links: {inside: vehicle}
+  zone:
+    class: space
+    fields: [zone_ref, extent]
+    links: {inside: cabin}
+  physical_seat:
+    class: asset  # travel's seat is intangible
+    fields: [seat_ref, row, side]
+    links: {inside: zone}
+  door:
+    class: door
+    links: {serves: zone}
+  window:
+    class: window
+    links: {serves: zone}
+  device:
+    class: device
+    fields: [device_ref, kind]  # display, speaker, climate unit
+    links: {installed_in: cabin, serves: zone}
+  sensor:
+    class: sensor
+    links: {part_of: device}
+  actuator:
+    class: actuator
+    links: {part_of: device}
+  person:
+    class: person
+    key: "a consenting profile holder's scoped reference"
+  visit:
+    class: role
+    key: "journey, source session and occupancy episode"
+    fields: [role, start, end]  # passenger, driver or unresolved
+    links: {during: journey}
+  assignment:
+    class: record
+    fields: [valid_from, valid_until, source]
+    links: {of: visit, at: physical_seat, supported_by: observation}
+  identification:
+    class: record
+    fields: [method, valid_until]
+    links: {binds: visit, to: person, authorized_by: permission}
+  preference:
+    class: record
+    fields: [dimension, value, unit, origin, context, valid_until]
+    links: {of: person, use_authorized_by: permission}
+  requirement:
+    class: statement
+    fields: [accommodation, valid_until]  # e.g. visual prompts, no diagnosis
+    links: {for_visit: visit}
+  observation:
+    class: observation
+    key: "source, session, sequence and observed property"
+    fields: [property, value, unit, observed_at, received_at, quality, expires_at]
+    links: {by: sensor, about: [vehicle, cabin, zone, physical_seat, device]}
+  condition:
+    class: state
+    fields: [dimension, basis, value, unit, confidence, valid_until]
+    links: {for_visit: visit, in_zone: zone, evidence: [observation, activity, request, preference]}
+  activity:
+    class: activity
+    fields: [kind, origin, confidence, valid_until]
+    links: {by: visit}
+  journey:
+    class: journey
+    fields: [trip_ref, start, end, destination_ref, route_ref]
+    links: {in_vehicle: vehicle}
+  situation:
+    class: state
+    fields: [world_revision, motion, phase, valid_until]
+    links: {during: journey, involves: visit, evidence: [observation, activity, condition]}
+  capability:
+    class: interaction_affordance
+    fields: [kind, category, available, limits, revision]
+    links: {provided_by: device, affects: zone}
+  request:
+    class: statement
+    fields: [request_ref, desired_change, expires_at]
+    links: {from_visit: visit, during: journey}
+  proposal:
+    class: record
+    fields: [change, target, unit, expires_at]
+    links: {uses: capability, benefits: visit, affects: visit, prompted_by: [request, condition], in_context: situation}
+  permission:
+    class: record
+    fields: [scope, decision, world_revision, expires_at]
+    links: {principal: [person, visit], during: journey, for_proposal: proposal}
+  result:
+    class: record
+    fields: [command_ref, receipt, effect_revision]
+    links: {for_proposal: proposal, confirmed_by: observation}
+
+values:
+  origin: [stated, observed, inferred]
+  occupancy: [unknown, occupied, empty]
+  dimension: [thermal, acoustic, visual, physical, atmospheric, social, activity]
+  basis: [measured, reported, inferred, desired, target]
+  motion: [unknown, stationary, moving]
+  category: [comfort, convenience, excluded]
+  decision: [unknown, allowed, refused, revoked]
+
+operations:
+  inspect_cabin: read
+  evaluate_situation: read
+  # Candidate deed for the existing director. No device operation is exported.
+  quieter: {deed: lower, class: music}
+
+open:
+  - "How does the world bind here to a vehicle zone while keeping home and cabin evidence separate?"
+  - "Who verifies an affected group, including an anonymous occupant, for a shared service?"
+  - "What independent service evidence would tie a change to an admitted request?"
+
+# Research contract for a world and its director. No device grants follow from these rows.
+access:
+  profile_use:
+    requires: [identified_person, current_assignment, allowed_purpose, current_permission]
+    invalidate_on: [withdrawal, assignment_change, journey_end, source_loss]
+  shared_effect:
+    key: [journey, world_revision, proposal, capability_revision, affected_visits]
+    outcomes: [unresolved, contested, agreed]
+    invalidate_on: [withdrawal, manual_change, assignment_change, expiry, capability_change]
+  comfort:
+    examples: [music, lighting, climate, passenger_display]
+    ceiling: propose
+  convenience:
+    examples: [window, seat_motion, door]
+    ceiling: describe
+  excluded:
+    examples: [steering, braking, acceleration, safety_system]
+    ceiling: none
