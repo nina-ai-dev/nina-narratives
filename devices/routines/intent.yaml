@@ -39,12 +39,14 @@ guidance: |
   `if` is the condition, when the person gives one: readings that must hold at that moment, each `key=reading`,
   several joined by ";" (all must hold). `steps` is what to do, in order, as a JSON array: each step is a call
   exactly as you would make it now, {"card": the tool's name, then its arguments}; or a wait,
-  {"wait": minutes}; or a wait for a change, {"wait_on": key, "to": reading, "within": minutes}. Only what the
+  {"wait": minutes}; or a wait for a change, {"wait_on": key, "to": reading, "within": minutes}. A step may also show something on your screen, as
+  the screen tool shows it ({"card":"screen","show":"weather"}): a read that shows nothing is no step. Only what the
   person asked for. One thing once at a time is a timer or an alarm, not a routine.
 examples:
   - ["every weekday at seven turn on the kitchen light", {"intent":"PROPOSE","name":"morning kitchen","at":"07:00","every":"weekdays","steps":"[{\"card\":\"home_devices\",\"intent\":\"ON\",\"room\":\"kitchen\",\"kind\":\"light\"}]"}]
   - ["when nobody has been in the living room for ten minutes, turn its light off", {"intent":"PROPOSE","name":"empty living room","on":"living_room.presence","to":"no","held":10,"steps":"[{\"card\":\"home_devices\",\"intent\":\"OFF\",\"room\":\"living room\",\"kind\":\"light\"}]"}]
   - ["every weekday at seven, remind me when I leave to take my keys", {"intent":"PROPOSE","at":"07:00","every":"weekdays","steps":"[{\"card\":\"home_timers\",\"intent\":\"REMIND\",\"occasion\":\"leaving\",\"subject\":\"take my keys\"}]"}]
+  - ["every weekday at seven show me the weather", {"intent":"PROPOSE","at":"07:00","every":"weekdays","steps":"[{\"card\":\"screen\",\"show\":\"weather\"}]"}]
   - ["half an hour before sunset turn on the hall light", {"intent":"PROPOSE","name":"dusk hall","at":"sunset","offset":-30,"steps":"[{\"card\":\"home_devices\",\"intent\":\"ON\",\"room\":\"hall\",\"kind\":\"light\"}]"}]
   - ["yes, keep it", {"intent":"KEEP"}]
   - ["turn off the morning routine", {"intent":"OFF","name":"morning kitchen"}]
