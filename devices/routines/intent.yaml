@@ -26,7 +26,8 @@ slots:
   if: string
   steps: string
 guidance: |
-  `name` is what the person calls the routine, short ("evening lights"); for a kept one, the name it has in
+  `name` only when the person gives the routine one, short ("evening lights"); people seldom do, so leave it out
+  and one is made from its moment and first step, read back with the routine. For a kept one, the name it has in
   your context. Its moment is ONE of: `at` with `every` (a local clock time HH:MM in 24 hours, and its days:
   daily, weekdays, weekends, or the days named, "mon,thu"); `at` "sunrise" or "sunset" (the sun's hour here, each
   day; `offset` is the minutes after it, negative for before: "half an hour before sunset" is at sunset, offset
@@ -43,6 +44,7 @@ guidance: |
 examples:
   - ["every weekday at seven turn on the kitchen light", {"intent":"PROPOSE","name":"morning kitchen","at":"07:00","every":"weekdays","steps":"[{\"card\":\"home_devices\",\"intent\":\"ON\",\"room\":\"kitchen\",\"kind\":\"light\"}]"}]
   - ["when nobody has been in the living room for ten minutes, turn its light off", {"intent":"PROPOSE","name":"empty living room","on":"living_room.presence","to":"no","held":10,"steps":"[{\"card\":\"home_devices\",\"intent\":\"OFF\",\"room\":\"living room\",\"kind\":\"light\"}]"}]
+  - ["every weekday at seven, remind me when I leave to take my keys", {"intent":"PROPOSE","at":"07:00","every":"weekdays","steps":"[{\"card\":\"home_timers\",\"intent\":\"REMIND\",\"occasion\":\"leaving\",\"subject\":\"take my keys\"}]"}]
   - ["half an hour before sunset turn on the hall light", {"intent":"PROPOSE","name":"dusk hall","at":"sunset","offset":-30,"steps":"[{\"card\":\"home_devices\",\"intent\":\"ON\",\"room\":\"hall\",\"kind\":\"light\"}]"}]
   - ["yes, keep it", {"intent":"KEEP"}]
   - ["turn off the morning routine", {"intent":"OFF","name":"morning kitchen"}]
