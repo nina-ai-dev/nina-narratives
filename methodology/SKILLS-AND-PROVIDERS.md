@@ -18,7 +18,7 @@ takes the few operations it needs and maps them onto the provider in use, Google
 |---|---|---|
 | Interface | the operations, in her terms (a Go port in nina-live) | an adapter: its MCP tools mapped onto the port |
 | Rules | the domain, its deeds in the ontology, consent | nothing: a plugin never decides |
-| Writes | proposed to Metis (the proposal service, PLUGINS-MCP-AGENT.md) | carried out only when a decision is bound to them, with a receipt |
+| Writes | proposed to Metis ([the plugin-writing skill's writes](https://github.com/nina-ai-dev/nina-live/blob/main/skills/nina/plugin-writing/GUIDE.md#4a-the-adapter-the-tools-of-its-module)) | carried out only when a decision is bound to them, with a receipt |
 | Cards | the skill's card (show, browse, act) | its settings card (sign-in, account, link) and, when a service needs one, an embedded player the skill's card loads |
 | Several providers | one skill, merged views (HA's lists and Google's lists in one agenda) | each declares what it provides |
 
