@@ -1,7 +1,7 @@
-github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go v0.0.0-20261212135005-1e1720d23ca0 h1:l9pY0iCuk0Gzn7AaUaQJD5OIi9rB3L9Ewj4wT1MAP9E=
-github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go v0.0.0-20261212135005-1e1720d23ca0/go.mod h1:CFKunGmiQQXrPqZeI/z7Fl+APW8fImg8ul/TU6al9+Q=
-github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go v0.0.0-20261218210356-b0f7f1e6678c h1:CmYN/Hyg8odpwblCBSHOzq7O4GCN5MPGndheICx5Rcg=
-github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go v0.0.0-20261218210356-b0f7f1e6678c/go.mod h1:CFKunGmiQQXrPqZeI/z7Fl+APW8fImg8ul/TU6al9+Q=
+github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go v0.0.0-20261222100629-ed4ebfe8292d h1:hz+RW8v6Hjwm4wx8B0HuAMtHm9HpXth9pcO4/ktVSpc=
+github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go v0.0.0-20261222100629-ed4ebfe8292d/go.mod h1:CFKunGmiQQXrPqZeI/z7Fl+APW8fImg8ul/TU6al9+Q=
+github.com/nina-ai-dev/nina-home v0.0.0-20261222124614-b8c0f9e044fa h1:w68at9rrcsrIO6MfRFvsj8wiqYV9Hk3S86/g5dMDp4E=
+github.com/nina-ai-dev/nina-home v0.0.0-20261222124614-b8c0f9e044fa/go.mod h1:vjRlWMSxNwImOFpAhhDfs+YzcR2S+sKEEif+wsZSuGs=
 gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405 h1:yhCVgyC4o1eVCa2tZl7eS0r+SDo693bJlVdllGtEeKM=
 gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
 gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=

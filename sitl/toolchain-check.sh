@@ -4,6 +4,7 @@
 #
 #   metisc          this catalog's PIN_METIS_LANG (.github/workflows/catalog.yml)  = nina-live release.yml's PIN_METIS_LANG
 #   semantic world  sitl/semworld-step/go.mod's metis-worlds semantic-world       = nina-live go.mod's
+#   home            sitl/semworld-step/go.mod's nina-home (her home, since nina-split step 8) = nina-live go.mod's
 #
 # Exit 1 on a difference, saying which and what nina-live has: move the pin here (sitl/pinned.sh rebuilds metisc
 # when its pin moves; `go get` the semantic world in sitl/semworld-step). NINA_LIVE: a nina-live checkout to read
@@ -19,16 +20,21 @@ live() {   # a file of nina-live main
 }
 pin() { sed -n "s/^ *$1: *\([0-9a-f]\{40\}\).*/\1/p" | head -1; }
 world() { sed -n 's#.*metis-worlds/libs/semantic-world/go v[^ ]*-\([0-9a-f]\{12\}\).*#\1#p' | head -1; }
+home() { sed -n 's#.*nina-ai-dev/nina-home v[^ ]*-\([0-9a-f]\{12\}\).*#\1#p' | head -1; }
 
 ours_lang=$(pin PIN_METIS_LANG < "$ROOT/.github/workflows/catalog.yml")
 ours_world=$(world < "$ROOT/sitl/semworld-step/go.mod")
+ours_home=$(home < "$ROOT/sitl/semworld-step/go.mod")
 hers_lang=$(live .github/workflows/release.yml | pin PIN_METIS_LANG) || { echo "toolchain-check: nina-live's release.yml not read" >&2; exit 2; }
 hers_world=$(live go.mod | world) || { echo "toolchain-check: nina-live's go.mod not read" >&2; exit 2; }
-[ -n "$hers_lang" ] && [ -n "$hers_world" ] || { echo "toolchain-check: nina-live's pins not found" >&2; exit 2; }
+hers_home=$(live go.mod | home) || { echo "toolchain-check: nina-live's go.mod not read" >&2; exit 2; }
+[ -n "$hers_lang" ] && [ -n "$hers_world" ] && [ -n "$hers_home" ] || { echo "toolchain-check: nina-live's pins not found" >&2; exit 2; }
 
 fail=0
 if [ "$ours_lang" = "$hers_lang" ]; then echo "metisc          ${ours_lang:0:12}  same as Nina's release"
 else echo "metisc          SITL ${ours_lang:0:12}, Nina's release ${hers_lang:0:12}: move PIN_METIS_LANG"; fail=1; fi
 if [ "$ours_world" = "$hers_world" ]; then echo "semantic world  $ours_world  same as Nina's"
 else echo "semantic world  SITL $ours_world, Nina's $hers_world: go get .../semantic-world/go@$hers_world in sitl/semworld-step"; fail=1; fi
+if [ "$ours_home" = "$hers_home" ]; then echo "home            $ours_home  same as Nina's"
+else echo "home            SITL ${ours_home:-none}, Nina's $hers_home: go get github.com/nina-ai-dev/nina-home@$hers_home in sitl/semworld-step"; fail=1; fi
 exit $fail
