@@ -123,3 +123,44 @@ def test_the_declarations_compile_together_in_one_program_and_each_reading_can_b
         Path(tmp, "probe.llp").write_text("\n".join(body) + "\n")
         r = subprocess.run([METISC, "probe.llp"], cwd=tmp, capture_output=True, text=True)
         assert (r.stdout + r.stderr).strip().startswith("ok "), r.stdout + r.stderr
+
+
+def test_the_cars_skills_and_carriers_are_her_ontologys_and_each_carrier_is_a_port():
+    """interfaces/car/skills/provides.yaml, read in place of her skills table (providers.py --provides)."""
+    import inspect
+
+    import yaml
+    sys.path.insert(0, str(ROOT / "ontology"))
+    import providers
+    if "table" not in inspect.signature(providers.ontology).parameters:
+        pytest.skip("providers.py has no --provides yet")
+    car = str(HERE / "skills" / "provides.yaml")   # a folder of its own: every .yaml beside the contracts is one
+    o = providers.ontology(table=car)
+    assert providers.table_flaws(o) == []
+    assert sorted(o["skills"]) == ["car_air", "car_cabin"] and not set(o["skills"]) & set(providers.ontology()["skills"])
+    table = yaml.safe_load(open(car))
+    for name, skill in table["skills"].items():
+        assert not skill.get("deeds"), f"{name}: a skill in a car carries no deed"
+    ports = {f"{c}.{p}": spec for c, contract in CONTRACTS.items() for p, spec in contract["ports"].items()}
+    seen = set()
+    for row in table["carriers"]:
+        assert row["quality"] in o["qualities"] and row["sphere"] in o["spheres"], row
+        assert (row["quality"], row["sphere"]) not in seen, f"two ways in for {row['quality']} {row['sphere']}"
+        seen.add((row["quality"], row["sphere"]))
+        port = ports[row["map"]]                       # a way in is a port of the car's world
+        family = port["family"]
+        reads = row["reads"]
+        assert reads["unknown"] == port["unknown"], row["map"]
+        assert {reads[k] for k in reads if k != "pred"} <= set(family), f"{row['map']}: {reads} is not its family {family}"
+        assert reads["pred"] in {p for n in NAMES for p in declared(n)}, reads["pred"]
+    assert {q for q, _ in seen} == set(types("car_signals")["quality"]) | {"presence"}, "a quality of the car's world with no way in, or a way in for none"
+    assert providers.main(["--interface", "--provides", car]) == 0
+    # CONTROLS: a deed the ontology does not apply, a class that is not hers, a carrier of no skill
+    for spoil in (lambda t: t["skills"]["car_air"].update(deeds=[["pause", "cooling"]]),
+                  lambda t: t["skills"]["car_air"].update(classes=["teleporting"]),
+                  lambda t: t["carriers"].append({"skill": "home", "quality": "humidity", "sphere": "here"})):
+        bad = yaml.safe_load(open(car))
+        spoil(bad)
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "p.yaml").write_text(yaml.safe_dump(bad))
+            assert providers.table_flaws(providers.ontology(table=str(Path(tmp, "p.yaml")))) != []

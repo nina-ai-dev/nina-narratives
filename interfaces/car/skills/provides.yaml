@@ -1,0 +1,39 @@
+# The car's skills as a plugin may provide them, and how a reading reaches her world in a car. The form is
+# ontology/provides.yaml's (her skills at home), and this file is read in its place:
+#
+#   ontology/providers.py --strict --provides interfaces/car/skills/provides.yaml PLUGIN_DIR...
+#   ontology/providers.py --interface --provides interfaces/car/skills/provides.yaml [SKILL...]
+#
+# The classes, the deeds, the qualities and the spheres stay the one ontology's. What differs is the composition:
+# a car has no home skill, and its readings come in through the car's world (interfaces/car), not a home's map.
+#
+# A skill here carries no deed. In a car she offers and passes on: what she concludes about a thing is a proposal
+# for what IVX keeps and a referral for what the vehicle keeps, and nothing of hers changes anything. A skill that
+# carried a deed would need an authority to carry it out through, and the vehicle is read-only to IVX.
+skills:
+  car_cabin:
+    # What a remedy for somebody's comfort in a cabin is about: the air (cooler, warmer, fresher), what plays
+    # (quieter, louder) and the light (dimmer, brighter). The cabin domain's remedies, in her classes.
+    classes: [cooling, heating, airing, music, lighting]
+    port: "the car's world (interfaces/car: car_state, car_signals, car_cabin), read by the cabin domain (nina-car-plugin domains/cabin)"
+  car_air:
+    # How warm the cabin's air is. A reading and nothing else: an HVAC plugin's.
+    classes: [cooling, heating, airing]
+    port: "car_signals.air_temperature (interfaces/car/car_signals.yaml)"
+
+# How a reading gets to her world in a car: an observation through IVX's projection or her own core, filled into
+# a port of the car's world by its adapter, and told to her rules as level_in(quality, area, degree). The degree
+# is the port's own word: no member's levels are read for it as at home. `here` is the cabin: its areas are the
+# deployment's map's, and a level is told for each. There is no `outside` in the car's world yet.
+# unknown: what the port tells when the reading is not known. today: whether anything fills the port now.
+carriers:
+  - {skill: car_air, quality: temperature, sphere: here, map: "car_signals.air_temperature", observed_by: "cabin (level_in: amiss)",
+     reads: {pred: level_in, high: high, low: low, fair: fair, unknown: unsensed}, today: "an HVAC plugin's reading; with none installed, unsensed"}
+  - {skill: car_cabin, quality: noise, sphere: here, map: "car_cabin.sound_level", observed_by: "cabin (level_in: amiss)",
+     reads: {pred: level_in, high: high, low: low, fair: fair, unknown: unsensed}, today: "a fixture only: no measured level, and the audio service's state is no contract yet"}
+  - {skill: car_cabin, quality: freshness, sphere: here, map: "car_signals.air_freshness", observed_by: "cabin (level_in: amiss)",
+     reads: {pred: level_in, high: high, low: low, fair: fair, unknown: unsensed}, today: "no signal: unsensed"}
+  - {skill: car_cabin, quality: light, sphere: here, map: "car_signals.cabin_light", observed_by: "cabin (level_in: amiss)",
+     reads: {pred: level_in, high: high, low: low, fair: fair, unknown: unsensed}, today: "no signal: unsensed"}
+  - {skill: car_cabin, quality: presence, sphere: here, map: "car_signals.seat_occupancy", observed_by: "cabin (present, assigned), through car_cabin.occupancy",
+     reads: {pred: present, high: taken, low: empty, unknown: not_known}, today: "a fixture only: IVX names no presence source yet"}
