@@ -347,3 +347,14 @@ def test_a_ports_own_check_reads_the_table_given():
         theirs = [why for what, why in providers.check(d, providers.ontology(table=car))[2] if what == "port"]
     assert hers == []
     assert any(w.startswith("home: not one of her skills") and "car_air" in w for w in theirs), theirs
+
+
+def test_what_a_port_plugin_reads_is_counted_as_read():
+    """read_by of a plugin whose adapter is its port: its reads_as values and observed readings (the kitchen fixture
+    reads temperature and presence here). CONTROL: a port that reads nothing (tuya), and a folder with neither file."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    adapters = os.path.join(here, "testdata", "adapters")
+    assert {("temperature", "here"), ("presence", "here")} <= providers.read_by(os.path.join(adapters, "kitchen"))
+    assert providers.read_by(os.path.join(adapters, "tuya")) == set()
+    with tempfile.TemporaryDirectory() as d:
+        assert providers.read_by(d) == set()
