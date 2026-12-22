@@ -1,0 +1,5 @@
+% The car's state is not known: as driving, never as parked.
+assert car(state_unknown)
+assert question_due
+run 10
+state

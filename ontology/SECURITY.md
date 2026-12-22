@@ -156,3 +156,7 @@ that one yes. Her voice has no "yes" tool any more.
    copy of the ontology is held byte-equal to this one by its certify.sh.
 5. Tests: ~~the rules' traces and generated cases; the host with a fake provider~~ done; live on Pascal with
    Google to run.
+
+### In a car: how a question is put
+
+`ontology/policy/driving` is the second unit only her composition in a car takes. The car's state is the host's reading, exactly one of `parked`, `started`, `driving`, `state_unknown`. When a held question is open her host asks how to put it now (`question_due`): while the car stands it may be shown to read and to touch (`ask_shown`); while it is driven, or its state is not known, it is said and nothing is shown (`ask_spoken`). Unknown is never parked, and with nothing told of the car nothing is concluded: her host shows a card only on `ask_shown`. Who may answer does not depend on the car's state.

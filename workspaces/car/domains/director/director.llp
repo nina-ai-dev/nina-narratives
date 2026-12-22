@@ -2,7 +2,8 @@
 % cognition under the planner attention), line for line, with the authority branch of her trust model in place of
 % the five rules of security that let a yes through. In a car the seat says who speaks, so who asks and who answers
 % decides (ontology/policy/authority; subject nina-roles-cabin, ruling R1 of 2026-12-22). The image's lock names the
-% five rules left out. ontology/test_car.py holds this file to her personality's director but for those lines.
+% five rules left out. How a held question is put follows the car's state (ontology/policy/driving, ruling R2).
+% ontology/test_authority.py holds this file to her personality's director but for those lines.
 catalog director 1.
 provenance text "the car's director: her personality's, and who may say yes" "2026-12-22".
 include "../director_domain.llp".
@@ -13,6 +14,9 @@ include "ontology/ontology.llp" hiding (by_request answered answered_rules answe
 % who asks and who answers decides: the rules left out above, stated again with the role's check
 include "ontology/policy/authority/authority.llp".
 include "ontology/policy/authority/facts.llp".
+% how a question is put, by the car's state
+include "ontology/policy/driving/driving.llp".
+include "ontology/policy/driving/facts.llp".
 type kind {ask_timers ask_music ask_habits ask_temperament ask_escalate reminder_offer uttered topic_offer}.
 planner(attention).
 specialist(timers).

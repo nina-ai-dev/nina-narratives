@@ -1,0 +1,4 @@
+% CONTROL. Nothing told of the car: nothing is concluded, and no card is shown.
+assert question_due
+run 10
+state

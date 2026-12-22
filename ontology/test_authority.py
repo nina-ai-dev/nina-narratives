@@ -171,6 +171,7 @@ PERSONALITY = HERE.parent / 'workspaces' / 'personality' / 'domains'
 LEFT_OUT = ['answered', 'answered_always', 'answered_rules', 'answered_rules_always', 'by_request']
 THE_UNITS = {'by_their_request', 'vouched', 'vouched_rules', 'vouched_always', 'vouched_once', 'vouched_rules_always',
              'not_their_yes', 'not_their_always'}
+DRIVING = {'put_shown', 'put_spoken'}   # ontology/policy/driving: how a question is put, by the car's state
 
 
 def test_the_cars_director_is_her_personalitys_but_for_the_unit():
@@ -178,11 +179,12 @@ def test_the_cars_director_is_her_personalitys_but_for_the_unit():
                       if not l.startswith('%') and not l.startswith('provenance ')]
     diff = [l for l in difflib.unified_diff(code(PERSONALITY), code(CAR), lineterm='', n=0)
             if l[:1] in '+-' and l[:3] not in ('+++', '---')]
-    assert len(diff) == 4, diff
+    assert len(diff) == 6, diff
     assert diff[0] == '-include "ontology/ontology.llp".'
     m = re.fullmatch(r'\+include "ontology/ontology.llp" hiding \(([\w ]+)\)\.', diff[1])
     assert m and sorted(m.group(1).split()) == LEFT_OUT, diff[1]
-    assert diff[2:] == ['+include "ontology/policy/authority/authority.llp".', '+include "ontology/policy/authority/facts.llp".']
+    assert diff[2:] == ['+include "ontology/policy/authority/authority.llp".', '+include "ontology/policy/authority/facts.llp".',
+                        '+include "ontology/policy/driving/driving.llp".', '+include "ontology/policy/driving/facts.llp".']
     assert set(LEFT_OUT) == hidden(UNIT / 'authority.llp')
     for f in ('composition.yaml', 'director/domain.yaml'):
         rows = lambda p: [l for l in (p / f).read_text().splitlines() if not l.startswith('#') and not l.startswith('name:')]
@@ -216,7 +218,7 @@ def test_the_cars_image_is_her_personalitys_but_for_who_may_say_yes():
         names = lambda image: {r['name'] if isinstance(r, dict) else r
                                for r in json.loads((image / 'members' / 'director' / 'sidecar.json').read_text())['rules']}
         assert names(hers) - names(car) == set(LEFT_OUT)
-        assert names(car) - names(hers) == THE_UNITS
+        assert names(car) - names(hers) == THE_UNITS | DRIVING
         lock = (car / 'image.lock').read_text()
         assert re.search(r'"hiding": \[%s\]' % ', '.join('"%s"' % n for n in LEFT_OUT), lock), 'the lock names the rules left out'
         side = lambda image: json.loads((image / 'members' / 'director' / 'sidecar.json').read_text())

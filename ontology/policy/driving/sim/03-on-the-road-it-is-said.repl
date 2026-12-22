@@ -1,0 +1,5 @@
+% Driving: it is said, nothing to read or to touch.
+assert car(driving)
+assert question_due
+run 10
+state

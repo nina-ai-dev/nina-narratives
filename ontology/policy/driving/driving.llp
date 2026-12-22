@@ -1,0 +1,29 @@
+% ontology/policy/driving: in a car, how she puts a question depends on the car's state. A question that needs reading
+% or touching is not put to the person at the wheel while the car is driven, nor while its state is not known: it is
+% said. Who may answer it does not depend on the car (ontology/policy/authority); only the manner does.
+% The car's state is the host's reading, exactly one of four at a time. Unknown is a state of its own and never
+% parked: a rule reads the value it needs, and none reads that nothing was told. With nothing told of the car nothing
+% is concluded, and her host shows no card (it shows one only on ask_shown).
+% Only a composition in which she is in a car includes this unit (workspaces/car). The same four values are the
+% cabin domain's (nina-car-plugin domains/cabin): one host table maps a vehicle service's states to them.
+% needs: -
+catalog onto_driving 1.
+types (car_state).
+bwd hands_free(car_state).            % the person at the wheel may read and touch
+bwd hands_taken(car_state).           % they may not, or it is not known whether they may
+bwd flaw_hands(car_state).            % both at once
+flaw_hands(S) :- hands_free(S), hands_taken(S).
+
+namespace driving produce (dyn).
+pred car(car_state) : driving.        % a reading, the host's: exactly one
+invariant one_car_state (car) : 1.
+pred question_due : driving.          % an edge: a held question is open, and her host asks how to put it now
+pred ask_shown : driving.             % it may be put on her screen to read and to touch, as well as said
+pred ask_spoken : driving.            % it is said, and nothing is put on her screen
+
+stage act {
+  %% The car stands: the question may be shown to read and to touch.
+  put_shown [dyn] : question_due * $car(S) * hands_free(S) -o ask_shown.
+  %% The car is driven, or its state is not known: the question is said, with nothing to read or to touch.
+  put_spoken [dyn] : question_due * $car(S) * hands_taken(S) -o ask_spoken.
+}

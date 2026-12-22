@@ -1,0 +1,6 @@
+% ontology/policy/driving/sim/world: the unit on its own.
+catalog driving_world 1.
+layers (dyn).
+stages (act).
+include "../driving.llp".
+include "../facts.llp".

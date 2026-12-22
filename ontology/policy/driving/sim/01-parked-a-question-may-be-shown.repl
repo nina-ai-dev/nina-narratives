@@ -1,0 +1,5 @@
+% The car is parked: the question may be shown.
+assert car(parked)
+assert question_due
+run 10
+state

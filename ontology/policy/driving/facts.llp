@@ -1,0 +1,5 @@
+catalog onto_driving_facts 1.
+% parked; started: occupied, not moving, ready to drive; driving; state_unknown: the source said nothing it can stand by.
+type car_state {parked started driving state_unknown}.
+hands_free(parked). hands_free(started).
+hands_taken(driving). hands_taken(state_unknown).

@@ -1,0 +1,5 @@
+% Started and standing: it may still be shown.
+assert car(started)
+assert question_due
+run 10
+state
