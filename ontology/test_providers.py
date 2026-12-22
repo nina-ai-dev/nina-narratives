@@ -310,3 +310,21 @@ def test_an_adapter_that_is_its_port_is_checked_as_one():
     assert found() == []
     assert found(lambda m: m["module"]["tools"].append({"name": "tuya_scenes"})) == ["tool tuya_scenes"]
     assert found(lambda m: m["provides"].update(desk={})) == ["provides desk"]
+
+
+def test_another_compositions_skills_table_replaces_hers(capsys):
+    """--provides FILE: the car's own skills and carriers (s-6cc9d47a) in place of provides.yaml, in the same form;
+    the classes stay the one ontology's. CONTROL: her own table has the skill, the other one not; a missing file is
+    refused."""
+    with tempfile.TemporaryDirectory() as d:
+        car = os.path.join(d, "car-provides.yaml")
+        with open(car, "w") as fh:
+            yaml.safe_dump({"skills": {"car_cabin": {"classes": ["cooling", "heating"], "port": "the car's cabin port"}}}, fh)
+        o = providers.ontology(table=car)
+        assert sorted(o["skills"]) == ["car_cabin"] and providers.table_flaws(o) == []
+        assert "home" in providers.ontology()["skills"] and "car_cabin" not in providers.ontology()["skills"]
+        assert providers.main(["--interface", "--provides", car, "car_cabin"]) == 0
+        assert "car_cabin" in capsys.readouterr().out
+        assert providers.main(["--interface", "--provides", car, "home"]) == 2       # not one of the car's skills
+        assert providers.main(["--interface", "--provides", os.path.join(d, "none.yaml")]) == 2
+        assert providers.main(["--interface", "--provides"]) == 2
