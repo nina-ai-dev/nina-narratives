@@ -1,0 +1,6 @@
+% CONTROL: the owner asked for it themselves: that is the yes, the call goes at once
+assert confirm_asked(open,opening,plugin)
+assert requested(open,opening)
+assert asker(owner)
+run 40
+state

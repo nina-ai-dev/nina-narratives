@@ -1,0 +1,79 @@
+% director — Nina's director in a car: her personality's director (workspaces/personality: her core's cards and her
+% cognition under the planner attention), line for line, with the authority branch of her trust model in place of
+% the five rules of security that let a yes through. In a car the seat says who speaks, so who asks and who answers
+% decides (ontology/policy/authority; subject nina-roles-cabin, ruling R1 of 2026-12-22). The image's lock names the
+% five rules left out. ontology/test_car.py holds this file to her personality's director but for those lines.
+catalog director 1.
+provenance text "the car's director: her personality's, and who may say yes" "2026-12-22".
+include "../director_domain.llp".
+include "../capacity.llp".
+% level 1 of her ontology (ontology/): what there is, what does what to what, who may do what. Its rules run in the
+% director's act stage; its questions and readings come from the semantic world.
+include "ontology/ontology.llp" hiding (by_request answered answered_rules answered_always answered_rules_always).
+% who asks and who answers decides: the rules left out above, stated again with the role's check
+include "ontology/policy/authority/authority.llp".
+include "ontology/policy/authority/facts.llp".
+type kind {ask_timers ask_music ask_habits ask_temperament ask_escalate reminder_offer uttered topic_offer}.
+planner(attention).
+specialist(timers).
+specialist(music).
+specialist(habits).
+specialist(temperament).
+specialist(escalate).
+specialist(situations).
+specialist(commitments).
+specialist(social).
+specialist(curiosity).
+specialist(self_model).
+specialist(persona).
+handles(timers, ask_timers).
+handles(music, ask_music).
+handles(habits, ask_habits).
+handles(temperament, ask_temperament).
+handles(escalate, ask_escalate).
+handles(attention, reminder_offer).
+handles(commitments, uttered).
+handles(attention, topic_offer).
+#init fresh 1
+#init attention(attention) 1
+#init active(attention) 1
+#init inactive(timers) 1
+#init inactive(music) 1
+#init inactive(habits) 1
+#init inactive(temperament) 1
+#init inactive(escalate) 1
+#init inactive(situations) 1
+#init inactive(commitments) 1
+#init inactive(social) 1
+#init inactive(curiosity) 1
+#init inactive(self_model) 1
+#init inactive(persona) 1
+% Live supplies a changed or steady status boundary per member (spec 15 §9.3).
+% The director keeps the status age bounded, as in director_tree_domain.
+type age {a0 a1 a2 a3}.
+bwd older(age,age).
+older(a0,a1).
+older(a1,a2).
+older(a2,a3).
+pred changed(domain) : dir.
+pred tick_s(domain) : dir.
+pred age_of(domain,age) : dir.
+stage act {
+  %% The status of {D} changed on this boundary.
+  status_reset [dyn] : changed(D) * age_of(D,A) -o age_of(D,a0).
+  %% The status of {D} held for another boundary.
+  status_age [dyn] : tick_s(D) * age_of(D,A) * $older(A,B) -o age_of(D,B).
+}
+#init age_of(timers,a0) 1
+#init age_of(music,a0) 1
+#init age_of(habits,a0) 1
+#init age_of(temperament,a0) 1
+#init age_of(escalate,a0) 1
+#init age_of(situations,a0) 1
+#init age_of(commitments,a0) 1
+#init age_of(attention,a0) 1
+#init age_of(social,a0) 1
+#init age_of(curiosity,a0) 1
+#init age_of(self_model,a0) 1
+#init age_of(persona,a0) 1
+

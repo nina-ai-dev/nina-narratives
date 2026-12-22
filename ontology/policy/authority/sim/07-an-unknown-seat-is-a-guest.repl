@@ -1,0 +1,9 @@
+% she tells people apart by where the voice comes from, and this yes came from a place her seat table does not have:
+% her host gives it a guest's role (the mapping is her host's, proved in its own test), and the rules treat it as one
+assert telling_apart(direction)
+assert confirm_asked(open,opening,plugin)
+run 40
+assert confirm_given(open,opening,room)
+assert answerer(guest)
+run 40
+state

@@ -1,0 +1,3 @@
+answerer(guest) 1
+ask_person(open,closure,rules) 1
+not_theirs(open,closure,room) 1

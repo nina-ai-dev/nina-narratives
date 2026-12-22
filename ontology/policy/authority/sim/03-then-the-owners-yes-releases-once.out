@@ -1,0 +1,3 @@
+answerer(owner) 1
+not_theirs(open,opening,room) 1
+release(open,opening) 1

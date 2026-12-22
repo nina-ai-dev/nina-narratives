@@ -1,0 +1,7 @@
+% CONTROL: the owner says "always": the call goes and its always is taken
+assert confirm_asked(open,opening,plugin)
+run 40
+assert confirm_always(open,opening,room)
+assert answerer(owner)
+run 40
+state

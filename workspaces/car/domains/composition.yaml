@@ -1,0 +1,13 @@
+# Her composition in a car: her personality (her core's own domains and her cognition under one director, the planner
+# attention) with a director that takes the authority unit: who asks and who answers decides (subject
+# nina-roles-cabin, 2026-12-22). The cabin's own rules are a package beside it (nina-car-plugin).
+name: car
+capacity: shared/place_capacity.llp
+interfaces: [iface/place.llp, interfaces/members/reminders.llp, interfaces/members/research.llp]
+specialists: [timers, music, habits, temperament, escalate, situations, commitments, attention, social, curiosity, self_model, persona]
+direct: director
+planner: attention
+response: 2
+world: {out: [ask_timers, ask_music, ask_habits, ask_temperament, ask_escalate], in: []}
+person: [ask_timers, ask_music, ask_habits, ask_temperament, ask_escalate]
+given: {ported: [ports]}   # metis-lang spec 21 §11: a class under ported is kept only if some member's port reaches it

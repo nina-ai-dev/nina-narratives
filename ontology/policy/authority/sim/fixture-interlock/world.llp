@@ -1,0 +1,23 @@
+% The authority unit with the fixture (interlock.llp, NOT her knowledge): one interlocked deed. Run with
+% `ontology/pysim.py ontology/policy/authority/sim/fixture-interlock`; pysim runs it with the authority unit's own.
+% Otherwise as ../world.llp, include for include.
+catalog onto_authority_sim_fixture 1.
+layers (dyn).
+stages (act).
+include "../../../../classes/classes.llp".
+include "../../../../classes/facts.llp".
+include "../../../../behavior/qualities/qualities.llp".
+include "../../../../behavior/qualities/facts.llp".
+include "../../../../behavior/activity/activity.llp".
+include "../../../../behavior/activity/facts.llp".
+include "../../../../behavior/influence/influence.llp".
+include "../../../../behavior/influence/facts.llp".
+include "../../../../behavior/dialogue/dialogue.llp".
+include "../../../../behavior/dialogue/facts.llp".
+include "../../../../behavior/agency/agency.llp".
+include "../../../../behavior/agency/facts.llp".
+include "../../../security/security.llp" hiding (by_request answered answered_rules answered_always answered_rules_always).
+include "../../../security/facts.llp".
+include "../../authority.llp".
+include "../../facts.llp".
+include "interlock.llp".

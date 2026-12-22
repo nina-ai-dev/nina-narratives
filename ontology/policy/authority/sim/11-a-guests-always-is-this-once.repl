@@ -1,0 +1,7 @@
+% a guest says "always" to pausing what plays, which a guest may do: it goes this once, and no always is taken
+assert confirm_asked(pause,play,plugin)
+run 40
+assert confirm_always(pause,play,room)
+assert answerer(guest)
+run 40
+state

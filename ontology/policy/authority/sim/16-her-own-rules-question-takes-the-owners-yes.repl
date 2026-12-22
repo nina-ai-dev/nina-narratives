@@ -1,0 +1,7 @@
+% her own rules ask before a lasting deed (a door to open): the owner's yes is the consent
+assert confirm_asked(open,closure,rules)
+run 40
+assert confirm_given(open,closure,room)
+assert answerer(owner)
+run 40
+state

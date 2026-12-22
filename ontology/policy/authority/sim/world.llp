@@ -1,0 +1,22 @@
+% The authority unit alone, with only what it needs, taken as a composition takes it: security's five rules that let a
+% yes through left out, this unit's in their place. Load it with `metis ontology/policy/authority/sim/world.llp`, or
+% run the trace scripts beside it (ontology/pysim.py authority).
+catalog onto_authority_sim 1.
+layers (dyn).
+stages (act).
+include "../../../classes/classes.llp".
+include "../../../classes/facts.llp".
+include "../../../behavior/qualities/qualities.llp".
+include "../../../behavior/qualities/facts.llp".
+include "../../../behavior/activity/activity.llp".
+include "../../../behavior/activity/facts.llp".
+include "../../../behavior/influence/influence.llp".
+include "../../../behavior/influence/facts.llp".
+include "../../../behavior/dialogue/dialogue.llp".
+include "../../../behavior/dialogue/facts.llp".
+include "../../../behavior/agency/agency.llp".
+include "../../../behavior/agency/facts.llp".
+include "../../security/security.llp" hiding (by_request answered answered_rules answered_always answered_rules_always).
+include "../../security/facts.llp".
+include "../authority.llp".
+include "../facts.llp".

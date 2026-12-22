@@ -1,0 +1,7 @@
+% a guest says "always" to a deed a guest may not do: not theirs to give, nothing is kept, the call is still held
+assert confirm_asked(open,opening,plugin)
+run 40
+assert confirm_always(open,opening,room)
+assert answerer(guest)
+run 40
+state

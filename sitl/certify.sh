@@ -29,7 +29,7 @@ trap 'rm -rf "$W"' EXIT
 fail=0
 
 # 1. Rebuild each composition with the source root its manifests use.
-IMAGES="devices workspaces/live/domains workspaces/persona/domains workspaces/persona-kitchen/domains workspaces/personality/domains workspaces/home/domains workspaces/office/domains workspaces/named/domains"
+IMAGES="devices workspaces/live/domains workspaces/persona/domains workspaces/persona-kitchen/domains workspaces/personality/domains workspaces/car/domains workspaces/home/domains workspaces/office/domains workspaces/named/domains"
 : > "$W/images"
 for d in $IMAGES; do
   want=$(cat "$ROOT/$d/image.golden")
@@ -60,7 +60,7 @@ set +e
 (cd "$ROOT" && METISPY="${METISPY:-$PKG/metispy}" "$METIS_PY" ontology/vocabulary.py && python3 ontology/tools/terms.py --check && python3 ontology/tools/cut.py --check) > "$W/vocabulary" 2>&1; vrc=$?
 (cd "$ROOT" && METISC="$METISC" "$METIS_PY" ontology/check.py) > "$W/onto" 2>&1; orc=$?
 (cd "$ROOT" && METIS="$(dirname "$METIS_PY")/metis" "$METIS_PY" ontology/pysim.py) > "$W/traces" 2>&1; trc0=$?
-(cd "$ROOT" && METISC="$METISC" "$METIS_PY" ontology/gen.py evidence own remedy security pursuit) > "$W/generated" 2>&1; grc=$?
+(cd "$ROOT" && METISC="$METISC" "$METIS_PY" ontology/gen.py evidence own remedy security authority pursuit) > "$W/generated" 2>&1; grc=$?
 set -e
 (cd "$ROOT" && METIS="$(dirname "$METIS_PY")/metis" "$METIS_PY" ontology/pysim.py plugins/kitchen/sim) > "$W/ktraces" 2>&1 || trc0=1
 (cd "$ROOT" && METISC="$METISC" "$METIS_PY" plugins/kitchen/joint.py) > "$W/joint" 2>&1 || trc0=1
@@ -83,7 +83,7 @@ cat "$W/regress"
 #    break its narrative expectation and no longer does (the baseline records it met), so the test's premise
 #    is stale, not the replay (2026-11-28).
 set +e
-(cd "$ROOT" && "$METIS_PY" -m pytest -q -rx sitl/test_channels.py sitl/test_monitors.py sitl/test_ontology_feed.py sitl/test_narration_cases.py sitl/homeloop/test_homeloop.py ontology/test_ports.py ontology/test_joint.py ontology/test_holds.py ontology/test_audit.py ontology/test_lift.py ontology/test_wayfinding.py ontology/test_fields.py) > "$W/tests" 2>&1
+(cd "$ROOT" && "$METIS_PY" -m pytest -q -rx sitl/test_channels.py sitl/test_monitors.py sitl/test_ontology_feed.py sitl/test_narration_cases.py sitl/homeloop/test_homeloop.py ontology/test_ports.py ontology/test_joint.py ontology/test_holds.py ontology/test_audit.py ontology/test_authority.py ontology/test_lift.py ontology/test_wayfinding.py ontology/test_fields.py) > "$W/tests" 2>&1
 trc=$?
 set -e
 tail -3 "$W/tests"

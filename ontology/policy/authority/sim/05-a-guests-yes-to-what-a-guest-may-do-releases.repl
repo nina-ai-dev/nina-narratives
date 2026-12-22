@@ -1,0 +1,7 @@
+% a guest says yes to pausing what plays, which a guest may do themselves: the call goes
+assert confirm_asked(pause,play,plugin)
+run 40
+assert confirm_given(pause,play,room)
+assert answerer(guest)
+run 40
+state

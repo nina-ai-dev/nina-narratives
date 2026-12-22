@@ -1,0 +1,5 @@
+% CONTROL: a call held for a requested deed and no role told with it: the request is no yes, the question is put
+assert confirm_asked(open,opening,plugin)
+assert requested(open,opening)
+run 40
+state

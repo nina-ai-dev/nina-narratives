@@ -1,0 +1,5 @@
+% a guest asks to open a window: turned away by agency's own rule, so nothing is admitted and no call is ever held
+assert asked(open,opening)
+assert asker(guest)
+run 40
+state

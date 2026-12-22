@@ -56,7 +56,7 @@ asked.
 | Layer | What it answers | Where it lives | State |
 |---|---|---|---|
 | Privacy | What leaves, to whom, with what leave | `security`: `audience`, `grant`, `gives`, `withheld` | built |
-| Authority | May this party ask for, or answer, this deed | `security`: `authorized` (follows agency's `allowed`); `telling_apart` | stub, interface fixed |
+| Authority | May this party ask for, or answer, this deed | `security`: `authorized` (follows agency's `allowed`); `telling_apart`; `authority`: who asks and who answers decides | a stub where she cannot tell people apart; built for a composition where she can (`policy/authority`, the car's) |
 | Safety | Is this deed locked whatever anyone says | `security`: `interlocked` | stub, no facts |
 | Consent and confirmation | Whose yes, given how, used once | `security`: the confirmation protocol; `agency`: consented, lapsed, revoked | built |
 | Risk and reversibility | How heavy a deed is, can it be taken back | `activity`: mild, lasting, undoing, restores, final | exists |
@@ -79,6 +79,31 @@ One reading from the binding says how she can tell people apart: `telling_apart(
 - `direction` (later: a microphone array, a radar): the guest role is assigned again and its prohibitions bite.
 
 `authorized(R, D)` is the single place attributes will be read. Nothing else changes when it is switched on.
+
+### Where she tells people apart: the authority unit
+
+A composition in which she can tell people apart (a car: the seat says who speaks) takes `policy/authority` in place
+of the five rules of security that let a yes through. Her home's and her office's compositions do not include it:
+there the person speaking is the authority, and their images do not change for it.
+
+    include "ontology/ontology.llp" hiding (by_request answered answered_rules answered_always answered_rules_always).
+    include "ontology/policy/authority/authority.llp".   include "ontology/policy/authority/facts.llp".
+
+- Her host tells the role of whoever answered with each yes and each always (`answerer(R)`), and the role of whoever
+  asked with a held call (`asker(R)`), and takes them away with the answer. The roles are people's: `owner`, `member`,
+  `guest`. Which seat has which role is the deployment's table; no rule names a seat.
+- A yes counts from somebody who may do the deed themselves (`authorized(R, D)`). From somebody barred from it, it is
+  `not_theirs` and the question still waits for somebody whose yes counts. A request is its own yes on the same terms.
+- No role told, no yes: nothing in that composition releases a held call on an answer whose giver is unknown.
+- An "always" stands from the owner and a member (`keeps_always`). A guest's is a yes for this once (`this_once`).
+- A no is not guarded: anyone may say no to a held question.
+- The channel still decides first what can be an answer at all: a group's message, content and her own model's
+  words never are, whatever role is told with them.
+
+Her composition in a car is `workspaces/car`: her personality's, with a director that takes the unit. Its traces
+are `ontology/policy/authority/sim`, its generated cases `ontology/gen.py authority`, and `ontology/test_authority.py`
+holds the unit to security's own rules (with the owner's role every trace of security concludes the same) and the
+car's image to her personality's but for these rules.
 
 ## Privacy
 

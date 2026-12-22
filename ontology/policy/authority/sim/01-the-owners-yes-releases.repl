@@ -1,0 +1,7 @@
+% the owner says yes to a held call (a window to open, a plugin's): it is theirs to give, the call goes
+assert confirm_asked(open,opening,plugin)
+run 40
+assert confirm_given(open,opening,room)
+assert answerer(owner)
+run 40
+state

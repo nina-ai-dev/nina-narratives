@@ -1,0 +1,7 @@
+% an interlocked deed (a fixture: interlock.llp) is dropped before anybody is asked, and the owner's yes opens nothing
+assert confirm_asked(disarm,guarding,plugin)
+run 40
+assert confirm_given(disarm,guarding,room)
+assert answerer(owner)
+run 40
+state

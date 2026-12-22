@@ -1,0 +1,3 @@
+ask_person(open,opening,plugin) 1
+asker(guest) 1
+requested(open,opening) 1

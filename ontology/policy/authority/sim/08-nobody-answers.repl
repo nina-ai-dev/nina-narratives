@@ -1,0 +1,6 @@
+% nobody answers in time: the call is dropped, and she says that it went unanswered
+assert confirm_asked(open,opening,plugin)
+run 40
+assert confirm_lapsed(open,opening)
+run 40
+state

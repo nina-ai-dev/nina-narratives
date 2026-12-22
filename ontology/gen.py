@@ -5,7 +5,7 @@ The oracle reads only the knowledge (*/facts.llp) and says in Python what the RE
 rules run with several seeds. Every deterministic case expects the same conclusion for each seed. The remedy
 oracle checks each weighted selection against that cause’s independently derived candidates.
 
-    METISC=... ontology/gen.py [agency own evidence causes clash foresee weigh remedy activity security pursuit]
+    METISC=... ontology/gen.py [agency own evidence causes clash foresee weigh remedy activity security authority pursuit]
 """
 import itertools, os, re, subprocess, sys, tempfile
 from collections import Counter
@@ -18,7 +18,7 @@ from weights import sample
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 METISC = os.environ.get("METISC") or os.path.join(HERE, "../../perotheia-packages/metis-lang/src/metisc")
-DOMAINS = "classes qualities evidence activity influence remedy agency meaning security pursuit".split()
+DOMAINS = "classes qualities evidence activity influence remedy agency meaning security authority pursuit".split()
 SEEDS = 4
 TMP = tempfile.mkdtemp(prefix="onto-gen-")
 
@@ -270,6 +270,47 @@ def security():
             else {"sharing(%s,%s)" % (a, g)}
         yield "sharing %s with %s" % (g, a), "security", ["sharing(%s,%s)" % (a, g)], names, want
 
+def authority():
+    """Who may say yes, where she tells people apart (ontology/policy/authority: its world leaves security's five rules
+    that let a yes through out): every person's role with every channel's yes and always to every demander, with and
+    without the role told; a no from anyone; a call held for a deed somebody asked for themselves, for every role and
+    for none. The oracle reads agency's may, free and barred and this unit's keeps_always and this_once."""
+    answers = {c for (c,) in f("answers")}
+    people = sorted(r for (r,) in f("people_role"))
+    keeps = {r for (r,) in f("keeps_always")}
+    names = "release release_always drop ask_person not_theirs unanswered consented confirm_given confirm_always"
+    pairs = [(d, k) for d, k in (("open", "opening"), ("pause", "play"), ("open", "closure"), ("publish", "document"),
+                                 ("remove", "record"), ("tune", "mood")) if d in D and k in K and applying(d, k)]
+    assert len(pairs) == 6 and people == ["guest", "member", "owner"]
+    for (d, k), w in itertools.product(pairs, TYPES["demander"]):
+        a = "%s,%s" % (d, k)
+        asked = "ask_person(%s,%s)" % (a, w)
+        yes = "consented(%s)" % a if w == "rules" else "release(%s)" % a
+        for c in TYPES["via"]:
+            heard = c in answers
+            waits = {asked, "not_theirs(%s,%s)" % (a, c)}
+            for r in people:
+                theirs = allowed(r, d) and not barred(r, d)
+                assert theirs != barred(r, d), (r, d)
+                told = [asked, "answerer(%s)" % r]
+                yield "a %s's yes from %s to %s, %s %s" % (r, c, w, d, k), "authority", told + ["confirm_given(%s,%s)" % (a, c)], names, \
+                    {yes} if heard and theirs else waits
+                kept = yes if w == "rules" or r not in keeps else "release_always(%s)" % a
+                yield "a %s's always from %s to %s, %s %s" % (r, c, w, d, k), "authority", told + ["confirm_always(%s,%s)" % (a, c)], names, \
+                    {kept} if heard and theirs else waits
+                yield "a %s's no from %s to %s, %s %s" % (r, c, w, d, k), "authority", told + ["confirm_refused(%s,%s)" % (a, c)], names, \
+                    {"drop(%s)" % a} if heard else waits
+            # no role told: a yes from where a person answers is left as it came and lets nothing through
+            yield "a yes from %s to %s with no role told, %s %s" % (c, w, d, k), "authority", [asked, "confirm_given(%s,%s)" % (a, c)], names, \
+                {asked, "confirm_given(%s,%s)" % (a, c)} if heard else waits
+            yield "an always from %s to %s with no role told, %s %s" % (c, w, d, k), "authority", [asked, "confirm_always(%s,%s)" % (a, c)], names, \
+                {asked, "confirm_always(%s,%s)" % (a, c)} if heard else waits
+        held = ["confirm_asked(%s,%s)" % (a, w), "requested(%s)" % a]
+        for r in people:
+            yield "%s holds a call a %s asked for, %s %s" % (w, r, d, k), "authority", held + ["asker(%s)" % r], names, \
+                {"release(%s)" % a} if allowed(r, d) and not barred(r, d) else {asked}
+        yield "%s holds a call somebody asked for, no role told, %s %s" % (w, d, k), "authority", held, names, {asked}
+
 def pursuit():
     """The recursion: each aim taken up; every budget and patience left with every gain and with none; the base case
     whatever else the round brought. The oracle reads pursuit/facts.llp (after, grants, bears, counts). The budget and
@@ -306,7 +347,7 @@ def pursuit():
                 yield "a question explained: budget %s, patience %s" % (b, pt), "pursuit", \
                     base + [read, "why(%s,%s)" % (q, hi), "looking(%s,%s)" % (q, hi), "at(cooking,here)"], names, {"satisfied%s)" % p}
 
-FAMILIES = [agency, own, evidence, causes, clash, foresee, weigh, remedy, activity, security, pursuit]
+FAMILIES = [agency, own, evidence, causes, clash, foresee, weigh, remedy, activity, security, authority, pursuit]
 
 def one(case, weighted=False):
     label, world, atoms, names, want = case

@@ -1,0 +1,4 @@
+answerer(guest) 1
+ask_person(open,opening,plugin) 1
+not_theirs(open,opening,room) 1
+telling_apart(direction) 1

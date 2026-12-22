@@ -1,0 +1,5 @@
+% CONTROL: the owner asks to open a window: admitted
+assert asked(open,opening)
+assert asker(owner)
+run 40
+state

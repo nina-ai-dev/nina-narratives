@@ -1,0 +1,7 @@
+% a guest says no to a deed a guest may not do: a no is not guarded, the call is dropped
+assert confirm_asked(open,opening,plugin)
+run 40
+assert confirm_refused(open,opening,room)
+assert answerer(guest)
+run 40
+state

@@ -1,0 +1,6 @@
+% CONTROL: her host tells a yes and no role with it: no rule lets it through, the call is still held (absent is not a yes)
+assert confirm_asked(open,opening,plugin)
+run 40
+assert confirm_given(open,opening,room)
+run 40
+state

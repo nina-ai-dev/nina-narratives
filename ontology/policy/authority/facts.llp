@@ -1,0 +1,9 @@
+catalog onto_authority_facts 1.
+% The roles of people (subject nina-roles-cabin, decision 1: roles are people's, never hers). Her own, a service's and a
+% routine's standing are agency's, for what she does herself; none of them answers a question or makes a request.
+people_role(owner). people_role(member). people_role(guest).
+% Whose "always" stands. The owner's and a member's do: they live with what it permits. A guest's is a yes for this
+% once, even for a deed a guest may do: somebody who is here for a ride leaves no standing permission behind
+% (ivx-controller, subject nina-roles-cabin, 2026-12-22).
+keeps_always(owner). keeps_always(member).
+this_once(guest).

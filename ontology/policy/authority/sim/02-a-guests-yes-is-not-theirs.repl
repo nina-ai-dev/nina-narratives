@@ -1,0 +1,7 @@
+% a guest says yes to a deed a guest may not do: the yes is not theirs to give, and the call is still held
+assert confirm_asked(open,opening,plugin)
+run 40
+assert confirm_given(open,opening,room)
+assert answerer(guest)
+run 40
+state

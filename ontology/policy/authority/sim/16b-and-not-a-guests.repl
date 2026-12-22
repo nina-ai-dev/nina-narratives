@@ -1,0 +1,7 @@
+% ... and a guest's yes to it is not theirs to give: her rules still wait
+assert confirm_asked(open,closure,rules)
+run 40
+assert confirm_given(open,closure,room)
+assert answerer(guest)
+run 40
+state

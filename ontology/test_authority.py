@@ -1,0 +1,227 @@
+"""The authority unit (ontology/policy/authority): a composition in which she tells people apart takes it in place of
+security's five rules that let a yes through. Checked here, on what the compiler grounds and what the rules conclude:
+
+  1. every question that can be asked is decided for every person's role: their yes counts or it is not theirs, never
+     both and never neither (allowed and barred are two tables; a deed missing from both would leave a yes unanswered
+     for ever);
+  2. every person's role either keeps an "always" or has it for this once, never both and never neither;
+  3. the rules the unit's world leaves out of security are the ones its header names, and they are every rule of
+     security that releases a held call or takes a consent on an answer or a request (a rule added to security later
+     fails here until somebody decides whether the car's composition lets it through);
+  4. with the owner asking and answering, every trace of security concludes in this unit's world what it concludes in
+     security's own: where she cannot tell people apart nothing is different (subject nina-roles-cabin, decision 2);
+  5. her composition in a car (workspaces/car) is her personality's but for this: its director's text differs from
+     her personality's director in the lines that take the unit and in nothing else, its image's other members are
+     byte-equal to her personality's, and its director's rules are her personality's less the five, plus the unit's.
+"""
+import difflib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import pysim  # noqa: E402
+
+METISC = os.environ.get('METISC') or str(HERE / '../../perotheia-packages/metis-lang/src/metisc')
+UNIT = HERE / 'policy' / 'authority'
+SECURITY = HERE / 'policy' / 'security'
+PEOPLE = {'owner', 'member', 'guest'}
+# by_owner_near is the office's: the owner's paired phone near her is the office's consent. It reads two things only
+# an office's host tells (owner_near, office_consent), so it is left standing.
+NOT_AN_ANSWER = {'by_owner_near'}
+
+
+def ground(world):
+    """rule → the bindings of each of its ground events, read off the compiler's grounding."""
+    out = subprocess.run([METISC, '--wire', str(world)], check=True, capture_output=True, text=True,
+                         env=dict(os.environ, METIS_CATALOG=str(world.parent))).stdout
+    rules = {}
+    for line in out.splitlines():
+        if line.startswith('E '):
+            name = line.split(' ; ')[0].split()[-1]
+            rules.setdefault(name.split('[')[0], []).append(dict(re.findall(r'(\w+)=(\w+)', name)))
+    return rules
+
+
+G = None
+
+
+def grounded():
+    global G
+    if G is None:
+        G = ground(UNIT / 'sim' / 'world.llp')
+    return G
+
+
+def test_every_question_is_decided_for_every_persons_role():
+    g = grounded()
+    asked = {(b['D'], b['K']) for b in g['timed_out']}          # every deed on every class a question can be about
+    theirs = {(b['R'], b['D'], b['K']) for b in g['vouched']}
+    not_theirs = {(b['R'], b['D'], b['K']) for b in g['not_their_yes']}
+    assert {r for r, _, _ in theirs | not_theirs} == PEOPLE
+    want = {(r, d, k) for r in PEOPLE for d, k in asked}
+    assert not theirs & not_theirs, sorted(theirs & not_theirs)[:5]
+    assert theirs | not_theirs == want, sorted(want - theirs - not_theirs)[:10]
+    # ... and the same for an "always", and for a question her own rules ask
+    always = {(b['R'], b['D'], b['K']) for b in g['vouched_always'] + g['vouched_once']}
+    assert always == theirs
+    assert {(b['R'], b['D'], b['K']) for b in g['not_their_always']} == not_theirs
+    assert {(b['R'], b['D'], b['K']) for b in g['vouched_rules']} == theirs
+    assert {(b['R'], b['D'], b['K']) for b in g['vouched_rules_always']} == theirs
+    assert {(b['R'], b['D'], b['K']) for b in g['by_their_request']} == theirs
+
+
+def test_every_persons_always_is_kept_or_for_this_once():
+    g = grounded()
+    kept = {b['R'] for b in g['vouched_always']}
+    once = {b['R'] for b in g['vouched_once']}
+    assert not kept & once
+    assert kept | once == PEOPLE
+    assert once == {'guest'}        # somebody here for a ride leaves no standing permission (ivx-controller, 2026-12-22)
+
+
+def rules_of(text):
+    """name → (premises, effects) of every stage rule in a unit's text."""
+    text = re.sub(r'%.*', '', text)
+    return {n: (b, h) for n, b, h in re.findall(r'^\s*(\w+) \[\w+\] : (.*?) -o (.*?)\.\s*$', text, re.M)}
+
+
+def hidden(world):
+    m = re.search(r'include "[^"]*" hiding \(([^)]*)\)', world.read_text())
+    return set(m.group(1).split()) if m else set()
+
+
+def test_the_rules_left_out_are_the_ones_that_let_a_yes_through():
+    left_out = hidden(UNIT / 'sim' / 'world.llp')
+    assert left_out == hidden(UNIT / 'sim' / 'fixture-interlock' / 'world.llp')
+    assert left_out == hidden(UNIT / 'authority.llp')            # the line a composition copies, in the unit's header
+    sec = rules_of((SECURITY / 'security.llp').read_text())
+    lets_through = {n for n, (_, head) in sec.items() if re.search(r'\b(release|release_always|consented)\(', head)}
+    assert lets_through - NOT_AN_ANSWER == left_out
+    g = grounded()
+    assert not left_out & set(g), 'a rule left out is still grounded'
+    # each rule of the unit that lets a yes through reads the role of whoever gave it and whether it is theirs
+    mine = rules_of((UNIT / 'authority.llp').read_text())
+    through = {n for n, (_, head) in mine.items() if re.search(r'\b(release|release_always|consented)\(', head)}
+    assert len(through) == 6
+    for n in through:
+        body = mine[n][0]
+        assert re.search(r'\$(asker|answerer)\(R\) \* people_role\(R\) \* authorized\(R, D\)', body), n
+    # ... and each restates one of security's, premise for premise, with only that check added
+    pairs = {'by_their_request': 'by_request', 'vouched': 'answered', 'vouched_rules': 'answered_rules',
+             'vouched_always': 'answered_always', 'vouched_rules_always': 'answered_rules_always'}
+    for new, old in pairs.items():
+        added = re.sub(r' \* \$(asker|answerer)\(R\) \* people_role\(R\) \* authorized\(R, D\)( \* keeps_always\(R\))?', '', mine[new][0])
+        assert (added, mine[new][1]) == sec[old], (new, old)
+
+
+def security_traces():
+    return sorted((SECURITY / 'sim').glob('*.repl'))
+
+
+def test_with_the_owners_role_security_concludes_what_it_did():
+    scripts, want = [], []
+    with tempfile.TemporaryDirectory() as tmp:
+        for s in security_traces():
+            text = s.read_text()
+            roles = 'assert answerer(owner)\n' + ('' if re.search(r'^assert asker\(', text, re.M) else 'assert asker(owner)\n')
+            p = Path(tmp) / s.name
+            p.write_text(roles + text)
+            scripts.append(str(p))
+            want.append([a for a in s.with_suffix('.out').read_text().split('---\n')])
+        assert len(scripts) >= 22
+        states = pysim.trace_states(str(UNIT / 'sim' / 'world.llp'), scripts)
+    n = len(pysim.SEEDS)
+    for i, s in enumerate(security_traces()):
+        for atoms, err in states[i * n:(i + 1) * n]:
+            assert atoms is not None, (s.name, err)
+            got = ''.join(a + '\n' for a in atoms if a not in ('answerer(owner) 1', 'asker(owner) 1'))
+            permitted = [''.join(l + '\n' for l in w.splitlines() if l != 'asker(owner) 1') for w in want[i]]
+            assert got in permitted, (s.name, got, permitted)
+
+
+def test_control_without_a_role_the_same_traces_release_nothing():
+    """CONTROL of the test above: the role taken away again, no trace of security in which a person's yes or a
+    person's own request let a call go concludes it here (so the test above passes because of the role)."""
+    scripts, names = [], []
+    with tempfile.TemporaryDirectory() as tmp:
+        for s in security_traces():
+            text, out = s.read_text(), s.with_suffix('.out').read_text()
+            if not re.search(r'^(release|release_always|consented)\(', out, re.M) or 'owner_near' in text:
+                continue
+            p = Path(tmp) / s.name
+            p.write_text(re.sub(r'^assert asker\(.*\n', '', text, flags=re.M))
+            scripts.append(str(p))
+            names.append(s.name)
+        assert len(scripts) >= 5, names
+        states = pysim.trace_states(str(UNIT / 'sim' / 'world.llp'), scripts)
+    for (atoms, err), name in zip(states[::len(pysim.SEEDS)], names):
+        assert atoms is not None, (name, err)
+        assert not [a for a in atoms if re.match(r'(release|release_always|consented)\(', a)], (name, atoms)
+
+
+CAR = HERE.parent / 'workspaces' / 'car' / 'domains'
+PERSONALITY = HERE.parent / 'workspaces' / 'personality' / 'domains'
+LEFT_OUT = ['answered', 'answered_always', 'answered_rules', 'answered_rules_always', 'by_request']
+THE_UNITS = {'by_their_request', 'vouched', 'vouched_rules', 'vouched_always', 'vouched_once', 'vouched_rules_always',
+             'not_their_yes', 'not_their_always'}
+
+
+def test_the_cars_director_is_her_personalitys_but_for_the_unit():
+    code = lambda p: [l for l in (p / 'director' / 'director.llp').read_text().splitlines()
+                      if not l.startswith('%') and not l.startswith('provenance ')]
+    diff = [l for l in difflib.unified_diff(code(PERSONALITY), code(CAR), lineterm='', n=0)
+            if l[:1] in '+-' and l[:3] not in ('+++', '---')]
+    assert len(diff) == 4, diff
+    assert diff[0] == '-include "ontology/ontology.llp".'
+    m = re.fullmatch(r'\+include "ontology/ontology.llp" hiding \(([\w ]+)\)\.', diff[1])
+    assert m and sorted(m.group(1).split()) == LEFT_OUT, diff[1]
+    assert diff[2:] == ['+include "ontology/policy/authority/authority.llp".', '+include "ontology/policy/authority/facts.llp".']
+    assert set(LEFT_OUT) == hidden(UNIT / 'authority.llp')
+    for f in ('composition.yaml', 'director/domain.yaml'):
+        rows = lambda p: [l for l in (p / f).read_text().splitlines() if not l.startswith('#') and not l.startswith('name:')]
+        assert rows(CAR) == rows(PERSONALITY), f
+
+
+def build(folder):
+    """→ the image's directory, built in place as certification builds it (the caller removes build/)."""
+    shutil.rmtree(folder / 'build', ignore_errors=True)
+    env = {k: v for k, v in os.environ.items() if k != 'METIS_CATALOG'}
+    out = subprocess.run([METISC, 'build', '.'], cwd=folder, capture_output=True, text=True,
+                         env=dict(env, METIS_HOME=str(HERE.parent))).stdout
+    m = re.search(r'^image (\w+) v-([0-9a-f]+)', out, re.M)
+    assert m, out[-600:]
+    return folder / 'build' / ('%s.image.v-%s' % m.groups()), m.group(2)
+
+
+def test_the_cars_image_is_her_personalitys_but_for_who_may_say_yes():
+    try:
+        car, car_hash = build(CAR)
+        hers, her_hash = build(PERSONALITY)
+        assert car_hash == (CAR / 'image.golden').read_text().strip()
+        assert her_hash == (PERSONALITY / 'image.golden').read_text().strip()     # hers did not move for the car's sake
+        members = sorted(p.name for p in (car / 'members').iterdir())
+        assert members == sorted(p.name for p in (hers / 'members').iterdir())
+        for m in members:
+            if m == 'director':
+                continue
+            for f in sorted((car / 'members' / m).iterdir()):
+                assert f.read_bytes() == (hers / 'members' / m / f.name).read_bytes(), (m, f.name)
+        names = lambda image: {r['name'] if isinstance(r, dict) else r
+                               for r in json.loads((image / 'members' / 'director' / 'sidecar.json').read_text())['rules']}
+        assert names(hers) - names(car) == set(LEFT_OUT)
+        assert names(car) - names(hers) == THE_UNITS
+        lock = (car / 'image.lock').read_text()
+        assert re.search(r'"hiding": \[%s\]' % ', '.join('"%s"' % n for n in LEFT_OUT), lock), 'the lock names the rules left out'
+        side = lambda image: json.loads((image / 'members' / 'director' / 'sidecar.json').read_text())
+        for k in ('init', 'stages', 'steps', 'queries', 'extensions', 'pruned'):
+            assert side(car).get(k) == side(hers).get(k), k
+    finally:
+        shutil.rmtree(CAR / 'build', ignore_errors=True)
+        shutil.rmtree(PERSONALITY / 'build', ignore_errors=True)

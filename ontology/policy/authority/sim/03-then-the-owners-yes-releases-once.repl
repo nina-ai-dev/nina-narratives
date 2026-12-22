@@ -1,0 +1,11 @@
+% ... and then the owner says yes to the same question: it goes, once (one release, no question left)
+assert confirm_asked(open,opening,plugin)
+run 40
+assert confirm_given(open,opening,room)
+assert answerer(guest)
+run 40
+retract answerer(guest)
+assert confirm_given(open,opening,room)
+assert answerer(owner)
+run 40
+state

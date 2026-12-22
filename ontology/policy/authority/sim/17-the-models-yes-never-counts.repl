@@ -1,0 +1,7 @@
+% CONTROL: a yes in her own model's words, with the owner's role told: the channel is mute whoever is named, she still waits
+assert confirm_asked(open,opening,plugin)
+run 40
+assert confirm_given(open,opening,model)
+assert answerer(owner)
+run 40
+state
