@@ -4,6 +4,6 @@ assert telling_apart(direction)
 assert confirm_asked(open,opening,plugin)
 run 40
 assert confirm_given(open,opening,room)
-assert answerer(guest)
+assert answerer(open,opening,guest)
 run 40
 state

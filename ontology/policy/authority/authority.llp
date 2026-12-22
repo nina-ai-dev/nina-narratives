@@ -24,23 +24,25 @@ bwd flaw_always(role).            % both at once
 flaw_always(R) :- keeps_always(R), this_once(R).
 
 namespace authority produce (dyn).
-pred answerer(role) : authority.         % a reading: the role of whoever gave this answer (her host's, told with each yes and each always, taken away with it)
+pred answerer(deed, class, role) : authority.  % a reading: the role of whoever gave the answer to this question (her host's, told with each yes
+                                         % and each always). It names its question: a yes told with no role is never let through by the role
+                                         % told with another question's answer
 
 stage act {
   %% You asked me to {D} a {K} yourself, and it is yours to ask: that is your yes.
   by_their_request [dyn] : confirm_asked(D, K, W) * $requested(D, K) * $asker(R) * people_role(R) * authorized(R, D) * applying(D, K) -o release(D, K).
   %% Yes, and it is yours to give: I {D} the {K}.
-  vouched [dyn] : ask_person(D, K, W) * holds_call(W) * confirm_given(D, K, C) * answers(C) * $answerer(R) * people_role(R) * authorized(R, D) * applying(D, K) -o release(D, K).
+  vouched [dyn] : ask_person(D, K, W) * holds_call(W) * confirm_given(D, K, C) * answers(C) * $answerer(D, K, R) * people_role(R) * authorized(R, D) * applying(D, K) -o release(D, K).
   %% Yes, and it is yours to give: the people concerned agree that I {D} a {K}.
-  vouched_rules [dyn] : ask_person(D, K, rules) * confirm_given(D, K, C) * answers(C) * $answerer(R) * people_role(R) * authorized(R, D) * applying(D, K) -o consented(D, K).
+  vouched_rules [dyn] : ask_person(D, K, rules) * confirm_given(D, K, C) * answers(C) * $answerer(D, K, R) * people_role(R) * authorized(R, D) * applying(D, K) -o consented(D, K).
   %% Always, and it is yours to say: I {D} the {K}, and will not ask for it again.
-  vouched_always [dyn] : ask_person(D, K, W) * holds_call(W) * confirm_always(D, K, C) * answers(C) * $answerer(R) * people_role(R) * authorized(R, D) * keeps_always(R) * applying(D, K) -o release_always(D, K).
+  vouched_always [dyn] : ask_person(D, K, W) * holds_call(W) * confirm_always(D, K, C) * answers(C) * $answerer(D, K, R) * people_role(R) * authorized(R, D) * keeps_always(R) * applying(D, K) -o release_always(D, K).
   %% Yes for this once: I {D} the {K}. An "always" is not yours to leave here: I ask again next time.
-  vouched_once [dyn] : ask_person(D, K, W) * holds_call(W) * confirm_always(D, K, C) * answers(C) * $answerer(R) * people_role(R) * authorized(R, D) * this_once(R) * applying(D, K) -o release(D, K).
+  vouched_once [dyn] : ask_person(D, K, W) * holds_call(W) * confirm_always(D, K, C) * answers(C) * $answerer(D, K, R) * people_role(R) * authorized(R, D) * this_once(R) * applying(D, K) -o release(D, K).
   %% Yes, and it is yours to give: the people concerned agree that I {D} a {K} (an "always" to my own rules is this one yes: they keep the rest).
-  vouched_rules_always [dyn] : ask_person(D, K, rules) * confirm_always(D, K, C) * answers(C) * $answerer(R) * people_role(R) * authorized(R, D) * applying(D, K) -o consented(D, K).
+  vouched_rules_always [dyn] : ask_person(D, K, rules) * confirm_always(D, K, C) * answers(C) * $answerer(D, K, R) * people_role(R) * authorized(R, D) * applying(D, K) -o consented(D, K).
   %% That yes is not yours to give for this: I still wait.
-  not_their_yes [dyn] : $ask_person(D, K, W) * confirm_given(D, K, C) * answers(C) * $answerer(R) * people_role(R) * barred(R, D) * applying(D, K) -o not_theirs(D, K, C).
+  not_their_yes [dyn] : $ask_person(D, K, W) * confirm_given(D, K, C) * answers(C) * $answerer(D, K, R) * people_role(R) * barred(R, D) * applying(D, K) -o not_theirs(D, K, C).
   %% That "always" is not yours to give for this: I still wait.
-  not_their_always [dyn] : $ask_person(D, K, W) * confirm_always(D, K, C) * answers(C) * $answerer(R) * people_role(R) * barred(R, D) * applying(D, K) -o not_theirs(D, K, C).
+  not_their_always [dyn] : $ask_person(D, K, W) * confirm_always(D, K, C) * answers(C) * $answerer(D, K, R) * people_role(R) * barred(R, D) * applying(D, K) -o not_theirs(D, K, C).
 }

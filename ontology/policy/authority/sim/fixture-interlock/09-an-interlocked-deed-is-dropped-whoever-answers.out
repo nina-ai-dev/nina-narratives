@@ -1,3 +1,3 @@
-answerer(owner) 1
+answerer(disarm,guarding,owner) 1
 confirm_given(disarm,guarding,room) 1
 drop(disarm,guarding) 1

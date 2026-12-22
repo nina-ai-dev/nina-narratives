@@ -112,12 +112,12 @@ def test_the_rules_left_out_are_the_ones_that_let_a_yes_through():
     assert len(through) == 6
     for n in through:
         body = mine[n][0]
-        assert re.search(r'\$(asker|answerer)\(R\) \* people_role\(R\) \* authorized\(R, D\)', body), n
+        assert re.search(r'\$(asker\(R\)|answerer\(D, K, R\)) \* people_role\(R\) \* authorized\(R, D\)', body), n   # the answerer's role names its question
     # ... and each restates one of security's, premise for premise, with only that check added
     pairs = {'by_their_request': 'by_request', 'vouched': 'answered', 'vouched_rules': 'answered_rules',
              'vouched_always': 'answered_always', 'vouched_rules_always': 'answered_rules_always'}
     for new, old in pairs.items():
-        added = re.sub(r' \* \$(asker|answerer)\(R\) \* people_role\(R\) \* authorized\(R, D\)( \* keeps_always\(R\))?', '', mine[new][0])
+        added = re.sub(r' \* \$(asker\(R\)|answerer\(D, K, R\)) \* people_role\(R\) \* authorized\(R, D\)( \* keeps_always\(R\))?', '', mine[new][0])
         assert (added, mine[new][1]) == sec[old], (new, old)
 
 
@@ -130,7 +130,9 @@ def test_with_the_owners_role_security_concludes_what_it_did():
     with tempfile.TemporaryDirectory() as tmp:
         for s in security_traces():
             text = s.read_text()
-            roles = 'assert answerer(owner)\n' + ('' if re.search(r'^assert asker\(', text, re.M) else 'assert asker(owner)\n')
+            roles = '' if re.search(r'^assert asker\(', text, re.M) else 'assert asker(owner)\n'
+            # the owner's role with each yes and each always, naming its question
+            text = re.sub(r'^(assert confirm_(?:given|always)\((\w+),(\w+),\w+\))$', r'\1\nassert answerer(\2,\3,owner)', text, flags=re.M)
             p = Path(tmp) / s.name
             p.write_text(roles + text)
             scripts.append(str(p))
@@ -141,7 +143,7 @@ def test_with_the_owners_role_security_concludes_what_it_did():
     for i, s in enumerate(security_traces()):
         for atoms, err in states[i * n:(i + 1) * n]:
             assert atoms is not None, (s.name, err)
-            got = ''.join(a + '\n' for a in atoms if a not in ('answerer(owner) 1', 'asker(owner) 1'))
+            got = ''.join(a + '\n' for a in atoms if a != 'asker(owner) 1' and not a.startswith('answerer('))
             permitted = [''.join(l + '\n' for l in w.splitlines() if l != 'asker(owner) 1') for w in want[i]]
             assert got in permitted, (s.name, got, permitted)
 

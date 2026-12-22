@@ -292,7 +292,7 @@ def authority():
             for r in people:
                 theirs = allowed(r, d) and not barred(r, d)
                 assert theirs != barred(r, d), (r, d)
-                told = [asked, "answerer(%s)" % r]
+                told = [asked, "answerer(%s,%s)" % (a, r)]
                 yield "a %s's yes from %s to %s, %s %s" % (r, c, w, d, k), "authority", told + ["confirm_given(%s,%s)" % (a, c)], names, \
                     {yes} if heard and theirs else waits
                 kept = yes if w == "rules" or r not in keeps else "release_always(%s)" % a
@@ -300,6 +300,11 @@ def authority():
                     {kept} if heard and theirs else waits
                 yield "a %s's no from %s to %s, %s %s" % (r, c, w, d, k), "authority", told + ["confirm_refused(%s,%s)" % (a, c)], names, \
                     {"drop(%s)" % a} if heard else waits
+            # the role told with ANOTHER question's answer is not this one's: as with no role told at all
+            od, ok = pairs[(pairs.index((d, k)) + 1) % len(pairs)]
+            yield "a yes from %s to %s, the owner's role told for %s %s, %s %s" % (c, w, od, ok, d, k), "authority", \
+                [asked, "confirm_given(%s,%s)" % (a, c), "answerer(%s,%s,owner)" % (od, ok)], names, \
+                {asked, "confirm_given(%s,%s)" % (a, c)} if heard else waits
             # no role told: a yes from where a person answers is left as it came and lets nothing through
             yield "a yes from %s to %s with no role told, %s %s" % (c, w, d, k), "authority", [asked, "confirm_given(%s,%s)" % (a, c)], names, \
                 {asked, "confirm_given(%s,%s)" % (a, c)} if heard else waits

@@ -2,6 +2,6 @@
 assert confirm_asked(pause,play,plugin)
 run 40
 assert confirm_always(pause,play,room)
-assert answerer(guest)
+assert answerer(pause,play,guest)
 run 40
 state

@@ -1,2 +1,2 @@
-answerer(guest) 1
+answerer(open,opening,guest) 1
 drop(open,opening) 1

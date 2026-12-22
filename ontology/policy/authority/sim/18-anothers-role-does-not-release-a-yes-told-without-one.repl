@@ -1,0 +1,11 @@
+% CONTROL: a yes told with no role, and in a later period the owner's role with a yes to ANOTHER held question. The role names its question, so the first is not let through by the second's reading: only the second goes, the first is still held (nothing is retracted here: the yes is kept on purpose, to show it does not depend on her host forgetting it)
+assert confirm_asked(open,opening,plugin)
+run 40
+assert confirm_given(open,opening,room)
+run 40
+assert confirm_asked(pause,play,plugin)
+run 40
+assert confirm_given(pause,play,room)
+assert answerer(pause,play,owner)
+run 40
+state

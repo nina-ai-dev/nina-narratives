@@ -2,10 +2,10 @@
 assert confirm_asked(open,opening,plugin)
 run 40
 assert confirm_given(open,opening,room)
-assert answerer(guest)
+assert answerer(open,opening,guest)
 run 40
-retract answerer(guest)
+retract answerer(open,opening,guest)
 assert confirm_given(open,opening,room)
-assert answerer(owner)
+assert answerer(open,opening,owner)
 run 40
 state

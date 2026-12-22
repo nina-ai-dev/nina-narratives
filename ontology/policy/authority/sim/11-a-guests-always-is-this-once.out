@@ -1,2 +1,2 @@
-answerer(guest) 1
+answerer(pause,play,guest) 1
 release(pause,play) 1

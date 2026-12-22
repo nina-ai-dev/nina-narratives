@@ -1,2 +1,2 @@
-answerer(owner) 1
+answerer(open,opening,owner) 1
 release_always(open,opening) 1

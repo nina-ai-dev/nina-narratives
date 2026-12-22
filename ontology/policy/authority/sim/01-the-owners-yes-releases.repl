@@ -2,6 +2,6 @@
 assert confirm_asked(open,opening,plugin)
 run 40
 assert confirm_given(open,opening,room)
-assert answerer(owner)
+assert answerer(open,opening,owner)
 run 40
 state

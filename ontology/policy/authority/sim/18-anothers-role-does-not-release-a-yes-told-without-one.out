@@ -1,0 +1,4 @@
+answerer(pause,play,owner) 1
+ask_person(open,opening,plugin) 1
+confirm_given(open,opening,room) 1
+release(pause,play) 1

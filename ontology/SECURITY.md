@@ -89,7 +89,7 @@ there the person speaking is the authority, and their images do not change for i
     include "ontology/ontology.llp" hiding (by_request answered answered_rules answered_always answered_rules_always).
     include "ontology/policy/authority/authority.llp".   include "ontology/policy/authority/facts.llp".
 
-- Her host tells the role of whoever answered with each yes and each always (`answerer(R)`), and the role of whoever
+- Her host tells the role of whoever answered with each yes and each always (`answerer(D, K, R)`: the role names the question it answers, so a yes told with no role is never let through by the role told with another question's answer), and the role of whoever
   asked with a held call (`asker(R)`), and takes them away with the answer. The roles are people's: `owner`, `member`,
   `guest`. Which seat has which role is the deployment's table; no rule names a seat.
 - A yes counts from somebody who may do the deed themselves (`authorized(R, D)`). From somebody barred from it, it is

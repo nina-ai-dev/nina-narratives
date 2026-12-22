@@ -2,6 +2,6 @@
 assert confirm_asked(disarm,guarding,plugin)
 run 40
 assert confirm_given(disarm,guarding,room)
-assert answerer(owner)
+assert answerer(disarm,guarding,owner)
 run 40
 state
