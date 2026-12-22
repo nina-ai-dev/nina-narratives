@@ -16,7 +16,7 @@ skills:
     # (quieter, louder) and the light (dimmer, brighter). The cabin domain's remedies, in her classes.
     classes: [cooling, heating, airing, music, lighting]
     port: "the car's world (interfaces/car: car_state, car_signals, car_cabin), read by the cabin domain (nina-car-plugin domains/cabin)"
-  cabin_air:
+  air:
     # How warm the cabin's air is. A reading and nothing else: an HVAC plugin's.
     classes: [cooling, heating, airing]
     port: "car_signals.air_temperature (interfaces/car/car_signals.yaml)"
@@ -27,7 +27,7 @@ skills:
 # deployment's map's, and a level is told for each. There is no `outside` in the car's world yet.
 # unknown: what the port tells when the reading is not known. today: whether anything fills the port now.
 carriers:
-  - {skill: cabin_air, quality: temperature, sphere: here, map: "car_signals.air_temperature", observed_by: "cabin (level_in: amiss)",
+  - {skill: air, quality: temperature, sphere: here, map: "car_signals.air_temperature", observed_by: "cabin (level_in: amiss)",
      reads: {pred: level_in, high: high, low: low, fair: fair, unknown: unsensed}, today: "an HVAC plugin's reading; with none installed, unsensed"}
   - {skill: cabin, quality: noise, sphere: here, map: "car_cabin.sound_level", observed_by: "cabin (level_in: amiss)",
      reads: {pred: level_in, high: high, low: low, fair: fair, unknown: unsensed}, today: "a fixture only: no measured level, and the audio service's state is no contract yet"}

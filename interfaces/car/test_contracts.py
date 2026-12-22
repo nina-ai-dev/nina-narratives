@@ -137,7 +137,7 @@ def test_the_cars_skills_and_carriers_are_her_ontologys_and_each_carrier_is_a_po
     car = str(HERE / "skills" / "provides.yaml")   # a folder of its own: every .yaml beside the contracts is one
     o = providers.ontology(table=car)
     assert providers.table_flaws(o) == []
-    assert sorted(o["skills"]) == ["cabin", "cabin_air"] and not set(o["skills"]) & set(providers.ontology()["skills"])
+    assert sorted(o["skills"]) == ["air", "cabin"] and not set(o["skills"]) & set(providers.ontology()["skills"])
     table = yaml.safe_load(open(car))
     for name, skill in table["skills"].items():
         assert not skill.get("deeds"), f"{name}: a skill in a car carries no deed"
@@ -156,8 +156,8 @@ def test_the_cars_skills_and_carriers_are_her_ontologys_and_each_carrier_is_a_po
     assert {q for q, _ in seen} == set(types("car_signals")["quality"]) | {"presence"}, "a quality of the car's world with no way in, or a way in for none"
     assert providers.main(["--interface", "--provides", car]) == 0
     # CONTROLS: a deed the ontology does not apply, a class that is not hers, a carrier of no skill
-    for spoil in (lambda t: t["skills"]["cabin_air"].update(deeds=[["pause", "cooling"]]),
-                  lambda t: t["skills"]["cabin_air"].update(classes=["teleporting"]),
+    for spoil in (lambda t: t["skills"]["air"].update(deeds=[["pause", "cooling"]]),
+                  lambda t: t["skills"]["air"].update(classes=["teleporting"]),
                   lambda t: t["carriers"].append({"skill": "home", "quality": "humidity", "sphere": "here"})):
         bad = yaml.safe_load(open(car))
         spoil(bad)
