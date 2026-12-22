@@ -432,3 +432,19 @@ def test_recording_waits_for_a_yes_and_a_mower_pauses_as_a_vacuum(tmp_path):
         assert does[verb] in lasting and does[verb] not in mild, (verb, does[verb])
     for verb in ('unrecord', 'mow_pause', 'mow_resume', 'vac_pause'):
         assert does[verb] in mild and does[verb] not in lasting, (verb, does[verb])
+
+
+def test_another_compositions_skills_reach_a_ports_own_check(tmp_path):
+    """A plugin whose adapter is its port names a skill of the car's table (providers.py --provides): the port check
+    reads that table when it is given, hers when it is not (CONTROL). Through providers.py: test_providers.py."""
+    import providers
+    import yaml
+    car = tmp_path / 'car.yaml'
+    car.write_text(yaml.safe_dump({'skills': {'car_air': {'classes': ['cooling', 'heating'], 'port': 'the car'}}}))
+    folder = os.path.join(ADAPTERS, 'tuya')
+    b = copy.deepcopy(ports.read(folder))
+    b['provides'] = {'car_air': ['cooling']}
+    assert 'car_air: not one of her skills' in '; '.join(ports.check(b, folder))                      # CONTROL: hers
+    assert ports.check(b, folder, providers.ontology(table=str(car))) == []                          # the car's
+    assert 'cooking: not one of her skills' in '; '.join(
+        ports.check(dict(b, provides={'cooking': ['cooling']}), folder, providers.ontology(table=str(car))))
