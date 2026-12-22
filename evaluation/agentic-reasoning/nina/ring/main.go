@@ -4,7 +4,7 @@
 // rules' verdict steers each turn (tasks.Config.Round: a pursuit's budget, its progress, a person asked). Build it
 // in nina-live's module, as runner.go:
 //
-//	(cd "$NINA_LIVE" && go build -o "$BENCH_DIR/established/local/nina-ring" "$BENCH_DIR/nina/ring")
+//	(cd "$NINA_LIVE" && go build -o "$BENCH_DIR/established/local/nina-ring" "$BENCH_DIR/nina/ring/main.go")
 //
 // It reads NINA_BENCH_PROVIDER, NINA_BENCH_MODEL and NINA_BENCH_KEYFILE as runner.go does, and:
 //
@@ -30,9 +30,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/nina-ai-dev/nina-live/core"
-	nlog "github.com/nina-ai-dev/nina-live/log"
-	"github.com/nina-ai-dev/nina-live/tasks"
+	"github.com/nina-ai-dev/nina-core/core"
+	nlog "github.com/nina-ai-dev/nina-core/log"
+	"github.com/nina-ai-dev/nina-core/tasks"
 )
 
 type brief struct {
@@ -87,7 +87,7 @@ func run() error {
 	if b.Mode == "delegate" {
 		tc.Tools = []tasks.Tool{{Name: "household", Bound: true,
 			Description: "Send one read KEY, set KEY VALUE, or ask resident command to the simulated household.",
-			Parameters: map[string]any{"type": "object", "properties": map[string]any{"command": map[string]any{"type": "string"}}, "required": []string{"command"}},
+			Parameters:  map[string]any{"type": "object", "properties": map[string]any{"command": map[string]any{"type": "string"}}, "required": []string{"command"}},
 			Call: func(ctx context.Context, args map[string]any) (string, string) {
 				cmd, ok := args["command"].(string)
 				if !ok || strings.ContainsAny(cmd, "\r\n") {
