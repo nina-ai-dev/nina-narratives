@@ -460,12 +460,18 @@ def _watch(o, cls, w, named):
 
 
 def read_by(plugin_dir):
-    """The (quality, sphere) pairs its adapter says it reads."""
+    """The (quality, sphere) pairs its adapter says it reads: ontology.yaml's readings, or, for a plugin whose adapter
+    is its port, its port's reads_as values and the readings it observes (ports.read)."""
     path = os.path.join(plugin_dir, "ontology.yaml")
-    if not os.path.exists(path):
+    if os.path.exists(path):
+        rs = (yaml.safe_load(open(path)) or {}).get("readings") or {}
+        return {(v["quality"], v.get("sphere")) for v in rs.values() if isinstance(v, dict) and v.get("quality")}
+    if not os.path.exists(os.path.join(plugin_dir, "port.rows")):
         return set()
-    rs = (yaml.safe_load(open(path)) or {}).get("readings") or {}
-    return {(v["quality"], v.get("sphere")) for v in rs.values() if isinstance(v, dict) and v.get("quality")}
+    import ports
+    b = ports.read(plugin_dir)
+    rs = list((b.get("values") or {}).values()) + list((b.get("observes") or {}).values())
+    return {(v["quality"], v.get("sphere")) for v in rs if isinstance(v, dict) and v.get("quality")}
 
 
 def main(argv):
