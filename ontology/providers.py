@@ -66,7 +66,7 @@ def _type(path, name):
     return set(m.group(1).split()) if m else set()
 
 
-def ontology(root=HERE):
+def ontology(root=HERE, table=None):
     """Its classes, each class's ancestors, deeds, what a deed applies to, qualities and spheres."""
     cf = os.path.join(root, "classes", "facts.llp")
     af = units.path(root, "activity", "facts.llp")
@@ -84,7 +84,7 @@ def ontology(root=HERE):
         return seen
 
     classes = _type(cf, "class")
-    table = yaml.safe_load(open(os.path.join(root, "provides.yaml"))) or {}
+    table = yaml.safe_load(open(table or os.path.join(root, "provides.yaml"))) or {}
     ups = {c: above(c) for c in classes}
     judged = {}   # a class of the united vocabulary → the class of hers it is judged as (what it serves, else above it)
     tsv = os.path.join(root, "classes", "above.tsv")
@@ -470,9 +470,21 @@ def read_by(plugin_dir):
 
 def main(argv):
     strict = "--strict" in argv
+    # --provides FILE: the skills and carriers of another composition (the car's: s-6cc9d47a), in place of hers
+    # (provides.yaml), in the same form; everything else (classes, qualities, ports) stays the one ontology's
+    table = None
+    if "--provides" in argv:
+        i = argv.index("--provides")
+        if i + 1 >= len(argv):
+            print("--provides needs a file")
+            return 2
+        table, argv = argv[i + 1], argv[:i] + argv[i + 2:]
+        if not os.path.exists(table):
+            print("no skills table at %s" % table)
+            return 2
     dirs = [a for a in argv if not a.startswith("--")]
     if "--interface" in argv:
-        o = ontology()
+        o = ontology(table=table)
         unknown = [s for s in dirs if s not in o["skills"]]
         if unknown:
             print("not a skill of hers: %s (%s)" % (", ".join(unknown), ", ".join(sorted(o["skills"]))))
@@ -483,7 +495,7 @@ def main(argv):
     if not dirs:
         print(__doc__)
         return 2
-    o, untied, read = ontology(), 0, set()
+    o, untied, read = ontology(table=table), 0, set()
     for d in dirs:
         name, kind, out = check(d, o)
         print("%-4s %-18s %s" % ("tied" if not out else "OPEN", name, kind))
