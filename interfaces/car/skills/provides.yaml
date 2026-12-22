@@ -11,12 +11,12 @@
 # for what IVX keeps and a referral for what the vehicle keeps, and nothing of hers changes anything. A skill that
 # carried a deed would need an authority to carry it out through, and the vehicle is read-only to IVX.
 skills:
-  car_cabin:
+  cabin:
     # What a remedy for somebody's comfort in a cabin is about: the air (cooler, warmer, fresher), what plays
     # (quieter, louder) and the light (dimmer, brighter). The cabin domain's remedies, in her classes.
     classes: [cooling, heating, airing, music, lighting]
     port: "the car's world (interfaces/car: car_state, car_signals, car_cabin), read by the cabin domain (nina-car-plugin domains/cabin)"
-  car_air:
+  cabin_air:
     # How warm the cabin's air is. A reading and nothing else: an HVAC plugin's.
     classes: [cooling, heating, airing]
     port: "car_signals.air_temperature (interfaces/car/car_signals.yaml)"
@@ -27,13 +27,13 @@ skills:
 # deployment's map's, and a level is told for each. There is no `outside` in the car's world yet.
 # unknown: what the port tells when the reading is not known. today: whether anything fills the port now.
 carriers:
-  - {skill: car_air, quality: temperature, sphere: here, map: "car_signals.air_temperature", observed_by: "cabin (level_in: amiss)",
+  - {skill: cabin_air, quality: temperature, sphere: here, map: "car_signals.air_temperature", observed_by: "cabin (level_in: amiss)",
      reads: {pred: level_in, high: high, low: low, fair: fair, unknown: unsensed}, today: "an HVAC plugin's reading; with none installed, unsensed"}
-  - {skill: car_cabin, quality: noise, sphere: here, map: "car_cabin.sound_level", observed_by: "cabin (level_in: amiss)",
+  - {skill: cabin, quality: noise, sphere: here, map: "car_cabin.sound_level", observed_by: "cabin (level_in: amiss)",
      reads: {pred: level_in, high: high, low: low, fair: fair, unknown: unsensed}, today: "a fixture only: no measured level, and the audio service's state is no contract yet"}
-  - {skill: car_cabin, quality: freshness, sphere: here, map: "car_signals.air_freshness", observed_by: "cabin (level_in: amiss)",
+  - {skill: cabin, quality: freshness, sphere: here, map: "car_signals.air_freshness", observed_by: "cabin (level_in: amiss)",
      reads: {pred: level_in, high: high, low: low, fair: fair, unknown: unsensed}, today: "no signal: unsensed"}
-  - {skill: car_cabin, quality: light, sphere: here, map: "car_signals.cabin_light", observed_by: "cabin (level_in: amiss)",
+  - {skill: cabin, quality: light, sphere: here, map: "car_signals.cabin_light", observed_by: "cabin (level_in: amiss)",
      reads: {pred: level_in, high: high, low: low, fair: fair, unknown: unsensed}, today: "no signal: unsensed"}
-  - {skill: car_cabin, quality: presence, sphere: here, map: "car_signals.seat_occupancy", observed_by: "cabin (present, assigned), through car_cabin.occupancy",
+  - {skill: cabin, quality: presence, sphere: here, map: "car_signals.seat_occupancy", observed_by: "cabin (present, assigned), through car_cabin.occupancy",
      reads: {pred: present, high: taken, low: empty, unknown: not_known}, today: "a fixture only: IVX names no presence source yet"}
