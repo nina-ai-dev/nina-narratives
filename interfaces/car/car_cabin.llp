@@ -1,0 +1,16 @@
+% car_cabin: who is where in the cabin, and what IVX and her own core know of its people and things, as her rules
+% read it (car_cabin.yaml). Declarations only. Presence is occupancy, never identity: a visit is a slot for one
+% unbroken stay in a seat, and who sits there is the seat table's role.
+catalog car_cabin_iface 1.
+types (position visit resource case_id remedy).
+type audience {unresolved contested agreed}.
+type placing {named unnamed}.
+namespace car_cabin_iface produce (dyn).
+pred present(position) : car_cabin_iface.            % readings, withdrawn by the provider when they are not known
+pred assigned(visit, position) : car_cabin_iface.
+pred available(resource) : car_cabin_iface.
+pred permitted_context(resource) : car_cabin_iface.
+pred affected(case_id, audience) : car_cabin_iface.  % a reading: how the people a shared thing reaches stand to it
+pred stated(visit, remedy) : car_cabin_iface.        % a reading: the person said they want this in what holds now
+pred inferred(visit, remedy) : car_cabin_iface.      % a reading: it is only guessed that they do
+pred asker_seat(placing) : car_cabin_iface.          % a reading, told with every request: exactly one of the two

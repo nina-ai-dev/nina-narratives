@@ -1,0 +1,19 @@
+# The car's world: three contracts
+
+Her semantic world in a car, as contracts in the form of `interfaces/world/` (see [the interfaces' page](../README.md), kind 2): what crosses between her rules and the outside. No Live composition includes this folder.
+
+| Contract | What it tells her rules | Its one authority |
+|---|---|---|
+| [`car_state`](car_state.yaml) | `car(parked \| started \| driving \| state_unknown)` | the platform's vehicle mode |
+| [`car_signals`](car_signals.yaml) | `level_in(quality, area, low \| fair \| high \| unsensed)`; for what the vehicle keeps, whether it is there and which way it can still move | the vehicle, through IVX's projection and no other way |
+| [`car_cabin`](car_cabin.yaml) | who is where, what is there to use and permitted, how the people a shared thing reaches stand to it, what somebody said they want, the seat a request came from | IVX and her own core |
+
+Three rules hold for all of them, and `test_contracts.py` holds the contracts to them:
+
+- **Read-only.** `commands: {}` and `receipts: {via: none}`. Nothing here denotes a deed.
+- **Every reading has its unknown.** A family has a member that means "not known" (`state_unknown`, `unsensed`, `unresolved`, `unnamed`), or the reading is withdrawn when it is not known. No rule reads that nothing was told, and nothing she may offer grows when a reading is not known.
+- **No name is a source's.** No signal path, frame, or word of whoever fills a port. The adapter that fills a port holds that correspondence, and names itself in her log.
+
+Who reads them: the cabin domain (nina-car-plugin `domains/cabin`) includes the three `.llp`. Her director's driving unit (`ontology/policy/driving`) declares the car's state itself for now, and the test holds the two declarations equal.
+
+The providers' side of each contract is its `contract:` list. A fixture provider for each, with the contract's clauses as tests, is in nina-car-plugin `world/`.

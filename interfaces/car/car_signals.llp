@@ -1,0 +1,10 @@
+% car_signals: what the vehicle measures or reports, as her rules read it (car_signals.yaml). Declarations only.
+% A level is one of an exclusive family for each quality and area; unsensed is a level of its own, and nothing is
+% called for by it. No name here is a path, a frame or a source's word: the adapter holds that correspondence.
+catalog car_signals_iface 1.
+types (area resource remedy).
+type quality {temperature noise light freshness}.
+type degree {low fair high unsensed}.
+namespace car_signals_iface produce (dyn).
+pred level_in(quality, area, degree) : car_signals_iface.   % a reading: exactly one degree for a quality and an area
+pred would_help(resource, remedy) : car_signals_iface.      % a reading, withdrawn: the remedy on this would change how it is

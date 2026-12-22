@@ -1,0 +1,54 @@
+# car_signals: what the vehicle measures or reports. Her only door to it is IVX-VEH's projection (ivx-docs IVX-VEH
+# §4, §8): grant-scoped, typed observations with quality and validity. Speed and gear are deliberately no port:
+# the car's state has its own authority (car_state).
+family: car_signals
+version: 1
+owner: world
+ports:
+  air_temperature:
+    world_port: air_temperature
+    keys: [area]
+    gives: "level_in(temperature, area, degree)"
+    family: [low, fair, high, unsensed]
+    unknown: unsensed
+    thresholds: map              # the two numbers that cut an observation, and how long it counts: the map's
+  air_freshness:
+    world_port: air_freshness
+    keys: [area]
+    gives: "level_in(freshness, area, degree)"
+    family: [low, fair, high, unsensed]
+    unknown: unsensed
+    thresholds: map
+  cabin_light:
+    world_port: cabin_light
+    keys: [area]
+    gives: "level_in(light, area, degree)"
+    family: [low, fair, high, unsensed]
+    unknown: unsensed
+    thresholds: map
+  air_headroom:
+    world_port: air_headroom
+    keys: [resource]
+    gives: "available(resource), would_help(resource, remedy)"   # for what the vehicle keeps: a fresh readback shows it is
+                                 # there and which way it can still move; available is car_cabin's pred
+    unknown: withdrawn
+  seat_occupancy:
+    world_port: seat_occupancy
+    keys: [position]
+    gives: none                  # no rule reads it: the cabin's provider derives presence and visits from it
+    family: [taken, empty, not_known]
+    unknown: not_known
+    read_by: car_cabin
+edges: []
+commands: {}                     # read-only: nothing here denotes a deed on the vehicle
+receipts: {via: none}
+freshness: {feed_down: unknown, session_change: unknown}
+consumers: [cabin]
+contract:
+  - "For every quality and area the map lists, exactly one degree with each settlement; unsensed where the map lists no signal for the area."
+  - "A degree other than unsensed only from the newest observation that is valid, inside its validity on the receiving host's clock, an observed value (never a target or a setpoint), in the unit the map expects. Anything else is unsensed."
+  - "Never from a remembered value and never across a vehicle session: a new session makes everything unknown until a fresh observation."
+  - "For what the vehicle keeps, available and would_help only while a fresh, valid readback shows the thing is there and can still move that way; otherwise withdrawn. What the vehicle keeps is never said to be there by another set."
+  - "seat_occupancy is taken or empty only from a fresh, valid observation of that position; otherwise not_known."
+  - "The provider names its provenance, live or fixture, in the configuration and in her log with every settlement; a fixture's value is never logged as the vehicle's."
+  - "No name in the contract, the map's rows or an atom is a signal path, a frame or a source's word."

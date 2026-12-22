@@ -130,3 +130,7 @@ Open: conversation-level facts (utterances, completion reports, calendar arrival
 ## Candidate builds
 
 The canonical declarations and YAML contracts live under [cognition/interfaces](../cognition/interfaces). The paths `interfaces/members` and `interfaces/world` are compatibility links. Cognition compositions resolve the units by name in `METIS_HOME` so Metis can link a candidate in an isolated copy of the workspace and its family.
+
+## The car's world (`interfaces/car/`)
+
+A car is another deployment with another world: its contracts are in [`interfaces/car/`](car/README.md), in the form of kind 2. They are read-only (no command, no receipt), every reading has its unknown, and no Live composition includes them. `interfaces/car/test_contracts.py` holds them to that.

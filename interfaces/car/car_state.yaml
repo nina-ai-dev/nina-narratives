@@ -1,0 +1,24 @@
+# car_state: whether the car stands, is ready or moves, from the platform's vehicle mode (ivx-docs IVX-EXP §9).
+# One authority: she never works it out from a speed or a gear of her own reading.
+family: car_state
+version: 1
+owner: world
+ports:
+  vehicle_mode:
+    world_port: vehicle_mode
+    keys: []
+    gives: "car(car_state)"
+    family: [parked, started, driving, state_unknown]   # exclusive: exactly one, with every settlement, from the first
+    unknown: state_unknown                              # it behaves as driving everywhere
+edges: []
+commands: {}                     # read-only: nothing here denotes a deed on the vehicle
+receipts: {via: none}
+freshness: {feed_down: state_unknown}
+consumers: [director, cabin]     # her director's driving unit, and the cabin domain
+contract:
+  - "Exactly one of the four values with every settlement that reads it."
+  - "state_unknown before the first read, when the source has not answered within the reader's own freshness time, and for any word the table does not have."
+  - "One table from a source's words to the four values (the deployment's; today nina-car-plugin carstate/). No rule and no other code reads a source's word."
+  - "A read at start and after every reconnect: a broadcast alone leaves a late joiner with an old value."
+  - "A fixture is a source of its own name, for a bench and an emulator only; its name is in the configuration and in her log with every state taken."
+  - "A change of state is told to her core, which puts held questions again in the manner the new state gives."

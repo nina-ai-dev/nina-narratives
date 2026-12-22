@@ -1,0 +1,67 @@
+# car_cabin: who is where, what is there to use, and how the people a shared thing reaches stand to it. What IVX
+# and her own core know or derive; nothing here is read from the vehicle by a second way (seat occupancy comes
+# through car_signals).
+family: car_cabin
+version: 1
+owner: world
+ports:
+  occupancy:
+    world_port: occupancy
+    keys: [position]
+    gives: "present(position)"
+    unknown: withdrawn           # told only for a fresh, valid taken (car_signals seat_occupancy)
+    from: car_signals.seat_occupancy
+  visits:
+    world_port: visits
+    keys: [position]
+    gives: "assigned(visit, position)"
+    unknown: withdrawn
+    from: car_signals.seat_occupancy
+  kept:
+    world_port: kept
+    keys: [resource]
+    gives: "available(resource), would_help(resource, remedy)"   # for what IVX keeps only; would_help is car_signals' pred
+    unknown: withdrawn
+  sound_level:
+    world_port: sound_level
+    keys: [area]
+    gives: "level_in(noise, area, degree)"   # the audio service's own state (the programme, not the road); car_signals' pred
+    family: [low, fair, high, unsensed]
+    unknown: unsensed            # unsensed until that state is a contract she can read: no measured level, ever
+  permission:
+    world_port: permission
+    keys: [resource]
+    gives: "permitted_context(resource)"     # the capability catalog's entry for it, usable now; she reads nothing behind it
+    unknown: withdrawn
+  audience:
+    world_port: audience
+    keys: [case]
+    gives: "affected(case_id, audience)"
+    family: [unresolved, contested, agreed]
+    unknown: unresolved
+  preferences:
+    world_port: preferences
+    keys: [visit]
+    gives: "stated(visit, remedy), inferred(visit, remedy)"
+    unknown: withdrawn
+  turn_seat:
+    world_port: turn_seat
+    keys: []
+    gives: "asker_seat(placing)"
+    family: [named, unnamed]
+    unknown: unnamed             # she asks whose place is meant
+edges: []
+commands: {}                     # read-only: nothing here denotes a deed
+receipts: {via: none}
+freshness: {feed_down: unknown, session_change: unknown}
+consumers: [cabin]
+contract:
+  - "present only for a fresh, valid taken. Not known is not told, as empty is not."
+  - "A visit is one unbroken stretch of taken in one position. When the position reads empty or not known the visit ends: its slot is freed, and what was stated or inferred in it is dropped. How long a seat may blink is the observation's validity, in the map."
+  - "affected is contested when anybody the thing reaches objects; agreed only when every position it reaches other than the asker's is known, and each is empty or taken by somebody who agreed; otherwise unresolved. A seat that is not known never makes an audience agreed."
+  - "available only while the thing's keeper lists it now; withdrawn when the keeper is lost or restarts."
+  - "permitted_context only from the capability catalog's entry for the thing, usable now; withdrawn with it. Until the catalog exists it is not told, and a fixture says it by name."
+  - "level_in(noise, ...) is unsensed until the audio service's own state is a contract she can read."
+  - "asker_seat with every request, exactly one of the two. A naming answer counts only from the console's seat."
+  - "On a change of vehicle or profile every reading here is withdrawn and every visit ended."
+  - "The provider names its provenance, live or fixture, in the configuration and in her log with every settlement."
