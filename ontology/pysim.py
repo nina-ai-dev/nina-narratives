@@ -26,6 +26,10 @@ SEEDS = (1, 2, 3)
 def metis():
     if os.environ.get("METIS"):
         return os.environ["METIS"]
+    # beside the Python that runs this (CI's venv, the pinned one): its metis-agent's shell
+    p = os.path.join(os.path.dirname(sys.executable), "metis")
+    if os.path.exists(p):
+        return p
     for up in ("..", "../..", "../../.."):
         p = os.path.join(HERE, up, "perotheia-packages", "metis-agent", "py", ".venv", "bin", "metis")
         if os.path.exists(p):
