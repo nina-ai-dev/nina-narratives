@@ -328,3 +328,22 @@ def test_another_compositions_skills_table_replaces_hers(capsys):
         assert providers.main(["--interface", "--provides", car, "home"]) == 2       # not one of the car's skills
         assert providers.main(["--interface", "--provides", os.path.join(d, "none.yaml")]) == 2
         assert providers.main(["--interface", "--provides"]) == 2
+
+
+def test_a_ports_own_check_reads_the_table_given():
+    """--provides reaches a plugin whose adapter is its port: its port's skills (here home, from the tuya fixture's port)
+    are judged against the table given. CONTROL: against hers they are tied; against a car table without home, the port
+    check says home is not one of its skills."""
+    import shutil
+    tuya = os.path.join(os.path.dirname(os.path.abspath(__file__)), "testdata", "adapters", "tuya")
+    man = {"name": "tuya", "kind": "endpoints", "module": {"wasm": "x.wasm", "tools": [
+        {"name": n} for n in ("tuya_control", "lamp_dim", "tuya_devices", "docs_read")]}}
+    with tempfile.TemporaryDirectory() as d:
+        yaml.safe_dump(man, open(os.path.join(d, "plugin.yaml"), "w"))
+        shutil.copy(os.path.join(tuya, "port.rows"), d)
+        car = os.path.join(d, "car.yaml")
+        yaml.safe_dump({"skills": {"car_air": {"classes": ["cooling"], "port": "the car's"}}}, open(car, "w"))
+        hers = providers.check(d, providers.ontology())[2]
+        theirs = [why for what, why in providers.check(d, providers.ontology(table=car))[2] if what == "port"]
+    assert hers == []
+    assert any(w.startswith("home: not one of her skills") and "car_air" in w for w in theirs), theirs

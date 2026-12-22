@@ -5,6 +5,8 @@
                                           (and then activity/facts.llp's kept block, from all of them)
   ontology/ports.py --check [FOLDER...]   exit 1 when a port.rows is not its port.llp's, or a port does not fit its domain
                                           (every domain: or the kept block is not what the ports' rows say)
+  ... --provides FILE                     another composition's skills and carriers in place of her provides.yaml (the
+                                          car's: interfaces/car/skills/provides.yaml), as providers.py --provides
 
 With no folder, her own port too: port/her.llp -> port/her.rows, what her host reads of her words (a span's minutes,
 what a deed shows within, her nameless members), never from her sources (s-30d5fdc4 X2). It is no plugin's: written
@@ -187,7 +189,7 @@ def skills(devices=ROOT / 'devices'):
             for dom, b in of(devices).items()}
 
 
-def check(b, folder):
+def check(b, folder, onto=None):
     """What is wrong with a port that the compiler cannot see: its card's verbs and its rules' ports are other files,
     and which of several verbs her own proposal means is a question about all of them together."""
     why, verbs, offers = [], verbs_of(folder), b['offers']
@@ -213,12 +215,13 @@ def check(b, folder):
                 for p in b['observes'] if p not in reads]
         why += ["%s: a device's own state is no measure of a quality" % p
                 for p in b['observes'] if p in ('on', 'unit_on', 'light_on', 'tv_on', 'reachable')]
-    return why + adapter(b, folder)
+    return why + adapter(b, folder, onto)
 
 
-def adapter(b, folder):
+def adapter(b, folder, onto=None):
     """What an adapter's rows say that the compiler cannot check: a tool's argument that tells verbs apart, a tool her
-    host calls, a sensor's one way of telling her world, and her skills it provides (provides.yaml)."""
+    host calls, a sensor's one way of telling her world, and her skills it provides (provides.yaml, or onto: the ontology
+    providers.py read with another composition's table, --provides)."""
     why, offers, own = [], b['offers'], b.get('own') or {}
     tools = {}
     for v, o in offers.items():
@@ -249,7 +252,7 @@ def adapter(b, folder):
     if fed or b.get('provides'):
         sys.path.insert(0, str(HERE))
         import providers
-        o = providers.ontology(str(HERE))
+        o = onto or providers.ontology(str(HERE), table=TABLE)
         why += ['%s: %s %s has no way into her world yet (provides.yaml carriers)' % (s, r['quality'], r['sphere'])
                 for s, r in sorted(fed.items()) if (r['quality'], r['sphere']) not in o['carriers']]
         for skill, ks in sorted(b['provides'].items()):
@@ -347,7 +350,16 @@ def everywhere():
                   and p.parent != HERE / 'port')
 
 
+TABLE = None   # --provides FILE: another composition's skills and carriers (providers.py's option), for every port here
+
+
 def main(args):
+    global TABLE
+    if '--provides' in args:
+        i = args.index('--provides')
+        if i + 1 >= len(args) or not Path(args[i + 1]).is_file():
+            sys.exit('--provides needs a skills table that exists')
+        TABLE, args = args[i + 1], args[:i] + args[i + 2:]
     if not args or args[0] not in ('--write', '--check'):
         sys.exit(__doc__)
     folders, bad = [Path(a) for a in args[1:]] or everywhere(), 0

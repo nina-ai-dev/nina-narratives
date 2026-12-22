@@ -250,7 +250,7 @@ def from_port(plugin_dir, tools, skills, o):
     here, that each of its module's own tools is named in the port once (a verb, or a verb's command), none named that
     is not one, and each skill its plugin.yaml provides has its classes, each that skill's."""
     import ports
-    out = [("port", w) for w in ports.check(ports.read(plugin_dir), plugin_dir)]
+    out = [("port", w) for w in ports.check(ports.read(plugin_dir), plugin_dir, o)]
     b = ports.read(plugin_dir)
     named = {(v.get("cmd") or k) for part in ("own", "offers") for k, v in (b.get(part) or {}).items()}
     for t in tools:
