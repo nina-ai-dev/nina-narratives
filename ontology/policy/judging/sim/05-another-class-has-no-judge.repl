@@ -1,0 +1,5 @@
+% Cooling has no judge, and the deed is of heating: one class's reading says nothing of another's.
+assert judge_absent(cooling)
+assert deed_due(heating)
+run 10
+state

@@ -1,0 +1,6 @@
+catalog onto_judging_facts 1.
+% The cabin's: what warms, cools and airs a place in the car reaches whoever sits there, so whose place it is and who
+% sits there decides before her director is asked.
+needs_judge(heating).
+needs_judge(cooling).
+needs_judge(climate).

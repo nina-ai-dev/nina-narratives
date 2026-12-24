@@ -1,0 +1,5 @@
+% Function is above heating: a deed of it is not shut by what is said of a class under it.
+assert judge_absent(function)
+assert deed_due(function)
+run 10
+state

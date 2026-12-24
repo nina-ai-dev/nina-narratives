@@ -1,0 +1,8 @@
+% ontology/policy/judging/sim/world: the unit with her tree of classes, and nothing else.
+catalog judging_world 1.
+layers (dyn).
+stages (act).
+include "../../../classes/classes.llp".
+include "../../../classes/facts.llp".
+include "../judging.llp".
+include "../facts.llp".
