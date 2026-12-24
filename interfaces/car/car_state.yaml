@@ -20,5 +20,6 @@ contract:
   - "state_unknown before the first read, when the source has not answered within the reader's own freshness time, and for any word the table does not have."
   - "One table from a source's words to the four values (the deployment's; today nina-car-plugin carstate/). No rule and no other code reads a source's word."
   - "A read at start and after every reconnect: a broadcast alone leaves a late joiner with an old value."
-  - "A fixture is a source of its own name, for a bench and an emulator only; its name is in the configuration and in her log with every state taken."
+  - "The source's name in her log, with every state taken, is the name of whom her host asks. What stands behind that source is the deployment's to record: a stand-in of an emulator or a bench says so in the system's journal under its own unit's name, and a product image has no such unit. A fixture her host reads itself is a source of its own name, for a bench and an emulator only."
   - "A change of state is told to her core, which puts held questions again in the manner the new state gives."
+  - "A word's age is counted from the reader's own last good read, on the reader's own clock. A source's stamp of when its state last changed is not an age."
