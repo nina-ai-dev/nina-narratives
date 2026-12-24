@@ -1,5 +1,0 @@
-% Nothing that judges heating is loaded: a deed of it is not done.
-assert judge_absent(heating)
-assert deed_due(heating)
-run 10
-state

@@ -1,7 +1,0 @@
-% The same for cooling and for climate: each is named, and each is shut by itself.
-assert judge_absent(cooling)
-assert judge_absent(climate)
-assert deed_due(cooling)
-assert deed_due(climate)
-run 10
-state

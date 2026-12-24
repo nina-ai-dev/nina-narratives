@@ -160,11 +160,3 @@ that one yes. Her voice has no "yes" tool any more.
 ### In a car: how a question is put
 
 `ontology/policy/driving` is the second unit only her composition in a car takes. The car's state is the host's reading, exactly one of `parked`, `started`, `driving`, `state_unknown`. When a held question is open her host asks how to put it now (`question_due`): while the car stands it may be shown to read and to touch (`ask_shown`); while it is driven, or its state is not known, it is said and nothing is shown (`ask_spoken`). Unknown is never parked, and with nothing told of the car nothing is concluded: her host shows a card only on `ask_shown`. Who may answer does not depend on the car's state.
-
-`ontology/policy/judging` is the third. In a car the deeds of some classes are judged before her director, by a
-package of the composition's own that knows whose place a thing serves and who sits there. Which classes those are is
-said by the composition (`needs_judge`, and every class under one that is named), never by the judge: a judge that is
-not loaded, was refused, or whose files cannot be read cannot say what it would have judged. Her host reads the
-classes from her image (the ground instances of `unjudged`) and carries no deed of one while nothing judges it; told
-`deed_due(K)` with `judge_absent(K)`, the rule concludes `not_judged(K)` in her own sentence. With a judge there her
-host asks the judge, and this unit is told nothing.

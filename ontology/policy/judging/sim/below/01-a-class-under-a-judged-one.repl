@@ -1,5 +1,0 @@
-% A class two steps under heating: it is judged as heating is.
-assert judge_absent(rear_seat_heating)
-assert deed_due(rear_seat_heating)
-run 10
-state

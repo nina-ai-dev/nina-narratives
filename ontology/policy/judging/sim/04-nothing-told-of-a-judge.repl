@@ -1,4 +1,0 @@
-% Nothing is told of a judge: nothing is concluded. No rule reads that nothing was told.
-assert deed_due(heating)
-run 10
-state

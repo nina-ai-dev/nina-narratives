@@ -1,4 +1,0 @@
-judge_absent(climate) 1
-judge_absent(cooling) 1
-not_judged(climate) 1
-not_judged(cooling) 1

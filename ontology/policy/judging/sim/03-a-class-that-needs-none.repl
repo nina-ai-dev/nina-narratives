@@ -1,5 +1,0 @@
-% Lighting needs no judge here: nothing is concluded of a deed of it, whatever is told of a judge.
-assert judge_absent(lighting)
-assert deed_due(lighting)
-run 10
-state
