@@ -74,7 +74,7 @@ places:
 # The owner's words that let a thing be set which waited for him, each with how it reached this file and its date.
 # An entity names the one it stands on (`ruled:`); car_field.py refuses a door or a lock that is set without one.
 ruled:
-  flaps: "the owner, relayed by ivx-controller on s-239a6e49, 2026-12-25: 'The seven switchable charging signals - can show in cabin pluggin. like charging dor opening.' IVX-CONTROLLER'S READING of it, said back to him, not his words: the charge port's door and the fuel flap may be opened from the Cabin plugin as a door is, so only while the car is parked; charging's limit, times, start and the cable's lock are shown and not set. If he corrects it, the two rows that open go back to `set: never`."
+  flaps: "the owner, relayed by ivx-controller on s-239a6e49, 2026-12-25: 'The seven switchable charging signals - can show in cabin pluggin. like charging dor opening.' IVX-CONTROLLER'S READING of it, said back to him, not his words: the charge port's door and the fuel flap may be opened from the Cabin plugin as a door is, so only while the car is parked. If he corrects it, the two rows that open go back to `set: never`. (Charging's limit, times, start and cable lock are not part of the reading: 'charging settings in Cabin - only shown' is his word.)"
   doors: "the owner, typed by hvac on s-51b22004 and relayed by ivx-controller on s-239a6e49, 2026-12-25: 'doors, locks, trunk and hood be operated crom cabin pluggin'"
   seat: "the owner, typed by hvac on s-51b22004, 2026-12-25: 'nothing in precondition for seats adjustment'; and after it: 'We don't need all controls on the seats. only move back and forward, map it to rotary controller. The rest user will use physical controls'; 'you still read all signals and show changes in cards'"
 
@@ -321,8 +321,8 @@ entities:
 
   # Charging: whether it goes on, how long it takes, and its limit, its times, its start and its cable's lock. All
   # of it is SHOWN, on the Cabin plugin's face (the owner, 2026-12-25: 'The seven switchable charging signals - can
-  # show in cabin pluggin. like charging dor opening.'). The five that the car lets be set are `set: never` until he
-  # says that they may be set from here (ivx-controller's reading of that sentence, said back to him). The port's
+  # show in cabin pluggin. like charging dor opening.'). The five that the car lets be set are `set: never` by his
+  # word after it, relayed by ivx-controller the same day: 'charging settings in Cabin - only shown.' The port's
   # door is `charge_port`; on which corner the port sits is the vehicle's layout and is left out.
   charging:
     path: "Vehicle.Powertrain.TractionBattery.Charging.{leaf}"

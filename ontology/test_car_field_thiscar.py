@@ -74,6 +74,7 @@ def test_this_car_is_read_and_only_the_two_flaps_open():
         assert flap["properties"]["stands"]["deeds"] == ["open"] and str(flap["properties"]["stands"]["set"]) in ("True", "yes")
     word = FIELD["ruled"]["flaps"]
     assert "can show in cabin pluggin" in word and "IVX-CONTROLLER'S READING" in word and "not his words" in word
+    assert "'charging settings in Cabin - only shown' is his word" in word          # the five: his word, no reading
     row = [r for r in car_field.load(car_field.CONDITIONS)["rows"] if r["class"] == "closure"]
     assert [(r["deed"], r["car"], r["gives"]) for r in row] == [("open", ["started", "driving", "state_unknown"], "refused")]
     assert row[0]["ruled"].startswith("ivx-controller's reading") and "If he corrects it, this row goes." in row[0]["ruled"]
