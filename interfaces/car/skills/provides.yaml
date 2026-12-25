@@ -7,15 +7,27 @@
 # The classes, the deeds, the qualities and the spheres stay the one ontology's. What differs is the composition:
 # a car has no home skill, and its readings come in through the car's world (interfaces/car), not a home's map.
 #
-# A skill here carries no deed. In a car she offers and passes on: what she concludes about a thing is a proposal
-# for what IVX keeps and a referral for what the vehicle keeps, and nothing of hers changes anything. A skill that
-# carried a deed would need an authority to carry it out through, and the vehicle is read-only to IVX.
+# What goes out. Until 2026-12-25 this file said "a skill here carries no deed": in a car she offered and passed
+# on, and the vehicle was read-only to IVX. That is over: a car's plugin that owns a branch of the vehicle's signals
+# sets them itself (the owner, 2026-12-25; ivx-docs IVX-VEH-002 section 2), and what it sets is a deed of hers on a
+# class of hers, said in that plugin's port (ontology/port: its own kinds of thing under her classes, its verbs as
+# deeds over them) and judged like any deed. So a skill below names the classes a car plugin may bring things of;
+# the deeds that go out are those her tables apply to these classes, and a skill names none of its own (`deeds:`
+# stays empty: nothing in a car is carried by her host itself, as her agenda is). Where each class is in the
+# vehicle's signals is ontology/fields/car.yaml, held to the signal set by a test; no name here is a signal's.
+# Every deed on a thing of the car is a person's (the port's `persons`): what she does unasked is offer.
 skills:
   cabin:
     # What a remedy for somebody's comfort in a cabin is about: the air (cooler, warmer, fresher), what plays
     # (quieter, louder) and the light (dimmer, brighter). The cabin domain's remedies, in her classes.
     classes: [cooling, heating, airing, music, lighting]
     port: "the car's world (interfaces/car: car_state, car_signals, car_cabin), read by the cabin domain (nina-car-plugin domains/cabin)"
+  climate:
+    # The cabin's air as it can be set: a station's temperature, fan and where its air goes (climate), the
+    # compressor (cooling), the air sent round again (recirculating), the defrosters (demisting), and the modes
+    # that keep these by themselves (regulating). The climate plugin's.
+    classes: [climate, cooling, recirculating, demisting, regulating]
+    port: "the climate plugin's port (ivx-hmi plugins/hvac/nina/rules/port.llp, and the plugin that follows it)"
   air:
     # How warm the cabin's air is. A reading and nothing else: an HVAC plugin's.
     classes: [cooling, heating, airing]

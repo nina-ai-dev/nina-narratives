@@ -8,7 +8,7 @@ E values level right_level lacks past
 E spheres sphere own_sphere
 E showing class shows_within nameless sub_class device_kept
 T class - closed thing agent person group service_agent place device opening window closure door lock supply food cleaner tool record plan appointment entry automation_definition statement occurrence activity guarding alarming watching function phenomenon procedure mowing cooking washing cleaning gathering meeting meal rest sleep play music viewing bathing task airing heating cooling dehumidifying humidifying water_heating lighting shading timer scene mood climate weather rain sunshine frost heatwave storm hazard smoke leak gas_hazard overheating arrival lingering coming_back work journey leg stop departure disruption ticket order parcel delivery recipe calendar document document_collection feed physical_object information unnamed_a unnamed_b unnamed_c
-T ported class closed standing_open
+T ported class closed standing_open recirculating demisting regulating seat_tempering adjusting massaging exterior_lighting wiping tyre
 T level - closed low fair high
 T sphere - closed here beside outside
 T guard - closed alerts ideas
@@ -110,6 +110,7 @@ h washing noise moment
 h water_heating consumption moment
 H sub_class
 h activity occurrence
+h adjusting function
 h agent thing
 h airing function
 h alarming activity
@@ -127,6 +128,7 @@ h cooking procedure
 h cooling function
 h dehumidifying function
 h delivery phenomenon
+h demisting function
 h departure phenomenon
 h device physical_object
 h disruption phenomenon
@@ -134,6 +136,7 @@ h document record
 h document_collection record
 h door closure
 h entry record
+h exterior_lighting function
 h feed record
 h food supply
 h frost weather
@@ -153,6 +156,7 @@ h leg journey
 h lighting function
 h lingering activity
 h lock closure
+h massaging function
 h meal gathering
 h meeting gathering
 h mood function
@@ -172,9 +176,12 @@ h play activity
 h procedure activity
 h rain weather
 h recipe record
+h recirculating function
 h record information
+h regulating function
 h rest activity
 h scene function
+h seat_tempering function
 h service_agent agent
 h shading function
 h sleep rest
@@ -189,6 +196,7 @@ h task activity
 h ticket record
 h timer function
 h tool physical_object
+h tyre physical_object
 h unnamed_a occurrence
 h unnamed_b occurrence
 h unnamed_c occurrence
@@ -198,4 +206,5 @@ h watching activity
 h water_heating function
 h weather phenomenon
 h window opening
+h wiping function
 h work activity

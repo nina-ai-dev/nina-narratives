@@ -1,13 +1,14 @@
 % ontology/cuts/nina: the instance an image compiles: the classes of the cut. DERIVED by tools/cut.py from
 % the list `cut`: do not edit.
 catalog o3_cut_nina_terms 1.
-type class { activity agent airing alarming appointment arrival automation_definition bathing calendar cleaner
-  cleaning climate closure coming_back cooking cooling dehumidifying delivery departure device disruption document
-  document_collection door entry feed food frost function gas_hazard gathering group guarding hazard heating heatwave
-  humidifying information journey leak leg lighting lingering lock meal meeting mood mowing music occurrence opening
-  order overheating parcel person phenomenon physical_object place plan play procedure rain recipe record rest scene
-  service_agent shading sleep smoke standing_open statement stop storm sunshine supply task thing ticket timer tool
-  unnamed_a unnamed_b unnamed_c viewing washing watching water_heating weather window work}.
+type class { activity adjusting agent airing alarming appointment arrival automation_definition bathing calendar
+  cleaner cleaning climate closure coming_back cooking cooling dehumidifying delivery demisting departure device
+  disruption document document_collection door entry exterior_lighting feed food frost function gas_hazard gathering
+  group guarding hazard heating heatwave humidifying information journey leak leg lighting lingering lock massaging
+  meal meeting mood mowing music occurrence opening order overheating parcel person phenomenon physical_object place
+  plan play procedure rain recipe recirculating record regulating rest scene seat_tempering service_agent shading
+  sleep smoke standing_open statement stop storm sunshine supply task thing ticket timer tool tyre unnamed_a unnamed_b
+  unnamed_c viewing washing watching water_heating weather window wiping work}.
 type property {}.
 type value {}.
 type datatype {}.

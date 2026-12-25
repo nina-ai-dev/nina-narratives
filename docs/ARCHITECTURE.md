@@ -71,7 +71,7 @@ narrower one's members; a fix to her core moves all three, and only a fix to her
 
 | image | members | certified in | shipped by |
 |---|---|---|---|
-| her core (`persona`) | timers, music, habits, temperament, escalate (5) | `workspaces/persona` (b25ce040072a) | nina-core itself |
+| her core (`persona`) | timers, music, habits, temperament, escalate (5) | `workspaces/persona` (fd32a0ec504f) | nina-core itself |
 | her personality (`personality`) | her core and Book II's seven (12) | `workspaces/personality` | the `personality` plugin (nina-personality-plugin), shipped inside nina-core and upgraded from the marketplace |
 | the household's | her personality and the household's eight (20); named `office` until a planned recertification renames it | the household plugin's `image/` (its own `certify.sh`) | the `household` plugin (nina-household-plugin) |
 

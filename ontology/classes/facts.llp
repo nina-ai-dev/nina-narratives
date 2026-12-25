@@ -11,7 +11,8 @@ type class { thing agent person group service_agent place device opening window 
   document_collection feed physical_object information unnamed_a unnamed_b unnamed_c}.
 % classes only a plugin's port brings: an image whose composition says given: {ported: [ports]} keeps
 % those a port reaches, and drops the rest with every row naming them (metis-lang spec 21 §11)
-type ported < class { standing_open}.
+type ported < class { standing_open recirculating demisting regulating seat_tempering adjusting massaging
+  exterior_lighting wiping tyre}.
 sub_class(agent, thing). disjoint(agent, information). disjoint(agent, occurrence). disjoint(agent, physical_object).
   disjoint(agent, place).
 sub_class(person, agent). disjoint(person, service_agent).
@@ -112,5 +113,14 @@ sub_class(physical_object, thing). disjoint(physical_object, place).
 sub_class(information, thing). disjoint(information, occurrence). disjoint(information, physical_object).
   disjoint(information, place).
 sub_class(standing_open, phenomenon). disjoint(standing_open, weather).
+sub_class(recirculating, function).
+sub_class(demisting, function).
+sub_class(regulating, function).
+sub_class(seat_tempering, function).
+sub_class(adjusting, function).
+sub_class(massaging, function).
+sub_class(exterior_lighting, function).
+sub_class(wiping, function).
+sub_class(tyre, physical_object).
 % free names: a closed type cannot take a new name, but it holds a few free ones
 sub_class(unnamed_a, occurrence). sub_class(unnamed_b, occurrence). sub_class(unnamed_c, occurrence).

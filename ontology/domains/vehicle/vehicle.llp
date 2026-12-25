@@ -1,0 +1,6 @@
+% ontology/domains/vehicle: what goes on in a car's cabin that a home has no word for.
+% Its terms and what is stated of them are in facts.llp; the rules that read them are the logic member's, over
+% the four abstract types an instance completes (sim/world.llp: this module alone).
+% needs: logic actions core
+catalog o3_vehicle 1.
+types (class property value datatype).

@@ -103,6 +103,15 @@ class(physical_object). sub_class(physical_object, thing). disjoint(physical_obj
 class(information). sub_class(information, thing). disjoint(information, occurrence).
   disjoint(information, physical_object). disjoint(information, place).
 class(standing_open). sub_class(standing_open, phenomenon). disjoint(standing_open, weather).
+class(recirculating). sub_class(recirculating, function).
+class(demisting). sub_class(demisting, function).
+class(regulating). sub_class(regulating, function).
+class(seat_tempering). sub_class(seat_tempering, function).
+class(adjusting). sub_class(adjusting, function).
+class(massaging). sub_class(massaging, function).
+class(exterior_lighting). sub_class(exterior_lighting, function).
+class(wiping). sub_class(wiping, function).
+class(tyre). sub_class(tyre, physical_object).
 class(unnamed_a). sub_class(unnamed_a, occurrence).
 class(unnamed_b). sub_class(unnamed_b, occurrence).
 class(unnamed_c). sub_class(unnamed_c, occurrence).

@@ -1,0 +1,110 @@
+# The car: its things, said once, with where each is in the vehicle's signals (COVESA VSS 6.0, the table
+# fields/vss.tsv beside this file). What a thing is to her is a class of hers; where it is, a place of the car; what
+# can be read of it and done to it, its properties. Her rules read classes and places and never a signal path: the
+# path of each property is here and nowhere else, and ontology/test_car_field.py holds every row to vss.tsv (the
+# path exists; its kind, datatype, unit, bounds and allowed words are the catalogue's; what a row lets be set is an
+# actuator there; a branch this file claims is covered signal by signal, or says what it leaves out and why).
+#
+# The design: the owner, 2026-12-25 (the vehicle management catalogue, ivx-docs IVX-VEH-002, section 4.1): the
+# meaning of the car's plugins is one ontology, grounded in the real signal set, not a vocabulary for each plugin.
+# This file grows a branch at a time; `branches` says which are covered so far.
+#
+# A property's `bounds`: a pair, as the catalogue gives it; `vehicle` where the catalogue gives none and the
+#   vehicle must say (a temperature that can be set: the catalogue has a float and no more); `none` for a word or
+#   a switch.
+# A property's `set`: `yes`; `never` (ours to read only, whatever the catalogue calls it); `ask`, with the question
+#   it waits for. A sensor is never `yes`.
+# A property's `deeds`: her deeds that move it (behavior/activity): each must apply to the entity's class.
+field: car
+signals: vss.tsv
+classes: [climate, cooling, recirculating, demisting, regulating]
+branches: [Vehicle.Cabin.HVAC]
+
+# One vocabulary of places for every branch. Left and right are the car's sides; "the driver's side" is a way of
+# saying one of them, turned once by whoever fills her world, with the catalogue's own rule (the comment of
+# Vehicle.Cabin.DriverPosition: with LEFT or MIDDLE the driver's side is the left). A seat's place is a row and
+# where in it: row2_left. A branch spells places its own way; `spelled` says how.
+places:
+  whole: [cabin, outside]
+  ends: [front, rear]
+  sides: [left, right]
+  rows: [row1, row2, row3, row4]
+  in_a_row: [left, middle, right]
+  driver_side:
+    signal: Vehicle.Cabin.DriverPosition
+    is: {LEFT: left, MIDDLE: left, RIGHT: right}
+  spelled:
+    Row1: row1
+    Row2: row2
+    Row3: row3
+    Row4: row4
+    Driver: driver_side
+    Passenger: passenger_side
+    Front: front
+    Rear: rear
+
+entities:
+  # A place in the cabin with air of its own: how warm, how strong the fan, where the air goes. There is a station
+  # for the driver's and the passenger's side of four rows and none for a middle seat; which of them a vehicle has,
+  # the catalogue does not say.
+  station:
+    class: climate
+    kind: hvac_zone
+    path: "Vehicle.Cabin.HVAC.Station.{row}.{side}.{leaf}"
+    at: {row: [Row1, Row2, Row3, Row4], side: [Driver, Passenger]}
+    properties:
+      temperature: {leaf: Temperature, type: actuator, datatype: float, unit: Celsius, bounds: vehicle, set: yes, deeds: [set, raise, lower]}
+      fan: {leaf: FanSpeed, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: yes, deeds: [set, raise, lower]}
+      air_to: {leaf: AirDistribution, type: actuator, datatype: string, words: [UP, MIDDLE, DOWN], bounds: none, set: yes, deeds: [set]}
+
+  # The cabin's air cooled by the compressor. One for the cabin.
+  air_conditioning:
+    class: cooling
+    kind: hvac_cooling
+    path: "Vehicle.Cabin.HVAC.{leaf}"
+    at: cabin
+    properties:
+      going: {leaf: IsAirConditioningActive, type: actuator, datatype: boolean, bounds: none, set: yes, deeds: [begin, end]}
+
+  # The cabin's air sent round again, nothing drawn in from outside.
+  recirculation:
+    class: recirculating
+    kind: hvac_recirculation
+    path: "Vehicle.Cabin.HVAC.{leaf}"
+    at: cabin
+    properties:
+      going: {leaf: IsRecirculationActive, type: actuator, datatype: boolean, bounds: none, set: yes, deeds: [begin, end]}
+
+  # A pane kept clear: the front and the rear defroster.
+  defroster:
+    class: demisting
+    kind: hvac_defroster
+    path: "Vehicle.Cabin.HVAC.{leaf}"
+    at: {end: [Front, Rear]}
+    properties:
+      going: {leaf: "Is{end}DefrosterActive", type: actuator, datatype: boolean, bounds: none, set: yes, deeds: [begin, end]}
+
+  # How warm the air inside is, measured. A reading and no thing to act on (so no class and no kind): the quality
+  # temperature, here.
+  cabin_air:
+    reads: {quality: temperature, sphere: here}
+    path: "Vehicle.Cabin.HVAC.{leaf}"
+    at: cabin
+    properties:
+      measured: {leaf: AmbientAirTemperature, type: sensor, datatype: float, unit: Celsius, bounds: vehicle, set: never}
+
+# What Android Automotive has as modes and the catalogue has no signal for (IVX-VEH-002 section 6.1). Each is a
+# regulating: it begins, it ends, a hand on what it keeps ends it. `keeps` names the properties it moves while it
+# goes on (a mode names what it moves before it begins). Where a vehicle has the mode itself, its signal is an
+# extension beyond the catalogue and is said by that vehicle's description, not here.
+modes:
+  automatic:               {class: regulating, keeps: [station.fan, station.air_to]}
+  synchronised:            {class: regulating, keeps: [station.temperature]}
+  maximum_cooling:         {class: regulating, keeps: [station.temperature, station.fan, air_conditioning.going, recirculation.going]}
+  maximum_defrost:         {class: regulating, keeps: [defroster.going, station.fan, station.air_to, air_conditioning.going]}
+  automatic_recirculation: {class: regulating, keeps: [recirculation.going]}
+
+# Signals of a covered branch that no entity takes, each with its reason.
+left_out:
+  Vehicle.Cabin.HVAC.IsAutoPowerOptimize: "the vehicle's own saving of power for the climate: no comfort setting, and the unit's power policy is not written (IVX-VEH-002 section 6.2)"
+  Vehicle.Cabin.HVAC.PowerOptimizeLevel: "as IsAutoPowerOptimize"

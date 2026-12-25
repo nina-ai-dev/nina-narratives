@@ -37,6 +37,8 @@ include "domains/home/home.llp".
 include "domains/home/facts.llp".
 include "domains/travel/travel.llp".
 include "domains/travel/facts.llp".
+include "domains/vehicle/vehicle.llp".
+include "domains/vehicle/facts.llp".
 include "policy/privacy/privacy.llp".
 include "policy/privacy/facts.llp".
 include "policy/rights/rights.llp".

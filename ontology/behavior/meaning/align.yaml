@@ -16,6 +16,15 @@ class:
   window: {iri: "http://www.wikidata.org/entity/Q35473", match: close}
   closure: {nina_only: "What keeps a thing or a person out or in and is opened to let it through: a door, a lock, a valve. Its access semantics (opening is lasting, shutting mild) are hers; no standard class groups a door with a valve."}
   standing_open: {nina_only: "A door, a gate or a lock left open, as its contact sensor says: an occurrence where it is, not harm. No standard class names the state of being left open; HA says it as a binary sensor's on (door, garage_door, lock)."}
+  recirculating: {nina_only: "A car's air sent round the cabin again, nothing drawn in from outside. Not airing: it brings nothing fresh in. The signal set that grounds it (COVESA VSS, Vehicle.Cabin.HVAC) has signals and no class IRIs."}
+  demisting: {nina_only: "A pane or a mirror kept clear of mist and ice (a car's defrosters, a heated windscreen or mirror). Not heating: it warms nobody's air. COVESA VSS has signals for it and no class IRIs."}
+  regulating: {nina_only: "A mode that keeps other functions at something by itself (a car's automatic climate, zones kept together, a maximum for a while): it begins, ends, and a hand on what it keeps ends it. No standard class names a mode over functions."}
+  seat_tempering: {nina_only: "A seat brought to a temperature, warmer or cooler, for the one who sits in it. Not heating or cooling: the air here does not change by it. COVESA VSS (Vehicle.Cabin.Seat, HeatingCooling) has signals and no class IRIs."}
+  adjusting: {nina_only: "Where a part of a car that moves stands and is set to: a seat and its parts, a mirror, a headrest. COVESA VSS has a signal for each position and no class for the function."}
+  massaging: {nina_only: "A course of kneading a car's seat runs through: a procedure, paused and gone on with. COVESA VSS (Vehicle.Cabin.Seat, Massage) has signals and no class IRIs."}
+  exterior_lighting: {nina_only: "The lamps a car shows outward (beams, fog, running, parking, indicators, hazard). Not lighting: nothing here gets brighter by it, and its use on the road is regulated. COVESA VSS (Vehicle.Body.Lights) has signals and no class IRIs."}
+  wiping: {nina_only: "A car's pane wiped by its wipers. COVESA VSS (Vehicle.Body.Windshield, Wiping) has signals and no class IRIs."}
+  tyre: {nina_only: "A wheel's tyre as a thing that wears and loses pressure; read, never acted on from the cabin. COVESA VSS (Vehicle.Chassis.Axle, Tire) has signals and no class IRIs."}
   door: {iri: "http://www.wikidata.org/entity/Q36794", match: close}
   lock: {iri: "https://saref.etsi.org/core/Device", match: broad}
   supply: {iri: "https://saref.etsi.org/core/Commodity", match: broad}

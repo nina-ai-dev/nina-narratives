@@ -84,6 +84,9 @@ def ontology(root=HERE, table=None):
         return seen
 
     classes = _type(cf, "class")
+    # a class only a plugin's port brings (type ported < class {…}) is hers wherever a port reaches it: a skill may name it
+    for m in re.finditer(r"type\s+\w+\s*<\s*class\s*\{([^}]*)\}", open(cf).read()):
+        classes |= set(m.group(1).split())
     table = yaml.safe_load(open(table or os.path.join(root, "provides.yaml"))) or {}
     ups = {c: above(c) for c in classes}
     judged = {}   # a class of the united vocabulary → the class of hers it is judged as (what it serves, else above it)

@@ -16,5 +16,7 @@ physical_object information
 @free occurrence unnamed_a unnamed_b unnamed_c
 # Only a plugin's port brings these (a sensor that signs it): an image keeps them where some port reaches them
 @ported standing_open
+# A car's own (domains/vehicle): only a car plugin's port brings them, so no image of a home moves for them
+@ported recirculating demisting regulating seat_tempering adjusting massaging exterior_lighting wiping tyre
 # Her rules and their hosts (metis-runtime's ontolink, nina-live) read the tree from this file, line by line.
 @tree ../../classes/facts.llp

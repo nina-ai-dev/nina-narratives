@@ -1,0 +1,8 @@
+% ontology/domains/vehicle alone: its own terms and those of other modules that it names, by type.
+% DERIVED by tools/terms.py: do not edit.
+catalog o3_vehicle_terms 1.
+type class {adjusting demisting exterior_lighting function massaging physical_object recirculating regulating
+  seat_tempering tyre wiping}.
+type property {}.
+type value {}.
+type datatype {}.

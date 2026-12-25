@@ -1,0 +1,32 @@
+# What AGL's overlay does to COVESA's catalogue in the image's signal set: the signals it adds, and those of
+# COVESA's it changes. Names only. The overlay: agl_vss_overlay.vspec in meta-agl-demo
+# (recipes-connectivity/vss/vss-agl/) at layer commit d7e72dd3a7905254d1a2b0a0977686b99d919d13; it has no licence
+# header of its own, and the layer's LICENSE puts a recipe's sources under the recipe's licence, MPL-2.0 (ivx-image's
+# reading of 2026-12-25, checked against COVESA's own catalogue at 20c609bf: COVESA 1267 signals, the image 1291,
+# the difference exactly the 24 added here). Read by ontology/tools/vss_extract.py, which marks these rows.
+Vehicle.Cabin.Infotainment.Navigation.State	added
+Vehicle.Cabin.Infotainment.Navigation.ElapsedDistance	added
+Vehicle.Cabin.Infotainment.Media.Audio.Balance	added
+Vehicle.Cabin.Infotainment.Media.Audio.Fade	added
+Vehicle.Cabin.Infotainment.Media.Audio.Bass	added
+Vehicle.Cabin.Infotainment.Media.Audio.Treble	added
+Vehicle.Cabin.SteeringWheel.Switches.VolumeUp	added
+Vehicle.Cabin.SteeringWheel.Switches.VolumeDown	added
+Vehicle.Cabin.SteeringWheel.Switches.VolumeMute	added
+Vehicle.Cabin.SteeringWheel.Switches.Next	added
+Vehicle.Cabin.SteeringWheel.Switches.Previous	added
+Vehicle.Cabin.SteeringWheel.Switches.Mode	added
+Vehicle.Cabin.SteeringWheel.Switches.Info	added
+Vehicle.Cabin.SteeringWheel.Switches.CruiseEnable	added
+Vehicle.Cabin.SteeringWheel.Switches.CruiseSet	added
+Vehicle.Cabin.SteeringWheel.Switches.CruiseResume	added
+Vehicle.Cabin.SteeringWheel.Switches.CruiseCancel	added
+Vehicle.Cabin.SteeringWheel.Switches.CruiseLimit	added
+Vehicle.Cabin.SteeringWheel.Switches.CruiseDistance	added
+Vehicle.Cabin.SteeringWheel.Switches.Voice	added
+Vehicle.Cabin.SteeringWheel.Switches.PhoneCall	added
+Vehicle.Cabin.SteeringWheel.Switches.PhoneHangup	added
+Vehicle.Cabin.SteeringWheel.Switches.Horn	added
+Vehicle.Cabin.SteeringWheel.Switches.LaneDepartureWarning	added
+Vehicle.Powertrain.CombustionEngine.Speed	changed
+Vehicle.Powertrain.Transmission.SelectedGear	changed

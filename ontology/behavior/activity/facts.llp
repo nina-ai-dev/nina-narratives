@@ -46,13 +46,14 @@ device_kept(airing). device_kept(alarming). device_kept(climate). device_kept(co
 device_kept(function). device_kept(guarding). device_kept(heating). device_kept(humidifying). device_kept(lighting).
 device_kept(music). device_kept(play). device_kept(shading). device_kept(viewing). device_kept(water_heating).
 % loose: an occurrence no device keeps (a skill's: a timer, a scene), or a class begun that is none (a routine, run once)
-loose(activity). loose(arrival). loose(automation_definition). loose(bathing). loose(cleaning). loose(coming_back).
-loose(cooking). loose(delivery). loose(departure). loose(disruption). loose(frost). loose(gas_hazard).
-loose(gathering). loose(hazard). loose(heatwave). loose(journey). loose(leak). loose(leg). loose(lingering).
-loose(meal). loose(meeting). loose(mood). loose(mowing). loose(occurrence). loose(overheating). loose(phenomenon).
-loose(procedure). loose(rain). loose(rest). loose(scene). loose(sleep). loose(smoke). loose(standing_open).
-loose(storm). loose(sunshine). loose(task). loose(timer). loose(unnamed_a). loose(unnamed_b). loose(unnamed_c).
-loose(washing). loose(watching). loose(weather). loose(work).
+loose(activity). loose(adjusting). loose(arrival). loose(automation_definition). loose(bathing). loose(cleaning).
+loose(coming_back). loose(cooking). loose(delivery). loose(demisting). loose(departure). loose(disruption).
+loose(exterior_lighting). loose(frost). loose(gas_hazard). loose(gathering). loose(hazard). loose(heatwave).
+loose(journey). loose(leak). loose(leg). loose(lingering). loose(massaging). loose(meal). loose(meeting). loose(mood).
+loose(mowing). loose(occurrence). loose(overheating). loose(phenomenon). loose(procedure). loose(rain).
+loose(recirculating). loose(regulating). loose(rest). loose(scene). loose(seat_tempering). loose(sleep). loose(smoke).
+loose(standing_open). loose(storm). loose(sunshine). loose(task). loose(timer). loose(unnamed_a). loose(unnamed_b).
+loose(unnamed_c). loose(washing). loose(watching). loose(weather). loose(wiping). loose(work).
 % END kept
 % what still is makes a deed idle: end and pause, where nothing of its class goes on
 stops(end). stops(pause).

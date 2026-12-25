@@ -1,0 +1,10 @@
+% car_reach: how far what somebody asks for can still be moved, and how what was asked ended, as the rules of a
+% car's plugin read it (car_reach.yaml). Declarations only. One family of each for every thing of the car, whatever
+% plugin keeps it: a window, a seat, a zone of the air. Not known is a member of its own in both, and never free
+% and never confirmed. No name here is a path, a frame or a source's word.
+catalog car_reach_iface 1.
+type reach {free at_end fixed barred absent unseen}.
+type outcome {asked confirmed refused overtaken not_seen}.
+namespace car_reach_iface produce (dyn).
+pred reach(reach) : car_reach_iface.         % a reading, told with what is asked: exactly one of the six
+pred outcome(outcome) : car_reach_iface.     % a reading, told after it was passed on: exactly one of the five

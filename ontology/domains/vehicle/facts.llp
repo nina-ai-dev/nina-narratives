@@ -1,0 +1,30 @@
+% ontology/domains/vehicle: what goes on in a car's cabin that a home has no word for. Each term it declares, and what is stated of it.
+catalog o3_vehicle_facts 1.
+
+% ── classes, each under its parent ──
+% Why these are not home's heating, cooling, airing or lighting: her rules conclude from heating that the air here
+% gets warmer, from airing that it gets fresher, from lighting that it gets brighter here (influence: pushes). A pane
+% cleared of mist warms nobody's air, air sent round again brings nothing fresh in, a warmed seat warms one person
+% and a low beam lights the road. Each is a function of its own, so those rules are not set off by them.
+% The car's signals for each (COVESA VSS 6.0) are in fields/car.yaml; no rule names one.
+% air sent round the cabin again and not drawn in from outside
+class(recirculating). sub_class(recirculating, function).
+% a pane or a mirror kept clear of mist and ice: the defrosters, a heated windscreen or mirror
+class(demisting). sub_class(demisting, function).
+% a mode that keeps other functions at something by itself (automatic comfort, zones kept together, a maximum for a
+% while): it begins, it ends, and a hand on what it keeps ends it
+class(regulating). sub_class(regulating, function).
+% a seat brought to a temperature, warmer or cooler, for the one who sits in it: the seat, its backrest, its cushion
+class(seat_tempering). sub_class(seat_tempering, function).
+% where a part that moves stands and is set to: a seat and its parts, a mirror, a headrest, a belt's height
+class(adjusting). sub_class(adjusting, function).
+% a seat kneading the one who sits in it: on or off, at a strength, of a kind. A function and no procedure: a car
+% offers no pause of it, and under procedure her every start and stop of it would be a lasting deed and ask first
+% (lasting(begin, procedure)), as for a wash that cannot be taken back; a massage is stopped by a word
+class(massaging). sub_class(massaging, function).
+% the lamps a car shows outward: beams, fog, running and parking lights, the indicators, the hazard lights
+class(exterior_lighting). sub_class(exterior_lighting, function).
+% a pane wiped: the wipers of the windscreen and of the rear pane
+class(wiping). sub_class(wiping, function).
+% a wheel's tyre: a thing that wears and loses pressure; nothing is done to it from the cabin
+class(tyre). sub_class(tyre, physical_object).

@@ -25,10 +25,15 @@ of them endorses this work.
 | SAREF Core 4.1.1 (ETSI) | https://saref.etsi.org/core/ | ETSI Software License (BSD-3-Clause) |
 | Brick 1.5.0, with the RealEstateCore terms it carries | https://brickschema.org/schema/Brick.ttl | BSD-3-Clause |
 | QUDT 3.5.4: schema, quantity kinds, units, dimension vectors, prefixes, systems of units | https://qudt.org/ | CC BY 4.0 (attribution to QUDT.org; its unit tables include UCUM codes, © Regenstrief Institute and the UCUM Organization) |
+| COVESA Vehicle Signal Specification (VSS) 6.0, as AGL builds it with its overlay: signal names, kinds, datatypes, units, bounds and allowed words, in `fields/vss.tsv` only (one file, under MPL-2.0 as a file; no description copied; made by `tools/vss_extract.py`) | https://github.com/COVESA/vehicle_signal_specification (release/6.0 at 20c609bf); AGL's `agl_vss_overlay.vspec`, meta-agl-demo at d7e72dd3 | MPL-2.0 |
 
 Open question for the maintainer: this repository is under Apache-2.0, and schema.org's licence is share-alike
 (CC BY-SA 3.0). Whether the modules that hold schema.org's terms may stay under Apache-2.0, or need a notice of
 their own, is not settled here.
+
+`fields/car.yaml` names signal paths of that catalogue, as code names an interface, and carries no text of it: it
+stays under this repository's licence. That reading (ivx-controller, 2026-12-25) is ours and not a lawyer's; if a
+later one says a table of names must carry MPL-2.0 too, it is that file's header that changes.
 
 The encoding of each publication as it was published (ontology2), and the decisions and tools that wrote ontology3
 from it, are in this repository's history up to commit 64c9524.

@@ -1,0 +1,32 @@
+# car_reach: what the rules of a car's plugin read about the thing a person asks to change: how far it can still
+# be moved that way, and, once the asking was passed on, how it ended. One vocabulary for every plugin of the car
+# (the owner, 2026-12-25: coherent, not per plugin); it began as the climate plugin's own four readings.
+family: car_reach
+version: 1
+owner: world
+ports:
+  reach:
+    world_port: reach
+    keys: []
+    gives: "reach(reach)"
+    family: [free, at_end, fixed, barred, absent, unseen]   # exclusive: exactly one with what is asked
+    unknown: unseen                                         # never free: what the car does not say is not moved
+  outcome:
+    world_port: outcome
+    keys: []
+    gives: "outcome(outcome)"
+    family: [asked, confirmed, refused, overtaken, not_seen]   # exclusive: exactly one, once it was passed on
+    unknown: not_seen                                          # never confirmed: the car did not show the change
+edges: []
+commands: {}                     # read-only: these are readings about a deed, none of them is one
+receipts: {via: none}
+freshness: {feed_down: unseen}
+consumers: [cabin]               # and the rules of each plugin of the car that keeps things
+contract:
+  - "reach, exactly one with every asking, about the thing and the way asked: free (it can be moved that way); at_end (it is at its end that way already); fixed (this car keeps it itself); barred (the state of the car forbids it now); absent (this car has no such thing); unseen (the car does not say)."
+  - "unseen where the plugin has not heard of the thing within its own freshness time, and for any word of its source the table does not have. Nothing is moved on unseen."
+  - "barred is told from the state of the car alone, by the one table of what protects a person; never from who asks, a seat or a role. With the state of the car not known, what needs a state is barred."
+  - "outcome, exactly one after an asking was passed on: asked (passed on, nothing shown yet); confirmed (the car shows it so); refused (the car said no); overtaken (a hand did something else meanwhile); not_seen (nothing shown within the plugin's own time)."
+  - "confirmed is told from what the car then reports, never from the echo of what was asked. After not_seen the thing is read again before anything is asked again, and what does more when done twice is never asked again on a guess."
+  - "The reading is of the thing the person named, and the deed is settled against that thing and no other. Where a whole was named (the cabin, for its zones) and the whole does not read free, the deed is refused with that reading's sentence; it is never carried out on a part in the whole's place. A part may then be offered, and an offer is answered by the person."
+  - "Each plugin of the car tells these two families and no other words for them; what a word of its source is to them is one table of the plugin's."

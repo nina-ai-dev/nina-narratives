@@ -1,4 +1,4 @@
-"""The car world's three contracts, held to their form.
+"""The car world's contracts, held to their form.
 
     METISC=... python3 -m pytest -q interfaces/car/test_contracts.py
 """
@@ -14,11 +14,12 @@ import pytest
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "sitl"))
+sys.path.insert(0, str(HERE))
 import contracts as world_contracts   # noqa: E402  (the checker of interfaces/world: the same schema)
 
 METISC = os.environ.get("METISC", "")
 CONTRACTS = world_contracts.load(HERE)
-NAMES = ("car_cabin", "car_signals", "car_state")
+NAMES = ("car_cabin", "car_reach", "car_signals", "car_state")
 SOURCE = re.compile(r"Vehicle\.[A-Z]|\bCAN\b|\bVSS\b|(?i:flexray|kuksa|databroker|tipc|grpc)|0x[0-9a-fA-F]{2,}")
 
 
@@ -80,6 +81,12 @@ def test_a_family_in_a_contract_is_the_type_in_its_declarations():
     assert CONTRACTS["car_cabin"]["ports"]["audience"]["family"] == types("car_cabin")["audience"]
     assert CONTRACTS["car_cabin"]["ports"]["turn_seat"]["family"] == types("car_cabin")["placing"]
     assert set(types("car_signals")["quality"]) == {"temperature", "noise", "light", "freshness"}
+    for port, family in (("reach", "reach"), ("outcome", "outcome")):
+        assert CONTRACTS["car_reach"]["ports"][port]["family"] == types("car_reach")[family], port
+    # said once, for every thing: a whole that cannot be moved is refused, never done on a part in its place
+    assert sum("never carried out on a part in the whole's place" in c for c in CONTRACTS["car_reach"]["contract"]) == 1
+    # the climate plugin's four readings are members of the one family, as it named them
+    assert {"free", "at_end", "fixed", "unseen"} < set(types("car_reach")["reach"])
 
 
 def test_the_driving_units_car_state_is_the_contracts():
@@ -137,10 +144,16 @@ def test_the_cars_skills_and_carriers_are_her_ontologys_and_each_carrier_is_a_po
     car = str(HERE / "skills" / "provides.yaml")   # a folder of its own: every .yaml beside the contracts is one
     o = providers.ontology(table=car)
     assert providers.table_flaws(o) == []
-    assert sorted(o["skills"]) == ["air", "cabin"] and not set(o["skills"]) & set(providers.ontology()["skills"])
+    assert sorted(o["skills"]) == ["air", "cabin", "climate"] and not set(o["skills"]) & set(providers.ontology()["skills"])
     table = yaml.safe_load(open(car))
     for name, skill in table["skills"].items():
-        assert not skill.get("deeds"), f"{name}: a skill in a car carries no deed"
+        # what goes out in a car is a plugin's verb on a class of the skill, said in its port; her host carries none itself
+        assert not skill.get("deeds"), f"{name}: a skill in a car names no deed of its own"
+    climate = set(table["skills"]["climate"]["classes"])
+    assert climate == {"climate", "cooling", "recirculating", "demisting", "regulating"} and climate <= set(o["hers"])
+    for deed, cls in (("set", "climate"), ("raise", "climate"), ("begin", "cooling"), ("end", "recirculating"), ("begin", "demisting"), ("end", "regulating")):
+        assert providers.applies(o, deed, cls), f"{deed} on {cls} does not go out"
+    assert not providers.applies(o, "open", "climate")     # CONTROL: a deed her tables do not apply there
     ports = {f"{c}.{p}": spec for c, contract in CONTRACTS.items() for p, spec in contract["ports"].items()}
     seen = set()
     for row in table["carriers"]:
@@ -164,3 +177,52 @@ def test_the_cars_skills_and_carriers_are_her_ontologys_and_each_carrier_is_a_po
         with tempfile.TemporaryDirectory() as tmp:
             Path(tmp, "p.yaml").write_text(yaml.safe_dump(bad))
             assert providers.table_flaws(providers.ontology(table=str(Path(tmp, "p.yaml")))) != []
+
+
+def test_a_car_plugins_rules_are_held_to_the_one_vocabulary_of_reach():
+    """reach_rules.py on the climate's rules as they stand on the contract (testdata/reach/climate.llp), and on that
+    file spoiled: each fault a plugin's rules can have against the family is found by its own sentence."""
+    import reach_rules
+    text = (HERE / "testdata" / "reach" / "climate.llp").read_text()
+    assert reach_rules.problems(text) == []                                                   # CONTROL
+    assert reach_rules.family() == types("car_reach")["reach"]
+    verbs = sorted(set(re.findall(r"cmd\((\w+)\) \*", text)))
+    assert verbs == ["cooler", "fan", "set", "warmer"]
+    spoiled = {
+        "done on fixed": (text.replace("cmd(set) * $reach(fixed) -o refused(set)", "cmd(set) * $reach(fixed) -o done(set)"),
+                          ["set_fixed: done on reach(fixed): something is done only on free"]),
+        "no rule for unseen": (re.sub(r"  %%[^\n]*\n  fan_unseen [^\n]*\n", "", text),
+                               ["fan: no rule for reach(unseen): asked then, it is answered with nothing"]),
+        "no rule for barred": (re.sub(r"  %%[^\n]*\n  warmer_barred [^\n]*\n", "", text),
+                               ["warmer: no rule for reach(barred): asked then, it is answered with nothing"]),
+        "a word of its own": (text.replace("pred done(verb) : hvac.", "pred done(verb) : hvac.\npred unseen : hvac."),
+                              ["pred unseen: a word of its own for a reading the contract declares"]),
+        "reach consumed": (text.replace("cmd(cooler) * $reach(free)", "cmd(cooler) * reach(free)"),
+                           ["cooler: it consumes reach: the reading is the host's, read with $"]),
+        "no member": (text.replace("$reach(at_end) -o refused(warmer)", "$reach(stuck) -o refused(warmer)"),
+                      ["warmer_end: reach(stuck) is no member of the family ['free', 'at_end', 'fixed', 'barred', 'absent', 'unseen']"]),
+        "no sentence": (text.replace("  %% The zone's fan is set.\n", ""), ["fan: no sentence above it"]),
+        "not included": (text.replace('include "interfaces/car/car_reach.llp".', ""),
+                         ["it does not include interfaces/car/car_reach.llp: its readings are not the car's one vocabulary"]),
+        "cmd only read": (text.replace("fan [dyn] : cmd(fan) * $reach(free)", "fan [dyn] : $cmd(fan) * $reach(free)"),
+                          ["fan: it reads cmd and does not take it: the asking stays and is answered again",
+                           "fan: no rule for reach(free): asked then, it is answered with nothing"]),
+    }
+    for what, (bad, want) in spoiled.items():
+        assert bad != text, what
+        assert reach_rules.problems(bad) == want, what
+    # at_end is a verb's own: the climate has it for warmer and cooler and not for a number that is set
+    ends = sorted(re.findall(r"cmd\((\w+)\) \* \$reach\(at_end\)", text))
+    assert ends == ["cooler", "warmer"]
+    # every sentence the climate said before it stood on the contract is said still, word for word (the eight new
+    # ones are those of barred and absent)
+    said = re.findall(r"^  %% (.*)$", text, re.M)
+    assert len(said) == 22 and len([s for s in said if "as the car is now" in s]) == 4 and len([s for s in said if s.startswith("This car has no ")]) == 4
+
+
+@pytest.mark.skipif(not METISC, reason="needs METISC")
+def test_the_climates_rules_compile_on_the_contract():
+    with tempfile.TemporaryDirectory() as tmp:
+        Path(tmp, "climate.llp").write_text((HERE / "testdata" / "reach" / "climate.llp").read_text())
+        r = subprocess.run([METISC, "climate.llp"], cwd=tmp, capture_output=True, text=True, env=dict(os.environ, METIS_HOME=str(ROOT)))
+        assert (r.stdout + r.stderr).strip().startswith("ok "), r.stdout + r.stderr
