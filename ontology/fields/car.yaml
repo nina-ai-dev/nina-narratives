@@ -35,10 +35,11 @@
 field: car
 signals: vss.tsv
 classes: [climate, cooling, recirculating, demisting, regulating, window, door, lock, shading, lighting, adjusting, seat_tempering, massaging,
-          exterior_lighting, wiping, supply]
+          exterior_lighting, wiping, tyre, supply]
 branches: [Vehicle.Cabin.HVAC, Vehicle.Cabin.Door, Vehicle.Body.Trunk, Vehicle.Body.Hood, Vehicle.Cabin.Sunroof, Vehicle.Cabin.RearShade,
            Vehicle.Cabin.Seat, Vehicle.Body.Mirrors, Vehicle.Cabin.RearviewMirror, Vehicle.Cabin.Light,
-           Vehicle.Body.Lights, Vehicle.Body.Windshield]
+           Vehicle.Body.Lights, Vehicle.Body.Windshield,
+           Vehicle.Chassis.Axle, Vehicle.Powertrain.FuelSystem, Vehicle.Powertrain.TractionBattery, Vehicle.Powertrain.Range, Vehicle.Service]
 
 # One vocabulary of places for every branch. Left and right are the car's sides; "the driver's side" is a way of
 # saying one of them, turned once by whoever fills her world, with the catalogue's own rule (the comment of
@@ -223,6 +224,125 @@ entities:
       stands: {leaf: IsOpen, type: actuator, datatype: boolean, bounds: none, set: yes, deeds: [open], stands: {true: opened, false: closed}}
       position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: yes, deeds: [open], ends: vehicle}
       switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: yes, deeds: [open, shut], says: {open: ONE_SHOT_OPEN, shut: ONE_SHOT_CLOSE}}
+
+  # ---- "This car": how its tyres, brakes, fuel, charge and service are. Readings only: no row here has a deed.
+  # A yes or no of the catalogue that says how a thing is carries `condition`; a number (a pressure, a range, a
+  # share of charge) is told as it is, and no level is worked out from it: nobody has said where "low" begins.
+  # An axle's Row1 is the car's front axle: the catalogue's word, turned to front and rear by whoever fills her
+  # world, as the driver's side is.
+  tyre:
+    class: tyre
+    path: "Vehicle.Chassis.Axle.{row}.Wheel.{side}.Tire.{leaf}"
+    at: {row: [Row1, Row2], side: [Left, Right]}
+    properties:
+      pressure: {leaf: Pressure, type: sensor, datatype: uint16, unit: kPa, bounds: vehicle, set: never}
+      low: {leaf: IsPressureLow, type: sensor, datatype: boolean, bounds: none, set: never, condition: {true: low, false: sound}}
+      temperature: {leaf: Temperature, type: sensor, datatype: float, unit: Celsius, bounds: vehicle, set: never}
+      air_temperature: {leaf: AirTemperature, type: sensor, datatype: float, unit: Celsius, bounds: vehicle, set: never}
+      rubber_temperature: {leaf: RubberTemperature, type: sensor, datatype: float, unit: Celsius, bounds: vehicle, set: never}
+
+  # A wheel's brake: its pads and its fluid. No class of hers: a thing that is read and told, nothing more.
+  wheel_brake:
+    path: "Vehicle.Chassis.Axle.{row}.Wheel.{side}.Brake.{leaf}"
+    at: {row: [Row1, Row2], side: [Left, Right]}
+    properties:
+      worn: {leaf: IsBrakesWorn, type: sensor, datatype: boolean, bounds: none, set: never, condition: {true: worn, false: sound}}
+      pad_wear: {leaf: PadWear, type: sensor, datatype: uint8, unit: percent, bounds: [null, 100], set: never}
+      fluid_low: {leaf: IsFluidLevelLow, type: sensor, datatype: boolean, bounds: none, set: never, condition: {true: low, false: sound}}
+      fluid_level: {leaf: FluidLevel, type: sensor, datatype: uint8, unit: percent, bounds: [null, 100], set: never}
+
+  # What an axle is fitted with: the sizes of its wheels and tyres, as the vehicle states them once.
+  axle:
+    path: "Vehicle.Chassis.Axle.{row}.{leaf}"
+    at: {row: [Row1, Row2]}
+    properties:
+      wheels: {leaf: WheelCount, type: attribute, datatype: uint8, bounds: vehicle, set: never}
+      wheel_diameter: {leaf: WheelDiameter, type: attribute, datatype: float, unit: inch, bounds: vehicle, set: never}
+      wheel_width: {leaf: WheelWidth, type: attribute, datatype: float, unit: inch, bounds: vehicle, set: never}
+      tyre_diameter: {leaf: TireDiameter, type: attribute, datatype: float, unit: inch, bounds: vehicle, set: never}
+      tyre_width: {leaf: TireWidth, type: attribute, datatype: uint16, unit: mm, bounds: vehicle, set: never}
+      tyre_aspect: {leaf: TireAspectRatio, type: attribute, datatype: uint8, unit: percent, bounds: vehicle, set: never}
+      width: {leaf: AxleWidth, type: attribute, datatype: uint16, unit: mm, bounds: vehicle, set: never}
+      track: {leaf: TrackWidth, type: attribute, datatype: uint16, unit: mm, bounds: vehicle, set: never}
+      tread: {leaf: TreadWidth, type: attribute, datatype: uint16, unit: mm, bounds: vehicle, set: never}
+
+  # The fuel in the tank: to her a supply, with how much is in, how far it goes and how it is used. Her deeds on
+  # a supply (a person's own report of a level) are not the car's: the car measures, and no row names a deed.
+  fuel:
+    class: supply
+    path: "Vehicle.Powertrain.FuelSystem.{leaf}"
+    properties:
+      level: {leaf: RelativeLevel, type: sensor, datatype: uint8, unit: percent, bounds: [0, 100], set: never}
+      litres: {leaf: AbsoluteLevel, type: sensor, datatype: float, unit: l, bounds: vehicle, set: never}
+      low: {leaf: IsFuelLevelLow, type: sensor, datatype: boolean, bounds: none, set: never, condition: {true: low, false: sound}}
+      empty: {leaf: IsFuelLevelEmpty, type: sensor, datatype: boolean, bounds: none, set: never}
+      range: {leaf: Range, type: sensor, datatype: uint32, unit: m, bounds: vehicle, set: never}
+      time_left: {leaf: TimeRemaining, type: sensor, datatype: uint32, unit: s, bounds: vehicle, set: never}
+      capacity: {leaf: TankCapacity, type: attribute, datatype: float, unit: l, bounds: vehicle, set: never}
+      takes: {leaf: SupportedFuel, type: attribute, datatype: "string[]", words: [E5_95, E5_98, E10_95, E10_98, E85, B7, B10, B20, B30, B100, XTL, LPG, CNG, LNG, H2, OTHER], bounds: none, set: never}
+      takes_kinds: {leaf: SupportedFuelTypes, type: attribute, datatype: "string[]", words: [GASOLINE, DIESEL, E85, LPG, CNG, LNG, H2, OTHER], bounds: none, set: never}
+      port_at: {leaf: RefuelPortPosition, type: attribute, datatype: "string[]", words: [FRONT_LEFT, FRONT_MIDDLE, FRONT_RIGHT, REAR_LEFT, REAR_MIDDLE, REAR_RIGHT, LEFT_FRONT, LEFT_MIDDLE, LEFT_REAR, RIGHT_FRONT, RIGHT_MIDDLE, RIGHT_REAR], bounds: none, set: never}
+      hybrid: {leaf: HybridType, type: attribute, datatype: string, words: [UNKNOWN, NOT_APPLICABLE, STOP_START, BELT_ISG, CIMG, PHEV], bounds: none, set: never}
+      flap: {leaf: IsFuelPortFlapOpen, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner (whether the fuel flap and the charge port are opened from here)", stands: {true: opened, false: closed}}
+      use_average: {leaf: AverageConsumption, type: sensor, datatype: float, unit: l/100km, bounds: [0, null], set: never}
+      use_now: {leaf: InstantConsumption, type: sensor, datatype: float, unit: l/100km, bounds: [0, null], set: never}
+      used_since_start: {leaf: ConsumptionSinceStart, type: sensor, datatype: float, unit: l, bounds: vehicle, set: never}
+      used_since_refuel: {leaf: ConsumptionSinceLastRefuel, type: sensor, datatype: float, unit: l, bounds: vehicle, set: never}
+      economy_since_refuel: {leaf: AfterRefuelingFuelEconomy, type: sensor, datatype: float, unit: km/l, bounds: vehicle, set: never}
+      economy_overall: {leaf: CumulativeFuelEconomy, type: sensor, datatype: float, unit: km/l, bounds: vehicle, set: never}
+      economy_drive: {leaf: DriveFuelEconomy, type: sensor, datatype: float, unit: km/l, bounds: vehicle, set: never}
+      economy_now: {leaf: InstantantFuelEconomy, type: sensor, datatype: float, unit: km/l, bounds: vehicle, set: never}
+
+  # The charge of the traction battery: to her a supply too. `level` is what the car shows the person; `measured`
+  # is the battery's own figure, which may differ.
+  charge:
+    class: supply
+    path: "Vehicle.Powertrain.TractionBattery.{leaf}"
+    properties:
+      level: {leaf: StateOfCharge.Displayed, type: sensor, datatype: float, unit: percent, bounds: [0, 100], set: never}
+      measured: {leaf: StateOfCharge.Current, type: sensor, datatype: float, unit: percent, bounds: [0, 100], set: never}
+      energy: {leaf: StateOfCharge.CurrentEnergy, type: sensor, datatype: float, unit: kWh, bounds: vehicle, set: never}
+      range: {leaf: Range, type: sensor, datatype: uint32, unit: m, bounds: vehicle, set: never}
+      time_left: {leaf: TimeRemaining, type: sensor, datatype: uint32, unit: s, bounds: vehicle, set: never}
+      health: {leaf: StateOfHealth, type: sensor, datatype: float, unit: percent, bounds: [0, 100], set: never}
+      capacity: {leaf: NetCapacity, type: sensor, datatype: uint16, unit: kWh, bounds: vehicle, set: never}
+      capacity_gross: {leaf: GrossCapacity, type: attribute, datatype: uint16, unit: kWh, bounds: vehicle, set: never}
+
+  # Charging: whether it goes on, how long it takes, and what could be set of it. What could be set waits for the
+  # owner: read until he has said. The port is the car's as a whole (the catalogue's AnyPosition); on which corner
+  # it sits is the vehicle's layout and is left out.
+  charging:
+    path: "Vehicle.Powertrain.TractionBattery.Charging.{leaf}"
+    properties:
+      going: {leaf: IsCharging, type: sensor, datatype: boolean, bounds: none, set: never}
+      giving: {leaf: IsDischarging, type: sensor, datatype: boolean, bounds: none, set: never}
+      time_to_full: {leaf: TimeToComplete, type: sensor, datatype: uint32, unit: s, bounds: vehicle, set: never}
+      rate: {leaf: ChargeRate, type: sensor, datatype: float, unit: km/h, bounds: vehicle, set: never}
+      power: {leaf: AveragePower, type: sensor, datatype: float, unit: kW, bounds: vehicle, set: never}
+      power_most: {leaf: MaxPower, type: sensor, datatype: float, unit: kW, bounds: vehicle, set: never}
+      limit: {leaf: ChargeLimit, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: "ask: the owner (whether charging is set from here: its limit, its times, its start and its cable's lock)"}
+      start_stop: {leaf: StartStopCharging, type: actuator, datatype: string, words: [START, STOP], bounds: none, set: "ask: the owner (whether charging is set from here: its limit, its times, its start and its cable's lock)"}
+      timer: {leaf: Timer.Mode, type: actuator, datatype: string, words: [INACTIVE, START_TIME, END_TIME], bounds: none, set: "ask: the owner (whether charging is set from here: its limit, its times, its start and its cable's lock)"}
+      timer_time: {leaf: Timer.Time, type: actuator, datatype: string, unit: iso8601, bounds: none, set: "ask: the owner (whether charging is set from here: its limit, its times, its start and its cable's lock)"}
+      cable: {leaf: ChargingPort.AnyPosition.IsChargingCableConnected, type: sensor, datatype: boolean, bounds: none, set: never}
+      cable_lock: {leaf: ChargingPort.AnyPosition.IsChargingCableLocked, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner (whether charging is set from here: its limit, its times, its start and its cable's lock)", stands: {true: closed, false: opened}}
+      flap: {leaf: ChargingPort.AnyPosition.IsFlapOpen, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner (whether the fuel flap and the charge port are opened from here)", stands: {true: opened, false: closed}}
+      inlets: {leaf: ChargingPort.AnyPosition.SupportedInletTypes, type: attribute, datatype: "string[]", words: [IEC_TYPE_1_AC, IEC_TYPE_2_AC, IEC_TYPE_3_AC, IEC_TYPE_4_DC, IEC_TYPE_1_CCS_DC, IEC_TYPE_2_CCS_DC, TESLA_ROADSTER, TESLA_HPWC, TESLA_SUPERCHARGER, GBT_AC, GBT_DC, OTHER], bounds: none, set: never}
+
+  # How far the car goes on everything it has: the one figure for a car with a tank and a battery.
+  range:
+    path: "Vehicle.Powertrain.{leaf}"
+    properties:
+      whole: {leaf: Range, type: sensor, datatype: uint32, unit: m, bounds: vehicle, set: never}
+
+  # Service: whether it is due, and how far and how long until it is. "Due" is none of sound, worn, low, defect,
+  # blocked: a plain yes or no, told as it is.
+  service:
+    path: "Vehicle.Service.{leaf}"
+    properties:
+      due: {leaf: IsServiceDue, type: sensor, datatype: boolean, bounds: none, set: never}
+      distance: {leaf: DistanceToService, type: sensor, datatype: float, unit: km, bounds: vehicle, set: never}
+      time: {leaf: TimeToService, type: sensor, datatype: int32, unit: s, bounds: vehicle, set: never}
 
   # The sunroof. Its position is measured only, and the catalogue says what its ends are: tilted is not closed.
   # It is moved by its switch alone.
@@ -585,7 +705,51 @@ modes:
 gaps:
   seat.cushion_angle: "the cushion's own angle, one of the ten movements of a seat: VSS 6.0 has the seat's tilt and the backrest's recline, and no angle of the cushion alone"
 
-# Signals of a covered branch that no entity takes, each with its reason.
+# Signals of a covered branch that no entity takes, each with its reason. A key that ends in `.*` leaves out every
+# signal under it, with the one reason.
 left_out:
   Vehicle.Cabin.HVAC.IsAutoPowerOptimize: "the vehicle's own saving of power for the climate: no comfort setting, and the unit's power policy is not written (IVX-VEH-002 section 6.2)"
   Vehicle.Cabin.HVAC.PowerOptimizeLevel: "as IsAutoPowerOptimize"
+  Vehicle.Chassis.Axle.Row1.SteeringAngle: "how the car moves, not how it is: no reading a person asks of the car's things"
+  Vehicle.Chassis.Axle.Row2.SteeringAngle: "as Row1's"
+  Vehicle.Chassis.Axle.Row1.Wheel.Left.AngularSpeed: "as the axles' SteeringAngle"
+  Vehicle.Chassis.Axle.Row1.Wheel.Left.Speed: "as the axles' SteeringAngle"
+  Vehicle.Chassis.Axle.Row1.Wheel.Right.AngularSpeed: "as the axles' SteeringAngle"
+  Vehicle.Chassis.Axle.Row1.Wheel.Right.Speed: "as the axles' SteeringAngle"
+  Vehicle.Chassis.Axle.Row2.Wheel.Left.AngularSpeed: "as the axles' SteeringAngle"
+  Vehicle.Chassis.Axle.Row2.Wheel.Left.Speed: "as the axles' SteeringAngle"
+  Vehicle.Chassis.Axle.Row2.Wheel.Right.AngularSpeed: "as the axles' SteeringAngle"
+  Vehicle.Chassis.Axle.Row2.Wheel.Right.Speed: "as the axles' SteeringAngle"
+  Vehicle.Powertrain.FuelSystem.IsEngineStopStartEnabled: "the engine's stopping at a halt: not the tank's, and the engine's branch is not covered"
+  Vehicle.Powertrain.TractionBattery.CellVoltage.*: "the battery's electrics (currents, voltages, cells, temperatures, losses): the debugger's, not a reading of how full or how far"
+  Vehicle.Powertrain.TractionBattery.Temperature.*: "as CellVoltage"
+  Vehicle.Powertrain.TractionBattery.DCDC.*: "as CellVoltage"
+  Vehicle.Powertrain.TractionBattery.Charging.ChargeCurrent.*: "as CellVoltage"
+  Vehicle.Powertrain.TractionBattery.Charging.ChargeVoltage.*: "as CellVoltage"
+  Vehicle.Powertrain.TractionBattery.Charging.MaximumChargingCurrent.*: "as CellVoltage"
+  Vehicle.Powertrain.TractionBattery.Charging.PowerLoss: "as CellVoltage"
+  Vehicle.Powertrain.TractionBattery.Charging.Temperature: "as CellVoltage"
+  Vehicle.Powertrain.TractionBattery.CurrentCurrent: "as CellVoltage"
+  Vehicle.Powertrain.TractionBattery.CurrentPower: "as CellVoltage"
+  Vehicle.Powertrain.TractionBattery.CurrentVoltage: "as CellVoltage"
+  Vehicle.Powertrain.TractionBattery.PowerLoss: "as CellVoltage"
+  Vehicle.Powertrain.TractionBattery.MaxVoltage: "as CellVoltage"
+  Vehicle.Powertrain.TractionBattery.NominalVoltage: "as CellVoltage"
+  Vehicle.Powertrain.TractionBattery.IsGroundConnected: "as CellVoltage"
+  Vehicle.Powertrain.TractionBattery.IsPowerConnected: "as CellVoltage"
+  Vehicle.Powertrain.TractionBattery.ErrorCodes: "as CellVoltage"
+  Vehicle.Powertrain.TractionBattery.AccumulatedChargedEnergy: "a lifetime's total: the vehicle's record, not a reading of now"
+  Vehicle.Powertrain.TractionBattery.AccumulatedChargedThroughput: "as AccumulatedChargedEnergy"
+  Vehicle.Powertrain.TractionBattery.AccumulatedConsumedEnergy: "as AccumulatedChargedEnergy"
+  Vehicle.Powertrain.TractionBattery.AccumulatedConsumedThroughput: "as AccumulatedChargedEnergy"
+  Vehicle.Powertrain.TractionBattery.Id: "the battery's identity and date of making: for a workshop"
+  Vehicle.Powertrain.TractionBattery.ProductionDate: "as Id"
+  Vehicle.Powertrain.TractionBattery.BatteryConditioning.*: "warming or cooling the battery before a drive or a fast charge: a deed nobody has asked for yet, with its times; not covered in this step"
+  Vehicle.Powertrain.TractionBattery.Charging.EvseId: "the charging station's identity: for a bill, not for the person in the car"
+  Vehicle.Powertrain.TractionBattery.Charging.Location.*: "where the car charges: a position, and positions are navigation's"
+  Vehicle.Powertrain.TractionBattery.Charging.ChargingPort.FrontLeft.*: "on which corner the port sits is the vehicle's layout: the rows read the catalogue's AnyPosition, the car as a whole"
+  Vehicle.Powertrain.TractionBattery.Charging.ChargingPort.FrontMiddle.*: "as FrontLeft"
+  Vehicle.Powertrain.TractionBattery.Charging.ChargingPort.FrontRight.*: "as FrontLeft"
+  Vehicle.Powertrain.TractionBattery.Charging.ChargingPort.RearLeft.*: "as FrontLeft"
+  Vehicle.Powertrain.TractionBattery.Charging.ChargingPort.RearMiddle.*: "as FrontLeft"
+  Vehicle.Powertrain.TractionBattery.Charging.ChargingPort.RearRight.*: "as FrontLeft"

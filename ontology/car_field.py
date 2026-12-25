@@ -9,7 +9,8 @@ What it holds (each has a planted fault in test_car_field.py):
   its kind (sensor, actuator, attribute), datatype, unit, bounds and allowed words are the catalogue's
     (`bounds: vehicle` only where the catalogue gives none);
   what a row lets be set is an actuator in the catalogue;
-  a branch the file claims is covered signal by signal: each is some row's, or is left out with a reason;
+  a branch the file claims is covered signal by signal: each is some row's, or is left out with a reason (a key
+    `X.*` leaves out all under X; a branch may be one signal claimed alone);
   a deed a row names applies to the entity's class in her tables, and a place a row is at is a place of the car;
   a thing that opens, shuts or locks (her classes window, door, lock, shading) can be read as it stands: a yes or
     no with `stands`, or a position whose `ends` the catalogue gives; its words are car_things' family;
@@ -219,22 +220,31 @@ def problems(field, catalogue, applies=None):
         if not str(why or "").strip():
             out.append(f"gaps: {gap}: no reason")
     left = field.get("left_out") or {}
+    whole = [path[:-1] for path in left if path.endswith(".*")]      # a key `X.*`: every signal under X, with one reason
     for path, why in left.items():
-        if path not in catalogue:
-            out.append(f"left_out: {path}: no such signal in the catalogue")
-        if path in taken:
-            out.append(f"left_out: {path}: a row takes it as well")
+        if path.endswith(".*"):
+            under = [p for p in catalogue if p.startswith(path[:-1])]
+            if not under:
+                out.append(f"left_out: {path}: nothing under it in the catalogue")
+            for p in under:
+                if p in taken:
+                    out.append(f"left_out: {path}: a row takes {p} as well")
+        else:
+            if path not in catalogue:
+                out.append(f"left_out: {path}: no such signal in the catalogue")
+            if path in taken:
+                out.append(f"left_out: {path}: a row takes it as well")
         if not str(why or "").strip():
             out.append(f"left_out: {path}: no reason")
-    for branch in field.get("branches") or []:
-        under = [p for p in catalogue if p.startswith(branch + ".")]
+    for branch in field.get("branches") or []:                       # a branch, or one signal that is claimed alone
+        under = [p for p in catalogue if p == branch or p.startswith(branch + ".")]
         if not under:
             out.append(f"branches: {branch}: nothing under it in the catalogue")
         for path in under:
-            if path not in taken and path not in left:
+            if path not in taken and path not in left and not any(path.startswith(w) for w in whole):
                 out.append(f"branches: {path} is under {branch}, in no row and not left out")
     for path in taken:
-        if not any(path.startswith(b + ".") for b in field.get("branches") or []):
+        if not any(path == b or path.startswith(b + ".") for b in field.get("branches") or []):
             out.append(f"{path}: its branch is not among `branches`")
     side = (places.get("driver_side") or {})
     if side:

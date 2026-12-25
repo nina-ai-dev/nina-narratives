@@ -54,14 +54,14 @@ COUNTS = {"Vehicle.Cabin.HVAC": 31, "Vehicle.Cabin.Door": 44, "Vehicle.Body.Trun
 def test_a_covered_branch_is_covered_signal_by_signal():
     """Each branch whole: every signal under it is some row's or is left out with its reason, and no row is of
     another branch. The counts are the catalogue's (IVX-VEH-002 sections 5.1 to 5.5 name the same)."""
-    assert FIELD["branches"] == list(COUNTS)
+    assert FIELD["branches"][:len(COUNTS)] == list(COUNTS)     # the cabin's ten; a branch after them has a test file of its own
     rows = {path for e in FIELD["entities"].values() for _, path in car_field.paths(e)}
     assert not rows & set(FIELD["left_out"])
     covered = rows | set(FIELD["left_out"])
     for branch, count in COUNTS.items():
         under = {p for p in CATALOGUE if p.startswith(branch + ".")}
         assert len(under) == count and under <= covered, branch
-    assert len(covered) == sum(COUNTS.values()) == 556
+    assert len({p for p in covered if any(p.startswith(b + ".") for b in COUNTS)}) == sum(COUNTS.values()) == 556
 
 
 def test_a_thing_that_opens_shuts_or_locks_can_be_read_as_it_stands():
@@ -168,7 +168,8 @@ def test_what_is_set_on_the_cabins_things_and_what_waits():
     climate = {"station", "air_conditioning", "recirculation", "defroster", "cabin_air"}
     waits, acts = {}, {}
     for name, entity in FIELD["entities"].items():
-        if name in climate or name in LAMPS_OUTSIDE or name in WINDSHIELD:     # those two: ontology/test_car_field_lamps.py
+        if (name in climate or name in LAMPS_OUTSIDE or name in WINDSHIELD      # those two: ontology/test_car_field_lamps.py
+                or not any(entity["path"].startswith(b + ".") for b in COUNTS)):  # the rest of the car: test_car_field_thiscar.py
             continue
         for p_name, prop in entity["properties"].items():
             if "deeds" in prop:
