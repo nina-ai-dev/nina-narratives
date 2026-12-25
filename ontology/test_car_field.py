@@ -41,9 +41,14 @@ def test_the_extract_says_what_it_was_made_from():
     assert all(row["from"] == "" for path, row in CATALOGUE.items() if path.startswith("Vehicle.Cabin.HVAC."))   # the climate's are COVESA's own
 
 
+# The lamps outside and the windshield are read only and wait for the owner's question 2: test_car_field_lamps.py
+LAMPS_OUTSIDE = ("outside_lamps", "low_beam", "high_beam", "fog_lamp", "running_lamp", "parking_lamp", "license_plate_lamp",
+                 "direction_indicator", "hazard_lamps", "brake_lamp", "backup_lamp")
+WINDSHIELD = ("wiper", "wiper_drive", "washer_fluid", "windshield_heating")
 COUNTS = {"Vehicle.Cabin.HVAC": 31, "Vehicle.Cabin.Door": 44, "Vehicle.Body.Trunk": 10, "Vehicle.Body.Hood": 3, "Vehicle.Cabin.Sunroof": 5,
           "Vehicle.Cabin.RearShade": 3, "Vehicle.Cabin.Seat": 342, "Vehicle.Body.Mirrors": 12, "Vehicle.Cabin.RearviewMirror": 1,
-          "Vehicle.Cabin.Light": 43}
+          "Vehicle.Cabin.Light": 43,
+          "Vehicle.Body.Lights": 26, "Vehicle.Body.Windshield": 36}
 
 
 def test_a_covered_branch_is_covered_signal_by_signal():
@@ -56,7 +61,7 @@ def test_a_covered_branch_is_covered_signal_by_signal():
     for branch, count in COUNTS.items():
         under = {p for p in CATALOGUE if p.startswith(branch + ".")}
         assert len(under) == count and under <= covered, branch
-    assert len(covered) == sum(COUNTS.values()) == 494
+    assert len(covered) == sum(COUNTS.values()) == 556
 
 
 def test_a_thing_that_opens_shuts_or_locks_can_be_read_as_it_stands():
@@ -99,7 +104,8 @@ def test_a_part_names_its_whole_and_a_seats_place_is_a_place():
     """`part_of` is another entity of the table (car_things: what a thing is part of). A middle seat is a place."""
     wholes = {name: e["part_of"] for name, e in FIELD["entities"].items() if "part_of" in e}
     assert wholes == {"window_shade": "window", "door_lock": "door", "child_lock": "door", "trunk_lock": "trunk", "trunk_light": "trunk",
-                      "sunroof_shade": "sunroof", "mirror_heating": "mirror", "seat_warmth": "seat", "seat_massage": "seat"}
+                      "sunroof_shade": "sunroof", "mirror_heating": "mirror", "seat_warmth": "seat", "seat_massage": "seat",
+                      **{lamp: "outside_lamps" for lamp in LAMPS_OUTSIDE if lamp != "outside_lamps"}, "wiper_drive": "wiper"}
 
     def no_whole(field):
         field["entities"]["seat_massage"]["part_of"] = "chair"
@@ -162,7 +168,7 @@ def test_what_is_set_on_the_cabins_things_and_what_waits():
     climate = {"station", "air_conditioning", "recirculation", "defroster", "cabin_air"}
     waits, acts = {}, {}
     for name, entity in FIELD["entities"].items():
-        if name in climate:
+        if name in climate or name in LAMPS_OUTSIDE or name in WINDSHIELD:     # those two: ontology/test_car_field_lamps.py
             continue
         for p_name, prop in entity["properties"].items():
             if "deeds" in prop:
