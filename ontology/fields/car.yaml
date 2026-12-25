@@ -14,6 +14,8 @@
 #   no more); `none` for a word or a switch.
 # A property's `set`: `yes`; `never` (ours to read only, whatever the catalogue calls it); `ask`, with the question
 #   it waits for. A sensor is never `yes`.
+# An entity's `ruled`: which word of the owner lets it be set (the table `ruled` below). What a door or a lock lets
+#   be set carries one always: they are access to the car.
 # A property's `deeds`: her deeds that move it (behavior/activity): each must apply to the entity's class.
 # A property's `says`: for a switch, the word of the catalogue that carries each deed out. A window, the sunroof or
 #   a door is shut by the car's own one-shot switch and no other way, so that its pinch protection stays in charge:
@@ -56,6 +58,12 @@ places:
     Middle: middle
     Front: front
     Rear: rear
+
+# The owner's words that let a thing be set which waited for him, each with how it reached this file and its date.
+# An entity names the one it stands on (`ruled:`); car_field.py refuses a door or a lock that is set without one.
+ruled:
+  doors: "the owner, typed by hvac on s-51b22004 and relayed by ivx-controller on s-239a6e49, 2026-12-25: 'doors, locks, trunk and hood be operated crom cabin pluggin'"
+  seat: "the owner, typed by hvac on s-51b22004 and relayed by ivx-controller on s-239a6e49, 2026-12-25: 'nothing in precondition for seats adjustment'"
 
 entities:
   # A place in the cabin with air of its own: how warm, how strong the fan, where the air goes. There is a station
@@ -137,23 +145,27 @@ entities:
       position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: yes, deeds: [set], ends: vehicle}
       switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: yes, deeds: [begin, end], says: {begin: ONE_SHOT_CLOSE, end: ONE_SHOT_OPEN}}
 
-  # A door. Whether it is opened or closed from here at all is the owner's to say: read as it stands.
+  # A door. That it, its lock, the trunk and the hood are opened, shut, locked and unlocked from here is the owner's
+  # word (`ruled: doors`). To lock is to shut a lock and to unlock to open it: a lock is a closure of hers, and the
+  # car has no deed of its own for it. A door is shut by the car's one-shot switch only, as a window is.
   door:
+    ruled: doors
     class: door
     path: "Vehicle.Cabin.Door.{row}.{side}.{leaf}"
     at: {row: [Row1, Row2], side: [DriverSide, PassengerSide]}
     properties:
       stands: {leaf: IsOpen, type: actuator, datatype: boolean, bounds: none, set: never, stands: {true: opened, false: closed}}
-      position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: "ask: the owner, question 1 of IVX-VEH-002 (doors and locks are access to the car)", ends: vehicle}
-      switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: "ask: the owner, question 1 of IVX-VEH-002 (doors and locks are access to the car)"}
+      position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: yes, deeds: [open], ends: vehicle}
+      switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: yes, deeds: [open, shut], says: {open: ONE_SHOT_OPEN, shut: ONE_SHOT_CLOSE}}
 
   door_lock:
+    ruled: doors
     class: lock
     part_of: door
     path: "Vehicle.Cabin.Door.{row}.{side}.{leaf}"
     at: {row: [Row1, Row2], side: [DriverSide, PassengerSide]}
     properties:
-      stands: {leaf: IsLocked, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner, question 1 of IVX-VEH-002 (doors and locks are access to the car)", stands: {true: closed, false: opened}}
+      stands: {leaf: IsLocked, type: actuator, datatype: boolean, bounds: none, set: yes, deeds: [open, shut], stands: {true: closed, false: opened}}
 
   # The lock that keeps a door from being opened from inside. Measured only.
   child_lock:
@@ -166,21 +178,23 @@ entities:
 
   # The trunk, at the rear or (where a vehicle has one) at the front, with its lock and its lamp.
   trunk:
+    ruled: doors
     class: door
     path: "Vehicle.Body.Trunk.{end}.{leaf}"
     at: {end: [Front, Rear]}
     properties:
       stands: {leaf: IsOpen, type: actuator, datatype: boolean, bounds: none, set: never, stands: {true: opened, false: closed}}
-      position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: "ask: the owner, question 1 of IVX-VEH-002 (doors and locks are access to the car)", ends: vehicle}
-      switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: "ask: the owner, question 1 of IVX-VEH-002 (doors and locks are access to the car)"}
+      position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: yes, deeds: [open], ends: vehicle}
+      switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: yes, deeds: [open, shut], says: {open: ONE_SHOT_OPEN, shut: ONE_SHOT_CLOSE}}
 
   trunk_lock:
+    ruled: doors
     class: lock
     part_of: trunk
     path: "Vehicle.Body.Trunk.{end}.{leaf}"
     at: {end: [Front, Rear]}
     properties:
-      stands: {leaf: IsLocked, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner, question 1 of IVX-VEH-002 (doors and locks are access to the car)", stands: {true: closed, false: opened}}
+      stands: {leaf: IsLocked, type: actuator, datatype: boolean, bounds: none, set: yes, deeds: [open, shut], stands: {true: closed, false: opened}}
   trunk_light:
     class: lighting
     part_of: trunk
@@ -190,13 +204,14 @@ entities:
       going: {leaf: IsLightOn, type: actuator, datatype: boolean, bounds: none, set: yes, deeds: [begin, end]}
 
   hood:
+    ruled: doors
     class: door
     path: "Vehicle.Body.Hood.{leaf}"
     at: front
     properties:
       stands: {leaf: IsOpen, type: actuator, datatype: boolean, bounds: none, set: never, stands: {true: opened, false: closed}}
-      position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: "ask: the owner, question 1 of IVX-VEH-002 (doors and locks are access to the car)", ends: vehicle}
-      switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: "ask: the owner, question 1 of IVX-VEH-002 (doors and locks are access to the car)"}
+      position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: yes, deeds: [open], ends: vehicle}
+      switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: yes, deeds: [open, shut], says: {open: ONE_SHOT_OPEN, shut: ONE_SHOT_CLOSE}}
 
   # The sunroof. Its position is measured only, and the catalogue says what its ends are: tilted is not closed.
   # It is moved by its switch alone.
@@ -299,31 +314,33 @@ entities:
   # relayed it, 2026-12-25): position, height, the seat's angle, the cushion's angle, its depth and its sides, the
   # backrest, the backrest's sides, the lumbar's height and its depth. Nine of them are signals here; the cushion's
   # own angle has none in the catalogue and is a gap (`gaps`, below), not an invented row. A seat moves a person,
-  # so none of them is set before the owner has said what must hold. The rest is read, the headrest too.
+  # so that they are set at all, and with no condition, is the owner's word (`ruled: seat`). The rest is read, the
+  # headrest too.
   seat:
+    ruled: seat
     class: adjusting
     path: "Vehicle.Cabin.Seat.{row}.{side}.{leaf}"
     at: {row: [Row1, Row2], side: [DriverSide, Middle, PassengerSide]}
     properties:
-      position: {leaf: Position, type: actuator, datatype: uint16, unit: mm, bounds: [0, null], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
-      height: {leaf: Height, type: actuator, datatype: uint16, unit: mm, bounds: [0, null], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
-      tilt: {leaf: Tilt, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
-      recline: {leaf: Backrest.Recline, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
-      lumbar: {leaf: Backrest.LumbarSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
+      position: {leaf: Position, type: actuator, datatype: uint16, unit: mm, bounds: [0, null], set: yes, deeds: [set, raise, lower]}
+      height: {leaf: Height, type: actuator, datatype: uint16, unit: mm, bounds: [0, null], set: yes, deeds: [set, raise, lower]}
+      tilt: {leaf: Tilt, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: yes, deeds: [set, raise, lower]}
+      recline: {leaf: Backrest.Recline, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: yes, deeds: [set, raise, lower]}
+      lumbar: {leaf: Backrest.LumbarSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: yes, deeds: [set, raise, lower]}
       headrest_height: {leaf: Headrest.Height, type: actuator, datatype: uint8, unit: mm, bounds: [0, null], set: never}
-      cushion_length: {leaf: Seating.Length, type: actuator, datatype: uint16, unit: mm, bounds: [0, null], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
+      cushion_length: {leaf: Seating.Length, type: actuator, datatype: uint16, unit: mm, bounds: [0, null], set: yes, deeds: [set, raise, lower]}
       headrest_angle: {leaf: Headrest.Angle, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: never}
       belt_height: {leaf: SeatBeltHeight, type: actuator, datatype: uint16, unit: mm, bounds: vehicle, set: never}
-      lumbar_height: {leaf: Backrest.LumbarHeight, type: actuator, datatype: uint8, unit: mm, bounds: [0, null], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
+      lumbar_height: {leaf: Backrest.LumbarHeight, type: actuator, datatype: uint8, unit: mm, bounds: [0, null], set: yes, deeds: [set, raise, lower]}
       lumbar_top: {leaf: Backrest.TopLumbarSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
       lumbar_mid: {leaf: Backrest.MidLumbarSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
       lumbar_bottom: {leaf: Backrest.BottomLumbarSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
-      bolster: {leaf: Backrest.SideBolsterSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
+      bolster: {leaf: Backrest.SideBolsterSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: yes, deeds: [set, raise, lower]}
       bolster_left: {leaf: Backrest.SideBolsterSupportLeft, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
       bolster_right: {leaf: Backrest.SideBolsterSupportRight, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
       shoulder: {leaf: Backrest.UpperShoulderSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
-      cushion_bolster_left: {leaf: Seating.SideBolsterSupportLeft, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
-      cushion_bolster_right: {leaf: Seating.SideBolsterSupportRight, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
+      cushion_bolster_left: {leaf: Seating.SideBolsterSupportLeft, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: yes, deeds: [set, raise, lower]}
+      cushion_bolster_right: {leaf: Seating.SideBolsterSupportRight, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: yes, deeds: [set, raise, lower]}
 
   # A seat made warmer or cooler for the one who sits in it: below 0 it cools, at 0 it is off (so it begins and
   # ends by the same signal it is set by).

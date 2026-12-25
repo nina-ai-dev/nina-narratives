@@ -16,6 +16,7 @@ What it holds (each has a planted fault in test_car_field.py):
   a position of such a thing says what its ends are, or that the vehicle must say it (`ends: vehicle`);
   what a thing is part of is an entity of this file;
   a gap (what a thing has and the catalogue has no signal for) names an entity, is no row, and says why;
+  a door or a lock that is set stands on a word of the owner, and every such word is one an entity stands on;
   what is set names its deeds and what names a deed is set; a switch says the word that carries each deed out;
   a window, the sunroof or a door is shut by the car's own one-shot switch and never by a position;
   the conditions (fields/car-conditions.yaml) have a deed, a class, states of the car and what it gives, and no
@@ -37,6 +38,7 @@ THINGS = os.path.join(os.path.dirname(HERE), "interfaces", "car", "car_things.ll
 STANDING = ("window", "door", "lock", "shading")   # her classes of what opens, shuts or locks
 CLOSES_ON_A_HAND = ("window", "door")              # shut by the car's own one-shot switch only
 OWNERS = ("door", "lock", "adjusting")             # a condition on these is the owner's ruling, with his words
+ACCESS = ("door", "lock")                          # what these let be set stands on a word of the owner (`ruled`)
 CONDITIONS = os.path.join(HERE, "fields", "car-conditions.yaml")
 AMISS = os.path.join(HERE, "fields", "car-amiss.yaml")
 STATE = os.path.join(os.path.dirname(HERE), "interfaces", "car", "car_state.llp")
@@ -100,7 +102,7 @@ def number(text):
 
 def problems(field, catalogue, applies=None):
     applies = applies or applying()
-    out, taken = [], set()
+    out, taken, taken_words = [], set(), set()
     places = field.get("places") or {}
     known = (set(places.get("whole", [])) | set(places.get("ends", [])) | set(places.get("sides", [])) | set(places.get("rows", []))
              | set(places.get("in_a_row", [])))
@@ -112,6 +114,14 @@ def problems(field, catalogue, applies=None):
             place = spelled.get(word, word)
             if place not in known and place not in ("driver_side", "passenger_side"):
                 out.append(f"{e_name}: '{word}' is no place of the car")
+        word, sets = entity.get("ruled"), [n for n, q in (entity.get("properties") or {}).items() if str(q.get("set")) in ("True", "yes")]
+        if word is not None and not str((field.get("ruled") or {}).get(word) or "").strip():
+            out.append(f"{e_name}: ruled by '{word}', which is no word in `ruled`")
+        if word is not None and not sets:
+            out.append(f"{e_name}: it names a word of the owner and sets nothing")
+        if word is None and sets and entity.get("class") in ACCESS:
+            out.append(f"{e_name}: a {entity['class']} that is set ({', '.join(sets)}) and stands on no word of the owner (`ruled`)")
+        taken_words.add(word)
         whole = entity.get("part_of")
         if whole is not None and (whole not in field["entities"] or whole == e_name):
             out.append(f"{e_name}: part of '{whole}', which is no other entity here")
@@ -180,6 +190,9 @@ def problems(field, catalogue, applies=None):
                 out.append(f"{where}: set: yes, and the catalogue calls it a {row['type']}")
             if setting not in ("True", "yes", "never") and not setting.startswith("ask"):
                 out.append(f"{where}: set must be yes, never or ask ..., not '{setting}'")
+    for word in field.get("ruled") or {}:
+        if word not in taken_words:
+            out.append(f"ruled: '{word}': no entity stands on it")
     for gap, why in (field.get("gaps") or {}).items():
         e, _, prop = gap.partition(".")
         if e not in field["entities"]:

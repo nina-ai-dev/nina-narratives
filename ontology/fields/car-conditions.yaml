@@ -11,6 +11,9 @@
 # There is no column for a person, a seat or a role, and ontology/car_field.py refuses a row that has one: in a car
 # every voice carries authority and every touch is authorised (the owner, 2026-12-24). A row on a door, a lock or
 # a seat that moves is the owner's ruling and carries his words in `ruled`; none is written before he has said it.
+# For a seat he has said it, 2026-12-25: 'nothing in precondition for seats adjustment'; so there is no row for a
+# seat, and one that appears carries a later word of his. For doors, locks, the trunk and the hood he has said that
+# they are operated, and no condition yet: none is written here before he has.
 field: car_conditions
 states: interfaces/car/car_state.llp
 rows:

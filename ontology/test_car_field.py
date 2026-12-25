@@ -135,7 +135,7 @@ def test_bounds_with_one_end_and_what_is_never_set():
     assert len(hand) == 24 and all(p["set"] == "never" and "deeds" not in p and p["leaf"].endswith("SwitchEngaged") for p in hand.values())
     assert sum(1 for _ in car_field.paths(FIELD["entities"]["seat_hand"])) == 144
     # the ten movements of a seat: nine are signals (the cushion's sides are two), the cushion's own angle is a gap
-    moved = {n for n, p in seat.items() if str(p["set"]).startswith("ask: the owner")}
+    moved = {n for n, p in seat.items() if "deeds" in p}
     assert moved == {"position", "height", "tilt", "cushion_length", "cushion_bolster_left", "cushion_bolster_right", "recline", "bolster",
                      "lumbar_height", "lumbar"}
     assert seat["headrest_height"]["set"] == "never" and list(FIELD["gaps"]) == ["seat.cushion_angle"]
@@ -156,8 +156,8 @@ def test_bounds_with_one_end_and_what_is_never_set():
 
 
 def test_what_is_set_on_the_cabins_things_and_what_waits():
-    """Part 2.2: a row is set where nothing waits for a ruling. Doors, the trunk, the hood, their locks and a seat's
-    place are read, and each says whose word it waits for; no row waits for anything else."""
+    """Part 2.2: a row is set where nothing waits for a ruling. Part 2.3: doors, the trunk, the hood, their locks and
+    a seat's ten movements are set too, each on a word of the owner that its entity names; nothing waits any more."""
     climate = {"station", "air_conditioning", "recirculation", "defroster", "cabin_air"}
     waits, acts = {}, {}
     for name, entity in FIELD["entities"].items():
@@ -168,8 +168,7 @@ def test_what_is_set_on_the_cabins_things_and_what_waits():
                 acts.setdefault(name, {})[p_name] = prop["deeds"]
             elif prop["set"] != "never":
                 waits.setdefault(prop["set"].split(" (")[0], set()).add(name)
-    assert waits == {"ask: the owner, question 1 of IVX-VEH-002": {"door", "door_lock", "trunk", "trunk_lock", "hood"},
-                     "ask: the owner: what must hold before a seat moves": {"seat"}}
+    assert waits == {}
     assert acts["window"] == {"position": ["open"], "switch": ["open", "shut"]}
     assert acts["sunroof"] == {"switch": ["open", "shut"]}
     for shade in ("window_shade", "sunroof_shade", "rear_shade"):     # a shade begins and ends: it is not opened and shut
@@ -178,7 +177,52 @@ def test_what_is_set_on_the_cabins_things_and_what_waits():
     assert acts["seat_warmth"]["whole"] == ["begin", "end", "set", "raise", "lower"] and acts["seat_massage"] == {"level": ["begin", "end", "set", "raise", "lower"], "kind_going": ["set"]}
     assert acts["mirror"] == {"pan": ["set", "raise", "lower"], "tilt": ["set", "raise", "lower"], "yaw": ["set", "raise", "lower"], "folded": ["set"]}
     assert set(acts) == {"window", "window_shade", "sunroof", "sunroof_shade", "rear_shade", "trunk_light", "mirror", "mirror_heating", "rearview_mirror",
-                         "ambient_light", "spotlight", "light_bar", "dome_light", "glove_box_light", "seat_warmth", "seat_massage"}
+                         "ambient_light", "spotlight", "light_bar", "dome_light", "glove_box_light", "seat_warmth", "seat_massage",
+                         "door", "door_lock", "trunk", "trunk_lock", "hood", "seat"}
+
+
+def test_doors_locks_and_a_seat_are_set_on_the_owners_word():
+    """Part 2.3. Doors, the trunk and the hood are opened and shut, their locks shut (locked) and opened (unlocked),
+    and a seat's ten movements set, because the owner said so (2026-12-25); each entity names the word it stands on.
+    A door is shut by the car's one-shot switch only, as a window is. The child lock stays read. Planted: a door set
+    on no word; a word that is not there; a word nothing stands on; a word on an entity that sets nothing."""
+    e = FIELD["entities"]
+    for name in ("door", "trunk", "hood"):
+        props = e[name]["properties"]
+        assert e[name]["ruled"] == "doors" and props["position"]["deeds"] == ["open"], name
+        assert props["switch"]["deeds"] == ["open", "shut"] and props["switch"]["says"] == {"open": "ONE_SHOT_OPEN", "shut": "ONE_SHOT_CLOSE"}, name
+    for name in ("door_lock", "trunk_lock"):
+        lock = e[name]["properties"]["stands"]
+        assert e[name]["ruled"] == "doors" and lock["deeds"] == ["open", "shut"] and lock["stands"] == {True: "closed", False: "opened"}, name
+    assert e["child_lock"]["properties"]["stands"]["set"] == "never" and "ruled" not in e["child_lock"]
+    moved = {n: q["deeds"] for n, q in e["seat"]["properties"].items() if "deeds" in q}
+    assert e["seat"]["ruled"] == "seat" and len(moved) == 10 and all(d == ["set", "raise", "lower"] for d in moved.values())
+    assert "headrest_height" not in moved
+    assert "operated" in FIELD["ruled"]["doors"] and "nothing in precondition" in FIELD["ruled"]["seat"]
+    assert all("2026-12-25" in w for w in FIELD["ruled"].values())
+    # his word on a seat is that nothing must hold: the conditions have no row for it, and none of ours for a door
+    rows = car_field.load(car_field.CONDITIONS)["rows"]
+    assert [r["class"] for r in rows] == ["window"]
+
+    def no_word(field):
+        del field["entities"]["hood"]["ruled"]
+    assert planted(no_word) == ["hood: a door that is set (position, switch) and stands on no word of the owner (`ruled`)"]
+
+    def no_such(field):
+        field["entities"]["trunk_lock"]["ruled"] = "locks"
+    assert planted(no_such) == ["trunk_lock: ruled by 'locks', which is no word in `ruled`"]
+
+    def unused(field):
+        field["ruled"]["wipers"] = "as if he had said it"
+    assert planted(unused) == ["ruled: 'wipers': no entity stands on it"]
+
+    def idle(field):
+        field["entities"]["child_lock"]["ruled"] = "doors"
+    assert planted(idle) == ["child_lock: it names a word of the owner and sets nothing"]
+
+    def by_position(field):
+        field["entities"]["door"]["properties"]["position"]["deeds"] = ["open", "shut"]
+    assert planted(by_position) == ["door.position: it is shut by the car's own one-shot switch only, never by a position or a held switch"]
 
 
 def test_an_opening_is_shut_by_the_cars_one_shot_switch_only():
@@ -219,8 +263,12 @@ def test_an_opening_is_shut_by_the_cars_one_shot_switch_only():
     assert planted(no_deed) == ["dome_light.going: set: yes, and no deed of hers moves it"]
 
     def not_set(field):
-        field["entities"]["door"]["properties"]["switch"]["deeds"] = ["open"]
-    assert planted(not_set) == ["door.switch: it names deeds and is not set", "door.switch: a switch, and nothing says which of its words is 'open'"]
+        field["entities"]["seat"]["properties"]["headrest_height"]["deeds"] = ["set"]
+    assert planted(not_set) == ["seat.headrest_height: it names deeds and is not set"]
+
+    def says_nothing(field):
+        del field["entities"]["door"]["properties"]["switch"]["says"]["open"]
+    assert planted(says_nothing) == ["door.switch: a switch, and nothing says which of its words is 'open'"]
 
     def a_shade_opened(field):   # her tables do not apply open to shading
         field["entities"]["rear_shade"]["properties"]["switch"].update(deeds=["open", "end"], says={"open": "ONE_SHOT_OPEN", "end": "ONE_SHOT_OPEN"})
@@ -301,6 +349,7 @@ def test_planted_a_sensor_that_may_be_set():
 
     def with_a_deed(field):   # the same on a thing of a class, with a deed that applies: only the catalogue's kind refuses it
         field["entities"]["child_lock"]["properties"]["stands"].update(set="yes", deeds=["shut"])
+        field["entities"]["child_lock"]["ruled"] = "doors"     # even on the owner's word: the catalogue's kind decides
     problems = planted(with_a_deed)
     assert len(problems) == 4 and all(p.endswith("set: yes, and the catalogue calls it a sensor") for p in problems)
 
