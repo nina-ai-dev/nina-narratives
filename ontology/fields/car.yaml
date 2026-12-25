@@ -68,7 +68,7 @@ places:
 # An entity names the one it stands on (`ruled:`); car_field.py refuses a door or a lock that is set without one.
 ruled:
   doors: "the owner, typed by hvac on s-51b22004 and relayed by ivx-controller on s-239a6e49, 2026-12-25: 'doors, locks, trunk and hood be operated crom cabin pluggin'"
-  seat: "the owner, typed by hvac on s-51b22004 and relayed by ivx-controller on s-239a6e49, 2026-12-25: 'nothing in precondition for seats adjustment'"
+  seat: "the owner, typed by hvac on s-51b22004, 2026-12-25: 'nothing in precondition for seats adjustment'; and after it: 'We don't need all controls on the seats. only move back and forward, map it to rotary controller. The rest user will use physical controls'; 'you still read all signals and show changes in cards'"
 
 entities:
   # A place in the cabin with air of its own: how warm, how strong the fan, where the air goes. There is a station
@@ -150,16 +150,18 @@ entities:
       position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: yes, deeds: [set], ends: vehicle}
       switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: yes, deeds: [begin, end], says: {begin: ONE_SHOT_CLOSE, end: ONE_SHOT_OPEN}}
 
-  # A door. That it, its lock, the trunk and the hood are opened, shut, locked and unlocked from here is the owner's
-  # word (`ruled: doors`). To lock is to shut a lock and to unlock to open it: a lock is a closure of hers, and the
-  # car has no deed of its own for it. A door is shut by the car's one-shot switch only, as a window is.
+  # A door. That it, its lock, the trunk and the hood are opened, shut, locked and unlocked from here is the
+  # owner's word. A door, the trunk and the hood are opened by their yes or no (IsOpen, which is what the Cabin plugin asks
+  # for) or by their switch; they are SHUT by the one-shot switch only: whether a no on IsOpen may shut one is not
+  # agreed, and until it is the table does not let it. The owner's word: `ruled: doors`. To lock is to shut a lock
+  # and to unlock to open it: a lock is a closure of hers, and the car has no deed of its own for it.
   door:
     ruled: doors
     class: door
     path: "Vehicle.Cabin.Door.{row}.{side}.{leaf}"
     at: {row: [Row1, Row2], side: [DriverSide, PassengerSide]}
     properties:
-      stands: {leaf: IsOpen, type: actuator, datatype: boolean, bounds: none, set: never, stands: {true: opened, false: closed}}
+      stands: {leaf: IsOpen, type: actuator, datatype: boolean, bounds: none, set: yes, deeds: [open], stands: {true: opened, false: closed}}
       position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: yes, deeds: [open], ends: vehicle}
       switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: yes, deeds: [open, shut], says: {open: ONE_SHOT_OPEN, shut: ONE_SHOT_CLOSE}}
 
@@ -188,7 +190,7 @@ entities:
     path: "Vehicle.Body.Trunk.{end}.{leaf}"
     at: {end: [Front, Rear]}
     properties:
-      stands: {leaf: IsOpen, type: actuator, datatype: boolean, bounds: none, set: never, stands: {true: opened, false: closed}}
+      stands: {leaf: IsOpen, type: actuator, datatype: boolean, bounds: none, set: yes, deeds: [open], stands: {true: opened, false: closed}}
       position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: yes, deeds: [open], ends: vehicle}
       switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: yes, deeds: [open, shut], says: {open: ONE_SHOT_OPEN, shut: ONE_SHOT_CLOSE}}
 
@@ -214,7 +216,7 @@ entities:
     path: "Vehicle.Body.Hood.{leaf}"
     at: front
     properties:
-      stands: {leaf: IsOpen, type: actuator, datatype: boolean, bounds: none, set: never, stands: {true: opened, false: closed}}
+      stands: {leaf: IsOpen, type: actuator, datatype: boolean, bounds: none, set: yes, deeds: [open], stands: {true: opened, false: closed}}
       position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: yes, deeds: [open], ends: vehicle}
       switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: yes, deeds: [open, shut], says: {open: ONE_SHOT_OPEN, shut: ONE_SHOT_CLOSE}}
 
@@ -318,8 +320,9 @@ entities:
   # A seat as it is placed and shaped. A seat's adjustment covers ten movements (the owner, as ivx-controller
   # relayed it, 2026-12-25): position, height, the seat's angle, the cushion's angle, its depth and its sides, the
   # backrest, the backrest's sides, the lumbar's height and its depth. Nine of them are signals here; the cushion's
-  # own angle has none in the catalogue and is a gap (`gaps`, below), not an invented row. A seat moves a person,
-  # so that they are set at all, and with no condition, is the owner's word (`ruled: seat`). The rest is read, the
+  # own angle has none in the catalogue and is a gap (`gaps`, below), not an invented row. Of the ten, ONE is moved
+  # from here: the seat back and forward (Position), with no condition, by the owner's words (`ruled: seat`). The
+  # other nine are read and shown: the person moves them with the seat's own controls. The rest is read, the
   # headrest too.
   seat:
     ruled: seat
@@ -328,24 +331,24 @@ entities:
     at: {row: [Row1, Row2], side: [DriverSide, Middle, PassengerSide]}
     properties:
       position: {leaf: Position, type: actuator, datatype: uint16, unit: mm, bounds: [0, null], set: yes, deeds: [set, raise, lower]}
-      height: {leaf: Height, type: actuator, datatype: uint16, unit: mm, bounds: [0, null], set: yes, deeds: [set, raise, lower]}
-      tilt: {leaf: Tilt, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: yes, deeds: [set, raise, lower]}
-      recline: {leaf: Backrest.Recline, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: yes, deeds: [set, raise, lower]}
-      lumbar: {leaf: Backrest.LumbarSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: yes, deeds: [set, raise, lower]}
+      height: {leaf: Height, type: actuator, datatype: uint16, unit: mm, bounds: [0, null], set: never}
+      tilt: {leaf: Tilt, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: never}
+      recline: {leaf: Backrest.Recline, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: never}
+      lumbar: {leaf: Backrest.LumbarSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
       headrest_height: {leaf: Headrest.Height, type: actuator, datatype: uint8, unit: mm, bounds: [0, null], set: never}
-      cushion_length: {leaf: Seating.Length, type: actuator, datatype: uint16, unit: mm, bounds: [0, null], set: yes, deeds: [set, raise, lower]}
+      cushion_length: {leaf: Seating.Length, type: actuator, datatype: uint16, unit: mm, bounds: [0, null], set: never}
       headrest_angle: {leaf: Headrest.Angle, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: never}
       belt_height: {leaf: SeatBeltHeight, type: actuator, datatype: uint16, unit: mm, bounds: vehicle, set: never}
-      lumbar_height: {leaf: Backrest.LumbarHeight, type: actuator, datatype: uint8, unit: mm, bounds: [0, null], set: yes, deeds: [set, raise, lower]}
+      lumbar_height: {leaf: Backrest.LumbarHeight, type: actuator, datatype: uint8, unit: mm, bounds: [0, null], set: never}
       lumbar_top: {leaf: Backrest.TopLumbarSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
       lumbar_mid: {leaf: Backrest.MidLumbarSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
       lumbar_bottom: {leaf: Backrest.BottomLumbarSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
-      bolster: {leaf: Backrest.SideBolsterSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: yes, deeds: [set, raise, lower]}
+      bolster: {leaf: Backrest.SideBolsterSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
       bolster_left: {leaf: Backrest.SideBolsterSupportLeft, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
       bolster_right: {leaf: Backrest.SideBolsterSupportRight, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
       shoulder: {leaf: Backrest.UpperShoulderSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
-      cushion_bolster_left: {leaf: Seating.SideBolsterSupportLeft, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: yes, deeds: [set, raise, lower]}
-      cushion_bolster_right: {leaf: Seating.SideBolsterSupportRight, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: yes, deeds: [set, raise, lower]}
+      cushion_bolster_left: {leaf: Seating.SideBolsterSupportLeft, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
+      cushion_bolster_right: {leaf: Seating.SideBolsterSupportRight, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
 
   # A seat made warmer or cooler for the one who sits in it: below 0 it cools, at 0 it is off (so it begins and
   # ends by the same signal it is set by).

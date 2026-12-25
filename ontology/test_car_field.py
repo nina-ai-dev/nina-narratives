@@ -135,9 +135,10 @@ def test_bounds_with_one_end_and_what_is_never_set():
     assert len(hand) == 24 and all(p["set"] == "never" and "deeds" not in p and p["leaf"].endswith("SwitchEngaged") for p in hand.values())
     assert sum(1 for _ in car_field.paths(FIELD["entities"]["seat_hand"])) == 144
     # the ten movements of a seat: nine are signals (the cushion's sides are two), the cushion's own angle is a gap
-    moved = {n for n, p in seat.items() if "deeds" in p}
-    assert moved == {"position", "height", "tilt", "cushion_length", "cushion_bolster_left", "cushion_bolster_right", "recline", "bolster",
-                     "lumbar_height", "lumbar"}
+    ten = {"position", "height", "tilt", "cushion_length", "cushion_bolster_left", "cushion_bolster_right", "recline", "bolster", "lumbar_height", "lumbar"}
+    assert all(seat[n]["type"] == "actuator" for n in ten)
+    # of the ten, one is moved from here (the owner, 2026-12-25): back and forward; the others are read and shown
+    assert {n for n, p in seat.items() if "deeds" in p} == {"position"} and all(seat[n]["set"] == "never" for n in ten - {"position"})
     assert seat["headrest_height"]["set"] == "never" and list(FIELD["gaps"]) == ["seat.cushion_angle"]
 
     def invented(field):
@@ -190,14 +191,19 @@ def test_doors_locks_and_a_seat_are_set_on_the_owners_word():
     for name in ("door", "trunk", "hood"):
         props = e[name]["properties"]
         assert e[name]["ruled"] == "doors" and props["position"]["deeds"] == ["open"], name
+        assert props["stands"]["deeds"] == ["open"], name       # opened by its yes or no too; shut by the one-shot switch only
         assert props["switch"]["deeds"] == ["open", "shut"] and props["switch"]["says"] == {"open": "ONE_SHOT_OPEN", "shut": "ONE_SHOT_CLOSE"}, name
     for name in ("door_lock", "trunk_lock"):
         lock = e[name]["properties"]["stands"]
         assert e[name]["ruled"] == "doors" and lock["deeds"] == ["open", "shut"] and lock["stands"] == {True: "closed", False: "opened"}, name
     assert e["child_lock"]["properties"]["stands"]["set"] == "never" and "ruled" not in e["child_lock"]
     moved = {n: q["deeds"] for n, q in e["seat"]["properties"].items() if "deeds" in q}
-    assert e["seat"]["ruled"] == "seat" and len(moved) == 10 and all(d == ["set", "raise", "lower"] for d in moved.values())
-    assert "headrest_height" not in moved
+    assert e["seat"]["ruled"] == "seat" and moved == {"position": ["set", "raise", "lower"]}
+    assert "only move back and forward" in FIELD["ruled"]["seat"]
+
+    def shut_by_a_no(field):
+        field["entities"]["trunk"]["properties"]["stands"]["deeds"] = ["open", "shut"]
+    assert planted(shut_by_a_no) == ["trunk.stands: it is shut by the car's own one-shot switch only, never by a position or a held switch"]
     assert "operated" in FIELD["ruled"]["doors"] and "nothing in precondition" in FIELD["ruled"]["seat"]
     assert all("2026-12-25" in w for w in FIELD["ruled"].values())
     # his word on a seat is that nothing must hold: the conditions have no row for it, and none of ours for a door
@@ -206,7 +212,7 @@ def test_doors_locks_and_a_seat_are_set_on_the_owners_word():
 
     def no_word(field):
         del field["entities"]["hood"]["ruled"]
-    assert planted(no_word) == ["hood: a door that is set (position, switch) and stands on no word of the owner (`ruled`)"]
+    assert planted(no_word) == ["hood: a door that is set (stands, position, switch) and stands on no word of the owner (`ruled`)"]
 
     def no_such(field):
         field["entities"]["trunk_lock"]["ruled"] = "locks"
