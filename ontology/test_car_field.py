@@ -177,7 +177,7 @@ def test_what_is_set_on_the_cabins_things_and_what_waits():
             elif prop["set"] != "never":
                 waits.setdefault(prop["set"].split(" (")[0], set()).add(name)
     assert waits == {}
-    assert acts["window"] == {"position": ["open"], "switch": ["open", "shut"]}
+    assert acts["window"] == {"position": ["open", "shut"], "switch": ["open", "shut"]}      # a window's position may shut it
     assert acts["sunroof"] == {"switch": ["open", "shut"]}
     for shade in ("window_shade", "sunroof_shade", "rear_shade"):     # a shade begins and ends: it is not opened and shut
         assert acts[shade] == {"position": ["set"], "switch": ["begin", "end"]}, shade
@@ -244,12 +244,14 @@ def test_an_opening_is_shut_by_the_cars_one_shot_switch_only():
     not say its word; a word that is none of the switch's; a word for a deed the row does not have; what is set
     with no deed, and a deed on what is not set."""
     window = FIELD["entities"]["window"]["properties"]
-    assert window["switch"]["says"] == {"open": "ONE_SHOT_OPEN", "shut": "ONE_SHOT_CLOSE"} and "shut" not in window["position"]["deeds"]
+    assert window["switch"]["says"] == {"open": "ONE_SHOT_OPEN", "shut": "ONE_SHOT_CLOSE"}
+    # a window may be shut by its position (ivx-controller, 2026-12-25: its own target; the pinch protection is the car's)
+    assert window["position"]["deeds"] == ["open", "shut"]
     assert FIELD["entities"]["sunroof"]["properties"]["switch"]["to"] == {"tilted": "TILT_UP"}
 
-    def by_position(field):
-        field["entities"]["window"]["properties"]["position"]["deeds"] = ["open", "shut"]
-    assert planted(by_position) == ["window.position: it is shut by the car's own one-shot switch only, never by a position or a held switch"]
+    def held_window(field):       # by a switch, a window too is shut by the one-shot word only
+        field["entities"]["window"]["properties"]["switch"]["says"]["shut"] = "CLOSE"
+    assert planted(held_window) == ["window.switch: it is shut by the car's own one-shot switch only, never by a position or a held switch"]
 
     def held(field):
         field["entities"]["sunroof"]["properties"]["switch"]["says"]["shut"] = "CLOSE"
@@ -465,3 +467,29 @@ def test_how_a_thing_is_is_a_yes_or_no_read_with_the_contracts_words():
     def set_too(field):
         field["entities"]["dome_light"]["properties"]["going"]["condition"] = {True: "defect", False: "sound"}
     assert planted(set_too) == ["dome_light.going: how a thing is is read, never set"]
+
+
+def test_what_is_asked_of_the_owner_is_no_row():
+    """Two reports of his word on doors differ in shutting and locking while driving, and 'standing but not parked'
+    is not said: asked, written down as asked, and read by nobody as a condition (ivx-controller, 2026-12-25). An
+    entry that a row answers is refused, and so is one that gives something."""
+    table = car_field.load(car_field.CONDITIONS)
+    rows, entries = table["rows"], table["asked"]
+    assert car_field.asked(entries, rows, FIELD, APPLIES) == []                                         # CONTROL
+    assert [(e["deed"], e["class"], e["car"]) for e in entries] == [("shut", "door", ["driving"]), ("shut", "lock", ["driving"]),
+                                                                     ("open", "door", ["started"]), ("open", "lock", ["started"])]
+    assert not [r for r in rows if r["deed"] == "shut" or "started" in r["car"]]      # none of them is a row by guess
+    answered = dict(entries[0], deed="open")
+    assert car_field.asked([answered], rows, FIELD, APPLIES) == ["asked, entry 1: open on door in driving has a row: it is answered"]
+    assert car_field.asked([dict(entries[0], gives="refused")], rows, FIELD, APPLIES) == [
+        "asked, entry 1: 'gives': what is asked has a deed, a class, states of the car and the question; it gives nothing"]
+    assert car_field.asked([dict(entries[0], question="")], rows, FIELD, APPLIES) == ["asked, entry 1: no question"]
+
+
+def test_two_faults_at_once_have_an_order():
+    """A thing is exactly one of the contract's conditions; where the car says two, the first of blocked, defect, worn,
+    low is given (ivx-controller, 2026-12-25). The order names every word but sound, once."""
+    import yaml
+    state = yaml.safe_load(open(os.path.join(os.path.dirname(car_field.THINGS), "car_things.yaml"), encoding="utf-8"))["ports"]["state"]
+    assert state["order"] == ["blocked", "defect", "worn", "low"]
+    assert sorted(state["order"]) == sorted(w for w in car_field.how_it_is() if w != "sound")

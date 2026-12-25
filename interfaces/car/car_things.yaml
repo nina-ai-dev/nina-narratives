@@ -27,6 +27,9 @@ ports:
     keys: [thing]
     gives: "condition(thing, condition)"
     family: [sound, worn, low, defect, blocked, condition_unknown]   # exclusive: exactly one
+    # Where the car says two of a thing at once (a wiper worn and blocked), the one given is the first of blocked,
+    # defect, worn, low (ivx-controller, 2026-12-25); the others are told in the detail, by the reading tool.
+    order: [blocked, defect, worn, low]
     unknown: condition_unknown                                       # never sound
   asked:
     world_port: asked

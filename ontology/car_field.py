@@ -37,7 +37,8 @@ import vss_extract  # noqa: E402
 FIELD = os.path.join(HERE, "fields", "car.yaml")
 THINGS = os.path.join(os.path.dirname(HERE), "interfaces", "car", "car_things.llp")
 STANDING = ("window", "door", "lock", "shading")   # her classes of what opens, shuts or locks
-CLOSES_ON_A_HAND = ("window", "door")              # shut by the car's own one-shot switch only
+CLOSES_ON_A_HAND = ("window", "door")              # by a switch, shut by the car's own one-shot word only
+BY_ITS_SWITCH_ONLY = ("door",)                     # and these by nothing else: no position, no yes or no (a window's position may)
 OWNERS = ("door", "lock", "adjusting")             # a condition on these is the owner's ruling, with his words
 ACCESS = ("door", "lock")                          # what these let be set stands on a word of the owner (`ruled`)
 CONDITIONS = os.path.join(HERE, "fields", "car-conditions.yaml")
@@ -150,7 +151,8 @@ def problems(field, catalogue, applies=None):
             for deed in deeds:
                 if prop.get("words") and deed in ("open", "shut", "begin", "end") and deed not in says:
                     out.append(f"{e_name}.{p_name}: a switch, and nothing says which of its words is '{deed}'")
-                if deed == "shut" and entity.get("class") in CLOSES_ON_A_HAND and not str(says.get("shut", "")).startswith("ONE_SHOT_"):
+                switch_only = prop.get("words") or entity.get("class") in BY_ITS_SWITCH_ONLY
+                if deed == "shut" and entity.get("class") in CLOSES_ON_A_HAND and switch_only and not str(says.get("shut", "")).startswith("ONE_SHOT_"):
                     out.append(f"{e_name}.{p_name}: it is shut by the car's own one-shot switch only, never by a position or a held switch")
             words = list((prop.get("stands") or {}).values()) + (list(prop["ends"].values()) if isinstance(prop.get("ends"), dict) else [])
             for word in words:
@@ -306,6 +308,27 @@ def conditions(rows, field, applies=None):
     return out
 
 
+def asked(entries, rows, field, applies=None):
+    """What is asked of the owner about the conditions and not answered: held to the conditions' form, and never a row."""
+    applies, out, family = applies or applying(), [], states()
+    ruled = {(r.get("deed"), r.get("class"), s) for r in rows or [] for s in r.get("car") or []}
+    for i, e in enumerate(entries or [], 1):
+        where = f"asked, entry {i}"
+        extra = sorted(set(e) - {"deed", "class", "of", "car", "question"})
+        if extra:
+            out.append(f"{where}: '{extra[0]}': what is asked has a deed, a class, states of the car and the question; it gives nothing")
+        if e.get("class") not in field["classes"] or not applies(e.get("deed"), e.get("class")):
+            out.append(f"{where}: the deed '{e.get('deed')}' does not apply to the class '{e.get('class')}' of the car's table")
+        if not e.get("car") or [s for s in e.get("car") or [] if s not in family]:
+            out.append(f"{where}: its states of the car are {e.get('car')}, of {family}")
+        if not str(e.get("question") or "").strip():
+            out.append(f"{where}: no question")
+        for s in e.get("car") or []:
+            if (e.get("deed"), e.get("class"), s) in ruled:
+                out.append(f"{where}: {e.get('deed')} on {e.get('class')} in {s} has a row: it is answered")
+    return out
+
+
 def amiss(rows):
     """The rows of what stands as it should not, held to their form."""
     out, family, stood = [], states(), standing()
@@ -334,7 +357,8 @@ def amiss(rows):
 def main():
     field = load()
     found = problems(field, signals(field))
-    found += conditions(load(CONDITIONS).get("rows"), field) + amiss(load(AMISS).get("rows"))
+    table = load(CONDITIONS)
+    found += conditions(table.get("rows"), field) + asked(table.get("asked"), table.get("rows"), field) + amiss(load(AMISS).get("rows"))
     for line in found:
         print(line)
     n = sum(1 for e in field["entities"].values() for _ in paths(e))

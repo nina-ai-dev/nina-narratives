@@ -30,3 +30,16 @@ rows:
   - {deed: open, class: lock, car: [driving, state_unknown], gives: refused,
      why: "to unlock is to open a lock: not while the car moves, or while nobody can say whether it does",
      ruled: "the owner, 2026-12-25, to revisor's question, of the answers put before him: 'Refuse all': opening a door, the trunk or the hood, and unlocking, are refused while driving and while the car's state is not known"}
+
+# Asked of the owner and not answered: NOT rows. Nothing here is read as a condition by anybody; a row is written
+# when he has answered, with his words. Until then the plugin that keeps the thing holds the stricter reading by
+# itself (ivx-controller, 2026-12-25), which is the plugin's reach and not this table's.
+asked:
+  - {deed: shut, class: door, car: [driving],
+     question: "to the Cabin plugin's agent he typed that while the car is moving doors, trunk and locks 'can not change from ivx, only from physical actuators'; to revisor he chose that opening and unlocking are refused. Is shutting a door, the trunk or the hood refused too while driving?"}
+  - {deed: shut, class: lock, car: [driving],
+     question: "the same for locking: is to lock refused while driving?"}
+  - {deed: open, class: door, car: [started],
+     question: "standing but not parked: may a door, the trunk or the hood be opened?"}
+  - {deed: open, class: lock, car: [started],
+     question: "standing but not parked: may a door or the trunk be unlocked?"}

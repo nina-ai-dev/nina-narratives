@@ -63,7 +63,7 @@ def test_what_each_is_to_her_and_where():
 
 def test_lamps_and_wipers_are_shown_only():
     """The owner, 2026-12-25: 'Shown only'. No row has a deed and none is set, an actuator of the catalogue too; the
-    heated pane alone waits, for another question (one thing with the climate's defroster, or two)."""
+    heated pane too, which is the pane's own and not the climate's defroster (two things: ivx-controller, 2026-12-25)."""
     other, actuators = {}, 0
     for name, p_name, prop in rows(LAMPS + PANE):
         assert "deeds" not in prop and prop["set"] not in (True, "yes"), (name, p_name)
@@ -71,7 +71,7 @@ def test_lamps_and_wipers_are_shown_only():
         if prop["set"] != "never":
             other[(name, p_name)] = prop["set"]
     assert actuators == 19                                              # nineteen could be set by the catalogue: none is
-    assert list(other) == [("windshield_heating", "going")] and other[("windshield_heating", "going")].startswith("ask: ivx-controller")
+    assert other == {}              # the heated pane too: the pane's own, shown only; not the climate's defroster
     assert not [1 for _n, _p, prop in rows(LAMPS + PANE) if "question 2" in str(prop["set"])]
 
 

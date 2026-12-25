@@ -17,11 +17,13 @@
 # An entity's `ruled`: which word of the owner lets it be set (the table `ruled` below). What a door or a lock lets
 #   be set carries one always: they are access to the car.
 # A property's `deeds`: her deeds that move it (behavior/activity): each must apply to the entity's class.
-# A property's `says`: for a switch, the word of the catalogue that carries each deed out. A window, the sunroof or
-#   a door is shut by the car's own one-shot switch and no other way, so that its pinch protection stays in charge:
-#   never by a position of ours. `to`: a named extent of a deed and the word that reaches it (the sunroof, tilted).
-#   A deed on a position of an opening is `open`, as far as was said; it exists only where the vehicle has said
-#   what the position's ends are.
+# A property's `says`: for a switch, the word of the catalogue that carries each deed out. Shutting (ivx-controller,
+#   2026-12-25): a DOOR, the trunk and the hood are shut by the car's own one-shot switch where the car has one, and
+#   where it has none nothing of ours shuts them: not a position, not a held switch, not a no on IsOpen. A WINDOW
+#   may be shut by its position too: the position is the window's own target, and the pinch protection is the
+#   car's. By a switch, a window or the sunroof is shut by the one-shot word only. `to`: a named extent of a deed
+#   and the word that reaches it (the sunroof, tilted). A deed on a position of an opening exists only where the
+#   vehicle has said what the position's ends are.
 # A property's `stands`: for a yes or no of a thing that opens, shuts or locks, which of opened and closed each is
 #   (interfaces/car/car_things: how a thing stands).
 # A property's `condition`: for a yes or no that says how a thing is (interfaces/car/car_things: sound, worn, low,
@@ -140,7 +142,7 @@ entities:
     at: {row: [Row1, Row2], side: [DriverSide, PassengerSide]}
     properties:
       stands: {leaf: IsOpen, type: actuator, datatype: boolean, bounds: none, set: never, stands: {true: opened, false: closed}}
-      position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: yes, deeds: [open], ends: vehicle}
+      position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: yes, deeds: [open, shut], ends: vehicle}
       switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: yes, deeds: [open, shut], says: {open: ONE_SHOT_OPEN, shut: ONE_SHOT_CLOSE}}
 
   # A window's shade. To her it is shading, which begins when the shade is drawn and ends when it is away: a shade
@@ -681,13 +683,15 @@ entities:
     properties:
       low: {leaf: IsLevelLow, type: sensor, datatype: boolean, bounds: none, set: never, condition: {true: low, false: sound}}
       level: {leaf: Level, type: sensor, datatype: uint8, unit: percent, bounds: [null, 100], set: never}
-  # A pane heated to keep it clear.
+  # A pane heated to keep it clear: the pane's own heater, shown only as the lamps and wipers are. It is NOT the
+  # climate's defroster (Vehicle.Cabin.HVAC, the climate's): two things (ivx-controller, 2026-12-25). Asked to clear
+  # the windshield she uses the climate's; of this one she may say that it is on.
   windshield_heating:
     class: demisting
     path: "Vehicle.Body.Windshield.{end}.{leaf}"
     at: {end: [Front, Rear]}
     properties:
-      going: {leaf: IsHeatingOn, type: actuator, datatype: boolean, bounds: none, set: "ask: ivx-controller: a heated pane beside the climate's defroster, which keeps the same pane clear: one thing or two, and whose"}
+      going: {leaf: IsHeatingOn, type: actuator, datatype: boolean, bounds: none, set: never}
 
 # What Android Automotive has as modes and the catalogue has no signal for (IVX-VEH-002 section 6.1). Each is a
 # regulating: it begins, it ends, a hand on what it keeps ends it. `keeps` names the properties it moves while it
