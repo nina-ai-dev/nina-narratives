@@ -74,7 +74,6 @@ places:
 # The owner's words that let a thing be set which waited for him, each with how it reached this file and its date.
 # An entity names the one it stands on (`ruled:`); car_field.py refuses a door or a lock that is set without one.
 ruled:
-  flaps: "the owner, relayed by ivx-controller on s-239a6e49, 2026-12-25: 'The seven switchable charging signals - can show in cabin pluggin. like charging dor opening.' IVX-CONTROLLER'S READING of it, said back to him, not his words: the charge port's door and the fuel flap may be opened from the Cabin plugin as a door is, so only while the car is parked. If he corrects it, the two rows that open go back to `set: never`. (Charging's limit, times, start and cable lock are not part of the reading: 'charging settings in Cabin - only shown' is his word.)"
   doors: "the owner, typed by hvac on s-51b22004 and relayed by ivx-controller on s-239a6e49, 2026-12-25: 'doors, locks, trunk and hood be operated crom cabin pluggin'"
   seat: "the owner, typed by hvac on s-51b22004, 2026-12-25: 'nothing in precondition for seats adjustment'; and after it: 'We don't need all controls on the seats. only move back and forward, map it to rotary controller. The rest user will use physical controls'; 'you still read all signals and show changes in cards'"
 
@@ -295,14 +294,14 @@ entities:
       economy_drive: {leaf: DriveFuelEconomy, type: sensor, datatype: float, unit: km/l, bounds: vehicle, set: never}
       economy_now: {leaf: InstantantFuelEconomy, type: sensor, datatype: float, unit: km/l, bounds: vehicle, set: never}
 
-  # The flap over the fuel port. To her a closure: neither a door nor a lock, a thing that is opened and shut. It is
-  # opened from here as a door is (`ruled: flaps`, a reading); it is shut by a hand, and nothing of ours shuts it.
+  # The flap over the fuel port. To her a closure: neither a door nor a lock, a thing that is opened and shut. Shown
+  # only: the owner, to the Cabin plugin's agent, 2026-12-25: 'start on charging in cabin now, only shown.' (read so
+  # for both flaps by that agent and by ivx-controller, who withdrew the reading that they open as a door does).
   fuel_flap:
-    ruled: flaps
     class: closure
     path: "Vehicle.Powertrain.FuelSystem.{leaf}"
     properties:
-      stands: {leaf: IsFuelPortFlapOpen, type: actuator, datatype: boolean, bounds: none, set: yes, deeds: [open], stands: {true: opened, false: closed}}
+      stands: {leaf: IsFuelPortFlapOpen, type: actuator, datatype: boolean, bounds: none, set: never, stands: {true: opened, false: closed}}
 
   # The charge of the traction battery: to her a supply too. `level` is what the car shows the person; `measured`
   # is the battery's own figure, which may differ.
@@ -341,14 +340,13 @@ entities:
       cable_lock: {leaf: ChargingPort.AnyPosition.IsChargingCableLocked, type: actuator, datatype: boolean, bounds: none, set: never, stands: {true: closed, false: opened}}
       inlets: {leaf: ChargingPort.AnyPosition.SupportedInletTypes, type: attribute, datatype: "string[]", words: [IEC_TYPE_1_AC, IEC_TYPE_2_AC, IEC_TYPE_3_AC, IEC_TYPE_4_DC, IEC_TYPE_1_CCS_DC, IEC_TYPE_2_CCS_DC, TESLA_ROADSTER, TESLA_HPWC, TESLA_SUPERCHARGER, GBT_AC, GBT_DC, OTHER], bounds: none, set: never}
 
-  # The door over the charge port: a closure as the fuel flap is, and opened from here the same way. The port is the
+  # The door over the charge port: a closure as the fuel flap is, and shown only as it is. The port is the
   # car's as a whole (the catalogue's AnyPosition).
   charge_port:
-    ruled: flaps
     class: closure
     path: "Vehicle.Powertrain.TractionBattery.Charging.ChargingPort.AnyPosition.{leaf}"
     properties:
-      stands: {leaf: IsFlapOpen, type: actuator, datatype: boolean, bounds: none, set: yes, deeds: [open], stands: {true: opened, false: closed}}
+      stands: {leaf: IsFlapOpen, type: actuator, datatype: boolean, bounds: none, set: never, stands: {true: opened, false: closed}}
 
   # How far the car goes on everything it has: the one figure for a car with a tank and a battery.
   range:

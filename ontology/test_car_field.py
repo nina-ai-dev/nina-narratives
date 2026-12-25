@@ -215,7 +215,7 @@ def test_doors_locks_and_a_seat_are_set_on_the_owners_word():
     assert all("2026-12-25" in w for w in FIELD["ruled"].values())
     # his word on a seat is that nothing must hold: the conditions have no row for it; those for a door and a lock are his
     rows = car_field.load(car_field.CONDITIONS)["rows"]
-    assert [r["class"] for r in rows] == ["window", "door", "lock", "door", "lock", "closure"] and all(r.get("ruled") for r in rows[1:])
+    assert [r["class"] for r in rows] == ["window", "door", "lock", "door", "lock"] and all(r.get("ruled") for r in rows[1:])
 
     def no_word(field):
         del field["entities"]["hood"]["ruled"]
@@ -300,11 +300,10 @@ def test_the_conditions_have_no_column_for_a_person_and_the_owners_rows_carry_hi
         ("open", "door", moving, "refused"),                            # a door, the trunk, the hood
         ("open", "lock", moving, "refused"),                            # to unlock
         ("shut", "door", moving, "refused"),                            # read-only while not parked
-        ("shut", "lock", moving, "refused"),                            # to lock
-        ("open", "closure", moving, "refused")]                         # a flap, as a door: ivx-controller's reading
+        ("shut", "lock", moving, "refused")]                            # to lock
     assert all("of" not in r for r in rows)                             # he did not part the trunk and the hood from a door
     assert all("Standing but not parked" in r["ruled"] and "Refuse all" in r["ruled"] for r in rows[1:3])
-    assert all("doors fully read-only while moving" in r["ruled"] and "reading" not in r["ruled"] for r in rows[3:5])  # his word now
+    assert all("doors fully read-only while moving" in r["ruled"] and "reading" not in r["ruled"] for r in rows[3:])  # his word now
     assert not [r for r in rows if "parked" in r["car"]]                # parked is free for every deed
     good = dict(rows[0])
 
