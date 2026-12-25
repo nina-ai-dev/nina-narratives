@@ -418,3 +418,31 @@ def test_what_cannot_be_judged_as_her_class_is_no_row():
     for deed, cls in (("set", "climate"), ("raise", "climate"), ("begin", "cooling"), ("end", "recirculating"), ("begin", "demisting"), ("begin", "regulating")):
         assert APPLIES(deed, cls), (deed, cls)
     assert not APPLIES("reserve", "climate") and not APPLIES("open", "climate")
+
+
+def test_how_a_thing_is_is_a_yes_or_no_read_with_the_contracts_words():
+    """`condition` on a row: which of sound, worn, low, defect, blocked a yes is and which a no (car_things). Planted
+    on a lamp's yes or no: one side only; a word that is none of the contract's; on a number; on a row that is set."""
+    assert car_field.how_it_is() == ["sound", "worn", "low", "defect", "blocked"]
+
+    def good(field):
+        row = field["entities"]["dome_light"]["properties"]["going"]
+        row.update(condition={True: "defect", False: "sound"}, set="never"); row.pop("deeds")
+    assert planted(good) == []                                                                          # CONTROL
+
+    def one_side(field):
+        good(field); field["entities"]["dome_light"]["properties"]["going"]["condition"] = {True: "defect"}
+    assert planted(one_side) == ["dome_light.going: `condition` says what yes is and what no is, both"]
+
+    def a_word(field):
+        good(field); field["entities"]["dome_light"]["properties"]["going"]["condition"] = {True: "broken", False: "sound"}
+    assert planted(a_word) == ["dome_light.going: 'broken' is not how a thing is (sound, worn, low, defect, blocked)"]
+
+    def a_number(field):
+        field["entities"]["mirror"]["properties"]["held"]["condition"] = {True: "blocked", False: "sound"}
+        field["entities"]["mirror"]["properties"]["held"]["datatype"] = "uint8"
+    assert "mirror.held: `condition` is of a yes or no; a number is a reading, and no level is worked out from it here" in planted(a_number)
+
+    def set_too(field):
+        field["entities"]["dome_light"]["properties"]["going"]["condition"] = {True: "defect", False: "sound"}
+    assert planted(set_too) == ["dome_light.going: how a thing is is read, never set"]

@@ -24,6 +24,11 @@
 #   what the position's ends are.
 # A property's `stands`: for a yes or no of a thing that opens, shuts or locks, which of opened and closed each is
 #   (interfaces/car/car_things: how a thing stands).
+# A property's `condition`: for a yes or no that says how a thing is (interfaces/car/car_things: sound, worn, low,
+#   defect, blocked), which of them yes is and which no: a lamp's IsDefect is {true: defect, false: sound}. Read, never
+#   set. A number (a pressure, a range, a share of charge) is a reading told as it is: no level is worked out from
+#   it here, because nobody has said where "low" begins; where the catalogue has its own yes or no for low, that is
+#   the condition.
 # A property's `ends`: for a position of such a thing, what its ends are: a table from a value to opened, closed or
 #   ajar where the catalogue says it, `vehicle` where it does not: 0 is the start and 100 the end, and which of them
 #   is closed is that vehicle's fact. Nothing is worked out from a percentage before the vehicle has said it.

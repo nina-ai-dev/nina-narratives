@@ -54,6 +54,12 @@ def standing():
     return [m for m in members if not m.endswith("_unknown")]
 
 
+def how_it_is():
+    """How a thing can be (sound, worn, low, defect, blocked), as the car's contract has it, without its unknown."""
+    members = re.search(r"^type condition \{([^}]*)\}", open(THINGS, encoding="utf-8").read(), re.M).group(1).split()
+    return [m for m in members if not m.endswith("_unknown")]
+
+
 def load(path=FIELD):
     return yaml.safe_load(open(path, encoding="utf-8"))
 
@@ -106,7 +112,7 @@ def problems(field, catalogue, applies=None):
     places = field.get("places") or {}
     known = (set(places.get("whole", [])) | set(places.get("ends", [])) | set(places.get("sides", [])) | set(places.get("rows", []))
              | set(places.get("in_a_row", [])))
-    stood = standing()
+    stood, how = standing(), how_it_is()
     spelled = places.get("spelled") or {}
     for e_name, entity in (field.get("entities") or {}).items():
         at = entity.get("at")
@@ -152,6 +158,17 @@ def problems(field, catalogue, applies=None):
             if "stands" in prop and sorted(str(k).lower() for k in prop["stands"]) != ["false", "true"]:
                 out.append(f"{e_name}.{p_name}: `stands` says what yes is and what no is, both")
             told = told or "stands" in prop or isinstance(prop.get("ends"), dict)
+            if "condition" in prop:
+                said = prop["condition"] if isinstance(prop["condition"], dict) else {}
+                if sorted(str(k).lower() for k in said) != ["false", "true"]:
+                    out.append(f"{e_name}.{p_name}: `condition` says what yes is and what no is, both")
+                for word in said.values():
+                    if word not in how:
+                        out.append(f"{e_name}.{p_name}: '{word}' is not how a thing is ({', '.join(how)})")
+                if prop.get("datatype") != "boolean":
+                    out.append(f"{e_name}.{p_name}: `condition` is of a yes or no; a number is a reading, and no level is worked out from it here")
+                if "deeds" in prop:
+                    out.append(f"{e_name}.{p_name}: how a thing is is read, never set")
             if entity.get("class") in STANDING and prop.get("unit") == "percent":
                 ends = prop.get("ends")
                 if ends is None:
