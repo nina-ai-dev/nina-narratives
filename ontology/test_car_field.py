@@ -140,21 +140,122 @@ def test_bounds_with_one_end_and_what_is_never_set():
     def pressed(field):
         field["entities"]["seat_restraint"]["properties"]["belted"]["set"] = "yes"
     problems = planted(pressed)
-    assert len(problems) == 6 and all("set: yes, and the catalogue calls it a sensor" in p for p in problems)
+    assert problems[0] == "seat_restraint.belted: set: yes, and no deed of hers moves it"
+    assert len(problems) == 7 and all("set: yes, and the catalogue calls it a sensor" in p for p in problems[1:])
 
 
-def test_part_2_1_names_no_deed_on_the_cabins_things():
-    """What the nine branches of step 2 have so far is read: a row that waits says for what, and none is set yet."""
+def test_what_is_set_on_the_cabins_things_and_what_waits():
+    """Part 2.2: a row is set where nothing waits for a ruling. Doors, the trunk, the hood, their locks and a seat's
+    place are read, and each says whose word it waits for; no row waits for anything else."""
     climate = {"station", "air_conditioning", "recirculation", "defroster", "cabin_air"}
-    waits = set()
+    waits, acts = {}, {}
     for name, entity in FIELD["entities"].items():
         if name in climate:
             continue
         for p_name, prop in entity["properties"].items():
-            assert "deeds" not in prop and prop["set"] != "yes" and prop["set"] is not True, f"{name}.{p_name}"
-            if prop["set"] != "never":
-                waits.add(prop["set"].split(" (")[0])
-    assert waits == {"ask: part 2.2 of the ontology's step 2", "ask: the owner, question 1 of IVX-VEH-002", "ask: the owner: what must hold before a seat moves"}
+            if "deeds" in prop:
+                acts.setdefault(name, {})[p_name] = prop["deeds"]
+            elif prop["set"] != "never":
+                waits.setdefault(prop["set"].split(" (")[0], set()).add(name)
+    assert waits == {"ask: the owner, question 1 of IVX-VEH-002": {"door", "door_lock", "trunk", "trunk_lock", "hood"},
+                     "ask: the owner: what must hold before a seat moves": {"seat"}}
+    assert acts["window"] == {"position": ["open"], "switch": ["open", "shut"]}
+    assert acts["sunroof"] == {"switch": ["open", "shut"]}
+    for shade in ("window_shade", "sunroof_shade", "rear_shade"):     # a shade begins and ends: it is not opened and shut
+        assert acts[shade] == {"position": ["set"], "switch": ["begin", "end"]}, shade
+        assert FIELD["entities"][shade]["properties"]["switch"]["says"] == {"begin": "ONE_SHOT_CLOSE", "end": "ONE_SHOT_OPEN"}
+    assert acts["seat_warmth"]["whole"] == ["begin", "end", "set", "raise", "lower"] and acts["seat_massage"] == {"level": ["begin", "end", "set", "raise", "lower"], "kind_going": ["set"]}
+    assert acts["mirror"] == {"pan": ["set", "raise", "lower"], "tilt": ["set", "raise", "lower"], "yaw": ["set", "raise", "lower"], "folded": ["set"]}
+    assert set(acts) == {"window", "window_shade", "sunroof", "sunroof_shade", "rear_shade", "trunk_light", "mirror", "mirror_heating", "rearview_mirror",
+                         "ambient_light", "spotlight", "light_bar", "dome_light", "glove_box_light", "seat_warmth", "seat_massage"}
+
+
+def test_an_opening_is_shut_by_the_cars_one_shot_switch_only():
+    """A window that closes can catch a hand: closing is the car's own one-shot switch, so that its pinch protection
+    stays in charge (IVX-VEH-002 section 5.3). Planted: shut by a position; shut by a held switch; a switch that does
+    not say its word; a word that is none of the switch's; a word for a deed the row does not have; what is set
+    with no deed, and a deed on what is not set."""
+    window = FIELD["entities"]["window"]["properties"]
+    assert window["switch"]["says"] == {"open": "ONE_SHOT_OPEN", "shut": "ONE_SHOT_CLOSE"} and "shut" not in window["position"]["deeds"]
+    assert FIELD["entities"]["sunroof"]["properties"]["switch"]["to"] == {"tilted": "TILT_UP"}
+
+    def by_position(field):
+        field["entities"]["window"]["properties"]["position"]["deeds"] = ["open", "shut"]
+    assert planted(by_position) == ["window.position: it is shut by the car's own one-shot switch only, never by a position or a held switch"]
+
+    def held(field):
+        field["entities"]["sunroof"]["properties"]["switch"]["says"]["shut"] = "CLOSE"
+    assert planted(held) == ["sunroof.switch: it is shut by the car's own one-shot switch only, never by a position or a held switch"]
+
+    def unsaid(field):
+        del field["entities"]["rear_shade"]["properties"]["switch"]["says"]["end"]
+    assert planted(unsaid) == ["rear_shade.switch: a switch, and nothing says which of its words is 'end'"]
+
+    def no_word(field):
+        field["entities"]["window"]["properties"]["switch"]["says"]["open"] = "ONE_SHOT_UP"
+    assert planted(no_word) == ["window.switch: 'ONE_SHOT_UP' is none of its words"]
+
+    def no_extent(field):
+        field["entities"]["sunroof"]["properties"]["switch"]["to"] = {"tilted": "TILT"}
+    assert planted(no_extent) == ["sunroof.switch: 'TILT' is none of its words"]
+
+    def other_deed(field):
+        field["entities"]["rear_shade"]["properties"]["switch"]["says"]["set"] = "OPEN"
+    assert planted(other_deed) == ["rear_shade.switch: it says a word for 'set', which is no deed of this row"]
+
+    def no_deed(field):
+        del field["entities"]["dome_light"]["properties"]["going"]["deeds"]
+    assert planted(no_deed) == ["dome_light.going: set: yes, and no deed of hers moves it"]
+
+    def not_set(field):
+        field["entities"]["door"]["properties"]["switch"]["deeds"] = ["open"]
+    assert planted(not_set) == ["door.switch: it names deeds and is not set", "door.switch: a switch, and nothing says which of its words is 'open'"]
+
+    def a_shade_opened(field):   # her tables do not apply open to shading
+        field["entities"]["rear_shade"]["properties"]["switch"].update(deeds=["open", "end"], says={"open": "ONE_SHOT_OPEN", "end": "ONE_SHOT_OPEN"})
+    assert planted(a_shade_opened) == ["rear_shade.switch: the deed 'open' does not apply to the class 'shading'"]
+
+
+def test_the_conditions_have_no_column_for_a_person_and_the_owners_rows_carry_his_word():
+    rows = car_field.load(car_field.CONDITIONS)["rows"]
+    assert car_field.states() == ["parked", "started", "driving", "state_unknown"]
+    assert car_field.conditions(rows, FIELD, APPLIES) == []                                             # CONTROL
+    assert [(r["deed"], r["class"], r["car"], r["gives"]) for r in rows] == [("open", "window", ["state_unknown"], "refused")]
+    good = dict(rows[0])
+
+    def one(**change):
+        return car_field.conditions([dict(good, **change)], FIELD, APPLIES)
+    for column in ("role", "seat", "person", "who"):
+        assert one(**{column: "driver"}) == [f"conditions, row 1: a column '{column}': the conditions have a deed, a class, states of the car and what it gives; "
+                                             "none for a person, a seat or a role"], column
+    assert one(deed="set") == ["conditions, row 1: the deed 'set' does not apply to the class 'window'"]
+    assert one(**{"class": "sunroof"}) == ["conditions, row 1: 'sunroof' is no class of the car's table"]
+    assert one(car=["moving"]) == ["conditions, row 1: its states of the car are ['moving'], of ['parked', 'started', 'driving', 'state_unknown']"]
+    assert one(car=[]) == ["conditions, row 1: its states of the car are [], of ['parked', 'started', 'driving', 'state_unknown']"]
+    assert one(gives="done") == ["conditions, row 1: it gives 'done': a row says refused or asked_only, and what has no row is carried out"]
+    assert one(why=" ") == ["conditions, row 1: no reason"]
+    assert car_field.conditions([good, dict(good, gives="asked_only")], FIELD, APPLIES) == ["conditions, row 2: a second row for open on window in state_unknown"]
+    # a door, a lock, a seat's place: the owner's, with his words
+    for cls, deed in (("door", "open"), ("lock", "open"), ("adjusting", "set")):
+        row = dict(good, deed=deed, **{"class": cls})
+        assert car_field.conditions([row], FIELD, APPLIES) == [f"conditions, row 1: a condition on '{cls}' is the owner's ruling, and it carries no word of his (`ruled`)"]
+        assert car_field.conditions([dict(row, ruled="the owner, 2027-01-01: his words")], FIELD, APPLIES) == []
+
+
+def test_what_stands_as_it_should_not_is_a_list_with_every_row_off():
+    """The list goes to the owner before any row is switched on in an image (nina-controller's condition on the
+    plan). The commit that switches one on changes this test with it and names his word."""
+    rows = car_field.load(car_field.AMISS)["rows"]
+    assert car_field.amiss(rows) == []                                                                  # CONTROL
+    assert len(rows) == 4 and all(r["on"] is False for r in rows)
+    assert {(r["class"], tuple(r["car"])) for r in rows} == {("window", ("parked",)), ("door", ("parked",)), ("door", ("driving",)), ("lock", ("parked",))}
+    assert all("ajar" in r["stands"] for r in rows if r["class"] in ("window", "door"))                # tilted is not closed
+    good = dict(rows[0])
+    assert car_field.amiss([dict(good, **{"class": "lighting"})]) == ["amiss, row 1: 'lighting' is no class of what opens, shuts or locks"]
+    assert car_field.amiss([dict(good, stands=["open"])]) == ["amiss, row 1: it stands ['open'], of ['opened', 'closed', 'ajar']"]
+    assert car_field.amiss([dict(good, car=["left"])]) == ["amiss, row 1: its states of the car are ['left'], of ['parked', 'started', 'driving', 'state_unknown']"]
+    assert car_field.amiss([dict(good, on="later")]) == ["amiss, row 1: `on` is yes or no"]
+    assert car_field.amiss([dict(good, seat="row2_left")]) == ["amiss, row 1: a column 'seat': a row has a class, how it stands, states of the car, and whether it is on"]
 
 
 def test_planted_a_path_that_is_not_there():
@@ -175,7 +276,13 @@ def test_planted_a_wrong_unit():
 def test_planted_a_sensor_that_may_be_set():
     def wrong(field):
         field["entities"]["cabin_air"]["properties"]["measured"]["set"] = "yes"
-    assert planted(wrong) == ["cabin_air.measured (Vehicle.Cabin.HVAC.AmbientAirTemperature): set: yes, and the catalogue calls it a sensor"]
+    assert planted(wrong) == ["cabin_air.measured: set: yes, and no deed of hers moves it",
+                              "cabin_air.measured (Vehicle.Cabin.HVAC.AmbientAirTemperature): set: yes, and the catalogue calls it a sensor"]
+
+    def with_a_deed(field):   # the same on a thing of a class, with a deed that applies: only the catalogue's kind refuses it
+        field["entities"]["child_lock"]["properties"]["stands"].update(set="yes", deeds=["shut"])
+    problems = planted(with_a_deed)
+    assert len(problems) == 4 and all(p.endswith("set: yes, and the catalogue calls it a sensor") for p in problems)
 
 
 def test_planted_a_signal_of_a_covered_branch_that_nobody_takes():

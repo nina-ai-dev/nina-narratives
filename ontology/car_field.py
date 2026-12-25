@@ -14,7 +14,12 @@ What it holds (each has a planted fault in test_car_field.py):
   a thing that opens, shuts or locks (her classes window, door, lock, shading) can be read as it stands: a yes or
     no with `stands`, or a position whose `ends` the catalogue gives; its words are car_things' family;
   a position of such a thing says what its ends are, or that the vehicle must say it (`ends: vehicle`);
-  what a thing is part of is an entity of this file.
+  what a thing is part of is an entity of this file;
+  what is set names its deeds and what names a deed is set; a switch says the word that carries each deed out;
+  a window, the sunroof or a door is shut by the car's own one-shot switch and never by a position;
+  the conditions (fields/car-conditions.yaml) have a deed, a class, states of the car and what it gives, and no
+    column for a person, a seat or a role; a row on a door, a lock or a seat's place carries the owner's ruling;
+  what stands as it should not (fields/car-amiss.yaml) names classes that open, shut or lock and how they stand.
 """
 import itertools, os, re, sys
 
@@ -29,6 +34,15 @@ import vss_extract  # noqa: E402
 FIELD = os.path.join(HERE, "fields", "car.yaml")
 THINGS = os.path.join(os.path.dirname(HERE), "interfaces", "car", "car_things.llp")
 STANDING = ("window", "door", "lock", "shading")   # her classes of what opens, shuts or locks
+CLOSES_ON_A_HAND = ("window", "door")              # shut by the car's own one-shot switch only
+OWNERS = ("door", "lock", "adjusting")             # a condition on these is the owner's ruling, with his words
+CONDITIONS = os.path.join(HERE, "fields", "car-conditions.yaml")
+AMISS = os.path.join(HERE, "fields", "car-amiss.yaml")
+STATE = os.path.join(os.path.dirname(HERE), "interfaces", "car", "car_state.llp")
+
+
+def states():
+    return re.search(r"^type car_state \{([^}]*)\}", open(STATE, encoding="utf-8").read(), re.M).group(1).split()
 
 
 def standing():
@@ -105,6 +119,21 @@ def problems(field, catalogue, applies=None):
             for deed in prop.get("deeds") or []:
                 if "class" not in entity or not applies(deed, entity["class"]):
                     out.append(f"{e_name}.{p_name}: the deed '{deed}' does not apply to the class '{entity.get('class')}'")
+            is_set, deeds, says = str(prop.get("set")) in ("True", "yes"), prop.get("deeds") or [], prop.get("says") or {}
+            if is_set and not deeds:
+                out.append(f"{e_name}.{p_name}: set: yes, and no deed of hers moves it")
+            if deeds and not is_set:
+                out.append(f"{e_name}.{p_name}: it names deeds and is not set")
+            for deed, word in list(says.items()) + [(None, w) for w in (prop.get("to") or {}).values()]:
+                if deed is not None and deed not in deeds:
+                    out.append(f"{e_name}.{p_name}: it says a word for '{deed}', which is no deed of this row")
+                if word not in (prop.get("words") or []):
+                    out.append(f"{e_name}.{p_name}: '{word}' is none of its words")
+            for deed in deeds:
+                if prop.get("words") and deed in ("open", "shut", "begin", "end") and deed not in says:
+                    out.append(f"{e_name}.{p_name}: a switch, and nothing says which of its words is '{deed}'")
+                if deed == "shut" and entity.get("class") in CLOSES_ON_A_HAND and not str(says.get("shut", "")).startswith("ONE_SHOT_"):
+                    out.append(f"{e_name}.{p_name}: it is shut by the car's own one-shot switch only, never by a position or a held switch")
             words = list((prop.get("stands") or {}).values()) + (list(prop["ends"].values()) if isinstance(prop.get("ends"), dict) else [])
             for word in words:
                 if word not in stood:
@@ -183,9 +212,59 @@ def problems(field, catalogue, applies=None):
     return out
 
 
+def conditions(rows, field, applies=None):
+    """The conditions' rows held to their form: what is wrong with them."""
+    applies, out, seen = applies or applying(), [], set()
+    family = states()
+    for i, row in enumerate(rows or [], 1):
+        where = f"conditions, row {i}"
+        extra = sorted(set(row) - {"deed", "class", "car", "gives", "why", "ruled"})
+        if extra:
+            out.append(f"{where}: a column '{extra[0]}': the conditions have a deed, a class, states of the car and what it gives; "
+                       "none for a person, a seat or a role")
+        if row.get("class") not in field["classes"]:
+            out.append(f"{where}: '{row.get('class')}' is no class of the car's table")
+        elif not applies(row.get("deed"), row["class"]):
+            out.append(f"{where}: the deed '{row.get('deed')}' does not apply to the class '{row['class']}'")
+        car = row.get("car") or []
+        if not car or [c for c in car if c not in family]:
+            out.append(f"{where}: its states of the car are {car}, of {family}")
+        if row.get("gives") not in ("refused", "asked_only"):
+            out.append(f"{where}: it gives '{row.get('gives')}': a row says refused or asked_only, and what has no row is carried out")
+        if not str(row.get("why") or "").strip():
+            out.append(f"{where}: no reason")
+        if row.get("class") in OWNERS and not str(row.get("ruled") or "").strip():
+            out.append(f"{where}: a condition on '{row.get('class')}' is the owner's ruling, and it carries no word of his (`ruled`)")
+        for state in car:
+            if (row.get("deed"), row.get("class"), state) in seen:
+                out.append(f"{where}: a second row for {row.get('deed')} on {row.get('class')} in {state}")
+            seen.add((row.get("deed"), row.get("class"), state))
+    return out
+
+
+def amiss(rows):
+    """The rows of what stands as it should not, held to their form."""
+    out, family, stood = [], states(), standing()
+    for i, row in enumerate(rows or [], 1):
+        where = f"amiss, row {i}"
+        extra = sorted(set(row) - {"class", "stands", "car", "on"})
+        if extra:
+            out.append(f"{where}: a column '{extra[0]}': a row has a class, how it stands, states of the car, and whether it is on")
+        if row.get("class") not in STANDING:
+            out.append(f"{where}: '{row.get('class')}' is no class of what opens, shuts or locks")
+        if not row.get("stands") or [w for w in row.get("stands") or [] if w not in stood]:
+            out.append(f"{where}: it stands {row.get('stands')}, of {stood}")
+        if not row.get("car") or [c for c in row.get("car") or [] if c not in family]:
+            out.append(f"{where}: its states of the car are {row.get('car')}, of {family}")
+        if not isinstance(row.get("on"), bool):
+            out.append(f"{where}: `on` is yes or no")
+    return out
+
+
 def main():
     field = load()
     found = problems(field, signals(field))
+    found += conditions(load(CONDITIONS).get("rows"), field) + amiss(load(AMISS).get("rows"))
     for line in found:
         print(line)
     n = sum(1 for e in field["entities"].values() for _ in paths(e))

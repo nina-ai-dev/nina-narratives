@@ -231,9 +231,25 @@ def test_a_car_plugins_rules_are_held_to_the_one_vocabulary_of_reach():
     assert len(said) == 22 and len([s for s in said if "as the car is now" in s]) == 4 and len([s for s in said if s.startswith("This car has no ")]) == 4
 
 
+def test_the_examples_of_an_opening_and_a_shade_stand_on_the_contract():
+    """testdata/reach/opening.llp and shade.llp: what the rules of a plugin that keeps windows and shades look like
+    on the one vocabulary. Each verb answers all six readings, at_end too (open already, drawn already)."""
+    import reach_rules
+    for name, verbs in (("opening", ["open", "shut"]), ("shade", ["clear", "draw"])):
+        text = (HERE / "testdata" / "reach" / f"{name}.llp").read_text()
+        assert reach_rules.problems(text) == [], name
+        assert sorted(set(re.findall(r"cmd\((\w+)\) \*", text))) == verbs
+        for verb in verbs:
+            assert sorted(re.findall(r"cmd\(%s\) \* \$reach\((\w+)\)" % verb, text)) == sorted(reach_rules.family()), (name, verb)
+        assert len(set(re.findall(r"^  %% (.*)$", text, re.M))) == 11     # twelve rules; one sentence serves both verbs: the car does not say
+    shade = (HERE / "testdata" / "reach" / "shade.llp").read_text()
+    assert not re.search(r"\b(open|shut|window)\b", shade)             # a shade is drawn and cleared
+
+
 @pytest.mark.skipif(not METISC, reason="needs METISC")
-def test_the_climates_rules_compile_on_the_contract():
+@pytest.mark.parametrize("name", ["climate", "opening", "shade"])
+def test_the_example_rules_compile_on_the_contract(name):
     with tempfile.TemporaryDirectory() as tmp:
-        Path(tmp, "climate.llp").write_text((HERE / "testdata" / "reach" / "climate.llp").read_text())
-        r = subprocess.run([METISC, "climate.llp"], cwd=tmp, capture_output=True, text=True, env=dict(os.environ, METIS_HOME=str(ROOT)))
+        Path(tmp, f"{name}.llp").write_text((HERE / "testdata" / "reach" / f"{name}.llp").read_text())
+        r = subprocess.run([METISC, f"{name}.llp"], cwd=tmp, capture_output=True, text=True, env=dict(os.environ, METIS_HOME=str(ROOT)))
         assert (r.stdout + r.stderr).strip().startswith("ok "), r.stdout + r.stderr

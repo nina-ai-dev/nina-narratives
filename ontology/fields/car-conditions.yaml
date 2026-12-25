@@ -1,0 +1,18 @@
+# The conditions: which deed on which class of the car's things is barred in which state of the car. One table and
+# two readers: her rules read `barred` from it (interfaces/car/car_reach) and say the plugin's sentence for it; the
+# plugin that keeps the thing reads the same table, made into its own code at its build, and refuses on it too,
+# because a finger on the screen does not pass her rules. The vehicle's own protection stays above both.
+#
+# A row: a deed of hers, a class of hers, the states of the car it holds in (interfaces/car/car_state), and what it
+# gives: `refused`, or `asked_only` (carried out when a person asks, never on an offer of hers). A deed on a class
+# with no row is carried out in every state: the table says only what is barred. `why` is for the reader of this
+# file; what she says is the plugin's sentence.
+#
+# There is no column for a person, a seat or a role, and ontology/car_field.py refuses a row that has one: in a car
+# every voice carries authority and every touch is authorised (the owner, 2026-12-24). A row on a door, a lock or
+# a seat that moves is the owner's ruling and carries his words in `ruled`; none is written before he has said it.
+field: car_conditions
+states: interfaces/car/car_state.llp
+rows:
+  - {deed: open, class: window, car: [state_unknown], gives: refused,
+     why: "with the car's state not known nothing is opened to the outside: it may be moving, or locked and left"}

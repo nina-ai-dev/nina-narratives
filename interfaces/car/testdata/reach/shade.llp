@@ -1,0 +1,37 @@
+catalog shade 1.
+provenance text "an example for the car's contracts: the rules of a plugin that keeps shades, on the one vocabulary of reach (nina-narratives interfaces/car)" "2026-12-25".
+layers (dyn).
+stages (serve).
+namespace shade produce (dyn).
+type verb {draw clear}.
+pred cmd(verb) : shade.
+% Reading of the shade the person named; to her a shade drawn is shading begun, a shade cleared shading ended, of the way the deed moves it: reach(R), exactly one with each asking.
+include "interfaces/car/car_reach.llp".
+pred done(verb) : shade.
+pred refused(verb) : shade.
+stage serve {
+  %% The shade goes away.
+  clear [dyn] : cmd(clear) * $reach(free) -o done(clear).
+  %% That shade is away already.
+  clear_end [dyn] : cmd(clear) * $reach(at_end) -o refused(clear).
+  %% This car keeps that shade itself: it cannot be cleared from here.
+  clear_fixed [dyn] : cmd(clear) * $reach(fixed) -o refused(clear).
+  %% That shade cannot be cleared as the car is now.
+  clear_barred [dyn] : cmd(clear) * $reach(barred) -o refused(clear).
+  %% This car has no such shade to clear.
+  clear_absent [dyn] : cmd(clear) * $reach(absent) -o refused(clear).
+  %% The car does not say how that shade stands now.
+  clear_unseen [dyn] : cmd(clear) * $reach(unseen) -o refused(clear).
+  %% The shade is drawn.
+  draw [dyn] : cmd(draw) * $reach(free) -o done(draw).
+  %% That shade is drawn already.
+  draw_end [dyn] : cmd(draw) * $reach(at_end) -o refused(draw).
+  %% This car keeps that shade itself: it cannot be drawn from here.
+  draw_fixed [dyn] : cmd(draw) * $reach(fixed) -o refused(draw).
+  %% That shade cannot be drawn as the car is now.
+  draw_barred [dyn] : cmd(draw) * $reach(barred) -o refused(draw).
+  %% This car has no such shade to draw.
+  draw_absent [dyn] : cmd(draw) * $reach(absent) -o refused(draw).
+  %% The car does not say how that shade stands now.
+  draw_unseen [dyn] : cmd(draw) * $reach(unseen) -o refused(draw).
+}
