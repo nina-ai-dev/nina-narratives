@@ -134,8 +134,19 @@ def test_bounds_with_one_end_and_what_is_never_set():
     hand = FIELD["entities"]["seat_hand"]["properties"]
     assert len(hand) == 24 and all(p["set"] == "never" and "deeds" not in p and p["leaf"].endswith("SwitchEngaged") for p in hand.values())
     assert sum(1 for _ in car_field.paths(FIELD["entities"]["seat_hand"])) == 144
-    six = [n for n, p in seat.items() if str(p["set"]).startswith("ask: the owner")]
-    assert six == ["position", "height", "tilt", "recline", "lumbar", "headrest_height"]
+    # the ten movements of a seat: nine are signals (the cushion's sides are two), the cushion's own angle is a gap
+    moved = {n for n, p in seat.items() if str(p["set"]).startswith("ask: the owner")}
+    assert moved == {"position", "height", "tilt", "cushion_length", "cushion_bolster_left", "cushion_bolster_right", "recline", "bolster",
+                     "lumbar_height", "lumbar"}
+    assert seat["headrest_height"]["set"] == "never" and list(FIELD["gaps"]) == ["seat.cushion_angle"]
+
+    def invented(field):
+        field["gaps"]["seat.tilt"] = "as if it were missing"
+    assert planted(invented) == ["gaps: seat.tilt: a row has it"]
+
+    def nowhere(field):
+        field["gaps"]["chair.angle"] = ""
+    assert planted(nowhere) == ["gaps: chair.angle: 'chair' is no entity here", "gaps: chair.angle: no reason"]
 
     def pressed(field):
         field["entities"]["seat_restraint"]["properties"]["belted"]["set"] = "yes"

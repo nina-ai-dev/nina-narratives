@@ -15,6 +15,7 @@ What it holds (each has a planted fault in test_car_field.py):
     no with `stands`, or a position whose `ends` the catalogue gives; its words are car_things' family;
   a position of such a thing says what its ends are, or that the vehicle must say it (`ends: vehicle`);
   what a thing is part of is an entity of this file;
+  a gap (what a thing has and the catalogue has no signal for) names an entity, is no row, and says why;
   what is set names its deeds and what names a deed is set; a switch says the word that carries each deed out;
   a window, the sunroof or a door is shut by the car's own one-shot switch and never by a position;
   the conditions (fields/car-conditions.yaml) have a deed, a class, states of the car and what it gives, and no
@@ -179,6 +180,14 @@ def problems(field, catalogue, applies=None):
                 out.append(f"{where}: set: yes, and the catalogue calls it a {row['type']}")
             if setting not in ("True", "yes", "never") and not setting.startswith("ask"):
                 out.append(f"{where}: set must be yes, never or ask ..., not '{setting}'")
+    for gap, why in (field.get("gaps") or {}).items():
+        e, _, prop = gap.partition(".")
+        if e not in field["entities"]:
+            out.append(f"gaps: {gap}: '{e}' is no entity here")
+        elif prop in (field["entities"][e].get("properties") or {}):
+            out.append(f"gaps: {gap}: a row has it")
+        if not str(why or "").strip():
+            out.append(f"gaps: {gap}: no reason")
     left = field.get("left_out") or {}
     for path, why in left.items():
         if path not in catalogue:

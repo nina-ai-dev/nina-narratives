@@ -295,9 +295,11 @@ entities:
     properties:
       measured: {leaf: PerceivedAmbientLight, type: sensor, datatype: uint8, unit: percent, bounds: [0, 100], set: never}
 
-  # A seat as it is placed and shaped. The first six are the simplified seat's adjustments (ivx-controller,
-  # 2026-12-25); a seat moves a person, so none of them is set before the owner has said what must hold. The rest
-  # is read.
+  # A seat as it is placed and shaped. A seat's adjustment covers ten movements (the owner, as ivx-controller
+  # relayed it, 2026-12-25): position, height, the seat's angle, the cushion's angle, its depth and its sides, the
+  # backrest, the backrest's sides, the lumbar's height and its depth. Nine of them are signals here; the cushion's
+  # own angle has none in the catalogue and is a gap (`gaps`, below), not an invented row. A seat moves a person,
+  # so none of them is set before the owner has said what must hold. The rest is read, the headrest too.
   seat:
     class: adjusting
     path: "Vehicle.Cabin.Seat.{row}.{side}.{leaf}"
@@ -308,20 +310,20 @@ entities:
       tilt: {leaf: Tilt, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
       recline: {leaf: Backrest.Recline, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
       lumbar: {leaf: Backrest.LumbarSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
-      headrest_height: {leaf: Headrest.Height, type: actuator, datatype: uint8, unit: mm, bounds: [0, null], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
-      cushion_length: {leaf: Seating.Length, type: actuator, datatype: uint16, unit: mm, bounds: [0, null], set: never}
+      headrest_height: {leaf: Headrest.Height, type: actuator, datatype: uint8, unit: mm, bounds: [0, null], set: never}
+      cushion_length: {leaf: Seating.Length, type: actuator, datatype: uint16, unit: mm, bounds: [0, null], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
       headrest_angle: {leaf: Headrest.Angle, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: never}
       belt_height: {leaf: SeatBeltHeight, type: actuator, datatype: uint16, unit: mm, bounds: vehicle, set: never}
-      lumbar_height: {leaf: Backrest.LumbarHeight, type: actuator, datatype: uint8, unit: mm, bounds: [0, null], set: never}
+      lumbar_height: {leaf: Backrest.LumbarHeight, type: actuator, datatype: uint8, unit: mm, bounds: [0, null], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
       lumbar_top: {leaf: Backrest.TopLumbarSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
       lumbar_mid: {leaf: Backrest.MidLumbarSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
       lumbar_bottom: {leaf: Backrest.BottomLumbarSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
-      bolster: {leaf: Backrest.SideBolsterSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
+      bolster: {leaf: Backrest.SideBolsterSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
       bolster_left: {leaf: Backrest.SideBolsterSupportLeft, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
       bolster_right: {leaf: Backrest.SideBolsterSupportRight, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
       shoulder: {leaf: Backrest.UpperShoulderSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
-      cushion_bolster_left: {leaf: Seating.SideBolsterSupportLeft, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
-      cushion_bolster_right: {leaf: Seating.SideBolsterSupportRight, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
+      cushion_bolster_left: {leaf: Seating.SideBolsterSupportLeft, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
+      cushion_bolster_right: {leaf: Seating.SideBolsterSupportRight, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
 
   # A seat made warmer or cooler for the one who sits in it: below 0 it cools, at 0 it is off (so it begins and
   # ends by the same signal it is set by).
@@ -407,6 +409,11 @@ modes:
   maximum_cooling:         {class: regulating, keeps: [station.temperature, station.fan, air_conditioning.going, recirculation.going]}
   maximum_defrost:         {class: regulating, keeps: [defroster.going, station.fan, station.air_to, air_conditioning.going]}
   automatic_recirculation: {class: regulating, keeps: [recirculation.going]}
+
+# What a thing of the car has and the catalogue has no signal for: said, so that nobody takes its absence for an
+# oversight and nobody invents a path. A vehicle that has it says so in its own description.
+gaps:
+  seat.cushion_angle: "the cushion's own angle, one of the ten movements of a seat: VSS 6.0 has the seat's tilt and the backrest's recline, and no angle of the cushion alone"
 
 # Signals of a covered branch that no entity takes, each with its reason.
 left_out:
