@@ -9,16 +9,22 @@
 # meaning of the car's plugins is one ontology, grounded in the real signal set, not a vocabulary for each plugin.
 # This file grows a branch at a time; `branches` says which are covered so far.
 #
-# A property's `bounds`: a pair, as the catalogue gives it; `vehicle` where the catalogue gives none and the
-#   vehicle must say (a temperature that can be set: the catalogue has a float and no more); `none` for a word or
-#   a switch.
+# A property's `bounds`: a pair, as the catalogue gives it, with `null` for an end it leaves open; `vehicle` where
+#   the catalogue gives none and the vehicle must say (a temperature that can be set: the catalogue has a float and
+#   no more); `none` for a word or a switch.
 # A property's `set`: `yes`; `never` (ours to read only, whatever the catalogue calls it); `ask`, with the question
 #   it waits for. A sensor is never `yes`.
 # A property's `deeds`: her deeds that move it (behavior/activity): each must apply to the entity's class.
+# A property's `stands`: for a yes or no of a thing that opens, shuts or locks, which of opened and closed each is
+#   (interfaces/car/car_things: how a thing stands).
+# A property's `ends`: for a position of such a thing, what its ends are: a table from a value to opened, closed or
+#   ajar where the catalogue says it, `vehicle` where it does not: 0 is the start and 100 the end, and which of them
+#   is closed is that vehicle's fact. Nothing is worked out from a percentage before the vehicle has said it.
 field: car
 signals: vss.tsv
-classes: [climate, cooling, recirculating, demisting, regulating]
-branches: [Vehicle.Cabin.HVAC]
+classes: [climate, cooling, recirculating, demisting, regulating, window, door, lock, shading, lighting, adjusting, seat_tempering, massaging]
+branches: [Vehicle.Cabin.HVAC, Vehicle.Cabin.Door, Vehicle.Body.Trunk, Vehicle.Body.Hood, Vehicle.Cabin.Sunroof, Vehicle.Cabin.RearShade,
+           Vehicle.Cabin.Seat, Vehicle.Body.Mirrors, Vehicle.Cabin.RearviewMirror, Vehicle.Cabin.Light]
 
 # One vocabulary of places for every branch. Left and right are the car's sides; "the driver's side" is a way of
 # saying one of them, turned once by whoever fills her world, with the catalogue's own rule (the comment of
@@ -40,6 +46,9 @@ places:
     Row4: row4
     Driver: driver_side
     Passenger: passenger_side
+    DriverSide: driver_side
+    PassengerSide: passenger_side
+    Middle: middle
     Front: front
     Rear: rear
 
@@ -92,6 +101,292 @@ entities:
     at: cabin
     properties:
       measured: {leaf: AmbientAirTemperature, type: sensor, datatype: float, unit: Celsius, bounds: vehicle, set: never}
+
+  # ---- The cabin's things (IVX-VEH-002 sections 5.2 to 5.5), step 2 of the ontology. Part 2.1: every signal of
+  # these nine branches is in a row, and no row names a deed yet: what can be read of the car as it stands. `set`
+  # says what a row waits for. A thing here has no `kind` until the plugin that keeps it names its kinds in its port.
+
+  # A door's window. It is closed by the car's own one-shot switch only, so that its pinch protection stays in
+  # charge; never by a position of ours (part 2.2 says it in the row, and the test will refuse another way).
+  window:
+    class: window
+    path: "Vehicle.Cabin.Door.{row}.{side}.Window.{leaf}"
+    at: {row: [Row1, Row2], side: [DriverSide, PassengerSide]}
+    properties:
+      stands: {leaf: IsOpen, type: actuator, datatype: boolean, bounds: none, set: never, stands: {true: opened, false: closed}}
+      position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)", ends: vehicle}
+      switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+
+  # A window's shade. To her it is shading, which begins when the shade is drawn and ends when it is away: a shade
+  # is not opened and shut as an opening is.
+  window_shade:
+    class: shading
+    part_of: window
+    path: "Vehicle.Cabin.Door.{row}.{side}.Shade.{leaf}"
+    at: {row: [Row1, Row2], side: [DriverSide, PassengerSide]}
+    properties:
+      stands: {leaf: IsOpen, type: actuator, datatype: boolean, bounds: none, set: never, stands: {true: opened, false: closed}}
+      position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)", ends: vehicle}
+      switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+
+  # A door. Whether it is opened or closed from here at all is the owner's to say: read as it stands.
+  door:
+    class: door
+    path: "Vehicle.Cabin.Door.{row}.{side}.{leaf}"
+    at: {row: [Row1, Row2], side: [DriverSide, PassengerSide]}
+    properties:
+      stands: {leaf: IsOpen, type: actuator, datatype: boolean, bounds: none, set: never, stands: {true: opened, false: closed}}
+      position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: "ask: the owner, question 1 of IVX-VEH-002 (doors and locks are access to the car)", ends: vehicle}
+      switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: "ask: the owner, question 1 of IVX-VEH-002 (doors and locks are access to the car)"}
+
+  door_lock:
+    class: lock
+    part_of: door
+    path: "Vehicle.Cabin.Door.{row}.{side}.{leaf}"
+    at: {row: [Row1, Row2], side: [DriverSide, PassengerSide]}
+    properties:
+      stands: {leaf: IsLocked, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner, question 1 of IVX-VEH-002 (doors and locks are access to the car)", stands: {true: closed, false: opened}}
+
+  # The lock that keeps a door from being opened from inside. Measured only.
+  child_lock:
+    class: lock
+    part_of: door
+    path: "Vehicle.Cabin.Door.{row}.{side}.{leaf}"
+    at: {row: [Row1, Row2], side: [DriverSide, PassengerSide]}
+    properties:
+      stands: {leaf: IsChildLockActive, type: sensor, datatype: boolean, bounds: none, set: never, stands: {true: closed, false: opened}}
+
+  # The trunk, at the rear or (where a vehicle has one) at the front, with its lock and its lamp.
+  trunk:
+    class: door
+    path: "Vehicle.Body.Trunk.{end}.{leaf}"
+    at: {end: [Front, Rear]}
+    properties:
+      stands: {leaf: IsOpen, type: actuator, datatype: boolean, bounds: none, set: never, stands: {true: opened, false: closed}}
+      position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: "ask: the owner, question 1 of IVX-VEH-002 (doors and locks are access to the car)", ends: vehicle}
+      switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: "ask: the owner, question 1 of IVX-VEH-002 (doors and locks are access to the car)"}
+
+  trunk_lock:
+    class: lock
+    part_of: trunk
+    path: "Vehicle.Body.Trunk.{end}.{leaf}"
+    at: {end: [Front, Rear]}
+    properties:
+      stands: {leaf: IsLocked, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner, question 1 of IVX-VEH-002 (doors and locks are access to the car)", stands: {true: closed, false: opened}}
+  trunk_light:
+    class: lighting
+    part_of: trunk
+    path: "Vehicle.Body.Trunk.{end}.{leaf}"
+    at: {end: [Front, Rear]}
+    properties:
+      going: {leaf: IsLightOn, type: actuator, datatype: boolean, bounds: none, set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+
+  hood:
+    class: door
+    path: "Vehicle.Body.Hood.{leaf}"
+    at: front
+    properties:
+      stands: {leaf: IsOpen, type: actuator, datatype: boolean, bounds: none, set: never, stands: {true: opened, false: closed}}
+      position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: "ask: the owner, question 1 of IVX-VEH-002 (doors and locks are access to the car)", ends: vehicle}
+      switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: "ask: the owner, question 1 of IVX-VEH-002 (doors and locks are access to the car)"}
+
+  # The sunroof. Its position is measured only, and the catalogue says what its ends are: tilted is not closed.
+  # It is moved by its switch alone.
+  sunroof:
+    class: window
+    path: "Vehicle.Cabin.Sunroof.{leaf}"
+    at: cabin
+    properties:
+      position: {leaf: Position, type: sensor, datatype: int8, unit: percent, bounds: [-100, 100], set: never, ends: {-100: ajar, 0: closed, 100: opened}}
+      switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN, TILT_UP, TILT_DOWN], bounds: none, set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+  sunroof_shade:
+    class: shading
+    part_of: sunroof
+    path: "Vehicle.Cabin.Sunroof.Shade.{leaf}"
+    at: cabin
+    properties:
+      stands: {leaf: IsOpen, type: actuator, datatype: boolean, bounds: none, set: never, stands: {true: opened, false: closed}}
+      position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)", ends: vehicle}
+      switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+
+  rear_shade:
+    class: shading
+    path: "Vehicle.Cabin.RearShade.{leaf}"
+    at: rear
+    properties:
+      stands: {leaf: IsOpen, type: actuator, datatype: boolean, bounds: none, set: never, stands: {true: opened, false: closed}}
+      position: {leaf: Position, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)", ends: vehicle}
+      switch: {leaf: Switch, type: actuator, datatype: string, words: [INACTIVE, CLOSE, OPEN, ONE_SHOT_CLOSE, ONE_SHOT_OPEN], bounds: none, set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+
+  # An outside mirror: where it points, whether it is folded, whether it is held where it is.
+  mirror:
+    class: adjusting
+    path: "Vehicle.Body.Mirrors.{side}.{leaf}"
+    at: {side: [DriverSide, PassengerSide]}
+    properties:
+      pan: {leaf: Pan, type: actuator, datatype: int8, unit: percent, bounds: [-100, 100], set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+      tilt: {leaf: Tilt, type: actuator, datatype: int8, unit: percent, bounds: [-100, 100], set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+      yaw: {leaf: Yaw, type: actuator, datatype: int8, unit: percent, bounds: [-100, 100], set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+      folded: {leaf: IsFolded, type: actuator, datatype: boolean, bounds: none, set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+      held: {leaf: IsLocked, type: actuator, datatype: boolean, bounds: none, set: never}
+  mirror_heating:
+    class: demisting
+    part_of: mirror
+    path: "Vehicle.Body.Mirrors.{side}.{leaf}"
+    at: {side: [DriverSide, PassengerSide]}
+    properties:
+      going: {leaf: IsHeatingOn, type: actuator, datatype: boolean, bounds: none, set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+  rearview_mirror:
+    class: adjusting
+    path: "Vehicle.Cabin.RearviewMirror.{leaf}"
+    at: cabin
+    properties:
+      dimming: {leaf: DimmingLevel, type: actuator, datatype: uint8, unit: percent, bounds: [null, 100], set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+
+  # The cabin's lights. A colour is a string with no list of allowed ones in the catalogue ("#RRGGBB" by its
+  # description): a colour by its name is turned into it by whoever sets it.
+  ambient_light:
+    class: lighting
+    path: "Vehicle.Cabin.Light.AmbientLight.{row}.{side}.{leaf}"
+    at: {row: [Row1, Row2], side: [DriverSide, PassengerSide]}
+    properties: &light
+      going: {leaf: IsLightOn, type: actuator, datatype: boolean, bounds: none, set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+      intensity: {leaf: Intensity, type: actuator, datatype: uint8, unit: percent, bounds: [1, 100], set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+      colour: {leaf: Color, type: actuator, datatype: string, bounds: none, set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+  spotlight:
+    class: lighting
+    path: "Vehicle.Cabin.Light.Spotlight.{row}.{side}.{leaf}"
+    at: {row: [Row1, Row2, Row3, Row4], side: [DriverSide, PassengerSide]}
+    properties: *light
+  light_bar:
+    class: lighting
+    path: "Vehicle.Cabin.Light.InteractiveLightBar.{leaf}"
+    at: cabin
+    properties:
+      going: {leaf: IsLightOn, type: actuator, datatype: boolean, bounds: none, set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+      intensity: {leaf: Intensity, type: actuator, datatype: uint8, unit: percent, bounds: [1, 100], set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+      colour: {leaf: Color, type: actuator, datatype: string, bounds: none, set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+      effect: {leaf: Effect, type: actuator, datatype: string, bounds: none, set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+  dome_light:
+    class: lighting
+    path: "Vehicle.Cabin.Light.{leaf}"
+    at: cabin
+    properties:
+      going: {leaf: IsDomeOn, type: actuator, datatype: boolean, bounds: none, set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+  glove_box_light:
+    class: lighting
+    path: "Vehicle.Cabin.Light.{leaf}"
+    at: cabin
+    properties:
+      going: {leaf: IsGloveBoxOn, type: actuator, datatype: boolean, bounds: none, set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+  # How bright it is inside, as the car perceives it. A reading: the quality light, here.
+  cabin_light:
+    reads: {quality: light, sphere: here}
+    path: "Vehicle.Cabin.Light.{leaf}"
+    at: cabin
+    properties:
+      measured: {leaf: PerceivedAmbientLight, type: sensor, datatype: uint8, unit: percent, bounds: [0, 100], set: never}
+
+  # A seat as it is placed and shaped. The first six are the simplified seat's adjustments (ivx-controller,
+  # 2026-12-25); a seat moves a person, so none of them is set before the owner has said what must hold. The rest
+  # is read.
+  seat:
+    class: adjusting
+    path: "Vehicle.Cabin.Seat.{row}.{side}.{leaf}"
+    at: {row: [Row1, Row2], side: [DriverSide, Middle, PassengerSide]}
+    properties:
+      position: {leaf: Position, type: actuator, datatype: uint16, unit: mm, bounds: [0, null], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
+      height: {leaf: Height, type: actuator, datatype: uint16, unit: mm, bounds: [0, null], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
+      tilt: {leaf: Tilt, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
+      recline: {leaf: Backrest.Recline, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
+      lumbar: {leaf: Backrest.LumbarSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
+      headrest_height: {leaf: Headrest.Height, type: actuator, datatype: uint8, unit: mm, bounds: [0, null], set: "ask: the owner: what must hold before a seat moves (IVX-VEH-002 section 5.2)"}
+      cushion_length: {leaf: Seating.Length, type: actuator, datatype: uint16, unit: mm, bounds: [0, null], set: never}
+      headrest_angle: {leaf: Headrest.Angle, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: never}
+      belt_height: {leaf: SeatBeltHeight, type: actuator, datatype: uint16, unit: mm, bounds: vehicle, set: never}
+      lumbar_height: {leaf: Backrest.LumbarHeight, type: actuator, datatype: uint8, unit: mm, bounds: [0, null], set: never}
+      lumbar_top: {leaf: Backrest.TopLumbarSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
+      lumbar_mid: {leaf: Backrest.MidLumbarSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
+      lumbar_bottom: {leaf: Backrest.BottomLumbarSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
+      bolster: {leaf: Backrest.SideBolsterSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
+      bolster_left: {leaf: Backrest.SideBolsterSupportLeft, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
+      bolster_right: {leaf: Backrest.SideBolsterSupportRight, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
+      shoulder: {leaf: Backrest.UpperShoulderSupport, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
+      cushion_bolster_left: {leaf: Seating.SideBolsterSupportLeft, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
+      cushion_bolster_right: {leaf: Seating.SideBolsterSupportRight, type: actuator, datatype: float, unit: percent, bounds: [0, 100], set: never}
+
+  # A seat made warmer or cooler for the one who sits in it: below 0 it cools.
+  seat_warmth:
+    class: seat_tempering
+    part_of: seat
+    path: "Vehicle.Cabin.Seat.{row}.{side}.{leaf}"
+    at: {row: [Row1, Row2], side: [DriverSide, Middle, PassengerSide]}
+    properties:
+      whole: {leaf: HeatingCooling, type: actuator, datatype: int8, unit: percent, bounds: [-100, 100], set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+      backrest: {leaf: Backrest.HeatingCooling, type: actuator, datatype: int8, unit: percent, bounds: [-100, 100], set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+      cushion: {leaf: Seating.HeatingCooling, type: actuator, datatype: int8, unit: percent, bounds: [-100, 100], set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+      neck: {leaf: NeckScarf.HeatingCooling, type: actuator, datatype: int8, unit: percent, bounds: [-100, 100], set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+      neck_fan: {leaf: NeckScarf.FanSpeed, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+
+  seat_massage:
+    class: massaging
+    part_of: seat
+    path: "Vehicle.Cabin.Seat.{row}.{side}.Massage.{leaf}"
+    at: {row: [Row1, Row2], side: [DriverSide, Middle, PassengerSide]}
+    properties:
+      level: {leaf: Level, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+      going: {leaf: Status, type: sensor, datatype: string, words: ["ON", "OFF"], bounds: none, set: never}
+      kind_going: {leaf: TypeActive, type: actuator, datatype: string, bounds: none, set: "ask: part 2.2 of the ontology's step 2 (its deeds and the conditions)"}
+      has_it: {leaf: IsAvailable, type: attribute, datatype: boolean, bounds: none, set: never}
+      kinds: {leaf: SupportedTypes, type: attribute, datatype: "string[]", bounds: none, set: never}
+
+  # Whether somebody sits in a seat. A reading: the quality presence at that place; it never says who.
+  seat_occupancy:
+    reads: {quality: presence, sphere: here}
+    path: "Vehicle.Cabin.Seat.{row}.{side}.{leaf}"
+    at: {row: [Row1, Row2], side: [DriverSide, Middle, PassengerSide]}
+    properties:
+      sensed: {leaf: OccupancyStatus, type: sensor, datatype: string, words: [UNKNOWN, OCCUPIED, EMPTY], bounds: none, set: never}
+
+  # What holds a person in a seat, as the car reports it. Readings, and nothing to act on.
+  seat_restraint:
+    path: "Vehicle.Cabin.Seat.{row}.{side}.{leaf}"
+    at: {row: [Row1, Row2], side: [DriverSide, Middle, PassengerSide]}
+    properties:
+      belted: {leaf: IsBelted, type: sensor, datatype: boolean, bounds: none, set: never}
+      airbag_enabled: {leaf: Airbag.IsEnabled, type: sensor, datatype: boolean, bounds: none, set: never}
+      airbag_deployed: {leaf: Airbag.IsDeployed, type: sensor, datatype: boolean, bounds: none, set: never}
+
+  # The buttons on the seat itself. The catalogue calls them actuators; to us they are read and never pressed: one
+  # of them engaged says that a hand is moving the seat, and whatever we had asked of it is then overtaken.
+  seat_hand:
+    path: "Vehicle.Cabin.Seat.{row}.{side}.{leaf}"
+    at: {row: [Row1, Row2], side: [DriverSide, Middle, PassengerSide]}
+    properties:
+      backward: {leaf: IsBackwardSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      forward: {leaf: IsForwardSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      up: {leaf: IsUpSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      down: {leaf: IsDownSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      tilt_backward: {leaf: IsTiltBackwardSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      tilt_forward: {leaf: IsTiltForwardSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      warmer: {leaf: IsWarmerSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      cooler: {leaf: IsCoolerSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      increase_massage_level: {leaf: IsIncreaseMassageLevelSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      decrease_massage_level: {leaf: IsDecreaseMassageLevelSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      backrest_recline_backward: {leaf: Backrest.IsReclineBackwardSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      backrest_recline_forward: {leaf: Backrest.IsReclineForwardSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      backrest_lumbar_up: {leaf: Backrest.IsLumbarUpSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      backrest_lumbar_down: {leaf: Backrest.IsLumbarDownSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      backrest_more_lumbar_support: {leaf: Backrest.IsMoreLumbarSupportSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      backrest_less_lumbar_support: {leaf: Backrest.IsLessLumbarSupportSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      backrest_more_side_bolster_support: {leaf: Backrest.IsMoreSideBolsterSupportSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      backrest_less_side_bolster_support: {leaf: Backrest.IsLessSideBolsterSupportSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      headrest_up: {leaf: Headrest.IsUpSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      headrest_down: {leaf: Headrest.IsDownSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      headrest_forward: {leaf: Headrest.IsForwardSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      headrest_backward: {leaf: Headrest.IsBackwardSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      seating_forward: {leaf: Seating.IsForwardSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
+      seating_backward: {leaf: Seating.IsBackwardSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
 
 # What Android Automotive has as modes and the catalogue has no signal for (IVX-VEH-002 section 6.1). Each is a
 # regulating: it begins, it ends, a hand on what it keeps ends it. `keeps` names the properties it moves while it

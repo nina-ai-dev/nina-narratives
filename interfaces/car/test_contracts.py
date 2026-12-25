@@ -19,7 +19,7 @@ import contracts as world_contracts   # noqa: E402  (the checker of interfaces/w
 
 METISC = os.environ.get("METISC", "")
 CONTRACTS = world_contracts.load(HERE)
-NAMES = ("car_cabin", "car_reach", "car_signals", "car_state")
+NAMES = ("car_cabin", "car_reach", "car_signals", "car_state", "car_things")
 SOURCE = re.compile(r"Vehicle\.[A-Z]|\bCAN\b|\bVSS\b|(?i:flexray|kuksa|databroker|tipc|grpc)|0x[0-9a-fA-F]{2,}")
 
 
@@ -83,6 +83,10 @@ def test_a_family_in_a_contract_is_the_type_in_its_declarations():
     assert set(types("car_signals")["quality"]) == {"temperature", "noise", "light", "freshness"}
     for port, family in (("reach", "reach"), ("outcome", "outcome")):
         assert CONTRACTS["car_reach"]["ports"][port]["family"] == types("car_reach")[family], port
+    for port, family in (("standing", "stands"), ("state", "condition")):
+        assert CONTRACTS["car_things"]["ports"][port]["family"] == types("car_things")[family], port
+        assert CONTRACTS["car_things"]["ports"][port]["unknown"] == types("car_things")[family][-1], port
+    assert sum("Tilted is not closed" in c for c in CONTRACTS["car_things"]["contract"]) == 1
     # said once, for every thing: a whole that cannot be moved is refused, never done on a part in its place
     assert sum("never carried out on a part in the whole's place" in c for c in CONTRACTS["car_reach"]["contract"]) == 1
     # the climate plugin's four readings are members of the one family, as it named them
@@ -144,7 +148,7 @@ def test_the_cars_skills_and_carriers_are_her_ontologys_and_each_carrier_is_a_po
     car = str(HERE / "skills" / "provides.yaml")   # a folder of its own: every .yaml beside the contracts is one
     o = providers.ontology(table=car)
     assert providers.table_flaws(o) == []
-    assert sorted(o["skills"]) == ["air", "cabin", "climate"] and not set(o["skills"]) & set(providers.ontology()["skills"])
+    assert sorted(o["skills"]) == ["air", "cabin", "cabin_things", "climate"] and not set(o["skills"]) & set(providers.ontology()["skills"])
     table = yaml.safe_load(open(car))
     for name, skill in table["skills"].items():
         # what goes out in a car is a plugin's verb on a class of the skill, said in its port; her host carries none itself
@@ -154,6 +158,13 @@ def test_the_cars_skills_and_carriers_are_her_ontologys_and_each_carrier_is_a_po
     for deed, cls in (("set", "climate"), ("raise", "climate"), ("begin", "cooling"), ("end", "recirculating"), ("begin", "demisting"), ("end", "regulating")):
         assert providers.applies(o, deed, cls), f"{deed} on {cls} does not go out"
     assert not providers.applies(o, "open", "climate")     # CONTROL: a deed her tables do not apply there
+    things = set(table["skills"]["cabin_things"]["classes"])
+    assert things <= set(o["hers"]) and things & climate == {"demisting"}   # a mirror's heating and a pane's defroster: one class, two keepers
+    for deed, cls in (("open", "window"), ("shut", "window"), ("shut", "door"), ("open", "lock"), ("begin", "shading"), ("end", "shading"),
+                      ("set", "adjusting"), ("raise", "seat_tempering"), ("begin", "massaging"), ("set", "lighting")):
+        assert providers.applies(o, deed, cls), f"{deed} on {cls} does not go out"
+    assert not providers.applies(o, "open", "shading") and not providers.applies(o, "shut", "shading")   # a shade begins and ends
+    assert not providers.applies(o, "open", "adjusting")
     ports = {f"{c}.{p}": spec for c, contract in CONTRACTS.items() for p, spec in contract["ports"].items()}
     seen = set()
     for row in table["carriers"]:

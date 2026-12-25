@@ -1,0 +1,15 @@
+% car_things: the things of the car that a plugin keeps, as her rules read them (car_things.yaml): where a thing
+% is, what it is part of, how it stands, how it is, and which thing the person named. Declarations only. A thing is
+% a plugin's individual of one of her classes (a window, a shade, a seat's warming); a place is a word of the car's
+% one vocabulary of places (ontology/fields/car.yaml). No name here is a path, a frame or a source's word.
+catalog car_things_iface 1.
+types (thing place).
+% opened and closed, not open and shut: those two are deeds of hers, and a contract of readings names no deed
+type stands {opened closed ajar stands_unknown}.
+type condition {sound worn low defect blocked condition_unknown}.
+namespace car_things_iface produce (dyn).
+pred thing_at(thing, place) : car_things_iface.     % a fact of the car, withdrawn where it does not say: where the thing is
+pred part_of(thing, thing) : car_things_iface.      % a fact of the car, withdrawn where there is none: the whole it is a part of
+pred stands(thing, stands) : car_things_iface.      % a reading: exactly one for a thing that opens, shuts or locks
+pred condition(thing, condition) : car_things_iface. % a reading: exactly one for a thing that wears, runs low or breaks
+pred asked_of(thing) : car_things_iface.            % told with an asking, withdrawn after: the thing the person named

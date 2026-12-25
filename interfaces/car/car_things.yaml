@@ -1,0 +1,49 @@
+# car_things: what her rules, and a car plugin's, read of a thing of the car beside how far it can be moved
+# (car_reach): where it is, what it is part of, how it stands, how it is, and which thing the person named. One
+# vocabulary for every plugin (the owner, 2026-12-25: coherent, not per plugin). Where each thing is in the
+# vehicle's signals is ontology/fields/car.yaml; nothing of that is here.
+family: car_things
+version: 1
+owner: world
+ports:
+  place:
+    world_port: place
+    keys: [thing]
+    gives: "thing_at(thing, place)"
+    unknown: withdrawn             # a thing the car places nowhere has no place: it is never put somewhere on a guess
+  whole:
+    world_port: whole
+    keys: [thing]
+    gives: "part_of(thing, thing)"
+    unknown: withdrawn             # a thing with no whole is its own
+  standing:
+    world_port: standing
+    keys: [thing]
+    gives: "stands(thing, stands)"
+    family: [opened, closed, ajar, stands_unknown]   # exclusive: exactly one for a thing that opens, shuts or locks
+    unknown: stands_unknown                          # never closed: what the car does not say is not called closed
+  state:
+    world_port: state
+    keys: [thing]
+    gives: "condition(thing, condition)"
+    family: [sound, worn, low, defect, blocked, condition_unknown]   # exclusive: exactly one
+    unknown: condition_unknown                                       # never sound
+  asked:
+    world_port: asked
+    keys: []
+    gives: "asked_of(thing)"
+    unknown: withdrawn             # nothing named: no deed is settled against a thing nobody named
+edges: []
+commands: {}                     # read-only: these are readings of a thing, none of them is a deed
+receipts: {via: none}
+freshness: {feed_down: unknown, session_change: unknown}
+consumers: [cabin]               # and the rules of each plugin of the car that keeps things
+contract:
+  - "A thing is at the places the car's one vocabulary has for it (an end, a side, a row, a seat's place in its row); a thing the vehicle does not have is not told at all."
+  - "part_of is a fact of how the car is built, never of who asked: a shade is part of its window, a zone of the cabin's air. Her offer of a part, after a whole was refused, reads it."
+  - "stands, exactly one for a thing that opens, shuts or locks: opened; closed; ajar (tilted, or between its ends); stands_unknown. A lock that is locked stands closed. Tilted is not closed: what asks whether anything is open reads opened or ajar."
+  - "stands_unknown where the plugin has not heard of the thing within its own freshness time, where the vehicle has not said which end of a position is the open one, and for any word of its source the table does not have. Nothing is worked out from a percentage before the vehicle has said what its ends are."
+  - "stands only from what the vehicle reports of the thing, never from what was last asked of it."
+  - "condition, exactly one for a thing that wears, runs low or breaks: sound; worn; low; defect; blocked; condition_unknown. A diagnostic code is no condition of a thing."
+  - "asked_of is the thing the person named, as they named it: the whole where they named the whole. It is told with the asking and withdrawn when the asking is settled; car_reach's reading is of that thing."
+  - "No name in the contract, a plugin's table for it or an atom is a signal path, a frame or a source's word."

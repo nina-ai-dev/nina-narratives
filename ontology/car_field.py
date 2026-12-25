@@ -10,7 +10,11 @@ What it holds (each has a planted fault in test_car_field.py):
     (`bounds: vehicle` only where the catalogue gives none);
   what a row lets be set is an actuator in the catalogue;
   a branch the file claims is covered signal by signal: each is some row's, or is left out with a reason;
-  a deed a row names applies to the entity's class in her tables, and a place a row is at is a place of the car.
+  a deed a row names applies to the entity's class in her tables, and a place a row is at is a place of the car;
+  a thing that opens, shuts or locks (her classes window, door, lock, shading) can be read as it stands: a yes or
+    no with `stands`, or a position whose `ends` the catalogue gives; its words are car_things' family;
+  a position of such a thing says what its ends are, or that the vehicle must say it (`ends: vehicle`);
+  what a thing is part of is an entity of this file.
 """
 import itertools, os, re, sys
 
@@ -23,6 +27,14 @@ import model  # noqa: E402
 import vss_extract  # noqa: E402
 
 FIELD = os.path.join(HERE, "fields", "car.yaml")
+THINGS = os.path.join(os.path.dirname(HERE), "interfaces", "car", "car_things.llp")
+STANDING = ("window", "door", "lock", "shading")   # her classes of what opens, shuts or locks
+
+
+def standing():
+    """How a thing can stand, as the car's contract has it, without its unknown."""
+    members = re.search(r"^type stands \{([^}]*)\}", open(THINGS, encoding="utf-8").read(), re.M).group(1).split()
+    return [m for m in members if not m.endswith("_unknown")]
 
 
 def load(path=FIELD):
@@ -75,7 +87,9 @@ def problems(field, catalogue, applies=None):
     applies = applies or applying()
     out, taken = [], set()
     places = field.get("places") or {}
-    known = set(places.get("whole", [])) | set(places.get("ends", [])) | set(places.get("sides", [])) | set(places.get("rows", []))
+    known = (set(places.get("whole", [])) | set(places.get("ends", [])) | set(places.get("sides", [])) | set(places.get("rows", []))
+             | set(places.get("in_a_row", [])))
+    stood = standing()
     spelled = places.get("spelled") or {}
     for e_name, entity in (field.get("entities") or {}).items():
         at = entity.get("at")
@@ -83,10 +97,34 @@ def problems(field, catalogue, applies=None):
             place = spelled.get(word, word)
             if place not in known and place not in ("driver_side", "passenger_side"):
                 out.append(f"{e_name}: '{word}' is no place of the car")
+        whole = entity.get("part_of")
+        if whole is not None and (whole not in field["entities"] or whole == e_name):
+            out.append(f"{e_name}: part of '{whole}', which is no other entity here")
+        told = False
         for p_name, prop in (entity.get("properties") or {}).items():
             for deed in prop.get("deeds") or []:
                 if "class" not in entity or not applies(deed, entity["class"]):
                     out.append(f"{e_name}.{p_name}: the deed '{deed}' does not apply to the class '{entity.get('class')}'")
+            words = list((prop.get("stands") or {}).values()) + (list(prop["ends"].values()) if isinstance(prop.get("ends"), dict) else [])
+            for word in words:
+                if word not in stood:
+                    out.append(f"{e_name}.{p_name}: '{word}' is not how a thing stands ({', '.join(stood)})")
+            if "stands" in prop and sorted(str(k).lower() for k in prop["stands"]) != ["false", "true"]:
+                out.append(f"{e_name}.{p_name}: `stands` says what yes is and what no is, both")
+            told = told or "stands" in prop or isinstance(prop.get("ends"), dict)
+            if entity.get("class") in STANDING and prop.get("unit") == "percent":
+                ends = prop.get("ends")
+                if ends is None:
+                    out.append(f"{e_name}.{p_name}: a position of a thing that opens and shuts, and nothing says what its ends are (`ends`)")
+                elif ends != "vehicle" and not isinstance(ends, dict):
+                    out.append(f"{e_name}.{p_name}: `ends` is a table from a value to how it stands, or 'vehicle', not '{ends}'")
+                elif isinstance(ends, dict) and isinstance(prop.get("bounds"), list):
+                    low, high = prop["bounds"]
+                    for value in ends:
+                        if not (low is None or value >= low) or not (high is None or value <= high):
+                            out.append(f"{e_name}.{p_name}: its end {value} is outside its bounds {prop['bounds']}")
+        if entity.get("class") in STANDING and not told:
+            out.append(f"{e_name}: nothing here tells how it stands (a yes or no with `stands`, or a position with its `ends`)")
         for p_name, path in paths(entity):
             prop, row = entity["properties"][p_name], catalogue.get(path)
             where = f"{e_name}.{p_name} ({path})"
@@ -101,7 +139,7 @@ def problems(field, catalogue, applies=None):
                 out.append(f"{where}: the allowed words are {row['allowed']} in the catalogue, {prop.get('words') or []} here")
             low, high, bounds = number(row["min"]), number(row["max"]), prop.get("bounds")
             if isinstance(bounds, list):
-                if [low, high] != [float(b) for b in bounds]:
+                if [low, high] != [None if b is None else float(b) for b in bounds]:
                     out.append(f"{where}: the bounds are {row['min'] or 'none'} to {row['max'] or 'none'} in the catalogue, {bounds} here")
             elif low is not None or high is not None:
                 out.append(f"{where}: the catalogue has bounds ({row['min']} to {row['max']}), here '{bounds}'")

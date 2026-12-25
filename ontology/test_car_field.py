@@ -41,11 +41,120 @@ def test_the_extract_says_what_it_was_made_from():
     assert all(row["from"] == "" for path, row in CATALOGUE.items() if path.startswith("Vehicle.Cabin.HVAC."))   # the climate's are COVESA's own
 
 
+COUNTS = {"Vehicle.Cabin.HVAC": 31, "Vehicle.Cabin.Door": 44, "Vehicle.Body.Trunk": 10, "Vehicle.Body.Hood": 3, "Vehicle.Cabin.Sunroof": 5,
+          "Vehicle.Cabin.RearShade": 3, "Vehicle.Cabin.Seat": 342, "Vehicle.Body.Mirrors": 12, "Vehicle.Cabin.RearviewMirror": 1,
+          "Vehicle.Cabin.Light": 43}
+
+
 def test_a_covered_branch_is_covered_signal_by_signal():
-    """The climate's branch whole: every signal under it is some row's or is left out with its reason."""
-    under = {p for p in CATALOGUE if p.startswith("Vehicle.Cabin.HVAC.")}
+    """Each branch whole: every signal under it is some row's or is left out with its reason, and no row is of
+    another branch. The counts are the catalogue's (IVX-VEH-002 sections 5.1 to 5.5 name the same)."""
+    assert FIELD["branches"] == list(COUNTS)
     rows = {path for e in FIELD["entities"].values() for _, path in car_field.paths(e)}
-    assert len(under) == 31 and rows | set(FIELD["left_out"]) == under and not rows & set(FIELD["left_out"])
+    assert not rows & set(FIELD["left_out"])
+    covered = rows | set(FIELD["left_out"])
+    for branch, count in COUNTS.items():
+        under = {p for p in CATALOGUE if p.startswith(branch + ".")}
+        assert len(under) == count and under <= covered, branch
+    assert len(covered) == sum(COUNTS.values()) == 494
+
+
+def test_a_thing_that_opens_shuts_or_locks_can_be_read_as_it_stands():
+    """car_things' family for it, and the table: a yes or no that says which is opened and which closed, or a
+    position whose ends the catalogue gives. Planted: a word that is none; a yes or no half said; a position of an
+    opening with nothing about its ends; an end outside the bounds; a thing of such a class with no reading at all."""
+    assert car_field.standing() == ["opened", "closed", "ajar"]
+    entities = FIELD["entities"]
+    assert entities["sunroof"]["properties"]["position"]["ends"] == {-100: "ajar", 0: "closed", 100: "opened"}   # tilted is not closed
+    assert entities["door_lock"]["properties"]["stands"]["stands"] == {True: "closed", False: "opened"}          # locked stands closed
+    for name in ("window", "window_shade", "door", "trunk", "hood", "sunroof_shade", "rear_shade"):
+        assert entities[name]["properties"]["position"]["ends"] == "vehicle", name   # which end is open is the vehicle's fact
+
+    def a_word(field):
+        field["entities"]["window"]["properties"]["stands"]["stands"] = {True: "open", False: "closed"}
+    assert planted(a_word) == ["window.stands: 'open' is not how a thing stands (opened, closed, ajar)"]
+
+    def half(field):
+        field["entities"]["door_lock"]["properties"]["stands"]["stands"] = {True: "closed"}
+    assert planted(half) == ["door_lock.stands: `stands` says what yes is and what no is, both"]
+
+    def no_ends(field):
+        del field["entities"]["window"]["properties"]["position"]["ends"]
+    assert planted(no_ends) == ["window.position: a position of a thing that opens and shuts, and nothing says what its ends are (`ends`)"]
+
+    def guessed(field):
+        field["entities"]["rear_shade"]["properties"]["position"]["ends"] = "0 is closed"
+    assert planted(guessed) == ["rear_shade.position: `ends` is a table from a value to how it stands, or 'vehicle', not '0 is closed'"]
+
+    def outside(field):
+        field["entities"]["sunroof"]["properties"]["position"]["ends"] = {-100: "ajar", 0: "closed", 120: "opened"}
+    assert planted(outside) == ["sunroof.position: its end 120 is outside its bounds [-100, 100]"]
+
+    def unread(field):
+        del field["entities"]["child_lock"]["properties"]["stands"]["stands"]
+    assert planted(unread) == ["child_lock: nothing here tells how it stands (a yes or no with `stands`, or a position with its `ends`)"]
+
+
+def test_a_part_names_its_whole_and_a_seats_place_is_a_place():
+    """`part_of` is another entity of the table (car_things: what a thing is part of). A middle seat is a place."""
+    wholes = {name: e["part_of"] for name, e in FIELD["entities"].items() if "part_of" in e}
+    assert wholes == {"window_shade": "window", "door_lock": "door", "child_lock": "door", "trunk_lock": "trunk", "trunk_light": "trunk",
+                      "sunroof_shade": "sunroof", "mirror_heating": "mirror", "seat_warmth": "seat", "seat_massage": "seat"}
+
+    def no_whole(field):
+        field["entities"]["seat_massage"]["part_of"] = "chair"
+    assert planted(no_whole) == ["seat_massage: part of 'chair', which is no other entity here"]
+
+    def of_itself(field):
+        field["entities"]["seat"]["part_of"] = "seat"
+    assert planted(of_itself) == ["seat: part of 'seat', which is no other entity here"]
+
+    def no_place(field):
+        field["entities"]["seat"]["at"]["side"] = ["DriverSide", "Centre", "PassengerSide"]
+    problems = planted(no_place)
+    assert problems[0] == "seat: 'Centre' is no place of the car"
+    # and what follows from it: the rows it then forms are not in the catalogue, and the middle seats' own are in no row
+    assert all("Centre" in p or (".Middle." in p and "in no row and not left out" in p) for p in problems)
+
+
+def test_bounds_with_one_end_and_what_is_never_set():
+    """A bound the catalogue leaves open at one end is said so (a seat's position: from 0, no upper end). The seat's
+    own buttons are actuators in the catalogue and are never set by us: 24 for each of 6 seats, and none has a deed."""
+    seat = FIELD["entities"]["seat"]["properties"]
+    assert seat["position"]["bounds"] == [0, None] and FIELD["entities"]["rearview_mirror"]["properties"]["dimming"]["bounds"] == [None, 100]
+
+    def closed(field):
+        field["entities"]["seat"]["properties"]["position"]["bounds"] = [0, 1000]
+    problems = planted(closed)
+    assert len(problems) == 6 and all("the bounds are 0 to none in the catalogue, [0, 1000] here" in p for p in problems)
+
+    def opened(field):
+        field["entities"]["seat"]["properties"]["lumbar"]["bounds"] = [0, None]
+    assert len(planted(opened)) == 6
+    hand = FIELD["entities"]["seat_hand"]["properties"]
+    assert len(hand) == 24 and all(p["set"] == "never" and "deeds" not in p and p["leaf"].endswith("SwitchEngaged") for p in hand.values())
+    assert sum(1 for _ in car_field.paths(FIELD["entities"]["seat_hand"])) == 144
+    six = [n for n, p in seat.items() if str(p["set"]).startswith("ask: the owner")]
+    assert six == ["position", "height", "tilt", "recline", "lumbar", "headrest_height"]
+
+    def pressed(field):
+        field["entities"]["seat_restraint"]["properties"]["belted"]["set"] = "yes"
+    problems = planted(pressed)
+    assert len(problems) == 6 and all("set: yes, and the catalogue calls it a sensor" in p for p in problems)
+
+
+def test_part_2_1_names_no_deed_on_the_cabins_things():
+    """What the nine branches of step 2 have so far is read: a row that waits says for what, and none is set yet."""
+    climate = {"station", "air_conditioning", "recirculation", "defroster", "cabin_air"}
+    waits = set()
+    for name, entity in FIELD["entities"].items():
+        if name in climate:
+            continue
+        for p_name, prop in entity["properties"].items():
+            assert "deeds" not in prop and prop["set"] != "yes" and prop["set"] is not True, f"{name}.{p_name}"
+            if prop["set"] != "never":
+                waits.add(prop["set"].split(" (")[0])
+    assert waits == {"ask: part 2.2 of the ontology's step 2", "ask: the owner, question 1 of IVX-VEH-002", "ask: the owner: what must hold before a seat moves"}
 
 
 def test_planted_a_path_that_is_not_there():

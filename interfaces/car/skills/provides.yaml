@@ -28,6 +28,14 @@ skills:
     # that keep these by themselves (regulating). The climate plugin's.
     classes: [climate, cooling, recirculating, demisting, regulating]
     port: "the climate plugin's port (ivx-hmi plugins/hvac/nina/rules/port.llp, and the plugin that follows it)"
+  cabin_things:
+    # What moves, opens, locks, shades, lights and warms in the cabin beside its air: windows and the sunroof
+    # (window), doors, the trunk and the hood (door), their locks (lock), shades (shading), the cabin's lights
+    # (lighting), a seat's and a mirror's place (adjusting), a seat's warming (seat_tempering) and massage
+    # (massaging), a mirror kept clear (demisting). The Cabin plugin's, when it stands. Which deed on which of
+    # these is carried out is the table's (ontology/fields/car.yaml) and the conditions'; a skill names classes.
+    classes: [window, door, lock, shading, lighting, adjusting, seat_tempering, massaging, demisting]
+    port: "the Cabin plugin's port, in the repository where that plugin is made"
   air:
     # How warm the cabin's air is. A reading and nothing else: an HVAC plugin's.
     classes: [cooling, heating, airing]
