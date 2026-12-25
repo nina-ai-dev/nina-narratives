@@ -11,6 +11,7 @@ FIELD = car_field.load()
 CATALOGUE = car_field.signals(FIELD)
 APPLIES = car_field.applying()
 THESE = ("tyre", "wheel_brake", "axle", "fuel", "charge", "charging", "range", "service")
+FLAPS = ("fuel_flap", "charge_port")          # the two that open: things of their own, closures
 COUNTS = {"Vehicle.Chassis.Axle": 64, "Vehicle.Powertrain.FuelSystem": 21, "Vehicle.Powertrain.TractionBattery": 96,
           "Vehicle.Powertrain.Range": 1, "Vehicle.Service": 3}
 
@@ -38,7 +39,7 @@ def test_each_branch_of_this_car_is_covered_signal_by_signal():
     and none is both. The counts are the catalogue's. Vehicle.Powertrain.Range is one signal claimed alone: the
     range extender's signals beside it are not under it."""
     assert [b for b in FIELD["branches"] if b in COUNTS] == list(COUNTS)
-    rows = {path for name in THESE for _, path in car_field.paths(FIELD["entities"][name])}
+    rows = {path for name in THESE + FLAPS for _, path in car_field.paths(FIELD["entities"][name])}
     left = FIELD["left_out"]
     whole = [k[:-1] for k in left if k.endswith(".*")]
     assert len(rows) == 100
@@ -49,28 +50,40 @@ def test_each_branch_of_this_car_is_covered_signal_by_signal():
             out = path in left or any(path.startswith(w) for w in whole)
             assert (path in rows) != out, path                           # exactly one of the two
     assert under("Vehicle.Powertrain.Range") == {"Vehicle.Powertrain.Range"}
-    per = {name: sum(1 for _ in car_field.paths(FIELD["entities"][name])) for name in THESE}
-    assert per == {"tyre": 20, "wheel_brake": 16, "axle": 18, "fuel": 20, "charge": 8, "charging": 14, "range": 1, "service": 3}
+    per = {name: sum(1 for _ in car_field.paths(FIELD["entities"][name])) for name in THESE + FLAPS}
+    assert per == {"tyre": 20, "wheel_brake": 16, "axle": 18, "fuel": 19, "charge": 8, "charging": 13, "range": 1, "service": 3,
+                   "fuel_flap": 1, "charge_port": 1}
     assert all(str(why).strip() for why in left.values())
 
 
-def test_no_row_of_this_car_has_a_deed_and_what_could_be_set_waits_for_the_owner():
-    """Readings: a sensor and an attribute are never set; an actuator of charging or a flap says whose word it
-    waits for, and is not `yes`. Her deeds on a supply (a person's own report of a level) are named by no row."""
-    waits = {}
+def test_this_car_is_read_and_only_the_two_flaps_open():
+    """Readings: no row of these has a deed and none is set, charging's five actuators included: they are shown
+    on the Cabin plugin's face and stay `never` until the owner says they may be set (2026-12-25). The fuel flap
+    and the charge port's door are things of their own, closures, opened from here and shut by a hand; that they
+    open is ivx-controller's reading of the owner's sentence, and the word they stand on says so."""
+    shown = []
     for name in THESE:
         for p_name, prop in FIELD["entities"][name]["properties"].items():
-            assert "deeds" not in prop, (name, p_name)
-            assert str(prop["set"]) not in ("True", "yes"), (name, p_name)
-            if prop["set"] != "never":
-                assert prop["type"] == "actuator" and prop["set"].startswith("ask: the owner ("), (name, p_name)
-                waits.setdefault(name, []).append(p_name)
-            else:
-                assert name not in ("tyre", "wheel_brake", "axle", "range", "service") or prop["type"] in ("sensor", "attribute")
-    assert waits == {"fuel": ["flap"], "charging": ["limit", "start_stop", "timer", "timer_time", "cable_lock", "flap"]}
+            assert "deeds" not in prop and prop["set"] == "never", (name, p_name)
+            if prop["type"] == "actuator":
+                shown.append((name, p_name))
+    assert shown == [("charging", p) for p in ("limit", "start_stop", "timer", "timer_time", "cable_lock")]
+    for name in FLAPS:
+        flap = FIELD["entities"][name]
+        assert flap["class"] == "closure" and flap["ruled"] == "flaps" and list(flap["properties"]) == ["stands"]
+        assert flap["properties"]["stands"]["deeds"] == ["open"] and str(flap["properties"]["stands"]["set"]) in ("True", "yes")
+    word = FIELD["ruled"]["flaps"]
+    assert "can show in cabin pluggin" in word and "IVX-CONTROLLER'S READING" in word and "not his words" in word
+    row = [r for r in car_field.load(car_field.CONDITIONS)["rows"] if r["class"] == "closure"]
+    assert [(r["deed"], r["car"], r["gives"]) for r in row] == [("open", ["started", "driving", "state_unknown"], "refused")]
+    assert row[0]["ruled"].startswith("ivx-controller's reading") and "If he corrects it, this row goes." in row[0]["ruled"]
     assert FIELD["entities"]["tyre"]["class"] == "tyre" and FIELD["entities"]["fuel"]["class"] == FIELD["entities"]["charge"]["class"] == "supply"
     assert all("class" not in FIELD["entities"][n] for n in ("wheel_brake", "axle", "charging", "range", "service"))
-    assert {"tyre", "supply"} <= set(FIELD["classes"])
+    assert {"tyre", "supply", "closure"} <= set(FIELD["classes"])
+
+    def no_word(field):
+        del field["entities"]["fuel_flap"]["ruled"]
+    assert planted(no_word) == ["fuel_flap: a closure that is set (stands) and stands on no word of the owner (`ruled`)"]
 
     def set_it(field):
         field["entities"]["charging"]["properties"]["limit"].update(set="yes", deeds=["set"])

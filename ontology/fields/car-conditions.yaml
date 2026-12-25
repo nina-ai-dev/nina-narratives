@@ -40,6 +40,11 @@ rows:
   - {deed: shut, class: lock, car: [started, driving, state_unknown], gives: refused,
      why: "to lock is to shut a lock: while the car is not parked the locks are read from here and not moved; the car's own button works",
      ruled: "the owner, first-hand to ivx-controller, relayed on s-239a6e49, 2026-12-25: 'doors fully read-only while moving'; before it, typed to the Cabin plugin's agent (s-51b22004): 'while the car is moving doors, trunk, locks can not change from ivx, only from physical actuators. for ivx they are read-only while car is moving'; and 'Standing but not parked - treat as moving for operational purposes'"}
+  # A flap (the fuel port's, the charge port's door): a closure that is neither a door nor a lock. A row holds for
+  # the class a thing carries in the car's table and not for that class's kinds: this row is not a door's or a lock's.
+  - {deed: open, class: closure, car: [started, driving, state_unknown], gives: refused,
+     why: "the fuel flap and the charge port's door are opened from here as a door is: only while the car is parked",
+     ruled: "ivx-controller's reading, said back to the owner, 2026-12-25, of his sentence 'The seven switchable charging signals - can show in cabin pluggin. like charging dor opening.': the two flaps may be opened from the Cabin plugin as a door is, by the doors' rule. Not his words. If he corrects it, this row goes."}
 
 # Asked of the owner and not answered: NOT rows. Nothing here is read as a condition by anybody; a row is written
 # when he has answered, with his words. Empty now: the four entries of 2026-12-25 are answered and are rows above.

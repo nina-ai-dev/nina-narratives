@@ -36,7 +36,7 @@
 #   is closed is that vehicle's fact. Nothing is worked out from a percentage before the vehicle has said it.
 field: car
 signals: vss.tsv
-classes: [climate, cooling, recirculating, demisting, regulating, window, door, lock, shading, lighting, adjusting, seat_tempering, massaging,
+classes: [climate, cooling, recirculating, demisting, regulating, window, door, lock, closure, shading, lighting, adjusting, seat_tempering, massaging,
           exterior_lighting, wiping, tyre, supply]
 branches: [Vehicle.Cabin.HVAC, Vehicle.Cabin.Door, Vehicle.Body.Trunk, Vehicle.Body.Hood, Vehicle.Cabin.Sunroof, Vehicle.Cabin.RearShade,
            Vehicle.Cabin.Seat, Vehicle.Body.Mirrors, Vehicle.Cabin.RearviewMirror, Vehicle.Cabin.Light,
@@ -74,6 +74,7 @@ places:
 # The owner's words that let a thing be set which waited for him, each with how it reached this file and its date.
 # An entity names the one it stands on (`ruled:`); car_field.py refuses a door or a lock that is set without one.
 ruled:
+  flaps: "the owner, relayed by ivx-controller on s-239a6e49, 2026-12-25: 'The seven switchable charging signals - can show in cabin pluggin. like charging dor opening.' IVX-CONTROLLER'S READING of it, said back to him, not his words: the charge port's door and the fuel flap may be opened from the Cabin plugin as a door is, so only while the car is parked; charging's limit, times, start and the cable's lock are shown and not set. If he corrects it, the two rows that open go back to `set: never`."
   doors: "the owner, typed by hvac on s-51b22004 and relayed by ivx-controller on s-239a6e49, 2026-12-25: 'doors, locks, trunk and hood be operated crom cabin pluggin'"
   seat: "the owner, typed by hvac on s-51b22004, 2026-12-25: 'nothing in precondition for seats adjustment'; and after it: 'We don't need all controls on the seats. only move back and forward, map it to rotary controller. The rest user will use physical controls'; 'you still read all signals and show changes in cards'"
 
@@ -285,7 +286,6 @@ entities:
       takes_kinds: {leaf: SupportedFuelTypes, type: attribute, datatype: "string[]", words: [GASOLINE, DIESEL, E85, LPG, CNG, LNG, H2, OTHER], bounds: none, set: never}
       port_at: {leaf: RefuelPortPosition, type: attribute, datatype: "string[]", words: [FRONT_LEFT, FRONT_MIDDLE, FRONT_RIGHT, REAR_LEFT, REAR_MIDDLE, REAR_RIGHT, LEFT_FRONT, LEFT_MIDDLE, LEFT_REAR, RIGHT_FRONT, RIGHT_MIDDLE, RIGHT_REAR], bounds: none, set: never}
       hybrid: {leaf: HybridType, type: attribute, datatype: string, words: [UNKNOWN, NOT_APPLICABLE, STOP_START, BELT_ISG, CIMG, PHEV], bounds: none, set: never}
-      flap: {leaf: IsFuelPortFlapOpen, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner (whether the fuel flap and the charge port are opened from here)", stands: {true: opened, false: closed}}
       use_average: {leaf: AverageConsumption, type: sensor, datatype: float, unit: l/100km, bounds: [0, null], set: never}
       use_now: {leaf: InstantConsumption, type: sensor, datatype: float, unit: l/100km, bounds: [0, null], set: never}
       used_since_start: {leaf: ConsumptionSinceStart, type: sensor, datatype: float, unit: l, bounds: vehicle, set: never}
@@ -294,6 +294,15 @@ entities:
       economy_overall: {leaf: CumulativeFuelEconomy, type: sensor, datatype: float, unit: km/l, bounds: vehicle, set: never}
       economy_drive: {leaf: DriveFuelEconomy, type: sensor, datatype: float, unit: km/l, bounds: vehicle, set: never}
       economy_now: {leaf: InstantantFuelEconomy, type: sensor, datatype: float, unit: km/l, bounds: vehicle, set: never}
+
+  # The flap over the fuel port. To her a closure: neither a door nor a lock, a thing that is opened and shut. It is
+  # opened from here as a door is (`ruled: flaps`, a reading); it is shut by a hand, and nothing of ours shuts it.
+  fuel_flap:
+    ruled: flaps
+    class: closure
+    path: "Vehicle.Powertrain.FuelSystem.{leaf}"
+    properties:
+      stands: {leaf: IsFuelPortFlapOpen, type: actuator, datatype: boolean, bounds: none, set: yes, deeds: [open], stands: {true: opened, false: closed}}
 
   # The charge of the traction battery: to her a supply too. `level` is what the car shows the person; `measured`
   # is the battery's own figure, which may differ.
@@ -310,9 +319,11 @@ entities:
       capacity: {leaf: NetCapacity, type: sensor, datatype: uint16, unit: kWh, bounds: vehicle, set: never}
       capacity_gross: {leaf: GrossCapacity, type: attribute, datatype: uint16, unit: kWh, bounds: vehicle, set: never}
 
-  # Charging: whether it goes on, how long it takes, and what could be set of it. What could be set waits for the
-  # owner: read until he has said. The port is the car's as a whole (the catalogue's AnyPosition); on which corner
-  # it sits is the vehicle's layout and is left out.
+  # Charging: whether it goes on, how long it takes, and its limit, its times, its start and its cable's lock. All
+  # of it is SHOWN, on the Cabin plugin's face (the owner, 2026-12-25: 'The seven switchable charging signals - can
+  # show in cabin pluggin. like charging dor opening.'). The five that the car lets be set are `set: never` until he
+  # says that they may be set from here (ivx-controller's reading of that sentence, said back to him). The port's
+  # door is `charge_port`; on which corner the port sits is the vehicle's layout and is left out.
   charging:
     path: "Vehicle.Powertrain.TractionBattery.Charging.{leaf}"
     properties:
@@ -322,14 +333,22 @@ entities:
       rate: {leaf: ChargeRate, type: sensor, datatype: float, unit: km/h, bounds: vehicle, set: never}
       power: {leaf: AveragePower, type: sensor, datatype: float, unit: kW, bounds: vehicle, set: never}
       power_most: {leaf: MaxPower, type: sensor, datatype: float, unit: kW, bounds: vehicle, set: never}
-      limit: {leaf: ChargeLimit, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: "ask: the owner (whether charging is set from here: its limit, its times, its start and its cable's lock)"}
-      start_stop: {leaf: StartStopCharging, type: actuator, datatype: string, words: [START, STOP], bounds: none, set: "ask: the owner (whether charging is set from here: its limit, its times, its start and its cable's lock)"}
-      timer: {leaf: Timer.Mode, type: actuator, datatype: string, words: [INACTIVE, START_TIME, END_TIME], bounds: none, set: "ask: the owner (whether charging is set from here: its limit, its times, its start and its cable's lock)"}
-      timer_time: {leaf: Timer.Time, type: actuator, datatype: string, unit: iso8601, bounds: none, set: "ask: the owner (whether charging is set from here: its limit, its times, its start and its cable's lock)"}
+      limit: {leaf: ChargeLimit, type: actuator, datatype: uint8, unit: percent, bounds: [0, 100], set: never}
+      start_stop: {leaf: StartStopCharging, type: actuator, datatype: string, words: [START, STOP], bounds: none, set: never}
+      timer: {leaf: Timer.Mode, type: actuator, datatype: string, words: [INACTIVE, START_TIME, END_TIME], bounds: none, set: never}
+      timer_time: {leaf: Timer.Time, type: actuator, datatype: string, unit: iso8601, bounds: none, set: never}
       cable: {leaf: ChargingPort.AnyPosition.IsChargingCableConnected, type: sensor, datatype: boolean, bounds: none, set: never}
-      cable_lock: {leaf: ChargingPort.AnyPosition.IsChargingCableLocked, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner (whether charging is set from here: its limit, its times, its start and its cable's lock)", stands: {true: closed, false: opened}}
-      flap: {leaf: ChargingPort.AnyPosition.IsFlapOpen, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner (whether the fuel flap and the charge port are opened from here)", stands: {true: opened, false: closed}}
+      cable_lock: {leaf: ChargingPort.AnyPosition.IsChargingCableLocked, type: actuator, datatype: boolean, bounds: none, set: never, stands: {true: closed, false: opened}}
       inlets: {leaf: ChargingPort.AnyPosition.SupportedInletTypes, type: attribute, datatype: "string[]", words: [IEC_TYPE_1_AC, IEC_TYPE_2_AC, IEC_TYPE_3_AC, IEC_TYPE_4_DC, IEC_TYPE_1_CCS_DC, IEC_TYPE_2_CCS_DC, TESLA_ROADSTER, TESLA_HPWC, TESLA_SUPERCHARGER, GBT_AC, GBT_DC, OTHER], bounds: none, set: never}
+
+  # The door over the charge port: a closure as the fuel flap is, and opened from here the same way. The port is the
+  # car's as a whole (the catalogue's AnyPosition).
+  charge_port:
+    ruled: flaps
+    class: closure
+    path: "Vehicle.Powertrain.TractionBattery.Charging.ChargingPort.AnyPosition.{leaf}"
+    properties:
+      stands: {leaf: IsFlapOpen, type: actuator, datatype: boolean, bounds: none, set: yes, deeds: [open], stands: {true: opened, false: closed}}
 
   # How far the car goes on everything it has: the one figure for a car with a tank and a battery.
   range:
