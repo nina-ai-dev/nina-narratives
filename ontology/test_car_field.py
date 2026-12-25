@@ -215,7 +215,7 @@ def test_doors_locks_and_a_seat_are_set_on_the_owners_word():
     assert all("2026-12-25" in w for w in FIELD["ruled"].values())
     # his word on a seat is that nothing must hold: the conditions have no row for it; those for a door and a lock are his
     rows = car_field.load(car_field.CONDITIONS)["rows"]
-    assert [r["class"] for r in rows] == ["window", "door", "lock"] and all(r.get("ruled") for r in rows[1:])
+    assert [r["class"] for r in rows] == ["window", "door", "lock", "door", "lock"] and all(r.get("ruled") for r in rows[1:])
 
     def no_word(field):
         del field["entities"]["hood"]["ruled"]
@@ -294,13 +294,17 @@ def test_the_conditions_have_no_column_for_a_person_and_the_owners_rows_carry_hi
     rows = car_field.load(car_field.CONDITIONS)["rows"]
     assert car_field.states() == ["parked", "started", "driving", "state_unknown"]
     assert car_field.conditions(rows, FIELD, APPLIES) == []                                             # CONTROL
+    moving = ["started", "driving", "state_unknown"]                    # not parked is moving (the owner, 2026-12-25)
     assert [(r["deed"], r["class"], r["car"], r["gives"]) for r in rows] == [
         ("open", "window", ["state_unknown"], "refused"),
-        ("open", "door", ["driving", "state_unknown"], "refused"),      # a door, the trunk, the hood: the owner, 2026-12-25
-        ("open", "lock", ["driving", "state_unknown"], "refused")]      # to unlock
+        ("open", "door", moving, "refused"),                            # a door, the trunk, the hood
+        ("open", "lock", moving, "refused"),                            # to unlock
+        ("shut", "door", moving, "refused"),                            # read-only while not parked: ivx-controller's reading
+        ("shut", "lock", moving, "refused")]                            # to lock
     assert all("of" not in r for r in rows)                             # he did not part the trunk and the hood from a door
-    assert all("2026-12-25" in r["ruled"] and "Refuse all" in r["ruled"] for r in rows[1:])
-    assert not [r for r in rows if r["deed"] == "shut"]                 # shutting and locking are never barred
+    assert all("Standing but not parked" in r["ruled"] and "Refuse all" in r["ruled"] for r in rows[1:3])
+    assert all(r["ruled"].startswith("ivx-controller's reading") and "If he corrects it, this row goes." in r["ruled"] for r in rows[3:])
+    assert not [r for r in rows if "parked" in r["car"]]                # parked is free for every deed
     good = dict(rows[0])
 
     def one(**change):
@@ -470,20 +474,18 @@ def test_how_a_thing_is_is_a_yes_or_no_read_with_the_contracts_words():
 
 
 def test_what_is_asked_of_the_owner_is_no_row():
-    """Two reports of his word on doors differ in shutting and locking while driving, and 'standing but not parked'
-    is not said: asked, written down as asked, and read by nobody as a condition (ivx-controller, 2026-12-25). An
-    entry that a row answers is refused, and so is one that gives something."""
+    """What is asked of the owner about a condition and not answered is written down as asked, and read by nobody as
+    a condition (ivx-controller, 2026-12-25). The four of that day are answered and are rows now, so the list is
+    empty; the form is held on an entry made here. An entry that a row answers is refused, and one that gives."""
     table = car_field.load(car_field.CONDITIONS)
-    rows, entries = table["rows"], table["asked"]
-    assert car_field.asked(entries, rows, FIELD, APPLIES) == []                                         # CONTROL
-    assert [(e["deed"], e["class"], e["car"]) for e in entries] == [("shut", "door", ["driving"]), ("shut", "lock", ["driving"]),
-                                                                     ("open", "door", ["started"]), ("open", "lock", ["started"])]
-    assert not [r for r in rows if r["deed"] == "shut" or "started" in r["car"]]      # none of them is a row by guess
-    answered = dict(entries[0], deed="open")
-    assert car_field.asked([answered], rows, FIELD, APPLIES) == ["asked, entry 1: open on door in driving has a row: it is answered"]
-    assert car_field.asked([dict(entries[0], gives="refused")], rows, FIELD, APPLIES) == [
+    rows = table["rows"]
+    assert table["asked"] == [] and car_field.asked(table["asked"], rows, FIELD, APPLIES) == []       # CONTROL
+    entry = {"deed": "open", "class": "window", "car": ["driving"], "question": "may a window be opened while driving?"}
+    assert car_field.asked([entry], rows, FIELD, APPLIES) == []
+    assert car_field.asked([dict(entry, **{"class": "door"})], rows, FIELD, APPLIES) == ["asked, entry 1: open on door in driving has a row: it is answered"]
+    assert car_field.asked([dict(entry, gives="refused")], rows, FIELD, APPLIES) == [
         "asked, entry 1: 'gives': what is asked has a deed, a class, states of the car and the question; it gives nothing"]
-    assert car_field.asked([dict(entries[0], question="")], rows, FIELD, APPLIES) == ["asked, entry 1: no question"]
+    assert car_field.asked([dict(entry, question="")], rows, FIELD, APPLIES) == ["asked, entry 1: no question"]
 
 
 def test_two_faults_at_once_have_an_order():
