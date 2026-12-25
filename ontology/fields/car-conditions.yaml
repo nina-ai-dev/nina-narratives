@@ -16,10 +16,17 @@
 # every voice carries authority and every touch is authorised (the owner, 2026-12-24). A row on a door, a lock or
 # a seat that moves is the owner's ruling and carries his words in `ruled`; none is written before he has said it.
 # For a seat he has said it, 2026-12-25: 'nothing in precondition for seats adjustment'; so there is no row for a
-# seat, and one that appears carries a later word of his. For doors, locks, the trunk and the hood he has said that
-# they are operated, and no condition yet: none is written here before he has.
+# seat, and one that appears carries a later word of his. For doors, locks, the trunk and the hood he answered on
+# 2026-12-25, choosing among the answers revisor put before him: opening one, and unlocking, are refused while the
+# car is driving and while its state is not known. Shutting and locking have no row.
 field: car_conditions
 states: interfaces/car/car_state.llp
 rows:
   - {deed: open, class: window, car: [state_unknown], gives: refused,
      why: "with the car's state not known nothing is opened to the outside: it may be moving, or locked and left"}
+  - {deed: open, class: door, car: [driving, state_unknown], gives: refused,
+     why: "a door, the trunk or the hood is not opened while the car moves, or while nobody can say whether it does",
+     ruled: "the owner, 2026-12-25, to revisor's question, of the answers put before him: 'Refuse all': opening a door, the trunk or the hood, and unlocking, are refused while driving and while the car's state is not known"}
+  - {deed: open, class: lock, car: [driving, state_unknown], gives: refused,
+     why: "to unlock is to open a lock: not while the car moves, or while nobody can say whether it does",
+     ruled: "the owner, 2026-12-25, to revisor's question, of the answers put before him: 'Refuse all': opening a door, the trunk or the hood, and unlocking, are refused while driving and while the car's state is not known"}

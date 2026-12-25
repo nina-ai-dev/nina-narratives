@@ -213,9 +213,9 @@ def test_doors_locks_and_a_seat_are_set_on_the_owners_word():
     assert planted(shut_by_a_no) == ["trunk.stands: it is shut by the car's own one-shot switch only, never by a position or a held switch"]
     assert "operated" in FIELD["ruled"]["doors"] and "nothing in precondition" in FIELD["ruled"]["seat"]
     assert all("2026-12-25" in w for w in FIELD["ruled"].values())
-    # his word on a seat is that nothing must hold: the conditions have no row for it, and none of ours for a door
+    # his word on a seat is that nothing must hold: the conditions have no row for it; those for a door and a lock are his
     rows = car_field.load(car_field.CONDITIONS)["rows"]
-    assert [r["class"] for r in rows] == ["window"]
+    assert [r["class"] for r in rows] == ["window", "door", "lock"] and all(r.get("ruled") for r in rows[1:])
 
     def no_word(field):
         del field["entities"]["hood"]["ruled"]
@@ -292,7 +292,13 @@ def test_the_conditions_have_no_column_for_a_person_and_the_owners_rows_carry_hi
     rows = car_field.load(car_field.CONDITIONS)["rows"]
     assert car_field.states() == ["parked", "started", "driving", "state_unknown"]
     assert car_field.conditions(rows, FIELD, APPLIES) == []                                             # CONTROL
-    assert [(r["deed"], r["class"], r["car"], r["gives"]) for r in rows] == [("open", "window", ["state_unknown"], "refused")]
+    assert [(r["deed"], r["class"], r["car"], r["gives"]) for r in rows] == [
+        ("open", "window", ["state_unknown"], "refused"),
+        ("open", "door", ["driving", "state_unknown"], "refused"),      # a door, the trunk, the hood: the owner, 2026-12-25
+        ("open", "lock", ["driving", "state_unknown"], "refused")]      # to unlock
+    assert all("of" not in r for r in rows)                             # he did not part the trunk and the hood from a door
+    assert all("2026-12-25" in r["ruled"] and "Refuse all" in r["ruled"] for r in rows[1:])
+    assert not [r for r in rows if r["deed"] == "shut"]                 # shutting and locking are never barred
     good = dict(rows[0])
 
     def one(**change):
