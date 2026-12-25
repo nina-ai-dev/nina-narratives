@@ -1,7 +1,7 @@
 """The lamps outside and the windshield in the car's field (ontology/fields/car.yaml): readings, and no deed.
 
-Whether a lamp or a wiper is switched from here is the owner's to say (question 2 of IVX-VEH-002): until he has, every
-row that could be set waits for him. How a thing is (a lamp defect, a wiper worn or blocked, the washer fluid low) is
+A lamp and a wiper are read and shown only (the owner, 2026-12-25, to question 2 of IVX-VEH-002): no row is set.
+How a thing is (a lamp defect, a wiper worn or blocked, the washer fluid low) is
 a yes or no of the catalogue, said with the words of interfaces/car/car_things.
 Run: python3 -m pytest ontology/test_car_field_lamps.py"""
 import copy
@@ -15,7 +15,6 @@ BRANCHES = ("Vehicle.Body.Lights", "Vehicle.Body.Windshield")
 LAMPS = ["outside_lamps", "low_beam", "high_beam", "fog_lamp", "running_lamp", "parking_lamp", "license_plate_lamp",
          "direction_indicator", "hazard_lamps", "brake_lamp", "backup_lamp"]
 PANE = ["wiper", "wiper_drive", "washer_fluid", "windshield_heating"]
-QUESTION_2 = "ask: the owner, question 2 of IVX-VEH-002"
 
 
 def planted(change):
@@ -62,27 +61,18 @@ def test_what_each_is_to_her_and_where():
     assert e["running_lamp"]["at"] == e["parking_lamp"]["at"] == e["hazard_lamps"]["at"] == "outside"
 
 
-def test_nothing_is_set_and_what_could_be_waits_for_the_owner():
-    """No row has a deed. An actuator waits for question 2, but for four that are never ours whatever he answers (the
-    brake lamp and the backup lamp, which the car lights itself; the arm's measured position, which the catalogue
-    calls an actuator) and the heated pane, which waits for another question."""
-    waits, never, other = set(), set(), {}
+def test_lamps_and_wipers_are_shown_only():
+    """The owner, 2026-12-25: 'Shown only'. No row has a deed and none is set, an actuator of the catalogue too; the
+    heated pane alone waits, for another question (one thing with the climate's defroster, or two)."""
+    other, actuators = {}, 0
     for name, p_name, prop in rows(LAMPS + PANE):
         assert "deeds" not in prop and prop["set"] not in (True, "yes"), (name, p_name)
-        if prop["type"] == "sensor":
-            assert prop["set"] == "never", (name, p_name)
-        elif str(prop["set"]).startswith(QUESTION_2):
-            waits.add((name, p_name))
-        elif prop["set"] == "never":
-            never.add((name, p_name))
-        else:
+        actuators += prop["type"] == "actuator"
+        if prop["set"] != "never":
             other[(name, p_name)] = prop["set"]
-    assert never == {("brake_lamp", "going"), ("backup_lamp", "going"), ("wiper_drive", "position")}
+    assert actuators == 19                                              # nineteen could be set by the catalogue: none is
     assert list(other) == [("windshield_heating", "going")] and other[("windshield_heating", "going")].startswith("ask: ivx-controller")
-    assert waits == {("outside_lamps", "switch"), ("outside_lamps", "high_beam_switch"), ("low_beam", "going"), ("high_beam", "going"),
-                     ("fog_lamp", "going"), ("running_lamp", "going"), ("parking_lamp", "going"), ("license_plate_lamp", "going"),
-                     ("direction_indicator", "signaling"), ("hazard_lamps", "signaling"),
-                     ("wiper", "mode"), ("wiper", "intensity"), ("wiper_drive", "mode"), ("wiper_drive", "target"), ("wiper_drive", "frequency")}
+    assert not [1 for _n, _p, prop in rows(LAMPS + PANE) if "question 2" in str(prop["set"])]
 
 
 def test_how_each_is_is_the_catalogues_own_yes_or_no():

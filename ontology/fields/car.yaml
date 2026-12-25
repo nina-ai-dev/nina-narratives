@@ -428,8 +428,9 @@ entities:
       seating_forward: {leaf: Seating.IsForwardSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
       seating_backward: {leaf: Seating.IsBackwardSwitchEngaged, type: actuator, datatype: boolean, bounds: none, set: never}
 
-  # ---- The lamps outside and the windshield: READ. Whether a lamp or a wiper is switched from here at all is the
-  # owner's to say (question 2 of IVX-VEH-002), so every row that could be set waits for him and none has a deed.
+  # ---- The lamps outside and the windshield: READ AND SHOWN ONLY. The owner, 2026-12-25, to question 2 of
+  # IVX-VEH-002 as revisor put it to him with the answers to choose from: 'Shown only': lamps and wipers are read
+  # and shown, with their faults; nothing switches them. So no row here is set and none has a deed.
   # How each is (a lamp defect, a wiper worn or blocked, the washer fluid low) is a yes or no of the catalogue.
 
   # The lamps outside as a whole: the stalk's position, and the high beam's switch.
@@ -438,15 +439,15 @@ entities:
     path: "Vehicle.Body.Lights.{leaf}"
     at: outside
     properties:
-      switch: {leaf: LightSwitch, type: actuator, datatype: string, words: ["OFF", POSITION, DAYTIME_RUNNING_LIGHTS, AUTO, BEAM], bounds: none, set: "ask: the owner, question 2 of IVX-VEH-002 (whether exterior lights and wipers are deeds of hers or shown only)"}
-      high_beam_switch: {leaf: IsHighBeamSwitchOn, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner, question 2 of IVX-VEH-002 (whether exterior lights and wipers are deeds of hers or shown only)"}
+      switch: {leaf: LightSwitch, type: actuator, datatype: string, words: ["OFF", POSITION, DAYTIME_RUNNING_LIGHTS, AUTO, BEAM], bounds: none, set: never}
+      high_beam_switch: {leaf: IsHighBeamSwitchOn, type: actuator, datatype: boolean, bounds: none, set: never}
   low_beam:
     class: exterior_lighting
     part_of: outside_lamps
     path: "Vehicle.Body.Lights.Beam.Low.{leaf}"
     at: front
     properties:
-      going: {leaf: IsOn, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner, question 2 of IVX-VEH-002 (whether exterior lights and wipers are deeds of hers or shown only)"}
+      going: {leaf: IsOn, type: actuator, datatype: boolean, bounds: none, set: never}
       defect: {leaf: IsDefect, type: sensor, datatype: boolean, bounds: none, set: never, condition: {true: defect, false: sound}}
   high_beam:
     class: exterior_lighting
@@ -454,7 +455,7 @@ entities:
     path: "Vehicle.Body.Lights.Beam.High.{leaf}"
     at: front
     properties:
-      going: {leaf: IsOn, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner, question 2 of IVX-VEH-002 (whether exterior lights and wipers are deeds of hers or shown only)"}
+      going: {leaf: IsOn, type: actuator, datatype: boolean, bounds: none, set: never}
       defect: {leaf: IsDefect, type: sensor, datatype: boolean, bounds: none, set: never, condition: {true: defect, false: sound}}
   fog_lamp:
     class: exterior_lighting
@@ -462,7 +463,7 @@ entities:
     path: "Vehicle.Body.Lights.Fog.{end}.{leaf}"
     at: {end: [Front, Rear]}
     properties:
-      going: {leaf: IsOn, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner, question 2 of IVX-VEH-002 (whether exterior lights and wipers are deeds of hers or shown only)"}
+      going: {leaf: IsOn, type: actuator, datatype: boolean, bounds: none, set: never}
       defect: {leaf: IsDefect, type: sensor, datatype: boolean, bounds: none, set: never, condition: {true: defect, false: sound}}
   # Where the catalogue names no end for a lamp, none is given here: it is outside.
   running_lamp:
@@ -471,7 +472,7 @@ entities:
     path: "Vehicle.Body.Lights.Running.{leaf}"
     at: outside
     properties:
-      going: {leaf: IsOn, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner, question 2 of IVX-VEH-002 (whether exterior lights and wipers are deeds of hers or shown only)"}
+      going: {leaf: IsOn, type: actuator, datatype: boolean, bounds: none, set: never}
       defect: {leaf: IsDefect, type: sensor, datatype: boolean, bounds: none, set: never, condition: {true: defect, false: sound}}
   parking_lamp:
     class: exterior_lighting
@@ -479,7 +480,7 @@ entities:
     path: "Vehicle.Body.Lights.Parking.{leaf}"
     at: outside
     properties:
-      going: {leaf: IsOn, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner, question 2 of IVX-VEH-002 (whether exterior lights and wipers are deeds of hers or shown only)"}
+      going: {leaf: IsOn, type: actuator, datatype: boolean, bounds: none, set: never}
       defect: {leaf: IsDefect, type: sensor, datatype: boolean, bounds: none, set: never, condition: {true: defect, false: sound}}
   license_plate_lamp:
     class: exterior_lighting
@@ -487,7 +488,7 @@ entities:
     path: "Vehicle.Body.Lights.LicensePlate.{leaf}"
     at: rear
     properties:
-      going: {leaf: IsOn, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner, question 2 of IVX-VEH-002 (whether exterior lights and wipers are deeds of hers or shown only)"}
+      going: {leaf: IsOn, type: actuator, datatype: boolean, bounds: none, set: never}
       defect: {leaf: IsDefect, type: sensor, datatype: boolean, bounds: none, set: never, condition: {true: defect, false: sound}}
   direction_indicator:
     class: exterior_lighting
@@ -495,7 +496,7 @@ entities:
     path: "Vehicle.Body.Lights.DirectionIndicator.{side}.{leaf}"
     at: {side: [Left, Right]}
     properties:
-      signaling: {leaf: IsSignaling, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner, question 2 of IVX-VEH-002 (whether exterior lights and wipers are deeds of hers or shown only)"}
+      signaling: {leaf: IsSignaling, type: actuator, datatype: boolean, bounds: none, set: never}
       defect: {leaf: IsDefect, type: sensor, datatype: boolean, bounds: none, set: never, condition: {true: defect, false: sound}}
   hazard_lamps:
     class: exterior_lighting
@@ -503,7 +504,7 @@ entities:
     path: "Vehicle.Body.Lights.Hazard.{leaf}"
     at: outside
     properties:
-      signaling: {leaf: IsSignaling, type: actuator, datatype: boolean, bounds: none, set: "ask: the owner, question 2 of IVX-VEH-002 (whether exterior lights and wipers are deeds of hers or shown only)"}
+      signaling: {leaf: IsSignaling, type: actuator, datatype: boolean, bounds: none, set: never}
       defect: {leaf: IsDefect, type: sensor, datatype: boolean, bounds: none, set: never, condition: {true: defect, false: sound}}
   # The car lights these itself, on the brake and in reverse: read whatever the answer to question 2 is.
   brake_lamp:
@@ -529,8 +530,8 @@ entities:
     path: "Vehicle.Body.Windshield.{end}.Wiping.{leaf}"
     at: {end: [Front, Rear]}
     properties:
-      mode: {leaf: Mode, type: actuator, datatype: string, words: ["OFF", SLOW, MEDIUM, FAST, INTERVAL, RAIN_SENSOR], bounds: none, set: "ask: the owner, question 2 of IVX-VEH-002 (whether exterior lights and wipers are deeds of hers or shown only)"}
-      intensity: {leaf: Intensity, type: actuator, datatype: uint8, bounds: vehicle, set: "ask: the owner, question 2 of IVX-VEH-002 (whether exterior lights and wipers are deeds of hers or shown only)"}
+      mode: {leaf: Mode, type: actuator, datatype: string, words: ["OFF", SLOW, MEDIUM, FAST, INTERVAL, RAIN_SENSOR], bounds: none, set: never}
+      intensity: {leaf: Intensity, type: actuator, datatype: uint8, bounds: vehicle, set: never}
       worn: {leaf: IsWipersWorn, type: sensor, datatype: boolean, bounds: none, set: never, condition: {true: worn, false: sound}}
       wear: {leaf: WiperWear, type: sensor, datatype: uint8, unit: percent, bounds: [null, 100], set: never}
   # The wiper's drive: where the arm is and is sent, and what the drive reports of itself. The catalogue calls the
@@ -541,9 +542,9 @@ entities:
     path: "Vehicle.Body.Windshield.{end}.Wiping.System.{leaf}"
     at: {end: [Front, Rear]}
     properties:
-      mode: {leaf: Mode, type: actuator, datatype: string, words: [STOP_HOLD, WIPE, PLANT_MODE, EMERGENCY_STOP], bounds: none, set: "ask: the owner, question 2 of IVX-VEH-002 (whether exterior lights and wipers are deeds of hers or shown only)"}
-      target: {leaf: TargetPosition, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: "ask: the owner, question 2 of IVX-VEH-002 (whether exterior lights and wipers are deeds of hers or shown only)"}
-      frequency: {leaf: Frequency, type: actuator, datatype: uint8, unit: cpm, bounds: vehicle, set: "ask: the owner, question 2 of IVX-VEH-002 (whether exterior lights and wipers are deeds of hers or shown only)"}
+      mode: {leaf: Mode, type: actuator, datatype: string, words: [STOP_HOLD, WIPE, PLANT_MODE, EMERGENCY_STOP], bounds: none, set: never}
+      target: {leaf: TargetPosition, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: never}
+      frequency: {leaf: Frequency, type: actuator, datatype: uint8, unit: cpm, bounds: vehicle, set: never}
       position: {leaf: ActualPosition, type: actuator, datatype: float, unit: degrees, bounds: vehicle, set: never}
       reached: {leaf: IsPositionReached, type: sensor, datatype: boolean, bounds: none, set: never}
       wiping: {leaf: IsWiping, type: sensor, datatype: boolean, bounds: none, set: never}

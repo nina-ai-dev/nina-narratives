@@ -41,7 +41,7 @@ def test_the_extract_says_what_it_was_made_from():
     assert all(row["from"] == "" for path, row in CATALOGUE.items() if path.startswith("Vehicle.Cabin.HVAC."))   # the climate's are COVESA's own
 
 
-# The lamps outside and the windshield are read only and wait for the owner's question 2: test_car_field_lamps.py
+# The lamps outside and the windshield are read and shown only (the owner, 2026-12-25): test_car_field_lamps.py
 LAMPS_OUTSIDE = ("outside_lamps", "low_beam", "high_beam", "fog_lamp", "running_lamp", "parking_lamp", "license_plate_lamp",
                  "direction_indicator", "hazard_lamps", "brake_lamp", "backup_lamp")
 WINDSHIELD = ("wiper", "wiper_drive", "washer_fluid", "windshield_heating")
