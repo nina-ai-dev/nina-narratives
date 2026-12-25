@@ -299,11 +299,11 @@ def test_the_conditions_have_no_column_for_a_person_and_the_owners_rows_carry_hi
         ("open", "window", ["state_unknown"], "refused"),
         ("open", "door", moving, "refused"),                            # a door, the trunk, the hood
         ("open", "lock", moving, "refused"),                            # to unlock
-        ("shut", "door", moving, "refused"),                            # read-only while not parked: ivx-controller's reading
+        ("shut", "door", moving, "refused"),                            # read-only while not parked
         ("shut", "lock", moving, "refused")]                            # to lock
     assert all("of" not in r for r in rows)                             # he did not part the trunk and the hood from a door
     assert all("Standing but not parked" in r["ruled"] and "Refuse all" in r["ruled"] for r in rows[1:3])
-    assert all(r["ruled"].startswith("ivx-controller's reading") and "If he corrects it, this row goes." in r["ruled"] for r in rows[3:])
+    assert all("doors fully read-only while moving" in r["ruled"] and "reading" not in r["ruled"] for r in rows[3:])   # his word now
     assert not [r for r in rows if "parked" in r["car"]]                # parked is free for every deed
     good = dict(rows[0])
 

@@ -21,9 +21,8 @@
 # driving and while the state is not known); to the Cabin plugin's agent, typed (while the car is moving they 'can
 # not change from ivx, only from physical actuators'); and to ivx-controller ('Standing but not parked - treat as
 # moving for operational purposes'). So a car that is NOT PARKED is moving for these rows: `started`, `driving` and
-# not known; only `parked` is free. That shutting and locking are refused too is ivx-controller's reading of 'only
-# read from the ivx' and 'read-only while car is moving', said back to the owner: if he corrects it, those two rows
-# go. The handle and the car's own button are not ours and work as the car lets them.
+# not known; only `parked` is free. Shutting and locking are refused too: 'doors fully read-only while moving' (to
+# ivx-controller, the same day). The handle and the car's own button are not ours and work as the car lets them.
 field: car_conditions
 states: interfaces/car/car_state.llp
 rows:
@@ -37,10 +36,10 @@ rows:
      ruled: "the owner, 2026-12-25: to revisor's question, of the answers put before him: 'Refuse all' (opening a door, the trunk or the hood, and unlocking, refused while driving and while the car's state is not known); and to ivx-controller, relayed on s-239a6e49: 'Standing but not parked - treat as moving for operational purposes, so doors in front cannot be opened, but only read from the ivx.'"}
   - {deed: shut, class: door, car: [started, driving, state_unknown], gives: refused,
      why: "while the car is not parked a door, the trunk and the hood are read from here and not moved; a person shuts them by hand",
-     ruled: "ivx-controller's reading, said back to the owner, 2026-12-25, of his two sentences: 'only read from the ivx' (to ivx-controller) and 'while the car is moving doors, trunk, locks can not change from ivx, only from physical actuators. for ivx they are read-only while car is moving' (typed to the Cabin plugin's agent, s-51b22004). If he corrects it, this row goes."}
+     ruled: "the owner, first-hand to ivx-controller, relayed on s-239a6e49, 2026-12-25: 'doors fully read-only while moving'; before it, typed to the Cabin plugin's agent (s-51b22004): 'while the car is moving doors, trunk, locks can not change from ivx, only from physical actuators. for ivx they are read-only while car is moving'; and 'Standing but not parked - treat as moving for operational purposes'"}
   - {deed: shut, class: lock, car: [started, driving, state_unknown], gives: refused,
      why: "to lock is to shut a lock: while the car is not parked the locks are read from here and not moved; the car's own button works",
-     ruled: "ivx-controller's reading, said back to the owner, 2026-12-25, of his two sentences: 'only read from the ivx' (to ivx-controller) and 'while the car is moving doors, trunk, locks can not change from ivx, only from physical actuators. for ivx they are read-only while car is moving' (typed to the Cabin plugin's agent, s-51b22004). If he corrects it, this row goes."}
+     ruled: "the owner, first-hand to ivx-controller, relayed on s-239a6e49, 2026-12-25: 'doors fully read-only while moving'; before it, typed to the Cabin plugin's agent (s-51b22004): 'while the car is moving doors, trunk, locks can not change from ivx, only from physical actuators. for ivx they are read-only while car is moving'; and 'Standing but not parked - treat as moving for operational purposes'"}
 
 # Asked of the owner and not answered: NOT rows. Nothing here is read as a condition by anybody; a row is written
 # when he has answered, with his words. Empty now: the four entries of 2026-12-25 are answered and are rows above.
