@@ -232,10 +232,12 @@ def test_a_car_plugins_rules_are_held_to_the_one_vocabulary_of_reach():
 
 
 def test_the_examples_of_an_opening_and_a_shade_stand_on_the_contract():
-    """testdata/reach/opening.llp and shade.llp: what the rules of a plugin that keeps windows and shades look like
-    on the one vocabulary. Each verb answers all six readings, at_end too (open already, drawn already)."""
+    """testdata/reach/opening.llp, shade.llp, door.llp and lock.llp: what the rules of a plugin that keeps windows,
+    shades, doors and locks look like on the one vocabulary. Each verb answers all six readings, at_end too (open
+    already, drawn already, locked already). The plugin's verbs are its own: lock and unlock; to her they are a
+    lock shut and opened."""
     import reach_rules
-    for name, verbs in (("opening", ["open", "shut"]), ("shade", ["clear", "draw"])):
+    for name, verbs in (("opening", ["open", "shut"]), ("shade", ["clear", "draw"]), ("door", ["open", "shut"]), ("lock", ["lock", "unlock"])):
         text = (HERE / "testdata" / "reach" / f"{name}.llp").read_text()
         assert reach_rules.problems(text) == [], name
         assert sorted(set(re.findall(r"cmd\((\w+)\) \*", text))) == verbs
@@ -247,7 +249,7 @@ def test_the_examples_of_an_opening_and_a_shade_stand_on_the_contract():
 
 
 @pytest.mark.skipif(not METISC, reason="needs METISC")
-@pytest.mark.parametrize("name", ["climate", "opening", "shade"])
+@pytest.mark.parametrize("name", ["climate", "opening", "shade", "door", "lock"])
 def test_the_example_rules_compile_on_the_contract(name):
     with tempfile.TemporaryDirectory() as tmp:
         Path(tmp, f"{name}.llp").write_text((HERE / "testdata" / "reach" / f"{name}.llp").read_text())

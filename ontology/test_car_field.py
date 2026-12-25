@@ -294,6 +294,18 @@ def test_the_conditions_have_no_column_for_a_person_and_the_owners_rows_carry_hi
     assert one(gives="done") == ["conditions, row 1: it gives 'done': a row says refused or asked_only, and what has no row is carried out"]
     assert one(why=" ") == ["conditions, row 1: no reason"]
     assert car_field.conditions([good, dict(good, gives="asked_only")], FIELD, APPLIES) == ["conditions, row 2: a second row for open on window in state_unknown"]
+    # narrower than a class, by the table's own things and nothing else: the trunk apart from a door
+    word = "the owner, 2027-01-01: his words"
+    door = dict(good, deed="open", car=["driving"], ruled=word, **{"class": "door"})
+    assert car_field.conditions([dict(door, of=["door", "hood"]), dict(door, of=["trunk"], gives="asked_only")], FIELD, APPLIES) == []
+    assert car_field.conditions([dict(door, of=["window"])], FIELD, APPLIES) == ["conditions, row 1: 'window' is no thing of the class 'door' in the car's table"]
+    assert car_field.conditions([dict(door, of=["driver"])], FIELD, APPLIES) == ["conditions, row 1: 'driver' is no thing of the class 'door' in the car's table"]
+    assert car_field.conditions([dict(door, of=[])], FIELD, APPLIES) == ["conditions, row 1: `of` is a list of things of the class, or is not there"]
+    lock = dict(door, deed="shut", **{"class": "lock"})
+    assert car_field.conditions([dict(lock, of=["child_lock"])], FIELD, APPLIES) == ["conditions, row 1: no row of 'child_lock' has the deed 'shut'"]
+    assert car_field.conditions([door, dict(door, of=["trunk"])], FIELD, APPLIES) == ["conditions, row 2: a second row for open on trunk in driving"]
+    assert car_field.conditions([dict(door, of=["trunk"]), door], FIELD, APPLIES) == ["conditions, row 2: a second row for open on door in driving"]
+    assert car_field.conditions([dict(door, of=["trunk"]), dict(door, of=["trunk"])], FIELD, APPLIES) == ["conditions, row 2: a second row for open on trunk in driving"]
     # a door, a lock, a seat's place: the owner's, with his words
     for cls, deed in (("door", "open"), ("lock", "open"), ("adjusting", "set")):
         row = dict(good, deed=deed, **{"class": cls})

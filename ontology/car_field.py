@@ -236,14 +236,26 @@ def problems(field, catalogue, applies=None):
 
 def conditions(rows, field, applies=None):
     """The conditions' rows held to their form: what is wrong with them."""
-    applies, out, seen = applies or applying(), [], set()
+    applies, out, seen = applies or applying(), [], {}
     family = states()
     for i, row in enumerate(rows or [], 1):
         where = f"conditions, row {i}"
-        extra = sorted(set(row) - {"deed", "class", "car", "gives", "why", "ruled"})
+        extra = sorted(set(row) - {"deed", "class", "of", "car", "gives", "why", "ruled"})
         if extra:
             out.append(f"{where}: a column '{extra[0]}': the conditions have a deed, a class, states of the car and what it gives; "
                        "none for a person, a seat or a role")
+        things = row.get("of")
+        if things is not None:
+            if not isinstance(things, list) or not things:
+                out.append(f"{where}: `of` is a list of things of the class, or is not there")
+                things = None
+            else:
+                for thing in things:
+                    entity = (field.get("entities") or {}).get(thing)
+                    if entity is None or entity.get("class") != row.get("class"):
+                        out.append(f"{where}: '{thing}' is no thing of the class '{row.get('class')}' in the car's table")
+                    elif row.get("deed") not in [d for q in entity["properties"].values() for d in q.get("deeds") or []]:
+                        out.append(f"{where}: no row of '{thing}' has the deed '{row.get('deed')}'")
         if row.get("class") not in field["classes"]:
             out.append(f"{where}: '{row.get('class')}' is no class of the car's table")
         elif not applies(row.get("deed"), row["class"]):
@@ -257,10 +269,13 @@ def conditions(rows, field, applies=None):
             out.append(f"{where}: no reason")
         if row.get("class") in OWNERS and not str(row.get("ruled") or "").strip():
             out.append(f"{where}: a condition on '{row.get('class')}' is the owner's ruling, and it carries no word of his (`ruled`)")
-        for state in car:
-            if (row.get("deed"), row.get("class"), state) in seen:
-                out.append(f"{where}: a second row for {row.get('deed')} on {row.get('class')} in {state}")
-            seen.add((row.get("deed"), row.get("class"), state))
+        for state in car:              # one answer for a deed on a thing in a state: a row for the class covers its things
+            key = (row.get("deed"), row.get("class"), state)
+            for thing in things or ["*"]:
+                had = seen.setdefault(key, set())
+                if thing in had or "*" in had or (thing == "*" and had):
+                    out.append(f"{where}: a second row for {row.get('deed')} on {row.get('class') if thing == '*' else thing} in {state}")
+                had.add(thing)
     return out
 
 

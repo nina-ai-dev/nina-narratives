@@ -1,0 +1,37 @@
+catalog door 1.
+provenance text "an example for the car's contracts: the rules of a plugin that keeps doors, the trunk and the hood, on the one vocabulary of reach (nina-narratives interfaces/car)" "2026-12-25".
+layers (dyn).
+stages (serve).
+namespace door produce (dyn).
+type verb {open shut}.
+pred cmd(verb) : door.
+% Reading of the door the person named, of the way the deed moves it: reach(R), exactly one with each asking.
+include "interfaces/car/car_reach.llp".
+pred done(verb) : door.
+pred refused(verb) : door.
+stage serve {
+  %% The door opens.
+  open [dyn] : cmd(open) * $reach(free) -o done(open).
+  %% That door is open already.
+  open_end [dyn] : cmd(open) * $reach(at_end) -o refused(open).
+  %% This car keeps that door itself: it cannot be opened from here.
+  open_fixed [dyn] : cmd(open) * $reach(fixed) -o refused(open).
+  %% That door cannot be opened as the car is now.
+  open_barred [dyn] : cmd(open) * $reach(barred) -o refused(open).
+  %% This car has no such door to open.
+  open_absent [dyn] : cmd(open) * $reach(absent) -o refused(open).
+  %% The car does not say how that door stands now.
+  open_unseen [dyn] : cmd(open) * $reach(unseen) -o refused(open).
+  %% The door closes.
+  shut [dyn] : cmd(shut) * $reach(free) -o done(shut).
+  %% That door is closed already.
+  shut_end [dyn] : cmd(shut) * $reach(at_end) -o refused(shut).
+  %% This car keeps that door itself: it cannot be closed from here.
+  shut_fixed [dyn] : cmd(shut) * $reach(fixed) -o refused(shut).
+  %% That door cannot be closed as the car is now.
+  shut_barred [dyn] : cmd(shut) * $reach(barred) -o refused(shut).
+  %% This car has no such door to close.
+  shut_absent [dyn] : cmd(shut) * $reach(absent) -o refused(shut).
+  %% The car does not say how that door stands now.
+  shut_unseen [dyn] : cmd(shut) * $reach(unseen) -o refused(shut).
+}

@@ -8,6 +8,10 @@
 # with no row is carried out in every state: the table says only what is barred. `why` is for the reader of this
 # file; what she says is the plugin's sentence.
 #
+# A row may be narrower than its class: `of`, a list of things of that class as the car's table names them (the class
+# door has door, trunk and hood), where a ruling parts them. Without `of` a row holds for every thing of the class,
+# and no second row may then speak of one of them in the same state.
+#
 # There is no column for a person, a seat or a role, and ontology/car_field.py refuses a row that has one: in a car
 # every voice carries authority and every touch is authorised (the owner, 2026-12-24). A row on a door, a lock or
 # a seat that moves is the owner's ruling and carries his words in `ruled`; none is written before he has said it.

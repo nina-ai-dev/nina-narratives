@@ -1,0 +1,37 @@
+catalog lock 1.
+provenance text "an example for the car's contracts: the rules of a plugin that keeps the locks of doors and of the trunk, on the one vocabulary of reach (nina-narratives interfaces/car)" "2026-12-25".
+layers (dyn).
+stages (serve).
+namespace lock produce (dyn).
+type verb {lock unlock}.
+pred cmd(verb) : lock.
+% Reading of the lock the person named: to her, to lock is to shut a lock and to unlock to open it, of the way the deed moves it: reach(R), exactly one with each asking.
+include "interfaces/car/car_reach.llp".
+pred done(verb) : lock.
+pred refused(verb) : lock.
+stage serve {
+  %% The door is locked.
+  lock [dyn] : cmd(lock) * $reach(free) -o done(lock).
+  %% That door is locked already.
+  lock_end [dyn] : cmd(lock) * $reach(at_end) -o refused(lock).
+  %% This car keeps that lock itself: it cannot be locked from here.
+  lock_fixed [dyn] : cmd(lock) * $reach(fixed) -o refused(lock).
+  %% That door cannot be locked as the car is now.
+  lock_barred [dyn] : cmd(lock) * $reach(barred) -o refused(lock).
+  %% This car has no such lock to lock.
+  lock_absent [dyn] : cmd(lock) * $reach(absent) -o refused(lock).
+  %% The car does not say whether that door is locked now.
+  lock_unseen [dyn] : cmd(lock) * $reach(unseen) -o refused(lock).
+  %% The door is unlocked.
+  unlock [dyn] : cmd(unlock) * $reach(free) -o done(unlock).
+  %% That door is unlocked already.
+  unlock_end [dyn] : cmd(unlock) * $reach(at_end) -o refused(unlock).
+  %% This car keeps that lock itself: it cannot be unlocked from here.
+  unlock_fixed [dyn] : cmd(unlock) * $reach(fixed) -o refused(unlock).
+  %% That door cannot be unlocked as the car is now.
+  unlock_barred [dyn] : cmd(unlock) * $reach(barred) -o refused(unlock).
+  %% This car has no such lock to unlock.
+  unlock_absent [dyn] : cmd(unlock) * $reach(absent) -o refused(unlock).
+  %% The car does not say whether that door is locked now.
+  unlock_unseen [dyn] : cmd(unlock) * $reach(unseen) -o refused(unlock).
+}

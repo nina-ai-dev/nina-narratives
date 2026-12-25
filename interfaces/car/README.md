@@ -12,7 +12,7 @@ Her semantic world in a car, as contracts in the form of `interfaces/world/` (se
 
 Where each thing of the car is in the vehicle's signals is not here: it is `ontology/fields/car.yaml`, one table held to the signal set by a test (`ontology/test_car_field.py`). Beside it, held by the same test: `ontology/fields/car-conditions.yaml` (which deed on which class is barred in which state of the car; no column for a person, a seat or a role) and `ontology/fields/car-amiss.yaml` (what stands as it should not; a row is on only by the owner's word, which the row carries; one is: a door open while driving).
 
-A car plugin's own rules are held to `car_reach` by `reach_rules.py RULES.llp`: they include the contract, have no word of their own for a reading of it, do something only on `free`, and answer every member for every verb, each with its sentence. `testdata/reach/climate.llp` is the climate's rules as they stand on it; `opening.llp` and `shade.llp` beside it are examples for a plugin that keeps windows and shades (a shade is drawn and cleared: to her, shading begun and ended).
+A car plugin's own rules are held to `car_reach` by `reach_rules.py RULES.llp`: they include the contract, have no word of their own for a reading of it, do something only on `free`, and answer every member for every verb, each with its sentence. `testdata/reach/climate.llp` is the climate's rules as they stand on it; `opening.llp`, `shade.llp`, `door.llp` and `lock.llp` beside it are examples for a plugin that keeps windows, shades, doors and locks (a shade is drawn and cleared: to her, shading begun and ended).
 
 Three rules hold for all of them, and `test_contracts.py` holds the contracts to them:
 
