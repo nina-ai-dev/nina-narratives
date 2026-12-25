@@ -253,12 +253,21 @@ def test_the_conditions_have_no_column_for_a_person_and_the_owners_rows_carry_hi
         assert car_field.conditions([dict(row, ruled="the owner, 2027-01-01: his words")], FIELD, APPLIES) == []
 
 
-def test_what_stands_as_it_should_not_is_a_list_with_every_row_off():
-    """The list goes to the owner before any row is switched on in an image (nina-controller's condition on the
-    plan). The commit that switches one on changes this test with it and names his word."""
+def test_what_stands_as_it_should_not_has_one_row_on_by_the_owners_word():
+    """The list went to the owner before any row was switched on (nina-controller's condition on the plan). He
+    switched on one, 2026-12-25: a door opened or ajar while driving. The commit that switches another on changes
+    this test with it and names his word in the row."""
     rows = car_field.load(car_field.AMISS)["rows"]
     assert car_field.amiss(rows) == []                                                                  # CONTROL
-    assert len(rows) == 4 and all(r["on"] is False for r in rows)
+    assert len(rows) == 4
+    on = [r for r in rows if r["on"]]
+    assert [(r["class"], r["stands"], r["car"]) for r in on] == [("door", ["opened", "ajar"], ["driving"])]
+    assert "2026-12-25" in on[0]["ruled"] and "door open while driving" in on[0]["ruled"]
+    assert all("ruled" not in r for r in rows if not r["on"])
+    assert car_field.amiss([{k: v for k, v in on[0].items() if k != "ruled"}]) == ["amiss, row 1: it is on without the owner's word in `ruled`"]
+    assert car_field.amiss([dict(on[0], on=False)]) == ["amiss, row 1: `ruled` on a row that is off"]
+    assert car_field.amiss([dict(rows[0], car=["driving", "state_unknown"])]) == ["amiss, row 1: a state of the car that is not known is never amiss"]
+    assert "stands_unknown" not in car_field.standing()                                 # a standing not known stands in no row
     assert {(r["class"], tuple(r["car"])) for r in rows} == {("window", ("parked",)), ("door", ("parked",)), ("door", ("driving",)), ("lock", ("parked",))}
     assert all("ajar" in r["stands"] for r in rows if r["class"] in ("window", "door"))                # tilted is not closed
     good = dict(rows[0])

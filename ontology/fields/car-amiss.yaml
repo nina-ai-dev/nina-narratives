@@ -2,14 +2,19 @@
 # in a state of the car. One table and two readers, so that they cannot disagree: the Cabin card of exceptions,
 # and her own telling, which goes through her one warning gate and no other way.
 #
-# EVERY ROW IS OFF. A row is switched on in an image only after the owner has seen the list (it goes to him through
-# ivx-controller); ontology/test_car_field.py holds that, and the commit that switches a row on changes the test
-# with it and names his word. "Parked and left" is not a state of the car: that nobody is in it is her rules' to
-# read from presence, not this table's.
+# A ROW IS ON ONLY BY THE OWNER'S WORD, which it carries in `ruled` with its date; he saw the list of four on
+# 2026-12-25 and switched one on. ontology/test_car_field.py names the rows that are on, and the commit that
+# switches another on changes the test with it. A row that is on is still a row of a table: who tells it and with
+# which sentence is agreed and counted before an image carries it.
+#
+# Not known is never amiss: a row cannot name the state of the car that is not known, and a thing whose standing
+# is not known stands in no row. "Parked and left" is not a state of the car: that nobody is in it is her rules'
+# to read from presence, not this table's.
 field: car_amiss
 states: interfaces/car/car_state.llp
 rows:
   - {class: window, stands: [opened, ajar], car: [parked], "on": no}
   - {class: door, stands: [opened, ajar], car: [parked], "on": no}
-  - {class: door, stands: [opened, ajar], car: [driving], "on": no}
+  - {class: door, stands: [opened, ajar], car: [driving], "on": yes,
+     ruled: "the owner, relayed by ivx-controller on s-239a6e49, 2026-12-25: 'switch on door open while driving'"}
   - {class: lock, stands: [opened], car: [parked], "on": no}

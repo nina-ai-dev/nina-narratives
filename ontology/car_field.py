@@ -256,7 +256,7 @@ def amiss(rows):
     out, family, stood = [], states(), standing()
     for i, row in enumerate(rows or [], 1):
         where = f"amiss, row {i}"
-        extra = sorted(set(row) - {"class", "stands", "car", "on"})
+        extra = sorted(set(row) - {"class", "stands", "car", "on", "ruled"})
         if extra:
             out.append(f"{where}: a column '{extra[0]}': a row has a class, how it stands, states of the car, and whether it is on")
         if row.get("class") not in STANDING:
@@ -267,6 +267,12 @@ def amiss(rows):
             out.append(f"{where}: its states of the car are {row.get('car')}, of {family}")
         if not isinstance(row.get("on"), bool):
             out.append(f"{where}: `on` is yes or no")
+        if "state_unknown" in (row.get("car") or []):
+            out.append(f"{where}: a state of the car that is not known is never amiss")
+        if row.get("on") is True and not str(row.get("ruled") or "").strip():
+            out.append(f"{where}: it is on without the owner's word in `ruled`")
+        if row.get("on") is False and "ruled" in row:
+            out.append(f"{where}: `ruled` on a row that is off")
     return out
 
 
