@@ -20,8 +20,8 @@ Three rules hold for all of them, and `test_contracts.py` holds the contracts to
 - **Every reading has its unknown.** A family has a member that means "not known" (`state_unknown`, `unsensed`, `unresolved`, `unnamed`), or the reading is withdrawn when it is not known. No rule reads that nothing was told, and nothing she may offer grows when a reading is not known.
 - **No name is a source's.** No signal path, frame, or word of whoever fills a port. The adapter that fills a port holds that correspondence, and names itself in her log.
 
-Who reads them: the cabin domain (nina-car-plugin `domains/cabin`) includes the three `.llp`. Her director's driving unit (`ontology/policy/driving`) declares the car's state itself for now, and the test holds the two declarations equal.
+Who reads them: her host in the car, nina-car `core/carcore/carworld`, answers a package's readings from these atoms (the cabin domain of the retired nina-car-plugin was the first reader, and is gone). Her director's driving unit (`ontology/policy/driving`) declares the car's state itself for now, and the test holds the two declarations equal.
 
 [`skills/provides.yaml`](skills/provides.yaml) is the car's skills and carriers, in the form of `ontology/provides.yaml` and read in its place (`ontology/providers.py --provides`): which of her classes a car plugin may provide a skill for, and which port of this world each quality comes in by. No skill in a car carries a deed.
 
-The providers' side of each contract is its `contract:` list. A fixture provider for each, with the contract's clauses as tests, is in nina-car-plugin `world/`.
+The providers' side of each contract is its `contract:` list. The providers in the car are nina-car `core/carcore/carstate` (car_state) and `core/carcore/cabin` (car_cabin), with the contract's clauses as their tests (they came from the retired nina-car-plugin `world/`).
