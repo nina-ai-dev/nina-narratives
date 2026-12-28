@@ -216,7 +216,7 @@ def card_specs(workspace, members, manifests):
     return out
 
 
-PERSON_MODEL = 'gemma4:e4b'
+PERSON_MODEL = 'gpt-oss:20b'
 
 
 class Person:
