@@ -45,6 +45,8 @@ include "ontology/policy/later/later.llp".
 include "ontology/policy/later/facts.llp".
 include "ontology/policy/location/location.llp".
 include "ontology/policy/location/facts.llp".
+% what her screens' actions are about: telling fits a statement and a feed before them ("read it to me")
+include "ontology/behavior/attention/intents.llp".
 type kind {ask_timers ask_music ask_habits ask_temperament ask_escalate reminder_offer uttered topic_offer}.
 planner(attention).
 specialist(timers).

@@ -1,0 +1,9 @@
+catalog onto_attention_intents 2.
+% An intent: an action a person presses on a thing her screens show, or asks for in words that name no thing ("read it
+% to me"). Telling is done on a person, and what is told of is its party, as a record shared with somebody is
+% (facts.llp): what somebody stated (a news story, a fault the car reports) and what is followed for news (a feed). So
+% bare(tell) fits what is before them when it is one of these, and nothing else: a way (journey) is not read out.
+% Going there is a way begun, and begin fits a journey already (activity: applies).
+% Apart from facts.llp: a composition whose screens have such actions takes it (the car's director); at home nobody
+% asks it yet, and no image there moves.
+reaches(tell, statement). reaches(tell, feed).

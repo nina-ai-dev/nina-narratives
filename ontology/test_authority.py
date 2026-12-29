@@ -197,13 +197,14 @@ def test_the_cars_director_is_her_personalitys_but_for_the_unit():
                       if not l.startswith('%') and not l.startswith('provenance ')]
     diff = [l for l in difflib.unified_diff(code(PERSONALITY), code(CAR), lineterm='', n=0)
             if l[:1] in '+-' and l[:3] not in ('+++', '---')]
-    assert len(diff) == 6 + len(CABIN), diff
+    assert len(diff) == 7 + len(CABIN), diff
     assert diff[0] == '-include "ontology/ontology.llp".'
     m = re.fullmatch(r'\+include "ontology/ontology.llp" hiding \(([\w ]+)\)\.', diff[1])
     assert m and sorted(m.group(1).split()) == LEFT_OUT, diff[1]
     assert diff[2:] == ['+include "ontology/policy/authority/authority.llp".', '+include "ontology/policy/authority/facts.llp".',
                         '+include "ontology/policy/driving/driving.llp".', '+include "ontology/policy/driving/facts.llp".',
-                        *(f'+include "ontology/{u}.llp".' for u in CABIN)]
+                        *(f'+include "ontology/{u}.llp".' for u in CABIN),
+                         '+include "ontology/behavior/attention/intents.llp".']
     assert set(LEFT_OUT) == hidden(UNIT / 'authority.llp')
     for f in ('composition.yaml', 'director/domain.yaml'):
         rows = lambda p: [l for l in (p / f).read_text().splitlines() if not l.startswith('#') and not l.startswith('name:')]
