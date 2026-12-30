@@ -1,0 +1,19 @@
+% The reading swings: a stop is offered once until she has had to call again.
+assert car(driving)
+assert road(calm)
+assert headed(straight_on)
+assert calling(call_free)
+assert driver_is(tiring)
+run 20
+retract offer_stop
+retract calling(call_free)
+assert calling(call_resting)
+assert driver_is(falling_asleep)
+run 20
+retract calling(call_resting)
+assert calling(call_resting)
+retract road(busy)
+assert road(calm)
+assert driver_is(awake)
+run 20
+state

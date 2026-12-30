@@ -1,0 +1,10 @@
+% Review 1, 8: the driver leaves it in the step in which it is put off: no reason is given for it.
+assert asker_drives
+assert helm(assisted)
+assert driving_wish(pass_ahead)
+run 20
+retract pass_on(pass_ahead)
+assert unwish(pass_ahead)
+assert road_says(pass_ahead,road_not_now)
+run 20
+state

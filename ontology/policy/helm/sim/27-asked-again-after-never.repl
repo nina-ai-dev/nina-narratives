@@ -1,0 +1,12 @@
+% The driver asks again after a "never": passed on again; she does not ask again by herself.
+assert asker_drives
+assert helm(assisted)
+assert driving_wish(pass_ahead)
+run 20
+retract pass_on(pass_ahead)
+assert road_says(pass_ahead,road_never)
+run 20
+retract say_refused(pass_ahead,road_never)
+assert driving_wish(pass_ahead)
+run 20
+state

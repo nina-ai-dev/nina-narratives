@@ -244,3 +244,10 @@ def test_the_cars_image_is_her_personalitys_but_for_who_may_say_yes():
     finally:
         shutil.rmtree(CAR / 'build', ignore_errors=True)
         shutil.rmtree(PERSONALITY / 'build', ignore_errors=True)
+
+
+def test_a_level_can_move_to_any_other():
+    """behavior/moot: a link takes no inequality, so its table lists the pairs; a level added must be added there."""
+    levels = re.search(r'type level \{([\w ]+)\}', (HERE / 'behavior/qualities/facts.llp').read_text()).group(1).split()
+    moved = set(re.findall(r'(?<!bwd )moved\((\w+), (\w+)\)\.', (HERE / 'behavior/moot/moot.llp').read_text()))
+    assert moved == {(a, b) for a in levels for b in levels if a != b}

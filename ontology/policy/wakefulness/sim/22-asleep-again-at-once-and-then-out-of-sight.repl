@@ -1,0 +1,23 @@
+% Review 1, 1: awake for a moment, asleep again within the pause, then lost to the camera: the pause over, she calls.
+assert car(driving)
+assert road(calm)
+assert headed(straight_on)
+assert calling(call_free)
+assert driver_is(falling_asleep)
+run 20
+retract rouse
+retract offer_stop
+assert calling(call_resting)
+assert driver_is(awake)
+run 20
+retract offer_stop
+retract driver_is(awake)
+retract calling(call_resting)
+assert calling(call_resting)
+assert driver_is(falling_asleep)
+run 20
+retract calling(call_resting)
+assert calling(call_free)
+assert driver_is(driver_unread)
+run 20
+state

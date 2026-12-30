@@ -16,6 +16,8 @@ bwd taxing(road_state).               % the road takes the driver's attention no
 bwd gentle(road_state).               % it does not, or it is not known that it does
 bwd urgent(weight).                   % said whatever the road
 bwd deferrable(weight).               % waits for a calm road
+bwd loud_road(road_state).            % what the road counts as while nothing of hers but a grave word may be said
+bwd own_talk(weight).                 % her own talk: broken off for a grave reason it is left for a person to take up
 bwd flaw_road(road_state).            % both at once
 bwd flaw_weight(weight).              % both at once
 flaw_road(R) :- taxing(R), gentle(R).
@@ -36,14 +38,16 @@ pred break_off : moment.              % out: her talk stops now, in mid-sentence
 stage act {
   %% This cannot wait: I say it now.
   word_urgent [dyn] : word_due(W) * urgent(W) -o word_goes(W).
-  %% The road is {R}: I say it now.
-  word_now [dyn] : word_due(W) * deferrable(W) * $road(R) * gentle(R) -o word_goes(W).
   %% The road is {R}: it waits.
   word_later [dyn] : word_due(W) * deferrable(W) * $road(R) * taxing(R) -o word_waits(W) * word_held(W).
   %% (one thing of that weight waits, however often it came up)
   held_once [dyn] : word_held(W) * word_held(W) * deferrable(W) -o word_held(W).
   %% The road is {R} now: I stop talking.
   talk_breaks [dyn] : went_busy * talking * $road(R) * taxing(R) -o break_off * word_held(talk).
-  %% The road is {R} again: what waited can be said.
-  held_back [dyn] : word_held(W) * deferrable(W) * $road(R) * gentle(R) -o word_back(W).
 }
+% Links: another unit may take the calm away in the same step (policy/wakefulness while she calls the driver,
+% policy/helm while the wheel is handed over: the road counts as loud_road says), and that is settled first.
+%% The road is {R}: I say it now.
+qui word_now [dyn] : act * word_due(W) * deferrable(W) * $road(R) * gentle(R) -o act * word_goes(W).
+%% The road is {R} again: what waited can be said.
+qui held_back [dyn] : act * word_held(W) * deferrable(W) * $road(R) * gentle(R) -o act * word_back(W).

@@ -2,20 +2,25 @@
 % How awake they are is a reading, her world's: exactly one of awake, tiring, falling_asleep, driver_unread, worked out
 % from their pulse against its own baseline and from their eyes. The rules see the word and no value, and nothing here
 % names a sensor, a person or an illness.
-% Falling asleep while the car may be moving is an alarm. She calls them at once, whatever the road and whoever asked
-% for quiet, and calls again whenever her pause is over (the clock is her host's) until the reading says they are awake
-% or the person at the wheel answers. Somebody else's answer, or one of an unplaced voice, does not end it. A reading
-% that is lost after her call does not end it either: a head that drops takes the eyes out of the camera's sight.
-% A sensor that was never read is neither awake nor asleep, and nothing follows from it.
+% Falling asleep while the car may be moving is an alarm. The danger is kept from the moment it is read (call_open),
+% whether or not she may make a sound just then; the pause between her calls is her host's clock and decides only when
+% she calls again. It ends when the reading says that they are awake. When the reading is lost it goes on (a head that
+% drops takes the eyes out of the camera's sight), until it is back or the person at the wheel answers her: somebody
+% else's answer, or one of an unplaced voice, does not end it. An answer while the reading still says that they fall
+% asleep ends nothing: it gives them her host's longer pause. A sensor that was never read is neither awake nor asleep.
+% While the danger is open nothing else of hers is said: the road counts as busy, talk that is going on breaks off, and
+% it is not taken up again by itself afterwards.
 % Tiring is no alarm. She offers a stop once, when the road is calm and they are not heading for one already; no answer
 % and a no are alike, and it is not brought up again on this drive (until the car is parked). A call takes that back:
 % it is another matter then, and when they are awake again a stop is offered once more.
 % She wakes and offers. She takes nothing over and says nothing of the kind: the wheel is the driver's.
 % Only a composition in which she is in a car includes this unit. Volume III, V03-C07-S04.
+% The answer: her host tells call_answered with the question it was given in, and never for another word of theirs
+% ("I am not tired" is no answer to a call).
 % Kept between beats (the director's keeps.yaml): call_open, stop_owed, stop_offered.
 % needs: policy/driving, policy/moment
 catalog onto_wakefulness 1.
-types (driver_state call_state heading car_state road_state).
+types (driver_state call_state heading car_state road_state weight).
 bwd roused(driver_state).                 % awake enough to be spoken to: a call has reached them
 bwd tired_state(driver_state).              % a stop would do them good
 bwd drifting(driver_state).           % they are falling asleep
@@ -35,31 +40,33 @@ flaw_drive(S) :- may_roll(S), drive_over(S).
 
 namespace wakefulness produce (dyn).
 pred driver_is(driver_state) : wakefulness.   % a reading, her world's: exactly one, one copy for the question
-pred calling(call_state) : wakefulness.       % a reading, her host's: exactly one
+pred calling(call_state) : wakefulness.       % a reading, her host's: exactly one, one copy for the question
 pred headed(heading) : wakefulness.           % a reading, her world's: exactly one (guidance to a stop they agreed to, their word, a turn begun there)
 pred call_answered : wakefulness.             % an edge, her host's: somebody answered her call (who: asker_drives and its two others)
 pred rouse : wakefulness.                     % out: she calls them now, over everything else, and everybody in the car hears it
-pred call_open : wakefulness.                 % kept: she called, and nothing says they are awake
+pred call_open : wakefulness.                 % kept: they fall asleep, and nothing has said since that they are awake
 pred stop_owed : wakefulness.                 % kept: they are awake again, and the stop is still to be offered
 pred offer_stop : wakefulness.                % out: she offers a stop
 pred stop_offered : wakefulness.              % kept: it was offered on this drive
 
 stage act {
+  %% (they are falling asleep: I do not let go of it)
+  falls [dyn] : driver_is(W) * drifting(W) * $car(S) * may_roll(S) -o call_open.
+  %% (it is one danger, however often I read it)
+  call_once [dyn] : call_open * call_open -o call_open.
   %% They are awake again.
   woke [dyn] : call_open * $driver_is(W) * roused(W) -o stop_owed.
-  %% The driver answered me.
-  came_round [dyn] : call_answered * $asker_drives * call_open -o stop_owed.
-  %% (called twice, one call is open)
-  call_once [dyn] : call_open * call_open -o call_open.
-  % she never holds an open call and one of these at the same time: the call takes them back in the beat it is made
-  %% (they fell asleep again: the stop comes after that)
+  %% I cannot tell how they are, and the driver has answered me.
+  came_round [dyn] : call_answered * $asker_drives * call_open * $driver_is(W) * unseen_state(W) -o stop_owed.
+  %% (they fall asleep again: the stop comes after that)
   owed_later [dyn] : $call_open * stop_owed -o ().
-  %% (they fell asleep: what I offered before does not count any more)
-  offered_before [dyn] : $call_open * stop_offered -o ().
-  %% (they are tired, and I am about to offer a stop)
-  tired_owed [dyn] : driver_is(W) * tired_state(W) * $stop_owed -o ().
-  %% (they are tired, and I have offered a stop on this drive)
-  tired_said [dyn] : driver_is(W) * tired_state(W) * $stop_offered -o ().
+  %% (I had to call them: what I offered before does not count any more)
+  offered_before [dyn] : $rouse * stop_offered -o ().
+  % ── the stop ──
+  %% (one stop is owed)
+  owed_once [dyn] : stop_owed * stop_owed -o stop_owed.
+  %% (I have offered a stop on this drive)
+  owed_said [dyn] : stop_owed * $stop_offered -o ().
   % the car is parked: whoever sleeps now may sleep
   %% (parked: nobody has to be woken)
   call_over [dyn] : call_open * $car(S) * drive_over(S) -o ().
@@ -68,16 +75,17 @@ stage act {
   %% (parked: the next drive begins afresh)
   offered_over [dyn] : stop_offered * $car(S) * drive_over(S) -o ().
 }
-% Links, for the rules above settle first what an open call and an earlier offer mean; the alarm goes before an offer.
+% Links, for whether the danger is still open is settled first (woke, came_round).
+%% (nothing else of mine now)
+qui alarm_loud [dyn] : act * $call_open * road(R) * gentle(R) * loud_road(T) -o act * road(T) @first.
+%% I stop talking.
+qui alarm_breaks [dyn] : act * $call_open * talking -o act * break_off @first.
+%% (what I was telling can wait until somebody asks for it)
+qui alarm_drops [dyn] : act * $call_open * word_held(W) * own_talk(W) -o act @first.
 %% Wake up!
-qui rouse_drifting [dyn] : act * driver_is(W) * drifting(W) * $calling(C) * may_call(C) * $car(S) * may_roll(S)
-    -o act * rouse * call_open @first.
-%% I called, and now I cannot tell how they are: wake up!
-qui rouse_unseen [dyn] : act * driver_is(W) * unseen_state(W) * $call_open * $calling(C) * may_call(C) * $car(S) * may_roll(S)
-    -o act * rouse @first.
+qui call_them [dyn] : act * $call_open * calling(C) * may_call(C) * $car(S) * may_roll(S) -o act * rouse @first.
+%% (they are tired: a stop would do them good)
+qui tires [dyn] : act * driver_is(W) * tired_state(W) -o act * stop_owed @first.
 %% Shall we stop for a while?
-qui offer_tired [dyn] : act * driver_is(W) * tired_state(W) * $headed(H) * no_stop_ahead(H) * $road(R) * gentle(R) * $car(S) * on_the_way(S)
-    -o act * offer_stop * stop_offered.
-%% Let us stop for a while.
-qui offer_after [dyn] : act * stop_owed * $headed(H) * no_stop_ahead(H) * $road(R) * gentle(R) * $car(S) * on_the_way(S)
+qui offer [dyn] : act * stop_owed * $headed(H) * no_stop_ahead(H) * $road(R) * gentle(R) * $car(S) * on_the_way(S)
     -o act * offer_stop * stop_offered.

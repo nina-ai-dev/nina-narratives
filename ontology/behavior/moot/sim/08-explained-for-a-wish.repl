@@ -1,0 +1,12 @@
+% Review 1, 6: explained, and what tied it to a wish goes with it.
+assert pursuing(question,temperature,high)
+assert budget(question,temperature,high,three)
+assert patience(question,temperature,high,two)
+assert serves(temperature,high,noise,fair)
+assert pursuing(wish,noise,fair)
+assert budget(wish,noise,fair,three)
+assert patience(wish,noise,fair,two)
+assert level_is(temperature,here,high)
+assert cause(temperature,high,heating,here)
+run 40
+state

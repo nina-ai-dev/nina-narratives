@@ -1,0 +1,8 @@
+% Review 1, 4: a round comes back in the step in which it has cooled: over once, and no other round is asked for.
+assert pursuing(question,temperature,high)
+assert budget(question,temperature,high,three)
+assert patience(question,temperature,high,two)
+assert round(question,temperature,high)
+assert level_is(temperature,here,fair)
+run 40
+state

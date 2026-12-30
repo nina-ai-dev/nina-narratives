@@ -1,6 +1,6 @@
 # No scene of the book, on purpose: nobody in it falls asleep at the wheel. The driver nods off among lorries, their
-# head drops and the camera loses their eyes; a child asks why she is shouting; they answer; a stop is offered when the
-# road allows it.
+# head drops and the camera loses their eyes; a child asks why she is shouting; they answer; they nod off again at once;
+# and a stop is offered when the road allows it, once.
 scene: none
 director: ../../domains/director
 beats:
@@ -12,4 +12,7 @@ beats:
   - {says: (the camera has lost them), tells: ["driver_is(driver_unread)"], expect: [rouse, call_open]}
   - {says: "Why are you shouting?", ends: ["calling(call_free)"], stands: ["calling(call_resting)", asker_rides], tells: [call_answered, "driver_is(driver_unread)"], expect: [call_open], never: [rouse, offer_stop]}
   - {says: "I'm here. I'm here.", ends: [asker_rides], stands: [asker_drives], tells: [call_answered, "driver_is(awake)"], expect: [stop_owed], never: [rouse, call_open, offer_stop]}
+  - {says: (their eyes close again at once), tells: ["driver_is(falling_asleep)"], expect: [call_open], never: [rouse, offer_stop, stop_owed]}
+  - {says: (out of sight once more), ends: ["calling(call_resting)"], stands: ["calling(call_free)"], tells: ["driver_is(driver_unread)"], expect: [rouse, call_open]}
+  - {says: "All right. I'm awake.", tells: ["driver_is(awake)"], expect: [stop_owed], never: [rouse, call_open]}
   - {says: (past the lorries), ends: ["road(busy)"], stands: ["road(calm)"], tells: ["driver_is(tiring)"], expect: [offer_stop, stop_offered], never: [rouse, stop_owed]}

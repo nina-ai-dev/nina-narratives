@@ -6,6 +6,7 @@ assert calling(call_free)
 assert driver_is(falling_asleep)
 run 20
 retract rouse
+assert calling(call_free)
 retract car(driving)
 assert car(parked)
 assert driver_is(falling_asleep)

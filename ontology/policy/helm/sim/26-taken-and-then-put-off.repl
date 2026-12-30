@@ -1,0 +1,12 @@
+% It was taken, and has to wait after all: that is said.
+assert asker_drives
+assert helm(assisted)
+assert driving_wish(pass_ahead)
+run 20
+retract pass_on(pass_ahead)
+assert road_says(pass_ahead,road_takes)
+run 20
+retract say_taken(pass_ahead)
+assert road_says(pass_ahead,road_not_now)
+run 20
+state

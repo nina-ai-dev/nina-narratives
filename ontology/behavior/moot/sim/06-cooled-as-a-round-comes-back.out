@@ -1,0 +1,3 @@
+given_up(question,temperature,high,moot) 1
+level_is(temperature,here,fair) 1
+round(question,temperature,high) 1

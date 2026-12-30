@@ -1,4 +1,4 @@
-% Called, the driver answers: the call is over and a stop is offered, though the reading has not moved yet.
+% Called, the reading is lost, and the driver answers: the danger is over and a stop is offered.
 assert car(driving)
 assert road(calm)
 assert headed(straight_on)
@@ -6,10 +6,11 @@ assert calling(call_free)
 assert driver_is(falling_asleep)
 run 20
 retract rouse
-retract calling(call_free)
+retract road(busy)
+assert road(calm)
 assert calling(call_resting)
 assert asker_drives
 assert call_answered
-assert driver_is(falling_asleep)
+assert driver_is(driver_unread)
 run 20
 state

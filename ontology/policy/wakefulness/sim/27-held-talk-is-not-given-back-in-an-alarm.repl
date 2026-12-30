@@ -1,0 +1,22 @@
+% Review 1, 3: talk held from a merge, the road calm, and they fall asleep: it is not given back, now or later.
+assert car(driving)
+assert road(busy)
+assert headed(straight_on)
+assert calling(call_free)
+assert went_busy
+assert talking
+assert driver_is(awake)
+run 20
+retract break_off
+retract driver_is(awake)
+retract road(busy)
+assert road(calm)
+assert driver_is(falling_asleep)
+run 20
+retract rouse
+retract road(busy)
+assert road(calm)
+assert calling(call_free)
+assert driver_is(awake)
+run 20
+state

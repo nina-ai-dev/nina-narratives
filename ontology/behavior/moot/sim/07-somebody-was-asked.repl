@@ -1,0 +1,8 @@
+% Review 1, 5: a person was asked why, and it has cooled: nobody is waited for any more.
+assert pursuing(question,temperature,high)
+assert budget(question,temperature,high,three)
+assert patience(question,temperature,high,two)
+assert awaits(question,temperature,high)
+assert level_is(temperature,here,fair)
+run 40
+state

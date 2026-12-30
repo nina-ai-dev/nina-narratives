@@ -4,12 +4,14 @@ scene: V03-C11-S03
 director: ../../domains/director
 beats:
   - says: "Turn here, then."
-    stands: ["car(driving)", "road(calm)", "helm(assisted)", asker_drives]
+    stands: ["car(driving)", "road(calm)", "helm(assisted)", asker_drives, talking]
     tells: ["driving_wish(turn_left)"]
     expect: ["pass_on(turn_left)"]
-  - says: (the car asks for the wheel)
-    ends: ["helm(assisted)", "road(calm)"]
-    stands: ["helm(handing_over)", "road(busy)"]
-    expect: ["wish_back(turn_left)"]
-    never: [wish_out, say_refused, say_waits]
-  - {says: "Turn, I said.", tells: ["driving_wish(turn_left)"], never: [pass_on, for_the_driver, no_help_now, passed_already]}
+  - says: (the car asks for the wheel; Felix, behind her, wants a lane)
+    ends: ["helm(assisted)", asker_drives]
+    stands: ["helm(handing_over)", asker_rides]
+    tells: ["road_says(turn_left,road_never)", "driving_wish(lane_left)"]
+    expect: ["wish_back(turn_left)", break_off]
+    never: [wish_out, say_refused, say_waits, for_the_driver, word_held]
+  - {says: "Turn, I said.", ends: [talking, asker_rides], stands: [asker_drives], tells: ["driving_wish(turn_left)"], never: [pass_on, for_the_driver, no_help_now, passed_already]}
+  - {says: (in their hands and past the lights), ends: ["helm(handing_over)"], stands: ["helm(by_hand)"], never: [word_back, pass_on]}

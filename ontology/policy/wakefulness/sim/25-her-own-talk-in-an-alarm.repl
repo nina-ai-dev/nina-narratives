@@ -1,0 +1,10 @@
+% Review 1, 3: she is telling a story and has more to say: she breaks off, calls, and holds nothing of it for later.
+assert car(driving)
+assert road(calm)
+assert headed(straight_on)
+assert calling(call_free)
+assert talking
+assert word_due(talk)
+assert driver_is(falling_asleep)
+run 20
+state

@@ -1,0 +1,14 @@
+% Called, the driver answers, and the reading still says asleep: the danger stays open, and nothing is offered yet.
+assert car(driving)
+assert road(calm)
+assert headed(straight_on)
+assert calling(call_free)
+assert driver_is(falling_asleep)
+run 20
+retract rouse
+assert calling(call_resting)
+assert asker_drives
+assert call_answered
+assert driver_is(falling_asleep)
+run 20
+state

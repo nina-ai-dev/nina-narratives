@@ -1,0 +1,20 @@
+% V03-C07-S03, review 1, 12: she is telling something: she breaks off, and does not take it up when it is calm.
+assert asker_drives
+assert helm(assisted)
+assert road(calm)
+assert talking
+run 20
+retract helm(assisted)
+retract road(calm)
+assert helm(handing_over)
+assert road(busy)
+assert went_busy
+run 20
+retract went_busy
+retract break_off
+retract helm(handing_over)
+retract road(busy)
+assert helm(by_hand)
+assert road(calm)
+run 20
+state
