@@ -1,0 +1,7 @@
+% both go on: dehumidifying is taken out of the pool of the washing and stays in the pool of the cooking.
+assert why(humidity,high)
+assert looking(humidity,high)
+assert at(cooking,here)
+assert at(washing,here)
+run 80
+state
