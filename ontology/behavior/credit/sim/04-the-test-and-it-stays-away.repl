@@ -1,0 +1,11 @@
+% they say yes; with her deed taken back it stays as it is: the other change helped, and her deed stays undone.
+assert eased_after(begin,cooling,temperature,high)
+assert ceased(cooking,here)
+run 20
+assert test_yes(begin,cooling)
+run 20
+assert done(end,cooling)
+run 20
+assert held_off(temperature,high)
+run 20
+state

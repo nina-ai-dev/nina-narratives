@@ -1,0 +1,3 @@
+credit(begin,cooling,temperature,high) 1
+doing(begin,cooling) 1
+try_undo(end,cooling) 1

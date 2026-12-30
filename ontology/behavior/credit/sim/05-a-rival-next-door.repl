@@ -1,0 +1,6 @@
+% another quality and class: she lowered what plays, and a washing ended beside, whose noise travels in. The credit
+% is open, and the test offered is to raise it again.
+assert eased_after(lower,play,noise,high)
+assert ceased(washing,beside)
+run 20
+state

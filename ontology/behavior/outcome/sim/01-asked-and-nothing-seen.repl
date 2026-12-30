@@ -1,0 +1,6 @@
+% V03-C02-S02: a deed of hers is out, the thing took the request, and nothing is seen to change: she says so,
+% does not say it was done, and it may be tried once more.
+assert doing(begin,airing)
+assert not_seen(begin,airing)
+run 20
+state

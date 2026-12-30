@@ -1,0 +1,86 @@
+% ontology/behavior/credit: which change helped, when a level eased after a deed of hers.
+% That her deed helped is an inference: it went out, and afterwards it was better. If another change that drives the
+% same quality came in the same span (what drove it there ended, here or where it travels in from; or something that
+% drives it the other way began), that change explains it as well: a rival. Then the credit is open, she says so, and
+% the one test there is may be offered: to take her own deed back and see whether it returns (only a deed that was
+% mild, with a deed that undoes it; a person says yes first). If it returns, her deed helped, and it goes out again;
+% if it stays away, the other change did. Nobody asks for the test: the credit stays open and is let go.
+% Why this is more than manners: credit is what her habits learn from. An open credit teaches nothing.
+% Which changes fall into "the same span" is her world's: it tells eased_after with the ceased and arose of that span.
+% Generic (a window opened at home while she turned the ventilation up); Volume III, V03-C01-S03.
+% Kept between beats (the director's keeps.yaml): credit_open, rivalled, rival, test_on.
+% No rule holds her deed and the other change together: each is grounded over its own table (the ways; what pushes).
+% needs: qualities, activity, influence, pursuit
+catalog onto_credit 1.
+types (deed class quality level sphere).
+bwd could_rival(class, quality, level).   % a change of that class explains the quality easing from that level
+could_rival(C, Q, L) :- pushing(C, Q, L).               % by ending: it drove it there
+could_rival(C, Q, L) :- pushing(C, Q, M), opp(L, M).    % by beginning: it drives it the other way
+
+namespace credit produce (dyn).
+pred eased_after(deed, class, quality, level) : credit.  % an edge, her world's: the quality was at that level here, and eased in the span after her deed
+pred ceased(class, sphere) : credit.                     % an edge, her world's, told with it: such an occurrence ended there in that span, not by her
+pred begun(class, sphere) : credit.                      % an edge, her world's, told with it: such an occurrence began there in that span, not by her
+pred test_yes(deed, class) : credit.                     % an edge: a person says yes to the test of that deed
+pred came_back(quality, level) : credit.                 % an edge, her world's: with her deed taken back, it is at that level again
+pred held_off(quality, level) : credit.                  % an edge, her world's: the test's time is over, and it did not return
+pred credit_lapsed(deed, class) : credit.                % an edge, her host's: nobody asked for the test in its moment
+pred credit(deed, class, quality, level) : credit.       % out: her deed is taken to have helped (her habits may learn it)
+pred credit_theirs(class, sphere, quality, level) : credit. % out: the other change helped, and her deed did not
+pred credit_open(deed, class, quality, level) : credit.  % kept: it is not known which helped; she says so
+pred rivalled(quality, level) : credit.                  % kept, with it: another change explains that easing as well
+pred rival(class, sphere, quality, level) : credit.      % kept, with it: that change
+pred test_on(deed, class) : credit.                      % kept: the test runs
+pred try_undo(deed, class) : credit.                     % out: she offers to take her deed back, to see
+pred whose(deed, class, quality, level) : credit.        % inside a beat: whose the easing is, is weighed
+pred eased(quality, level) : credit.                     % inside a beat: the easing that is weighed
+pred offer_due(deed, class) : credit.                    % inside a beat: whether the test can be offered
+pred hers(quality, level) : credit.                      % inside a beat: the test said it was her deed
+pred theirs(quality, level) : credit.                    % inside a beat: the test said it was the other change
+pred let_go(quality, level) : credit.                    % inside a beat: nobody asked
+
+stage act {
+  %% (it eased after I did {D} the {K}: whose is that?)
+  easing_in [dyn] : eased_after(D, K, Q, L) * way_for(D, K, Q, L) -o whose(D, K, Q, L) * eased(Q, L).
+  %% A {C} ended here just then, which drove it there.
+  rival_ended_here [dyn] : ceased(C, here) * $eased(Q, L) * pushing(C, Q, L) -o rival(C, here, Q, L) * rivalled(Q, L).
+  %% A {C} ended {S} just then, and it travels in from there.
+  rival_ended_far [dyn] : ceased(C, S) * $eased(Q, L) * pushing(C, Q, L) * carries(Q, S, here) -o rival(C, S, Q, L) * rivalled(Q, L).
+  %% A {C} began here just then, which drives it the other way.
+  rival_begun_here [dyn] : begun(C, here) * $eased(Q, L) * pushing(C, Q, M) * opp(L, M) -o rival(C, here, Q, L) * rivalled(Q, L).
+  %% (one mark, though more than one change explains it)
+  rivalled_once [dyn] : rivalled(Q, L) * rivalled(Q, L) * opp(L, M) -o rivalled(Q, L).
+  %% It eased after I did {D} the {K}, and something else changed just then: I cannot tell which helped.
+  credit_in_doubt [dyn] : whose(D, K, Q, L) * $rivalled(Q, L) * way_for(D, K, Q, L) -o credit_open(D, K, Q, L) * offer_due(D, K).
+  %% Shall we find out which? I could {U} the {K} again.
+  offer_test [dyn] : offer_due(D, K) * undoing(D, U) * milding(D, K) * applying(U, K) -o try_undo(U, K).
+  %% To see which it was, I {U} the {K} again.
+  test_begins [dyn] : test_yes(D, K) * $credit_open(D, K, Q, L) * undoing(D, U) * applying(U, K) * way_for(D, K, Q, L) -o doing(U, K) * test_on(D, K).
+  %% It is {L} again: it was my {D} of the {K} that helped, and I do it again.
+  test_back [dyn] : came_back(Q, L) * test_on(D, K) * credit_open(D, K, Q, L) * rivalled(Q, L) * way_for(D, K, Q, L) -o credit(D, K, Q, L) * doing(D, K) * hers(Q, L).
+  %% It stays as it is without my {D} of the {K}: the other change was what helped.
+  test_held [dyn] : held_off(Q, L) * test_on(D, K) * credit_open(D, K, Q, L) * rivalled(Q, L) * way_for(D, K, Q, L) -o theirs(Q, L).
+  %% (nobody asked which it was: it is let go, and nothing is learnt)
+  credit_let_go [dyn] : credit_lapsed(D, K) * credit_open(D, K, Q, L) * rivalled(Q, L) * way_for(D, K, Q, L) -o let_go(Q, L).
+  %% The {C} {S} was what helped.
+  rival_helped [dyn] : rival(C, S, Q, L) * $theirs(Q, L) * could_rival(C, Q, L) -o credit_theirs(C, S, Q, L).
+  %% (the {C} {S} was not it)
+  rival_cleared [dyn] : rival(C, S, Q, L) * $hers(Q, L) * could_rival(C, Q, L) -o ().
+  %% (the {C} {S} is let go with it)
+  rival_let_go [dyn] : rival(C, S, Q, L) * $let_go(Q, L) * could_rival(C, Q, L) -o ().
+}
+% no other change of that span drives the quality (what no stage rule took)
+%% It eased after I did {D} the {K}: I take that to have helped.
+qui credit_taken [dyn] : act * whose(D, K, Q, L) * way_for(D, K, Q, L) -o act * credit(D, K, Q, L).
+% her deed was not mild, or nothing undoes it: no test is offered
+%% (there is no test to offer)
+qui no_test [dyn] : act * offer_due(D, K) * applying(D, K) -o act.
+% the marks of one beat go; each link takes its own, so no two race
+%% (weighed)
+qui eased_over [dyn] : act * eased(Q, L) * opp(L, M) -o act.
+%% (settled)
+qui hers_over [dyn] : act * hers(Q, L) * opp(L, M) -o act.
+%% (settled)
+qui theirs_over [dyn] : act * theirs(Q, L) * opp(L, M) -o act.
+%% (let go)
+qui let_go_over [dyn] : act * let_go(Q, L) * opp(L, M) -o act.

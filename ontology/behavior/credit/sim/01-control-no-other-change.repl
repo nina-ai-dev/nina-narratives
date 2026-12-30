@@ -1,0 +1,4 @@
+% the control: it eased after her deed and nothing else changed: she takes her deed to have helped.
+assert eased_after(begin,cooling,temperature,high)
+run 20
+state

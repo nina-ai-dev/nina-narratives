@@ -1,0 +1,9 @@
+% the person says to try again: it goes out once more, is seen to work, and nothing is left open.
+assert doing(begin,airing)
+assert not_seen(begin,airing)
+run 20
+assert once_more(begin,airing)
+run 20
+assert done(begin,airing)
+run 20
+state

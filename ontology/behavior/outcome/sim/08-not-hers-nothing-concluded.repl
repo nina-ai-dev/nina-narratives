@@ -1,0 +1,5 @@
+% the verdict with nothing of hers out: nothing is concluded (the edges stay for her host to wipe).
+assert not_seen(begin,airing)
+assert overtaken(end,lighting)
+run 20
+state

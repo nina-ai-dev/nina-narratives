@@ -1,0 +1,26 @@
+% The outcome unit with what it needs (pursuit and below).
+% trace scripts beside it (ontology/pysim.py pursuit/sim).
+catalog onto_outcome_sim 1.
+layers (dyn).
+stages (act remedies price_remedies).
+include "../../../classes/classes.llp".
+include "../../../classes/facts.llp".
+include "../../qualities/qualities.llp".
+include "../../qualities/facts.llp".
+include "../../activity/activity.llp".
+include "../../activity/facts.llp".
+include "../../influence/influence.llp".
+include "../../influence/facts.llp".
+include "../../remedy/remedy.llp".
+include "../../remedy/facts.llp".
+include "../../remedy/offer.llp".
+include "../../dialogue/dialogue.llp".
+include "../../dialogue/facts.llp".
+include "../../agency/agency.llp".
+include "../../agency/facts.llp".
+include "../../pursuit/pursuit.llp".
+include "../../pursuit/facts.llp".
+include "../../pursuit/answer.llp".
+% the remedy unit's weight ports, bound (ontology/weights.py)
+#plugin ../../../weights.py:make
+include "../outcome.llp".

@@ -1,0 +1,4 @@
+credit_open(begin,cooling,temperature,high) 1
+rival(cooking,here,temperature,high) 1
+rivalled(temperature,high) 1
+try_undo(end,cooling) 1

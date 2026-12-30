@@ -1,0 +1,5 @@
+% the control: the same deed, seen to work: pursuit's own end, and nothing of this unit.
+assert doing(begin,airing)
+assert done(begin,airing)
+run 20
+state

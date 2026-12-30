@@ -1,0 +1,6 @@
+% V03-C01-S03: it eased after her deed, and what drove it there ended in the same span: the credit is open, and she
+% offers to take her deed back to see.
+assert eased_after(begin,cooling,temperature,high)
+assert ceased(cooking,here)
+run 20
+state

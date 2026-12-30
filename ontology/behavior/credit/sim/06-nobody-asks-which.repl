@@ -1,0 +1,7 @@
+% the credit is open and nobody asks for the test: it is let go, and nothing is learnt.
+assert eased_after(begin,cooling,temperature,high)
+assert ceased(cooking,here)
+run 20
+assert credit_lapsed(begin,cooling)
+run 20
+state

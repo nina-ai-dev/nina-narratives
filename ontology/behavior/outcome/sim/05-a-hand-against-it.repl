@@ -1,0 +1,5 @@
+% another hand set the thing against the deed while it was out: she says so and leaves it (another class: lighting).
+assert doing(end,lighting)
+assert overtaken(end,lighting)
+run 20
+state

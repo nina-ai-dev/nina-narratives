@@ -1,0 +1,43 @@
+% ontology/behavior/outcome: what became of a deed of hers, when the world's answer is not "done".
+% A request that a thing accepted is not a change that was seen. Two answers a thing gives beside done:
+%   not_seen(D, K)   the deed went out, and nothing was seen to change in its time
+%   overtaken(D, K)  another hand moved the thing against the deed while it was out
+% (a hand that did the SAME as the deed is pursuit's called(D, K): hers is held, and nothing is said here).
+% In both she says what she saw and does not say it was done; she does not carry the deed again by herself. It may be
+% tried once more on a person's word (once_more). Tried again and still not seen, it cannot be carried: pursuit's
+% unreachable closes that way for each wish that waited on it. A hand against it a second time is a no: pursuit's refusal.
+% Generic: a home's remote control is the same case (Book I, chapter II; Volume III, V03-C02-S02).
+% Kept between beats (the director's keeps.yaml): retry_open, retried.
+% needs: activity, pursuit
+catalog onto_outcome 1.
+types (deed class).
+
+namespace outcome produce (dyn).
+pred not_seen(deed, class) : outcome.     % an edge, the port's verdict: asked, and no change seen in its time
+pred overtaken(deed, class) : outcome.    % an edge, the port's verdict: another hand set the thing against the deed
+pred once_more(deed, class) : outcome.    % an edge: a person says to try it again
+pred retry_lapsed(deed, class) : outcome. % an edge, her host's: the moment for another try is over
+pred unanswered(deed, class) : outcome.   % out: she says she asked and sees no change yet
+pred crossed(deed, class) : outcome.      % out: she says a hand went against it, and leaves the thing as it is
+pred retry_open(deed, class) : outcome.   % kept: it may be tried once more, on their word
+pred retried(deed, class) : outcome.      % kept: it is out a second time
+
+stage act {
+  %% I asked again to {D} the {K}, and still nothing is seen: I cannot.
+  unseen_again [dyn] : not_seen(D, K) * retried(D, K) * $doing(D, K) * applying(D, K) -o unreachable(D, K).
+  %% A hand went against it again: that is a no, and I leave the {K}.
+  hand_again [dyn] : overtaken(D, K) * retried(D, K) * doing(D, K) * applying(D, K) -o refusal(D, K).
+  %% Once more, then: I {D} the {K} again.
+  retry_goes [dyn] : once_more(D, K) * retry_open(D, K) * applying(D, K) -o doing(D, K) * retried(D, K).
+  %% (the second try was seen to work: nothing of it is left open)
+  retry_done [dyn] : retried(D, K) * $done(D, K) * applying(D, K) -o ().
+  %% (the moment for another try is over)
+  retry_over [dyn] : retry_lapsed(D, K) * retry_open(D, K) * applying(D, K) -o ().
+}
+% the first time: the edge no stage rule took (a rule of the stage goes before a link, so a second try is never read as a first)
+%% I asked to {D} the {K}; I see no change yet.
+qui unseen_first [dyn] : act * not_seen(D, K) * doing(D, K) * applying(D, K) -o act * unanswered(D, K) * retry_open(D, K).
+%% A hand went against it: I leave the {K} as it is.
+qui hand_against [dyn] : act * overtaken(D, K) * doing(D, K) * applying(D, K) -o act * crossed(D, K) * retry_open(D, K).
+% An edge with nothing of hers out concludes nothing, and no link takes it away: two links on one edge have no order
+% among them, so a link that cleared it would race the two above. Her host wipes what the director does not keep.

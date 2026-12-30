@@ -1,0 +1,9 @@
+% tried once more on their word, and a hand goes against it again: that is a no.
+assert doing(end,lighting)
+assert overtaken(end,lighting)
+run 20
+assert once_more(end,lighting)
+run 20
+assert overtaken(end,lighting)
+run 20
+state

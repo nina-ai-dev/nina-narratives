@@ -1,0 +1,9 @@
+% nobody asks for another try: the moment passes, and nothing is left open; a later "once more" does nothing.
+assert doing(begin,airing)
+assert not_seen(begin,airing)
+run 20
+assert retry_lapsed(begin,airing)
+run 20
+assert once_more(begin,airing)
+run 20
+state

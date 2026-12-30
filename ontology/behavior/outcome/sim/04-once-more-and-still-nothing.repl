@@ -1,0 +1,9 @@
+% tried again and still not seen: it cannot be carried (pursuit's unreachable takes the deed back).
+assert doing(begin,airing)
+assert not_seen(begin,airing)
+run 20
+assert once_more(begin,airing)
+run 20
+assert not_seen(begin,airing)
+run 20
+state
