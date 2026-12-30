@@ -1,0 +1,49 @@
+% ontology/policy/moment: in a car, WHEN she speaks depends on the road. (HOW a question is put, to read or only
+% said, is policy/driving's; who may answer is policy/authority's.)
+% The road is a reading, her world's: exactly one of calm, busy, road_unknown. Busy is a positive reading: her world
+% works it out from the car (the indicator, a manoeuvre the guidance announces, wipers at full, hard braking, the
+% attention signals where a car has them), or a person says it ("just a second"), which stands over the working out.
+% Unknown is a state of its own and counts as calm: a car that cannot tell is not a car in which she is mute.
+% What she has to say has a weight. A grave warning and the guidance's next turn are said whatever the road. A
+% question and her own talk wait while the road is busy: held, and given back once when it is calm again. Talk that
+% is going on when the road becomes busy breaks off at once, and is offered back the same way.
+% Only a composition in which she is in a car includes this unit. Volume III, V03-C02-S04.
+% Kept between beats (the director's keeps.yaml): word_held.
+% needs: -
+catalog onto_moment 1.
+types (road_state weight).
+bwd taxing(road_state).               % the road takes the driver's attention now
+bwd gentle(road_state).               % it does not, or it is not known that it does
+bwd urgent(weight).                   % said whatever the road
+bwd deferrable(weight).               % waits for a calm road
+bwd flaw_road(road_state).            % both at once
+bwd flaw_weight(weight).              % both at once
+flaw_road(R) :- taxing(R), gentle(R).
+flaw_weight(W) :- urgent(W), deferrable(W).
+
+namespace moment produce (dyn).
+pred road(road_state) : moment.       % a reading, her world's: exactly one
+invariant one_road_state (road) : 1.
+pred word_due(weight) : moment.       % an edge, her host's: she has something of that weight to say now
+pred went_busy : moment.              % an edge, her world's: the road has just become busy
+pred talking : moment.                % a reading, her host's: her own talk is going on
+pred word_goes(weight) : moment.      % out: it is said now
+pred word_waits(weight) : moment.     % out: it is not said now
+pred word_held(weight) : moment.      % kept: something of that weight waits for a calm road
+pred word_back(weight) : moment.      % out: the road is calm again: the question is put, the talk is offered back, once
+pred break_off : moment.              % out: her talk stops now, in mid-sentence
+
+stage act {
+  %% This cannot wait: I say it now.
+  word_urgent [dyn] : word_due(W) * urgent(W) -o word_goes(W).
+  %% The road is {R}: I say it now.
+  word_now [dyn] : word_due(W) * deferrable(W) * $road(R) * gentle(R) -o word_goes(W).
+  %% The road is {R}: it waits.
+  word_later [dyn] : word_due(W) * deferrable(W) * $road(R) * taxing(R) -o word_waits(W) * word_held(W).
+  %% (one thing of that weight waits, however often it came up)
+  held_once [dyn] : word_held(W) * word_held(W) * deferrable(W) -o word_held(W).
+  %% The road is {R} now: I stop talking.
+  talk_breaks [dyn] : went_busy * talking * $road(R) * taxing(R) -o break_off * word_held(talk).
+  %% The road is {R} again: what waited can be said.
+  held_back [dyn] : word_held(W) * deferrable(W) * $road(R) * gentle(R) -o word_back(W).
+}

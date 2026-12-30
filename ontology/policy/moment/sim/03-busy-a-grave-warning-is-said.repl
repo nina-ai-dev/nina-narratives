@@ -1,0 +1,6 @@
+% the road is busy, and a grave warning and the next turn are said all the same.
+assert road(busy)
+assert word_due(grave)
+assert word_due(guidance)
+run 10
+state

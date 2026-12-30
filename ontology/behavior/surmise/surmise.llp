@@ -1,0 +1,35 @@
+% ontology/behavior/surmise: a cause that is only surmised is asked about before anything is done on it.
+% A person wants a quality right, and nothing that is known to go on explains why it is not. Her world surmises an
+% occurrence that would (worked out from other readings: nobody saw it, no sensor reads it). She does not act on that
+% and does not say she knows no cause: she asks whether it is so, the cheap question a person answers at a glance
+% ("Is it misted up?"). Yes: it is a person's word from then on, her world tells it as going on, and the wish looks
+% again and finds it. No: her world lets the surmise go (a newer word on the same thing), and the wish looks again
+% without it. Whether the question can be put now is not this unit's (policy/moment).
+% Generic: a home surmises a window left open from the heating's work. Volume III, V03-C02-S04.
+% Kept between beats (the director's keeps.yaml): wondering.
+% needs: qualities, influence, pursuit
+catalog onto_surmise 1.
+types (class quality level sphere).
+
+namespace surmise produce (dyn).
+pred suspected(class, sphere) : surmise.     % a reading, her world's: such an occurrence is surmised there, and neither sensed nor said
+pred is_so(class, sphere) : surmise.         % an edge: a person says it is so
+pred is_not(class, sphere) : surmise.        % an edge: a person says it is not
+pred whether(class, sphere) : surmise.       % out: she asks whether it is so there
+pred wondering(quality, level) : surmise.    % kept: the wish waits for that answer
+
+stage act {
+  % the answer opens the wish's first look once more (not pursuit's relook, which is the look after a way failed and
+  % stops when the same look finds no new way)
+  %% It is a {C}, then: I look at the {Q} again.
+  said_so [dyn] : is_so(C, S) * wondering(Q, L) * pushing(C, Q, L) -o unexplained(Q, L) * why(Q, L) * looking(Q, L).
+  %% No {C}: I look at the {Q} again without it.
+  said_not [dyn] : is_not(C, S) * wondering(Q, L) * pushing(C, Q, L) -o unexplained(Q, L) * why(Q, L) * looking(Q, L).
+}
+% the why's walk is over and found nothing that is known; before the wish is blind (pursuit's way_blind)
+%% Is it a {C} here?
+qui surmise_here [dyn] : act * unexplained(Q, L) * causes_looked(Q, L) * $suspected(C, here) * pushing(C, Q, L)
+    -o act * whether(C, here) * wondering(Q, L) @first.
+%% Is it a {C} {S}?
+qui surmise_far [dyn] : act * unexplained(Q, L) * causes_looked(Q, L) * $suspected(C, S) * pushing(C, Q, L) * carries(Q, S, here)
+    -o act * whether(C, S) * wondering(Q, L) @first.

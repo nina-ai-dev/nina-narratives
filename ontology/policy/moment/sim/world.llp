@@ -1,0 +1,6 @@
+% ontology/policy/moment/sim/world: the unit on its own.
+catalog moment_world 1.
+layers (dyn).
+stages (act).
+include "../moment.llp".
+include "../facts.llp".

@@ -1,0 +1,6 @@
+% a car that cannot tell: she is not mute. A question is put, and talk goes.
+assert road(road_unknown)
+assert word_due(question)
+assert word_due(talk)
+run 10
+state

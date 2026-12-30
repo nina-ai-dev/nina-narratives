@@ -1,0 +1,5 @@
+catalog onto_moment_facts 1.
+type road_state {calm busy road_unknown}.
+type weight {grave guidance question talk}.
+taxing(busy). gentle(calm). gentle(road_unknown).
+urgent(grave). urgent(guidance). deferrable(question). deferrable(talk).

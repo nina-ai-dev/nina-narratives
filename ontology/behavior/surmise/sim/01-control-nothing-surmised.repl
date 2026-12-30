@@ -1,0 +1,5 @@
+% the control: a wish, and nothing known or surmised explains it: the wish is blind, as without this unit.
+assert level_is(humidity,here,high)
+assert wish(humidity)
+run 60
+state

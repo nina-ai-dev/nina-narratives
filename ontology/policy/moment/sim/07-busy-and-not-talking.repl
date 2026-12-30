@@ -1,0 +1,5 @@
+% the road becomes busy and she is not talking: nothing to break off.
+assert road(busy)
+assert went_busy
+run 10
+state

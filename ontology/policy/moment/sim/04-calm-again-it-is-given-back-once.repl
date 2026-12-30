@@ -1,0 +1,10 @@
+% held while busy (twice asked, once held); the road is calm again: given back once, and nothing is held.
+assert road(busy)
+assert word_due(question)
+assert word_due(question)
+run 10
+retract road(busy)
+retract word_waits(question) 2
+assert road(calm)
+run 10
+state

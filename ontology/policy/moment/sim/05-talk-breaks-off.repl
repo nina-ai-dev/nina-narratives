@@ -1,0 +1,6 @@
+% her talk is going on and the road becomes busy: it stops in mid-sentence and is held to be offered back.
+assert road(busy)
+assert talking
+assert went_busy
+run 10
+state

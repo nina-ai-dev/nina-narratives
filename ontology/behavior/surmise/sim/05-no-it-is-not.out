@@ -1,0 +1,10 @@
+budget(wish,humidity,fair,eight) 1
+idea(begin,dehumidifying) 1
+level_is(humidity,here,high) 1
+looked(humidity,high) 1
+patience(wish,humidity,fair,two) 1
+pursuing(wish,humidity,fair) 1
+step_wanted 1
+walked(humidity,high) 1
+wayless(humidity) 1
+why(humidity,high) 1

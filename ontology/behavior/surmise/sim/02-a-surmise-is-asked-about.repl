@@ -1,0 +1,6 @@
+% V03-C02-S04: a wish, nothing known explains it, and her world surmises a cause: she asks whether it is so.
+assert level_is(humidity,here,high)
+assert suspected(cooking,here)
+assert wish(humidity)
+run 60
+state

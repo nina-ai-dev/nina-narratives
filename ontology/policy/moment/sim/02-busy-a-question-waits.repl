@@ -1,0 +1,5 @@
+% V03-C02-S04: the road is busy: the question is not put, and is held.
+assert road(busy)
+assert word_due(question)
+run 10
+state

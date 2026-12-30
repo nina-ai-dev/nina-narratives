@@ -1,0 +1,5 @@
+% the control: the road is calm: the question is put now.
+assert road(calm)
+assert word_due(question)
+run 10
+state

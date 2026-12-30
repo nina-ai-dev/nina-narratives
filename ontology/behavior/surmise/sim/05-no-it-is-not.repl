@@ -1,0 +1,13 @@
+% they say no: her world lets the surmise go, and the wish looks again without it.
+assert level_is(humidity,here,high)
+assert suspected(cooking,here)
+assert wish(humidity)
+run 60
+retract suspected(cooking,here)
+retract whether(cooking,here)
+% (what her host wipes between beats)
+retract why(humidity,high)
+retract walked(humidity,high)
+assert is_not(cooking,here)
+run 60
+state

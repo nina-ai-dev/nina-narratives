@@ -1,0 +1,6 @@
+% another quality and class, and another place: noise here, and a washing surmised beside, from where it travels in.
+assert level_is(noise,here,high)
+assert suspected(washing,beside)
+assert wish(noise)
+run 60
+state

@@ -1,0 +1,7 @@
+% the control: the same cause is known to go on (sensed or said): no question, the wish finds it.
+assert level_is(humidity,here,high)
+assert at(cooking,here)
+assert going_on(cooking,here)
+assert wish(humidity)
+run 60
+state
