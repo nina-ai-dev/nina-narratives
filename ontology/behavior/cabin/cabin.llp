@@ -1,0 +1,22 @@
+% ontology/behavior/cabin: what a car's cabin adds to her comfort rules: two qualities, what happens to glass, and one
+% rule. Everything else about comfort in a car is her common rules' own (qualities, influence, remedy, pursuit).
+% The rule: what ENDS the very cause is pooled for it (activity's ends_by: mist is ended by demisting, spray by the
+% wipers). Such a function is on no walk of remedy's, so it is offered for the cause it ends and for no other: what
+% clears mist inside is no way against spray outside.
+% Only a composition in which she is in a car includes this unit (workspaces/car): the two qualities and the classes are
+% stated here and not in the base types, so no other image of hers moves.
+% A wish waits on such a deed as on any way of its own (way_for, tied).
+% needs: classes qualities activity influence remedy pursuit
+catalog onto_cabin 1.
+types (class quality level sphere deed).
+remedy_opportunity(oppose, named, Q, L, C, S) :- remedy_cause(named, Q, L, C, S), ends_by(C, D, K), applying(D, K).
+way_for(D, K, Q, L) :- pushing(C, Q, L), ends_by(C, D, K), applying(D, K).
+tied(D, K, Q, L) :- pushing(C, Q, L), ends_by(C, D, K), applying(D, K).
+
+stage remedies {
+  %% To {D} a {K} is what ends a {C}.
+  % takes the cause's oppose work, as by_shutting takes the shut-out's: once a cause, and what only works against the
+  % level is not looked for as well
+  by_ending [dyn] : remedy_work(oppose, named, Q, L, C, S) * $remedy_active(named, Q, L, C, S) * pushing(C, Q, L)
+    * ends_by(C, D, K) * applying(D, K) -o remedy_option(D, K).
+}

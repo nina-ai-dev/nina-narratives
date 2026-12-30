@@ -1,0 +1,11 @@
+# The First Five Minutes: the car agrees to the blast of air well before any air goes to the glass.
+scene: V03-C02-S02
+director: ../../domains/director
+beats:
+  - {says: "Could I have a good blast at the windscreen?", tells: ["called(begin,demisting)"], expect: ["doing(begin,demisting)"]}
+  - says: (the car took it; nothing changes at the glass)
+    tells: ["not_seen(begin,demisting)"]
+    expect: ["no_change(begin,demisting)", "retry_open(begin,demisting)"]
+    never: [doing, unreachable, credit]
+  - {says: "Try it again. I won't touch anything.", tells: ["once_more(begin,demisting)"], expect: ["doing(begin,demisting)"], never: [no_change]}
+  - {says: (air goes to the glass), tells: ["done(begin,demisting)"], never: [no_change, retried, retry_open, doing, unreachable]}

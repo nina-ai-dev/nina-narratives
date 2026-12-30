@@ -1,0 +1,6 @@
+% the control: a quality of the base with the cabin beside it: as pursuit has it at home (idea of dehumidifying).
+assert level_is(humidity,here,high)
+assert at(cooking,here)
+assert wish(humidity)
+run 80
+state

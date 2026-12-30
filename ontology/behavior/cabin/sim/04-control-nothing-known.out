@@ -1,0 +1,10 @@
+blind(view,low) 1
+budget(wish,view,fair,eight) 1
+level_is(view,here,low) 1
+looked(view,low) 1
+patience(wish,view,fair,two) 1
+pursuing(wish,view,fair) 1
+step_wanted 1
+walked(view,low) 1
+wayless(view) 1
+why(view,low) 1

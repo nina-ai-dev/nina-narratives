@@ -17,7 +17,7 @@ pred not_seen(deed, class) : outcome.     % an edge, the port's verdict: asked, 
 pred overtaken(deed, class) : outcome.    % an edge, the port's verdict: another hand set the thing against the deed
 pred once_more(deed, class) : outcome.    % an edge: a person says to try it again
 pred retry_lapsed(deed, class) : outcome. % an edge, her host's: the moment for another try is over
-pred unanswered(deed, class) : outcome.   % out: she says she asked and sees no change yet
+pred no_change(deed, class) : outcome.   % out: she says she asked and sees no change yet
 pred crossed(deed, class) : outcome.      % out: she says a hand went against it, and leaves the thing as it is
 pred retry_open(deed, class) : outcome.   % kept: it may be tried once more, on their word
 pred retried(deed, class) : outcome.      % kept: it is out a second time
@@ -36,7 +36,7 @@ stage act {
 }
 % the first time: the edge no stage rule took (a rule of the stage goes before a link, so a second try is never read as a first)
 %% I asked to {D} the {K}; I see no change yet.
-qui unseen_first [dyn] : act * not_seen(D, K) * doing(D, K) * applying(D, K) -o act * unanswered(D, K) * retry_open(D, K).
+qui unseen_first [dyn] : act * not_seen(D, K) * doing(D, K) * applying(D, K) -o act * no_change(D, K) * retry_open(D, K).
 %% A hand went against it: I leave the {K} as it is.
 qui hand_against [dyn] : act * overtaken(D, K) * doing(D, K) * applying(D, K) -o act * crossed(D, K) * retry_open(D, K).
 % An edge with nothing of hers out concludes nothing, and no link takes it away: two links on one edge have no order

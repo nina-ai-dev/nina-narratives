@@ -1,6 +1,0 @@
-% the control: humid, cooking here: dehumidifying is an idea, as without this unit.
-assert why(humidity,high)
-assert looking(humidity,high)
-assert at(cooking,here)
-run 60
-state

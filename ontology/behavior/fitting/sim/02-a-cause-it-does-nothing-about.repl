@@ -1,6 +1,0 @@
-% humid, a washing here, and dehumidifying is stated to miss a washing: it is not an idea.
-assert why(humidity,high)
-assert looking(humidity,high)
-assert at(washing,here)
-run 60
-state

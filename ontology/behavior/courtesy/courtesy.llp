@@ -17,5 +17,5 @@ pred contested(deed, class) : courtesy.   % out: the question goes to them, and 
 
 stage act {
   %% To {D} the {K} goes against what somebody here said: I ask them first.
-  contest [dyn] : propose(D, K) * $objected(D, K) * applying(D, K) -o suggest(D, K) * contested(D, K).
+  contest_word [dyn] : propose(D, K) * $objected(D, K) * applying(D, K) -o suggest(D, K) * contested(D, K).
 }

@@ -1,0 +1,16 @@
+# Parked outside the apartment: he can't see out, and mist is only a guess. She asks; he says it is mist; then she acts.
+scene: V03-C02-S02
+director: ../../domains/director
+beats:
+  - says: "I can't see a thing."
+    stands: ["car(parked)", "road(calm)", "level_is(view,here,low)", "suspected(misting,here)"]
+    tells: ["wish(view)"]
+    expect: ["whether(misting,here)", "wondering(view,low)"]
+    never: [doing, asks, given_up]
+  - {says: (the question can be put), tells: ["word_due(question)"], expect: ["word_goes(question)"], never: [doing]}
+  - says: "Yes, it's all misted up."
+    ends: ["suspected(misting,here)"]
+    stands: ["at(misting,here)", "going_on(misting,here)"]
+    tells: ["is_so(misting,here)"]
+    expect: ["doing(begin,demisting)", "waits_on(view,begin,demisting)"]
+    never: [wondering, whether]

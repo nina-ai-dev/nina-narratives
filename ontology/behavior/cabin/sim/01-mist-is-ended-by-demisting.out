@@ -1,0 +1,13 @@
+at(misting,here) 1
+because(misting,view,low) 1
+budget(wish,view,fair,eight) 1
+cause(view,low,misting,here) 1
+doing(begin,demisting) 1
+level_is(view,here,low) 1
+patience(wish,view,fair,two) 1
+pursuing(wish,view,fair) 1
+waits_on(view,begin,demisting) 1
+walked(view,low) 1
+want(draw,view,low,misting,here) 1
+want(ease,view,low,misting,here) 1
+why(view,low) 1

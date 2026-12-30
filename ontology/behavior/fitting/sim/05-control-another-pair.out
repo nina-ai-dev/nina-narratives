@@ -1,8 +1,0 @@
-at(sunshine,here) 1
-because(sunshine,temperature,high) 1
-cause(temperature,high,sunshine,here) 1
-idea(begin,cooling) 1
-walked(temperature,high) 1
-want(draw,temperature,high,sunshine,here) 1
-want(ease,temperature,high,sunshine,here) 1
-why(temperature,high) 1

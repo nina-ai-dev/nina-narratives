@@ -1,0 +1,7 @@
+% mist inside and spray outside: a way for one of them goes out (one way a wish at a time).
+assert level_is(view,here,low)
+assert at(misting,here)
+assert at(spray,outside)
+assert wish(view)
+run 90
+state

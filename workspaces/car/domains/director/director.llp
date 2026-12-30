@@ -17,6 +17,16 @@ include "ontology/policy/authority/facts.llp".
 % how a question is put, by the car's state
 include "ontology/policy/driving/driving.llp".
 include "ontology/policy/driving/facts.llp".
+% what a cabin adds to her ways (Volume III; CAR-ONTOLOGY-DESIGN.md on s-c1be9513): what became of a deed, whose an
+% easing is, a cause only surmised, what a cabin has and a home has not, another rider's word, and when she speaks
+include "ontology/behavior/outcome/outcome.llp".
+include "ontology/behavior/credit/credit.llp".
+include "ontology/behavior/surmise/surmise.llp".
+include "ontology/behavior/cabin/cabin.llp".
+include "ontology/behavior/cabin/facts.llp".
+include "ontology/behavior/courtesy/courtesy.llp".
+include "ontology/policy/moment/moment.llp".
+include "ontology/policy/moment/facts.llp".
 type kind {ask_timers ask_music ask_habits ask_temperament ask_escalate reminder_offer uttered topic_offer}.
 planner(attention).
 specialist(timers).

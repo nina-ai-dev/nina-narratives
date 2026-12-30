@@ -1,0 +1,6 @@
+# The control: he can't see out and nothing explains it, not even a guess. She makes nothing up and does nothing.
+scene: V03-C02-S04
+director: ../../domains/director
+never: [doing, asks, whether]
+beats:
+  - {says: "I can't see.", stands: ["car(driving)", "road(calm)", "level_is(view,here,low)"], tells: ["wish(view)"]}

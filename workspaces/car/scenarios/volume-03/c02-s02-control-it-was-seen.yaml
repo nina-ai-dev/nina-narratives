@@ -1,0 +1,7 @@
+# The control: the same request, and the change is seen. No doubt is spoken.
+scene: V03-C02-S02
+director: ../../domains/director
+never: [no_change, crossed, retry_open]
+beats:
+  - {says: "Could I have a good blast at the windscreen?", tells: ["called(begin,demisting)"], expect: ["doing(begin,demisting)"]}
+  - {says: (air goes to the glass), tells: ["done(begin,demisting)"], never: [doing]}

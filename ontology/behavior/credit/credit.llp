@@ -8,7 +8,7 @@
 % Why this is more than manners: credit is what her habits learn from. An open credit teaches nothing.
 % Which changes fall into "the same span" is her world's: it tells eased_after with the ceased and arose of that span.
 % Generic (a window opened at home while she turned the ventilation up); Volume III, V03-C01-S03.
-% Kept between beats (the director's keeps.yaml): credit_open, rivalled, rival, test_on.
+% Kept between beats (the director's keeps.yaml): credit_open, other_change, rival, test_on.
 % No rule holds her deed and the other change together: each is grounded over its own table (the ways; what pushes).
 % needs: qualities, activity, influence, pursuit
 catalog onto_credit 1.
@@ -20,7 +20,7 @@ could_rival(C, Q, L) :- pushing(C, Q, M), opp(L, M).    % by beginning: it drive
 namespace credit produce (dyn).
 pred eased_after(deed, class, quality, level) : credit.  % an edge, her world's: the quality was at that level here, and eased in the span after her deed
 pred ceased(class, sphere) : credit.                     % an edge, her world's, told with it: such an occurrence ended there in that span, not by her
-pred begun(class, sphere) : credit.                      % an edge, her world's, told with it: such an occurrence began there in that span, not by her
+pred began_too(class, sphere) : credit.                      % an edge, her world's, told with it: such an occurrence began there in that span, not by her
 pred test_yes(deed, class) : credit.                     % an edge: a person says yes to the test of that deed
 pred came_back(quality, level) : credit.                 % an edge, her world's: with her deed taken back, it is at that level again
 pred held_off(quality, level) : credit.                  % an edge, her world's: the test's time is over, and it did not return
@@ -28,7 +28,7 @@ pred credit_lapsed(deed, class) : credit.                % an edge, her host's: 
 pred credit(deed, class, quality, level) : credit.       % out: her deed is taken to have helped (her habits may learn it)
 pred credit_theirs(class, sphere, quality, level) : credit. % out: the other change helped, and her deed did not
 pred credit_open(deed, class, quality, level) : credit.  % kept: it is not known which helped; she says so
-pred rivalled(quality, level) : credit.                  % kept, with it: another change explains that easing as well
+pred other_change(quality, level) : credit.                  % kept, with it: another change explains that easing as well
 pred rival(class, sphere, quality, level) : credit.      % kept, with it: that change
 pred test_on(deed, class) : credit.                      % kept: the test runs
 pred try_undo(deed, class) : credit.                     % out: she offers to take her deed back, to see
@@ -43,25 +43,25 @@ stage act {
   %% (it eased after I did {D} the {K}: whose is that?)
   easing_in [dyn] : eased_after(D, K, Q, L) * way_for(D, K, Q, L) -o whose(D, K, Q, L) * eased(Q, L).
   %% A {C} ended here just then, which drove it there.
-  rival_ended_here [dyn] : ceased(C, here) * $eased(Q, L) * pushing(C, Q, L) -o rival(C, here, Q, L) * rivalled(Q, L).
+  rival_ended_here [dyn] : ceased(C, here) * $eased(Q, L) * pushing(C, Q, L) -o rival(C, here, Q, L) * other_change(Q, L).
   %% A {C} ended {S} just then, and it travels in from there.
-  rival_ended_far [dyn] : ceased(C, S) * $eased(Q, L) * pushing(C, Q, L) * carries(Q, S, here) -o rival(C, S, Q, L) * rivalled(Q, L).
+  rival_ended_far [dyn] : ceased(C, S) * $eased(Q, L) * pushing(C, Q, L) * carries(Q, S, here) -o rival(C, S, Q, L) * other_change(Q, L).
   %% A {C} began here just then, which drives it the other way.
-  rival_begun_here [dyn] : begun(C, here) * $eased(Q, L) * pushing(C, Q, M) * opp(L, M) -o rival(C, here, Q, L) * rivalled(Q, L).
+  rival_begun_here [dyn] : began_too(C, here) * $eased(Q, L) * pushing(C, Q, M) * opp(L, M) -o rival(C, here, Q, L) * other_change(Q, L).
   %% (one mark, though more than one change explains it)
-  rivalled_once [dyn] : rivalled(Q, L) * rivalled(Q, L) * opp(L, M) -o rivalled(Q, L).
+  other_change_once [dyn] : other_change(Q, L) * other_change(Q, L) * opp(L, M) -o other_change(Q, L).
   %% It eased after I did {D} the {K}, and something else changed just then: I cannot tell which helped.
-  credit_in_doubt [dyn] : whose(D, K, Q, L) * $rivalled(Q, L) * way_for(D, K, Q, L) -o credit_open(D, K, Q, L) * offer_due(D, K).
+  credit_in_doubt [dyn] : whose(D, K, Q, L) * $other_change(Q, L) * way_for(D, K, Q, L) -o credit_open(D, K, Q, L) * offer_due(D, K).
   %% Shall we find out which? I could {U} the {K} again.
   offer_test [dyn] : offer_due(D, K) * undoing(D, U) * milding(D, K) * applying(U, K) -o try_undo(U, K).
-  %% To see which it was, I {U} the {K} again.
+  %% To see which it was, I will {U} the {K} again.
   test_begins [dyn] : test_yes(D, K) * $credit_open(D, K, Q, L) * undoing(D, U) * applying(U, K) * way_for(D, K, Q, L) -o doing(U, K) * test_on(D, K).
-  %% It is {L} again: it was my {D} of the {K} that helped, and I do it again.
-  test_back [dyn] : came_back(Q, L) * test_on(D, K) * credit_open(D, K, Q, L) * rivalled(Q, L) * way_for(D, K, Q, L) -o credit(D, K, Q, L) * doing(D, K) * hers(Q, L).
+  %% It is {L} again, so it was my {D} of the {K} that helped: I will {D} it again.
+  test_back [dyn] : came_back(Q, L) * test_on(D, K) * credit_open(D, K, Q, L) * other_change(Q, L) * way_for(D, K, Q, L) -o credit(D, K, Q, L) * doing(D, K) * hers(Q, L).
   %% It stays as it is without my {D} of the {K}: the other change was what helped.
-  test_held [dyn] : held_off(Q, L) * test_on(D, K) * credit_open(D, K, Q, L) * rivalled(Q, L) * way_for(D, K, Q, L) -o theirs(Q, L).
+  test_held [dyn] : held_off(Q, L) * test_on(D, K) * credit_open(D, K, Q, L) * other_change(Q, L) * way_for(D, K, Q, L) -o theirs(Q, L).
   %% (nobody asked which it was: it is let go, and nothing is learnt)
-  credit_let_go [dyn] : credit_lapsed(D, K) * credit_open(D, K, Q, L) * rivalled(Q, L) * way_for(D, K, Q, L) -o let_go(Q, L).
+  credit_let_go [dyn] : credit_lapsed(D, K) * credit_open(D, K, Q, L) * other_change(Q, L) * way_for(D, K, Q, L) -o let_go(Q, L).
   %% The {C} {S} was what helped.
   rival_helped [dyn] : rival(C, S, Q, L) * $theirs(Q, L) * could_rival(C, Q, L) -o credit_theirs(C, S, Q, L).
   %% (the {C} {S} was not it)

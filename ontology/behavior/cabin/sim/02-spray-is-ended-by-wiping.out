@@ -1,0 +1,13 @@
+at(spray,outside) 1
+because(spray,view,low) 1
+budget(wish,view,fair,eight) 1
+cause(view,low,spray,outside) 1
+doing(begin,wiping) 1
+level_is(view,here,low) 1
+patience(wish,view,fair,two) 1
+pursuing(wish,view,fair) 1
+waits_on(view,begin,wiping) 1
+walked(view,low) 1
+want(ease,view,low,spray,outside) 1
+want(shut_out,view,low,spray,outside) 1
+why(view,low) 1

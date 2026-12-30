@@ -1,0 +1,6 @@
+% the same words, and it is spray outside: the wipers, and not demisting.
+assert level_is(view,here,low)
+assert at(spray,outside)
+assert wish(view)
+run 80
+state

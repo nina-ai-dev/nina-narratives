@@ -1,0 +1,13 @@
+# The Train in the Dining Room: the draught is gone. The fan was lowered, and the rear window came up as it slowed.
+scene: V03-C01-S03
+director: ../../domains/director
+beats:
+  - says: (asked, Vera says it is much better)
+    tells: ["eased_after(lower,blowing,airflow,high)", "ceased(airing,beside)"]
+    expect: ["credit_open(lower,blowing,airflow,high)", "rival(airing,beside,airflow,high)", "try_undo(raise,blowing)"]
+    never: [credit, credit_theirs, doing]
+  - {says: (Vera agrees to the old speed being tried), tells: ["test_yes(lower,blowing)"], expect: ["doing(raise,blowing)", "test_on(lower,blowing)"]}
+  - says: (the old speed, and no draught)
+    tells: ["done(raise,blowing)", "held_off(airflow,high)"]
+    expect: ["credit_theirs(airing,beside,airflow,high)"]
+    never: [credit, credit_open, rival, test_on, doing]

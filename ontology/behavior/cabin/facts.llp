@@ -1,0 +1,33 @@
+% ../cabin, the knowledge. Sources: E-Cabin (air speed is a factor of comfort beside temperature and humidity), the
+% vehicle's signal set (VSS: windscreen heating, wiping, recirculation, fan), Volume III.
+catalog onto_cabin_facts 1.
+% view: how well one sees out through the glass. airflow: high is a draught, low is still air.
+type cabin_quality < quality {view airflow}.
+type cabin_class < class {misting icing spray driving blowing}.
+sub_class(misting, phenomenon). sub_class(icing, phenomenon). sub_class(spray, phenomenon).
+sub_class(driving, activity).      % somebody drives: it goes on at the driver's seat
+sub_class(blowing, function).      % the cabin's fan
+loose(misting). loose(icing). loose(spray). loose(driving). loose(blowing).
+applies(lower, blowing). applies(raise, blowing). mild(lower, blowing). mild(raise, blowing).
+
+% seeing out
+amiss(view, low).
+pushes(misting, view, low). pushes(icing, view, low). pushes(spray, view, low).
+% neither demisting nor wiping "pushes the view up": each ends one cause of it. Stated so, she never tries one of the
+% two on a guess when nothing known explains it (trial 04).
+carries(view, outside, here).
+ends_by(misting, begin, demisting). ends_by(icing, begin, demisting). ends_by(spray, begin, wiping).
+pusher_first(view, low, misting). pusher_next(view, low, misting, icing). pusher_next(view, low, icing, spray). pusher_last(view, low, spray).
+pusher_none(view, high).
+
+% moving air
+pushes(blowing, airflow, high). pushes(airing, airflow, high).
+eases(lower, blowing, airflow).
+carries(airflow, beside, here). airborne(airflow).
+pusher_first(airflow, high, blowing). pusher_next(airflow, high, blowing, airing). pusher_last(airflow, high, airing).
+pusher_none(airflow, low).
+
+% what cannot bear what
+minds(driving, view, low). grave(driving, view, low).
+minds(driving, light, high).       % glare
+minds(rest, airflow, high).

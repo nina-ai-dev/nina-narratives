@@ -1,0 +1,6 @@
+# The control: nothing else changed. The fan helped, and there is nothing to find out.
+scene: V03-C01-S03
+director: ../../domains/director
+never: [credit_open, try_undo, rival]
+beats:
+  - {tells: ["eased_after(lower,blowing,airflow,high)"], expect: ["credit(lower,blowing,airflow,high)"]}

@@ -1,4 +1,4 @@
 credit_open(lower,play,noise,high) 1
+other_change(noise,high) 1
 rival(washing,beside,noise,high) 1
-rivalled(noise,high) 1
 try_undo(raise,play) 1

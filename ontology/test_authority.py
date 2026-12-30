@@ -12,7 +12,8 @@ security's five rules that let a yes through. Checked here, on what the compiler
      security's own: where she cannot tell people apart nothing is different (subject nina-roles-cabin, decision 2);
   5. her composition in a car (workspaces/car) is her personality's but for this: its director's text differs from
      her personality's director in the lines that take the unit and in nothing else, its image's other members are
-     byte-equal to her personality's, and its director's rules are her personality's less the five, plus the unit's.
+     byte-equal to her personality's, and its director's rules are her personality's less the five, plus the unit's
+     and the cabin units' (CABIN).
 """
 import difflib
 import json
@@ -174,6 +175,14 @@ LEFT_OUT = ['answered', 'answered_always', 'answered_rules', 'answered_rules_alw
 THE_UNITS = {'by_their_request', 'vouched', 'vouched_rules', 'vouched_always', 'vouched_once', 'vouched_rules_always',
              'not_their_yes', 'not_their_always'}
 DRIVING = {'put_shown', 'put_spoken'}   # ontology/policy/driving: how a question is put, by the car's state
+# what a cabin adds to her ways (Volume III): units only a car's director takes, in the order it includes them
+CABIN = ['behavior/outcome/outcome', 'behavior/credit/credit', 'behavior/surmise/surmise', 'behavior/cabin/cabin', 'behavior/cabin/facts',
+         'behavior/courtesy/courtesy', 'policy/moment/moment', 'policy/moment/facts']
+
+
+def cabin_rules():
+    """→ the names of the cabin units' rules, read off their own files."""
+    return {n for u in CABIN for n in re.findall(r'^\s*(?:qui )?(\w+) \[dyn\] :', (HERE / (u + '.llp')).read_text(), re.M)}
 
 
 def test_the_cars_director_is_her_personalitys_but_for_the_unit():
@@ -181,12 +190,13 @@ def test_the_cars_director_is_her_personalitys_but_for_the_unit():
                       if not l.startswith('%') and not l.startswith('provenance ')]
     diff = [l for l in difflib.unified_diff(code(PERSONALITY), code(CAR), lineterm='', n=0)
             if l[:1] in '+-' and l[:3] not in ('+++', '---')]
-    assert len(diff) == 6, diff
+    assert len(diff) == 6 + len(CABIN), diff
     assert diff[0] == '-include "ontology/ontology.llp".'
     m = re.fullmatch(r'\+include "ontology/ontology.llp" hiding \(([\w ]+)\)\.', diff[1])
     assert m and sorted(m.group(1).split()) == LEFT_OUT, diff[1]
     assert diff[2:] == ['+include "ontology/policy/authority/authority.llp".', '+include "ontology/policy/authority/facts.llp".',
-                        '+include "ontology/policy/driving/driving.llp".', '+include "ontology/policy/driving/facts.llp".']
+                        '+include "ontology/policy/driving/driving.llp".', '+include "ontology/policy/driving/facts.llp".',
+                        *(f'+include "ontology/{u}.llp".' for u in CABIN)]
     assert set(LEFT_OUT) == hidden(UNIT / 'authority.llp')
     for f in ('composition.yaml', 'director/domain.yaml'):
         rows = lambda p: [l for l in (p / f).read_text().splitlines() if not l.startswith('#') and not l.startswith('name:')]
@@ -220,12 +230,16 @@ def test_the_cars_image_is_her_personalitys_but_for_who_may_say_yes():
         names = lambda image: {r['name'] if isinstance(r, dict) else r
                                for r in json.loads((image / 'members' / 'director' / 'sidecar.json').read_text())['rules']}
         assert names(hers) - names(car) == set(LEFT_OUT)
-        assert names(car) - names(hers) == THE_UNITS | DRIVING
+        assert names(car) - names(hers) == THE_UNITS | DRIVING | cabin_rules()
         lock = (car / 'image.lock').read_text()
         assert re.search(r'"hiding": \[%s\]' % ', '.join('"%s"' % n for n in LEFT_OUT), lock), 'the lock names the rules left out'
         side = lambda image: json.loads((image / 'members' / 'director' / 'sidecar.json').read_text())
-        for k in ('init', 'stages', 'steps', 'queries', 'extensions', 'pruned'):
+        for k in ('init', 'stages', 'steps', 'queries', 'extensions'):
             assert side(car).get(k) == side(hers).get(k), k
+        # the classes only a port brings are dropped alike, but for the two her cabin's rules can bring about themselves
+        # (behavior/cabin: what ends mist, what ends spray)
+        assert set(side(hers)['pruned']) - set(side(car)['pruned']) == {'demisting', 'wiping'}
+        assert set(side(car)['pruned']) <= set(side(hers)['pruned'])
     finally:
         shutil.rmtree(CAR / 'build', ignore_errors=True)
         shutil.rmtree(PERSONALITY / 'build', ignore_errors=True)

@@ -1,0 +1,6 @@
+% one cannot see out, and it is mist: demisting is the way, and the wish waits on it.
+assert level_is(view,here,low)
+assert at(misting,here)
+assert wish(view)
+run 80
+state

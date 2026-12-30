@@ -1,0 +1,5 @@
+% the control: one cannot see out and nothing known explains it: no way is made up.
+assert level_is(view,here,low)
+assert wish(view)
+run 80
+state

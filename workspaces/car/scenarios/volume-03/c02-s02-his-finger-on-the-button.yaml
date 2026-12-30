@@ -1,0 +1,8 @@
+# The same scene from the other side: the fan came on, and his press meant to start it put it off.
+scene: V03-C02-S02
+director: ../../domains/director
+never: [no_change, unreachable]
+beats:
+  - {says: "Could I have a good blast at the windscreen?", tells: ["called(begin,demisting)"], expect: ["doing(begin,demisting)"]}
+  - {says: (the button put it off), tells: ["overtaken(begin,demisting)"], expect: ["crossed(begin,demisting)"], never: [doing]}
+  - {says: (a moment later), never: [doing, crossed]}

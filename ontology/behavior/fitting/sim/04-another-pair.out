@@ -1,7 +1,0 @@
-at(cooking,here) 1
-because(cooking,temperature,high) 1
-cause(temperature,high,cooking,here) 1
-walked(temperature,high) 1
-want(draw,temperature,high,cooking,here) 1
-want(ease,temperature,high,cooking,here) 1
-why(temperature,high) 1

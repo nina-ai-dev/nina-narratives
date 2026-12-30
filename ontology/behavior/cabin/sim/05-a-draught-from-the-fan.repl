@@ -1,0 +1,7 @@
+% a draught, and the fan blows: the fan is lowered or ended.
+assert level_is(airflow,here,high)
+assert at(blowing,here)
+assert going_on(blowing,here)
+assert wish(airflow)
+run 80
+state

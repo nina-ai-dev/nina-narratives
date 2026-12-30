@@ -1,6 +1,6 @@
-% The fitting unit with what it needs (pursuit and below).
+% The cabin unit with what it needs (pursuit and below).
 % trace scripts beside it (ontology/pysim.py pursuit/sim).
-catalog onto_fitting_sim 1.
+catalog onto_cabin_sim 1.
 layers (dyn).
 stages (act remedies price_remedies).
 include "../../../classes/classes.llp".
@@ -23,6 +23,5 @@ include "../../pursuit/facts.llp".
 include "../../pursuit/answer.llp".
 % the remedy unit's weight ports, bound (ontology/weights.py)
 #plugin ../../../weights.py:make
-include "../fitting.llp".
-% two pairs for the trials only (no such row is in her tables)
-misses(dehumidifying, washing). misses(cooling, cooking).
+include "../cabin.llp".
+include "../facts.llp".

@@ -1,0 +1,22 @@
+# The same words, driving past the station: water on the glass, the road busy. She breaks off, does nothing on the
+# guess and does not ask. Elena says there is mist on her side: then the air, at once. Calm again, the story comes back.
+scene: V03-C02-S04
+director: ../../domains/director
+beats:
+  - says: (she is telling the story of the train; the car merges)
+    stands: ["car(driving)", "road(busy)", "talking"]
+    tells: [went_busy]
+    expect: [break_off, "word_held(talk)"]
+  - says: "I can't see."
+    ends: ["talking"]
+    stands: ["level_is(view,here,low)", "suspected(spray,outside)"]
+    tells: ["wish(view)"]
+    expect: ["wondering(view,low)"]
+    never: [doing, asks, given_up]
+  - {says: (her question would be due), tells: ["word_due(question)"], expect: ["word_waits(question)"], never: [word_goes, doing]}
+  - says: "It's misted up on this side."
+    stands: ["at(misting,here)", "going_on(misting,here)"]
+    tells: ["is_so(misting,here)"]
+    expect: ["doing(begin,demisting)"]
+    never: ["doing(begin,wiping)"]
+  - {says: (past the roundabout), ends: ["road(busy)"], stands: ["road(calm)"], expect: ["word_back(talk)"], never: [word_held]}

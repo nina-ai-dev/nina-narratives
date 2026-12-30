@@ -1,0 +1,7 @@
+# What the row says might have been: the draught returns with the old speed, so the fan it was, and down it goes again.
+scene: V03-C01-S03
+director: ../../domains/director
+beats:
+  - {tells: ["eased_after(lower,blowing,airflow,high)", "ceased(airing,beside)"], expect: [credit_open]}
+  - {tells: ["test_yes(lower,blowing)"], expect: ["doing(raise,blowing)"]}
+  - {tells: ["done(raise,blowing)", "came_back(airflow,high)"], expect: ["credit(lower,blowing,airflow,high)", "doing(lower,blowing)"], never: [credit_theirs, credit_open, rival]}
