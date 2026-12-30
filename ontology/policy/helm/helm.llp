@@ -9,6 +9,8 @@
 % over is the driver's, and she does not say otherwise.
 % While it lasts nothing else of hers is said either: the road counts as busy, and talk that breaks off is left for a
 % person to take up.
+% Falling asleep takes back what asks something of a driver (a pass, a lane, a turn, more pace), and leaves what makes
+% the drive easier (to pull over, less pace, to stay behind). While she calls them she says nothing of any wish.
 % She passes on what a person says, each time they say it: after a "never" the driver may ask again and is answered
 % again; she does not ask again by herself.
 % Her host's part, for the rules name no individual request: one utterance is one question, with the one place it came
@@ -16,18 +18,24 @@
 % late for one that was withdrawn is dropped.
 % Only a composition in which she is in a car includes this unit. Volume III, V03-C05-S03, V03-C11-S02, V03-C11-S03.
 % Kept between beats (the director's keeps.yaml): wish_out.
-% needs: policy/driving, policy/moment
+% needs: policy/driving, policy/moment, policy/wakefulness
 catalog onto_helm 1.
-types (manoeuvre helm_state road_word word_state road_state weight).
+types (manoeuvre helm_state road_word word_state road_state weight tell).
 bwd helps_driving(helm_state).                % the car helps: a wish can be passed on
 bwd by_themselves(helm_state).                % it does not, or it is not known that it does
 bwd passing_over(helm_state).             % the wheel is being handed over
 bwd no_wish_stands(helm_state).             % no wish can stand
+bwd demanding(manoeuvre).                % it asks something of whoever is at the wheel
+bwd told_by(road_word, tell).             % what she says of an answer
 bwd excludes(manoeuvre, manoeuvre).       % they cannot both be meant (stated once for a pair)
 bwd turns_round(manoeuvre, manoeuvre).    % the later of the two is meant
 bwd may_speak(helm_state).                % the wheel is in one pair of hands: a wish is answered in words
-bwd untold_yes(word_state).               % she has not said that it was taken
-bwd untold_why(word_state).               % she has not said why it waits
+bwd says_yes(word_state, word_state).     % she has not said that it was taken: she does, and it is so from then on
+bwd said_yes(word_state).                 % she has
+bwd says_why(word_state, word_state).     % the same for why it waits
+bwd said_why(word_state).
+bwd waiting(tell).                        % that a wish is out already: of use only while nothing newer is known of it
+bwd answering(tell).                      % what tells an answer
 bwd road_yes(road_word).
 bwd road_later(road_word).
 bwd road_no(road_word).
@@ -36,6 +44,9 @@ no_wish_stands(H) :- by_themselves(H).
 no_wish_stands(H) :- passing_over(H).
 may_speak(H) :- helps_driving(H).
 may_speak(H) :- by_themselves(H).
+said_yes(U) :- says_yes(T, U).
+said_why(U) :- says_why(T, U).
+answering(X) :- told_by(V, X).
 turns_round(M, N) :- excludes(M, N).
 turns_round(M, N) :- excludes(N, M).
 flaw_helm(H) :- helps_driving(H), no_wish_stands(H).
@@ -49,30 +60,40 @@ pred road_says(manoeuvre, road_word) : helm.     % an edge: what drives answers
 pred road_seen(manoeuvre) : helm.                % an edge, her world's: it is seen done
 pred pass_on(manoeuvre) : helm.                  % out: to what drives
 pred wish_back(manoeuvre) : helm.                 % out: to what drives: it is not wished any more
-pred for_the_driver(manoeuvre) : helm.           % out: that is for whoever is at the wheel to say
-pred no_help_now(manoeuvre) : helm.              % out: the car is not helping: it is in the driver's hands
-pred passed_already(manoeuvre) : helm.           % out: it was passed on and is waited for
+pred helm_says(manoeuvre, tell) : helm.          % out: what she says of it: one thing a wish and a step
+pred wish_met(manoeuvre) : helm.                 % out: it is seen done (nothing is said of it)
 pred which_way(manoeuvre, manoeuvre) : helm.     % out: both were said in one breath, and they cannot both be meant: she asks
-pred say_taken(manoeuvre) : helm.                % out: what drives has taken it, once; not that it is done
-pred say_waits(manoeuvre) : helm.                % out: not now, and why, once
-pred say_refused(manoeuvre, road_word) : helm.   % out: it will not be done, and why
 pred wish_out(manoeuvre, word_state) : helm.     % kept: a wish that stands, and what she has said of it
 
 stage act {
-  %% To {M} is for whoever is at the wheel to say.
-  wish_of_rider [dyn] : driving_wish(M) * $asker_rides * $helm(H) * may_speak(H) -o for_the_driver(M).
-  %% I do not know who asked me to {M}: whoever is at the wheel may say it.
-  wish_unplaced [dyn] : driving_wish(M) * $asker_unplaced * $helm(H) * may_speak(H) -o for_the_driver(M).
   %% To {M}: that is in your hands now.
-  wish_alone [dyn] : driving_wish(M) * $asker_drives * $helm(H) * by_themselves(H) -o no_help_now(M).
-  %% To {M}: I have passed that on, and it is waited for.
-  wish_same [dyn] : driving_wish(M) * $asker_drives * $helm(H) * helps_driving(H) * $wish_out(M, T) -o passed_already(M).
+  wish_alone [dyn] : driving_wish(M) * $asker_drives * $helm(H) * by_themselves(H) -o helm_says(M, in_your_hands).
   %% To {M}, or to {N}?
   wish_both [dyn] : driving_wish(M) * driving_wish(N) * excludes(M, N) * $asker_drives * $helm(H) * helps_driving(H) -o which_way(M, N).
+  % one of the two may have been taken for a repeat of the wish that stands: they are one breath all the same
+  %% To {M}, or to {N}?
+  wish_both_same [dyn] : helm_says(M, X) * waiting(X) * driving_wish(N) * excludes(M, N) * $asker_drives -o which_way(M, N).
+  %% To {M}, or to {N}?
+  wish_both_turned [dyn] : helm_says(N, X) * waiting(X) * driving_wish(M) * excludes(M, N) * $asker_drives -o which_way(M, N).
+  %% To {M}: I have passed that on, and it is waited for.
+  wish_same [dyn] : driving_wish(M) * $asker_drives * $helm(H) * helps_driving(H) * $wish_out(M, T) * waiting(X) -o helm_says(M, X).
+  %% (to {M}: there is something newer to say of it)
+  same_answered [dyn] : helm_says(M, X) * waiting(X) * $helm_says(M, Y) * answering(Y) -o ().
+  %% (to {M}: everybody can see it)
+  same_met [dyn] : helm_says(M, X) * waiting(X) * $wish_met(M) -o ().
+  %% (to {M} is not wished any more)
+  same_void [dyn] : helm_says(M, X) * waiting(X) * $wish_back(M) -o ().
   %% I leave it: not to {M}.
   wish_left [dyn] : unwish(M) * $asker_drives * wish_out(M, T) -o wish_back(M).
   %% The car does not help now: my wish to {M} is withdrawn.
   wish_ends [dyn] : wish_out(M, T) * $helm(H) * no_wish_stands(H) -o wish_back(M).
+  % ── an answer to what is no longer wished, or is done already, is not told ──
+  %% (to {M} is not wished any more: its answer is of no use)
+  word_void [dyn] : $wish_back(M) * road_says(M, V) -o ().
+  %% (to {M} is not wished any more)
+  sight_void [dyn] : $wish_back(M) * road_seen(M) -o ().
+  %% (to {M} is done: nobody needs to hear that it will be)
+  sight_first [dyn] : $road_seen(M) * road_says(M, V) -o ().
   % ── while the wheel is handed over ──
   %% (I am silent)
   over_wish [dyn] : driving_wish(M) * $helm(H) * passing_over(H) -o ().
@@ -82,22 +103,42 @@ stage act {
   over_breaks [dyn] : $helm(H) * passing_over(H) * talking -o break_off.
   %% (what I was telling can wait until somebody asks for it)
   over_drops [dyn] : $helm(H) * passing_over(H) * word_held(W) * own_talk(W) -o ().
+  % ── while she calls the driver ──
+  %% (they are falling asleep: to {M} is not for now)
+  asleep_wish [dyn] : $asleep_now * driving_wish(M) * demanding(M) -o ().
+  %% They are falling asleep: my wish to {M} is withdrawn.
+  asleep_back [dyn] : $asleep_now * wish_out(M, T) * demanding(M) -o wish_back(M).
+  %% (not a word of it now)
+  alarm_word [dyn] : $alarm_on * helm_says(M, X) -o ().
+  %% (not a word of it now)
+  alarm_which [dyn] : $alarm_on * which_way(M, N) -o ().
+  %% (it will {M}, or not yet: not a word of it now, and I have not said it)
+  alarm_yes [dyn] : $alarm_on * road_says(M, V) * road_yes(V) -o ().
+  %% (it will {M}, or not yet: not a word of it now, and I have not said it)
+  alarm_later [dyn] : $alarm_on * road_says(M, V) * road_later(V) -o ().
 }
-% What drives answers, after the stage: a wish that was said again, left, or ended with the car's help is settled first.
-%% It will {M} when it can.
-qui road_agrees [dyn] : act * road_says(M, V) * road_yes(V) * wish_out(M, T) * untold_yes(T) -o act * say_taken(M) * wish_out(M, told_taken) @first.
-%% (it will {M}: I have said so)
-qui road_agrees_still [dyn] : act * road_says(M, V) * road_yes(V) * $wish_out(M, told_taken) -o act @first.
-%% To {M} has to wait: I say why.
-qui road_waits [dyn] : act * road_says(M, V) * road_later(V) * wish_out(M, T) * untold_why(T) -o act * say_waits(M) * wish_out(M, told_why) @first.
-%% (to {M} still has to wait: I have said so)
-qui road_waits_still [dyn] : act * road_says(M, V) * road_later(V) * $wish_out(M, told_why) -o act @first.
-%% It will not {M}: I say why.
-qui road_refuses [dyn] : act * road_says(M, V) * road_no(V) * wish_out(M, T) -o act * say_refused(M, V) @first.
-%% (to {M}: it is done, and everybody can see it)
-qui road_done [dyn] : act * road_seen(M) * wish_out(M, T) -o act @first.
+% What turns a standing wish round goes before what drives answers to it.
 %% To {M}, then, and not to {N}.
 qui wish_turned [dyn] : act * driving_wish(M) * $asker_drives * $helm(H) * helps_driving(H) * wish_out(N, T) * turns_round(M, N)
     -o act * wish_back(N) * pass_on(M) * wish_out(M, not_told) @first.
 %% I pass on that the driver wishes to {M}.
 qui wish_passed [dyn] : act * driving_wish(M) * $asker_drives * $helm(H) * helps_driving(H) -o act * pass_on(M) * wish_out(M, not_told).
+%% To {M} is for whoever is at the wheel to say.
+qui wish_of_rider [dyn] : act * driving_wish(M) * $asker_rides * $helm(H) * may_speak(H) -o act * helm_says(M, for_the_driver).
+%% I do not know who asked me to {M}: whoever is at the wheel may say it.
+qui wish_unplaced [dyn] : act * driving_wish(M) * $asker_unplaced * $helm(H) * may_speak(H) -o act * helm_says(M, for_the_driver).
+% Then what drives answers.
+%% It will {M} when it can.
+qui road_agrees [dyn] : act * road_says(M, V) * road_yes(V) * wish_out(M, T) * says_yes(T, U) * told_by(V, X)
+    -o act * helm_says(M, X) * wish_out(M, U).
+%% (it will {M}: I have said so)
+qui road_agrees_still [dyn] : act * road_says(M, V) * road_yes(V) * $wish_out(M, T) * said_yes(T) -o act.
+%% To {M} has to wait: I say why.
+qui road_waits [dyn] : act * road_says(M, V) * road_later(V) * wish_out(M, T) * says_why(T, U) * told_by(V, X)
+    -o act * helm_says(M, X) * wish_out(M, U).
+%% (to {M} still has to wait: I have said so)
+qui road_waits_still [dyn] : act * road_says(M, V) * road_later(V) * $wish_out(M, T) * said_why(T) -o act.
+%% It will not {M}: I say why.
+qui road_refuses [dyn] : act * road_says(M, V) * road_no(V) * wish_out(M, T) * told_by(V, X) -o act * helm_says(M, X).
+%% (to {M}: it is done, and everybody can see it)
+qui road_done [dyn] : act * road_seen(M) * wish_out(M, T) -o act * wish_met(M).

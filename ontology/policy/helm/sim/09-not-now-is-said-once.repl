@@ -6,7 +6,7 @@ run 20
 retract pass_on(pass_ahead)
 assert road_says(pass_ahead,road_not_now)
 run 20
-retract say_waits(pass_ahead)
+retract helm_says(pass_ahead,has_to_wait)
 assert road_says(pass_ahead,road_not_now)
 run 20
 state

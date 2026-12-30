@@ -1,4 +1,6 @@
+alarm_on 1
 asker_drives 1
+asleep_now 1
 call_answered 1
 call_open 1
 calling(call_resting) 1

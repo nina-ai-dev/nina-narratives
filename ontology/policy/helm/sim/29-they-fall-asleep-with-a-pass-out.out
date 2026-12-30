@@ -1,0 +1,9 @@
+alarm_on 1
+asleep_now 1
+call_open 1
+car(driving) 1
+headed(straight_on) 1
+helm(assisted) 1
+road(busy) 1
+rouse 1
+wish_back(pass_ahead) 1

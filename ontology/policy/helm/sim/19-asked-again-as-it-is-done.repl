@@ -1,4 +1,4 @@
-% Review 1, 7: asked again in the step in which it is seen done: no second pass.
+% Review 1, 7: asked again in the step in which it is seen done: no second pass, and nothing to say.
 assert asker_drives
 assert helm(assisted)
 assert driving_wish(pass_ahead)

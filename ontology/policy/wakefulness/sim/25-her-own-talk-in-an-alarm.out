@@ -1,3 +1,5 @@
+alarm_on 1
+asleep_now 1
 break_off 1
 call_open 1
 car(driving) 1

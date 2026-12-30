@@ -13,6 +13,8 @@ retract road(busy)
 assert road(calm)
 assert driver_is(falling_asleep)
 run 20
+retract asleep_now
+retract alarm_on
 retract rouse
 retract road(busy)
 assert road(calm)

@@ -1,0 +1,10 @@
+% Review 2, 1: the pass stands, and the driver says pass and stay behind in one breath: she asks, and the pass stands.
+assert asker_drives
+assert helm(assisted)
+assert driving_wish(pass_ahead)
+run 20
+retract pass_on(pass_ahead)
+assert driving_wish(pass_ahead)
+assert driving_wish(stay_behind)
+run 20
+state

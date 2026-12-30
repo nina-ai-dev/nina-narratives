@@ -3,9 +3,16 @@ type manoeuvre {pace_easy pace_brisk lane_left lane_right turn_left turn_right p
 % assisted: the car drives and the person watches; by_hand; handing_over: it has asked for the wheel; helm_unknown
 type helm_state {assisted by_hand handing_over helm_unknown}.
 type road_word {road_takes road_not_now road_never road_silent}.
-type word_state {not_told told_taken told_why}.
+% what she says of a wish: that it is for the driver, is in their own hands, was passed on already, is taken, has to wait,
+% will not be done, was not answered
+type tell {for_the_driver in_your_hands already will_do has_to_wait will_not no_answer}.
+type word_state {not_told told_taken told_why told_both}.
 helps_driving(assisted). by_themselves(by_hand). by_themselves(helm_unknown). passing_over(handing_over).
 road_yes(road_takes). road_later(road_not_now). road_no(road_never). road_no(road_silent).
-untold_yes(not_told). untold_yes(told_why). untold_why(not_told). untold_why(told_taken).
+says_yes(not_told, told_taken). says_yes(told_why, told_both). says_why(not_told, told_why). says_why(told_taken, told_both).
+waiting(already).
 excludes(pace_easy, pace_brisk). excludes(lane_left, lane_right). excludes(turn_left, turn_right).
 excludes(pass_ahead, stay_behind). excludes(pull_over, move_off).
+demanding(pace_brisk). demanding(lane_left). demanding(lane_right). demanding(turn_left). demanding(turn_right).
+demanding(pass_ahead). demanding(move_off).
+told_by(road_takes, will_do). told_by(road_not_now, has_to_wait). told_by(road_never, will_not). told_by(road_silent, no_answer).

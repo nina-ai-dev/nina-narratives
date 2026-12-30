@@ -1,3 +1,3 @@
 asker_drives 1
 helm(helm_unknown) 1
-no_help_now(pass_ahead) 1
+helm_says(pass_ahead,in_your_hands) 1

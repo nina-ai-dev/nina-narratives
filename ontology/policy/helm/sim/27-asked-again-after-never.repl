@@ -6,7 +6,7 @@ run 20
 retract pass_on(pass_ahead)
 assert road_says(pass_ahead,road_never)
 run 20
-retract say_refused(pass_ahead,road_never)
+retract helm_says(pass_ahead,will_not)
 assert driving_wish(pass_ahead)
 run 20
 state

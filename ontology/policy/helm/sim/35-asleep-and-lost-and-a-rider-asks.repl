@@ -1,0 +1,19 @@
+% Called, and lost to the camera; a rider asks for a lane: the call, and not a word to them.
+assert helm(assisted)
+assert car(driving)
+assert road(calm)
+assert headed(straight_on)
+assert calling(call_free)
+assert driver_is(falling_asleep)
+run 20
+retract rouse
+retract asleep_now
+retract alarm_on
+retract road(busy)
+assert road(calm)
+assert calling(call_free)
+assert driver_is(driver_unread)
+assert asker_rides
+assert driving_wish(lane_left)
+run 20
+state

@@ -1,0 +1,11 @@
+% Review 2, 2: a rider asks for a turn while she calls the driver: not a word to them.
+assert helm(assisted)
+assert asker_rides
+assert driving_wish(turn_left)
+assert car(driving)
+assert road(calm)
+assert headed(straight_on)
+assert calling(call_free)
+assert driver_is(falling_asleep)
+run 20
+state
