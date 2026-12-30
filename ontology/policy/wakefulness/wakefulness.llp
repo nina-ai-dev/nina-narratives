@@ -45,24 +45,19 @@ pred headed(heading) : wakefulness.           % a reading, her world's: exactly 
 pred call_answered : wakefulness.             % an edge, her host's: somebody answered her call (who: asker_drives and its two others)
 pred rouse : wakefulness.                     % out: she calls them now, over everything else, and everybody in the car hears it
 pred call_open : wakefulness.                 % kept: they fall asleep, and nothing has said since that they are awake
-pred asleep_now : wakefulness.                % out: the reading of this step says that they are falling asleep
-pred still_lost : wakefulness.                % the danger is open and the reading of this step is lost (within the step)
-pred alarm_on : wakefulness.                  % out: the danger is open after this step's reading: nothing else of hers is said
 pred stop_owed : wakefulness.                 % kept: they are awake again, and the stop is still to be offered
 pred offer_stop : wakefulness.                % out: she offers a stop
 pred stop_offered : wakefulness.              % kept: it was offered on this drive
 
 stage act {
   %% (they are falling asleep: I do not let go of it)
-  falls [dyn] : driver_is(W) * drifting(W) * $car(S) * may_roll(S) -o call_open * asleep_now * alarm_on.
+  falls [dyn] : driver_is(W) * drifting(W) * $car(S) * may_roll(S) -o call_open.
   %% (it is one danger, however often I read it)
   call_once [dyn] : call_open * call_open -o call_open.
   %% They are awake again.
   woke [dyn] : call_open * $driver_is(W) * roused(W) -o stop_owed.
-  %% (I cannot tell how they are)
-  lost [dyn] : driver_is(W) * unseen_state(W) * $call_open -o still_lost.
   %% I cannot tell how they are, and the driver has answered me.
-  came_round [dyn] : call_answered * $asker_drives * call_open * still_lost -o stop_owed.
+  came_round [dyn] : call_answered * $asker_drives * call_open * $driver_is(W) * unseen_state(W) -o stop_owed.
   %% (they fall asleep again: the stop comes after that)
   owed_later [dyn] : $call_open * stop_owed -o ().
   %% (I had to call them: what I offered before does not count any more)
@@ -81,8 +76,6 @@ stage act {
   offered_over [dyn] : stop_offered * $car(S) * drive_over(S) -o ().
 }
 % Links, for whether the danger is still open is settled first (woke, came_round).
-%% (I cannot tell how they are, and nobody has answered me: the danger is still open)
-qui alarm_stays [dyn] : act * still_lost * $call_open -o act * alarm_on @first.
 %% (nothing else of mine now)
 qui alarm_loud [dyn] : act * $call_open * road(R) * gentle(R) * loud_road(T) -o act * road(T) @first.
 %% I stop talking.

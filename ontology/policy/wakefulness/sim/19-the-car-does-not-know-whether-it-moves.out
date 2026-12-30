@@ -1,5 +1,3 @@
-alarm_on 1
-asleep_now 1
 call_open 1
 car(state_unknown) 1
 headed(straight_on) 1

@@ -251,3 +251,11 @@ def test_a_level_can_move_to_any_other():
     levels = re.search(r'type level \{([\w ]+)\}', (HERE / 'behavior/qualities/facts.llp').read_text()).group(1).split()
     moved = set(re.findall(r'(?<!bwd )moved\((\w+), (\w+)\)\.', (HERE / 'behavior/moot/moot.llp').read_text()))
     assert moved == {(a, b) for a in levels for b in levels if a != b}
+
+
+def test_every_wish_asks_something_of_a_driver_or_makes_it_easier():
+    """policy/helm: falling asleep takes the one kind back and leaves the other; a manoeuvre added must be one of the two."""
+    text = (HERE / 'policy/helm/facts.llp').read_text()
+    all_of = set(re.search(r'type manoeuvre \{([\w ]+)\}', text).group(1).split())
+    hard, easy = (set(re.findall(kind + r'\((\w+)\)\.', text)) for kind in ('demanding', 'restful'))
+    assert hard | easy == all_of and not hard & easy

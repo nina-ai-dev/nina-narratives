@@ -7,7 +7,7 @@ beats:
   - says: "Nina, go a little slower. (Rosa)"
     stands: ["car(driving)", "road(calm)", "helm(assisted)", asker_rides]
     tells: ["driving_wish(pace_easy)"]
-    expect: ["helm_says(pace_easy,for_the_driver)"]
+    expect: ["for_the_driver(pace_easy)"]
     never: [pass_on, wish_out]
   - says: "All right. Nina, go a little slower. (the driver)"
     ends: [asker_rides]

@@ -1,0 +1,22 @@
+% Review 3, 5: called, and the car stands still: the danger is open, so a refusal is not told yet.
+assert helm(assisted)
+assert asker_drives
+assert driving_wish(pull_over)
+run 20
+retract pass_on(pull_over)
+assert car(driving)
+assert road(calm)
+assert headed(straight_on)
+assert calling(call_free)
+assert driver_is(falling_asleep)
+run 20
+retract rouse
+retract road(busy)
+retract car(driving)
+assert car(started)
+assert road(calm)
+assert driver_is(falling_asleep)
+assert calling(call_free)
+assert road_says(pull_over,road_never)
+run 20
+state

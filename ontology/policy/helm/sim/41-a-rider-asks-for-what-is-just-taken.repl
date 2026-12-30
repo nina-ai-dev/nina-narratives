@@ -1,0 +1,12 @@
+% Review 3, 6: a rider asks for the pass as the driver's own is taken: each is told apart.
+assert asker_drives
+assert helm(assisted)
+assert driving_wish(pass_ahead)
+run 20
+retract pass_on(pass_ahead)
+retract asker_drives
+assert asker_rides
+assert driving_wish(pass_ahead)
+assert road_says(pass_ahead,road_takes)
+run 20
+state

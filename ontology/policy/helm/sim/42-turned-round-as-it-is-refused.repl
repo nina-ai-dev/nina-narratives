@@ -1,0 +1,10 @@
+% The pass is refused as the driver wants to stay behind: only the new wish counts.
+assert asker_drives
+assert helm(assisted)
+assert driving_wish(pass_ahead)
+run 20
+retract pass_on(pass_ahead)
+assert driving_wish(stay_behind)
+assert road_says(pass_ahead,road_never)
+run 20
+state
