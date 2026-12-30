@@ -27,7 +27,7 @@ stage act {
   unseen_again [dyn] : not_seen(D, K) * retried(D, K) * $doing(D, K) * applying(D, K) -o unreachable(D, K).
   %% A hand went against it again: that is a no, and I leave the {K}.
   hand_again [dyn] : overtaken(D, K) * retried(D, K) * doing(D, K) * applying(D, K) -o refusal(D, K).
-  %% Once more, then: I {D} the {K} again.
+  %% Once more, then: I will {D} the {K} again.
   retry_goes [dyn] : once_more(D, K) * retry_open(D, K) * applying(D, K) -o doing(D, K) * retried(D, K).
   %% (the second try was seen to work: nothing of it is left open)
   retry_done [dyn] : retried(D, K) * $done(D, K) * applying(D, K) -o ().

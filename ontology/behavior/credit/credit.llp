@@ -56,7 +56,7 @@ stage act {
   offer_test [dyn] : offer_due(D, K) * undoing(D, U) * milding(D, K) * applying(U, K) -o try_undo(U, K).
   %% To see which it was, I will {U} the {K} again.
   test_begins [dyn] : test_yes(D, K) * $credit_open(D, K, Q, L) * undoing(D, U) * applying(U, K) * way_for(D, K, Q, L) -o doing(U, K) * test_on(D, K).
-  %% It is {L} again, so it was my {D} of the {K} that helped: I will {D} it again.
+  %% It is {L} again. I will {D} the {K} again: that is what helps.
   test_back [dyn] : came_back(Q, L) * test_on(D, K) * credit_open(D, K, Q, L) * other_change(Q, L) * way_for(D, K, Q, L) -o credit(D, K, Q, L) * doing(D, K) * hers(Q, L).
   %% It stays as it is without my {D} of the {K}: the other change was what helped.
   test_held [dyn] : held_off(Q, L) * test_on(D, K) * credit_open(D, K, Q, L) * other_change(Q, L) * way_for(D, K, Q, L) -o theirs(Q, L).

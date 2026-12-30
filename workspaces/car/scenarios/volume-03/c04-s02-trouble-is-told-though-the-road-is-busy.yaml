@@ -1,0 +1,6 @@
+# What the car has to say of itself goes whatever the moment; her own question waits for a calm one.
+scene: V03-C04-S02
+director: ../../domains/director
+beats:
+  - {says: (the double note; the rear left door is open), stands: ["car(started)", "road(busy)"], tells: ["word_due(grave)", "word_due(question)"], expect: ["word_goes(grave)", "word_waits(question)"], never: ["word_goes(question)"]}
+  - {says: (the road is calm), ends: ["road(busy)"], stands: ["road(calm)"], expect: ["word_back(question)"], never: ["word_back(grave)", word_held]}

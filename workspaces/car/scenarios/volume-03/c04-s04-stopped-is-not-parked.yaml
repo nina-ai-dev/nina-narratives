@@ -1,0 +1,7 @@
+# The Fourth Swimmer: "We've stopped, you can show Mummy now." The car stands in a queue and is still driven: what she
+# has to put to the driver is said and not shown. Parked, it may be shown.
+scene: V03-C04-S04
+director: ../../domains/director
+beats:
+  - {says: (in the queue for the car park), stands: ["car(driving)", "road(calm)"], tells: [question_due], expect: [ask_spoken], never: [ask_shown]}
+  - {says: (one minute to eight; Ina has parked), ends: ["car(driving)"], stands: ["car(parked)"], tells: [question_due], expect: [ask_shown], never: [ask_spoken]}
