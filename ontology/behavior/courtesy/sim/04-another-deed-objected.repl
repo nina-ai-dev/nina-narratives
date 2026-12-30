@@ -1,0 +1,8 @@
+% the same with a word against it: asked, not done.
+assert still(dehumidifying,here)
+assert level_is(humidity,here,high)
+assert at(cooking,here)
+assert objected(begin,dehumidifying)
+assert wish(humidity)
+run 60
+state

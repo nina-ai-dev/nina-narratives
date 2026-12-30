@@ -1,0 +1,21 @@
+% ontology/behavior/courtesy: a deed of hers that would change something for another person there, against their word.
+% In one cabin a fan, a window, what plays, reach everybody. When a deed she would do by herself for one person goes
+% against the standing word of another who is present ("leave it shut, I'm cold"), she does not do it: she asks them,
+% once ("All right with you?"). Their yes lets it go out; their no closes that way for the wish (pursuit's refusal),
+% which looks for another.
+% This is manners between people and no permission: nobody is ranked, and nobody's word counts for more by where
+% they sit. Whether a thing reaches others, who is present, and whose word stands against a deed is her world's: it
+% tells objected(D, K), and tells nothing for a thing that reaches only the one who asked.
+% Generic: a living room with two people in it. Volume III, V03-C01-S04.
+% needs: activity, agency, pursuit
+catalog onto_courtesy 1.
+types (deed class).
+
+namespace courtesy produce (dyn).
+pred objected(deed, class) : courtesy.    % a reading, her world's: the deed changes something for another who is present, and their word stands against it
+pred contested(deed, class) : courtesy.   % out: the question goes to them, and not to the one who wished
+
+stage act {
+  %% To {D} the {K} goes against what somebody here said: I ask them first.
+  contest [dyn] : propose(D, K) * $objected(D, K) * applying(D, K) -o suggest(D, K) * contested(D, K).
+}

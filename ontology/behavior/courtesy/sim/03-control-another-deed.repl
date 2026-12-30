@@ -1,0 +1,7 @@
+% the control, another quality and function: humid, and dehumidifying goes out.
+assert still(dehumidifying,here)
+assert level_is(humidity,here,high)
+assert at(cooking,here)
+assert wish(humidity)
+run 60
+state

@@ -1,0 +1,8 @@
+% a word stands against another deed than the one she would do: hers goes out.
+assert still(airing,here)
+assert level_is(freshness,here,low)
+assert at(cooking,here)
+assert objected(begin,cooling)
+assert wish(freshness)
+run 60
+state

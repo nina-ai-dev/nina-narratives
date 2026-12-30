@@ -1,0 +1,8 @@
+% V03-C01-S04: the same, and the deed goes against the word of another who is present: it does not go out; they are asked.
+assert still(airing,here)
+assert level_is(freshness,here,low)
+assert at(cooking,here)
+assert objected(begin,airing)
+assert wish(freshness)
+run 60
+state

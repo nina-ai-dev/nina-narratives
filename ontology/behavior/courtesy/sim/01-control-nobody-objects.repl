@@ -1,0 +1,7 @@
+% the control (pursuit 21): a wish finds its way and the mild deed goes out.
+assert still(airing,here)
+assert level_is(freshness,here,low)
+assert at(cooking,here)
+assert wish(freshness)
+run 60
+state
