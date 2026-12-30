@@ -1,0 +1,7 @@
+% The control: another quality is fair: the question stands.
+assert pursuing(question,temperature,high)
+assert budget(question,temperature,high,three)
+assert patience(question,temperature,high,two)
+assert level_is(noise,here,fair)
+run 40
+state

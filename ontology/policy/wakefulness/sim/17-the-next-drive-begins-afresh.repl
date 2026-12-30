@@ -1,0 +1,18 @@
+% Offered on the way, parked, and tiring again on the next drive: offered again.
+assert car(driving)
+assert road(calm)
+assert headed(straight_on)
+assert calling(call_free)
+assert driver_is(tiring)
+run 20
+retract offer_stop
+retract car(driving)
+assert car(parked)
+assert driver_is(tiring)
+run 20
+retract driver_is(tiring)
+retract car(parked)
+assert car(driving)
+assert driver_is(tiring)
+run 20
+state

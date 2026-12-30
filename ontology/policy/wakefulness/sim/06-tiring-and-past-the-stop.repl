@@ -1,0 +1,13 @@
+% V03-C07-S04, had she gone past it: then a stop is offered.
+assert car(driving)
+assert road(calm)
+assert headed(to_a_stop)
+assert calling(call_free)
+assert driver_is(tiring)
+run 20
+retract driver_is(tiring)
+retract headed(to_a_stop)
+assert headed(straight_on)
+assert driver_is(tiring)
+run 20
+state

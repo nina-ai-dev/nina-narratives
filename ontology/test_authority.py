@@ -177,7 +177,8 @@ THE_UNITS = {'by_their_request', 'vouched', 'vouched_rules', 'vouched_always', '
 DRIVING = {'put_shown', 'put_spoken'}   # ontology/policy/driving: how a question is put, by the car's state
 # what a cabin adds to her ways (Volume III): units only a car's director takes, in the order it includes them
 CABIN = ['behavior/outcome/outcome', 'behavior/credit/credit', 'behavior/surmise/surmise', 'behavior/cabin/cabin', 'behavior/cabin/facts',
-         'behavior/courtesy/courtesy', 'policy/moment/moment', 'policy/moment/facts']
+         'behavior/courtesy/courtesy', 'policy/moment/moment', 'policy/moment/facts',
+         'policy/wakefulness/wakefulness', 'policy/wakefulness/facts', 'policy/helm/helm', 'policy/helm/facts', 'behavior/moot/moot']
 
 
 def cabin_rules():

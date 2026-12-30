@@ -1,0 +1,10 @@
+% V03-C11-S03: a wish stands and the car hands the wheel over: withdrawn, and not a word.
+assert asker_drives
+assert helm(assisted)
+assert driving_wish(turn_left)
+run 20
+retract pass_on(turn_left)
+retract helm(assisted)
+assert helm(handing_over)
+run 20
+state

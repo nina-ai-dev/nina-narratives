@@ -1,0 +1,14 @@
+% Tiring, offered, no. An hour later asleep: called at once; awake: a stop is offered once more.
+assert car(driving)
+assert road(calm)
+assert headed(straight_on)
+assert calling(call_free)
+assert driver_is(tiring)
+run 20
+retract offer_stop
+assert driver_is(falling_asleep)
+run 20
+retract rouse
+assert driver_is(tiring)
+run 20
+state

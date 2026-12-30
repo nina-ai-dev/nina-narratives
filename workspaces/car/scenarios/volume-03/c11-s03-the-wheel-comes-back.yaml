@@ -1,0 +1,15 @@
+# The driver's wish to turn stands when the car hands the wheel back. It is withdrawn without a word, her own talk is not
+# taken up while it lasts, and what the driver asks in the middle of it is not answered.
+scene: V03-C11-S03
+director: ../../domains/director
+beats:
+  - says: "Turn here, then."
+    stands: ["car(driving)", "road(calm)", "helm(assisted)", asker_drives]
+    tells: ["driving_wish(turn_left)"]
+    expect: ["pass_on(turn_left)"]
+  - says: (the car asks for the wheel)
+    ends: ["helm(assisted)", "road(calm)"]
+    stands: ["helm(handing_over)", "road(busy)"]
+    expect: ["wish_back(turn_left)"]
+    never: [wish_out, say_refused, say_waits]
+  - {says: "Turn, I said.", tells: ["driving_wish(turn_left)"], never: [pass_on, for_the_driver, no_help_now, passed_already]}

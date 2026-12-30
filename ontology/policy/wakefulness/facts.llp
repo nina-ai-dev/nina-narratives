@@ -1,0 +1,9 @@
+catalog onto_wakefulness_facts 1.
+type driver_state {awake tiring falling_asleep driver_unread}.
+type call_state {call_free call_resting}.
+type heading {to_a_stop straight_on}.
+roused(awake). roused(tiring). tired_state(tiring). drifting(falling_asleep). unseen_state(driver_unread).
+may_call(call_free). no_stop_ahead(straight_on).
+may_roll(driving). may_roll(state_unknown).
+on_the_way(started). on_the_way(driving). on_the_way(state_unknown).
+drive_over(parked).

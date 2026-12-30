@@ -1,0 +1,9 @@
+% Left, then: no, right. The left is taken back, the right passed on.
+assert asker_drives
+assert helm(assisted)
+assert driving_wish(lane_left)
+run 20
+retract pass_on(lane_left)
+assert driving_wish(lane_right)
+run 20
+state

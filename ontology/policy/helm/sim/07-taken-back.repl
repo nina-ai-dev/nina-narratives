@@ -1,0 +1,9 @@
+% V03-C05-S03: the driver leaves it.
+assert asker_drives
+assert helm(assisted)
+assert driving_wish(pass_ahead)
+run 20
+retract pass_on(pass_ahead)
+assert unwish(pass_ahead)
+run 20
+state

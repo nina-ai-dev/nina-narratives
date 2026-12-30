@@ -1,0 +1,7 @@
+# claudia's case B (30 December): warm for no cause anybody knows; the question is open. The cabin is fair again: the
+# question is over, and nothing is said of it.
+scene: none
+director: ../../domains/director
+beats:
+  - {says: (it grows warm), stands: ["car(driving)", "road(calm)", "level_is(temperature,here,high)"], tells: ["pursue(question,temperature,high)"], expect: ["pursuing(question,temperature,high)"]}
+  - {says: (it is fair again), ends: ["level_is(temperature,here,high)"], stands: ["level_is(temperature,here,fair)"], expect: ["given_up(question,temperature,high,moot)"], never: [pursuing, budget, patience, doing, asks]}

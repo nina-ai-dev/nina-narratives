@@ -1,0 +1,9 @@
+% The control: it is taken and nothing is seen yet: the wish stands, and she says nothing of it.
+assert asker_drives
+assert helm(assisted)
+assert driving_wish(pass_ahead)
+run 20
+retract pass_on(pass_ahead)
+assert road_says(pass_ahead,road_takes)
+run 20
+state

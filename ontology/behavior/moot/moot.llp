@@ -1,0 +1,15 @@
+% ontology/behavior/moot: a question about a level ends when the level is another one.
+% "Why is it warm here?" was taken up from a reading; the cabin has cooled since, for no cause that is known. Pursuit
+% ends a question that is explained, or whose wish is over; one that was raised by the reading alone went on being open
+% for as long as her host told it, and her model went on being told that nobody knows why it is warm. It ends here,
+% as pursuit's own moot questions do: her host says nothing of it. A level that is not read ends nothing.
+% A link: a cause that is found in the same step explains it first.
+% Only a car's director includes this unit so far; it is generic (a home has the same question).
+% needs: qualities, pursuit
+catalog onto_moot 1.
+types (quality level).
+bwd moved(level, level).              % a quality that was at the first is at the second now
+moved(low, fair). moved(low, high). moved(fair, low). moved(fair, high). moved(high, low). moved(high, fair).
+%% The {Q} is {M} now: why it was {L} no longer matters.
+qui question_gone [dyn] : act * pursuing(question, Q, L) * $level_is(Q, here, M) * moved(L, M)
+    -o act * given_up(question, Q, L, moot) * pursuit_over(question, Q, L).

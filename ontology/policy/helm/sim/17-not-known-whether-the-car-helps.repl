@@ -1,0 +1,6 @@
+% Not known: nothing is passed on.
+assert asker_drives
+assert helm(helm_unknown)
+assert driving_wish(pass_ahead)
+run 20
+state

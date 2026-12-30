@@ -1,0 +1,10 @@
+% ontology/policy/wakefulness/sim/world: the unit with the two it reads.
+catalog wakefulness_world 1.
+layers (dyn).
+stages (act).
+include "../../driving/driving.llp".
+include "../../driving/facts.llp".
+include "../../moment/moment.llp".
+include "../../moment/facts.llp".
+include "../wakefulness.llp".
+include "../facts.llp".

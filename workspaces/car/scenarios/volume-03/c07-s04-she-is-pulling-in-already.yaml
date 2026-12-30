@@ -1,0 +1,9 @@
+# Elena yawns, alone at the wheel, and is turning in by the footbridge before the car says that she is tired. Nina says
+# nothing. She parks and sleeps, and is left to it.
+scene: V03-C07-S04
+director: ../../domains/director
+never: [offer_stop, rouse, call_open, stop_offered]
+beats:
+  - {says: (she yawns), stands: ["car(driving)", "road(calm)", "headed(to_a_stop)", "calling(call_free)", asker_drives], tells: ["driver_is(tiring)"]}
+  - {says: (parked by the footbridge), ends: ["car(driving)"], stands: ["car(parked)"], tells: ["driver_is(tiring)"]}
+  - {says: (she sleeps), tells: ["driver_is(falling_asleep)"]}

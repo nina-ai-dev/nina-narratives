@@ -18,6 +18,10 @@ namespace driving produce (dyn).
 pred car(car_state) : driving.        % a reading, the host's: exactly one
 invariant one_car_state (car) : 1.
 pred question_due : driving.          % an edge: a held question is open, and her host asks how to put it now
+% who speaks, by the wheel: exactly one with every request, from the place the voice came from. Nobody is identified.
+pred asker_drives : driving.          % a reading, the host's: it was the person at the wheel
+pred asker_rides : driving.           % a reading, the host's: it was somebody else
+pred asker_unplaced : driving.        % a reading, the host's: it is not known whose voice it was (never taken for the driver's)
 pred ask_shown : driving.             % it may be put on her screen to read and to touch, as well as said
 pred ask_spoken : driving.            % it is said, and nothing is put on her screen
 

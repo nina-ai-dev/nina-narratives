@@ -1,0 +1,9 @@
+% No answer in its time: said so, and nothing stands.
+assert asker_drives
+assert helm(assisted)
+assert driving_wish(pace_brisk)
+run 20
+retract pass_on(pace_brisk)
+assert road_says(pace_brisk,road_silent)
+run 20
+state

@@ -1,0 +1,8 @@
+% Parked and asleep: nothing.
+assert car(parked)
+assert road(calm)
+assert headed(straight_on)
+assert calling(call_free)
+assert driver_is(falling_asleep)
+run 20
+state

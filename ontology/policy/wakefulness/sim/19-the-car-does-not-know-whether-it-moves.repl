@@ -1,0 +1,8 @@
+% Asleep, and the car says nothing of its state: she calls.
+assert car(state_unknown)
+assert road(road_unknown)
+assert headed(straight_on)
+assert calling(call_free)
+assert driver_is(falling_asleep)
+run 20
+state

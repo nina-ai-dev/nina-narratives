@@ -1,0 +1,7 @@
+% It was warm and nobody knew why; it is fair now: the question is over, unsaid.
+assert pursuing(question,temperature,high)
+assert budget(question,temperature,high,three)
+assert patience(question,temperature,high,two)
+assert level_is(temperature,here,fair)
+run 40
+state

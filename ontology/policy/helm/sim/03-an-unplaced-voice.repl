@@ -1,0 +1,6 @@
+% Nobody knows whose voice it was: never taken for the driver's.
+assert asker_unplaced
+assert helm(assisted)
+assert driving_wish(pace_easy)
+run 20
+state

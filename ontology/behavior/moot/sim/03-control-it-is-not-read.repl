@@ -1,0 +1,6 @@
+% The control: nothing is read any more: the question stands.
+assert pursuing(question,temperature,high)
+assert budget(question,temperature,high,three)
+assert patience(question,temperature,high,two)
+run 40
+state

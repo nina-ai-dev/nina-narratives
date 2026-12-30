@@ -1,0 +1,11 @@
+% Tiring on a calm road: a stop is offered. The next question reads the same: not again.
+assert car(driving)
+assert road(calm)
+assert headed(straight_on)
+assert calling(call_free)
+assert driver_is(tiring)
+run 20
+retract offer_stop
+assert driver_is(tiring)
+run 20
+state

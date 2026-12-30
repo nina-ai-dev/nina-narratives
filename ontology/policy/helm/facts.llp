@@ -1,0 +1,13 @@
+catalog onto_helm_facts 1.
+type manoeuvre {pace_easy pace_brisk lane_left lane_right turn_left turn_right pass_ahead stay_behind pull_over move_off}.
+% assisted: the car drives and the person watches; by_hand; handing_over: it has asked for the wheel; helm_unknown
+type helm_state {assisted by_hand handing_over helm_unknown}.
+type road_word {road_takes road_not_now road_never road_silent}.
+type word_state {not_told told_why}.
+helps_driving(assisted). by_themselves(by_hand). by_themselves(helm_unknown). passing_over(handing_over).
+road_yes(road_takes). road_later(road_not_now). road_no(road_never). road_no(road_silent).
+turns_round(pace_easy, pace_brisk). turns_round(pace_brisk, pace_easy).
+turns_round(lane_left, lane_right). turns_round(lane_right, lane_left).
+turns_round(turn_left, turn_right). turns_round(turn_right, turn_left).
+turns_round(pass_ahead, stay_behind). turns_round(stay_behind, pass_ahead).
+turns_round(pull_over, move_off). turns_round(move_off, pull_over).

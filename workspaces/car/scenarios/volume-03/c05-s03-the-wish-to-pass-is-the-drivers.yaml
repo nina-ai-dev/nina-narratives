@@ -1,0 +1,21 @@
+# Rosa, behind the driver, asks to go slower and to pass the van. Nothing is passed on, and nothing is kept: the same
+# words from the driver a moment later are passed on once. What drives says not yet; the van draws away and the driver
+# leaves it.
+scene: V03-C05-S03
+director: ../../domains/director
+beats:
+  - says: "Nina, go a little slower. (Rosa)"
+    stands: ["car(driving)", "road(calm)", "helm(assisted)", asker_rides]
+    tells: ["driving_wish(pace_easy)"]
+    expect: ["for_the_driver(pace_easy)"]
+    never: [pass_on, wish_out]
+  - says: "All right. Nina, go a little slower. (the driver)"
+    ends: [asker_rides]
+    stands: [asker_drives]
+    tells: ["driving_wish(pace_easy)"]
+    expect: ["pass_on(pace_easy)", "wish_out(pace_easy,not_told)"]
+  - {says: (it slows down), tells: ["road_seen(pace_easy)"], never: [wish_out, say_waits, say_refused]}
+  - {says: "And pass it when you can.", tells: ["driving_wish(pass_ahead)"], expect: ["pass_on(pass_ahead)"]}
+  - {says: (lorries in the next lane), tells: ["road_says(pass_ahead,road_not_now)"], expect: ["say_waits(pass_ahead)"]}
+  - {says: (still lorries), tells: ["road_says(pass_ahead,road_not_now)"], expect: ["wish_out(pass_ahead,told_why)"], never: [say_waits]}
+  - {says: "Leave it.", tells: ["unwish(pass_ahead)"], expect: ["wish_back(pass_ahead)"], never: [wish_out]}

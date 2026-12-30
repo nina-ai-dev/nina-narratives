@@ -1,0 +1,6 @@
+% V03-C05-S03: Rosa asks from the back: nothing is passed on, nothing is kept.
+assert asker_rides
+assert helm(assisted)
+assert driving_wish(pass_ahead)
+run 20
+state

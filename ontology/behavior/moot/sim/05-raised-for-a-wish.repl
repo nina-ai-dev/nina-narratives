@@ -1,0 +1,11 @@
+% Raised for a wish on another quality: what tied them goes with it, and the wish stands.
+assert pursuing(question,temperature,high)
+assert budget(question,temperature,high,three)
+assert patience(question,temperature,high,two)
+assert serves(temperature,high,noise,fair)
+assert pursuing(wish,noise,fair)
+assert budget(wish,noise,fair,three)
+assert patience(wish,noise,fair,two)
+assert level_is(temperature,here,low)
+run 40
+state

@@ -1,0 +1,8 @@
+% Falling asleep, the road busy: she calls at once, and offers nothing.
+assert car(driving)
+assert road(busy)
+assert headed(straight_on)
+assert calling(call_free)
+assert driver_is(falling_asleep)
+run 20
+state

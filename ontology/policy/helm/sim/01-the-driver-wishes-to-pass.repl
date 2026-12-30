@@ -1,0 +1,6 @@
+% V03-C05-S03: the driver asks: it is passed on, and it stands.
+assert asker_drives
+assert helm(assisted)
+assert driving_wish(pass_ahead)
+run 20
+state

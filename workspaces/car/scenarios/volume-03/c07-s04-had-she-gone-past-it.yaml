@@ -1,0 +1,8 @@
+# Had she gone past the stopping place Nina would have spoken up: once. Elena says no; it is not brought up again.
+scene: V03-C07-S04
+director: ../../domains/director
+beats:
+  - {says: (she yawns and slows down), stands: ["car(driving)", "road(calm)", "headed(to_a_stop)", "calling(call_free)", asker_drives], tells: ["driver_is(tiring)"], never: [offer_stop]}
+  - {says: (and drives on), ends: ["headed(to_a_stop)"], stands: ["headed(straight_on)"], tells: ["driver_is(tiring)"], expect: [offer_stop, stop_offered], never: [rouse]}
+  - {says: "No, I want to see the sea.", tells: ["driver_is(tiring)"], never: [offer_stop, rouse]}
+  - {says: (a while later), tells: ["driver_is(tiring)"], never: [offer_stop, rouse]}

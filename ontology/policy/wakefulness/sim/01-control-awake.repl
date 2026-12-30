@@ -1,0 +1,8 @@
+% The control: awake, and nothing is said.
+assert car(driving)
+assert road(calm)
+assert headed(straight_on)
+assert calling(call_free)
+assert driver_is(awake)
+run 20
+state

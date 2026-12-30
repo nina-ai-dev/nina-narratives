@@ -1,0 +1,6 @@
+% What drives answers to something nobody wished: nothing follows.
+assert asker_drives
+assert helm(assisted)
+assert road_says(pass_ahead,road_never)
+run 20
+state

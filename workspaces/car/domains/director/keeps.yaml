@@ -8,4 +8,6 @@ keeps: [pursuing, budget, patience, awaits, serves, waits_on, doing, asks, asked
   retry_open, retried,                               # behavior/outcome: a deed that may be tried once more
   credit_open, other_change, rival, test_on,         # behavior/credit: whose an easing was, and the test of it
   wondering,                                         # behavior/surmise: a guess was asked about
-  word_held]                                         # policy/moment: what waits for a calm road
+  word_held,                                         # policy/moment: what waits for a calm road
+  call_open, stop_owed, stop_offered,                # policy/wakefulness: a call, and the stop offered on this drive
+  wish_out]                                          # policy/helm: what the driver wishes and is not seen done

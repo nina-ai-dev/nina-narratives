@@ -1,0 +1,8 @@
+% V03-C07-S04: she yawns and is turning in to stop. Nothing is said.
+assert car(driving)
+assert road(calm)
+assert headed(to_a_stop)
+assert calling(call_free)
+assert driver_is(tiring)
+run 20
+state

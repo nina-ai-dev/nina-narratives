@@ -1,0 +1,11 @@
+% A rider says to leave it: the driver's wish stands.
+assert asker_drives
+assert helm(assisted)
+assert driving_wish(pass_ahead)
+run 20
+retract pass_on(pass_ahead)
+retract asker_drives
+assert asker_rides
+assert unwish(pass_ahead)
+run 20
+state

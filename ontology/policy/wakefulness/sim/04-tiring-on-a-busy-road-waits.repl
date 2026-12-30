@@ -1,0 +1,13 @@
+% Tiring at a merge: nothing now. The road is calm again: the offer.
+assert car(driving)
+assert road(busy)
+assert headed(straight_on)
+assert calling(call_free)
+assert driver_is(tiring)
+run 20
+retract driver_is(tiring)
+retract road(busy)
+assert road(calm)
+assert driver_is(tiring)
+run 20
+state

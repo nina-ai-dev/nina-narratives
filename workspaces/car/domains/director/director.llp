@@ -27,6 +27,12 @@ include "ontology/behavior/cabin/facts.llp".
 include "ontology/behavior/courtesy/courtesy.llp".
 include "ontology/policy/moment/moment.llp".
 include "ontology/policy/moment/facts.llp".
+% the driver: how awake they are, and what they wish of a car that helps with the driving; and a question that is over
+include "ontology/policy/wakefulness/wakefulness.llp".
+include "ontology/policy/wakefulness/facts.llp".
+include "ontology/policy/helm/helm.llp".
+include "ontology/policy/helm/facts.llp".
+include "ontology/behavior/moot/moot.llp".
 type kind {ask_timers ask_music ask_habits ask_temperament ask_escalate reminder_offer uttered topic_offer}.
 planner(attention).
 specialist(timers).

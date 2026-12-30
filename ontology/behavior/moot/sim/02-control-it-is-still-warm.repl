@@ -1,0 +1,7 @@
+% The control: it is still warm: the question stands.
+assert pursuing(question,temperature,high)
+assert budget(question,temperature,high,three)
+assert patience(question,temperature,high,two)
+assert level_is(temperature,here,high)
+run 40
+state

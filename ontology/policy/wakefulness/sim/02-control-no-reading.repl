@@ -1,0 +1,8 @@
+% The control: a car that does not read them. Nothing follows from it.
+assert car(driving)
+assert road(calm)
+assert headed(straight_on)
+assert calling(call_free)
+assert driver_is(driver_unread)
+run 20
+state
