@@ -1,0 +1,18 @@
+% Review 4, 3: a stop is owed, and they fall asleep while the car stands still: nothing is offered to a sleeper, and she does not call before it rolls; awake: offered.
+assert car(driving)
+assert road(busy)
+assert headed(straight_on)
+assert driver_is(tiring)
+assert calling(call_free)
+run 20
+retract car(driving)
+assert car(started)
+retract road(busy)
+assert road(calm)
+assert driver_is(falling_asleep)
+run 20
+retract road(busy)
+assert road(calm)
+assert driver_is(awake)
+run 20
+state

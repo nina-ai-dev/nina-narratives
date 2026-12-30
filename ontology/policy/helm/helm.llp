@@ -71,7 +71,7 @@ pred which_way(manoeuvre, manoeuvre) : helm.     % out: both were said in one br
 pred wish_out(manoeuvre, word_state) : helm.     % kept: a wish that stands, and what she has said of it
 pred wish_unsaid(manoeuvre, tell) : helm.        % kept: it was refused while she called the driver, who has not heard it
 pred wished_again(manoeuvre) : helm.                 % within the step: what stands was wished again
-pred wish_gone(manoeuvre) : helm.                % within the step: it was left, or is just done: nothing more of it now
+pred wish_gone(manoeuvre) : helm.                % within the step: the driver leaves it: nothing more of it now
 pred word_aside(manoeuvre, road_word) : helm.    % within the step: an answer to a wish that the driver is turning round
 
 stage act {
@@ -97,9 +97,9 @@ stage act {
   %% The car does not help now: my wish to {M} is withdrawn.
   wish_ends [dyn] : wish_out(M, T) * $helm(H) * no_wish_stands(H) -o wish_back(M).
   %% (to {M} is done, and everybody can see it)
-  road_done [dyn] : road_seen(M) * wish_out(M, T) -o wish_met(M) * wish_gone(M).
+  road_done [dyn] : road_seen(M) * wish_out(M, T) -o wish_met(M).
   %% (to {M} is done: there is nothing to withdraw)
-  back_done [dyn] : road_seen(M) * wish_back(M) -o wish_met(M) * wish_gone(M).
+  back_done [dyn] : road_seen(M) * wish_back(M) -o wish_met(M).
   % ── wished and left, or wished and done, in one breath: it is not wished anew ──
   %% (to {M}: that is over in the same breath)
   gone_wish [dyn] : $wish_gone(M) * driving_wish(M) * $asker_drives * $helm(H) * helps_driving(H) -o ().
@@ -112,11 +112,15 @@ stage act {
   % ── an answer to what is no longer wished, or is done already, is not told ──
   %% (to {M} is not wished any more: its answer is of no use)
   word_void [dyn] : $wish_back(M) * road_says(M, V) -o ().
-  %% (to {M} is over: nobody needs to hear that it will be)
+  %% (to {M} is done: nobody needs to hear that it will be)
+  word_done [dyn] : $wish_met(M) * road_says(M, V) -o ().
+  %% (to {M} is left: nobody needs to hear that it will be)
   word_gone [dyn] : $wish_gone(M) * road_says(M, V) -o ().
   % ── a refusal not told yet ──
   %% (they leave it: nobody needs to hear that it would not {M})
   unsaid_gone [dyn] : wish_unsaid(M, X) * $wish_gone(M) -o ().
+  %% (parked: nobody needs to hear that it would not {M})
+  unsaid_parked [dyn] : wish_unsaid(M, X) * $car(S) * drive_over(S) -o ().
   %% (the car does not help now: nobody needs to hear that it would not {M})
   unsaid_over [dyn] : wish_unsaid(M, X) * $helm(H) * no_wish_stands(H) -o ().
   % ── while the wheel is handed over ──
@@ -135,6 +139,8 @@ qui word_turned [dyn] : act * $driving_wish(M) * $asker_drives * $helm(H) * help
     -o act * word_aside(N, V) @first.
 %% (to {M} is wished anew: the old refusal is of no use)
 qui unsaid_anew [dyn] : act * wish_unsaid(M, X) * $driving_wish(M) * $asker_drives -o act @first.
+%% (to {M} is just done: it is not done twice; what was said with its opposite was a question already)
+qui done_again [dyn] : act * $wish_met(M) * driving_wish(M) * $asker_drives -o act @first.
 % ── while she calls the driver ──
 %% (they are falling asleep: to {M} is not for now)
 qui asleep_wish [dyn] : act * $call_open * driving_wish(M) * demanding(M) -o act @first.
@@ -167,8 +173,8 @@ qui wish_waits [dyn] : act * wished_again(M) * $wish_out(M, T) * waiting(X) -o a
 qui wish_of_rider [dyn] : act * driving_wish(M) * $asker_rides * $helm(H) * may_speak(H) -o act * for_the_driver(M).
 %% I do not know who asked me to {M}: whoever is at the wheel may say it.
 qui wish_unplaced [dyn] : act * driving_wish(M) * $asker_unplaced * $helm(H) * may_speak(H) -o act * for_the_driver(M).
-%% It could not {M}: they are awake now, and I say why.
-qui unsaid_told [dyn] : act * wish_unsaid(M, X) * $driver_is(W) * roused(W) -o act * helm_says(M, X).
+%% It could not {M}: the danger is over, and I say why.
+qui unsaid_told [dyn] : act * wish_unsaid(M, X) * $call_closed -o act * helm_says(M, X).
 %% It will {M} when it can.
 qui road_agrees [dyn] : act * road_says(M, V) * road_yes(V) * wish_out(M, T) * says_yes(T, U) * told_by(V, X)
     -o act * helm_says(M, X) * wish_out(M, U).

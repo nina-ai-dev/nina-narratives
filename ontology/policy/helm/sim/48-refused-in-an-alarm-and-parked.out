@@ -1,0 +1,7 @@
+asker_drives 1
+call_closed 1
+car(parked) 1
+driver_is(awake) 1
+headed(straight_on) 1
+helm(assisted) 1
+road(calm) 1

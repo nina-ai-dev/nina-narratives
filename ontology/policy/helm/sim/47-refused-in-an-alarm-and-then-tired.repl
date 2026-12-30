@@ -1,0 +1,19 @@
+% Review 4, 2: to pull over is refused while she calls; then they are tired, not asleep: it is told.
+assert helm(assisted)
+assert asker_drives
+assert driving_wish(pull_over)
+run 20
+retract pass_on(pull_over)
+assert road_says(pull_over,road_never)
+assert car(driving)
+assert road(calm)
+assert headed(straight_on)
+assert calling(call_free)
+assert driver_is(falling_asleep)
+run 20
+retract rouse
+retract road(busy)
+assert road(calm)
+assert driver_is(tiring)
+run 20
+state

@@ -1,0 +1,11 @@
+% Review 4, 1: to stay behind is seen done as the driver says both: she asks, and passes nothing on.
+assert helm(assisted)
+assert asker_drives
+assert driving_wish(stay_behind)
+run 20
+retract pass_on(stay_behind)
+assert driving_wish(pass_ahead)
+assert driving_wish(stay_behind)
+assert road_seen(stay_behind)
+run 20
+state

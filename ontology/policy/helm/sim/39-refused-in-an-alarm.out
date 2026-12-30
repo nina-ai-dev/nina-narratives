@@ -1,4 +1,5 @@
 asker_drives 1
+call_closed 1
 car(driving) 1
 driver_is(awake) 2
 headed(straight_on) 1
