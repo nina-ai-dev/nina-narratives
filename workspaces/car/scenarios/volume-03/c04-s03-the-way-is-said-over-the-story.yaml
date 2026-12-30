@@ -1,0 +1,10 @@
+# The Fourth Swimmer, towards the motorway: a story is being told and the road is calm. The turn is said at once and the
+# story does not stop for it. Then the road gets busy: the story breaks off, the next turn is said all the same, and the
+# story is offered back once.
+scene: V03-C04-S03
+director: ../../domains/director
+beats:
+  - {says: (keep left at the fork), stands: ["car(driving)", "road(calm)", "talking"], tells: ["word_due(guidance)"], expect: ["word_goes(guidance)"], never: [break_off, word_held, word_waits]}
+  - {says: (the slip road), ends: ["road(calm)"], stands: ["road(busy)"], tells: [went_busy, "word_due(guidance)"], expect: [break_off, "word_held(talk)", "word_goes(guidance)"], never: [word_waits]}
+  - {says: (on the motorway), ends: ["road(busy)", talking], stands: ["road(calm)"], expect: ["word_back(talk)"], never: [word_held]}
+  - {says: (nothing more is owed), never: [word_back, word_held]}

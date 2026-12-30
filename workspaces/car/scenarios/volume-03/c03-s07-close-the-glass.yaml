@@ -1,0 +1,5 @@
+# The Sitting, starting up for the hill: "Would you close the back one?" The rear window is open; Vera at the wheel asks for it shut.
+scene: V03-C03-S07
+director: ../../domains/director
+beats:
+  - {says: (the car reports the rear window down), stands: ["car(started)", "road(calm)", "asker(member)", "at(airing,here)", "going_on(airing,here)"], tells: ["asked(end,airing)"], expect: ["go(end,airing)"], never: [declined, "doing(begin,airing)"]}

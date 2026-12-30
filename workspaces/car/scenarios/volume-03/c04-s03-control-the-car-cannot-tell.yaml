@@ -1,0 +1,5 @@
+# Control: a car that cannot say how the road is does not make her mute: her question goes, and nothing is held.
+scene: V03-C04-S03
+director: ../../domains/director
+beats:
+  - {says: (no signal of the road is read), stands: ["car(driving)", "road(road_unknown)", "talking"], tells: ["word_due(question)"], expect: ["word_goes(question)"], never: [break_off, word_held, word_waits]}
