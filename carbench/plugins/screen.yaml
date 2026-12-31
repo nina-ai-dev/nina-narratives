@@ -1,0 +1,9 @@
+SCREEN_SHOW:
+  rules:
+    nothing: done
+SCREEN_FOLD:
+  rules:
+    nothing: done
+SCREEN_SIZE:
+  rules:
+    nothing: done

@@ -14,6 +14,11 @@ runtime's keeps.go), and nothing else:
   - while it concludes step_wanted, it is given next_step at once, a question of its own, at most four times;
   - afterwards only what the director's keeps.yaml names is kept. Everything else is wiped.
 
+A beat may put a request to a plugin of the car, its rules attached to the director as her host attaches them
+(carbench/plugins.py, Link): `asks: {plugin, verb, by, reads}` (reads: what the plugin reads at that moment, a set of its
+host.yaml), and `became` says how it ended: done or refused by the plugin's rules, held, doubted, turned_away or
+persons_only by hers. A scene whose plugin is not here is NOT RUN, which is not a pass (--strict: a failure).
+
 What a scene checks, beat by beat: `expect` (concluded in this beat, or kept after it), `never` (neither). An entry is
 an atom or a predicate's name. `never` over a whole scene stands beside `beats`. The words of the people are in `says`,
 for the reader: no model is asked (level 1).
@@ -36,7 +41,12 @@ os.environ.setdefault('METIS_HOME', str(ROOT))
 STEP_CAP = 4
 NAME = re.compile(r"[a-z_]\w*")
 SEEDS = (1, 2, 3)
-FIELDS = {'says', 'tells', 'stands', 'ends', 'expect', 'never'}
+FIELDS = {'says', 'tells', 'stands', 'ends', 'expect', 'never', 'asks', 'became'}
+sys.path.insert(0, str(ROOT / 'carbench'))
+
+
+class NotHere(Exception):
+    """The plugin a scene asks is not among the checkouts."""
 
 
 def pred(atom):
@@ -74,7 +84,17 @@ class Host:
         if missing:
             raise ValueError(f'ends what does not stand: {missing}')
         self.readings = [a for a in self.readings if a not in ends] + tidy(b.get('stands'))
-        fired, out = self.question(self.readings + tidy(b.get('tells')))
+        self.became, told = None, self.readings + tidy(b.get('tells'))
+        if b.get('asks'):
+            import plugins
+            a, package = b['asks'], plugins.package(b['asks']['plugin'])
+            if package is None:
+                raise NotHere(a['plugin'])
+            if tidy(a.get('reads')) not in [tidy(s) for s in package.sets(a['verb'])]:
+                raise ValueError(f"{a['plugin']} has no such readings for {a['verb']}: {a.get('reads')}")
+            self.became, fired, out = plugins.Link(self, self.seed).ask(a['plugin'], a['verb'], a['by'], tidy(a.get('reads')), told)
+        else:
+            fired, out = self.question(told)
         for _ in range(STEP_CAP):
             if 'step_wanted' not in out:
                 break
@@ -112,6 +132,8 @@ def play(path, seed, show=False, keeps=None):
             raise ValueError(f'{path.name} beat {i}: unknown {sorted(set(b) - FIELDS)}')
         fired, out = host.beat(b)
         where = f'beat {i}' + (f' ("{b["says"]}")' if b.get('says') else '')
+        if b.get('became') != host.became:
+            faults.append(f"{where}: the plugin's deed became {host.became}, not {b.get('became')}")
         for e in tidy(b.get('expect')):
             if not holds(e, out):
                 near = sorted(a for a in out if pred(a) == pred(e))
@@ -129,6 +151,8 @@ def job(args):
     path, seed, show, keeps = args
     try:
         return play(path, seed, show, keeps)
+    except NotHere as e:
+        return None, [str(e)]
     except Exception as e:                                       # a scene that cannot be played is a failure of it
         return [f'{type(e).__name__}: {e}'], []
 
@@ -139,14 +163,19 @@ def main():
     ap.add_argument('--show', action='store_true')
     ap.add_argument('--keeps', help='another list of kept names, to see which scenes rest on the list')
     ap.add_argument('--jobs', type=int, default=6)
+    ap.add_argument('--strict', action='store_true', help='a scene whose plugin is not here is a failure')
     a = ap.parse_args()
     start, seeds = time.time(), SEEDS[:1] if a.show else SEEDS
     todo = [(p, s, a.show, a.keeps) for p in a.scenes for s in seeds]
     with ProcessPoolExecutor(min(a.jobs, len(todo))) as pool:
         got = list(pool.map(job, todo))
-    bad = 0
+    bad = absent = 0
     for p in a.scenes:
         mine = [(s, g) for (q, s, *_), g in zip(todo, got) if q == p]
+        if mine[0][1][0] is None:
+            absent += 1
+            print(f'  NOT RUN  {Path(p).stem}: the plugin {mine[0][1][1][0]} is not here')
+            continue
         failed = [(s, f) for s, (f, _) in mine if f]
         bad += bool(failed)
         print(f"  {'FAIL' if failed else 'pass'}  {Path(p).stem}")
@@ -155,8 +184,8 @@ def main():
         for _, (_, lines) in mine:
             if lines:
                 print('\n'.join(lines))
-    print(f'\n{len(a.scenes)} scenes, {len(seeds)} seeds each: ' + (f'{bad} FAIL' if bad else 'ALL PASS') + f' ({time.time() - start:.0f} s)')
-    return 1 if bad else 0
+    print(f'\n{len(a.scenes)} scenes, {len(seeds)} seeds each: ' + (f'{bad} FAIL' if bad else 'ALL PASS') + (f', {absent} NOT RUN' if absent else '') + f' ({time.time() - start:.0f} s)')
+    return 1 if bad or (a.strict and absent) or absent == len(a.scenes) else 0
 
 
 if __name__ == '__main__':

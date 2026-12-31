@@ -96,6 +96,13 @@ jobs:
         with: {repository: metis-lang-dev/metis-worlds, ref: '${{ env.PIN_METIS_WORLDS }}', path: perotheia-packages/metis-worlds}
       - uses: actions/checkout@v4
         with: {repository: metis-lang-dev/metis-agent, ref: '${{ env.PIN_METIS_AGENT }}', path: perotheia-packages/metis-agent}
+      # the car's plugins that are public, their rules put on her director (carbench/plugins.py)
+      - uses: actions/checkout@v4
+        if: matrix.parts == 'carbench'
+        with: {repository: ivx-dev/ivx-hmi, ref: main, path: ivx-hmi, sparse-checkout: plugins}
+      - uses: actions/checkout@v4
+        if: matrix.parts == 'carbench'
+        with: {repository: ivx-dev/ivx-phone-plugin, ref: main, path: ivx-phone-plugin}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - uses: actions/setup-go@v5

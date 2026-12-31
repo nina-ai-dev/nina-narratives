@@ -1,0 +1,6 @@
+# On the Way Up: the barrier is down and the choir is waiting. The driver asks Nina to let somebody know. With the phone there the call is made.
+scene: V03-C02-S03
+director: ../../domains/director
+never: [turned_away, doubt]
+beats:
+  - {says: "Would you let somebody know?", stands: ["car(driving)", "road(calm)"], asks: {plugin: phone, verb: PHONE_CALL, by: owner, reads: ["line(free)"]}, became: done, expect: ["go(tell,person)"]}

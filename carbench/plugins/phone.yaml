@@ -1,0 +1,24 @@
+PHONE_CALL:
+  rules:
+    line(free): done
+    line(busy): refused
+    line(none): refused
+  asked by:
+    owner: done
+    member: done
+    guest: done
+    nina: persons_only
+    service: turned_away
+    standing: done
+PHONE_REDIAL:
+  rules:
+    line(free): done
+    line(busy): refused
+    line(none): refused
+  asked by:
+    owner: done
+    member: done
+    guest: done
+    nina: persons_only
+    service: turned_away
+    standing: done

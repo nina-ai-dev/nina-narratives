@@ -1,0 +1,5 @@
+# CONTROL: the same words with no phone in the car. Her rules let it go, the phone's refuse, and nothing counts as told.
+scene: V03-C02-S03
+director: ../../domains/director
+beats:
+  - {says: "Would you let somebody know?", stands: ["car(driving)", "road(calm)"], asks: {plugin: phone, verb: PHONE_CALL, by: owner, reads: ["line(none)"]}, became: refused, expect: ["go(tell,person)"], never: [doing, credit]}

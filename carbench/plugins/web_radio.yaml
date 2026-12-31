@@ -1,0 +1,32 @@
+RADIO_PLAY:
+  rules:
+    nothing: done
+  asked by:
+    owner: done
+    member: done
+    guest: done
+    nina: done
+    service: turned_away
+    standing: done
+RADIO_NEXT:
+  rules:
+    sounding: done
+    quiet: refused
+  asked by:
+    owner: done
+    member: done
+    guest: done
+    nina: persons_only
+    service: turned_away
+    standing: done
+RADIO_STOP:
+  rules:
+    sounding: done
+    quiet: refused
+  asked by:
+    owner: done
+    member: done
+    guest: done
+    nina: done
+    service: turned_away
+    standing: done

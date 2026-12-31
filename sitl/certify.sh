@@ -100,9 +100,11 @@ if part generated; then
 fi
 
 # 2. The composition and the semantic world, every scenario.
-if part scenarios; then
+if part scenarios || part tests; then   # the tests drive them too
 (cd "$ROOT/sitl/semworld-step" && GOWORK=off go build -o semworld-step .)
 (cd "$ROOT/sitl/voice" && GOWORK=off go build -o voice .)   # the kitchen's voice scenarios (the voice loop's pi stand-in)
+fi
+if part scenarios; then
 set +e
 (cd "$ROOT" && "$METIS_PY" sitl/regress.py --part "$SCENARIOS") > "$W/regress" 2>&1
 rc=$?
