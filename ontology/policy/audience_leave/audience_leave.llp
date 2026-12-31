@@ -1,0 +1,50 @@
+% V03-C03-S04, C05-S04, C08-S03/04. Exact audience of a picture or sound.
+catalog onto_audience_leave 1.
+types (company_key viewing_word).
+namespace audience_leave produce (dyn).
+pred maker_speaks : audience_leave.
+pred maker_allows(company_key) : audience_leave.
+pred leave_stands(company_key) : audience_leave.
+pred leave_asked(company_key) : audience_leave.
+pred audience_now(company_key) : audience_leave.
+pred show_for(company_key) : audience_leave.
+pred showing_for(company_key) : audience_leave.
+pred take_down : audience_leave.
+pred item_end : audience_leave.
+pred copy_wanted : audience_leave.
+pred viewing_says(viewing_word) : audience_leave.
+pred show_once(company_key) : audience_leave.
+pred stop_showing : audience_leave.
+
+stage act {
+  %% The maker agreed to this audience.
+  viewing_allow [dyn] : maker_allows(A) * $maker_speaks -o leave_stands(A).
+  %% An answer replaces the open question.
+  viewing_given [dyn] : leave_asked(A) * $leave_stands(A) -o ().
+  %% It is the same leave.
+  viewing_once [dyn] : leave_stands(A) * leave_stands(A) -o leave_stands(A).
+  %% We have dealt with that question.
+  viewing_answered [dyn] : leave_asked(A) * leave_asked(A) -o leave_asked(A).
+  %% The maker has taken it back.
+  viewing_revoke [dyn] : leave_stands(A) * $take_down -o leave_asked(A).
+  %% Its time is over.
+  viewing_end [dyn] : leave_stands(A) * $item_end -o ().
+  %% The question goes with the item.
+  viewing_forget [dyn] : leave_asked(A) * $item_end -o ().
+  %% It has expired.
+  viewing_expired [dyn] : show_for(A) * $item_end -o viewing_says(keep_back).
+  %% Take it down now.
+  viewing_cancel [dyn] : show_for(A) * $take_down -o viewing_says(keep_back).
+  %% I have no leave to make a copy.
+  viewing_copy [dyn] : copy_wanted -o viewing_says(no_copy).
+}
+%% Only the agreed people are here.
+qui viewing_start [dyn] : act * show_for(A) * $leave_stands(A) * $audience_now(A) -o act * show_once(A) @first.
+%% I already have the maker's answer or have asked once.
+qui viewing_wait [dyn] : act * show_for(A) * $leave_asked(A) -o act * viewing_says(keep_back) @first.
+%% I will ask the maker about this audience.
+qui viewing_ask [dyn] : act * show_for(A) * $audience_now(A) -o act * leave_asked(A) * viewing_says(ask_maker).
+%% The agreed audience has not changed.
+qui viewing_continue [dyn] : act * showing_for(A) * $leave_stands(A) * $audience_now(A) -o act @first.
+%% I will stop it here.
+qui viewing_stop [dyn] : act * showing_for(A) -o act * stop_showing.

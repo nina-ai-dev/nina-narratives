@@ -1,0 +1,4 @@
+% wider (control)
+assert maker_allows(wider_company)
+run 50
+state

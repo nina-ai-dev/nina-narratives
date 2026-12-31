@@ -1,0 +1,6 @@
+% quiet (control)
+assert quiet_for(question)
+assert road(calm)
+assert word_time(alone_only)
+run 50
+state

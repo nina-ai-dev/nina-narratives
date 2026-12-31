@@ -1,0 +1,4 @@
+% voice (control)
+assert teller_live
+run 50
+state

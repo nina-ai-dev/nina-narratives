@@ -1,0 +1,9 @@
+% quiet
+assert word_promised(alone_only)
+assert listener_here
+assert nobody_else
+assert word_time(alone_only)
+assert quiet_for(question)
+assert road(calm)
+run 50
+state

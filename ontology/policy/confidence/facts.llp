@@ -1,0 +1,3 @@
+catalog onto_confidence_facts 1.
+type word_mode {alone_only aside_allowed}.
+type confidence_word {ask_in_private use_earpiece keep_confidence put_offer}.

@@ -1,0 +1,5 @@
+% lorry (control)
+assert road_topic(pass_ahead)
+assert asker_drives
+run 50
+state

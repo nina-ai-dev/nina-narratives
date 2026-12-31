@@ -1,0 +1,7 @@
+scene: V03-C09-S03
+director: ../../domains/director
+beats:
+  - says: Nell asks only about the bus.
+    tells: [asker_rides, word_due(direct_reply), road(calm)]
+    expect: [word_goes(direct_reply)]
+    never: [confidence_says]

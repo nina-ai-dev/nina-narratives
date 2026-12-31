@@ -1,0 +1,4 @@
+% inside (control)
+assert car(parked)
+run 50
+state

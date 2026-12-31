@@ -1,0 +1,6 @@
+% hand
+assert manual_only
+assert asked(set,adjusting)
+assert asker(owner)
+run 50
+state

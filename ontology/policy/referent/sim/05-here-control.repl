@@ -1,0 +1,5 @@
+% here (control)
+assert current_zone
+assert asker_drives
+run 50
+state

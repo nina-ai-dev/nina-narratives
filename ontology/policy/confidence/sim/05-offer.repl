@@ -1,0 +1,5 @@
+% offer
+assert offer_ready
+assert road(calm)
+run 50
+state

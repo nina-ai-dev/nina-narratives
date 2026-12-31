@@ -1,0 +1,7 @@
+% alone (control)
+assert listener_here
+assert nobody_else
+assert road(calm)
+assert word_time(alone_only)
+run 50
+state

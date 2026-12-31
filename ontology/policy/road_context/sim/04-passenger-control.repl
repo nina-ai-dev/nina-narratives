@@ -1,0 +1,6 @@
+% passenger (control)
+assert same_option(lane_left)
+assert asker_rides
+assert helm(assisted)
+run 50
+state

@@ -1,0 +1,6 @@
+% ear (control)
+assert word_time(aside_allowed)
+assert private_way(tell,person)
+assert road(calm)
+run 50
+state

@@ -1,0 +1,6 @@
+% no repeat
+assert leave_asked(original_company)
+assert show_for(original_company)
+assert audience_now(original_company)
+run 50
+state

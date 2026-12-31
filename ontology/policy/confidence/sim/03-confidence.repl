@@ -1,0 +1,4 @@
+% confidence
+assert confidence_touched
+run 50
+state

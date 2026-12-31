@@ -1,0 +1,5 @@
+audience_now(wider_company) 1
+leave_stands(original_company) 1
+leave_stands(wider_company) 1
+maker_speaks 1
+show_once(wider_company) 1

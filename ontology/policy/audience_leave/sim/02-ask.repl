@@ -1,0 +1,5 @@
+% ask
+assert show_for(wider_company)
+assert audience_now(wider_company)
+run 50
+state

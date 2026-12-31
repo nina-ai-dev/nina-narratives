@@ -1,0 +1,7 @@
+% decline
+assert offer_declined
+run 50
+assert offer_ready
+assert road(calm)
+run 50
+state

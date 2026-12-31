@@ -1,0 +1,11 @@
+scene: V03-C11-S04
+director: ../../domains/director
+beats:
+  - says: Felix asks during a manoeuvre.
+    tells: [road(busy), word_due(direct_reply), asker_rides]
+    expect: [word_held(direct_reply)]
+    never: [word_goes, pass_on]
+  - says: The answer returns to Felix on the quiet stretch.
+    tells: [road(calm)]
+    expect: [word_back(direct_reply)]
+    never: [pass_on, word_held]

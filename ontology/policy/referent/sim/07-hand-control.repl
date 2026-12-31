@@ -1,0 +1,4 @@
+% hand (control)
+assert asker(owner)
+run 50
+state

@@ -1,0 +1,5 @@
+% voice
+assert recording_on
+assert teller_live
+run 50
+state

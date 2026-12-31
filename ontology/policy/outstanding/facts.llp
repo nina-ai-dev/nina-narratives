@@ -1,0 +1,3 @@
+catalog onto_outstanding_facts 1.
+type matter_key {this_matter another_matter}.
+type story_instruction {stop_at_word request_from_mark}.

@@ -1,0 +1,25 @@
+scene: V03-C03-S04
+director: ../../domains/director
+beats:
+  - says: The artist gives leave for this showing.
+    tells: [maker_speaks, maker_allows(original_company)]
+    expect: [leave_stands(original_company)]
+    never: [show_once]
+  - says: Only the agreed viewers are there.
+    tells: [audience_now(original_company), show_for(original_company)]
+    expect: [show_once(original_company)]
+    never: [viewing_says]
+  - says: The screen opens the viewer after the check.
+    tells: [audience_now(original_company), showing_for(original_company)]
+    expect: [leave_stands]
+    never: [stop_showing]
+    asks: {plugin: screen, verb: SCREEN_SHOW, by: member, reads: []}
+    became: done
+  - says: Take it down.
+    tells: [take_down, showing_for(original_company), audience_now(original_company)]
+    expect: [stop_showing]
+    never: [leave_stands, show_once]
+  - says: No forwarding or copy.
+    tells: [copy_wanted]
+    expect: [viewing_says(no_copy)]
+    never: [show_once, go]

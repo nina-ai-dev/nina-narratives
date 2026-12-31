@@ -1,0 +1,7 @@
+% show
+assert maker_speaks
+assert maker_allows(original_company)
+assert audience_now(original_company)
+assert show_for(original_company)
+run 50
+state

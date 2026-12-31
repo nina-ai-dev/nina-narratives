@@ -1,0 +1,7 @@
+% teller (control)
+assert story_mark
+assert story_again
+assert story_end
+assert road(calm)
+run 50
+state

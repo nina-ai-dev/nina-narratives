@@ -1,0 +1,10 @@
+scene: V03-C07-S02
+director: ../../domains/director
+beats:
+  - says: The first estimate is a direct reply.
+    tells: [road(calm), word_due(direct_reply)]
+    expect: [word_goes(direct_reply)]
+    never: [say_revision, pass_on]
+  - says: The hotel confirms charging without changing either estimate.
+    tells: [road(calm)]
+    never: [say_revision]

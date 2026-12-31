@@ -1,0 +1,15 @@
+scene: V03-C01-S06
+director: ../../domains/director
+beats:
+  - says: On the way back, when it is just us, ask whether I spoke to Elena.
+    tells: [word_promised(alone_only)]
+    expect: [word_waiting(alone_only)]
+    never: [confidence_says, go]
+  - says: Elena is still here. The earpiece cannot replace the requested solitude.
+    tells: [road(calm), word_time(alone_only), listener_here, 'private_way(tell,person)']
+    expect: [word_waiting]
+    never: [confidence_says, go]
+  - says: The car cannot tell who is left.
+    tells: [word_time(alone_only), road(calm), trip_ended]
+    expect: [word_waiting]
+    never: [confidence_says, go]

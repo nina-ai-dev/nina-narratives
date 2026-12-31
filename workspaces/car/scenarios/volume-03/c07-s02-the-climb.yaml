@@ -1,0 +1,14 @@
+scene: V03-C07-S02
+director: ../../domains/director
+beats:
+  - says: The range estimate has fallen on the climb. Say that it changed.
+    tells: [estimate_changed(range_left)]
+    expect: [say_revision(range_left)]
+    never: [pass_on]
+  - says: At the charger the revised time is shorter.
+    tells: [car(parked), estimate_changed(time_left)]
+    expect: [say_revision(time_left)]
+    never: [say_revision(range_left), pass_on]
+  - says: No further change.
+    tells: [car(parked)]
+    never: [say_revision]

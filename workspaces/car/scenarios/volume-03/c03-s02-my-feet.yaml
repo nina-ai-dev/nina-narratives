@@ -1,0 +1,14 @@
+scene: V03-C03-S02
+director: ../../domains/director
+beats:
+  - says: Vera was a passenger last time.
+    tells: [for_speaker, asker_rides, current_zone]
+    expect: [use_here]
+  - says: Warm my feet. Vera is at the wheel now.
+    tells: [for_speaker, asker_drives, current_zone]
+    expect: [use_here]
+    never: [referent_says]
+  - says: The map routes both requests to her current side.
+    tells: [asker(member), asker_drives, 'asked(begin,heating)', 'asked(end,seat_tempering)']
+    expect: ['go(begin,heating)', 'go(end,seat_tempering)']
+    never: ['go(set,adjusting)']

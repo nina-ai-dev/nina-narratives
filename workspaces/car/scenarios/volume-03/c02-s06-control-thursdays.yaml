@@ -1,0 +1,7 @@
+scene: V03-C02-S06
+director: ../../domains/director
+beats:
+  - says: Both ask for rehearsal to go on the calendar.
+    tells: [asker(member), 'asked(set,appointment)']
+    expect: ['held(set,appointment)']
+    never: [left, go]

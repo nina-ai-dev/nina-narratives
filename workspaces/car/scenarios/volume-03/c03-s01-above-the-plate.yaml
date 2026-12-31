@@ -1,0 +1,15 @@
+scene: V03-C03-S01
+director: ../../domains/director
+beats:
+  - says: Which lamp do you mean?
+    tells: [choice_needed(lighting), car(parked)]
+    expect: [referent_says(which_item), choice_asked(lighting)]
+    never: [try_next, go]
+  - says: They are still talking about the light.
+    tells: [choice_needed(lighting)]
+    expect: [choice_asked(lighting)]
+    never: [referent_says, try_next]
+  - says: The lamp over the plate. Nina cannot read it. Can somebody outside check?
+    tells: [choice_end(lighting), check_item]
+    expect: [referent_says(ask_outside)]
+    never: [report_reading, choice_asked, go]

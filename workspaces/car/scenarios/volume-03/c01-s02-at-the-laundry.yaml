@@ -1,0 +1,15 @@
+scene: V03-C01-S02
+director: ../../domains/director
+beats:
+  - says: Lida wants a private word at the laundry.
+    tells: [word_promised(aside_allowed)]
+    expect: [word_waiting]
+    never: [confidence_says]
+  - says: There is no private channel.
+    tells: [road(calm), listener_here, word_time(aside_allowed)]
+    expect: [word_waiting]
+    never: [confidence_says]
+  - says: Lida agrees to a different public cue instead.
+    tells: [word_cancelled(aside_allowed), road(calm), word_due(talk)]
+    expect: [word_goes(talk)]
+    never: [word_waiting, confidence_says]

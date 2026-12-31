@@ -1,0 +1,4 @@
+% unknown (control)
+assert show_for(original_company)
+run 50
+state

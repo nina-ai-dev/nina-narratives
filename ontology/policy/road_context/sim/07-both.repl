@@ -1,0 +1,6 @@
+% both
+assert fit_question
+assert body_fits
+assert exit_clear
+run 50
+state

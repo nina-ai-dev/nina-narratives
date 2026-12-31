@@ -1,0 +1,6 @@
+% continue
+assert story_mark
+assert story_again
+assert road(calm)
+run 50
+state

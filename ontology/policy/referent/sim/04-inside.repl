@@ -1,0 +1,5 @@
+% inside
+assert check_item
+assert has_reading
+run 50
+state

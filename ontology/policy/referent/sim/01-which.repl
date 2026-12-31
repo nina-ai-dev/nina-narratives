@@ -1,0 +1,6 @@
+% which
+assert choice_needed(lighting)
+run 50
+assert choice_needed(lighting)
+run 50
+state

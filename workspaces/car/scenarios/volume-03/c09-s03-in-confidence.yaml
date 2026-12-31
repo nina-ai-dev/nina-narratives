@@ -1,0 +1,11 @@
+scene: V03-C09-S03
+director: ../../domains/director
+beats:
+  - says: Nell asks how Elena is. Nina says only that they spoke privately.
+    tells: [confidence_touched, asker_rides, road(calm)]
+    expect: [confidence_says(keep_confidence)]
+    never: [word_goes, go, rouse]
+  - says: Nell asks for the bus stop.
+    tells: [road(calm), word_due(direct_reply)]
+    expect: [word_goes(direct_reply)]
+    never: [confidence_says]

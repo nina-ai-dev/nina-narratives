@@ -1,0 +1,10 @@
+scene: V03-C11-S04
+director: ../../domains/director
+beats:
+  - says: Felix returns and asks what the notice said. Nina answers him even in quiet.
+    tells: [road(calm), word_due(direct_reply), quiet_for(direct_reply), asker_rides]
+    expect: [word_goes(direct_reply)]
+    never: [pass_on, word_held]
+  - says: The sign does not direct the car.
+    tells: [helm(assisted)]
+    never: [pass_on, wish_out]

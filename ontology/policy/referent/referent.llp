@@ -1,0 +1,58 @@
+% V03-C03-S01/02/05. Resolve the reference before submitting an action.
+% needs: location driving activity
+catalog onto_referent 1.
+types (class deed referent_word).
+bwd safe_sample(class).
+bwd hand_control(class).
+namespace referent produce (dyn).
+pred choice_needed(class) : referent.
+pred choice_asked(class) : referent.
+pred choice_end(class) : referent.
+pred auto_undo(class) : referent.
+pred try_next(class) : referent.
+pred check_item : referent.
+pred has_reading : referent.
+pred report_reading : referent.
+pred for_speaker : referent.
+pred current_zone : referent.
+pred use_here : referent.
+pred manual_only : referent.
+pred referent_says(referent_word) : referent.
+
+stage act {
+  %% That choice no longer needs a question.
+  referent_end [dyn] : choice_asked(K) * $choice_end(K) -o ().
+  %% We are through with that choice.
+  referent_over [dyn] : choice_needed(K) * $choice_end(K) -o ().
+  %% I cannot try that control.
+  referent_no_trial [dyn] : choice_needed(K) * $referent_says(use_controls) * hand_control(K) -o ().
+  %% I have a reading for that one.
+  referent_read [dyn] : check_item * $has_reading -o report_reading.
+  %% I use the place where you are speaking now.
+  referent_here [dyn] : for_speaker * $current_zone * $asker_drives -o use_here.
+  %% I use what serves your place now.
+  referent_rider [dyn] : for_speaker * $current_zone * $asker_rides -o use_here.
+  %% Please use its physical control.
+  referent_manual [dyn] : manual_only -o referent_says(use_controls).
+  %% The control is manual even after a request.
+  referent_stop [dyn] : go(D, K) * $referent_says(use_controls) * hand_control(K) * applying(D, K) -o turned_away(D, K).
+  %% Private operation is manual too.
+  referent_private [dyn] : go_alone(D, K) * $referent_says(use_controls) * hand_control(K) * applying(D, K) -o turned_away(D, K).
+  %% A yes cannot move this control.
+  referent_yes [dyn] : release(D, K) * $referent_says(use_controls) * hand_control(K) * applying(D, K) -o turned_away(D, K).
+  %% A standing yes cannot move it either.
+  referent_always [dyn] : release_always(D, K) * $referent_says(use_controls) * hand_control(K) * applying(D, K) -o turned_away(D, K).
+  %% I leave it to you.
+  referent_idea [dyn] : propose(D, K) * $referent_says(use_controls) * hand_control(K) * applying(D, K) -o turned_away(D, K).
+  %% I have asked about that one.
+  referent_wait [dyn] : choice_needed(K) * $choice_asked(K) -o ().
+}
+%% A momentary light, then back as it was.
+qui referent_trial [dyn] : act * choice_needed(K) * $auto_undo(K) * safe_sample(K) * $car(parked)
+    -o act * try_next(K) @first.
+%% Which one?
+qui referent_ask [dyn] : act * choice_needed(K) -o act * choice_asked(K) * referent_says(which_item).
+%% I cannot read it from inside. Could someone outside check it?
+qui referent_outside [dyn] : act * check_item -o act * referent_says(ask_outside).
+%% Where are you now?
+qui referent_where [dyn] : act * for_speaker -o act * referent_says(locate_speaker).

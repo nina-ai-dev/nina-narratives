@@ -1,0 +1,5 @@
+% which (control)
+assert choice_needed(lighting)
+assert choice_end(lighting)
+run 50
+state

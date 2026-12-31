@@ -1,0 +1,48 @@
+% V03-C04-S05/08. A reminder can be settled, a reading can be interrupted.
+% needs: listener moment
+catalog onto_outstanding 1.
+types (matter_key story_instruction).
+namespace outstanding produce (dyn).
+pred remind_me(matter_key) : outstanding.
+pred reminder_open(matter_key) : outstanding.
+pred notice_due(matter_key) : outstanding.
+pred matter_settled(matter_key) : outstanding.
+pred remind_now(matter_key) : outstanding.
+pred recording_on : outstanding.
+pred teller_live : outstanding.
+pred story_stop : outstanding.
+pred story_again : outstanding.
+pred story_mark : outstanding.
+pred story_end : outstanding.
+pred player_step(story_instruction) : outstanding.
+
+stage act {
+  %% I will remind you about that.
+  notice_set [dyn] : remind_me(K) -o reminder_open(K).
+  %% It is the same matter.
+  notice_once [dyn] : reminder_open(K) * reminder_open(K) -o reminder_open(K).
+  %% Somebody has already dealt with it.
+  notice_settled [dyn] : reminder_open(K) * $matter_settled(K) -o ().
+  %% You asked for quiet.
+  notice_quiet [dyn] : notice_due(K) * $quiet_for(talk) -o ().
+  %% I stop at your word.
+  story_halt [dyn] : recording_on * $story_stop -o player_step(stop_at_word) * story_mark.
+  %% I leave it to the teller.
+  story_yield [dyn] : recording_on * $teller_live -o player_step(stop_at_word) * story_mark.
+  %% I will keep the new position.
+  story_once [dyn] : story_mark * story_mark -o story_mark.
+  %% That was the end.
+  story_finish [dyn] : story_mark * $story_end -o ().
+  %% It is playing already.
+  story_busy [dyn] : story_again * $recording_on -o ().
+  %% You asked me to stop.
+  story_no [dyn] : story_again * $story_stop -o ().
+  %% They are telling it themselves.
+  story_person [dyn] : story_again * $teller_live -o ().
+  %% I leave the recording silent.
+  story_silent [dyn] : story_again * $quiet_for(talk) -o ().
+}
+%% Your reminder is due.
+qui notice_now [dyn] : act * reminder_open(K) * notice_due(K) * $road(S) * gentle(S) -o act * remind_now(K).
+%% I will check whether we can continue from that word.
+qui story_continue [dyn] : act * story_again * $story_mark * $road(S) * gentle(S) -o act * player_step(request_from_mark).

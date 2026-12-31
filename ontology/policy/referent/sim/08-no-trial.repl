@@ -1,0 +1,6 @@
+% no trial
+assert auto_undo(lighting)
+assert choice_needed(lighting)
+assert car(driving)
+run 50
+state

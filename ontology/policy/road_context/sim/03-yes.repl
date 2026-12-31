@@ -1,0 +1,7 @@
+% yes
+assert option_yes(pass_ahead)
+assert same_option(pass_ahead)
+assert asker_drives
+assert helm(assisted)
+run 50
+state

@@ -1,0 +1,9 @@
+% wider
+assert maker_speaks
+assert maker_allows(original_company)
+run 50
+assert maker_allows(wider_company)
+assert show_for(wider_company)
+assert audience_now(wider_company)
+run 50
+state

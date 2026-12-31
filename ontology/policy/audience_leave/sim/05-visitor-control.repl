@@ -1,0 +1,4 @@
+% visitor (control)
+assert audience_now(different_company)
+run 50
+state

@@ -1,0 +1,4 @@
+% no copy
+assert copy_wanted
+run 50
+state

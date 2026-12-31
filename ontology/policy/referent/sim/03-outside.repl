@@ -1,0 +1,4 @@
+% outside
+assert check_item
+run 50
+state

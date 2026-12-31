@@ -1,0 +1,11 @@
+scene: V03-C03-S01
+director: ../../domains/director
+beats:
+  - says: Which lamp do you mean?
+    tells: [choice_needed(lighting), car(parked)]
+    expect: [referent_says(which_item), choice_asked(lighting)]
+    never: [try_next, go]
+  - says: The reading lamp has a live indication.
+    tells: [choice_end(lighting), check_item, has_reading]
+    expect: [report_reading]
+    never: [referent_says, choice_asked]

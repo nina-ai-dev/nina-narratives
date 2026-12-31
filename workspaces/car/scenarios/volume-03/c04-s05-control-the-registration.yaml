@@ -1,0 +1,18 @@
+scene: V03-C04-S05
+director: ../../domains/director
+beats:
+  - says: Ina asks for notice before the borrowed car’s parking time runs out.
+    tells: [remind_me(this_matter)]
+    expect: [reminder_open(this_matter)]
+    never: [remind_now]
+  - says: The slip names Elena’s other car.
+    tells: [matter_settled(another_matter)]
+    expect: [reminder_open(this_matter)]
+    never: [remind_now]
+  - says: Ina still needs the notice.
+    tells: [notice_due(this_matter), road(calm)]
+    expect: [remind_now(this_matter)]
+    never: [reminder_open]
+  - says: The notification would have been due.
+    tells: [road(calm), notice_due(this_matter)]
+    never: [reminder_open, remind_now, word_goes]

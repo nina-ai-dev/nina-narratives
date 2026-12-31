@@ -1,0 +1,4 @@
+% changed
+assert estimate_changed(time_left)
+run 50
+state

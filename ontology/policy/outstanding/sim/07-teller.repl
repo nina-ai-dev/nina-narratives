@@ -1,0 +1,7 @@
+% teller
+assert story_mark
+assert story_again
+assert teller_live
+assert road(calm)
+run 50
+state

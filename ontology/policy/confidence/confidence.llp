@@ -1,0 +1,56 @@
+% V03-C01-S01/02/06, C09-S03. A word for one listener is never an order.
+% needs: sharing listener later
+catalog onto_confidence 1.
+types (word_mode confidence_word).
+namespace confidence produce (dyn).
+pred word_promised(word_mode) : confidence.
+pred word_waiting(word_mode) : confidence.
+pred word_time(word_mode) : confidence.
+pred word_secluded(word_mode) : confidence.
+pred word_cancelled(word_mode) : confidence.
+pred listener_here : confidence.
+pred nobody_else : confidence.
+pred confidence_touched : confidence.
+pred offer_ready : confidence.
+pred offer_declined : confidence.
+pred offer_closed : confidence.
+pred offer_end : confidence.
+pred confidence_says(confidence_word) : confidence.
+
+stage act {
+  %% I will keep the question for you.
+  confidence_keep [dyn] : word_promised(M) -o word_waiting(M).
+  %% It is the same question.
+  confidence_once [dyn] : word_waiting(M) * word_waiting(M) -o word_waiting(M).
+  %% That question is over.
+  confidence_drop [dyn] : word_waiting(M) * $word_cancelled(M) -o ().
+  %% You asked for quiet. The question can wait.
+  confidence_quiet [dyn] : word_time(M) * $quiet_for(question) -o ().
+  %% An unsolicited suggestion can wait too.
+  confidence_spare [dyn] : offer_ready * $quiet_for(question) -o ().
+  %% This occasion must still be true when the road clears.
+  confidence_busy [dyn] : word_secluded(M) * $road(S) * taxing(S) -o ().
+  %% You declined this offer.
+  confidence_no [dyn] : offer_declined -o offer_closed.
+  %% I remember your answer.
+  confidence_same [dyn] : offer_closed * offer_closed -o offer_closed.
+  %% The occasion for that offer has passed.
+  confidence_clear [dyn] : offer_closed * $offer_end -o ().
+  %% That offer is over.
+  confidence_over [dyn] : offer_ready * $offer_end -o ().
+  %% I will leave it there.
+  confidence_leave [dyn] : offer_ready * $offer_closed -o ().
+  %% That was told to me in private.
+  confidence_reply [dyn] : confidence_touched -o confidence_says(keep_confidence).
+}
+%% There is nobody else here. Choose the channel before deciding when to speak.
+qui confidence_channel [dyn] : act * word_time(M) * $listener_here * $nobody_else * $word_waiting(M)
+    -o act * word_secluded(M) @first.
+%% I can ask you now while we are alone, once the alarm has had its turn.
+qui confidence_alone [dyn] : act * word_waiting(M) * word_secluded(M) * $road(S) * gentle(S)
+    -o act * confidence_says(ask_in_private).
+%% I can speak into your ear alone.
+qui confidence_ear [dyn] : act * word_waiting(aside_allowed) * word_time(aside_allowed) * $listener_here * $private_way(tell, person) * $road(S) * gentle(S)
+    -o act * confidence_says(use_earpiece).
+%% Would you like that?
+qui confidence_offer [dyn] : act * offer_ready * $road(S) * gentle(S) -o act * confidence_says(put_offer).

@@ -1,0 +1,5 @@
+% stop
+assert recording_on
+assert story_stop
+run 50
+state

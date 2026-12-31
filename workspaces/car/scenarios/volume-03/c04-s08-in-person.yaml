@@ -1,0 +1,10 @@
+scene: V03-C04-S08
+director: ../../domains/director
+beats:
+  - says: Ina begins the story herself as the recording plays.
+    tells: [teller_live, recording_on]
+    expect: [player_step(stop_at_word), story_mark]
+  - says: She pauses.
+    tells: [road(calm)]
+    expect: [story_mark]
+    never: [player_step]

@@ -1,0 +1,5 @@
+% somebody else (control)
+assert remind_me(this_matter)
+assert matter_settled(this_matter)
+run 50
+state

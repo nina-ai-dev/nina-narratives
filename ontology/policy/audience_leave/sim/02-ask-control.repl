@@ -1,0 +1,4 @@
+% ask (control)
+assert show_for(wider_company)
+run 50
+state

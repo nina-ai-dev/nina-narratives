@@ -1,0 +1,5 @@
+% no trial (control)
+assert car(driving)
+assert auto_undo(lighting)
+run 50
+state

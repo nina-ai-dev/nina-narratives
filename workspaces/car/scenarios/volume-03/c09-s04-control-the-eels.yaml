@@ -1,0 +1,7 @@
+scene: V03-C09-S04
+director: ../../domains/director
+beats:
+  - says: Elena asks for the rest of the recording instead.
+    tells: [asker(member), 'asked(resume,play)']
+    expect: ['go(resume,play)']
+    never: [left]

@@ -1,0 +1,4 @@
+% stop (control)
+assert story_stop
+run 50
+state

@@ -1,0 +1,4 @@
+% withdraw (control)
+assert word_cancelled(alone_only)
+run 50
+state

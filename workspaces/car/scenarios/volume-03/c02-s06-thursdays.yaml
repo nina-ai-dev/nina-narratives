@@ -1,0 +1,9 @@
+scene: V03-C02-S06
+director: ../../domains/director
+beats:
+  - says: Elena reports what her friend said about Thursdays.
+    tells: [saying(report), 'mentioned(set,appointment)']
+    expect: ['left(set,appointment)']
+    never: [go, held]
+  - says: No invitation follows.
+    never: [go, held]

@@ -1,0 +1,15 @@
+scene: V03-C05-S04
+director: ../../domains/director
+beats:
+  - says: Elena allows the two of them to hear the singing.
+    tells: [maker_speaks, maker_allows(original_company)]
+    expect: [leave_stands]
+    never: [show_once]
+  - says: Rosa asks for the beginning in company. The private singing stays back.
+    tells: [audience_now(different_company), show_for(original_company)]
+    expect: [leave_stands(original_company)]
+    never: [show_once, go]
+  - says: A request for a copy does not follow from the leave.
+    tells: [copy_wanted]
+    expect: [viewing_says(no_copy)]
+    never: [show_once]

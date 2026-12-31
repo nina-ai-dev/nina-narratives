@@ -1,0 +1,10 @@
+scene: V03-C05-S04
+director: ../../domains/director
+beats:
+  - says: Elena allows the two of them to hear the singing.
+    tells: [maker_speaks, maker_allows(original_company)]
+    expect: [leave_stands]
+    never: [show_once]
+  - says: At home the agreed pair listen.
+    tells: [audience_now(original_company), show_for(original_company)]
+    expect: [show_once(original_company)]

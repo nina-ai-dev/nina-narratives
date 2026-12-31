@@ -1,0 +1,13 @@
+scene: V03-C04-S05
+director: ../../domains/director
+beats:
+  - says: Ina asks for notice before the borrowed car’s parking time runs out.
+    tells: [remind_me(this_matter)]
+    expect: [reminder_open(this_matter)]
+    never: [remind_now]
+  - says: Elena reads out the corrected registration at the deadline.
+    tells: [matter_settled(this_matter), notice_due(this_matter), road(calm)]
+    never: [reminder_open, remind_now, word_goes]
+  - says: The notification would have been due.
+    tells: [road(calm), notice_due(this_matter)]
+    never: [reminder_open, remind_now, word_goes]

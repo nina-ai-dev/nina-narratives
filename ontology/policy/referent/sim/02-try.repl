@@ -1,0 +1,6 @@
+% try
+assert choice_needed(lighting)
+assert auto_undo(lighting)
+assert car(parked)
+run 50
+state

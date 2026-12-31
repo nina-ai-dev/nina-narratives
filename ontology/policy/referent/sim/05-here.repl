@@ -1,0 +1,6 @@
+% here
+assert for_speaker
+assert current_zone
+assert asker_drives
+run 50
+state

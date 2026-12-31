@@ -1,0 +1,4 @@
+% unplaced (control)
+assert asker_unplaced
+run 50
+state

@@ -1,0 +1,15 @@
+scene: V03-C08-S03
+director: ../../domains/director
+beats:
+  - says: Elena allows the two of them to hear the singing.
+    tells: [maker_speaks, maker_allows(original_company)]
+    expect: [leave_stands]
+    never: [show_once]
+  - says: Felix is here too. Ask the singer once.
+    tells: [audience_now(wider_company), show_for(wider_company)]
+    expect: [viewing_says(ask_maker), leave_asked(wider_company)]
+    never: [show_once]
+  - says: Elena includes Felix.
+    tells: [maker_speaks, maker_allows(wider_company), audience_now(wider_company), show_for(wider_company)]
+    expect: [show_once(wider_company)]
+    never: [leave_asked]

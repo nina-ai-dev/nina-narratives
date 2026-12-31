@@ -1,0 +1,5 @@
+% try (control)
+assert auto_undo(lighting)
+assert car(parked)
+run 50
+state

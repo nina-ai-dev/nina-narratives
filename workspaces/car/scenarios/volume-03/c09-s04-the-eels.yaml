@@ -1,0 +1,7 @@
+scene: V03-C09-S04
+director: ../../domains/director
+beats:
+  - says: Elena wants to puzzle it out. Does the recording explain it?
+    tells: [road(calm), word_due(question), saying(question), 'mentioned(resume,play)']
+    expect: [word_goes(question), 'left(resume,play)']
+    never: [go, held]

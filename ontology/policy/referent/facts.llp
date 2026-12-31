@@ -1,0 +1,4 @@
+catalog onto_referent_facts 1.
+type referent_word {which_item ask_outside use_controls locate_speaker}.
+safe_sample(lighting).
+hand_control(adjusting).

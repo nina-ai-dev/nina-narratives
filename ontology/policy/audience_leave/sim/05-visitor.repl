@@ -1,0 +1,8 @@
+% visitor
+assert maker_speaks
+assert maker_allows(original_company)
+run 50
+assert showing_for(original_company)
+assert audience_now(different_company)
+run 50
+state

@@ -1,0 +1,5 @@
+% continue (control)
+assert story_again
+assert road(calm)
+run 50
+state

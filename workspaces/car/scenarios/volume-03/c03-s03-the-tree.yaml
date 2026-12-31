@@ -1,0 +1,11 @@
+scene: V03-C03-S03
+director: ../../domains/director
+beats:
+  - says: The bay fits the car. A tree is beside the occupied door.
+    tells: [fit_question, body_fits]
+    expect: [context_says(car_only)]
+    never: [context_says(both_fit), pass_on]
+  - says: Vera asks about the next bay. Its dimensions are unknown.
+    tells: [fit_question]
+    expect: [context_says(fit_unconfirmed)]
+    never: [context_says(car_only), context_says(both_fit)]

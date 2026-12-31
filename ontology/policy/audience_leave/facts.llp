@@ -1,0 +1,3 @@
+catalog onto_audience_leave_facts 1.
+type company_key {original_company different_company wider_company}.
+type viewing_word {ask_maker no_copy keep_back}.

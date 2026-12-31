@@ -1,0 +1,5 @@
+% no repeat (control)
+assert leave_asked(original_company)
+assert item_end
+run 50
+state
