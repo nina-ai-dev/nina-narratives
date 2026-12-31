@@ -1,0 +1,43 @@
+NAVIGATION_GO:
+  rules:
+    way(ready): done
+    way(no_map): refused
+    way(no_position): refused
+    way(unseen): refused
+  asked by:
+    owner: done
+    member: done
+    guest: done
+    nina: persons_only
+    service: turned_away
+    standing: done
+NAVIGATION_STOP:
+  rules:
+    nothing: done
+  asked by:
+    owner: done
+    member: done
+    guest: done
+    nina: persons_only
+    service: turned_away
+    standing: done
+NAVIGATION_SAVE:
+  rules:
+    nothing: done
+  asked by:
+    owner: done
+    member: done
+    guest: turned_away
+    nina: persons_only
+    service: done
+    standing: done
+NAVIGATION_FORGET:
+  rules:
+    nothing: done
+  asked by:
+    owner: done
+    member: doubted
+    guest: turned_away
+    nina: persons_only
+    service: turned_away
+    standing: doubted
