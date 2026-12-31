@@ -43,10 +43,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('scenario', nargs='*')
     ap.add_argument('--update', action='store_true')
+    ap.add_argument('--part', default='1/1', help='I/N: every Nth scenario from the Ith (jobs side by side); not with --update')
     a = ap.parse_args()
     base = json.loads(BASELINE.read_text()) if BASELINE.exists() else {}
     now, report, failed, errors = {}, [], False, False
-    for sc in scenarios(a.scenario):
+    part, parts = map(int, a.part.split('/'))
+    if not 1 <= part <= parts or (a.update and parts > 1):
+        ap.error('--part I/N with 1 <= I <= N, and never with --update')
+    for sc in scenarios(a.scenario)[part - 1::parts]:
         rel = str(sc.relative_to(ROOT))
         r = subprocess.run([str(ROOT / 'sitl/run.sh'), str(sc)], capture_output=True, text=True)
         out = Path(json.loads(r.stdout[:r.stdout.rindex('}') + 1])['run']) if r.stdout.strip().startswith('{') else None

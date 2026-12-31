@@ -7,7 +7,7 @@ oracle checks each weighted selection against that cause’s independently deriv
 
     METISC=... ontology/gen.py [agency own evidence causes clash foresee weigh remedy activity security authority pursuit]
 """
-import itertools, os, re, subprocess, sys, tempfile
+import itertools, multiprocessing, os, re, subprocess, sys, tempfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -373,14 +373,33 @@ def one(case, weighted=False):
     return label, None, any(seen)
 
 
+CASES = []  # the family being run: read by index in the forked processes (a case's oracle is a function: not sent)
+
+
+def nth(i, weighted):
+    return one(CASES[i], weighted)
+
+
+def spread(cases, weighted=False):
+    """Each case in a process of its own core, answers in the cases' order. A case is a run of its own from its atoms
+    and its seeds, so which process runs it changes nothing. GEN_JOBS: how many (1: here, one after another)."""
+    n = int(os.environ.get("GEN_JOBS") or min(8, len(os.sched_getaffinity(0))))
+    if n < 2 or len(cases) < 2 * n:
+        return [one(case, weighted) for case in cases]
+    CASES[:] = cases
+    first = one(cases[0], weighted)  # its world compiled here once, and inherited
+    with multiprocessing.get_context("fork").Pool(n) as pool:
+        return [first] + pool.starmap(nth, [(i, weighted) for i in range(1, len(cases))], chunksize=4)
+
+
 def main(argv):
     bad = total = 0
     for fam in [x for x in FAMILIES if not argv or x.__name__ in argv]:
         cases = list(fam())
         if fam is remedy:
-            res = [one(case, weighted=True) for case in cases]
-        elif not os.environ.get("GEN_METISC"):  # in this process, its program kept: threads only fight over the GIL
-            res = [one(case) for case in cases]
+            res = spread(cases, weighted=True)
+        elif not os.environ.get("GEN_METISC"):  # processes, each with its program kept: threads only fight over the GIL
+            res = spread(cases)
         else:
             with ThreadPoolExecutor(min(24, os.cpu_count() or 4)) as ex:
                 res = list(ex.map(one, cases))

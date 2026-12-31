@@ -23,6 +23,13 @@ ORDER = "classes qualities evidence activity influence remedy dialogue agency me
 SEEDS = (1, 2, 3)
 
 
+def every_unit():
+    """ORDER, then every other unit that has traces. A fixed list alone missed ten units (159 traces) by 2026-12-31."""
+    have = {os.path.basename(os.path.dirname(os.path.dirname(p))) for g in ("*", "*/*")
+            for p in glob.glob(os.path.join(HERE, g, "sim", "*.repl"))} - {os.path.basename(HERE)}
+    return ORDER + sorted(have - set(ORDER))
+
+
 def metis():
     if os.environ.get("METIS"):
         return os.environ["METIS"]
@@ -117,7 +124,7 @@ def run(folder, update):
 def main():
     args = [a for a in sys.argv[1:] if a != "--update"]
     update = "--update" in sys.argv
-    which = args or ORDER + ["all"]
+    which = args or every_unit() + ["all"]
     total = failed = 0
     for d in which:
         folder = os.path.join(HERE, "sim") if d == "all" else d if os.path.exists(os.path.join(d, "world.llp")) else units.path(HERE, d, "sim")
@@ -126,7 +133,7 @@ def main():
         if not n:
             print("  (no traces: its relations are checked by ontology/check.py and through the domains that need it)")
         total, failed = total + n, failed + bad
-        if d in ORDER:  # a unit's fixtures beside its traces (sim/<fixture>/world.llp: facts that are not her knowledge)
+        if d in every_unit():  # a unit's fixtures beside its traces (sim/<fixture>/world.llp: facts that are not her knowledge)
             for sub in sorted(glob.glob(os.path.join(folder, "*", "world.llp"))):
                 print(f"{d} {os.path.basename(os.path.dirname(sub))} (a fixture):")
                 n, bad = run(os.path.dirname(sub), update)

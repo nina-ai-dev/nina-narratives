@@ -12,6 +12,13 @@
 # It writes the certificate (OUT, default sitl/runs/certificate.json): the images' hashes, the scenarios'
 # verdicts, the tests, and the tools' versions. Exit 0: certified.
 #
+#   4. the car's own level 1 (carbench/run.sh): its scenes, its plugins' deeds, its field.
+#
+# In parts, for jobs side by side (.github/workflows/catalog.yml); with none of these set it does all of it:
+#   PARTS="images ontology generated scenarios tests carbench"   GENERATED="own remedy ..."   SCENARIOS=1/2   TESTS="a.py b.py"
+#   certify.sh --all prints every piece there is; each certificate lists the pieces it ran, and sitl/certificate.py
+#   joins them and certifies only when none is missing.
+#
 #   METISC, METIS_PY: the compiler and metis-agent's Python (default: the sibling checkouts, as sitl/run.sh)
 set -euo pipefail
 # METIS_CATALOG replaces metisc's catalog root (else the directory it runs in), so one left in the shell makes a
@@ -24,13 +31,30 @@ export METISC=${METISC:-$PKG/metis-lang/src/metisc}
 export METIS_PY=${METIS_PY:-$PKG/metis-agent/py/.venv/bin/python}
 OUT=${OUT:-$ROOT/sitl/runs/certificate.json}
 mkdir -p "$(dirname "$OUT")"
+ALL_PARTS="images ontology generated scenarios tests carbench"
+ALL_GENERATED="evidence own remedy security authority pursuit"
+ALL_TESTS="sitl/test_certificate.py sitl/test_channels.py sitl/test_monitors.py sitl/test_ontology_feed.py sitl/test_narration_cases.py sitl/homeloop/test_homeloop.py ontology/test_ports.py ontology/test_joint.py ontology/test_holds.py ontology/test_audit.py ontology/test_authority.py ontology/test_lift.py ontology/test_wayfinding.py ontology/test_fields.py"
+if [ "${1:-}" = --all ]; then
+  for p in $ALL_PARTS; do case $p in generated|scenarios|tests) ;; *) echo "$p" ;; esac; done
+  for g in $ALL_GENERATED; do echo "generated:$g"; done
+  for t in $ALL_TESTS; do echo "tests:$t"; done
+  exit 0
+fi
+PARTS=${PARTS:-$ALL_PARTS}
+GENERATED=${GENERATED:-$ALL_GENERATED}
+SCENARIOS=${SCENARIOS:-1/1}
+TESTS=${TESTS:-$ALL_TESTS}
+part() { case " $PARTS " in *" $1 "*) return 0 ;; esac; return 1; }
+for p in $PARTS; do case " $ALL_PARTS " in *" $p "*) ;; *) echo "no such part: $p" >&2; exit 2 ;; esac; done
 W=$(mktemp -d)
 trap 'rm -rf "$W"' EXIT
 fail=0
+: > "$W/regress"; echo "not run in this part" > "$W/tests"
 
 # 1. Rebuild each composition with the source root its manifests use.
 IMAGES="devices workspaces/live/domains workspaces/persona/domains workspaces/persona-kitchen/domains workspaces/personality/domains workspaces/car/domains workspaces/home/domains workspaces/office/domains workspaces/named/domains"
 : > "$W/images"
+part images || IMAGES=
 for d in $IMAGES; do
   want=$(cat "$ROOT/$d/image.golden")
   rm -rf "$ROOT/$d/build"
@@ -56,38 +80,58 @@ done
 #     (ontology/gen.py: every combination through the rules, against an oracle of its own: check.py sees tables only);
 #     and the united vocabulary her classes are cut from (ontology/vocabulary.py: one vocabulary, no flaw; its cut's
 #     files current).
+if part ontology; then
 set +e
 (cd "$ROOT" && METISPY="${METISPY:-$PKG/metispy}" "$METIS_PY" ontology/vocabulary.py && python3 ontology/tools/terms.py --check && python3 ontology/tools/cut.py --check) > "$W/vocabulary" 2>&1; vrc=$?
 (cd "$ROOT" && METISC="$METISC" "$METIS_PY" ontology/check.py) > "$W/onto" 2>&1; orc=$?
 (cd "$ROOT" && METIS="$(dirname "$METIS_PY")/metis" "$METIS_PY" ontology/pysim.py) > "$W/traces" 2>&1; trc0=$?
-(cd "$ROOT" && METISC="$METISC" "$METIS_PY" ontology/gen.py evidence own remedy security authority pursuit) > "$W/generated" 2>&1; grc=$?
 set -e
 (cd "$ROOT" && METIS="$(dirname "$METIS_PY")/metis" "$METIS_PY" ontology/pysim.py plugins/kitchen/sim) > "$W/ktraces" 2>&1 || trc0=1
 (cd "$ROOT" && METISC="$METISC" "$METIS_PY" plugins/kitchen/joint.py) > "$W/joint" 2>&1 || trc0=1
-echo "ontology  $(tail -1 "$W/onto")  $(tail -1 "$W/traces")  generated: $(tail -1 "$W/generated")"
+echo "ontology  $(tail -1 "$W/onto")  $(tail -1 "$W/traces")"
 echo "kitchen   $(tail -1 "$W/ktraces")  with the ontology: $(tail -1 "$W/joint")"
 echo "vocabulary  $(grep -E '^(CONSISTENT|INCONSISTENT)' "$W/vocabulary" | tail -1)  $(tail -1 "$W/vocabulary")"
-[ $orc = 0 ] && [ $trc0 = 0 ] && [ $grc = 0 ] && [ $vrc = 0 ] || { fail=1; grep -E "FAIL|MISSED|WRONG|ERROR|Traceback|STALE|BAD|DIFFER|FLAW|not found" "$W/onto" "$W/traces" "$W/generated" "$W/ktraces" "$W/joint" "$W/vocabulary" | grep -v " 0 wrong" | head -10; }
+[ $orc = 0 ] && [ $trc0 = 0 ] && [ $vrc = 0 ] || { fail=1; grep -E "FAIL|MISSED|WRONG|ERROR|Traceback|STALE|BAD|DIFFER|FLAW|not found" "$W/onto" "$W/traces" "$W/ktraces" "$W/joint" "$W/vocabulary" | grep -v " 0 wrong" | head -10; }
+fi
+if part generated; then
+  rc=0; (cd "$ROOT" && METISC="$METISC" "$METIS_PY" ontology/gen.py $GENERATED) > "$W/generated" 2>&1 || rc=$?
+  cat "$W/generated"
+  [ $rc = 0 ] || fail=1
+fi
 
 # 2. The composition and the semantic world, every scenario.
+if part scenarios; then
 (cd "$ROOT/sitl/semworld-step" && GOWORK=off go build -o semworld-step .)
 (cd "$ROOT/sitl/voice" && GOWORK=off go build -o voice .)   # the kitchen's voice scenarios (the voice loop's pi stand-in)
 set +e
-(cd "$ROOT" && "$METIS_PY" sitl/regress.py) > "$W/regress" 2>&1
+(cd "$ROOT" && "$METIS_PY" sitl/regress.py --part "$SCENARIOS") > "$W/regress" 2>&1
 rc=$?
 set -e
 cat "$W/regress"
 [ $rc = 0 ] || fail=1
+fi
 
 # 3. The SITL's own tests. test_replay.py is left out until it is mended: its fixture (b01-completed) was to
 #    break its narrative expectation and no longer does (the baseline records it met), so the test's premise
 #    is stale, not the replay (2026-11-28).
+if part tests; then
 set +e
-(cd "$ROOT" && "$METIS_PY" -m pytest -q -rx sitl/test_channels.py sitl/test_monitors.py sitl/test_ontology_feed.py sitl/test_narration_cases.py sitl/homeloop/test_homeloop.py ontology/test_ports.py ontology/test_joint.py ontology/test_holds.py ontology/test_audit.py ontology/test_authority.py ontology/test_lift.py ontology/test_wayfinding.py ontology/test_fields.py) > "$W/tests" 2>&1
+(cd "$ROOT" && "$METIS_PY" -m pytest -q -rx $TESTS) > "$W/tests" 2>&1
 trc=$?
 set -e
 tail -3 "$W/tests"
 [ $trc = 0 ] || fail=1
+fi
+
+# 4. The car.
+if part carbench; then bash "$ROOT/carbench/run.sh" || fail=1; fi
+
+{ for p in $PARTS; do case $p in
+    generated) for g in $GENERATED; do echo "generated:$g"; done ;;
+    scenarios) echo "scenarios:$SCENARIOS" ;;
+    tests) for t in $TESTS; do echo "tests:$t"; done ;;
+    *) echo "$p" ;;
+  esac; done; } > "$W/ran"
 
 "$METIS_PY" - "$W" "$OUT" "$ROOT" "$fail" <<'PY'
 import json, subprocess, sys, collections
@@ -95,7 +139,7 @@ w, out, root, fail = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] == '1'
 images = [json.loads(l) for l in open(w + '/images') if l.strip()]
 verdicts = collections.Counter(l.split()[0] for l in open(w + '/regress') if l.split()[:1] and l.split()[0] in ('same', 'NEW', 'GONE', 'CHANGED', 'ERROR'))
 rev = lambda d: subprocess.run(['git', '-C', d, 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
-cert = {'level': 'catalog', 'certified': not fail, 'catalog': rev(root), 'images': images,
+cert = {'level': 'catalog', 'certified': not fail, 'ran': open(w + '/ran').read().split(), 'catalog': rev(root), 'images': images,
         'scenarios': dict(verdicts), 'tests': open(w + '/tests').read().strip().splitlines()[-1:],
         'metisc': subprocess.run(['sh', '-c', 'cd "$(dirname "$METISC")" && git rev-parse --short HEAD'],
                                  capture_output=True, text=True).stdout.strip()}

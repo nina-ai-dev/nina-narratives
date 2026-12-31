@@ -56,9 +56,24 @@ env:
   PIN_METIS_AGENT: 72cf4adf1bfbc437859d7ad451420562d568a41e
 
 jobs:
-  certify:
+  # The certification in parts side by side (2026-12-31; one job after another took 81 to 85 minutes). Each runs
+  # certify.sh with its pieces named; `certified` below joins their certificates and is red if any piece is missing.
+  part:
+    name: ${{ matrix.name }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 150  # 75 min on 2026-12-09, and the remedy offer in the ontology adds ~20 (each sim wire slower); before: 45 min on 2026-12-07, over 60 on a slower runner the same day; 27 min on 2026-12-06 before the alignment steps; cancelled at 30 twice after (ontology 12 min, the rest 16+)
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: carbench, parts: carbench}
+          - {name: images and ontology, parts: images ontology}
+          - {name: generated 1, parts: generated, generated: evidence own remedy}
+          - {name: generated 2, parts: generated, generated: security authority pursuit}
+          - {name: scenarios 1, parts: scenarios, scenarios: 1/2}
+          - {name: scenarios 2, parts: scenarios, scenarios: 2/2}
+          - {name: tests 1, parts: tests, tests: sitl/test_certificate.py sitl/test_channels.py sitl/test_monitors.py sitl/test_ontology_feed.py sitl/homeloop/test_homeloop.py ontology/test_ports.py ontology/test_holds.py ontology/test_audit.py ontology/test_authority.py ontology/test_lift.py ontology/test_wayfinding.py ontology/test_fields.py}
+          - {name: tests 2, parts: tests, tests: sitl/test_narration_cases.py ontology/test_joint.py}
     steps:
       - uses: actions/checkout@v4
         with: {path: nina-narratives}
@@ -114,7 +129,26 @@ jobs:
         env:
           METISC: ${{ github.workspace }}/perotheia-packages/metis-lang/src/metisc
           METIS_PY: ${{ github.workspace }}/venv/bin/python
+          PARTS: ${{ matrix.parts }}
+          GENERATED: ${{ matrix.generated }}
+          SCENARIOS: ${{ matrix.scenarios }}
+          TESTS: ${{ matrix.tests }}
         run: bash nina-narratives/sitl/certify.sh
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: catalog-certificate, path: nina-narratives/sitl/runs/certificate.json, if-no-files-found: ignore}
+        with: {name: "part-${{ strategy.job-index }}", path: nina-narratives/sitl/runs/certificate.json, if-no-files-found: ignore}
+
+  certified:
+    needs: part
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: part-*, path: parts}
+      - name: every piece ran and is green (sitl/certificate.py)
+        run: mkdir -p sitl/runs && python3 sitl/certificate.py sitl/runs/certificate.json parts/*/certificate.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: catalog-certificate, path: sitl/runs/certificate.json, if-no-files-found: ignore}
