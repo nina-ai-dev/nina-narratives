@@ -1,0 +1,2 @@
+place_says(window,check_places) 1
+turned_away(open,window) 1

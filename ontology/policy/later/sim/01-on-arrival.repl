@@ -1,0 +1,7 @@
+% on arrival
+assert later_wish(open,window,at_place)
+run 50
+assert later_met(open,window,at_place)
+assert road(calm)
+run 50
+state

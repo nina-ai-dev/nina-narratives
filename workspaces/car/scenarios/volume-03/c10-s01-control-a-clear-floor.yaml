@@ -1,0 +1,7 @@
+scene: V03-C10-S01
+director: ../../domains/director
+beats:
+  - says: They agree on the place and there is room behind the seat.
+    tells: [car(parked), asker(member), asker_rides, "asked(set,adjusting)"]
+    expect: ["go(set,adjusting)"]
+    never: [place_says, turned_away]

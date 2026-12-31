@@ -1,0 +1,8 @@
+% window
+assert asker(member)
+assert asker_rides
+assert asked(open,window)
+assert objected(open,window)
+assert road(calm)
+run 50
+state

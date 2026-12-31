@@ -1,0 +1,8 @@
+scene: V03-C05-S03
+director: ../../domains/director
+beats:
+  - says: The pane is already up.
+    tells: [car(driving), road(calm), asker_drives]
+    asks: {plugin: cabin_management, verb: CABIN_CLOSE, by: member, reads: [reach(at_end)]}
+    became: refused
+    expect: ['go(shut,opening)']

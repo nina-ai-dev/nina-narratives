@@ -1,0 +1,8 @@
+scene: V03-C09-S01
+director: ../../domains/director
+beats:
+  - says: Elena interrupts to ring Nell.
+    tells: [car(driving), road(calm), asker_drives]
+    asks: {plugin: phone, verb: PHONE_CALL, by: member, reads: [line(free)]}
+    became: done
+    expect: ['go(tell,person)']

@@ -1,0 +1,8 @@
+scene: V03-C10-S04
+director: ../../domains/director
+beats:
+  - says: Vera has no line from the car.
+    tells: [car(parked), road(calm), asker_drives]
+    asks: {plugin: phone, verb: PHONE_CALL, by: member, reads: [line(none)]}
+    became: refused
+    expect: ['go(tell,person)']

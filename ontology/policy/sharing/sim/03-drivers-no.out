@@ -1,0 +1,5 @@
+asker(member) 1
+asker_drives 1
+share_answer(open,window,decline) 1
+share_says(open,window,leave_it) 1
+turned_away(open,window) 1

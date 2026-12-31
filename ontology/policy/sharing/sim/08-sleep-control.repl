@@ -1,0 +1,5 @@
+assert asker(member)
+assert reaches_activity(resume,play,sleep)
+assert road(calm)
+run 50
+state

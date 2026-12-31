@@ -1,0 +1,8 @@
+scene: V03-C05-S02
+director: ../../domains/director
+beats:
+  - says: Rosa asks for her unlocked door.
+    tells: [car(parked), road(calm), asker_rides]
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(free)]}
+    became: done
+    expect: ['go(open,opening)']

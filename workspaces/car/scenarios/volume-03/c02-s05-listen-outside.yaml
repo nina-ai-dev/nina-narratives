@@ -1,0 +1,13 @@
+scene: V03-C02-S05
+director: ../../domains/director
+beats:
+  - says: Elena asks for a crack in the window outside the choir hall.
+    tells: [car(parked), road(calm), asker_rides]
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(free)]}
+    became: done
+    expect: ['go(open,opening)']
+  - says: She confirms that Nina should shut it again.
+    tells: [car(parked), road(calm), asker_rides]
+    asks: {plugin: cabin_management, verb: CABIN_CLOSE, by: member, reads: [reach(free)]}
+    became: done
+    expect: ['go(shut,opening)']

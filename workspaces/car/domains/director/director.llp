@@ -39,6 +39,12 @@ include "ontology/policy/accounts/accounts.llp".
 include "ontology/policy/accounts/facts.llp".
 include "ontology/policy/listener/listener.llp".
 include "ontology/policy/listener/facts.llp".
+include "ontology/policy/sharing/sharing.llp".
+include "ontology/policy/sharing/facts.llp".
+include "ontology/policy/later/later.llp".
+include "ontology/policy/later/facts.llp".
+include "ontology/policy/location/location.llp".
+include "ontology/policy/location/facts.llp".
 type kind {ask_timers ask_music ask_habits ask_temperament ask_escalate reminder_offer uttered topic_offer}.
 planner(attention).
 specialist(timers).

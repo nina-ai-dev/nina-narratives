@@ -1,0 +1,9 @@
+scene: V03-C08-S02
+director: ../../domains/director
+beats:
+  - says: If Nell asks for music with another rider asleep, the speakers reach them both.
+    tells: [car(parked), road(calm), asker_rides, 'reaches_activity(begin,music,sleep)']
+    asks: {plugin: web_radio, verb: RADIO_PLAY, by: member, reads: []}
+    became: nothing
+    expect: ['share_pending(begin,music)', 'share_says(begin,music,ask_once)']
+    never: [go]

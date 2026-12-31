@@ -1,0 +1,21 @@
+scene: V03-C09-S02
+director: ../../domains/director
+never: ["go(open,window)"]
+beats:
+  - says: Nell wants her window open later in the wood.
+    stands: [road(calm), car(driving)]
+    tells: [asker_rides, "later_wish(open,window,at_place)"]
+    expect: ["kept_wish(open,window,at_place)"]
+    never: [later_says]
+  - says: Elena wants it shut now in the tunnel.
+    tells: [asker_drives, asker(owner), "asked(shut,window)"]
+    expect: ["go(shut,window)", kept_wish]
+    never: [later_says]
+  - says: They reach the wood. Nina asks Nell again.
+    stands: ["later_met(open,window,at_place)"]
+    expect: ["later_says(open,window,still_wanted)"]
+    never: [kept_wish, go]
+  - says: Nell declines.
+    tells: ["later_withdrawn(open,window)"]
+    never: [kept_wish, later_says, go]
+  - never: [kept_wish, later_says, go]

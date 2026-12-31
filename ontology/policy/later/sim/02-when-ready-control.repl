@@ -1,0 +1,7 @@
+% when ready (control)
+assert later_wish(begin,music,at_state)
+assert later_withdrawn(begin,music)
+assert later_met(begin,music,at_state)
+assert road(calm)
+run 50
+state

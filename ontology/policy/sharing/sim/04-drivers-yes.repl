@@ -1,0 +1,10 @@
+% drivers yes
+assert asker(member)
+assert asked(begin,music)
+assert objected(begin,music)
+run 50
+assert asker_drives
+assert share_answer(begin,music,agree)
+assert affected_answer(begin,music,decline)
+run 50
+state

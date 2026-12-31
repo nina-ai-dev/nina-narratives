@@ -1,0 +1,8 @@
+scene: V03-C08-S02
+director: ../../domains/director
+beats:
+  - says: If Nina chooses the radio for something to listen to, it can play.
+    tells: [car(parked), road(calm)]
+    asks: {plugin: web_radio, verb: RADIO_PLAY, by: nina, reads: []}
+    became: done
+    expect: ['go(begin,music)']

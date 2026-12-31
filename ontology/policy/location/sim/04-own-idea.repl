@@ -1,0 +1,5 @@
+% own idea
+assert place_unclear(window,unlocated)
+assert idea(open,window)
+run 50
+state

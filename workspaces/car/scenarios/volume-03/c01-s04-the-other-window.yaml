@@ -1,0 +1,12 @@
+scene: V03-C01-S04
+director: ../../domains/director
+never: [go, go_alone]
+beats:
+  - says: Lida wants the window open. Vera had asked to leave it shut.
+    stands: [road(calm), car(driving)]
+    tells: [asker_rides, asker(member), "asked(open,window)", "objected(open,window)"]
+    expect: ["share_says(open,window,ask_once)", "share_pending(open,window)"]
+  - says: The driver has opened it by hand just as Vera agrees.
+    tells: ["share_end(open,window)", "affected_answer(open,window,agree)"]
+    never: [share_pending, share_due, share_says]
+  - never: [share_says, share_pending]

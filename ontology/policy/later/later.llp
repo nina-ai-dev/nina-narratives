@@ -1,0 +1,28 @@
+% V03-C09-S02. A condition is an occasion to ask, never consent.
+% needs: activity moment
+catalog onto_later 1.
+types (deed class occasion later_word).
+namespace later produce (dyn).
+pred later_wish(deed, class, occasion) : later.
+pred later_met(deed, class, occasion) : later.
+pred later_withdrawn(deed, class) : later.
+pred later_done(deed, class) : later.
+pred trip_ended : later.
+pred kept_wish(deed, class, occasion) : later.
+pred later_says(deed, class, later_word) : later.
+
+stage act {
+  %% I will ask again when the time comes.
+  later_keep [dyn] : later_wish(D, K, T) * applying(D, K) -o kept_wish(D, K, T).
+  %% I have that wish already.
+  later_once [dyn] : kept_wish(D, K, T) * kept_wish(D, K, T) * applying(D, K) -o kept_wish(D, K, T).
+  %% You have changed your mind.
+  later_cancel [dyn] : kept_wish(D, K, T) * $later_withdrawn(D, K) * applying(D, K) -o ().
+  %% Somebody has done that already.
+  later_seen [dyn] : kept_wish(D, K, T) * $later_done(D, K) * applying(D, K) -o ().
+  %% That was for this journey.
+  later_finish [dyn] : kept_wish(D, K, T) * $trip_ended * applying(D, K) -o ().
+}
+%% Do you still want me to {D} the {K}?
+qui later_ask [dyn] : act * kept_wish(D, K, T) * $later_met(D, K, T) * applying(D, K) * $road(S) * gentle(S)
+    -o act * later_says(D, K, still_wanted).

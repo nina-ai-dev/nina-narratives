@@ -1,0 +1,8 @@
+scene: V03-C02-S05
+director: ../../domains/director
+beats:
+  - says: The same pane is fixed.
+    tells: [car(parked), road(calm), asker_rides]
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(fixed)]}
+    became: refused
+    expect: ['go(open,opening)']

@@ -1,0 +1,4 @@
+% late (control)
+assert share_end(open,window)
+run 50
+state

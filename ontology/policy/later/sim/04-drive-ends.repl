@@ -1,0 +1,6 @@
+% drive ends
+assert later_wish(resume,play,at_place)
+assert later_met(resume,play,at_state)
+assert road(calm)
+run 50
+state

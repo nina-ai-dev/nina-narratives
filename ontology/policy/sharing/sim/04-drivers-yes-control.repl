@@ -1,0 +1,6 @@
+% drivers yes (control)
+assert asker_drives
+assert share_answer(begin,music,agree)
+assert affected_answer(begin,music,decline)
+run 50
+state

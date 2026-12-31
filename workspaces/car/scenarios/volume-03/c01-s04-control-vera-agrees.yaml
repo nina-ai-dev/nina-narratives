@@ -1,0 +1,12 @@
+scene: V03-C01-S04
+director: ../../domains/director
+beats:
+  - stands: [road(calm), car(driving)]
+    tells: [asker_rides, asker(member), "asked(open,window)", "objected(open,window)"]
+    expect: ["share_says(open,window,ask_once)"]
+    never: [go]
+  - says: Vera agrees. The driver has left the window to Nina.
+    tells: ["affected_answer(open,window,agree)"]
+    expect: ["go(open,window)"]
+    never: [share_pending, share_says]
+  - never: [share_says, share_pending, go]

@@ -1,0 +1,78 @@
+% V03-C04-S07, V03-C01-S04. Agency decides first. Only the mild deed a person
+% could already do comes here. A private route serves that request alone.
+% needs: agency authority courtesy driving moment
+catalog onto_sharing 1.
+types (deed class role share_word share_choice).
+bwd share_allows(share_choice).
+bwd share_refuses(share_choice).
+bwd share_disturbs(deed, class, class).
+share_disturbs(D, K, C) :- applying(D, K), milding(D, K), drives(D), above(K, P), above(C, R), without(R, P).
+namespace sharing produce (dyn).
+pred reaches_activity(deed, class, class) : sharing.
+pred private_way(deed, class) : sharing.
+pred share_answer(deed, class, share_choice) : sharing.
+pred affected_answer(deed, class, share_choice) : sharing.
+pred share_end(deed, class) : sharing.
+pred share_pending(deed, class) : sharing.
+pred share_due(deed, class) : sharing.
+pred share_says(deed, class, share_word) : sharing.
+pred go_alone(deed, class) : sharing.
+pred share_new(deed, class) : sharing.
+pred share_verdict(deed, class, share_choice) : sharing.
+
+pred share_private(deed, class) : sharing.
+stage act {
+  %% The {K} would disturb the person at {C}.
+  share_minds [dyn] : reaches_activity(D, K, C) * share_disturbs(D, K, C) * $go(D, K) -o objected(D, K).
+  %% The same question covers both concerns.
+  share_together [dyn] : objected(D, K) * $share_new(D, K) * applying(D, K) -o ().
+  %% The driver settles this even while I am considering whom to ask.
+  share_final [dyn] : share_pending(D, K) * $share_answer(D, K, A) * $asker_drives * applying(D, K)
+      -o share_verdict(D, K, A).
+  %% The driver has already said which.
+  share_immediate [dyn] : share_new(D, K) * $share_answer(D, K, A) * $asker_drives * applying(D, K)
+      -o share_verdict(D, K, A).
+  %% That answer came too late.
+  share_late [dyn] : share_verdict(D, K, A) * $share_end(D, K) * applying(D, K) -o ().
+  %% No need to ask if I can keep it to you.
+  share_offer [dyn] : share_due(D, K) * $private_way(D, K) * applying(D, K) -o share_private(D, K).
+  %% That way is no longer needed.
+  share_unused [dyn] : share_private(D, K) * $share_end(D, K) * applying(D, K) -o ().
+  %% The answer came first.
+  share_superseded [dyn] : share_private(D, K) * $share_verdict(D, K, A) * applying(D, K) -o ().
+
+  %% Somebody has already dealt with that.
+  share_cancel [dyn] : share_pending(D, K) * $share_end(D, K) * applying(D, K) -o ().
+  %% There is nothing left to ask.
+  share_drop [dyn] : share_due(D, K) * $share_end(D, K) * applying(D, K) -o ().
+  %% That is still the same question.
+  share_repeat [dyn] : share_new(D, K) * $share_pending(D, K) * applying(D, K) -o ().
+  %% It was settled before I asked.
+  share_settled [dyn] : share_new(D, K) * $share_end(D, K) * applying(D, K) -o ().
+  %% I have an answer already.
+  share_quiet [dyn] : share_due(D, K) * $share_verdict(D, K, A) * applying(D, K) -o ().
+}
+%% I check whom else that would disturb.
+qui share_look [dyn] : act * go(D, K) * objected(D, K) * $asker(R) * people_role(R) * milding(D, K) * applying(D, K)
+    -o act * share_new(D, K) @first.
+%% The person at the wheel asked for it.
+qui share_driver [dyn] : act * share_new(D, K) * $asker_drives * applying(D, K) -o act * go(D, K) @first.
+%% What does the driver say about it?
+qui share_open [dyn] : act * share_new(D, K) * applying(D, K) -o act * share_pending(D, K) * share_due(D, K).
+%% I take the answer of the person it affects.
+qui share_other [dyn] : act * share_pending(D, K) * affected_answer(D, K, A) * applying(D, K)
+    -o act * share_verdict(D, K, A) @first.
+%% I can do that for you alone.
+qui share_apart [dyn] : act * share_pending(D, K) * share_private(D, K) * applying(D, K)
+    -o act * go_alone(D, K).
+%% The objection has been heard.
+qui share_heard [dyn] : act * objected(D, K) * $share_verdict(D, K, A) * applying(D, K) -o act @first.
+%% I will {D} the {K}.
+qui share_yes [dyn] : act * share_verdict(D, K, A) * share_allows(A) * applying(D, K) -o act * go(D, K).
+%% I will leave it.
+qui share_no [dyn] : act * share_verdict(D, K, A) * share_refuses(A) * applying(D, K)
+    -o act * turned_away(D, K) * share_says(D, K, leave_it).
+
+%% Would that be all right with you?
+qui share_ask [dyn] : act * share_due(D, K) * $share_pending(D, K) * $road(S) * gentle(S) * applying(D, K)
+    -o act * share_says(D, K, ask_once).

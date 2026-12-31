@@ -1,0 +1,5 @@
+% on arrival (control)
+assert later_met(open,window,at_place)
+assert road(calm)
+run 50
+state

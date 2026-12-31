@@ -1,0 +1,10 @@
+% late
+assert asker(member)
+assert asked(open,window)
+assert objected(open,window)
+run 50
+assert share_end(open,window)
+assert asker_drives
+assert share_answer(open,window,agree)
+run 50
+state

@@ -1,0 +1,13 @@
+scene: V03-C12-S02
+director: ../../domains/director
+beats:
+  - says: The first door opens.
+    tells: [car(parked), road(calm), asker_rides]
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(free)]}
+    became: done
+    expect: ['go(open,opening)']
+  - says: The other one is locked.
+    tells: [car(parked), road(calm), asker_rides]
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(barred), because(locked)]}
+    became: refused
+    expect: ['go(open,opening)']

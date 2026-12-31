@@ -1,0 +1,4 @@
+% pressure
+assert place_unclear(tyre,unlocated)
+run 50
+state

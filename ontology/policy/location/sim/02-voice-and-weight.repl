@@ -1,0 +1,6 @@
+% voice and weight
+assert place_unclear(adjusting,split_places)
+assert asked(set,adjusting)
+assert asker(owner)
+run 50
+state

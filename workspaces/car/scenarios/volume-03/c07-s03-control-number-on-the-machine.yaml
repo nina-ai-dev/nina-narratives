@@ -1,0 +1,8 @@
+scene: V03-C07-S03
+director: ../../domains/director
+beats:
+  - says: The same line is busy.
+    tells: [car(parked), road(calm), asker_unplaced]
+    asks: {plugin: phone, verb: PHONE_CALL, by: member, reads: [line(busy)]}
+    became: refused
+    expect: ['go(tell,person)']

@@ -1,0 +1,5 @@
+catalog onto_location_facts 1.
+type placement {unlocated split_places}.
+type place_word {check_places show_both}.
+place_message(unlocated, check_places).
+place_message(split_places, show_both).

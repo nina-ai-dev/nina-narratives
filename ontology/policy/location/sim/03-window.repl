@@ -1,0 +1,7 @@
+% window
+assert place_unclear(window,split_places)
+assert asked(open,window)
+assert objected(open,window)
+assert asker(member)
+run 50
+state

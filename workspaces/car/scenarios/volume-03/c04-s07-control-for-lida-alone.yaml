@@ -1,0 +1,8 @@
+scene: V03-C04-S07
+director: ../../domains/director
+never: [go, share_pending, share_says]
+beats:
+  - says: Paul sleeps. Only Lida would hear the headphones.
+    stands: [road(calm), car(driving), "at(rest,beside)"]
+    tells: [asker_rides, asker(member), "asked(resume,play)", "reaches_activity(resume,play,rest)", "private_way(resume,play)"]
+    expect: ["go_alone(resume,play)"]

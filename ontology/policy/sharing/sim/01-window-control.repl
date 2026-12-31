@@ -1,0 +1,6 @@
+% window (control)
+assert objected(open,window)
+assert road(calm)
+assert asker_rides
+run 50
+state

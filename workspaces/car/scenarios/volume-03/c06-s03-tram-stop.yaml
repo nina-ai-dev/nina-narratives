@@ -1,0 +1,14 @@
+scene: V03-C06-S03
+director: ../../domains/director
+beats:
+  - says: At the lights Lida asks for her door.
+    tells: [car(driving), road(calm), asker_rides]
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(barred), because(moves)]}
+    became: refused
+    expect: ['go(open,opening)']
+  - says: Lida asks for her window while Elena wants quiet.
+    tells: [car(driving), road(calm), asker_rides, quiet_for(question), word_due(question)]
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(free)]}
+    became: done
+    expect: ['go(open,opening)', left_unsaid(question)]
+    never: [word_goes]

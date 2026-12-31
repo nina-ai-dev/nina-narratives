@@ -1,0 +1,3 @@
+later_done(shut,opening) 1
+later_met(shut,opening,at_state) 1
+road(calm) 1

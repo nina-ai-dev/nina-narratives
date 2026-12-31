@@ -1,0 +1,30 @@
+% V03-C06-S01, V03-C10-S01. The reading stands. Its location does not.
+% needs: agency security sharing
+catalog onto_location 1.
+types (class deed placement place_word).
+bwd place_message(placement, place_word).
+namespace location produce (dyn).
+pred place_unclear(class, placement) : location.
+pred place_says(class, place_word) : location.
+
+stage act {
+  %% I cannot tell which {K} it is.
+  place_warn [dyn] : place_unclear(K, P) * place_message(P, W) -o place_says(K, W).
+  %% I cannot {D} the {K} by guesswork.
+  place_stop [dyn] : go(D, K) * $place_says(K, W) * applying(D, K) -o turned_away(D, K).
+  %% I cannot place that private output either.
+  place_alone [dyn] : go_alone(D, K) * $place_says(K, W) * applying(D, K) -o turned_away(D, K).
+  %% I need to know which {K} before asking permission.
+  place_hold [dyn] : held(D, K) * $place_says(K, W) * applying(D, K) -o turned_away(D, K).
+  %% There is no longer a call to weigh.
+  place_unweigh [dyn] : weigh(D, K) * $turned_away(D, K) * $place_says(K, W) * applying(D, K) -o ().
+  %% Knowing who may say yes would not tell me which place.
+  place_undoubt [dyn] : doubt(D, K) * $turned_away(D, K) * $place_says(K, W) * applying(D, K) -o ().
+  %% Permission leaves the place uncertain.
+  place_release [dyn] : release(D, K) * $place_says(K, W) * applying(D, K) -o turned_away(D, K).
+  %% Even standing permission leaves the place uncertain.
+  place_always [dyn] : release_always(D, K) * $place_says(K, W) * applying(D, K) -o turned_away(D, K).
+}
+%% I leave my own suggestion aside until we know which {K}.
+qui place_idea [dyn] : act * propose(D, K) * $place_says(K, W) * applying(D, K)
+    -o act * turned_away(D, K) @first.

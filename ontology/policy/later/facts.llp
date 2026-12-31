@@ -1,0 +1,3 @@
+catalog onto_later_facts 1.
+type occasion {at_place at_state}.
+type later_word {still_wanted}.

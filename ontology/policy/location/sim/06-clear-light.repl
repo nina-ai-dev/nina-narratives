@@ -1,0 +1,6 @@
+% clear light
+assert place_unclear(adjusting,split_places)
+assert asked(begin,lighting)
+assert asker(owner)
+run 50
+state

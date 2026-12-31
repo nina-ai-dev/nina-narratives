@@ -1,0 +1,8 @@
+scene: V03-C08-S01
+director: ../../domains/director
+beats:
+  - says: Nina wants the pane down. Only a person may ask the cabin to do that.
+    tells: [car(driving), road(calm)]
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: nina, reads: [reach(free)]}
+    became: persons_only
+    never: [go]

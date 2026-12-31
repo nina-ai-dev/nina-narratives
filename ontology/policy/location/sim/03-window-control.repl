@@ -1,0 +1,5 @@
+% window (control)
+assert asker(member)
+assert objected(open,window)
+run 50
+state

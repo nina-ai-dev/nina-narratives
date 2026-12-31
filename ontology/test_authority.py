@@ -181,7 +181,10 @@ CABIN = ['behavior/outcome/outcome', 'behavior/credit/credit', 'behavior/surmise
          'policy/wakefulness/wakefulness', 'policy/wakefulness/facts', 'policy/helm/helm', 'policy/helm/facts', 'behavior/moot/moot',
          'policy/latch/latch', 'policy/latch/facts',
          'policy/accounts/accounts', 'policy/accounts/facts',
-         'policy/listener/listener', 'policy/listener/facts']
+         'policy/listener/listener', 'policy/listener/facts',
+         'policy/sharing/sharing', 'policy/sharing/facts',
+         'policy/later/later', 'policy/later/facts',
+         'policy/location/location', 'policy/location/facts']
 
 
 def cabin_rules():

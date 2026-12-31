@@ -1,0 +1,8 @@
+scene: V03-C04-S06
+director: ../../domains/director
+beats:
+  - says: Paul would like to ring from the car. Ina places the call.
+    tells: [car(parked), road(calm), asker_drives]
+    asks: {plugin: phone, verb: PHONE_CALL, by: owner, reads: [line(free)]}
+    became: done
+    expect: ['go(tell,person)']

@@ -1,0 +1,6 @@
+% driver asks (control)
+assert asker(owner)
+assert asker_drives
+assert objected(open,window)
+run 50
+state

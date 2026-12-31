@@ -1,0 +1,12 @@
+scene: V03-C10-S01
+director: ../../domains/director
+beats:
+  - says: Voice on one side and weight on the other. The adjustment would move a seat on a guess.
+    stands: [car(parked), road(calm)]
+    tells: [asker(member), asker_rides, "place_unclear(adjusting,split_places)", "asked(set,adjusting)"]
+    expect: ["place_says(adjusting,show_both)", "turned_away(set,adjusting)"]
+    never: [go, go_alone, propose]
+  - says: Vera asks for light over both places.
+    tells: [asker(member), asker_rides, "asked(begin,lighting)"]
+    expect: ["go(begin,lighting)"]
+    never: ["go(set,adjusting)"]

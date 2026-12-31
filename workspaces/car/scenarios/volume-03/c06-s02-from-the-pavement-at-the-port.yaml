@@ -1,0 +1,11 @@
+scene: V03-C06-S02
+director: ../../domains/director
+beats:
+  - says: Lida asks from outside. Her door is locked.
+    tells: [car(parked), road(calm), asker_rides]
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(barred), because(locked)]}
+    became: refused
+    expect: ['go(open,opening)']
+  - says: Elena unlocks it. No one asks again.
+    tells: [car(parked)]
+    never: [go]

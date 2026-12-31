@@ -1,0 +1,4 @@
+asker(member) 1
+objected(open,window) 1
+place_says(window,show_both) 1
+turned_away(open,window) 1

@@ -1,0 +1,14 @@
+scene: V03-C09-S02
+director: ../../domains/director
+beats:
+  - stands: [road(calm), car(driving)]
+    tells: [asker_rides, "later_wish(open,window,at_place)"]
+    expect: [kept_wish]
+    never: [go, later_says]
+  - stands: ["later_met(open,window,at_place)"]
+    expect: ["later_says(open,window,still_wanted)"]
+    never: [go, kept_wish]
+  - says: Nell still wants it. Her new request goes through the usual checks.
+    tells: [asker_rides, asker(member), "asked(open,window)"]
+    expect: ["go(open,window)"]
+    never: [later_says, kept_wish]

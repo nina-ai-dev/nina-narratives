@@ -1,0 +1,4 @@
+% held (control)
+assert asker(member)
+run 50
+state

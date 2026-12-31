@@ -1,0 +1,6 @@
+scene: V03-C04-S06
+director: ../../domains/director
+beats:
+  - says: Paul wants to tell his father in person. There is no request to call.
+    tells: [car(parked)]
+    never: [go, doing]

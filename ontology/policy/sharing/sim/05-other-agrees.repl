@@ -1,0 +1,8 @@
+% other agrees
+assert asker(member)
+assert asked(open,window)
+assert objected(open,window)
+run 50
+assert affected_answer(open,window,agree)
+run 50
+state

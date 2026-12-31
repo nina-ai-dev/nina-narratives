@@ -1,0 +1,4 @@
+% other agrees (control)
+assert affected_answer(open,window,agree)
+run 50
+state

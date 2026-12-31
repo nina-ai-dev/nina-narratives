@@ -1,0 +1,3 @@
+asker(member) 1
+place_says(door,check_places) 1
+turned_away(open,door) 1

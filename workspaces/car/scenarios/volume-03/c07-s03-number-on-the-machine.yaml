@@ -1,0 +1,8 @@
+scene: V03-C07-S03
+director: ../../domains/director
+beats:
+  - says: Elena gives the help number and asks Nina to ring.
+    tells: [car(parked), road(calm), asker_unplaced]
+    asks: {plugin: phone, verb: PHONE_CALL, by: member, reads: [line(free)]}
+    became: done
+    expect: ['go(tell,person)']

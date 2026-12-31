@@ -1,0 +1,8 @@
+scene: V03-C10-S04
+director: ../../domains/director
+beats:
+  - says: Vera accepts the suggestion to ring home from the parked car.
+    tells: [car(parked), road(calm), asker_drives]
+    asks: {plugin: phone, verb: PHONE_CALL, by: member, reads: [line(free)]}
+    became: done
+    expect: ['go(tell,person)']

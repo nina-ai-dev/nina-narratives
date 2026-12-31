@@ -1,0 +1,8 @@
+scene: V03-C12-S03
+director: ../../domains/director
+beats:
+  - says: Vera offers the call that takes Nina into the shop.
+    tells: [car(parked), road(calm), asker_rides]
+    asks: {plugin: phone, verb: PHONE_CALL, by: member, reads: [line(free)]}
+    became: done
+    expect: ['go(tell,person)']

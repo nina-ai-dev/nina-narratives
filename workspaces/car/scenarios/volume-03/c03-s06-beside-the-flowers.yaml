@@ -1,0 +1,12 @@
+scene: V03-C03-S06
+director: ../../domains/director
+beats:
+  - says: Vera gestures towards the flowers. Two panes fit.
+    tells: [attending(window), lately, rivalled, bare(open)]
+    expect: ['which(open,window)']
+    never: [go]
+  - says: Vera identifies the pane by the flowers.
+    tells: [car(parked), road(calm), asker_drives]
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(free)]}
+    became: done
+    expect: ['go(open,opening)']

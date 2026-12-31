@@ -1,0 +1,5 @@
+catalog onto_sharing_facts 1.
+type share_word {ask_once leave_it}.
+type share_choice {agree decline}.
+share_allows(agree).
+share_refuses(decline).

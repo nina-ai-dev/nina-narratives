@@ -1,0 +1,10 @@
+% when ready
+assert later_wish(begin,music,at_state)
+run 50
+assert later_met(begin,music,at_state)
+assert road(busy)
+run 50
+retract road(busy)
+assert road(calm)
+run 50
+state

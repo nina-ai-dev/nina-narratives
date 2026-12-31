@@ -1,0 +1,9 @@
+% drivers no
+assert asker(member)
+assert asked(open,window)
+assert objected(open,window)
+run 50
+assert asker_drives
+assert share_answer(open,window,decline)
+run 50
+state

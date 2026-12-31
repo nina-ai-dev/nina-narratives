@@ -1,0 +1,6 @@
+% held
+assert place_unclear(door,unlocated)
+assert asked(open,door)
+assert asker(member)
+run 50
+state

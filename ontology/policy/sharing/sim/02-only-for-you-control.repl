@@ -1,0 +1,4 @@
+% only for you (control)
+assert private_way(begin,play)
+run 50
+state

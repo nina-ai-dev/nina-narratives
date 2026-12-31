@@ -1,0 +1,8 @@
+scene: V03-C06-S04
+director: ../../domains/director
+beats:
+  - says: Lida asks for the unlocked rear door outside the hall.
+    tells: [car(parked), road(calm), asker_rides]
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(free)]}
+    became: done
+    expect: ['go(open,opening)']

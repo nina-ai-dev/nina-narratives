@@ -1,0 +1,8 @@
+scene: V03-C10-S03
+director: ../../domains/director
+beats:
+  - says: The other window cannot be read.
+    tells: [car(parked), road(calm), asker_drives]
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(unseen)]}
+    became: refused
+    expect: ['go(open,opening)']

@@ -1,0 +1,8 @@
+scene: V03-C06-S04
+director: ../../domains/director
+beats:
+  - says: The car is still ready to move.
+    tells: [car(started), road(calm), asker_rides]
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(barred), because(ready)]}
+    became: refused
+    expect: ['go(open,opening)']

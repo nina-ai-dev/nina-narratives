@@ -1,0 +1,5 @@
+% drivers no (control)
+assert asker_drives
+assert share_answer(open,window,decline)
+run 50
+state

@@ -1,0 +1,20 @@
+scene: V03-C04-S07
+director: ../../domains/director
+never: [go, go_alone]
+beats:
+  - says: Paul is asleep beside Lida. Her story would play to them both.
+    stands: [road(busy), car(driving), "at(rest,beside)"]
+    tells: [asker_rides, asker(member), "asked(resume,play)", "reaches_activity(resume,play,rest)"]
+    expect: [share_pending, share_due]
+    never: [share_says]
+  - ends: [road(busy)]
+    stands: [road(calm)]
+    expect: ["share_says(resume,play,ask_once)"]
+  - tells: [asker_rides, "share_answer(resume,play,agree)"]
+    expect: [share_pending]
+    never: [share_says]
+  - says: Ina at the wheel says to leave it there.
+    tells: [asker_drives, "share_answer(resume,play,decline)"]
+    expect: ["turned_away(resume,play)", "share_says(resume,play,leave_it)"]
+    never: [share_pending]
+  - never: [share_pending, share_says]

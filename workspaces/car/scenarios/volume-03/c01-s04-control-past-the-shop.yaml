@@ -1,0 +1,9 @@
+scene: V03-C01-S04
+director: ../../domains/director
+beats:
+  - says: Vera has already agreed when Lida asks.
+    tells: [car(driving), road(calm), asker_rides]
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(free)]}
+    became: done
+    expect: ['go(open,opening)']
+    never: [share_pending, share_says]

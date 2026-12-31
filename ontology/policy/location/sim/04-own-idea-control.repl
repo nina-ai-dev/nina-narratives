@@ -1,0 +1,4 @@
+% own idea (control)
+assert car(parked)
+run 50
+state

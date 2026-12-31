@@ -1,0 +1,8 @@
+scene: V03-C06-S03
+director: ../../domains/director
+beats:
+  - says: Below the stop the car is parked and the door is free.
+    tells: [car(parked), road(calm), asker_rides]
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(free)]}
+    became: done
+    expect: ['go(open,opening)']

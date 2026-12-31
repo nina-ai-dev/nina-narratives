@@ -1,0 +1,7 @@
+% a hand
+assert later_wish(shut,opening,at_state)
+run 50
+assert later_met(shut,opening,at_state)
+assert road(calm)
+run 50
+state

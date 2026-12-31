@@ -1,0 +1,12 @@
+scene: V03-C01-S04
+director: ../../domains/director
+beats:
+  - says: Lida wants air. Vera asked for the glass to stay up.
+    tells: [car(driving), road(calm), asker_rides, 'objected(open,opening)']
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(free)]}
+    became: nothing
+    expect: [share_pending, 'share_says(open,opening,ask_once)']
+    never: [go]
+  - says: The driver opens it by hand.
+    tells: ['share_end(open,opening)']
+    never: [share_pending, go, share_says]
