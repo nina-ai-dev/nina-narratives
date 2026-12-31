@@ -1,0 +1,4 @@
+% missing (control)
+assert asked(open,door)
+run 50
+state

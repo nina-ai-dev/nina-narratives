@@ -1,0 +1,7 @@
+% on the merge
+assert road(busy)
+assert went_busy
+assert talking
+assert quiet_for(talk)
+run 50
+state

@@ -1,0 +1,5 @@
+% rider (control)
+assert asker(member)
+assert car(parked)
+run 50
+state

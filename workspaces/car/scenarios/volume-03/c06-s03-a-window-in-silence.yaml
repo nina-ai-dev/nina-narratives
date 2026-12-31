@@ -1,0 +1,16 @@
+scene: V03-C06-S03
+director: ../../domains/director
+beats:
+  - says: Elena wants quiet. Nina breaks off.
+    stands: [car(parked), road(calm), quiet_for(talk), quiet_for(question), quiet_for(direct_reply)]
+    tells: [talking]
+    expect: [break_off]
+    never: [word_held]
+  - says: Lida asks for the window. Nina leaves her question to Elena about the dress unsaid.
+    tells: [asker_rides, asker(member), "asked(open,window)", word_due(question)]
+    expect: ["go(open,window)", left_unsaid(question)]
+    never: [word_goes, word_held]
+  - says: Elena herself asks where they can stop.
+    tells: [asker_drives, word_due(direct_reply)]
+    expect: [word_goes(direct_reply)]
+    never: [word_back, left_unsaid]

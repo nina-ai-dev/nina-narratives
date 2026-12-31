@@ -1,0 +1,5 @@
+% already held
+assert road(calm)
+assert word_held(talk)
+run 50
+state

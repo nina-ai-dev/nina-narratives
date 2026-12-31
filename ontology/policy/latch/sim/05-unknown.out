@@ -1,0 +1,4 @@
+asker(member) 1
+car(state_unknown) 1
+latch_says(parking_unread) 1
+turned_away(open,door) 1

@@ -1,0 +1,5 @@
+% still dangerous (control)
+assert car(driving)
+assert settled_of(cable_latch,here,freed)
+run 50
+state

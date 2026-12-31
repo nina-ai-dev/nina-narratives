@@ -1,0 +1,5 @@
+% interrupt (control)
+assert talking
+assert quiet_for(question)
+run 50
+state

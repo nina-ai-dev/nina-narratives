@@ -1,0 +1,6 @@
+% standing
+assert asker(member)
+assert car(started)
+assert asked(open,door)
+run 50
+state

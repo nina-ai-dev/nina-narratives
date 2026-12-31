@@ -1,0 +1,5 @@
+% still barred (control)
+assert asker(guest)
+assert car(parked)
+run 50
+state

@@ -1,0 +1,5 @@
+% unsafe sensor
+assert car(state_unknown)
+assert differs(cable_latch,outside,captive,instrument,freed,wheel_voice)
+run 50
+state

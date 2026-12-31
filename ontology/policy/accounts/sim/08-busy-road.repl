@@ -1,0 +1,6 @@
+% busy road
+assert road(busy)
+assert car(driving)
+assert differs(entry_latch,here,ajar,instrument,latched,rider_voice)
+run 50
+state

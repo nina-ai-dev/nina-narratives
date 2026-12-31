@@ -1,0 +1,5 @@
+catalog onto_latch_facts 1.
+type latch_word {park_first parking_unread secured_door}.
+at_latch(open, door).
+parking_bar(started, park_first). parking_bar(driving, park_first).
+parking_bar(state_unknown, parking_unread).

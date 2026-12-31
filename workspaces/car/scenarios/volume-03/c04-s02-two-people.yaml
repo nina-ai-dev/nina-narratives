@@ -1,0 +1,10 @@
+scene: V03-C04-S02
+director: ../../domains/director
+beats:
+  - stands: [car(parked), road(calm), "differs(entry_latch,here,latched,rider_voice,ajar,unplaced_voice)"]
+    expect: ["doubt_of(entry_latch,here,latched,ajar)"]
+    never: [stands_of]
+  - never: [doubt_of, stands_of]
+  - tells: [asker_drives, "account_answer(entry_latch,here,ajar)"]
+    expect: ["stands_of(entry_latch,here,ajar)"]
+    never: [doubt_of, accepted_over, checking_of]

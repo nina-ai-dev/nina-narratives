@@ -1,0 +1,3 @@
+checking_of(entry_latch,here) 1
+doubt_of(entry_latch,here,ajar,latched) 1
+stands_of(entry_latch,here,ajar) 1

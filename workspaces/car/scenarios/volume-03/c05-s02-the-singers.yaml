@@ -1,0 +1,9 @@
+scene: V03-C05-S02
+director: ../../domains/director
+never: [held, doubt, turned_away, latch_says]
+beats:
+  - says: Rosa asks for her door outside her house.
+    stands: [asker(member), car(parked)]
+    tells: ["asked(open,door)"]
+    expect: ["go(open,door)"]
+  - never: [go]

@@ -1,0 +1,4 @@
+% driver first
+assert differs(entry_latch,here,ajar,wheel_voice,latched,rider_voice)
+run 50
+state

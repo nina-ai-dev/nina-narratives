@@ -1,0 +1,5 @@
+% her answer (control)
+assert road(calm)
+assert quiet_for(direct_reply)
+run 50
+state

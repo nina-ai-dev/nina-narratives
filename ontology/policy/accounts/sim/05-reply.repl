@@ -1,0 +1,7 @@
+% reply
+assert checking_of(entry_latch,here)
+assert differs(entry_latch,here,ajar,instrument,latched,rider_voice)
+assert asker_drives
+assert account_answer(entry_latch,here,latched)
+run 50
+state

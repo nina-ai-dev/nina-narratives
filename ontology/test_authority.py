@@ -178,7 +178,10 @@ DRIVING = {'put_shown', 'put_spoken'}   # ontology/policy/driving: how a questio
 # what a cabin adds to her ways (Volume III): units only a car's director takes, in the order it includes them
 CABIN = ['behavior/outcome/outcome', 'behavior/credit/credit', 'behavior/surmise/surmise', 'behavior/cabin/cabin', 'behavior/cabin/facts',
          'behavior/courtesy/courtesy', 'policy/moment/moment', 'policy/moment/facts',
-         'policy/wakefulness/wakefulness', 'policy/wakefulness/facts', 'policy/helm/helm', 'policy/helm/facts', 'behavior/moot/moot']
+         'policy/wakefulness/wakefulness', 'policy/wakefulness/facts', 'policy/helm/helm', 'policy/helm/facts', 'behavior/moot/moot',
+         'policy/latch/latch', 'policy/latch/facts',
+         'policy/accounts/accounts', 'policy/accounts/facts',
+         'policy/listener/listener', 'policy/listener/facts']
 
 
 def cabin_rules():

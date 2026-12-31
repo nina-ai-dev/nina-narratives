@@ -1,0 +1,6 @@
+% moving
+assert asker(owner)
+assert car(driving)
+assert asked(open,door)
+run 50
+state

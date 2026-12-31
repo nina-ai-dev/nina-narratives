@@ -1,0 +1,6 @@
+accepted_over(cable_latch,outside,captive,freed) 1
+car(state_unknown) 1
+danger_of(cable_latch,outside,captive) 1
+settled_of(cable_latch,outside,freed) 1
+stands_of(cable_latch,outside,freed) 1
+warned_of(cable_latch,outside) 1

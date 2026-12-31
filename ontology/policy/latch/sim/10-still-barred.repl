@@ -1,0 +1,6 @@
+% still barred
+assert asker(guest)
+assert car(parked)
+assert asked(open,door)
+run 50
+state

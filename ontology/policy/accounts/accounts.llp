@@ -1,0 +1,96 @@
+% V03-C04-S02 and C07-S03. Belief, the driver's last word and the sensor warning are distinct.
+% needs: qualities driving moment wakefulness
+catalog onto_accounts 1.
+types (fitting sphere account_word account_source car_state road_state).
+bwd unsafe_pair(fitting, account_word, account_word).
+bwd opposite_words(fitting, account_word, account_word).
+bwd instrumental(account_source).
+bwd at_wheel(account_source).
+bwd other_voice(account_source).
+bwd consult_on(account_source).
+bwd fitting_word(fitting, account_word).
+opposite_words(F, A, B) :- unsafe_pair(F, A, B).
+opposite_words(F, B, A) :- unsafe_pair(F, A, B).
+fitting_word(F, A) :- opposite_words(F, A, B).
+consult_on(P) :- instrumental(P).
+consult_on(P) :- other_voice(P).
+
+namespace accounts produce (dyn).
+pred differs(fitting, sphere, account_word, account_source, account_word, account_source) : accounts.
+pred account_answer(fitting, sphere, account_word) : accounts.
+pred account_end(fitting, sphere) : accounts.
+pred doubt_of(fitting, sphere, account_word, account_word) : accounts. % out, ask the driver
+pred stands_of(fitting, sphere, account_word) : accounts.             % out, belief this beat
+pred accepted_over(fitting, sphere, account_word, account_word) : accounts. % out, sensor then driver
+pred danger_of(fitting, sphere, account_word) : accounts.             % out, sensor warning
+pred checking_of(fitting, sphere) : accounts.                         % kept
+pred settled_of(fitting, sphere, account_word) : accounts.            % kept, driver's word
+pred warned_of(fitting, sphere) : accounts.                           % kept, warning already said
+pred belief_now(fitting, sphere, account_word, account_source) : accounts.
+pred compare_now(fitting, sphere, account_word, account_source) : accounts.
+pred ask_about(fitting, sphere, account_word, account_word) : accounts.
+pred ruling_of(fitting, sphere, account_word) : accounts.
+pred new_ruling(fitting, sphere, account_word) : accounts.
+pred check_danger(fitting, sphere, account_word) : accounts.
+
+stage act {
+  %% The {F} {S} is {X}, as the driver says.
+  accounts_stand [dyn] : belief_now(F, S, A, P) * $settled_of(F, S, X) -o stands_of(F, S, X).
+  %% The driver says {B} about the {F} {S}.
+  accounts_driver [dyn] : differs(F, S, A, P, B, Q) * opposite_words(F, A, B) * consult_on(P) * at_wheel(Q)
+      -o ruling_of(F, S, B) * belief_now(F, S, A, P) * compare_now(F, S, A, P) * check_danger(F, S, A).
+  %% The driver said {A} about the {F} {S}.
+  accounts_first [dyn] : differs(F, S, A, P, B, Q) * opposite_words(F, A, B) * at_wheel(P) * other_voice(Q)
+      -o ruling_of(F, S, A) * belief_now(F, S, A, P) * compare_now(F, S, A, P).
+  %% I need the driver's word about the {F} {S}.
+  accounts_others [dyn] : differs(F, S, A, P, B, Q) * opposite_words(F, A, B) * consult_on(P) * other_voice(Q)
+      -o ask_about(F, S, A, B) * belief_now(F, S, A, P) * compare_now(F, S, A, P) * check_danger(F, S, A).
+  %% The driver says so again.
+  accounts_answer [dyn] : account_answer(F, S, X) * $asker_drives * $settled_of(F, S, X) -o ().
+  %% The driver has thought again: the {F} {S} is {X}.
+  accounts_again [dyn] : account_answer(F, S, X) * $asker_drives * settled_of(F, S, Y) * opposite_words(F, X, Y)
+      -o settled_of(F, S, X) * new_ruling(F, S, X).
+  %% The {F} {S} is {X}, then.
+  accounts_follow [dyn] : stands_of(F, S, Y) * $settled_of(F, S, X) * opposite_words(F, X, Y) -o stands_of(F, S, X).
+  %% I already have the driver's word.
+  accounts_known [dyn] : ruling_of(F, S, X) * $settled_of(F, S, Y) -o ().
+  %% I have asked about the {F} {S} already.
+  accounts_once [dyn] : ask_about(F, S, A, B) * $checking_of(F, S) -o ().
+  %% The driver has settled that.
+  accounts_settled [dyn] : ask_about(F, S, A, B) * $settled_of(F, S, X) -o ().
+  %% That question is answered.
+  accounts_done [dyn] : checking_of(F, S) * $settled_of(F, S, X) -o ().
+  %% I leave the question for a calmer moment.
+  accounts_wait [dyn] : ask_about(F, S, A, B) * $road(R) * taxing(R) -o ().
+  %% I have given that warning.
+  accounts_warned [dyn] : check_danger(F, S, A) * $warned_of(F, S) -o ().
+  %% The car says {A} about the {F} {S}. I take your word that it is {B}.
+  accounts_accept [dyn] : new_ruling(F, S, B) * $compare_now(F, S, A, P) * instrumental(P) * opposite_words(F, A, B)
+      -o accepted_over(F, S, A, B).
+  %% That question is over.
+  accounts_end [dyn] : checking_of(F, S) * $account_end(F, S) -o ().
+  %% That answer was for an earlier reading.
+  accounts_expire [dyn] : settled_of(F, S, X) * $account_end(F, S) -o ().
+  %% The reading that prompted the warning is gone.
+  accounts_clear [dyn] : warned_of(F, S) * $account_end(F, S) -o ().
+}
+%% The driver says the {F} {S} is {X}. That stands, before I have asked as well as after.
+qui accounts_reply [dyn] : act * account_answer(F, S, X) * $asker_drives * fitting_word(F, X)
+    * $compare_now(F, S, A, P) -o act * settled_of(F, S, X) * new_ruling(F, S, X) @first.
+%% I take the driver's word about the {F} {S}.
+qui accounts_take [dyn] : act * ruling_of(F, S, X) -o act * settled_of(F, S, X) * new_ruling(F, S, X) @first.
+%% The car still reports the {F} {S} as {A} while we may be moving.
+qui accounts_risk [dyn] : act * check_danger(F, S, A) * $compare_now(F, S, A, P) * instrumental(P) * unsafe_pair(F, A, B)
+    * $car(C) * may_roll(C) -o act * danger_of(F, S, A) * warned_of(F, S) @first.
+%% Is the {F} {S} {A} or {B}? I ask the driver.
+qui accounts_ask [dyn] : act * ask_about(F, S, A, B) -o act * checking_of(F, S) * doubt_of(F, S, A, B).
+%% I keep the reading until the driver answers.
+qui accounts_read [dyn] : act * belief_now(F, S, A, P) * instrumental(P) -o act * stands_of(F, S, A).
+%% Two other voices disagree. I cannot decide it myself.
+qui accounts_open [dyn] : act * belief_now(F, S, A, P) * other_voice(P) -o act.
+%% The comparison is over for this beat.
+qui accounts_compared [dyn] : act * compare_now(F, S, A, P) -o act.
+%% No new warning is due.
+qui accounts_safe [dyn] : act * check_danger(F, S, A) -o act.
+%% There is no difference with a reading to mention.
+qui accounts_agree [dyn] : act * new_ruling(F, S, X) -o act.

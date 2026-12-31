@@ -1,0 +1,14 @@
+% Two voices or one voice and a sensor, with the road and speaker readings.
+catalog accounts_world 1.
+layers (dyn).
+stages (act).
+include "../../driving/driving.llp".
+include "../../driving/facts.llp".
+include "../../moment/moment.llp".
+include "../../moment/facts.llp".
+include "../../wakefulness/wakefulness.llp".
+include "../../wakefulness/facts.llp".
+include "../../../behavior/qualities/qualities.llp".
+include "../../../behavior/qualities/facts.llp".
+include "../accounts.llp".
+include "../facts.llp".

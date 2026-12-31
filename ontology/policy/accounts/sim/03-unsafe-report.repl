@@ -1,0 +1,5 @@
+% unsafe report
+assert car(driving)
+assert differs(entry_latch,here,latched,instrument,ajar,unplaced_voice)
+run 50
+state

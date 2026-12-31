@@ -1,0 +1,11 @@
+scene: V03-C07-S03-control
+director: ../../domains/director
+beats:
+  - stands: [car(parked), road(busy), "differs(cable_latch,here,freed,instrument,captive,unplaced_voice)"]
+    expect: ["stands_of(cable_latch,here,freed)"]
+    never: [checking_of, doubt_of, accepted_over]
+  - says: Before she can ask, the plug comes free.
+    ends: [road(busy), "differs(cable_latch,here,freed,instrument,captive,unplaced_voice)"]
+    stands: [road(calm)]
+    tells: ["account_end(cable_latch,here)"]
+    never: [settled_of, checking_of, stands_of, doubt_of]

@@ -68,7 +68,8 @@ jobs:
         include:
           - {name: carbench, parts: carbench}
           - {name: images and ontology, parts: images ontology}
-          - {name: generated 1, parts: generated, generated: evidence own remedy}
+          - {name: generated 1, parts: generated, generated: evidence own}
+          - {name: generated 3, parts: generated, generated: remedy}
           - {name: generated 2, parts: generated, generated: security authority pursuit}
           - {name: scenarios 1, parts: scenarios, scenarios: 1/2}
           - {name: scenarios 2, parts: scenarios, scenarios: 2/2}

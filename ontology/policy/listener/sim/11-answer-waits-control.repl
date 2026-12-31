@@ -1,0 +1,5 @@
+% answer waits (control)
+assert road(busy)
+assert quiet_for(direct_reply)
+run 50
+state

@@ -1,0 +1,6 @@
+% driver first (control)
+assert checking_of(entry_latch,here)
+assert asker_rides
+assert account_answer(entry_latch,here,ajar)
+run 50
+state

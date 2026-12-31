@@ -1,0 +1,5 @@
+% danger (control)
+assert road(busy)
+assert quiet_for(grave)
+run 50
+state

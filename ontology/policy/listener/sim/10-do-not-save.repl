@@ -1,0 +1,6 @@
+% do not save
+assert road(busy)
+assert quiet_for(talk)
+assert word_due(talk)
+run 50
+state

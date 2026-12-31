@@ -1,0 +1,5 @@
+% standing (control)
+assert car(started)
+assert asked(open,door)
+run 50
+state

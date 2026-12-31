@@ -1,0 +1,5 @@
+% still a lock (control)
+assert car(parked)
+assert asked(open,lock)
+run 50
+state

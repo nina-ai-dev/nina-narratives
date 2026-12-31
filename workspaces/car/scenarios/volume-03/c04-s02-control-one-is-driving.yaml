@@ -1,0 +1,6 @@
+scene: V03-C04-S02-control
+director: ../../domains/director
+beats:
+  - stands: [car(parked), road(calm), "differs(entry_latch,here,latched,rider_voice,ajar,wheel_voice)"]
+    expect: ["stands_of(entry_latch,here,ajar)"]
+    never: [doubt_of, accepted_over, checking_of]

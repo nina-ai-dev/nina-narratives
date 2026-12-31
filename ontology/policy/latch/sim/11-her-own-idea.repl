@@ -1,0 +1,5 @@
+% her own idea
+assert car(parked)
+assert idea(open,door)
+run 50
+state

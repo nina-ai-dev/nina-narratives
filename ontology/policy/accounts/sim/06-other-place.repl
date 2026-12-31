@@ -1,0 +1,5 @@
+% other place
+assert checking_of(entry_latch,here)
+assert differs(entry_latch,beside,ajar,rider_voice,latched,rider_voice)
+run 50
+state

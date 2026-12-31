@@ -1,0 +1,6 @@
+% directions
+assert road(busy)
+assert quiet_for(guidance)
+assert word_due(guidance)
+run 50
+state

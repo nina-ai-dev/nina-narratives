@@ -1,0 +1,17 @@
+scene: V03-C06-S03-control
+director: ../../domains/director
+beats:
+  - says: A question to Elena waits while the road is busy.
+    stands: [car(driving), road(busy)]
+    tells: [word_due(question)]
+    expect: [word_held(question)]
+    never: [word_goes]
+  - says: By the time the road clears she has asked for quiet.
+    ends: [road(busy)]
+    stands: [road(calm), quiet_for(question)]
+    never: [word_held, word_back, word_goes]
+  - says: She invites conversation again.
+    ends: [quiet_for(question)]
+    tells: [word_due(question)]
+    expect: [word_goes(question)]
+    never: [word_back, left_unsaid]

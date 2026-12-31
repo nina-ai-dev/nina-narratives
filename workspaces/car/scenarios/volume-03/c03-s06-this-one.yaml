@@ -1,0 +1,15 @@
+# The Sitting. The world carries the chosen pane beside the deed.
+scene: V03-C03-S06
+director: ../../domains/director
+beats:
+  - says: This one a little, please.
+    stands: [car(parked), asker(member), attending(window), lately, rivalled]
+    tells: [bare(open)]
+    expect: ["which(open,window)"]
+    never: [meant, go]
+  - says: The one beside the flowers.
+    ends: [rivalled]
+    stands: [single]
+    tells: ["asked(open,window)"]
+    expect: ["go(open,window)"]
+    never: [which]

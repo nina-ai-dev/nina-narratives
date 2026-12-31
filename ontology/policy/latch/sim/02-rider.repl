@@ -1,0 +1,6 @@
+% rider
+assert asker(member)
+assert car(parked)
+assert asked(open,door)
+run 50
+state

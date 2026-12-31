@@ -1,0 +1,13 @@
+# The car end of the cable. Here the voice is placed at the wheel.
+scene: V03-C07-S03
+director: ../../domains/director
+never: [doubt_of, checking_of, danger_of, "stands_of(cable_latch,here,freed)"]
+beats:
+  - says: It hasn't let go.
+    stands: [car(parked), road(calm), "differs(cable_latch,here,freed,instrument,captive,wheel_voice)"]
+    expect: ["accepted_over(cable_latch,here,freed,captive)", "stands_of(cable_latch,here,captive)"]
+  - expect: ["stands_of(cable_latch,here,captive)"]
+    never: [accepted_over]
+  - ends: ["differs(cable_latch,here,freed,instrument,captive,wheel_voice)"]
+    tells: ["account_end(cable_latch,here)"]
+    never: [settled_of, stands_of, accepted_over]

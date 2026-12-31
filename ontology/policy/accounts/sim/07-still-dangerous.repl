@@ -1,0 +1,6 @@
+% still dangerous
+assert car(driving)
+assert settled_of(cable_latch,here,freed)
+assert differs(cable_latch,here,captive,instrument,freed,rider_voice)
+run 50
+state

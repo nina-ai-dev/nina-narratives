@@ -1,0 +1,4 @@
+catalog onto_listener_facts 1.
+type personal_weight < weight {direct_reply car_trouble}.
+urgent(car_trouble). deferrable(direct_reply).
+conversation(talk). conversation(question).

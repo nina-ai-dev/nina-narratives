@@ -1,0 +1,5 @@
+car(driving) 1
+danger_of(entry_latch,here,ajar) 1
+road(busy) 1
+stands_of(entry_latch,here,ajar) 1
+warned_of(entry_latch,here) 1

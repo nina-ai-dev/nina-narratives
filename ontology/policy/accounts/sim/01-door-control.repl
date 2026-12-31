@@ -1,0 +1,4 @@
+% door (control)
+assert differs(entry_latch,here,ajar,instrument,ajar,rider_voice)
+run 50
+state

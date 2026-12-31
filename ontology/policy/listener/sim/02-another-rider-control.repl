@@ -1,0 +1,6 @@
+% another rider (control)
+assert road(calm)
+assert quiet_for(question)
+assert word_held(question)
+run 50
+state

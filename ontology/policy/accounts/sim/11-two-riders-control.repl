@@ -1,0 +1,5 @@
+% two riders (control)
+assert checking_of(cable_latch,here)
+assert account_answer(cable_latch,here,freed)
+run 50
+state

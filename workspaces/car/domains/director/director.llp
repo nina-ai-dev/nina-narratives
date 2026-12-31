@@ -33,6 +33,12 @@ include "ontology/policy/wakefulness/facts.llp".
 include "ontology/policy/helm/helm.llp".
 include "ontology/policy/helm/facts.llp".
 include "ontology/behavior/moot/moot.llp".
+include "ontology/policy/latch/latch.llp".
+include "ontology/policy/latch/facts.llp".
+include "ontology/policy/accounts/accounts.llp".
+include "ontology/policy/accounts/facts.llp".
+include "ontology/policy/listener/listener.llp".
+include "ontology/policy/listener/facts.llp".
 type kind {ask_timers ask_music ask_habits ask_temperament ask_escalate reminder_offer uttered topic_offer}.
 planner(attention).
 specialist(timers).

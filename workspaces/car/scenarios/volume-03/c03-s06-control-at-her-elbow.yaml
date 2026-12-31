@@ -1,0 +1,11 @@
+scene: V03-C03-S06-control
+director: ../../domains/director
+beats:
+  - says: This one. (Only the pane at her elbow is in view.)
+    stands: [car(parked), asker(member), attending(window), lately, single]
+    tells: [bare(open)]
+    expect: ["meant(open,window)"]
+    never: [which, go]
+  - tells: ["asked(open,window)"]
+    expect: ["go(open,window)"]
+    never: [which]

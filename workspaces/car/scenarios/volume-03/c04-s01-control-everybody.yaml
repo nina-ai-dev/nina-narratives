@@ -1,0 +1,12 @@
+scene: V03-C04-S01-control
+director: ../../domains/director
+beats:
+  - says: Lida has asked for quiet too.
+    stands: [road(calm), car(driving), quiet_for(question), quiet_for(talk)]
+    tells: [word_due(question), word_due(talk)]
+    expect: [left_unsaid(question), left_unsaid(talk)]
+    never: [word_goes, word_held]
+  - ends: [quiet_for(talk)]
+    tells: [word_due(talk)]
+    expect: [word_goes(talk)]
+    never: [word_back]

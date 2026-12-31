@@ -1,0 +1,7 @@
+scene: V03-C06-S02-control
+director: ../../domains/director
+beats:
+  - stands: [asker(member), car(parked)]
+    tells: ["asked(open,door)"]
+    expect: ["go(open,door)"]
+    never: [held, doubt, latch_says, turned_away]

@@ -1,0 +1,6 @@
+% still a lock
+assert asker(member)
+assert car(parked)
+assert asked(open,lock)
+run 50
+state

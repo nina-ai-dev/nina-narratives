@@ -18,7 +18,7 @@ lower(climate): {owner: go, member: go, guest: go, nina: go, service: turned_awa
 lower(lighting): {owner: go, member: go, guest: go, nina: go, service: turned_away, standing: go}
 lower(massaging): {owner: go, member: go, guest: go, nina: go, service: turned_away, standing: go}
 lower(seat_tempering): {owner: go, member: go, guest: go, nina: go, service: turned_away, standing: go}
-open(door): {owner: held, member: doubted, guest: turned_away, nina: doubted, service: turned_away, standing: doubted}
+open(door): {owner: turned_away, member: turned_away, guest: turned_away, nina: doubted, service: turned_away, standing: doubted}
 open(lock): {owner: held, member: doubted, guest: turned_away, nina: doubted, service: turned_away, standing: doubted}
 open(window): {owner: go, member: go, guest: turned_away, nina: go, service: turned_away, standing: go}
 raise(adjusting): {owner: go, member: go, guest: go, nina: go, service: turned_away, standing: go}

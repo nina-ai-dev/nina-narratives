@@ -1,0 +1,20 @@
+% V03-C04-S01, C06-S03. Quiet belongs to the addressee of this word, not to the cabin.
+% needs: moment
+catalog onto_listener 1.
+types (weight).
+bwd conversation(weight).
+namespace listener produce (dyn).
+pred quiet_for(weight) : listener.     % reading for the addressee of this slot, including on return
+pred left_unsaid(weight) : listener.   % out, let the word go
+
+% Meet moment at its outputs. A busy road can put the word aside before a link runs.
+stage act {
+  %% I leave that {W} unsaid.
+  listener_spares [dyn] : word_goes(W) * $quiet_for(W) * conversation(W) -o left_unsaid(W).
+  %% Quiet was asked for. I do not save that {W} for a calmer road.
+  listener_forgets [dyn] : word_held(W) * $quiet_for(W) * conversation(W) -o ().
+  %% I leave that {W} unsaid.
+  listener_wait [dyn] : word_waits(W) * $quiet_for(W) * conversation(W) -o left_unsaid(W).
+}
+%% I stop talking to you.
+qui listener_break [dyn] : act * talking * $quiet_for(W) * own_talk(W) -o act * break_off @first.

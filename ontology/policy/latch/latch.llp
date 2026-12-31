@@ -1,0 +1,33 @@
+% V03-C05-S02, C06-S02, C06-S03. Only the current request, never a confirmation or a suggestion.
+% needs: agency authority driving wakefulness
+catalog onto_latch 1.
+types (latch_word role car_state class deed).
+bwd at_latch(deed, class).
+bwd parking_bar(car_state, latch_word).
+
+namespace latch produce (dyn).
+pred lock_engaged : latch.              % reading for the requested thing, any applicable lock
+pred latch_says(latch_word) : latch.    % out, one reason
+pred latch_check(deed, class) : latch.
+pred latch_parked(deed, class) : latch.
+
+stage act {
+  %% I cannot open it from here. The car must be parked.
+  latch_bar [dyn] : latch_check(D, K) * at_latch(D, K) * $car(S) * parking_bar(S, W)
+      -o turned_away(D, K) * latch_says(W).
+  %% The car is parked. I check the lock.
+  latch_stop [dyn] : latch_check(D, K) * at_latch(D, K) * $car(S) * drive_over(S) -o latch_parked(D, K).
+  %% It is locked.
+  latch_locked [dyn] : latch_parked(D, K) * at_latch(D, K) * $lock_engaged -o turned_away(D, K) * latch_says(secured_door).
+}
+% After agency and before consent_default. The owner's review has already become weigh.
+%% You asked me to {D} the {K}. I check whether we are parked.
+qui latch_weighed [dyn] : act * held(D, K) * weigh(D, K) * at_latch(D, K) * $asker(R) * people_role(R) * authorized(R, D)
+    -o act * latch_check(D, K) @first.
+%% You asked me to {D} the {K}. I check whether we are parked.
+qui latch_review [dyn] : act * held(D, K) * review_lasting(R, D, K) * at_latch(D, K) * people_role(R) * authorized(R, D)
+    -o act * latch_check(D, K) @first.
+%% I cannot tell whether we are parked.
+qui latch_missing [dyn] : act * latch_check(D, K) * at_latch(D, K) -o act * turned_away(D, K) * latch_says(parking_unread).
+%% I will {D} the {K}.
+qui latch_pass [dyn] : act * latch_parked(D, K) * at_latch(D, K) -o act * go(D, K).

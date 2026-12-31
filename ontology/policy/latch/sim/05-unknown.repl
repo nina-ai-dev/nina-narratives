@@ -1,0 +1,6 @@
+% unknown
+assert asker(member)
+assert car(state_unknown)
+assert asked(open,door)
+run 50
+state

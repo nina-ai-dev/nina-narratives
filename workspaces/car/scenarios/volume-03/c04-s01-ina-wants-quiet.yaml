@@ -1,0 +1,16 @@
+scene: V03-C04-S01
+director: ../../domains/director
+beats:
+  - says: Ina wants directions and trouble with the car, and no conversation.
+    stands: [road(calm), car(driving), quiet_for(question), quiet_for(guidance), quiet_for(car_trouble), quiet_for(grave)]
+    tells: [word_due(question), word_due(guidance)]
+    expect: [left_unsaid(question), word_goes(guidance)]
+    never: [word_goes(question), word_held]
+  - says: She can still talk to Lida.
+    tells: [word_due(talk)]
+    expect: [word_goes(talk)]
+    never: [left_unsaid]
+  - says: There is trouble with the car.
+    tells: [word_due(car_trouble), word_due(grave)]
+    expect: [word_goes(car_trouble), word_goes(grave)]
+    never: [left_unsaid, word_held]

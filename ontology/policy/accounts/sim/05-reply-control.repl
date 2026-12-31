@@ -1,0 +1,5 @@
+% reply (control)
+assert asker_drives
+assert account_answer(entry_latch,here,latched)
+run 50
+state

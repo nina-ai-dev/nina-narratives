@@ -1,0 +1,4 @@
+% plug
+assert differs(cable_latch,beside,freed,instrument,captive,wheel_voice)
+run 50
+state

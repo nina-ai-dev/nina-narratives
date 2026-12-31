@@ -1,0 +1,7 @@
+% the driver corrects their own word: the last one is the one that stands
+assert settled_of(entry_latch,here,ajar)
+assert asker_drives
+assert account_answer(entry_latch,here,latched)
+assert differs(entry_latch,here,ajar,instrument,latched,wheel_voice)
+run 50
+state

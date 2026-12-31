@@ -1,0 +1,13 @@
+scene: V03-C06-S03
+director: ../../domains/director
+never: [go, held, doubt]
+beats:
+  - says: Lida sees the tram. They are at a red light.
+    stands: [asker(member), car(driving)]
+    tells: ["asked(open,door)"]
+    expect: ["turned_away(open,door)", latch_says(park_first)]
+  - never: [latch_says]
+  - says: They park below the stop. Nobody has asked again.
+    ends: [car(driving)]
+    stands: [car(parked)]
+    never: [latch_says, turned_away]

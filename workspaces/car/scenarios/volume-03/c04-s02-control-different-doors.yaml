@@ -1,0 +1,9 @@
+scene: V03-C04-S02-control
+director: ../../domains/director
+never: [doubt_of, checking_of, settled_of, stands_of, accepted_over, danger_of]
+beats:
+  - says: The hatch is shut. The rear door is ajar. These can both be true.
+    stands: [car(parked), road(calm)]
+    tells: [word_due(grave)]
+    expect: [word_goes(grave)]
+  - tells: [asker_drives, "account_answer(entry_latch,beside,latched)"]

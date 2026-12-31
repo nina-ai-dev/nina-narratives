@@ -1,0 +1,7 @@
+catalog listener_world 1.
+layers (dyn).
+stages (act).
+include "../../moment/moment.llp".
+include "../../moment/facts.llp".
+include "../listener.llp".
+include "../facts.llp".

@@ -1,0 +1,10 @@
+catalog onto_accounts_facts 1.
+type fitting {entry_latch cable_latch}.
+type account_word {ajar latched captive freed}.
+% For each kind of fastening, the unsafe account while moving comes first.
+unsafe_pair(entry_latch, ajar, latched).
+unsafe_pair(cable_latch, captive, freed).
+type account_source {instrument wheel_voice rider_voice unplaced_voice}.
+instrumental(instrument).
+at_wheel(wheel_voice).
+other_voice(rider_voice). other_voice(unplaced_voice).

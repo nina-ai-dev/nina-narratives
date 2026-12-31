@@ -1,0 +1,5 @@
+% her question (control)
+assert road(calm)
+assert quiet_for(question)
+run 50
+state

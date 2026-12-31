@@ -1,0 +1,6 @@
+% trouble
+assert road(busy)
+assert quiet_for(car_trouble)
+assert word_due(car_trouble)
+run 50
+state

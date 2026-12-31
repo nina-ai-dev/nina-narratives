@@ -1,0 +1,6 @@
+% own request
+assert asker(owner)
+assert car(parked)
+assert asked(open,door)
+run 50
+state

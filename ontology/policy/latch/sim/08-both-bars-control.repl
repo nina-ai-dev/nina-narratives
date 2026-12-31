@@ -1,0 +1,6 @@
+% both bars (control)
+assert car(driving)
+assert lock_engaged
+assert asked(open,door)
+run 50
+state

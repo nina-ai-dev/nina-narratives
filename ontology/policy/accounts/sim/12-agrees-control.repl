@@ -1,0 +1,6 @@
+% agrees (control)
+assert checking_of(entry_latch,here)
+assert asker_drives
+assert account_answer(entry_latch,beside,ajar)
+run 50
+state
