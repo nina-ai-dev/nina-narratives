@@ -1,0 +1,36 @@
+CABIN_OPEN:
+  rules:
+    reach(free): done
+    reach(at_end): refused
+    reach(fixed): refused
+    reach(unseen): refused
+    reach(barred): refused
+    reach(barred) because(moves): refused
+    reach(barred) because(ready): refused
+    reach(barred) because(locked): refused
+    reach(barred) because(child_lock): refused
+    reach(absent): refused
+  asked by:
+    owner: done
+    member: done
+    guest: turned_away
+    nina: persons_only
+    service: turned_away
+    standing: done
+CABIN_CLOSE:
+  rules:
+    reach(free): done
+    reach(at_end): refused
+    reach(fixed): refused
+    reach(unseen): refused
+    reach(barred): refused
+    reach(barred) because(moves): refused
+    reach(barred) because(ready): refused
+    reach(absent): refused
+  asked by:
+    owner: done
+    member: done
+    guest: turned_away
+    nina: persons_only
+    service: turned_away
+    standing: done

@@ -16,7 +16,7 @@ plugin's rules on readings taken then; a person's deed that is done leaves its r
 sitl/scene.py plays a story's beats through it (`plugins`, `asks`, `became`).
 
 Where packages are looked for: CAR_PLUGINS (folders, with `:`), else the checkouts beside this one (../ivx-*).
-Private plugins run this in their own repositories; a package that is not there is said, never counted as passed.
+A private plugin runs this in its own repository; a package that is not there is said, never counted as passed.
 """
 import argparse
 import os

@@ -107,6 +107,9 @@ jobs:
       - uses: actions/checkout@v4
         if: matrix.parts == 'carbench'
         with: {repository: ivx-dev/ivx-nav-plugin, ref: main, path: ivx-nav-plugin, sparse-checkout: nina}
+      - uses: actions/checkout@v4
+        if: matrix.parts == 'carbench'
+        with: {repository: ivx-dev/ivx-hvac-plugin, ref: main, path: ivx-hvac-plugin, sparse-checkout: plugins}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - uses: actions/setup-go@v5
