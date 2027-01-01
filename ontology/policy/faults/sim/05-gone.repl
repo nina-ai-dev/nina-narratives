@@ -1,0 +1,6 @@
+assert fault_open(network,carefully)
+assert fault_told(network,carefully)
+assert fault_cleared(network)
+assert road(calm)
+run 100
+state

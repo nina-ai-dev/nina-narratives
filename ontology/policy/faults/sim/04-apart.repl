@@ -1,0 +1,6 @@
+assert fault_check(engine)
+assert fault_check(cooling)
+assert car(driving)
+assert road(busy)
+run 100
+state

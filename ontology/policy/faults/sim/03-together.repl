@@ -1,0 +1,8 @@
+assert fault_came(engine,parked,on)
+assert fault_came(cooling,parked,on)
+assert fault_check(engine)
+assert fault_check(cooling)
+assert car(driving)
+assert road(busy)
+run 100
+state

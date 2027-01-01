@@ -1,0 +1,27 @@
+scene: 05-brakes-then-steering
+director: ../../domains/director
+beats:
+  - says: Only one part is open.
+    tells: [car(driving), road(calm), 'fault_came(brakes,parked,carefully)', fault_check(brakes), fault_check(steering)]
+    expect: ['fault_advice(brakes,carefully)']
+    never: [fault_member, fault_says, fault_bundle]
+  - says: A restart before the next report.
+    tells: [car(driving), road(calm), fault_check(brakes), fault_check(steering)]
+    expect: ['fault_open(brakes,carefully)']
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: Both together need attention now.
+    tells: [car(driving), road(busy), 'fault_came(steering,parked,carefully)', fault_check(brakes), fault_check(steering)]
+    expect: ['fault_member(control,brakes)', 'fault_member(control,steering)', 'fault_bundle(control,stop)', word_goes(grave)]
+    never: [fault_says]
+  - says: One report grows stale.
+    tells: [car(driving), road(calm), fault_silent(brakes), fault_check(brakes), fault_check(steering)]
+    expect: [fault_last(brakes), 'fault_advice(steering,stop)']
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: Confirmed clear leaves the other on its own.
+    tells: [car(driving), road(calm), fault_cleared(brakes), fault_check(brakes), fault_check(steering)]
+    expect: ['fault_advice(steering,carefully)', fault_gone(brakes)]
+    never: [fault_member, fault_bundle, fault_says]
+  - says: The next drive gives its own advice.
+    tells: [car(driving), road(calm), fault_start, fault_check(brakes), fault_check(steering)]
+    expect: ['fault_says(steering,reminder,carefully)']
+    never: [fault_bundle, fault_gone]

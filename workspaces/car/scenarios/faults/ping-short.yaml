@@ -1,0 +1,51 @@
+scene: ping-short
+director: ../../domains/director
+beats:
+  - says: Initial warning.
+    tells: [car(driving), road(calm), 'fault_came(network,now,carefully)', fault_check(network)]
+    expect: ['fault_says(network,first_warning,carefully)']
+    never: [fault_bundle, fault_gone]
+  - says: Absent after another five seconds.
+    tells: [car(driving), road(calm), fault_check(network)]
+    expect: ['fault_open(network,carefully)']
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: Present after another five seconds.
+    tells: [car(driving), road(calm), fault_check(network)]
+    expect: ['fault_open(network,carefully)']
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: Absent after another five seconds.
+    tells: [car(driving), road(calm), fault_check(network)]
+    expect: ['fault_open(network,carefully)']
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: Present after another five seconds.
+    tells: [car(driving), road(calm), fault_check(network)]
+    expect: ['fault_open(network,carefully)']
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: Absent after another five seconds.
+    tells: [car(driving), road(calm), fault_check(network)]
+    expect: ['fault_open(network,carefully)']
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: Present after another five seconds.
+    tells: [car(driving), road(calm), fault_check(network)]
+    expect: ['fault_open(network,carefully)']
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: Absent after another five seconds.
+    tells: [car(driving), road(calm), fault_check(network)]
+    expect: ['fault_open(network,carefully)']
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: Present after another five seconds.
+    tells: [car(driving), road(calm), fault_check(network)]
+    expect: ['fault_open(network,carefully)']
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: Absent after another five seconds.
+    tells: [car(driving), road(calm), fault_check(network)]
+    expect: ['fault_open(network,carefully)']
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: Present after another five seconds.
+    tells: [car(driving), road(calm), fault_check(network)]
+    expect: ['fault_open(network,carefully)']
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: A worse warning still gets through.
+    tells: [car(driving), road(calm), 'fault_worse(network,stop)', fault_check(network)]
+    expect: ['fault_says(network,worse,stop)']
+    never: [fault_bundle, fault_gone]

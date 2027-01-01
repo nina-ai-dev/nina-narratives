@@ -1,0 +1,51 @@
+scene: ping-long
+director: ../../domains/director
+beats:
+  - says: Initial warning.
+    tells: [car(driving), road(calm), 'fault_came(network,now,carefully)', fault_check(network)]
+    expect: ['fault_says(network,first_warning,carefully)']
+    never: [fault_bundle, fault_gone]
+  - says: Absent for a full minute.
+    tells: [car(driving), road(calm), fault_cleared(network), fault_check(network)]
+    expect: [fault_gone(network)]
+    never: [fault_says, fault_open]
+  - says: Present for two seconds.
+    tells: [car(driving), road(calm), 'fault_came(network,now,carefully)', fault_back(network), fault_check(network)]
+    expect: ['fault_says(network,back_again,carefully)']
+    never: [fault_gone]
+  - says: Absent for a full minute.
+    tells: [car(driving), road(calm), fault_cleared(network), fault_check(network)]
+    expect: ['fault_flaps(network,carefully)']
+    never: [fault_says, fault_open, fault_gone]
+  - says: Present for two seconds.
+    tells: [car(driving), road(calm), 'fault_came(network,now,carefully)', fault_back(network), fault_check(network)]
+    expect: ['fault_told(network,carefully)']
+    never: [fault_gone, fault_says]
+  - says: Absent for a full minute.
+    tells: [car(driving), road(calm), fault_cleared(network), fault_check(network)]
+    expect: ['fault_flaps(network,carefully)']
+    never: [fault_says, fault_open, fault_gone]
+  - says: Present for two seconds.
+    tells: [car(driving), road(calm), 'fault_came(network,now,carefully)', fault_back(network), fault_check(network)]
+    expect: ['fault_told(network,carefully)']
+    never: [fault_gone, fault_says]
+  - says: Absent for a full minute.
+    tells: [car(driving), road(calm), fault_cleared(network), fault_check(network)]
+    expect: ['fault_flaps(network,carefully)']
+    never: [fault_says, fault_open, fault_gone]
+  - says: Present for two seconds.
+    tells: [car(driving), road(calm), 'fault_came(network,now,carefully)', fault_back(network), fault_check(network)]
+    expect: ['fault_told(network,carefully)']
+    never: [fault_gone, fault_says]
+  - says: Absent for a full minute.
+    tells: [car(driving), road(calm), fault_cleared(network), fault_check(network)]
+    expect: ['fault_flaps(network,carefully)']
+    never: [fault_says, fault_open, fault_gone]
+  - says: Present for two seconds.
+    tells: [car(driving), road(calm), 'fault_came(network,now,carefully)', fault_back(network), fault_check(network)]
+    expect: ['fault_told(network,carefully)']
+    never: [fault_gone, fault_says]
+  - says: A worse warning still gets through.
+    tells: [car(driving), road(calm), 'fault_worse(network,stop)', fault_check(network)]
+    expect: ['fault_says(network,worse,stop)']
+    never: [fault_bundle, fault_gone]

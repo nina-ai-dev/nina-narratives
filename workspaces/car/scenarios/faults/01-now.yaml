@@ -1,0 +1,22 @@
+scene: 01-now
+director: ../../domains/director
+beats:
+  - says: A busy road alone brings no warning.
+    tells: [car(driving), road(busy), fault_check(brakes)]
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: The report holds through the bend.
+    tells: [car(driving), road(busy), 'fault_came(brakes,now,carefully)', fault_check(brakes)]
+    expect: ['fault_says(brakes,first_warning,carefully)', word_goes(grave)]
+    never: [fault_bundle, fault_gone]
+  - says: The road clears.
+    tells: [car(driving), road(calm), fault_check(brakes)]
+    expect: ['fault_told(brakes,carefully)']
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: The warning becomes more serious.
+    tells: [car(parked), road(calm), 'fault_worse(brakes,stop)', fault_check(brakes)]
+    expect: ['fault_says(brakes,worse,stop)', word_goes(grave)]
+    never: [fault_bundle, fault_gone]
+  - says: The same warning is still there.
+    tells: [car(driving), road(calm), 'fault_worse(brakes,stop)', fault_check(brakes)]
+    expect: ['fault_open(brakes,stop)']
+    never: [fault_says, fault_bundle, fault_gone]

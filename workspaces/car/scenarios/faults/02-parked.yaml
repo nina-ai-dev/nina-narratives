@@ -1,0 +1,20 @@
+scene: 02-parked
+director: ../../domains/director
+beats:
+  - says: Vera is driving.
+    tells: [car(driving), road(calm), 'fault_came(lights,parked,on)', fault_check(lights)]
+    expect: ['fault_wait(lights,parked,first_warning)']
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: Speed is unknown.
+    tells: [car(state_unknown), road(calm), fault_check(lights)]
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: The car stands but the road still needs attention.
+    tells: [car(started), road(busy), fault_check(lights)]
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: Now Vera can listen.
+    tells: [car(started), road(calm), fault_check(lights)]
+    expect: ['fault_says(lights,first_warning,on)', word_goes(talk)]
+    never: [fault_bundle, fault_gone]
+  - says: They park. No second telling.
+    tells: [car(parked), road(calm), fault_check(lights)]
+    never: [fault_says, fault_bundle, fault_gone]

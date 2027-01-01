@@ -1,0 +1,7 @@
+fault_advice(brakes,carefully) 1
+fault_new(brakes) 1
+fault_open(brakes,carefully) 1
+fault_says(brakes,first_warning,carefully) 1
+fault_told(brakes,carefully) 1
+road(busy) 1
+word_goes(grave) 1

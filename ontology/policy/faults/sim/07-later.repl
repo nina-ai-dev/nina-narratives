@@ -1,0 +1,8 @@
+assert fault_open(brakes,stop)
+assert fault_told(brakes,stop)
+assert fault_prompt(brakes)
+assert fault_defer_me(brakes)
+assert asker_drives
+assert asker(member)
+run 100
+state

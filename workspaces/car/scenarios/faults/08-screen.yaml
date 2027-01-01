@@ -1,0 +1,14 @@
+scene: 08-screen
+director: ../../domains/director
+beats:
+  - says: The screen shows the fresh report before it has held for long enough.
+    tells: [car(driving), road(calm), fault_check(other)]
+    never: [fault_open, fault_says]
+  - says: Its note is still for the screen alone.
+    tells: [car(driving), road(calm), 'fault_came(other,note,unknown)', fault_check(other)]
+    expect: ['fault_open(other,unknown)']
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: Vera asks to hear it.
+    tells: [car(driving), road(calm), fault_ask(other), fault_check(other)]
+    expect: ['fault_says(other,first_warning,unknown)']
+    never: [fault_bundle, fault_gone]

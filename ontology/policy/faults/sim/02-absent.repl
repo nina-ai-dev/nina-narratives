@@ -1,0 +1,4 @@
+assert road(busy)
+assert fault_check(brakes)
+run 100
+state

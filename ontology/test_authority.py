@@ -189,7 +189,8 @@ CABIN = ['behavior/outcome/outcome', 'behavior/credit/credit', 'behavior/surmise
          'policy/audience_leave/audience_leave', 'policy/audience_leave/facts',
          'policy/outstanding/outstanding', 'policy/outstanding/facts',
          'policy/referent/referent', 'policy/referent/facts',
-         'policy/road_context/road_context', 'policy/road_context/facts']
+         'policy/road_context/road_context', 'policy/road_context/facts',
+         'policy/faults/faults', 'policy/faults/facts']
 
 
 def cabin_rules():
@@ -271,3 +272,20 @@ def test_every_wish_asks_something_of_a_driver_or_makes_it_easier():
     all_of = set(re.search(r'type manoeuvre \{([\w ]+)\}', text).group(1).split())
     hard, easy = (set(re.findall(kind + r'\((\w+)\)\.', text)) for kind in ('demanding', 'restful'))
     assert hard | easy == all_of and not hard & easy
+
+
+def test_fault_sets_have_one_advice_for_every_pair():
+    """Any two or more live members agree, even when one already says stop."""
+    from itertools import combinations
+    facts = (HERE / 'policy/faults/facts.llp').read_text()
+    groups = {}
+    for a, b, g in re.findall(r'fault_pair\((\w+),\s*(\w+),\s*(\w+)\)', facts):
+        groups.setdefault(g, set()).add(tuple(sorted((a, b))))
+    assert groups
+    assert sorted(re.findall(r'fault_floor\((\w+),\s*(\w+)\)', facts)) == [(g, 'stop') for g in sorted(groups)]
+    used = set()
+    for pairs in groups.values():
+        members = {p for pair in pairs for p in pair}
+        assert not used & members
+        used.update(members)
+        assert pairs == set(combinations(sorted(members), 2))

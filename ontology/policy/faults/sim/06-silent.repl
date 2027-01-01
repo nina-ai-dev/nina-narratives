@@ -1,0 +1,4 @@
+assert fault_silent(network)
+assert road(calm)
+run 100
+state

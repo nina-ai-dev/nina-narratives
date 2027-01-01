@@ -1,0 +1,41 @@
+scene: 04-driver
+director: ../../domains/director
+beats:
+  - says: The report is urgent.
+    tells: [car(driving), road(calm), 'fault_came(brakes,now,stop)', fault_check(brakes)]
+    expect: ['fault_says(brakes,first_warning,stop)']
+    never: [fault_bundle, fault_gone]
+  - says: Vera asks for later.
+    tells: [car(driving), road(calm), fault_defer_me(brakes), asker_drives, asker(member), fault_check(brakes)]
+    expect: [fault_later(brakes)]
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: New drive, busy road.
+    tells: [car(driving), road(busy), fault_start, fault_check(brakes)]
+    expect: [fault_prompt(brakes)]
+    never: [fault_later, fault_says]
+  - says: Felix asks for later.
+    tells: [car(driving), road(busy), fault_defer_me(brakes), asker_rides, asker(owner), fault_check(brakes)]
+    expect: [fault_prompt(brakes)]
+    never: [fault_later, fault_says]
+  - says: A quiet moment.
+    tells: [car(driving), road(calm), fault_check(brakes)]
+    expect: ['fault_says(brakes,reminder,stop)']
+    never: [fault_bundle, fault_gone]
+  - says: No second reminder.
+    tells: [car(driving), road(calm), fault_check(brakes)]
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: One more start.
+    tells: [car(driving), road(busy), fault_start, fault_check(brakes)]
+    expect: [fault_prompt(brakes)]
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: Vera already knows.
+    tells: [car(driving), road(busy), fault_defer_me(brakes), asker_drives, asker(member), fault_check(brakes)]
+    expect: [fault_later(brakes)]
+    never: [fault_prompt, fault_says]
+  - says: A quiet moment this time brings silence.
+    tells: [car(driving), road(calm), fault_check(brakes)]
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: The next drive still warrants a reminder.
+    tells: [car(driving), road(calm), fault_start, fault_check(brakes)]
+    expect: ['fault_says(brakes,reminder,stop)']
+    never: [fault_bundle, fault_gone]

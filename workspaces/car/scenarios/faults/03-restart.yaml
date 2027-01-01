@@ -1,0 +1,22 @@
+scene: 03-restart
+director: ../../domains/director
+beats:
+  - says: Several reports of the same part make one warning.
+    tells: [car(driving), road(calm), 'fault_came(network,now,carefully)', fault_check(network)]
+    expect: ['fault_says(network,first_warning,carefully)']
+    never: [fault_bundle, fault_gone]
+  - says: Restart with only the declared memory. No start of a drive.
+    tells: [car(driving), road(calm), fault_silent(network), fault_check(network)]
+    expect: [fault_last(network), 'fault_told(network,carefully)', 'fault_open(network,carefully)']
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: What did we last hear?
+    tells: [car(driving), road(calm), fault_silent(network), fault_ask(network), fault_check(network)]
+    expect: [fault_last(network), 'fault_says(network,answer,carefully)']
+    never: [fault_bundle, fault_gone]
+  - says: A full minute of confirmed absence.
+    tells: [car(driving), road(calm), fault_cleared(network), fault_check(network)]
+    expect: [fault_gone(network)]
+    never: [fault_open, fault_says]
+  - says: What do we know now?
+    tells: [car(driving), road(calm), fault_ask(network), fault_check(network)]
+    never: [fault_says, fault_open, fault_gone]

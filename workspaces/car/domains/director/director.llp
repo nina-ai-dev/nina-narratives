@@ -55,6 +55,8 @@ include "ontology/policy/referent/referent.llp".
 include "ontology/policy/referent/facts.llp".
 include "ontology/policy/road_context/road_context.llp".
 include "ontology/policy/road_context/facts.llp".
+include "ontology/policy/faults/faults.llp".
+include "ontology/policy/faults/facts.llp".
 % what her screens' actions are about: telling fits a statement and a feed before them ("read it to me")
 include "ontology/behavior/attention/intents.llp".
 type kind {ask_timers ask_music ask_habits ask_temperament ask_escalate reminder_offer uttered topic_offer}.

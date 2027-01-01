@@ -1,0 +1,4 @@
+assert fault_check(lights)
+assert road(calm)
+run 100
+state

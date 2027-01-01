@@ -1,0 +1,18 @@
+scene: 06-clear
+director: ../../domains/director
+beats:
+  - says: One report spoken and another kept for later.
+    tells: [car(driving), road(calm), 'fault_came(lights,now,on)', 'fault_came(comfort,note,on)', fault_check(lights), fault_check(comfort)]
+    expect: ['fault_told(lights,on)', 'fault_wait(comfort,note,first_warning)']
+    never: [fault_bundle, fault_gone]
+  - says: Neither is heard now.
+    tells: [car(driving), road(calm), fault_silent(comfort), fault_silent(lights), fault_check(lights), fault_check(comfort)]
+    expect: ['fault_open(lights,on)', 'fault_open(comfort,on)']
+    never: [fault_says, fault_bundle, fault_gone]
+  - says: Both sources confirm absence.
+    tells: [car(driving), road(calm), fault_cleared(lights), fault_cleared(comfort), fault_check(lights), fault_check(comfort)]
+    expect: [fault_gone(lights), word_goes(talk)]
+    never: [fault_open, fault_told, fault_wait, fault_gone(comfort)]
+  - says: Nothing remains to be said.
+    tells: [car(driving), road(calm), fault_start, fault_check(lights), fault_check(comfort)]
+    never: [fault_says, fault_bundle, fault_gone]

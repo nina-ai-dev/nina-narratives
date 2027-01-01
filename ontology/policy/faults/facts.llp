@@ -1,0 +1,14 @@
+catalog onto_faults_facts 1.
+type fault_part {brakes steering tyres airbags high_voltage engine cooling oil gearbox fuel exhaust charging lights driver_help comfort network other}.
+type fault_weight {now parked note}.
+type fault_drive {on unknown carefully stop}.
+type fault_kind {first_warning back_again worse reminder answer}.
+type fault_set {control heat}.
+
+% Any two or more of one set. Each set has one floor, here the highest warning.
+fault_pair(brakes,steering,control).
+fault_pair(cooling,engine,heat). fault_pair(cooling,oil,heat). fault_pair(engine,oil,heat).
+fault_floor(control, stop). fault_floor(heat, stop).
+fault_above(stop, carefully). fault_above(carefully, unknown). fault_above(unknown, on).
+fault_serious(stop). fault_serious(carefully).
+fault_defer(parked). fault_defer(note).

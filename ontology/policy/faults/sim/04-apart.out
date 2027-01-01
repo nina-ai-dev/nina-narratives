@@ -1,0 +1,4 @@
+car(driving) 1
+fault_check(cooling) 1
+fault_check(engine) 1
+road(busy) 1

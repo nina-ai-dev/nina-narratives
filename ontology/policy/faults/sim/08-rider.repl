@@ -1,0 +1,5 @@
+assert fault_defer_me(brakes)
+assert asker_rides
+assert asker(member)
+run 100
+state

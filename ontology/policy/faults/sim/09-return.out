@@ -1,0 +1,8 @@
+fault_advice(lights,on) 1
+fault_flaps(lights,on) 1
+fault_new(lights) 1
+fault_open(lights,on) 1
+fault_says(lights,back_again,on) 1
+fault_told(lights,on) 1
+road(calm) 1
+word_goes(grave) 1
