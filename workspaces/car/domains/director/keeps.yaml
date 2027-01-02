@@ -11,7 +11,7 @@ keeps: [pursuing, budget, patience, awaits, serves, waits_on, doing, asks, asked
   word_held,                                         # policy/moment: what waits for a calm road
   call_open, stop_owed, stop_offered,                # policy/wakefulness: a call, and the stop offered on this drive
   wish_out, wish_unsaid,                                          # policy/helm: what the driver wishes and is not seen done; a refusal not told yet
-  checking_of, settled_of, warned_of,  # policy/accounts
+  word_of, stands_of, unasked_of, checking_of, unwarned_of, warned_of,  # policy/accounts: a word, what is believed, a question owed and put, a warning owed and said
   share_pending, share_due,  # policy/sharing
   kept_wish,  # policy/later
   word_waiting, offer_closed,  # policy/confidence

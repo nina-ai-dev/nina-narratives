@@ -1,0 +1,5 @@
+asker_rides 1
+checking_of(cable_lock,here) 1
+road(calm) 1
+stands_at(cable_lock,here,stands_unknown) 1
+unsure_of(cable_lock,here,closed,opened) 1

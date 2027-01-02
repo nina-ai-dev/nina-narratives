@@ -1,4 +1,7 @@
-% door (control)
-assert differs(entry_latch,here,ajar,instrument,ajar,rider_voice)
-run 50
+% CONTROL: they say what the contact reads
+assert road(calm)
+assert stands_at(door,here,ajar)
+assert asker_rides
+assert said_so(door,here,ajar)
+run 60
 state

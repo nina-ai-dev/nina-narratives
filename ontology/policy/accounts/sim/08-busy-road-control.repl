@@ -1,6 +1,6 @@
-% busy road (control)
-assert road(busy)
+% CONTROL: the calm road with nothing waiting
+assert road(calm)
 assert car(driving)
-assert differs(entry_latch,here,ajar,rider_voice,latched,unplaced_voice)
-run 50
+assert stands_at(door,here,ajar)
+run 60
 state

@@ -126,6 +126,14 @@ def test_the_driving_units_car_state_is_the_contracts():
     assert "invariant one_car_state (car) : 1." in driving and "invariant one_car_state (car) : 1." in (HERE / "car_state.llp").read_text()
 
 
+def test_the_accounts_units_standing_is_the_contracts():
+    """ontology/policy/accounts compares what is said of a thing with how the car reads it: in the contract's words."""
+    facts = (ROOT / "ontology" / "policy" / "accounts" / "facts.llp").read_text()
+    m = re.search(r"^type stands \{([^}]*)\}", facts, re.M)
+    assert m and m.group(1).split() == types("car_things")["stands"] == CONTRACTS["car_things"]["ports"]["standing"]["family"]
+    assert re.findall(r"^unread\((\w+)\)", facts, re.M) == [CONTRACTS["car_things"]["ports"]["standing"]["unknown"]]
+
+
 def test_no_name_is_a_signal_path_a_frame_or_a_transport():
     for name in NAMES:
         for suffix in (".llp", ".yaml"):

@@ -1,5 +1,10 @@
-% reply (control)
-assert asker_drives
-assert account_answer(entry_latch,here,latched)
-run 50
+% CONTROL: the answer of a passenger settles nothing
+assert road(calm)
+assert stands_at(door,here,ajar)
+assert asker_rides
+assert said_so(door,here,closed)
+assert stands_of(door,here,ajar,sensed)
+assert checking_of(door,here)
+assert unwarned_of(door,here)
+run 60
 state

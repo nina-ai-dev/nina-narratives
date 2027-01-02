@@ -1,0 +1,8 @@
+% the driver corrects their own word: the last one stands
+assert road(calm)
+assert stands_at(door,here,ajar)
+assert stands_of(door,here,ajar,told_at_wheel)
+assert asker_drives
+assert said_so(door,here,closed)
+run 60
+state

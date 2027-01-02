@@ -1,0 +1,7 @@
+% CONTROL: the road still taxes: nothing is asked
+assert road(busy)
+assert stands_at(door,here,ajar)
+assert stands_of(door,here,ajar,sensed)
+assert unasked_of(door,here,ajar,closed)
+run 60
+state

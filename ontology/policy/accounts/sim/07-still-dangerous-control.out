@@ -1,2 +1,5 @@
 car(driving) 1
-settled_of(cable_latch,here,freed) 1
+road(calm) 1
+stands_at(cable_lock,here,closed) 1
+stands_of(cable_lock,here,opened,told_at_wheel) 1
+warned_of(cable_lock,here) 1

@@ -1,2 +1,4 @@
+asker_rides 1
 car(state_unknown) 1
-differs(cable_latch,outside,freed,instrument,freed,wheel_voice) 1
+road(calm) 1
+stands_at(cable_lock,outside,closed) 1

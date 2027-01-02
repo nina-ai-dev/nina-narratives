@@ -1,2 +1,4 @@
+asker_unplaced 1
 car(driving) 1
-differs(entry_latch,here,latched,instrument,latched,unplaced_voice) 1
+road(calm) 1
+stands_at(door,here,closed) 1

@@ -1,0 +1,8 @@
+% two voices and no reading: neither is believed, the driver is asked
+assert road(calm)
+assert stands_at(cable_lock,here,stands_unknown)
+assert word_of(cable_lock,here,closed,reported)
+assert asker_rides
+assert said_so(cable_lock,here,opened)
+run 60
+state

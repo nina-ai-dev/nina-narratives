@@ -1,6 +1,6 @@
 scene: V03-C06-S01
 director: ../../domains/director
-never: [go, doubt_of, stands_of]
+never: [go, unsure_of, stands_of]
 beats:
   - says: The pressure warning stands. The gauge leaves it unclear which tyre the car measured.
     stands: [car(parked)]

@@ -1,0 +1,7 @@
+% the driver says what the car reads, and nobody disputes it: their word is remembered, and nothing is said
+assert road(calm)
+assert stands_at(door,here,ajar)
+assert asker_drives
+assert said_so(door,here,ajar)
+run 60
+state

@@ -1,2 +1,4 @@
-settled_of(entry_latch,here,ajar) 1
-stands_of(entry_latch,here,ajar) 1
+asker_rides 1
+road(calm) 1
+stands_at(door,here,stands_unknown) 1
+stands_of(door,here,ajar,told_at_wheel) 1

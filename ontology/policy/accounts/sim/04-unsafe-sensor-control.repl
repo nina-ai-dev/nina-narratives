@@ -1,5 +1,8 @@
-% unsafe sensor (control)
+% CONTROL: a passenger says the same as the reading: no word against it, no warning of this unit
 assert car(state_unknown)
-assert differs(cable_latch,outside,freed,instrument,freed,wheel_voice)
-run 50
+assert road(calm)
+assert stands_at(cable_lock,outside,closed)
+assert asker_rides
+assert said_so(cable_lock,outside,closed)
+run 60
 state

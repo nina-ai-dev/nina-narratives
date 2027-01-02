@@ -1,5 +1,9 @@
-% still dangerous (control)
+% CONTROL: it has been said
 assert car(driving)
-assert settled_of(cable_latch,here,freed)
-run 50
+assert road(calm)
+assert stands_at(cable_lock,here,closed)
+assert stands_of(cable_lock,here,opened,told_at_wheel)
+assert unwarned_of(cable_lock,here)
+assert warned_of(cable_lock,here)
+run 60
 state

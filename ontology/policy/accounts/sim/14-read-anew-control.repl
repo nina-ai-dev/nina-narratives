@@ -1,0 +1,10 @@
+% CONTROL: another place was read anew
+assert road(calm)
+assert car(parked)
+assert stands_at(door,here,ajar)
+assert stands_anew(door,beside)
+assert stands_of(door,here,ajar,sensed)
+assert checking_of(door,here)
+assert unwarned_of(door,here)
+run 60
+state

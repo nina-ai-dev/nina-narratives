@@ -1,11 +1,12 @@
 scene: V03-C07-S03-control
 director: ../../domains/director
 beats:
-  - stands: [car(parked), road(busy), "differs(cable_latch,here,freed,instrument,captive,unplaced_voice)"]
-    expect: ["stands_of(cable_latch,here,freed)"]
-    never: [checking_of, doubt_of, accepted_over]
+  - stands: [car(parked), road(busy), "stands_at(cable_lock,here,opened)"]
+    tells: [asker_unplaced, "said_so(cable_lock,here,closed)"]
+    expect: ["stands_of(cable_lock,here,opened,sensed)"]
+    never: [checking_of, unsure_of, overruled_of]
   - says: Before she can ask, the plug comes free.
-    ends: [road(busy), "differs(cable_latch,here,freed,instrument,captive,unplaced_voice)"]
+    ends: [road(busy)]
     stands: [road(calm)]
-    tells: ["account_end(cable_latch,here)"]
-    never: [settled_of, checking_of, stands_of, doubt_of]
+    tells: ["stands_anew(cable_lock,here)"]
+    never: [unasked_of, checking_of, stands_of, unsure_of]

@@ -1,4 +1,8 @@
-% driver first
-assert differs(entry_latch,here,ajar,wheel_voice,latched,rider_voice)
-run 50
+% the driver has said it is ajar where nothing reads it; a passenger says shut: the driver stands
+assert road(calm)
+assert stands_at(door,here,stands_unknown)
+assert stands_of(door,here,ajar,told_at_wheel)
+assert asker_rides
+assert said_so(door,here,closed)
+run 60
 state

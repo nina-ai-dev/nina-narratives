@@ -1,3 +1,4 @@
-account_answer(entry_latch,here,ajar) 1
 asker_rides 1
-checking_of(entry_latch,here) 1
+road(calm) 1
+stands_at(door,here,stands_unknown) 1
+word_of(door,here,ajar,reported) 1

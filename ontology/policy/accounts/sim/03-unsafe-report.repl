@@ -1,5 +1,8 @@
-% unsafe report
+% on the road a voice that cannot be placed says ajar: asked, and no warning, for the car reads it shut
 assert car(driving)
-assert differs(entry_latch,here,latched,instrument,ajar,unplaced_voice)
-run 50
+assert road(calm)
+assert stands_at(door,here,closed)
+assert asker_unplaced
+assert said_so(door,here,ajar)
+run 60
 state

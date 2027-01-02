@@ -1,0 +1,7 @@
+% CONTROL: the same words from nobody in particular: no speaker, no word
+assert road(calm)
+assert stands_at(door,here,stands_unknown)
+assert word_of(door,here,ajar,reported)
+assert said_so(door,here,closed)
+run 60
+state

@@ -1,0 +1,7 @@
+% CONTROL: a passenger says it: nothing to remember
+assert road(calm)
+assert stands_at(door,here,ajar)
+assert asker_unplaced
+assert said_so(door,here,ajar)
+run 60
+state

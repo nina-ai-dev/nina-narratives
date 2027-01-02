@@ -1,6 +1,9 @@
 scene: V03-C04-S02-control
 director: ../../domains/director
 beats:
-  - stands: [car(parked), road(calm), "differs(entry_latch,here,latched,rider_voice,ajar,wheel_voice)"]
-    expect: ["stands_of(entry_latch,here,ajar)"]
-    never: [doubt_of, accepted_over, checking_of]
+  - stands: [car(parked), road(calm), "stands_at(door,here,stands_unknown)"]
+    tells: [asker_rides, "said_so(door,here,closed)"]
+    never: [stands_of, unsure_of]
+  - tells: [asker_drives, "said_so(door,here,ajar)"]
+    expect: ["stands_of(door,here,ajar,told_at_wheel)"]
+    never: [unsure_of, overruled_of, checking_of]

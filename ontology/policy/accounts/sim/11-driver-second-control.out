@@ -1,0 +1,4 @@
+road(calm) 1
+said_so(door,here,closed) 1
+stands_at(door,here,stands_unknown) 1
+word_of(door,here,ajar,reported) 1

@@ -1,96 +1,129 @@
-% V03-C04-S02 and C07-S03. Belief, the driver's last word and the sensor warning are distinct.
-% needs: qualities driving moment wakefulness
-catalog onto_accounts 1.
-types (fitting sphere account_word account_source car_state road_state).
-bwd unsafe_pair(fitting, account_word, account_word).
-bwd opposite_words(fitting, account_word, account_word).
-bwd instrumental(account_source).
-bwd at_wheel(account_source).
-bwd other_voice(account_source).
-bwd consult_on(account_source).
-bwd fitting_word(fitting, account_word).
-opposite_words(F, A, B) :- unsafe_pair(F, A, B).
-opposite_words(F, B, A) :- unsafe_pair(F, A, B).
-fitting_word(F, A) :- opposite_words(F, A, B).
-consult_on(P) :- instrumental(P).
-consult_on(P) :- other_voice(P).
+% ontology/policy/accounts: a reading and a person, or two people, say opposite things of how one thing stands.
+% Neither wins silently. Evidence's ranking, over a class and a place: a reading stands over a report until the driver
+% is asked, once; two reports leave it unsure; the driver's word outranks both and stands until the thing is read anew.
+% A reading that is dangerous while the car moves is said once all the same. Belief only: no lock moves, no deed is
+% permitted. V03-C04-S02, V03-C07-S03.
+% A word is compared with the reading, which must be told (stands_unknown where nothing reads it): with no reading told
+% nothing is concluded.
+% Kept between beats (the director's keeps.yaml): word_of stands_of unasked_of checking_of unwarned_of warned_of.
+% needs: classes qualities evidence driving moment wakefulness
+catalog onto_accounts 2.
+types (class sphere stands origin car_state road_state).
+% stands_open is in every rule: of a class that is never opened or shut there is nothing to compare, and without it
+% the rules are made for every class of hers and the car's image does not build.
+bwd opens_and_shuts(class).               % a thing of this class, or of one under it, is opened and shut
+bwd stands_open(class).
+bwd opposed(stands, stands).              % a thing cannot stand both ways (stated once)
+bwd alike(stands, stands).                % two ways of saying one thing (stated once)
+bwd unread(stands).                       % nothing is known of how it stands
+bwd unlike(stands, stands).
+bwd agrees(stands, stands).
+bwd no_quarrel(stands, stands).           % the reading does not speak against the word
+bwd spoken(origin).                       % what a person in the car says weighs so
+bwd settling(origin).                     % its word settles the matter: believed over a reading
+bwd yielding(origin).                     % its word does not: a reading is believed over it
+bwd holds_over(stands, origin, stands, origin). % what stands is not moved by the new word
+bwd unsafe_standing(class, stands).       % how a thing of the class must not stand while the car moves
+bwd dangerous(class, stands).
+bwd flaw_standing(stands, stands).        % opposed and alike at once
+stands_open(K) :- above(K, G), opens_and_shuts(G).
+unlike(A, B) :- opposed(A, B).
+unlike(A, B) :- opposed(B, A).
+agrees(A, A) :- unlike(A, B).
+agrees(A, B) :- alike(A, B).
+agrees(A, B) :- alike(B, A).
+no_quarrel(R, W) :- agrees(R, W).
+no_quarrel(R, W) :- unread(R), agrees(W, W).
+settling(O) :- spoken(O), beats(O, sensed).
+yielding(O) :- spoken(O), beats(sensed, O).
+holds_over(V, P, W, O) :- agrees(V, V), agrees(W, W), spoken(O), beats(P, O).
+holds_over(W, O, W, O) :- agrees(W, W), settling(O).
+dangerous(K, W) :- above(K, G), unsafe_standing(G, W).
+flaw_standing(A, B) :- unlike(A, B), agrees(A, B).
 
 namespace accounts produce (dyn).
-pred differs(fitting, sphere, account_word, account_source, account_word, account_source) : accounts.
-pred account_answer(fitting, sphere, account_word) : accounts.
-pred account_end(fitting, sphere) : accounts.
-pred doubt_of(fitting, sphere, account_word, account_word) : accounts. % out, ask the driver
-pred stands_of(fitting, sphere, account_word) : accounts.             % out, belief this beat
-pred accepted_over(fitting, sphere, account_word, account_word) : accounts. % out, sensor then driver
-pred danger_of(fitting, sphere, account_word) : accounts.             % out, sensor warning
-pred checking_of(fitting, sphere) : accounts.                         % kept
-pred settled_of(fitting, sphere, account_word) : accounts.            % kept, driver's word
-pred warned_of(fitting, sphere) : accounts.                           % kept, warning already said
-pred belief_now(fitting, sphere, account_word, account_source) : accounts.
-pred compare_now(fitting, sphere, account_word, account_source) : accounts.
-pred ask_about(fitting, sphere, account_word, account_word) : accounts.
-pred ruling_of(fitting, sphere, account_word) : accounts.
-pred new_ruling(fitting, sphere, account_word) : accounts.
-pred check_danger(fitting, sphere, account_word) : accounts.
+pred stands_at(class, sphere, stands) : accounts.        % a reading, her world's (car_things: standing, place): exactly one
+pred stands_anew(class, sphere) : accounts.              % an edge, her world's: it has just been read anew, or what was said of it has grown old
+pred said_so(class, sphere, stands) : accounts.          % an edge of the turn: the person who speaks (asker_*) says it stands so
+pred account_of(class, sphere, stands, origin) : accounts. % their word, with what it weighs
+pred word_of(class, sphere, stands, origin) : accounts.  % kept: a word where nothing reads the thing
+pred stands_of(class, sphere, stands, origin) : accounts. % kept, out: the account believed, and whose it is
+pred unasked_of(class, sphere, stands, stands) : accounts. % kept: two accounts, and the driver is still to be asked
+pred checking_of(class, sphere) : accounts.              % kept: the driver has been asked
+pred unwarned_of(class, sphere) : accounts.              % kept: a disputed reading, its danger not said
+pred warned_of(class, sphere) : accounts.                % kept: ... said
+pred unsure_of(class, sphere, stands, stands) : accounts. % out: ask the driver which it is
+pred overruled_of(class, sphere, stands, stands) : accounts. % out: the reading, and the driver's word believed over it
+pred danger_of(class, sphere, stands) : accounts.        % out: the car reads it so, and it may be moving
+pred settled_by(class, sphere, stands, origin) : accounts.
+pred over_of(class, sphere) : accounts.                  % what stood of it until now is over
 
 stage act {
-  %% The {F} {S} is {X}, as the driver says.
-  accounts_stand [dyn] : belief_now(F, S, A, P) * $settled_of(F, S, X) -o stands_of(F, S, X).
-  %% The driver says {B} about the {F} {S}.
-  accounts_driver [dyn] : differs(F, S, A, P, B, Q) * opposite_words(F, A, B) * consult_on(P) * at_wheel(Q)
-      -o ruling_of(F, S, B) * belief_now(F, S, A, P) * compare_now(F, S, A, P) * check_danger(F, S, A).
-  %% The driver said {A} about the {F} {S}.
-  accounts_first [dyn] : differs(F, S, A, P, B, Q) * opposite_words(F, A, B) * at_wheel(P) * other_voice(Q)
-      -o ruling_of(F, S, A) * belief_now(F, S, A, P) * compare_now(F, S, A, P).
-  %% I need the driver's word about the {F} {S}.
-  accounts_others [dyn] : differs(F, S, A, P, B, Q) * opposite_words(F, A, B) * consult_on(P) * other_voice(Q)
-      -o ask_about(F, S, A, B) * belief_now(F, S, A, P) * compare_now(F, S, A, P) * check_danger(F, S, A).
-  %% The driver says so again.
-  accounts_answer [dyn] : account_answer(F, S, X) * $asker_drives * $settled_of(F, S, X) -o ().
-  %% The driver has thought again: the {F} {S} is {X}.
-  accounts_again [dyn] : account_answer(F, S, X) * $asker_drives * settled_of(F, S, Y) * opposite_words(F, X, Y)
-      -o settled_of(F, S, X) * new_ruling(F, S, X).
-  %% The {F} {S} is {X}, then.
-  accounts_follow [dyn] : stands_of(F, S, Y) * $settled_of(F, S, X) * opposite_words(F, X, Y) -o stands_of(F, S, X).
-  %% I already have the driver's word.
-  accounts_known [dyn] : ruling_of(F, S, X) * $settled_of(F, S, Y) -o ().
-  %% I have asked about the {F} {S} already.
-  accounts_once [dyn] : ask_about(F, S, A, B) * $checking_of(F, S) -o ().
-  %% The driver has settled that.
-  accounts_settled [dyn] : ask_about(F, S, A, B) * $settled_of(F, S, X) -o ().
-  %% That question is answered.
-  accounts_done [dyn] : checking_of(F, S) * $settled_of(F, S, X) -o ().
-  %% I leave the question for a calmer moment.
-  accounts_wait [dyn] : ask_about(F, S, A, B) * $road(R) * taxing(R) -o ().
+  %% What I have of the {K} {S} stands over that.
+  accounts_holds [dyn] : account_of(K, S, W, O) * $stands_of(K, S, V, P) * holds_over(V, P, W, O) * stands_open(K) -o ().
+  %% What I believed of the {K} {S} is over.
+  accounts_over_belief [dyn] : stands_of(K, S, V, P) * $over_of(K, S) * stands_open(K) -o ().
+  %% What was said of the {K} {S} is over.
+  accounts_over_word [dyn] : word_of(K, S, V, P) * $over_of(K, S) * stands_open(K) -o ().
+  %% I need not ask about the {K} {S} any more.
+  accounts_over_unasked [dyn] : unasked_of(K, S, A, B) * $over_of(K, S) * stands_open(K) -o ().
+  %% The question about the {K} {S} is over.
+  accounts_over_asked [dyn] : checking_of(K, S) * $over_of(K, S) * stands_open(K) -o ().
+  % asked and answered in one beat: nothing is asked
+  %% The driver has said it already.
+  accounts_over_asking [dyn] : unsure_of(K, S, A, B) * $over_of(K, S) * stands_open(K) -o ().
+  %% One warning about the {K} {S} is enough.
+  accounts_warn_once [dyn] : unwarned_of(K, S) * unwarned_of(K, S) * stands_open(K) -o unwarned_of(K, S).
   %% I have given that warning.
-  accounts_warned [dyn] : check_danger(F, S, A) * $warned_of(F, S) -o ().
-  %% The car says {A} about the {F} {S}. I take your word that it is {B}.
-  accounts_accept [dyn] : new_ruling(F, S, B) * $compare_now(F, S, A, P) * instrumental(P) * opposite_words(F, A, B)
-      -o accepted_over(F, S, A, B).
-  %% That question is over.
-  accounts_end [dyn] : checking_of(F, S) * $account_end(F, S) -o ().
-  %% That answer was for an earlier reading.
-  accounts_expire [dyn] : settled_of(F, S, X) * $account_end(F, S) -o ().
-  %% The reading that prompted the warning is gone.
-  accounts_clear [dyn] : warned_of(F, S) * $account_end(F, S) -o ().
+  accounts_warned [dyn] : unwarned_of(K, S) * $warned_of(K, S) * stands_open(K) -o ().
+  %% The {K} {S} is read anew: no warning is owed of the old reading.
+  accounts_anew_owed [dyn] : unwarned_of(K, S) * $stands_anew(K, S) * stands_open(K) -o ().
+  %% The {K} {S} is read anew: the warning I gave was of the old reading.
+  accounts_anew_given [dyn] : warned_of(K, S) * $stands_anew(K, S) * stands_open(K) -o ().
 }
-%% The driver says the {F} {S} is {X}. That stands, before I have asked as well as after.
-qui accounts_reply [dyn] : act * account_answer(F, S, X) * $asker_drives * fitting_word(F, X)
-    * $compare_now(F, S, A, P) -o act * settled_of(F, S, X) * new_ruling(F, S, X) @first.
-%% I take the driver's word about the {F} {S}.
-qui accounts_take [dyn] : act * ruling_of(F, S, X) -o act * settled_of(F, S, X) * new_ruling(F, S, X) @first.
-%% The car still reports the {F} {S} as {A} while we may be moving.
-qui accounts_risk [dyn] : act * check_danger(F, S, A) * $compare_now(F, S, A, P) * instrumental(P) * unsafe_pair(F, A, B)
-    * $car(C) * may_roll(C) -o act * danger_of(F, S, A) * warned_of(F, S) @first.
-%% Is the {F} {S} {A} or {B}? I ask the driver.
-qui accounts_ask [dyn] : act * ask_about(F, S, A, B) -o act * checking_of(F, S) * doubt_of(F, S, A, B).
-%% I keep the reading until the driver answers.
-qui accounts_read [dyn] : act * belief_now(F, S, A, P) * instrumental(P) -o act * stands_of(F, S, A).
-%% Two other voices disagree. I cannot decide it myself.
-qui accounts_open [dyn] : act * belief_now(F, S, A, P) * other_voice(P) -o act.
-%% The comparison is over for this beat.
-qui accounts_compared [dyn] : act * compare_now(F, S, A, P) -o act.
-%% No new warning is due.
-qui accounts_safe [dyn] : act * check_danger(F, S, A) -o act.
-%% There is no difference with a reading to mention.
-qui accounts_agree [dyn] : act * new_ruling(F, S, X) -o act.
+% Links in two ranks: first what is over, and the words that meet something said before; then the rest.
+%% The {K} {S} is read anew: what was said of it is over.
+qui accounts_anew [dyn] : act * stands_anew(K, S) * stands_open(K) -o act * over_of(K, S) @first.
+%% That is cleared away.
+qui accounts_cleared [dyn] : act * over_of(K, S) * stands_open(K) -o act @first.
+
+%% The driver says the {K} {S} is {W}.
+qui accounts_wheel [dyn] : act * said_so(K, S, W) * $asker_drives * agrees(W, W) * stands_open(K) -o act * account_of(K, S, W, told_at_wheel).
+%% Somebody else in the car says the {K} {S} is {W}.
+qui accounts_rider [dyn] : act * said_so(K, S, W) * $asker_rides * agrees(W, W) * stands_open(K) -o act * account_of(K, S, W, reported).
+%% A voice I cannot place says the {K} {S} is {W}.
+qui accounts_unplaced [dyn] : act * said_so(K, S, W) * $asker_unplaced * agrees(W, W) * stands_open(K) -o act * account_of(K, S, W, reported).
+
+%% The driver's word settles how the {K} {S} stands.
+qui accounts_settle [dyn] : act * account_of(K, S, W, O) * settling(O) * $stands_at(K, S, R) * stands_open(K)
+    -o act * settled_by(K, S, W, O) * over_of(K, S) @first.
+%% The {K} {S} is {W}, as the driver says, though the car reads {R}.
+qui accounts_accept [dyn] : act * settled_by(K, S, W, O) * settling(O) * $stands_at(K, S, R) * unlike(R, W) * stands_open(K)
+    -o act * stands_of(K, S, W, O) * overruled_of(K, S, R, W) * unwarned_of(K, S).
+%% The {K} {S} is {W}, as the driver says.
+qui accounts_take [dyn] : act * settled_by(K, S, W, O) * settling(O) * $stands_at(K, S, R) * no_quarrel(R, W) * stands_open(K)
+    -o act * stands_of(K, S, W, O).
+
+%% I mean to ask the driver about the {K} {S}.
+qui accounts_open [dyn] : act * account_of(K, S, W, O) * yielding(O) * $unasked_of(K, S, A, B) * unlike(A, B) * stands_open(K) -o act @first.
+%% I have asked the driver about the {K} {S}.
+qui accounts_asked [dyn] : act * account_of(K, S, W, O) * yielding(O) * $checking_of(K, S) * stands_open(K) -o act @first.
+%% One of you says the {K} {S} is {V}, the other {W}: I cannot decide it myself.
+qui accounts_tie [dyn] : act * account_of(K, S, W, O) * yielding(O) * word_of(K, S, V, O) * unlike(V, W) * stands_open(K)
+    -o act * unasked_of(K, S, V, W) @first.
+%% You both say so of the {K} {S}.
+qui accounts_same [dyn] : act * account_of(K, S, W, O) * yielding(O) * $word_of(K, S, V, O) * agrees(V, W) * stands_open(K) -o act @first.
+%% The car reads the {K} {S} as {R}, and somebody says {W}: I keep the reading until the driver answers.
+qui accounts_differ [dyn] : act * account_of(K, S, W, O) * yielding(O) * $stands_at(K, S, R) * unlike(R, W) * stands_open(K)
+    -o act * stands_of(K, S, R, sensed) * unasked_of(K, S, R, W) * unwarned_of(K, S).
+%% The {K} {S} is as you say.
+qui accounts_agree [dyn] : act * account_of(K, S, W, O) * yielding(O) * $stands_at(K, S, R) * agrees(R, W) * stands_open(K) -o act.
+%% Nothing reads the {K} {S}: I remember your word.
+qui accounts_word [dyn] : act * account_of(K, S, W, O) * yielding(O) * $stands_at(K, S, R) * unread(R) * stands_open(K) -o act * word_of(K, S, W, O).
+
+%% Is the {K} {S} {A} or {B}? I ask the driver.
+qui accounts_ask [dyn] : act * unasked_of(K, S, A, B) * unlike(A, B) * $road(R) * gentle(R) * stands_open(K)
+    -o act * checking_of(K, S) * unsure_of(K, S, A, B).
+%% The car still reads the {K} {S} as {R} while we may be moving.
+qui accounts_risk [dyn] : act * unwarned_of(K, S) * $stands_at(K, S, R) * dangerous(K, R) * $car(C) * may_roll(C)
+    -o act * danger_of(K, S, R) * warned_of(K, S).

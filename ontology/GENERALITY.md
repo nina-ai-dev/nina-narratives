@@ -48,11 +48,11 @@ On 2 January 2027 (`generality.py --table` for today's):
 
 | | |
 |---|---|
-| units the car's director adds | 23, with 326 rules |
+| units the car's director adds | 23, with 327 rules |
 | atoms they read that no rule makes | 97 |
 | of those, told by anything in her hosts | 11 |
 | conclusions nothing else of hers reads | 35, of which her hosts act on 3 |
-| types of their own that stand for things of the world | 7 |
+| types of their own that stand for things of the world | 4 |
 | inputs that hide their subject | 25 |
 
 The scenes (`workspaces/car/scenarios`, 155) pass, and that says less than it seems: a scene tells a unit's atoms by
@@ -85,10 +85,11 @@ world.
 
 **Says again what a general unit says, in words of its own:**
 
-- `accounts` is `policy/evidence` over two fittings. `fitting` is a class (door, lock); `account_word` is how a thing
-  stands (`interfaces/car/car_things`: opened, closed, ajar); `account_source` is an origin (sensed, reported) with
-  the role of who said it. Restated, it is evidence's `stands`, `overruled`, `unsure` with the car's table of what
-  outranks what, and its 26 rules become a few rows.
+- `accounts` was in this group and is restated: a class that opens and shuts, a place, how it stands
+  (`interfaces/car/car_things`), an origin. What outranks what is evidence's ranking with one row of the car's
+  (`told_at_wheel` above `sensed`), the dangerous reading a row on a class. Evidence's own atoms name no thing, so two
+  disputes in one beat would mix; the unit concludes the same over a class and a place, and adds the asking once, the
+  answer that stands and the warning. It compares the reading and the word itself, which its host had to do before.
 - `referent` is `behavior/attention` and `behavior/pick` ("which one?") with eight flags about the thing meant. The
   thing meant is `meant(K)`; whether it can be read or only moved by hand is a row of the plugin's port (`reads`,
   `does`), not a flag.
@@ -126,7 +127,7 @@ which evidence already ranks, not `range_left`). Until then they are in the imag
    Until her host does, the unit's nine inputs stay in the ledger as debts.
 2. **Kept tokens.** `rules.keep` in a car, or nothing of fourteen units outlives a question.
 3. **Who speaks.** The turn tells `asker_drives` / `asker_rides` / `asker_unplaced` from where the voice came from.
-4. **`accounts` onto evidence, `referent` onto attention and pick, `outstanding` onto commitments and again.**
+4. **`referent` onto attention and pick, `outstanding` onto commitments and again.**
 5. **One warning gate.** A fault's first telling goes through `warning` and `again`, as `fields/car-amiss.yaml`'s
    rows do; what the fault unit adds (worse, back again, gone, left for this drive) stays its own.
 6. **The vocabulary.** The car's systems and the manoeuvres move into `domains/vehicle` with their alignment, so a

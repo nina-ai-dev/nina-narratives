@@ -1,0 +1,4 @@
+asker_drives 1
+road(calm) 1
+stands_at(door,here,ajar) 1
+stands_of(door,here,ajar,told_at_wheel) 1
