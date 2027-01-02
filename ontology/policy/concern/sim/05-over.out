@@ -1,0 +1,3 @@
+concern_gone(lamps,outside) 1
+concern_passed(lamps,outside) 1
+road(calm) 1

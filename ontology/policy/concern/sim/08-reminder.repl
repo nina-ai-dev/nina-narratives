@@ -1,0 +1,8 @@
+% a reminder owed, and the road is calm
+assert road(calm)
+assert concern(lamps,outside,dim)
+assert concern_at(lamps,outside,at_once)
+assert concern_told(lamps,outside,dim)
+assert concern_recall(lamps,outside)
+run 60
+state

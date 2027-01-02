@@ -1,0 +1,5 @@
+% what must not be left: an alert, and no second gate lets it through
+assert road(calm)
+assert warning(cooking,presence,low)
+run 60
+state

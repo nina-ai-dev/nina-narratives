@@ -1,0 +1,17 @@
+# What is reported to threaten the journey is said once on a drive, however often it is reported.
+scene: reported again
+director: ../../domains/director
+beats:
+  - says: The road ahead is reported shut.
+    stands: [car(driving), road(busy), going(journey)]
+    tells: ["ahead(disruption,outside)"]
+    expect: [say_now(journey), word_goes(grave)]
+  - says: The same report, ten minutes later.
+    tells: ["ahead(disruption,outside)"]
+    never: [say_now, telling, word_goes]
+  - says: A new drive.
+    tells: [fault_start]
+    never: [say_now, concern_told]
+  - says: And it is reported there again.
+    tells: ["ahead(disruption,outside)"]
+    expect: [say_now(journey)]

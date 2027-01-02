@@ -1,0 +1,8 @@
+% the drive is over, and the door is open: what was said of it is over too
+assert road(calm)
+assert car(parked)
+assert stands_at(door,here,opened)
+assert stands_check(door,here)
+assert concern_told(door,here,unsafe)
+run 60
+state

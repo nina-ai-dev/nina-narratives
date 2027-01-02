@@ -1,10 +1,11 @@
 # car_standing: how the car's things of a class stand at a place: what her director reads of car_things' standing, which
-# is about one thing and is the plugin's. Two units of hers read it: the interlock (ontology/policy/latch: a door whose
-# lock is closed is not opened from here) and the accounts (ontology/policy/accounts: a reading and a person disagree).
+# is about one thing and is the plugin's. Three units of hers read it: the interlock (ontology/policy/latch: a door whose
+# lock is closed is not opened from here), the accounts (ontology/policy/accounts: a reading and a person disagree), and
+# what must not stand so on the way (ontology/policy/amiss).
 # How they are (condition_of) is read by ontology/policy/referent, when she is asked to tell of a thing by its class.
 # From which signals it is made is a table of her world: ontology/fields/car-readings.yaml, `states`.
 family: car_standing
-version: 2
+version: 3
 owner: world
 ports:
   standing_at:
@@ -19,6 +20,13 @@ ports:
     keys: [class, sphere]
     gives: "stands_anew(class, sphere)"
     moved: standing_at                               # an edge: once, when that port reads another word than it last read
+    unknown: withdrawn
+  standing_check:
+    world_port: standing_check
+    keys: [class, sphere]
+    gives: "stands_check(class, sphere)"
+    looks: standing_at                               # an edge: that reading is looked at again, for every key it has ...
+    when: car_state/vehicle_mode                     # ... when this one becomes another
     unknown: withdrawn
   condition_of:
     world_port: condition_of
@@ -37,5 +45,6 @@ contract:
   - "Of several things of a class at a place, `order` gives the one word: closed is said only when every one of them is, and something open is never hidden by something shut. Which of them it is, her rules are not told."
   - "stands_unknown for a thing not heard of: nothing read yet, a reading grown old, a source that is down, or a word of its source the table does not have. A thing this car's signals do not have at all is left out; where that leaves none, it is stands_unknown. It holds nothing and frees nothing: the plugin that keeps the thing still refuses on what it knows."
   - "stands_anew once, when a word is read that is another than the last one read, before a start of hers included. A reading that is lost, and one that comes back as it was, is no news of the thing: what was said of it stands."
+  - "stands_check once for every class and place the table names, when the state of the car has become another: what is well in a parked car may not be on the way (ontology/policy/amiss). Told after that state, with stands_at as with every question. That a thing's own reading moved is stands_anew's to say, and is looked at with it."
   - "condition_of, with every question, exactly one for every class the table names so: a word only where every thing of the class has it, so that it is true of whichever was meant; where they differ, or one is not read, condition_unknown."
   - "No individual, no seat and no source's word is in either atom."

@@ -171,17 +171,20 @@ def test_control_without_a_role_the_same_traces_release_nothing():
 
 CAR = HERE.parent / 'workspaces' / 'car' / 'domains'
 PERSONALITY = HERE.parent / 'workspaces' / 'personality' / 'domains'
-LEFT_OUT = ['answered', 'answered_always', 'answered_rules', 'answered_rules_always', 'by_request']
+YES_LEFT_OUT = ['answered', 'answered_always', 'answered_rules', 'answered_rules_always', 'by_request']
+# ontology/policy/concern: a warning goes through her one gate, in place of the rules that tell one at home
+TOLD_AT_HOME = ['alert_again', 'alert_over', 'tell_harm', 'tell_warned']
+LEFT_OUT = sorted(YES_LEFT_OUT + TOLD_AT_HOME)
 THE_UNITS = {'by_their_request', 'vouched', 'vouched_rules', 'vouched_always', 'vouched_once', 'vouched_rules_always',
              'not_their_yes', 'not_their_always'}
 DRIVING = {'put_shown', 'put_spoken'}   # ontology/policy/driving: how a question is put, by the car's state
 # what a cabin adds to her ways (Volume III): units only a car's director takes, in the order it includes them
 CABIN = ['classes/car', 'behavior/outcome/outcome', 'behavior/credit/credit', 'behavior/surmise/surmise', 'behavior/cabin/cabin', 'behavior/cabin/facts',
-         'behavior/courtesy/courtesy', 'policy/moment/moment', 'policy/moment/facts',
+         'behavior/courtesy/courtesy', 'policy/moment/moment', 'policy/moment/facts', 'policy/concern/concern', 'policy/concern/facts',
          'policy/wakefulness/wakefulness', 'policy/wakefulness/facts', 'policy/helm/helm', 'policy/helm/facts', 'behavior/moot/moot',
          'policy/standing/standing',
          'policy/latch/latch', 'policy/latch/facts', 'policy/latch/conditions',
-         'policy/accounts/accounts', 'policy/accounts/facts',
+         'policy/accounts/accounts', 'policy/accounts/facts', 'policy/amiss/amiss', 'policy/amiss/rows',
          'policy/listener/listener', 'policy/listener/facts',
          'policy/sharing/sharing', 'policy/sharing/facts',
          'policy/later/later', 'policy/later/facts',
@@ -220,7 +223,8 @@ def test_the_cars_director_is_her_personalitys_but_for_the_unit():
                         '+include "ontology/policy/driving/driving.llp".', '+include "ontology/policy/driving/facts.llp".',
                         *(f'+include "ontology/{u}.llp".' for u in CABIN),
                          '+include "ontology/behavior/attention/intents.llp".']
-    assert set(LEFT_OUT) == hidden(UNIT / 'authority.llp')
+    assert set(YES_LEFT_OUT) == hidden(UNIT / 'authority.llp')
+    assert set(TOLD_AT_HOME) == set(re.search(r'hiding \(([\w ]+)\)', (HERE / 'policy/concern/concern.llp').read_text()).group(1).split())
     for f in ('composition.yaml', 'director/domain.yaml'):
         rows = lambda p: [l for l in (p / f).read_text().splitlines() if not l.startswith('#') and not l.startswith('name:')]
         assert [re.sub(r'(, ask_|, )routines\b', '', l) for l in rows(CAR)] == rows(PERSONALITY), f

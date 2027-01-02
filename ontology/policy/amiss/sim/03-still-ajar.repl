@@ -1,0 +1,8 @@
+% at the lights and off again: it was said
+assert road(calm)
+assert car(driving)
+assert stands_at(door,here,ajar)
+assert stands_check(door,here)
+assert concern_told(door,here,unsafe)
+run 60
+state

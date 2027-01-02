@@ -1,0 +1,5 @@
+% CONTROL: nobody had heard of it: nothing has gone
+assert road(calm)
+assert concern_over(lamps,outside)
+run 60
+state

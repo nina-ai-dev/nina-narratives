@@ -1,0 +1,31 @@
+catalog onto_amiss_sim 1.
+layers (dyn).
+stages (act).
+include "../../../classes/classes.llp".
+include "../../../classes/facts.llp".
+include "../../../classes/car.llp".
+include "../../evidence/evidence.llp".
+include "../../evidence/facts.llp".
+include "../../driving/driving.llp".
+include "../../driving/facts.llp".
+include "../../moment/moment.llp".
+include "../../moment/facts.llp".
+include "../../wakefulness/wakefulness.llp".
+include "../../wakefulness/facts.llp".
+include "../../../behavior/qualities/qualities.llp".
+include "../../../behavior/qualities/facts.llp".
+include "../../../behavior/activity/activity.llp".
+include "../../../behavior/activity/facts.llp".
+include "../../../behavior/influence/influence.llp".
+include "../../../behavior/influence/facts.llp".
+include "../../../behavior/dialogue/dialogue.llp".
+include "../../../behavior/dialogue/facts.llp".
+include "../../../behavior/agency/agency.llp" hiding (tell_harm tell_warned).
+include "../../../behavior/agency/facts.llp".
+include "../../concern/concern.llp".
+include "../../concern/facts.llp".
+include "../../standing/standing.llp".
+include "../../accounts/accounts.llp".
+include "../../accounts/facts.llp".
+include "../amiss.llp".
+include "../rows.llp".

@@ -1,4 +1,4 @@
-catalog onto_faults_facts 1.
+catalog onto_faults_facts 2.
 % The car's systems a fault is reported in are classes of hers, kept in her vocabulary (ontology/domains/vehicle) and
 % written for the car in classes/car.llp: car_system, and car_group for the two groups, a type of their own because
 % what is said of a group is ground for the two and not for all. No rule names one: a rule speaks of a system P and of
@@ -6,14 +6,17 @@ catalog onto_faults_facts 1.
 % maker's pack brings new parts and no new rule; a part its port has no class for is a vehicle_system. Two groups: what
 % steers and stops the car, and the engine with what cools and oils it. That the members of a group are different
 % systems is her classes' own word (disjoint), stated there too.
-% Her own words for a report: when it is told, what it means for the drive, and which telling it is.
+% Her own words for a report: when it is told, and what it means for the drive, which is how bad it is to her warning
+% gate (policy/concern), each level above the next.
 type fault_weight {now parked note}.
-type fault_drive {on unknown carefully stop}.
-type fault_kind {first_warning back_again worse reminder answer}.
+type fault_drive < gravity {on unknown carefully stop}.
+fault_first(now, at_once). fault_first(parked, once_standing). fault_first(note, when_asked).
 % Faults in two systems of one group add up to the group's advice: stated once, on the group. At least one of the
 % two has to be serious by itself (fault_adds_up).
 compounds(vehicle_control, stop). compounds(power_unit, stop).
-fault_above(stop, carefully). fault_above(carefully, unknown). fault_above(unknown, on).
+graver(stop, carefully). graver(carefully, unknown). graver(unknown, on).
 fault_level(on). fault_level(unknown). fault_level(carefully). fault_level(stop).
 fault_serious(stop). fault_serious(carefully).
 fault_defer(parked). fault_defer(note).
+% Every system a fault can be reported in stands under this one.
+reported_under(vehicle_system).

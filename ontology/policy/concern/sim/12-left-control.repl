@@ -1,0 +1,6 @@
+% CONTROL: said
+assert road(calm)
+assert warning(cooking,presence,low)
+assert concern_told(cooking,here,unsafe)
+run 60
+state

@@ -1,3 +1,4 @@
+concern_gone(vehicle_network,here) 1
 fault_closed(vehicle_network) 1
 fault_gone(vehicle_network) 1
 road(calm) 1

@@ -1,0 +1,8 @@
+% CONTROL: the road is busy: it stays owed
+assert road(busy)
+assert concern(lamps,outside,dim)
+assert concern_at(lamps,outside,at_once)
+assert concern_told(lamps,outside,dim)
+assert concern_recall(lamps,outside)
+run 60
+state

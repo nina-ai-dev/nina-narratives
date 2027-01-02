@@ -1,0 +1,8 @@
+car(driving) 1
+concern_told(door,beside,unsafe) 1
+concern_told(door,here,unsafe) 1
+danger_of(door,beside,opened) 1
+road(calm) 1
+stands_at(door,beside,opened) 1
+stands_at(door,here,ajar) 1
+word_goes(grave) 1

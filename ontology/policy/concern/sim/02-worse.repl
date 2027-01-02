@@ -1,0 +1,7 @@
+% it is worse than what was said, and the road is busy: now
+assert road(busy)
+assert concern(lamps,outside,dark)
+assert concern_at(lamps,outside,when_asked)
+assert concern_told(lamps,outside,dim)
+run 60
+state

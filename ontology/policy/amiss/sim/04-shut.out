@@ -1,0 +1,5 @@
+car(driving) 1
+concern_gone(door,here) 1
+concern_passed(door,here) 1
+road(calm) 1
+stands_at(door,here,closed) 1

@@ -1,0 +1,7 @@
+% CONTROL: it is milder than what was said: nothing, and what was said stays
+assert road(calm)
+assert concern(lamps,outside,dim)
+assert concern_at(lamps,outside,at_once)
+assert concern_told(lamps,outside,dark)
+run 60
+state

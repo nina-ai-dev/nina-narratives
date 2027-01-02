@@ -1,0 +1,7 @@
+% she is telling something: a grave word breaks it off, and it is offered back
+assert road(calm)
+assert talking
+assert concern(lamps,outside,dark)
+assert concern_at(lamps,outside,at_once)
+run 60
+state

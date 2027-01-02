@@ -6,7 +6,7 @@ beats:
     never: [fault_says, fault_bundle, fault_gone]
   - says: Vera asks about one.
     tells: [car(driving), road(calm), fault_ask(vehicle_system), fault_check(comfort_function), fault_check(vehicle_system)]
-    expect: ['fault_says(vehicle_system,first_warning,unknown)', 'fault_wait(comfort_function,note,first_warning)']
+    expect: ['fault_says(vehicle_system,first_warning,unknown)', 'fault_when(comfort_function,note)']
     never: [fault_bundle, fault_gone]
   - says: The next drive starts.
     tells: [car(started), road(calm), fault_start, fault_check(comfort_function), fault_check(vehicle_system)]

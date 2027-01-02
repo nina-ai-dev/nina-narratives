@@ -1,0 +1,7 @@
+% it stood ajar, and the car sets off
+assert road(calm)
+assert car(driving)
+assert stands_at(door,beside,ajar)
+assert stands_check(door,beside)
+run 60
+state

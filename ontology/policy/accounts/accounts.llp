@@ -1,12 +1,13 @@
 % ontology/policy/accounts: a reading and a person, or two people, say opposite things of how one thing stands.
 % Neither wins silently. Evidence's ranking, over a class and a place: a reading stands over a report until the driver
 % is asked, once; two reports leave it unsure; the driver's word outranks both and stands until the thing is read anew.
-% A reading that is dangerous while the car moves is said once all the same. Belief only: no lock moves, no deed is
-% permitted. V03-C04-S02, V03-C07-S03.
+% A disputed reading that is dangerous while the car moves is a concern all the same: her one warning gate
+% (policy/concern) says it, once, in the words of policy/amiss. Belief only: no lock moves, no deed is permitted.
+% V03-C04-S02, V03-C07-S03.
 % A word is compared with the reading, which must be told (stands_unknown where nothing reads it): with no reading told
 % nothing is concluded.
-% Kept between beats (the director's keeps.yaml): word_of stands_of unasked_of checking_of unwarned_of warned_of.
-% needs: classes qualities evidence driving moment wakefulness standing
+% Kept between beats (the director's keeps.yaml): word_of stands_of unasked_of checking_of unwarned_of.
+% needs: classes qualities evidence driving moment wakefulness standing concern amiss
 catalog onto_accounts 2.
 types (class sphere stands origin car_state road_state).
 % stands_open is in every rule: of a class that is never opened or shut there is nothing to compare, and without it
@@ -49,11 +50,9 @@ pred word_of(class, sphere, stands, origin) : accounts.  % kept: a word where no
 pred stands_of(class, sphere, stands, origin) : accounts. % kept, out: the account believed, and whose it is
 pred unasked_of(class, sphere, stands, stands) : accounts. % kept: two accounts, and the driver is still to be asked
 pred checking_of(class, sphere) : accounts.              % kept: the driver has been asked
-pred unwarned_of(class, sphere) : accounts.              % kept: a disputed reading, its danger not said
-pred warned_of(class, sphere) : accounts.                % kept: ... said
+pred unwarned_of(class, sphere) : accounts.              % kept: a disputed reading, its danger not weighed yet
 pred unsure_of(class, sphere, stands, stands) : accounts. % out: ask the driver which it is
 pred overruled_of(class, sphere, stands, stands) : accounts. % out: the reading, and the driver's word believed over it
-pred danger_of(class, sphere, stands) : accounts.        % out: the car reads it so, and it may be moving
 pred settled_by(class, sphere, stands, origin) : accounts.
 pred over_of(class, sphere) : accounts.                  % what stood of it until now is over
 
@@ -73,16 +72,12 @@ stage act {
   accounts_over_asking [dyn] : unsure_of(K, S, A, B) * $over_of(K, S) * stands_open(K) -o ().
   %% One warning about the {K} {S} is enough.
   accounts_warn_once [dyn] : unwarned_of(K, S) * unwarned_of(K, S) * stands_open(K) -o unwarned_of(K, S).
-  %% I have given that warning.
-  accounts_warned [dyn] : unwarned_of(K, S) * $warned_of(K, S) * stands_open(K) -o ().
   %% The {K} {S} is read anew: no warning is owed of the old reading.
   accounts_anew_owed [dyn] : unwarned_of(K, S) * $stands_anew(K, S) * stands_open(K) -o ().
-  %% The {K} {S} is read anew: the warning I gave was of the old reading.
-  accounts_anew_given [dyn] : warned_of(K, S) * $stands_anew(K, S) * stands_open(K) -o ().
 }
 % Links in two ranks: first what is over, and the words that meet something said before; then the rest.
-%% The {K} {S} is read anew: what was said of it is over.
-qui accounts_anew [dyn] : act * stands_anew(K, S) * stands_open(K) -o act * over_of(K, S) @first.
+%% The {K} {S} is read anew: what was said of it is over, and I look at how it stands now.
+qui accounts_anew [dyn] : act * stands_anew(K, S) * stands_open(K) -o act * over_of(K, S) * stands_check(K, S) @first.
 %% That is cleared away.
 qui accounts_cleared [dyn] : act * over_of(K, S) * stands_open(K) -o act @first.
 
@@ -125,4 +120,4 @@ qui accounts_ask [dyn] : act * unasked_of(K, S, A, B) * unlike(A, B) * $road(R) 
     -o act * checking_of(K, S) * unsure_of(K, S, A, B).
 %% The car still reads the {K} {S} as {R} while we may be moving.
 qui accounts_risk [dyn] : act * unwarned_of(K, S) * $stands_at(K, S, R) * dangerous(K, R) * $car(C) * may_roll(C)
-    -o act * danger_of(K, S, R) * warned_of(K, S).
+    -o act * concern(K, S, unsafe) * concern_at(K, S, at_once).

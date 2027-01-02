@@ -100,9 +100,8 @@ world.
   `later`'s words and told in `agency`'s; a stop and a request for the rest are `asked(pause | resume, K)`, the place
   is kept from what happened (`noted(pause, K)`), and the one particular thing, which play is heard as talk, is a
   row. It owes three inputs: `remind_me`, `notice_due`, `in_person`.
-- `faults` was in this group and is restated; see below. Two things of it remain: it is a second warning gate beside
-  `influence` and `again` (one alert said once in its span), and "silent" against "cleared" is evidence's unread
-  against sensed.
+- `faults` was in this group and is restated; see below. One thing of it remains: "silent" against "cleared" is
+  evidence's unread against sensed.
 
 **A scene written down** (flags with no subject, placeholders for things, all inference left to a host that would
 have to compute each flag): `confidence`, `audience_leave` and `road_context`, all three restated; see below. What they
@@ -143,14 +142,20 @@ owe is feeding.
    `car_standing`, the standing at a place, `condition`, `asker_seat`, `car_forecast`, `car_fit`. One way for all: her
    host reads a contract's families and spans from its file and tells its atoms; no class, system or state is written in
    her host's code.
-3. **One warning gate.** A fault's first telling goes through `warning` and `again`, as `fields/car-amiss.yaml`'s rows
-   do; what the fault unit adds (worse, back again, gone, left for this drive) stays its own.
+3. **One warning gate: done** (`policy/concern`). It decides for every source in the car that a warning is said once,
+   when it may be said, and again only when it is worse or is back after it had gone; what comes and goes is not said a
+   third time on one drive. A source says what it is about, `concern(K, S, G)`, and when a first word of it is due; the
+   words are the source's own. The sources today: `faults` (which keeps the order of several, the bundle, and what is
+   left for later), `amiss` (`fields/car-amiss.yaml`'s rows, and a disputed reading that is dangerous), and, for what a
+   plugin of tomorrow reports, `influence`'s harm and threat and `remedy`'s warning. `again`'s ten minutes are the
+   home's gate still: the car's director leaves those rules out. A grave word breaks her own talk off; a guidance word
+   passes by and waits for nothing. The state of the driver is none of its sources (`wakefulness`).
 4. **The vocabulary, done but for the manoeuvres.** The car's systems, the cable's lock and a seat's place are in the cut
    (`classes/car.llp`, a file only the car includes, so no image of a home moves), and a plugin's port can name them. A
    seat is apart from a mirror: what only a hand moves (`hand_only`: a seat's place, and every system of the car) is never
    carried out on any way to it. `manoeuvre` is still helm's own.
 5. **`later` without code of its own; `credit`, `sharing`, `location`, `listener`, `helm`, `wakefulness` fed.**
-6. **The size.** This director has 265,407 ground rules. metisc writes two million on the usual stack since metis-lang
+6. **The size.** This director has 249,950 ground rules. metisc writes two million on the usual stack since metis-lang
    42865af, which the car's package is built with (before: about 270,000; this repository is certified with the one of Nina's
-   release, so until that moves the car's director has room for five thousand more here), but a rule after `qui` over (D, K) with no fact to bound it still costs ten thousand
+   release, so until that moves the car's director has room for twenty thousand more here), but a rule after `qui` over (D, K) with no fact to bound it still costs ten thousand
    at once, and her first start grounds them all.

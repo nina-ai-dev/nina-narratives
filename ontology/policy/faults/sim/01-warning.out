@@ -1,7 +1,8 @@
+concern_told(braking,here,carefully) 1
 fault_advice(braking,carefully) 1
 fault_new(braking) 1
 fault_open(braking,carefully) 1
 fault_says(braking,first_warning,carefully) 1
-fault_told(braking,carefully) 1
+fault_when(braking,now) 1
 road(busy) 1
 word_goes(grave) 1

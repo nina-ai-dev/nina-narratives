@@ -32,4 +32,4 @@ contract:
   - "road with every question, exactly one."
   - "went_busy once, when the road becomes busy from anything else that was read of it in this run or before; told with road(busy). A road that stays busy is no news, nor is one that was only lost and is read busy again."
   - "talking with a question asked while her voice is heard, and not while what she says is a grave word or guidance: those are not broken off for the road."
-  - "break_off is carried out by her host at once: her voice stops. What she was saying is offered back once word_back(talk) is concluded, and is not taken up by itself."
+  - "break_off is carried out by her host at once: her voice stops. What she was saying is offered back once word_back(talk) is concluded, and is not taken up by itself. A grave word breaks it off too (ontology/policy/concern), and is not broken off itself."

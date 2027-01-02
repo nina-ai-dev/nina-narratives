@@ -15,35 +15,35 @@ beats:
     never: [fault_gone]
   - says: Absent for a full minute.
     tells: [car(driving), road(calm), fault_cleared(vehicle_network), fault_check(vehicle_network)]
-    expect: ['fault_flaps(vehicle_network,carefully)']
+    expect: ['concern_flickers(vehicle_network,here,carefully)']
     never: [fault_says, fault_open, fault_gone]
   - says: Present for two seconds.
     tells: [car(driving), road(calm), 'fault_came(vehicle_network,now,carefully)', fault_back(vehicle_network), fault_check(vehicle_network)]
-    expect: ['fault_told(vehicle_network,carefully)']
+    expect: ['concern_told(vehicle_network,here,carefully)']
     never: [fault_gone, fault_says]
   - says: Absent for a full minute.
     tells: [car(driving), road(calm), fault_cleared(vehicle_network), fault_check(vehicle_network)]
-    expect: ['fault_flaps(vehicle_network,carefully)']
+    expect: ['concern_flickers(vehicle_network,here,carefully)']
     never: [fault_says, fault_open, fault_gone]
   - says: Present for two seconds.
     tells: [car(driving), road(calm), 'fault_came(vehicle_network,now,carefully)', fault_back(vehicle_network), fault_check(vehicle_network)]
-    expect: ['fault_told(vehicle_network,carefully)']
+    expect: ['concern_told(vehicle_network,here,carefully)']
     never: [fault_gone, fault_says]
   - says: Absent for a full minute.
     tells: [car(driving), road(calm), fault_cleared(vehicle_network), fault_check(vehicle_network)]
-    expect: ['fault_flaps(vehicle_network,carefully)']
+    expect: ['concern_flickers(vehicle_network,here,carefully)']
     never: [fault_says, fault_open, fault_gone]
   - says: Present for two seconds.
     tells: [car(driving), road(calm), 'fault_came(vehicle_network,now,carefully)', fault_back(vehicle_network), fault_check(vehicle_network)]
-    expect: ['fault_told(vehicle_network,carefully)']
+    expect: ['concern_told(vehicle_network,here,carefully)']
     never: [fault_gone, fault_says]
   - says: Absent for a full minute.
     tells: [car(driving), road(calm), fault_cleared(vehicle_network), fault_check(vehicle_network)]
-    expect: ['fault_flaps(vehicle_network,carefully)']
+    expect: ['concern_flickers(vehicle_network,here,carefully)']
     never: [fault_says, fault_open, fault_gone]
   - says: Present for two seconds.
     tells: [car(driving), road(calm), 'fault_came(vehicle_network,now,carefully)', fault_back(vehicle_network), fault_check(vehicle_network)]
-    expect: ['fault_told(vehicle_network,carefully)']
+    expect: ['concern_told(vehicle_network,here,carefully)']
     never: [fault_gone, fault_says]
   - says: A worse warning still gets through.
     tells: [car(driving), road(calm), 'fault_worse(vehicle_network,stop)', fault_check(vehicle_network)]

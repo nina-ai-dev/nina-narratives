@@ -1,0 +1,6 @@
+% it began again after it was said: it is back
+assert road(busy)
+assert arose(smoke,here)
+assert concern_told(smoke,here,unsafe)
+run 60
+state

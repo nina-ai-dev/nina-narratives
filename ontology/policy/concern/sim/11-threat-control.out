@@ -1,0 +1,5 @@
+coming(journey) 1
+concern_at(journey,here,at_once) 1
+concern_told(journey,here,unsafe) 1
+road(calm) 1
+threatened(journey,disruption) 1

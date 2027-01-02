@@ -1,0 +1,7 @@
+% CONTROL: on the way: nothing is said and nothing is kept as said
+assert road(calm)
+assert car(driving)
+assert concern(lamps,outside,dim)
+assert concern_at(lamps,outside,once_standing)
+run 60
+state

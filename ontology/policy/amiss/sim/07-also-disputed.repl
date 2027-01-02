@@ -1,0 +1,9 @@
+% a door read ajar, and a passenger disputes it in the same beat: one warning
+assert road(calm)
+assert car(driving)
+assert stands_at(door,here,ajar)
+assert stands_anew(door,here)
+assert asker_rides
+assert said_so(door,here,closed)
+run 60
+state

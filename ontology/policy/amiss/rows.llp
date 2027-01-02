@@ -1,0 +1,5 @@
+% ontology/policy/amiss, the rows: how a thing of a class must not stand in which state of the car. DERIVED by
+% ontology/tools/amiss.py from ontology/fields/car-amiss.yaml, which has the owner's word for each: do not edit.
+catalog onto_amiss_rows 1.
+amiss_in(door, opened, driving).
+amiss_in(door, ajar, driving).

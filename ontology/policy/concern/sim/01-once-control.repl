@@ -1,0 +1,7 @@
+% CONTROL: it was said: looked at again, nothing
+assert road(calm)
+assert concern(lamps,outside,dim)
+assert concern_at(lamps,outside,at_once)
+assert concern_told(lamps,outside,dim)
+run 60
+state

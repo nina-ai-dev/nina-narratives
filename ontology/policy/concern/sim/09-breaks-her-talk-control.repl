@@ -1,0 +1,6 @@
+% CONTROL: the next turn of the way is said beside it, at once, and breaks nothing
+assert road(busy)
+assert talking
+assert word_due(guidance)
+run 60
+state

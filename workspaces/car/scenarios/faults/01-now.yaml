@@ -10,7 +10,7 @@ beats:
     never: [fault_bundle, fault_gone]
   - says: The road clears.
     tells: [car(driving), road(calm), fault_check(braking)]
-    expect: ['fault_told(braking,carefully)']
+    expect: ['concern_told(braking,here,carefully)']
     never: [fault_says, fault_bundle, fault_gone]
   - says: The warning becomes more serious.
     tells: [car(parked), road(calm), 'fault_worse(braking,stop)', fault_check(braking)]

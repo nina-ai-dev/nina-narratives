@@ -1,0 +1,8 @@
+% CONTROL: how it stands is not read: nothing is concluded of it, and nothing is over
+assert road(calm)
+assert car(driving)
+assert stands_at(door,beside,stands_unknown)
+assert stands_check(door,beside)
+assert concern_told(door,beside,unsafe)
+run 60
+state

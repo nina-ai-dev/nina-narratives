@@ -1,0 +1,5 @@
+at(smoke,here) 1
+concern_told(smoke,here,unsafe) 1
+road(busy) 1
+say_now(smoke) 1
+word_goes(grave) 1

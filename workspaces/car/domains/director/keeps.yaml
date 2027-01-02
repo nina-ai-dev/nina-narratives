@@ -11,7 +11,7 @@ keeps: [pursuing, budget, patience, awaits, serves, waits_on, doing, asks, asked
   word_held,                                         # policy/moment: what waits for a calm road
   call_open, stop_owed, stop_offered,                # policy/wakefulness: a call, and the stop offered on this drive
   wish_out, wish_unsaid,                                          # policy/helm: what the driver wishes and is not seen done; a refusal not told yet
-  word_of, stands_of, unasked_of, checking_of, unwarned_of, warned_of,  # policy/accounts: a word, what is believed, a question owed and put, a warning owed and said
+  word_of, stands_of, unasked_of, checking_of, unwarned_of,  # policy/accounts: a word, what is believed, a question owed and put, a dispute whose danger is not weighed yet
   share_pending, share_due,  # policy/sharing
   kept_wish,  # policy/later
   in_confidence, word_waiting, said_no,  # policy/confidence: what is private, a word that waits, a no to an offer
@@ -19,4 +19,5 @@ keeps: [pursuing, budget, patience, awaits, serves, waits_on, doing, asks, asked
   reminder_open, left_off,  # policy/outstanding
   choice_asked,  # policy/referent
   estimate_stands,  # policy/forecast: an estimate a person was told
-  fault_open, fault_told, fault_wait, fault_later, fault_flaps, fault_prompt, fault_goodbye]  # policy/faults
+  concern_told, concern_gone, concern_flickers, concern_recall,  # policy/concern: what was warned of, what of it has gone, what comes and goes, a reminder owed
+  fault_open, fault_when, fault_later, fault_goodbye]  # policy/faults

@@ -1,0 +1,32 @@
+% ontology/policy/amiss: how a thing of the car must not stand in this state of the car (fields/car-amiss.yaml, the rows
+% the owner has switched on: rows.llp is made from it), as a concern of her one warning gate. Nothing is said of a thing
+% whose standing is not read, nor in a state of the car that is not known.
+% A thing is looked at when its reading has moved and when the state of the car has (stands_check), and not with every
+% question. That it stands well again ends the concern; so does the end of the drive.
+% policy/accounts brings its own here: a reading that a person disputes and that is dangerous on the way.
+% needs: qualities driving wakefulness standing accounts concern
+catalog onto_amiss 1.
+types (class sphere stands car_state concern_kind).
+bwd amiss_in(class, stands, car_state).   % the table
+bwd on_watch(class).                      % something is amiss with it in some state of the car, or dangerous on the way
+bwd right_again(class, stands).           % it stands in no way that is amiss
+bwd flaw_amiss(class, stands).            % amiss, and right
+on_watch(K) :- amiss_in(K, R, C).
+on_watch(K) :- dangerous(K, R).
+right_again(K, R) :- dangerous(K, W), unlike(R, W).
+flaw_amiss(K, R) :- amiss_in(K, R, C), right_again(K, R).
+concerns(K, S, unsafe) :- on_watch(K), concern_place(S).
+
+namespace amiss produce (dyn).
+pred stands_check(class, sphere) : amiss.           % an edge, her world's: look at how it stands, in this state of the car
+pred danger_of(class, sphere, stands) : amiss.      % out: the car reads it so, and it may be moving
+
+%% The {K} {S} is {R} while the car is {C}: that is not as it should be.
+qui amiss_found [dyn] : act * stands_check(K, S) * $stands_at(K, S, R) * $car(C) * amiss_in(K, R, C)
+    -o act * concern(K, S, unsafe) * concern_at(K, S, at_once).
+%% The {K} {S} is {R}: that is as it should be.
+qui amiss_right [dyn] : act * stands_check(K, S) * $stands_at(K, S, R) * right_again(K, R) -o act * concern_over(K, S) @first.
+%% The drive is over, and with it what was said of the {K} {S}.
+qui amiss_parked [dyn] : act * stands_check(K, S) * $car(C) * drive_over(C) * on_watch(K) * concern_place(S) -o act * concern_over(K, S).
+%% The car reads the {K} {S} as {R} while we may be moving.
+qui amiss_says [dyn] : act * concern_says(K, S, N, unsafe) * $stands_at(K, S, R) * dangerous(K, R) -o act * danger_of(K, S, R) @first.

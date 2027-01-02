@@ -1,0 +1,7 @@
+% it is over: its source hears that what was said has gone
+assert road(calm)
+assert concern_over(lamps,outside)
+assert concern_told(lamps,outside,dim)
+assert concern_recall(lamps,outside)
+run 60
+state

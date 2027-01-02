@@ -3,7 +3,7 @@ director: ../../domains/director
 beats:
   - says: One report spoken and another kept for later.
     tells: [car(driving), road(calm), 'fault_came(lamps,now,on)', 'fault_came(comfort_function,note,on)', fault_check(lamps), fault_check(comfort_function)]
-    expect: ['fault_told(lamps,on)', 'fault_wait(comfort_function,note,first_warning)']
+    expect: ['concern_told(lamps,here,on)', 'fault_when(comfort_function,note)']
     never: [fault_bundle, fault_gone]
   - says: Neither is heard now.
     tells: [car(driving), road(calm), fault_silent(comfort_function), fault_silent(lamps), fault_check(lamps), fault_check(comfort_function)]
@@ -12,7 +12,7 @@ beats:
   - says: Both sources confirm absence.
     tells: [car(driving), road(calm), fault_cleared(lamps), fault_cleared(comfort_function), fault_check(lamps), fault_check(comfort_function)]
     expect: [fault_gone(lamps), word_goes(talk)]
-    never: [fault_open, fault_told, fault_wait, fault_gone(comfort_function)]
+    never: [fault_open, concern_told, fault_when, fault_gone(comfort_function)]
   - says: Nothing remains to be said.
     tells: [car(driving), road(calm), fault_start, fault_check(lamps), fault_check(comfort_function)]
     never: [fault_says, fault_bundle, fault_gone]

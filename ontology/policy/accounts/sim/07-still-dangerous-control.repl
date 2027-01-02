@@ -4,6 +4,6 @@ assert road(calm)
 assert stands_at(cable_lock,here,closed)
 assert stands_of(cable_lock,here,opened,told_at_wheel)
 assert unwarned_of(cable_lock,here)
-assert warned_of(cable_lock,here)
+assert concern_told(cable_lock,here,unsafe)
 run 60
 state

@@ -1,0 +1,7 @@
+% a word for when the car stands: it stands, and the road is calm
+assert road(calm)
+assert car(parked)
+assert concern(lamps,outside,dim)
+assert concern_at(lamps,outside,once_standing)
+run 60
+state

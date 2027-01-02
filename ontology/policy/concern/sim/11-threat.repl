@@ -1,0 +1,6 @@
+% what is reported threatens what is planned: told now
+assert road(calm)
+assert ahead(disruption,outside)
+assert coming(journey)
+run 60
+state

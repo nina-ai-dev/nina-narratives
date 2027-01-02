@@ -1,0 +1,8 @@
+% ajar, then open: it was said, and it is no other concern
+assert road(calm)
+assert car(driving)
+assert stands_at(door,here,opened)
+assert stands_anew(door,here)
+assert concern_told(door,here,unsafe)
+run 60
+state

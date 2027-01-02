@@ -1,0 +1,7 @@
+% CONTROL: reported again: it was said
+assert road(calm)
+assert ahead(disruption,outside)
+assert coming(journey)
+assert concern_told(journey,here,unsafe)
+run 60
+state

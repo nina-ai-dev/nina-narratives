@@ -1,0 +1,7 @@
+% it had gone and is back: said, and from now on it comes and goes
+assert road(calm)
+assert concern(lamps,outside,dim)
+assert concern_at(lamps,outside,at_once)
+assert concern_gone(lamps,outside)
+run 60
+state

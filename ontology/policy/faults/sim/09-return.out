@@ -1,8 +1,9 @@
+concern_flickers(lamps,here,on) 1
+concern_told(lamps,here,on) 1
 fault_advice(lamps,on) 1
-fault_flaps(lamps,on) 1
 fault_new(lamps) 1
 fault_open(lamps,on) 1
 fault_says(lamps,back_again,on) 1
-fault_told(lamps,on) 1
+fault_when(lamps,now) 1
 road(calm) 1
 word_goes(grave) 1

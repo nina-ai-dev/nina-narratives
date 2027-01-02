@@ -1,0 +1,5 @@
+% harm has just begun: told now
+assert road(busy)
+assert arose(smoke,here)
+run 60
+state

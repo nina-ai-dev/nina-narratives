@@ -1,0 +1,9 @@
+% another door is another concern
+assert road(calm)
+assert car(driving)
+assert stands_at(door,beside,opened)
+assert stands_at(door,here,ajar)
+assert stands_anew(door,beside)
+assert concern_told(door,here,unsafe)
+run 60
+state

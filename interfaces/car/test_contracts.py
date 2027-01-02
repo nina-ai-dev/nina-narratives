@@ -100,6 +100,8 @@ def test_a_family_in_a_contract_is_the_type_in_its_declarations():
     for c in CONTRACTS.values():
         for port in c["ports"].values():
             assert "moved" not in port or c["ports"][port["moved"]]["keys"] == port["keys"]
+            if "looks" in port:     # looked at again when another reading, of any contract, becomes another
+                assert c["ports"][port["looks"]]["keys"] == port["keys"] and "family" in port_of(port["when"])
     for port in ("room", "way_out"):
         assert CONTRACTS["car_fit"]["ports"][port]["family"] == types("car_fit")["fit"], port
     # said once, for every thing: a whole that cannot be moved is refused, never done on a part in its place
@@ -138,7 +140,7 @@ def test_what_a_turn_tells_has_words_of_hers_and_an_answer():
         for other in port.get("with", []):
             assert port_of(other)["keys"] == port["keys"], (name, other)
         assert "of" not in port or port_of(port["of"])["keys"] == port["keys"][:-1], name
-    rules = "".join((ROOT / "ontology/policy" / u / f"{u}.llp").read_text() for u in ("accounts", "faults", "fit", "forecast", "referent"))
+    rules = "".join((ROOT / "ontology/policy" / u / f"{u}.llp").read_text() for u in ("accounts", "amiss", "faults", "fit", "forecast", "referent"))
     weights = re.search(r"^type weight \{([^}]*)\}", llp["policy/moment/facts.llp"], re.M).group(1).split()
     for pred, weight in turn["says"].items():
         assert weight in weights, pred
@@ -156,7 +158,7 @@ def test_the_fault_units_systems_and_words_are_the_contracts():
     systems, groups = (re.search(rf"type {x} \{{([\w\s]+)\}}", tree).group(1).split() for x in ("car_system < class", "car_group < car_system"))
     assert sorted(systems + groups) == sorted(t["car_system"]) and not set(systems) & set(groups)
     for own in ("fault_weight", "fault_drive"):
-        assert re.search(rf"^type {own} \{{([^}}]*)\}}", facts, re.M).group(1).split() == t[own], own
+        assert re.search(rf"^type {own}(?: < gravity)? \{{([^}}]*)\}}", facts, re.M).group(1).split() == t[own], own
     port = CONTRACTS["car_faults"]["ports"]["fault_report"]
     assert port["family"] == t["car_system"] and port["unknown"] == "vehicle_system"
     for p, args in declared("car_faults").items():
@@ -213,7 +215,7 @@ def test_the_referent_units_readings_are_the_contracts():
 
 def test_a_directors_unit_reads_its_contract_word_for_word():
     """The unit that reads a contract declares its preds with the same arguments and its family with the same members."""
-    for contract, units, family in (("car_standing", "standing accounts referent", "stands"), ("car_forecast", "forecast", None), ("car_fit", "fit", "fit")):
+    for contract, units, family in (("car_standing", "standing accounts amiss referent", "stands"), ("car_forecast", "forecast", None), ("car_fit", "fit", "fit")):
         text = re.sub(r"%.*", "", "".join(p.read_text() for unit in units.split() for p in sorted((ROOT / "ontology" / "policy" / unit).glob("*.llp"))))
         assert declared(contract), contract
         for p, args in declared(contract).items():

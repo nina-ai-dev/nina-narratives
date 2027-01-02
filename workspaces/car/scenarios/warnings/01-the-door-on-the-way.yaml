@@ -1,0 +1,67 @@
+# A door that is not quite shut, on the way: said once, and not at every light and every look.
+scene: a door on the way
+director: ../../domains/director
+beats:
+  - says: The car is parked, and somebody leaves the rear door ajar.
+    stands: [car(parked), road(calm), "stands_at(door,beside,ajar)"]
+    tells: ["stands_anew(door,beside)"]
+    never: [danger_of, concern_told]
+  - says: They set off.
+    ends: [car(parked)]
+    stands: [car(driving)]
+    tells: ["stands_check(door,beside)", "stands_check(door,here)"]
+    expect: ["danger_of(door,beside,ajar)", word_goes(grave)]
+  - says: At the lights.
+    ends: [car(driving)]
+    stands: [car(started)]
+    tells: ["stands_check(door,beside)"]
+    never: [danger_of, concern_passed]
+  - says: And on.
+    ends: [car(started)]
+    stands: [car(driving)]
+    tells: ["stands_check(door,beside)"]
+    never: [danger_of, word_goes]
+  - says: It swings further open.
+    ends: ["stands_at(door,beside,ajar)"]
+    stands: ["stands_at(door,beside,opened)"]
+    tells: ["stands_anew(door,beside)"]
+    never: [danger_of, word_goes]
+  - says: It is pulled shut. Nobody needs to hear of it.
+    ends: ["stands_at(door,beside,opened)"]
+    stands: ["stands_at(door,beside,closed)"]
+    tells: ["stands_anew(door,beside)"]
+    expect: ["concern_gone(door,beside)"]
+    never: [danger_of, concern_told, word_goes]
+  - says: It springs open again. That is said, as what it is, back.
+    ends: ["stands_at(door,beside,closed)"]
+    stands: ["stands_at(door,beside,ajar)"]
+    tells: ["stands_anew(door,beside)"]
+    expect: ["danger_of(door,beside,ajar)", "concern_flickers(door,beside,unsafe)", word_goes(grave)]
+  - says: The contact comes and goes now.
+    ends: ["stands_at(door,beside,ajar)"]
+    stands: ["stands_at(door,beside,closed)"]
+    tells: ["stands_anew(door,beside)"]
+    never: [danger_of, word_goes]
+  - ends: ["stands_at(door,beside,closed)"]
+    stands: ["stands_at(door,beside,ajar)"]
+    tells: ["stands_anew(door,beside)"]
+    never: [danger_of, word_goes]
+  - says: The front door is another matter.
+    stands: ["stands_at(door,here,opened)"]
+    tells: ["stands_anew(door,here)"]
+    expect: ["danger_of(door,here,opened)", word_goes(grave)]
+    never: ["danger_of(door,beside,ajar)"]
+  - says: They park. The drive is over.
+    ends: [car(driving)]
+    stands: [car(parked)]
+    tells: ["stands_check(door,beside)", "stands_check(door,here)"]
+    never: [danger_of, concern_told]
+  - says: A new drive, and the front door still stands open.
+    ends: [car(parked)]
+    stands: [car(started)]
+    tells: [fault_start]
+    never: [danger_of, concern_gone, concern_flickers]
+  - ends: [car(started)]
+    stands: [car(driving)]
+    tells: ["stands_check(door,here)"]
+    expect: ["danger_of(door,here,opened)"]

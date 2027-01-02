@@ -1,0 +1,141 @@
+% ontology/policy/concern: her one warning gate. Whatever warns of something, a fault, a door, a hazard, a threat to
+% what is planned, says what it is about (a class of hers and a place), how bad it is and when a first word is right;
+% whether it is said, and whether again, is decided here and nowhere else.
+%   It is said once, at the right moment (policy/moment has the road).
+%   It is said again when it is worse than what was said, when it is back after it had gone, when somebody asks, and
+%   when its source wants it remembered (on a new drive).
+%   What comes and goes is said to be back once; after that it is one thing known, until the next drive or until worse.
+%   A source may look at its thing as often as it likes: looked at is not news.
+% Not heard of is not gone: only a source that reads it tells concern_over.
+% A grave word breaks off her own talk, which is offered back; guidance does neither and waits for nothing.
+% The person at the wheel, and how they are, is no concern: policy/wakefulness calls them by itself.
+% A source reads concern_says and concern_passed and has the words. What of her ontology warns (harm, a threat to what
+% is planned, what must not be left) comes this way too: at the end.
+% Only a composition in which she is in a car includes this unit, and it leaves out the four rules by which those are
+% told at home, or kept from being told twice: hiding (tell_harm tell_warned alert_again alert_over). again's link
+% alert_first cannot be left out and meets nothing: each warning is taken up here before a link runs (concern_left).
+% Kept between beats (the director's keeps.yaml): concern_told concern_gone concern_flickers concern_recall.
+% needs: classes qualities influence remedy agency driving moment
+catalog onto_concern 1.
+types (class sphere quality level gravity concern_when concern_kind weight).
+bwd concerns(class, sphere, gravity).     % what may be a concern, there, and so bad (each source's)
+bwd graver(gravity, gravity).             % stated once, from one level to the next
+bwd above_it(gravity, gravity).
+bwd level_of(gravity).
+bwd within(gravity, gravity).             % no worse than it
+bwd can_wait(concern_when).
+bwd breaks_talk(weight).
+bwd said_as(weight).                      % with which weight a warning may be said
+bwd concern_place(sphere).
+bwd of_the_drive(class, sphere).          % nothing tells that it is over: what was said of it holds for the drive
+bwd must_not_be(class, quality, level).   % influence's grave, for every class under it
+bwd flaw_graver(gravity).
+above_it(G, E) :- graver(G, E).
+above_it(G, E) :- graver(G, F), above_it(F, E).
+within(G, G) :- concerns(K, S, G).
+within(E, G) :- above_it(G, E).
+flaw_graver(G) :- above_it(G, G).
+must_not_be(K, Q, L) :- above(K, J), grave(J, Q, L).
+of_the_drive(K, S) :- above(K, J), dire(J), concern_place(S).
+of_the_drive(K, here) :- spoiling(D, K).
+of_the_drive(K, here) :- must_not_be(K, Q, L).
+concerns(K, S, unsafe) :- of_the_drive(K, S).
+
+namespace concern produce (dyn).
+pred concern(class, sphere, gravity) : concern.         % in, from a source: it is so bad now; told at every look
+pred concern_at(class, sphere, concern_when) : concern. % in, with it: when a first word of it is right
+pred concern_over(class, sphere) : concern.             % in: it is read, and it is not so any more
+pred concern_asked(class, sphere) : concern.            % in: a person asks about it
+pred concern_recall(class, sphere) : concern.           % in, kept: what was said of it is to be said once more, when the road is calm
+pred concern_told(class, sphere, gravity) : concern.    % kept: a person has heard of it, as so bad
+pred concern_gone(class, sphere) : concern.             % kept: it was said, and has gone since
+pred concern_flickers(class, sphere, gravity) : concern. % kept: they have heard that it comes and goes
+pred concern_known(class, sphere, gravity) : concern.   % inside a beat: looked at, and no worse than what was said
+pred concern_due(class, sphere, gravity, weight) : concern. % inside a beat: a first word of it, or that it is back
+pred concern_record(class, sphere, gravity) : concern.  % inside a beat
+pred concern_says(class, sphere, concern_kind, gravity) : concern. % out, to its source: it is said now
+pred concern_passed(class, sphere) : concern.           % out, to its source: what a person had heard of has gone
+
+stage act {
+  %% (one look at the {K} {S})
+  concern_once [dyn] : concern(K, S, G) * concern(K, S, G) * concerns(K, S, G) -o concern(K, S, G).
+  %% What I said of the {K} {S} is over.
+  concern_ends [dyn] : concern_over(K, S) * concern_told(K, S, G) * concerns(K, S, G) -o concern_gone(K, S) * concern_passed(K, S).
+  %% (gone is gone)
+  concern_gone_once [dyn] : concern_gone(K, S) * concern_gone(K, S) * concerns(K, S, G) -o concern_gone(K, S).
+  %% You know that it comes and goes.
+  concern_quiet_end [dyn] : concern_passed(K, S) * $concern_flickers(K, S, G) * concerns(K, S, G) -o ().
+  % ── said once more ──
+  %% One reminder is enough.
+  concern_recall_once [dyn] : concern_recall(K, S) * concern_recall(K, S) * concerns(K, S, G) -o concern_recall(K, S).
+  %% Your question takes the place of the reminder.
+  concern_recall_asked [dyn] : concern_recall(K, S) * $concern_asked(K, S) * concerns(K, S, G) -o ().
+  %% You have heard about that already.
+  concern_recall_done [dyn] : concern_recall(K, S) * $concern_record(K, S, G) * concerns(K, S, G) -o ().
+  %% The reminder is no longer needed.
+  concern_recall_over [dyn] : concern_recall(K, S) * $concern_passed(K, S) * concerns(K, S, G) -o ().
+  % ── what was said is kept ──
+  %% What I say now takes the place of what I said before.
+  concern_replace [dyn] : $concern_record(K, S, G) * concern_told(K, S, E) * concerns(K, S, G) * concerns(K, S, E) -o ().
+  %% It comes and goes, and it has become worse.
+  concern_raise [dyn] : $concern_record(K, S, G) * concern_flickers(K, S, E) * above_it(G, E) * concerns(K, S, G) * concerns(K, S, E)
+    -o concern_flickers(K, S, G).
+  %% (said in one breath)
+  concern_breath [dyn] : word_goes(W) * word_goes(W) -o word_goes(W).
+  % before the source has its words out, so that her host hears of the break first
+  %% This is more urgent than what I was telling.
+  concern_breaks [dyn] : talking * $word_goes(W) * breaks_talk(W) * own_talk(T) -o break_off * word_held(T).
+}
+% Links in two ranks. First what was said before; a look that meets nothing said is a first one.
+%% (nothing was said of the {K} {S}: nothing is over)
+qui concern_nothing_over [dyn] : act * concern_over(K, S) * concerns(K, S, G) -o act @first.
+%% You know that the {K} {S} comes and goes.
+qui concern_returns [dyn] : act * $concern(K, S, G) * concern_gone(K, S) * $concern_flickers(K, S, E) * concerns(K, S, G) * concerns(K, S, E)
+    -o act * concern_told(K, S, E) @first.
+%% It is worse with the {K} {S} than I said.
+qui concern_worse [dyn] : act * concern(K, S, G) * $concern_told(K, S, E) * above_it(G, E) * concerns(K, S, G) * concerns(K, S, E)
+    -o act * concern_says(K, S, worse, G) * concern_record(K, S, G) * word_due(grave) @first.
+%% (the {K} {S}: I have said it)
+qui concern_said [dyn] : act * concern(K, S, G) * $concern_told(K, S, E) * within(G, E) * concerns(K, S, G) * concerns(K, S, E)
+    -o act * concern_known(K, S, G) @first.
+%% You asked about the {K} {S}.
+qui concern_answer [dyn] : act * concern_known(K, S, G) * $concern_asked(K, S) * $road(R) * gentle(R) * concerns(K, S, G)
+    -o act * concern_says(K, S, answer, G) * concern_record(K, S, G) * word_due(talk) @first.
+%% What I said of the {K} {S} still stands.
+qui concern_remind [dyn] : act * concern_known(K, S, G) * $concern_recall(K, S) * $road(R) * gentle(R) * concerns(K, S, G)
+    -o act * concern_says(K, S, reminder, G) * concern_record(K, S, G) * word_due(talk) @first.
+%% (nothing new about the {K} {S})
+qui concern_silent [dyn] : act * concern_known(K, S, G) * concerns(K, S, G) -o act.
+%% I must tell you about the {K} {S} straight away.
+qui concern_now [dyn] : act * concern(K, S, G) * concern_at(K, S, at_once) * concerns(K, S, G) -o act * concern_due(K, S, G, grave).
+%% You asked about the {K} {S}: I tell you now.
+qui concern_on_asking [dyn] : act * concern(K, S, G) * concern_at(K, S, T) * can_wait(T) * $concern_asked(K, S) * $road(R) * gentle(R) * concerns(K, S, G)
+    -o act * concern_due(K, S, G, talk).
+%% The car stands now: I can tell you about the {K} {S}.
+qui concern_stands [dyn] : act * concern(K, S, G) * concern_at(K, S, once_standing) * $car(C) * hands_free(C) * $road(R) * gentle(R) * concerns(K, S, G)
+    -o act * concern_due(K, S, G, talk).
+%% The {K} {S} is back after it had gone.
+qui concern_back [dyn] : act * concern_due(K, S, G, W) * concern_gone(K, S) * said_as(W) * concerns(K, S, G)
+    -o act * concern_says(K, S, back_again, G) * concern_record(K, S, G) * concern_flickers(K, S, G) * word_due(W) @first.
+%% I have a warning about the {K} {S}.
+qui concern_first [dyn] : act * concern_due(K, S, G, W) * said_as(W) * concerns(K, S, G)
+    -o act * concern_says(K, S, first_warning, G) * concern_record(K, S, G) * word_due(W).
+%% I will remember what I told you about the {K} {S}.
+qui concern_recorded [dyn] : act * concern_record(K, S, G) * concerns(K, S, G) -o act * concern_told(K, S, G).
+
+% ── what of her ontology warns ──
+pred concern_began(class, sphere) : concern.            % inside a beat: harm has just begun there
+stage act {
+  %% There is {K} {S}. If I said so before, it had gone and is back.
+  concern_harm [dyn] : harm(K, S) * of_the_drive(K, S) -o concern_over(K, S) * concern_began(K, S).
+  %% What threatens the {K} is for a person to hear of.
+  concern_threat [dyn] : warned(K) * of_the_drive(K, here) -o concern(K, here, unsafe) * concern_at(K, here, at_once).
+  %% The {C} must not be left like this.
+  concern_left [dyn] : warning(C, Q, L) * must_not_be(C, Q, L) -o concern(C, here, unsafe) * concern_at(C, here, at_once).
+}
+%% The {K} {S} is for a person to hear of.
+qui concern_harmful [dyn] : act * concern_began(K, S) * of_the_drive(K, S) -o act * concern(K, S, unsafe) * concern_at(K, S, at_once).
+%% The {C} must not be left like this: a person must hear of it.
+qui concern_alert [dyn] : act * concern_says(C, here, N, unsafe) * must_not_be(C, Q, L) -o act * alert(C, Q, L) @first.
+%% The {K} {S} is for a person to hear of now.
+qui concern_tell [dyn] : act * concern_says(K, S, N, unsafe) * of_the_drive(K, S) -o act * telling(urgent, K).

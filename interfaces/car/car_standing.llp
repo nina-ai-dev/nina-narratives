@@ -1,9 +1,10 @@
 % car_standing: how the car's things of a class stand at a place, as her director reads it (car_standing.yaml).
 % Declarations only. car_things says it of a plugin's individual, for that plugin's own rules; her director knows
 % classes and places and no individual. One family of words for both, declared in car_things.
-catalog car_standing_iface 2.
+catalog car_standing_iface 3.
 types (class sphere stands condition).
 namespace car_standing_iface produce (dyn).
 pred stands_at(class, sphere, stands) : car_standing_iface.   % a reading, with every question: one of the four for a class at a place
 pred stands_anew(class, sphere) : car_standing_iface.         % an edge, once: that reading has just moved
+pred stands_check(class, sphere) : car_standing_iface.        % an edge: look at it again, for the state of the car has become another
 pred condition_of(class, condition) : car_standing_iface.     % a reading, with every question: how the things of a class are

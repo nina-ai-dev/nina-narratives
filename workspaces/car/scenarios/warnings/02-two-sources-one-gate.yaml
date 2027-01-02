@@ -1,0 +1,20 @@
+# Two things go wrong at once while she tells a story and the way is being said: each is said once, the way waits for
+# neither, and her story is broken off and offered back once.
+scene: two sources, one gate
+director: ../../domains/director
+beats:
+  - says: The brakes report, the door opens, and the fork is near.
+    stands: [car(driving), road(busy), talking, "stands_at(door,here,ajar)"]
+    tells: [word_due(guidance), 'fault_came(braking,now,stop)', fault_check(braking), "stands_anew(door,here)"]
+    expect: [word_goes(guidance), word_goes(grave), break_off, word_held(talk), 'fault_says(braking,first_warning,stop)', "danger_of(door,here,ajar)"]
+    never: [word_waits]
+  - says: The next looks at both.
+    ends: [talking]
+    tells: [fault_check(braking), "stands_check(door,here)"]
+    never: [fault_says, danger_of, word_goes, break_off]
+  - says: The road is calm again. Her story, and nothing else.
+    ends: [road(busy)]
+    stands: [road(calm)]
+    tells: [fault_check(braking), "stands_check(door,here)"]
+    expect: [word_back(talk)]
+    never: [fault_says, danger_of, word_goes, word_held]

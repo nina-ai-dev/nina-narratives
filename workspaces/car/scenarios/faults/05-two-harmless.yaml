@@ -7,7 +7,7 @@ beats:
     never: [fault_member, fault_bundle, fault_says]
   - says: One of them gets worse, and now they belong together.
     tells: [car(driving), road(busy), 'fault_worse(engine_cooling,carefully)', fault_check(engine), fault_check(engine_cooling)]
-    expect: ['fault_bundle(power_unit,stop)', 'fault_told(engine,stop)', 'fault_told(engine_cooling,stop)', word_goes(grave)]
+    expect: ['fault_bundle(power_unit,stop)', 'concern_told(engine,here,stop)', 'concern_told(engine_cooling,here,stop)', word_goes(grave)]
     never: [fault_says]
   - says: It clears. The other is a note again, and is not told anew.
     tells: [car(driving), road(calm), fault_cleared(engine_cooling), fault_check(engine), fault_check(engine_cooling)]

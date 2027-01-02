@@ -31,6 +31,8 @@ feeders:
       nina-car carcore/readings'}
   stands_anew: {by: world, where: 'ontology/fields/car-readings.yaml (states) over interfaces/car/car_standing.yaml, read by
       nina-car carcore/readings: when that reading moves'}
+  stands_check: {by: world, where: 'interfaces/car/car_standing.yaml standing_check, read by nina-car carcore/cabinworld: when the state
+      of the car has become another'}
   condition_of: {by: world, where: 'interfaces/car/car_standing.yaml condition_of, read by nina-car carcore/cabinworld: the lamps outside; of effect once a plugin reaches their class'}
   company: {by: link, where: 'interfaces/car/car_company.yaml, read by nina-car carcore/whoisthere.go: the seats, in no log'}
   asker_seat: {by: link, where: 'interfaces/car/car_cabin.yaml turn_seat, read by nina-car carcore/whoisthere.go: the turn, in no log'}
@@ -106,7 +108,8 @@ words:
   policy/location: [place_word, placement]
   policy/confidence: [company_state, confidence_word, word_mode]
   policy/referent: [condition, placing]
-  policy/faults: [fault_drive, fault_kind, fault_weight]
+  policy/concern: [concern_kind, concern_when, gravity]
+  policy/faults: [fault_weight]
   policy/fit: [fit, fit_word]
   policy/standing: [stands]
 

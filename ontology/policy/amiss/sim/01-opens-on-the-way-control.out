@@ -1,0 +1,3 @@
+car(parked) 1
+road(calm) 1
+stands_at(door,here,ajar) 1

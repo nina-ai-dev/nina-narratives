@@ -1,0 +1,11 @@
+catalog onto_concern_facts 1.
+% How bad it is. A source brings its own levels (`type its_own < gravity {..}`) and says which is above which; unsafe
+% is for the sources that know one alone.
+type gravity {unsafe}.
+% When a first word of it is right: now, whatever the road; once the car stands; only when somebody asks.
+type concern_when {at_once once_standing when_asked}.
+% Which telling it is. The words are the source's.
+type concern_kind {first_warning back_again worse reminder answer}.
+can_wait(once_standing). can_wait(when_asked).
+breaks_talk(grave). said_as(grave). said_as(talk).
+concern_place(here). concern_place(beside). concern_place(outside).

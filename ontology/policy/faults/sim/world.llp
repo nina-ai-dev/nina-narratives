@@ -12,7 +12,7 @@ include "../../../behavior/influence/influence.llp".
 include "../../../behavior/influence/facts.llp".
 include "../../../behavior/dialogue/dialogue.llp".
 include "../../../behavior/dialogue/facts.llp".
-include "../../../behavior/agency/agency.llp".
+include "../../../behavior/agency/agency.llp" hiding (tell_harm tell_warned).
 include "../../../behavior/agency/facts.llp".
 include "../../security/security.llp" hiding (by_request answered answered_rules answered_always answered_rules_always).
 include "../../security/facts.llp".
@@ -22,5 +22,7 @@ include "../../driving/driving.llp".
 include "../../driving/facts.llp".
 include "../../moment/moment.llp".
 include "../../moment/facts.llp".
+include "../../concern/concern.llp".
+include "../../concern/facts.llp".
 include "../faults.llp".
 include "../facts.llp".

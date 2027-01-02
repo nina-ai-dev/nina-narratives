@@ -1,0 +1,4 @@
+concern_says(lamps,outside,first_warning,dim) 1
+concern_told(lamps,outside,dim) 1
+road(busy) 1
+word_goes(grave) 1

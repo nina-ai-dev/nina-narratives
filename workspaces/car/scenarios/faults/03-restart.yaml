@@ -7,7 +7,7 @@ beats:
     never: [fault_bundle, fault_gone]
   - says: Restart with only the declared memory. No start of a drive.
     tells: [car(driving), road(calm), fault_silent(vehicle_network), fault_check(vehicle_network)]
-    expect: [fault_last(vehicle_network), 'fault_told(vehicle_network,carefully)', 'fault_open(vehicle_network,carefully)']
+    expect: [fault_last(vehicle_network), 'concern_told(vehicle_network,here,carefully)', 'fault_open(vehicle_network,carefully)']
     never: [fault_says, fault_bundle, fault_gone]
   - says: What did we last hear?
     tells: [car(driving), road(calm), fault_silent(vehicle_network), fault_ask(vehicle_network), fault_check(vehicle_network)]

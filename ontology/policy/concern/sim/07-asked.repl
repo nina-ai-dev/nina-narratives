@@ -1,0 +1,9 @@
+% they ask about what was said: said again
+assert road(calm)
+assert concern(lamps,outside,dim)
+assert concern_at(lamps,outside,at_once)
+assert concern_told(lamps,outside,dim)
+assert concern_recall(lamps,outside)
+assert concern_asked(lamps,outside)
+run 60
+state

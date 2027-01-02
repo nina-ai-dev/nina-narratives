@@ -15,6 +15,18 @@ include "../../wakefulness/wakefulness.llp".
 include "../../wakefulness/facts.llp".
 include "../../../behavior/qualities/qualities.llp".
 include "../../../behavior/qualities/facts.llp".
+include "../../../behavior/activity/activity.llp".
+include "../../../behavior/activity/facts.llp".
+include "../../../behavior/influence/influence.llp".
+include "../../../behavior/influence/facts.llp".
+include "../../../behavior/dialogue/dialogue.llp".
+include "../../../behavior/dialogue/facts.llp".
+include "../../../behavior/agency/agency.llp" hiding (tell_harm tell_warned).
+include "../../../behavior/agency/facts.llp".
+include "../../concern/concern.llp".
+include "../../concern/facts.llp".
 include "../../standing/standing.llp".
 include "../accounts.llp".
 include "../facts.llp".
+include "../../amiss/amiss.llp".
+include "../../amiss/rows.llp".

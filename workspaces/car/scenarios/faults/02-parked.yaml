@@ -3,7 +3,7 @@ director: ../../domains/director
 beats:
   - says: Vera is driving.
     tells: [car(driving), road(calm), 'fault_came(lamps,parked,on)', fault_check(lamps)]
-    expect: ['fault_wait(lamps,parked,first_warning)']
+    expect: ['fault_when(lamps,parked)']
     never: [fault_says, fault_bundle, fault_gone]
   - says: Speed is unknown.
     tells: [car(state_unknown), road(calm), fault_check(lamps)]

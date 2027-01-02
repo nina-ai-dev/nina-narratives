@@ -25,4 +25,4 @@ beats:
   - ends: ["stands_at(door,beside,ajar)"]
     stands: ["stands_at(door,beside,closed)"]
     tells: ["stands_anew(door,beside)"]
-    never: [checking_of, unasked_of, warned_of, unwarned_of, stands_of, unsure_of]
+    never: [checking_of, unasked_of, concern_told, unwarned_of, stands_of, unsure_of]

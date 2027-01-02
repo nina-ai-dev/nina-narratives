@@ -1,26 +1,29 @@
-% What the car reports as wrong with one of its systems, and when a person hears of it. The systems are classes of
-% hers (classes/car.llp); one open report per system. On each diagnostic beat check every system once, after applying the
-% edges. A new drive is a separate beat from a person's words.
-% needs: driving moment authority
-catalog onto_faults 1.
-types (class car_system car_group fault_weight fault_drive fault_kind).
+% What the car reports as wrong with one of its systems. The systems are classes of hers (classes/car.llp); one open
+% report per system. Here is what a report is (open, worse, cleared, its source silent), what it means for the drive
+% together with the others of its group, and when the plugin thinks a first word of it is right. Whether it is said, and
+% whether again, is her one warning gate's (policy/concern), which has each report as a concern about its system.
+% On each diagnostic beat check every system once, after applying the edges. A new drive is a separate beat from a
+% person's words.
+% Kept between beats (the director's keeps.yaml): fault_open fault_when fault_later fault_goodbye.
+% needs: driving moment authority concern
+catalog onto_faults 2.
+types (class car_system car_group fault_weight fault_drive concern_kind concern_when).
 bwd compounds(car_group, fault_drive).      % faults in two systems under this one add up to this advice
 bwd grouped(car_system, car_group).         % the system stands under the group, and the group compounds
 bwd together(car_system, car_system, car_group, fault_drive).
-bwd fault_above(fault_drive, fault_drive).
-bwd fault_higher(fault_drive, fault_drive).
 bwd fault_serious(fault_drive).
 bwd fault_defer(fault_weight).
+bwd fault_first(fault_weight, concern_when).  % when a first word of a report so weighed is right
 bwd fault_level(fault_drive).
 bwd fault_adds_up(fault_drive, fault_drive).
+bwd reported_under(class).                  % a fault is reported in a class under this one
 grouped(P,G) :- sub_class(P,G), compounds(G,D).
 % Two different systems: nothing is both (classes: disjoint, stated for a group's members in facts.llp).
 together(P,Q,G,D) :- grouped(P,G), grouped(Q,G), compounds(G,D), never(P,Q).
-fault_higher(D,E) :- fault_above(D,E).
-fault_higher(D,E) :- fault_above(D,F), fault_higher(F,E).
 % Two reports that each let the car drive on do not make a stop.
 fault_adds_up(D,E) :- fault_serious(D), fault_level(E).
 fault_adds_up(D,E) :- fault_level(D), fault_serious(E).
+concerns(P, here, D) :- above(P, J), reported_under(J), fault_level(D).
 
 namespace faults produce (dyn).
 pred fault_came(car_system, fault_weight, fault_drive) : faults.
@@ -36,107 +39,72 @@ pred fault_defer_me(car_system) : faults.
 % Kept. The open reading is the part's own. The advice of the moment
 % includes the other parts and is worked out again on every check.
 pred fault_open(car_system, fault_drive) : faults.
-pred fault_told(car_system, fault_drive) : faults.
+pred fault_when(car_system, fault_weight) : faults.     % when a first word of it is right, as its source has it
 pred fault_later(car_system) : faults.
-pred fault_wait(car_system, fault_weight, fault_kind) : faults.
-pred fault_flaps(car_system, fault_drive) : faults.
-pred fault_prompt(car_system) : faults.
 pred fault_goodbye(car_system) : faults.
 
 pred fault_last(car_system) : faults.
 pred fault_member(car_group, car_system) : faults.
 pred fault_advice(car_system, fault_drive) : faults.
-pred fault_says(car_system, fault_kind, fault_drive) : faults.
+pred fault_says(car_system, concern_kind, fault_drive) : faults.
 pred fault_bundle(car_group, fault_drive) : faults.
 pred fault_gone(car_system) : faults.
 
 pred fault_changed(car_system) : faults.
 pred fault_review(car_system, fault_drive) : faults.
-pred fault_offer(car_system, fault_kind, fault_drive, fault_weight) : faults.
-pred fault_ready(car_system, fault_kind, fault_drive, weight) : faults.
+pred fault_offer(car_system, fault_drive, fault_weight) : faults.
 pred fault_closed(car_system) : faults.
 pred fault_new(car_system) : faults.
-pred fault_issue(car_system, weight) : faults.
-pred fault_chorus(car_group, weight) : faults.
-pred fault_record(car_system, fault_drive) : faults.
-pred fault_single(car_system, fault_kind, fault_drive) : faults.
-pred fault_spoken(car_system, fault_kind, fault_drive) : faults.
 
 stage act {
   %% The car has reported a fault with {P}.
-  fault_arrives [dyn] : fault_came(P,W,D) -o fault_open(P,D) * fault_wait(P,W,first_warning) * fault_new(P).
+  fault_arrives [dyn] : fault_came(P,W,D) -o fault_open(P,D) * fault_when(P,W) * fault_new(P).
+  %% The fault with {P} is back.
+  fault_return [dyn] : fault_back(P) -o concern_gone(P,here).
   %% The warning about {P} has become more serious.
-  fault_rises [dyn] : fault_worse(P,D) * fault_open(P,E) * fault_higher(D,E) -o fault_open(P,D) * fault_changed(P).
+  fault_rises [dyn] : fault_worse(P,D) * fault_open(P,E) * above_it(D,E) -o fault_open(P,D) * fault_changed(P).
   %% I last heard about {P} before the reports stopped.
   fault_unheard [dyn] : fault_silent(P) * $fault_open(P,D) -o fault_last(P).
   %% The car no longer reports that fault with {P}.
-  fault_close [dyn] : fault_cleared(P) * fault_open(P,D) -o fault_closed(P).
-  %% That warning never reached you.
-  fault_unsaid [dyn] : $fault_closed(P) * fault_wait(P,W,K) -o ().
-  %% You heard about {P}, so I will let you know the report has gone.
-  fault_away [dyn] : $fault_closed(P) * fault_told(P,D) -o fault_goodbye(P).
-  %% You know that report comes and goes.
-  fault_no_goodbye [dyn] : fault_goodbye(P) * $fault_flaps(P,D) -o ().
+  fault_close [dyn] : fault_cleared(P) * fault_open(P,D) -o fault_closed(P) * concern_over(P,here).
+  %% (when to speak of it is over with it)
+  fault_unsaid [dyn] : $fault_closed(P) * fault_when(P,W) -o ().
   %% The report is here again.
   fault_cancel_goodbye [dyn] : fault_goodbye(P) * $fault_new(P) -o ().
-  %% That was on the last drive.
-  fault_fresh [dyn] : $fault_start * fault_flaps(P,D) -o ().
+  %% What came and went was on the last drive.
+  fault_fresh [dyn] : $fault_start * concern_flickers(K,S,G) * concerns(K,S,G) -o ().
+  %% What had gone was on the last drive.
+  fault_fresh_gone [dyn] : $fault_start * concern_gone(K,S) * concerns(K,S,G) -o ().
+  %% I said that on the last drive.
+  fault_fresh_told [dyn] : $fault_start * concern_told(K,S,G) * of_the_drive(K,S) * concerns(K,S,G) -o ().
   %% You asked me to leave it on the last drive.
   fault_renew [dyn] : $fault_start * fault_later(P) -o ().
   %% That was for the report that has gone.
   fault_release [dyn] : $fault_closed(P) * fault_later(P) -o ().
   %% I will leave the reminder as you asked.
-  fault_drop_prompt [dyn] : fault_prompt(P) * $fault_later(P) -o ().
+  fault_drop_prompt [dyn] : concern_recall(P,here) * $fault_later(P) -o ().
+  %% The report has gone: nothing to remind you of.
+  fault_prompt_over [dyn] : concern_recall(P,here) * $fault_closed(P) -o ().
   %% You are driving and you know about {P}. I will leave it for this drive.
   fault_ack [dyn] : fault_defer_me(P) * $asker_drives * $asker(R) * people_role(R) * $fault_open(P,D) -o fault_later(P).
   %% I remember you asked me already.
   fault_once [dyn] : fault_later(P) * fault_later(P) -o fault_later(P).
+  %% You ask about {P}.
+  fault_asked [dyn] : fault_ask(P) -o concern_asked(P,here).
   %% You asked me to tell you about it now.
-  fault_reconsider [dyn] : fault_later(P) * $fault_ask(P) -o ().
-  %% The fault with {P} is back.
-  fault_return [dyn] : fault_back(P) * fault_wait(P,W,first_warning) -o fault_wait(P,W,back_again).
-  %% You have heard that {P} comes and goes.
-  fault_again [dyn] : $fault_flaps(P,D) * fault_wait(P,W,back_again) -o fault_told(P,D).
-  %% I have a warning for you about {P}.
-  fault_pending [dyn] : fault_review(P,D) * $fault_wait(P,W,K) -o fault_offer(P,K,D,W).
-  %% The advice for {P} has changed for the worse.
-  fault_upgrade [dyn] : fault_review(P,D) * $fault_told(P,E) * fault_higher(D,E) -o fault_offer(P,worse,D,now).
-  %% These reports together call for your attention now.
-  fault_urgent [dyn] : $fault_member(G,P) * fault_offer(P,K,D,W) * fault_defer(W) -o fault_offer(P,K,D,now).
-  %% The car is reporting a more serious fault now.
-  fault_new_risk [dyn] : $fault_changed(P) * fault_offer(P,K,E,W) * fault_defer(W) -o fault_offer(P,K,E,now).
+  fault_reconsider [dyn] : fault_later(P) * $concern_asked(P,here) -o ().
   %% This note has waited for the start of our next drive.
-  fault_note_due [dyn] : $fault_start * fault_wait(P,note,K) -o fault_wait(P,parked,K).
-  %% I must tell you about {P} straight away.
-  fault_pressing [dyn] : fault_offer(P,K,D,now) -o fault_ready(P,K,D,grave).
-  %% You have heard what the car says about {P}.
-  fault_remember [dyn] : fault_ready(P,K,D,W) -o fault_spoken(P,K,D) * fault_issue(P,W) * fault_record(P,D).
-  %% That is the warning I was waiting to give you.
-  fault_finish [dyn] : $fault_record(P,D) * fault_wait(P,W,J) -o ().
-  %% The new advice replaces the earlier warning.
-  fault_replace [dyn] : $fault_record(P,D) * fault_told(P,E) -o ().
-  %% I have a more serious warning about the fault that comes and goes.
-  fault_raise_limit [dyn] : $fault_record(P,D) * fault_flaps(P,E) * fault_higher(D,E) -o fault_flaps(P,D).
-  %% I will remember that this fault comes and goes.
-  fault_intermit [dyn] : fault_spoken(P,back_again,D) -o fault_flaps(P,D) * fault_single(P,back_again,D).
-  %% These reports call for a single warning.
-  fault_unite [dyn] : fault_issue(P,W) * $fault_member(G,P) -o fault_chorus(G,W).
-  %% The same warning goes once.
-  fault_unite_once [dyn] : fault_chorus(G,W) * fault_chorus(G,W) -o fault_chorus(G,W).
-  %% The urgent warning includes the reminder.
-  fault_priority [dyn] : fault_chorus(G,talk) * $fault_chorus(G,grave) -o ().
+  fault_note_due [dyn] : $fault_start * fault_when(P,note) -o fault_when(P,parked).
+  %% The warning about {P} is still open as we set off.
+  fault_begin [dyn] : $fault_start * fault_review(P,D) * $fault_when(P,W) * fault_serious(D) -o fault_offer(P,D,W) * concern_recall(P,here).
+  %% These reports together call for your attention now.
+  fault_urgent [dyn] : $fault_member(G,P) * fault_offer(P,D,W) * fault_defer(W) -o fault_offer(P,D,now).
+  %% The car is reporting a more serious fault now.
+  fault_new_risk [dyn] : $fault_changed(P) * fault_offer(P,D,W) * fault_defer(W) -o fault_offer(P,D,now).
   %% These warnings belong together.
-  fault_collect [dyn] : fault_single(P,K,D) * $fault_member(G,P) -o fault_bundle(G,D).
+  fault_collect [dyn] : concern_says(P,here,N,D) * $fault_member(G,P) -o fault_bundle(G,D).
   %% I will tell you about these together.
   fault_group_once [dyn] : fault_bundle(G,D) * fault_bundle(G,D) -o fault_bundle(G,D).
-  %% You have heard about that already.
-  fault_prompt_done [dyn] : fault_prompt(P) * $fault_record(P,D) -o ().
-  %% The reminder is no longer needed.
-  fault_prompt_over [dyn] : fault_prompt(P) * $fault_closed(P) -o ().
-  %% Your question takes the place of that reminder.
-  fault_prompt_asked [dyn] : fault_prompt(P) * $fault_ask(P) -o ().
-  %% One reminder is enough.
-  fault_prompt_once [dyn] : fault_prompt(P) * fault_prompt(P) -o fault_prompt(P).
 }
 % The edges have settled. Each open member of a set gets the same advice.
 %% Taken together the reports about {P} and {Q} mean we need to stop safely.
@@ -144,33 +112,15 @@ qui fault_joint [dyn] : act * fault_check(P) * $fault_open(P,A) * $fault_open(Q,
     -o act * fault_member(G,P) * fault_advice(P,D) * fault_review(P,D) @first.
 %% I go by what the car reports about {P}.
 qui fault_apart [dyn] : act * fault_check(P) * $fault_open(P,D) -o act * fault_advice(P,D) * fault_review(P,D).
+%% The report about {P} is still open.
+qui fault_pending [dyn] : act * fault_review(P,D) * $fault_when(P,W) -o act * fault_offer(P,D,W).
 %% You know about {P} and asked me to leave it.
-qui fault_respect [dyn] : act * $fault_later(P) * fault_offer(P,K,D,W) * fault_defer(W) -o act @first.
-%% You asked about {P}.
-qui fault_reply [dyn] : act * $fault_ask(P) * fault_offer(P,K,D,W) * fault_defer(W) * $road(S) * gentle(S)
-    -o act * fault_ready(P,K,D,talk) @first.
-%% The car stands now. I can tell you about {P}.
-qui fault_stands [dyn] : act * fault_offer(P,K,D,parked) * $car(C) * hands_free(C) * $road(S) * gentle(S)
-    -o act * fault_ready(P,K,D,talk).
-%% This warning about {P} is still open on our next drive.
-qui fault_remind [dyn] : act * fault_review(P,D) * $fault_start * fault_serious(D) * $road(S) * taxing(S) -o act * fault_prompt(P) @first.
-%% The warning about {P} is still open as we set off.
-qui fault_begin [dyn] : act * fault_review(P,D) * $fault_start * fault_serious(D) * $road(S) * gentle(S)
-    -o act * fault_ready(P,reminder,D,talk) @first.
-%% You asked about the warning with {P}.
-qui fault_asked [dyn] : act * fault_review(P,D) * $fault_ask(P) * $road(S) * gentle(S) -o act * fault_ready(P,answer,D,talk) @first.
-%% The warning about {P} still stands.
-qui fault_reminder [dyn] : act * fault_prompt(P) * fault_review(P,D) * fault_serious(D) * $road(S) * gentle(S)
-    -o act * fault_ready(P,reminder,D,talk) @first.
-%% The time has come to tell you about {P}.
-qui fault_time [dyn] : act * fault_issue(P,W) -o act * word_due(W).
-%% I can tell you about these together.
-qui fault_joint_time [dyn] : act * fault_chorus(G,W) -o act * word_due(W).
-%% I will remember what I told you about {P}.
-qui fault_recorded [dyn] : act * fault_record(P,D) -o act * fault_told(P,D).
-%% I have a warning for you about {P}.
-qui fault_other [dyn] : act * fault_spoken(P,K,D) -o act * fault_single(P,K,D).
+qui fault_respect [dyn] : act * $fault_later(P) * fault_offer(P,D,W) * fault_defer(W) -o act @first.
+%% It is for me to weigh whether you hear about {P} now.
+qui fault_weighed [dyn] : act * fault_offer(P,D,W) * fault_first(W,T) -o act * concern(P,here,D) * concern_at(P,here,T).
 %% Here is what the car says about {P}.
-qui fault_voice [dyn] : act * fault_single(P,K,D) -o act * fault_says(P,K,D).
+qui fault_voice [dyn] : act * concern_says(P,here,N,D) * fault_level(D) -o act * fault_says(P,N,D).
+%% You heard about {P}, so I will let you know the report has gone.
+qui fault_away [dyn] : act * concern_passed(P,here) -o act * fault_goodbye(P).
 %% The car no longer reports the fault with {P}.
 qui fault_left [dyn] : act * fault_goodbye(P) * $road(S) * gentle(S) -o act * fault_gone(P) * word_due(talk).

@@ -1,0 +1,8 @@
+% it comes and goes, and they know: nothing
+assert road(calm)
+assert concern(lamps,outside,dim)
+assert concern_at(lamps,outside,at_once)
+assert concern_gone(lamps,outside)
+assert concern_flickers(lamps,outside,dim)
+run 60
+state

@@ -1,0 +1,6 @@
+% a first word that is right now: on a busy road too
+assert road(busy)
+assert concern(lamps,outside,dim)
+assert concern_at(lamps,outside,at_once)
+run 60
+state

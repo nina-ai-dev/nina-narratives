@@ -1,0 +1,5 @@
+car(driving) 1
+concern_told(door,beside,unsafe) 1
+road(calm) 1
+stands_at(door,beside,stands_unknown) 1
+stands_check(door,beside) 1

@@ -11,7 +11,7 @@ include "../director_domain.llp".
 include "../capacity.llp".
 % level 1 of her ontology (ontology/): what there is, what does what to what, who may do what. Its rules run in the
 % director's act stage; its questions and readings come from the semantic world.
-include "ontology/ontology.llp" hiding (by_request answered answered_rules answered_always answered_rules_always).
+include "ontology/ontology.llp" hiding (by_request answered answered_rules answered_always answered_rules_always tell_harm tell_warned alert_again alert_over).
 % who asks and who answers decides: the rules left out above, stated again with the role's check
 include "ontology/policy/authority/authority.llp".
 include "ontology/policy/authority/facts.llp".
@@ -29,6 +29,9 @@ include "ontology/behavior/cabin/facts.llp".
 include "ontology/behavior/courtesy/courtesy.llp".
 include "ontology/policy/moment/moment.llp".
 include "ontology/policy/moment/facts.llp".
+% her one warning gate: in its place the four rules of agency and again left out above, by which a warning is said at home
+include "ontology/policy/concern/concern.llp".
+include "ontology/policy/concern/facts.llp".
 % the driver: how awake they are, and what they wish of a car that helps with the driving; and a question that is over
 include "ontology/policy/wakefulness/wakefulness.llp".
 include "ontology/policy/wakefulness/facts.llp".
@@ -41,6 +44,8 @@ include "ontology/policy/latch/facts.llp".
 include "ontology/policy/latch/conditions.llp".
 include "ontology/policy/accounts/accounts.llp".
 include "ontology/policy/accounts/facts.llp".
+include "ontology/policy/amiss/amiss.llp".
+include "ontology/policy/amiss/rows.llp".
 include "ontology/policy/listener/listener.llp".
 include "ontology/policy/listener/facts.llp".
 include "ontology/policy/sharing/sharing.llp".

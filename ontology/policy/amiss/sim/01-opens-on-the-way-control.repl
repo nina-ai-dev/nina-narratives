@@ -1,0 +1,7 @@
+% CONTROL: the car is parked
+assert road(calm)
+assert car(parked)
+assert stands_at(door,here,ajar)
+assert stands_anew(door,here)
+run 60
+state

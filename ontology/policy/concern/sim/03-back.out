@@ -1,0 +1,5 @@
+concern_flickers(lamps,outside,dim) 1
+concern_says(lamps,outside,back_again,dim) 1
+concern_told(lamps,outside,dim) 1
+road(calm) 1
+word_goes(grave) 1
