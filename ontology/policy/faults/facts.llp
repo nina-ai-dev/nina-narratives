@@ -4,9 +4,11 @@ catalog onto_faults_facts 1.
 % port says which of its own parts is which (`is_a(its_part, braking)`), so a maker's pack brings new parts and no new
 % rule; a part its port has no class for is a vehicle_system. Two groups: what steers and stops the car, and the
 % engine with what cools and oils it.
-type car_system < class {vehicle_system vehicle_control power_unit braking steering wheels restraint traction_battery
+type car_system < class {vehicle_system braking steering wheels restraint traction_battery
   engine engine_cooling lubrication transmission fuel_supply exhaust charging lamps driver_assistance comfort_function
   vehicle_network}.
+% the groups are systems too, and a type of their own: what is said of a group is ground for the two and not for all
+type car_group < car_system {vehicle_control power_unit}.
 sub_class(vehicle_system, function).
 sub_class(vehicle_control, vehicle_system). sub_class(power_unit, vehicle_system).
 sub_class(braking, vehicle_control). sub_class(steering, vehicle_control).

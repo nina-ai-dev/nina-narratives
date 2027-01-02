@@ -3,10 +3,10 @@
 % edges. A new drive is a separate beat from a person's words.
 % needs: driving moment authority
 catalog onto_faults 1.
-types (class car_system fault_weight fault_drive fault_kind).
-bwd compounds(car_system, fault_drive).      % faults in two systems under this one add up to this advice
-bwd grouped(car_system, car_system).         % the system stands under the group, and the group compounds
-bwd together(car_system, car_system, car_system, fault_drive).
+types (class car_system car_group fault_weight fault_drive fault_kind).
+bwd compounds(car_group, fault_drive).      % faults in two systems under this one add up to this advice
+bwd grouped(car_system, car_group).         % the system stands under the group, and the group compounds
+bwd together(car_system, car_system, car_group, fault_drive).
 bwd fault_above(fault_drive, fault_drive).
 bwd fault_higher(fault_drive, fault_drive).
 bwd fault_serious(fault_drive).
@@ -44,10 +44,10 @@ pred fault_prompt(car_system) : faults.
 pred fault_goodbye(car_system) : faults.
 
 pred fault_last(car_system) : faults.
-pred fault_member(car_system, car_system) : faults.
+pred fault_member(car_group, car_system) : faults.
 pred fault_advice(car_system, fault_drive) : faults.
 pred fault_says(car_system, fault_kind, fault_drive) : faults.
-pred fault_bundle(car_system, fault_drive) : faults.
+pred fault_bundle(car_group, fault_drive) : faults.
 pred fault_gone(car_system) : faults.
 
 pred fault_changed(car_system) : faults.
@@ -57,7 +57,7 @@ pred fault_ready(car_system, fault_kind, fault_drive, weight) : faults.
 pred fault_closed(car_system) : faults.
 pred fault_new(car_system) : faults.
 pred fault_issue(car_system, weight) : faults.
-pred fault_chorus(car_system, weight) : faults.
+pred fault_chorus(car_group, weight) : faults.
 pred fault_record(car_system, fault_drive) : faults.
 pred fault_single(car_system, fault_kind, fault_drive) : faults.
 pred fault_spoken(car_system, fault_kind, fault_drive) : faults.

@@ -280,7 +280,7 @@ def test_fault_groups_have_one_advice_and_every_two_members_differ():
     from itertools import combinations
     facts = (HERE / 'policy/faults/facts.llp').read_text()
     facts = re.sub(r'%.*', '', facts)
-    systems = set(re.search(r'type car_system < class \{([\w\s]+)\}', facts).group(1).split())
+    systems = {w for t in re.findall(r'type car_(?:system < class|group < car_system) \{([\w\s]+)\}', facts) for w in t.split()}
     floors = re.findall(r'compounds\((\w+),\s*(\w+)\)', facts)
     assert floors and all(d == 'stop' for _, d in floors) and len({g for g, _ in floors}) == len(floors)
     under = {}
@@ -302,7 +302,7 @@ def test_fault_groups_have_one_advice_and_every_two_members_differ():
 def test_no_fault_rule_names_a_system():
     """The rules speak of a system P and its group G; a class's name is in the tables only."""
     facts = re.sub(r'%.*', '', (HERE / 'policy/faults/facts.llp').read_text())
-    systems = set(re.search(r'type car_system < class \{([\w\s]+)\}', facts).group(1).split())
+    systems = {w for t in re.findall(r'type car_(?:system < class|group < car_system) \{([\w\s]+)\}', facts) for w in t.split()}
     rules = re.sub(r'%.*', '', (HERE / 'policy/faults/faults.llp').read_text())
     named = sorted(w for w in set(re.findall(r'\b[a-z_]+\b', rules)) if w in systems)
     assert not named, named

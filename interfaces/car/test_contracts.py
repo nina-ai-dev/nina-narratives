@@ -103,7 +103,8 @@ def test_the_fault_units_systems_and_words_are_the_contracts():
     facts = re.sub(r"%.*", "", (ROOT / "ontology/policy/faults/facts.llp").read_text())
     unit = re.sub(r"%.*", "", (ROOT / "ontology/policy/faults/faults.llp").read_text())
     t = types("car_faults")
-    assert re.search(r"type car_system < class \{([\w\s]+)\}", facts).group(1).split() == t["car_system"]
+    systems, groups = (re.search(rf"type {x} \{{([\w\s]+)\}}", facts).group(1).split() for x in ("car_system < class", "car_group < car_system"))
+    assert sorted(systems + groups) == sorted(t["car_system"]) and not set(systems) & set(groups)
     for own in ("fault_weight", "fault_drive"):
         assert re.search(rf"^type {own} \{{([^}}]*)\}}", facts, re.M).group(1).split() == t[own], own
     port = CONTRACTS["car_faults"]["ports"]["fault_report"]
