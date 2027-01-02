@@ -1,0 +1,5 @@
+% a deed over two kinds, and one of them is none for it: her host hears of each
+assert step_of(carried_out,climate)
+assert step_of(carried_out,adjusting)
+run 20
+state

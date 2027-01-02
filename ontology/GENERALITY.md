@@ -128,6 +128,9 @@ owe is feeding.
   now becomes a driving wish, and helm answers it).
 - **`policy/latch` from the one table.** Its facts are made from `fields/car-conditions.yaml`, and a test asks the
   director every cell of that table (`test_car_conditions.py`).
+- **`policy/unwatched`**: which classes of deeds a routine may do by itself, and what it may have read out, was a list of
+  the host's (nina-car `carcore/routines.go`). It is rows over her classes now, and the host asks: `step_of(carried_out |
+  read_out, K)`.
 - **`policy/standing`**: how a thing that opens, shuts or locks stands, one family of words for the units that read it.
 - **The faults' contract** `interfaces/car/car_faults`, beside the car's state and its things: one vocabulary of
   systems for every source of reports, what her world tells and when, and the two spans.
@@ -155,7 +158,7 @@ owe is feeding.
    seat is apart from a mirror: what only a hand moves (`hand_only`: a seat's place, and every system of the car) is never
    carried out on any way to it. `manoeuvre` is still helm's own.
 5. **`later` without code of its own; `credit`, `sharing`, `location`, `listener`, `helm`, `wakefulness` fed.**
-6. **The size.** This director has 249,950 ground rules. metisc writes two million on the usual stack since metis-lang
+6. **The size.** This director has 250,210 ground rules. metisc writes two million on the usual stack since metis-lang
    42865af, which the car's package is built with (before: about 270,000; this repository is certified with the one of Nina's
    release, so until that moves the car's director has room for twenty thousand more here), but a rule after `qui` over (D, K) with no fact to bound it still costs ten thousand
    at once, and her first start grounds them all.

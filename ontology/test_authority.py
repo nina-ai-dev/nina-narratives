@@ -183,7 +183,7 @@ CABIN = ['classes/car', 'behavior/outcome/outcome', 'behavior/credit/credit', 'b
          'behavior/courtesy/courtesy', 'policy/moment/moment', 'policy/moment/facts', 'policy/concern/concern', 'policy/concern/facts',
          'policy/wakefulness/wakefulness', 'policy/wakefulness/facts', 'policy/helm/helm', 'policy/helm/facts', 'behavior/moot/moot',
          'policy/standing/standing',
-         'policy/latch/latch', 'policy/latch/facts', 'policy/latch/conditions',
+         'policy/latch/latch', 'policy/latch/facts', 'policy/latch/conditions', 'policy/unwatched/unwatched', 'policy/unwatched/facts',
          'policy/accounts/accounts', 'policy/accounts/facts', 'policy/amiss/amiss', 'policy/amiss/rows',
          'policy/listener/listener', 'policy/listener/facts',
          'policy/sharing/sharing', 'policy/sharing/facts',

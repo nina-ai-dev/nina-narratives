@@ -1,0 +1,4 @@
+% CONTROL: what stands under a class of a row is not the class
+assert step_of(read_out,rain)
+run 20
+state

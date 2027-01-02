@@ -1,0 +1,11 @@
+% ontology/policy/unwatched, the rows. Left out on purpose: what opens or shuts (door, window, opening, closure), a lock,
+% a seat's place and heating, a call or a message (person), the way (journey), what is bought.
+catalog onto_unwatched_facts 1.
+type step_way {carried_out read_out}.
+step_is(carried_out). step_is(read_out).
+% what does no harm with nobody there: the air of the cabin, and what plays. (A class that no port reaches is dropped from
+% an image, and its row with it: recirculating today.)
+unwatched(carried_out, climate). unwatched(carried_out, heating). unwatched(carried_out, cooling).
+unwatched(carried_out, demisting). unwatched(carried_out, recirculating). unwatched(carried_out, music).
+% read to whoever is in the car: what is anybody's. Her messages and contacts are none of these.
+unwatched(read_out, feed). unwatched(read_out, weather).

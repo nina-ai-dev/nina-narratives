@@ -1,0 +1,4 @@
+% CONTROL: a door
+assert step_of(carried_out,door)
+run 20
+state

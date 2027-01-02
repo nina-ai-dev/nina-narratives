@@ -1,0 +1,4 @@
+% the news is read
+assert step_of(read_out,feed)
+run 20
+state

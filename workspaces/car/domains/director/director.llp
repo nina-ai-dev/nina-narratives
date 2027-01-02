@@ -42,6 +42,8 @@ include "ontology/policy/standing/standing.llp".
 include "ontology/policy/latch/latch.llp".
 include "ontology/policy/latch/facts.llp".
 include "ontology/policy/latch/conditions.llp".
+include "ontology/policy/unwatched/unwatched.llp".
+include "ontology/policy/unwatched/facts.llp".
 include "ontology/policy/accounts/accounts.llp".
 include "ontology/policy/accounts/facts.llp".
 include "ontology/policy/amiss/amiss.llp".

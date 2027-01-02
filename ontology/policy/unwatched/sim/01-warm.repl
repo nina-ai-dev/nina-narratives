@@ -1,0 +1,4 @@
+% the cabin is heated before anybody is in it
+assert step_of(carried_out,heating)
+run 20
+state

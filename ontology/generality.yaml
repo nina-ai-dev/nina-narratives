@@ -34,6 +34,7 @@ feeders:
   stands_check: {by: world, where: 'interfaces/car/car_standing.yaml standing_check, read by nina-car carcore/cabinworld: when the state
       of the car has become another'}
   condition_of: {by: world, where: 'interfaces/car/car_standing.yaml condition_of, read by nina-car carcore/cabinworld: the lamps outside; of effect once a plugin reaches their class'}
+  step_of: {by: link, where: 'nina-car carcore/routines.go: a step of a routine, when it is made and at its moment'}
   company: {by: link, where: 'interfaces/car/car_company.yaml, read by nina-car carcore/whoisthere.go: the seats, in no log'}
   asker_seat: {by: link, where: 'interfaces/car/car_cabin.yaml turn_seat, read by nina-car carcore/whoisthere.go: the turn, in no log'}
   went_busy: {by: world, where: 'interfaces/car/car_moment.yaml road_busy, read by nina-car carcore/cabinworld'}
@@ -103,6 +104,7 @@ words:
   policy/wakefulness: [call_state, driver_state, heading]
   policy/helm: [helm_state, road_word, tell, word_state]
   policy/latch: [latch_word, latch_yes]
+  policy/unwatched: [step_way]
   policy/sharing: [share_choice, share_word]
   policy/later: [later_word, occasion]
   policy/location: [place_word, placement]

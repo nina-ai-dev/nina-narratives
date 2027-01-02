@@ -1,0 +1,4 @@
+% CONTROL: to have the news read is one thing, to do something to it another
+assert step_of(carried_out,feed)
+run 20
+state

@@ -1,0 +1,19 @@
+% ontology/policy/unwatched: what may be done, or read out, at a moment somebody set beforehand: nobody asks for it then,
+% and perhaps nobody watches. By what it is done to, and not by what is done: for her a door that opens is no lasting
+% deed. Her host asks it for a step of a routine, when the routine is made and again at its moment. What no row names is
+% not done: a class that a plugin of tomorrow brings, and one that stands under a class of a row, too.
+% needs: classes
+catalog onto_unwatched 1.
+types (class step_way).
+bwd unwatched(step_way, class).    % the rows (facts.llp)
+bwd step_is(step_way).
+
+namespace unwatched produce (dyn).
+pred step_of(step_way, class) : unwatched.       % asked by her host, of one class: may a step be that?
+pred step_fits(step_way, class) : unwatched.     % out, one of the two
+pred step_barred(step_way, class) : unwatched.
+
+%% The {K} is {W} without anybody there to ask for it.
+qui step_fitting [dyn] : act * step_of(W, K) * unwatched(W, K) -o act * step_fits(W, K) @first.
+%% The {K} is {W} only when somebody asks for it at that moment.
+qui step_barring [dyn] : act * step_of(W, K) * step_is(W) -o act * step_barred(W, K).
