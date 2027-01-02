@@ -1,5 +1,7 @@
-% ask
-assert show_for(wider_company)
-assert audience_now(wider_company)
-run 50
+% somebody else is there: the maker is asked
+assert asker(member)
+assert asked(begin,viewing)
+assert has_maker(viewing)
+assert company(viewing,with_others)
+run 60
 state

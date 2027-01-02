@@ -1,0 +1,5 @@
+% an appointment is private with no word of anybody
+assert asks_after(appointment)
+assert company(appointment,with_others)
+run 60
+state

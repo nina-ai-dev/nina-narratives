@@ -1,1 +1,8 @@
-maker_allows(wider_company) 1
+ask_due(music) 1
+asker(member) 1
+company(music,alone) 1
+kept_back(music) 1
+leave_look(music) 1
+leave_short(begin,music) 1
+leave_word(music,agree) 1
+turned_away(begin,music) 1

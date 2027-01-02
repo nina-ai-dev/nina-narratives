@@ -1,0 +1,41 @@
+# car_company: who is within hearing or sight of a matter that is somebody's: what was told to her in private
+# (ontology/policy/confidence), and what somebody made and gave leave to show (ontology/policy/audience_leave).
+# One reading for both, because both ask the same thing: is anybody there whom it is not for? Who they are is her
+# world's, here and at the far end of a call; her rules see the matter's class and one of three states.
+# car_cabin's `affected` is another question: whether the people a deed reaches object to it.
+family: car_company
+version: 1
+owner: world
+ports:
+  company:
+    world_port: company
+    keys: [matter]
+    gives: "company(class, company_state)"
+    family: [alone, with_others, company_unknown]
+    unknown: company_unknown         # never alone
+    from: car_cabin.occupancy        # and, for a call, what each end says of who is there
+  makers:
+    world_port: makers
+    keys: [matter]
+    gives: "has_maker(class)"
+    unknown: withdrawn
+  turn_maker:
+    world_port: turn_maker
+    keys: [matter]
+    gives: "maker_asks(class)"
+    unknown: withdrawn               # a voice not placed is nobody's leave
+edges: []
+commands: {}                     # read-only: nothing here shows, plays, ends or copies anything
+receipts: {via: none}
+freshness: {feed_down: company_unknown, session_change: company_unknown}
+consumers: [director]            # her director's confidence and audience_leave units
+contract:
+  - "Those a matter is for: of a thing told in private, whoever told it, and nobody else; of a thing somebody made, its maker and those the maker named, and for a copy or a passing on, whoever would have it. Her world keeps who they are, with the matter, and never in an atom."
+  - "alone: at least one of those it is for is within hearing or sight, and everybody who is there is one of them. It is told only on a positive account of every place it reaches, the far end of a call included."
+  - "with_others: somebody is there whom it is not for. One is enough, and it is told although the rest is not known."
+  - "company_unknown in every other case: a place that cannot be accounted for, a reading that is stale, nobody there whom it is for. It is never told as alone."
+  - "company with every settlement in which its matter is asked for, asked after, promised for now or going on here, read at that moment, before the deed goes out and again on every beat while it goes on."
+  - "A change of who is there is a change of this reading at once; a leave for more people changes whom the matter is for, and is told by the reading too. No leave for a wider company is taken as one for anybody who comes later."
+  - "has_maker(K), once with a beat, when the K asked for, or going on here, was made by somebody of hers; also when that is not known of a picture, a recording or a record somebody gave her. Not told for what is published or the car's own."
+  - "maker_asks(K) only where the one who speaks is known to be the maker, or to bring the maker's own word. A listener's yes is told without it."
+  - "One matter of a class at a time. When two of a class are before her the stricter company is told."

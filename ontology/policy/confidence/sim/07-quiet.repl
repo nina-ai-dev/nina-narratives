@@ -1,9 +1,9 @@
-% quiet
-assert word_promised(alone_only)
-assert listener_here
-assert nobody_else
-assert word_time(alone_only)
+% quiet was asked for: the word waits
+assert word_promised(statement,alone_only)
+run 60
 assert quiet_for(question)
+assert later_met(tell,statement,at_state)
+assert company(statement,alone)
 assert road(calm)
-run 50
+run 60
 state

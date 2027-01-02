@@ -1,0 +1,6 @@
+% the no was for the journey that is over
+assert declined(begin,journey)
+run 60
+assert trip_ended
+run 60
+state

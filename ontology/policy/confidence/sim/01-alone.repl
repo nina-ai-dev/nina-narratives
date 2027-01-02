@@ -1,9 +1,8 @@
-% alone
-assert word_promised(alone_only)
-run 50
-assert listener_here
-assert nobody_else
+% a word for when they are alone: they are alone, and the road is calm
+assert word_promised(statement,alone_only)
+run 60
+assert later_met(tell,statement,at_state)
+assert company(statement,alone)
 assert road(calm)
-assert word_time(alone_only)
-run 50
+run 60
 state

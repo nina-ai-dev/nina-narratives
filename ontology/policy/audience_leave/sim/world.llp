@@ -1,5 +1,44 @@
 catalog onto_audience_leave_sim 1.
 layers (dyn).
-stages (act).
+stages (act remedies price_remedies).
+include "../../../classes/classes.llp".
+include "../../../classes/facts.llp".
+include "../../../behavior/qualities/qualities.llp".
+include "../../../behavior/qualities/facts.llp".
+include "../../../behavior/activity/activity.llp".
+include "../../../behavior/activity/facts.llp".
+include "../../../behavior/influence/influence.llp".
+include "../../../behavior/influence/facts.llp".
+include "../../../behavior/remedy/remedy.llp".
+include "../../../behavior/remedy/facts.llp".
+include "../../../behavior/remedy/offer.llp".
+include "../../../behavior/dialogue/dialogue.llp".
+include "../../../behavior/dialogue/facts.llp".
+include "../../../behavior/agency/agency.llp".
+include "../../../behavior/agency/facts.llp".
+include "../../../behavior/pursuit/pursuit.llp".
+include "../../../behavior/pursuit/facts.llp".
+include "../../../behavior/pursuit/answer.llp".
+% the remedy unit's weight ports, bound (ontology/weights.py)
+#plugin ../../../weights.py:make
+include "../../security/security.llp" hiding (by_request answered answered_rules answered_always answered_rules_always).
+include "../../security/facts.llp".
+include "../../authority/authority.llp".
+include "../../authority/facts.llp".
+include "../../driving/driving.llp".
+include "../../driving/facts.llp".
+include "../../moment/moment.llp".
+include "../../moment/facts.llp".
+include "../../wakefulness/wakefulness.llp".
+include "../../wakefulness/facts.llp".
+include "../../../behavior/courtesy/courtesy.llp".
+include "../../sharing/sharing.llp".
+include "../../sharing/facts.llp".
+include "../../listener/listener.llp".
+include "../../listener/facts.llp".
+include "../../later/later.llp".
+include "../../later/facts.llp".
+include "../../confidence/confidence.llp".
+include "../../confidence/facts.llp".
 include "../audience_leave.llp".
 include "../facts.llp".

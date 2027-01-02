@@ -1,0 +1,16 @@
+% those they named still hear it
+assert maker_asks(music)
+assert leave_word(music,agree)
+run 60
+retract maker_asks(music)
+retract leave_heard(music)
+assert maker_asks(music)
+assert leave_word(music,decline)
+run 60
+retract maker_asks(music)
+assert asker(member)
+assert company(music,alone)
+assert asked(begin,music)
+assert has_maker(music)
+run 60
+state

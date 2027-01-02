@@ -1,0 +1,6 @@
+% a way for them alone is no leave
+assert go_alone(resume,play)
+assert has_maker(play)
+assert company(play,with_others)
+run 60
+state

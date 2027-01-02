@@ -1,10 +1,11 @@
-% withdraw
-assert word_promised(alone_only)
-run 50
-assert word_cancelled(alone_only)
-assert word_time(alone_only)
-assert listener_here
-assert nobody_else
+% the word is taken back before its time: nothing is said, and the confidence stands
+assert word_promised(statement,alone_only)
+run 60
+assert later_withdrawn(tell,statement)
+run 60
+retract later_withdrawn(tell,statement)
+assert later_met(tell,statement,at_state)
+assert company(statement,alone)
 assert road(calm)
-run 50
+run 60
 state

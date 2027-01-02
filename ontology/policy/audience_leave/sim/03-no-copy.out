@@ -1,1 +1,7 @@
-viewing_says(no_copy) 1
+ask_due(record) 1
+asker(member) 1
+kept_back(record) 1
+leave_look(record) 1
+leave_short(add,record) 1
+leave_stands(viewing) 1
+turned_away(add,record) 1

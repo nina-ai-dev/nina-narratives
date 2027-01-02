@@ -1,8 +1,8 @@
-One item in a context. The host binds each circle to one exact set of people
-at all endpoints. Never rebind a circle while the item stands. Present only
-one audience, none if uncertain. No permission follows from a subset.
-Tell maker_speaks only for the item's owner or verified leave from them.
-A new leave adds an audience. Take down ends every leave, even mid-play.
-The host checks show_for before dispatch and showing_for throughout use.
-Stop immediately on loss of the audience. No viewing leave gives a copy.
-Forget the item and its question history together at item_end.
+K is the class of what is shown or played (viewing, music) or of what a copy would be (record), made by somebody.
+Her world tells `has_maker(K)` and `company(K, C)` with the request and on every beat it goes on (`interfaces/car/car_company`).
+Whom the maker named is kept there: alone means only those. An answer for one more person changes the reading, not a rule.
+The turn tells `leave_word(K, agree | decline)`, with `maker_asks(K)` only for the maker's own word. Nothing tells these yet.
+Decline: nobody more. A leave taken back is agency's `revoked(D, K)`, one that ran out `lapsed(D, K)`; no host tells them in a car.
+The deeds are her own: what was let go without leave becomes `turned_away` with `leave_short`, what goes on ends by `go(end, K)`.
+`ask_maker(K)` once, and only when somebody else is there; unknown company asks nobody.
+Which deeds take leave is a row (`needs_leave`); leave to show is none to copy, for the class differs.

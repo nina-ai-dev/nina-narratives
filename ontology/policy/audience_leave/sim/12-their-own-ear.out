@@ -1,0 +1,7 @@
+ask_maker(play) 1
+company(play,with_others) 1
+kept_back(play) 1
+leave_asked(play) 1
+leave_look(play) 1
+leave_short(resume,play) 1
+turned_away(resume,play) 1

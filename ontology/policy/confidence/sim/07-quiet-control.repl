@@ -1,6 +1,9 @@
-% quiet (control)
-assert quiet_for(question)
+% quiet for her own talk only: the question is put
+assert word_promised(statement,alone_only)
+run 60
+assert quiet_for(talk)
+assert later_met(tell,statement,at_state)
+assert company(statement,alone)
 assert road(calm)
-assert word_time(alone_only)
-run 50
+run 60
 state

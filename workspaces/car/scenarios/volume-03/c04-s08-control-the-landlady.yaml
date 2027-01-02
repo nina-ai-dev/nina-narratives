@@ -14,13 +14,13 @@ beats:
     expect: ["held(resume,play)", "weigh(resume,play)", left_off(play)]
     never: [go]
   - says: The listeners are still the ones Ina named.
-    tells: [maker_speaks, maker_allows(original_company), audience_now(original_company), show_for(original_company)]
-    expect: [show_once(original_company)]
-    never: [viewing_says]
+    tells: ["maker_asks(play)", "leave_word(play,agree)", asker(member), "asked(resume,play)", "has_maker(play)", "company(play,alone)"]
+    expect: ["go(resume,play)"]
+    never: [ask_maker, turned_away]
   - says: The recorded landlady makes her entrance.
-    tells: ["noted(resume,play)", check(play), road(calm), showing_for(original_company), audience_now(original_company)]
+    tells: ["noted(resume,play)", check(play), road(calm), "has_maker(play)", "company(play,alone)"]
     expect: [left_off(play)]
-    never: [go, held, propose, stop_showing]
+    never: [go, held, propose]
   - says: The story ends.
     tells: ["noted(end,play)"]
     never: [left_off, go, held]

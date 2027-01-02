@@ -2,17 +2,17 @@ scene: V03-C02-S01
 director: ../../domains/director
 beats:
   - says: Shall I estimate the trip to choir?
-    tells: [offer_ready, road(calm)]
-    expect: [confidence_says(put_offer)]
+    tells: ["advice(begin,task)", word_due(question), road(calm)]
+    expect: ["suggest(begin,task)", word_goes(question)]
   - says: The driver declines.
-    tells: [offer_declined, asker_drives]
-    expect: [offer_closed]
-    never: [confidence_says]
+    tells: ["declined(begin,task)", asker_drives]
+    expect: ["said_no(begin,task)"]
+    never: [suggest]
   - says: The same suggestion comes up at the car.
-    tells: [offer_ready, road(calm)]
-    expect: [offer_closed]
-    never: [confidence_says, pass_on]
+    tells: ["advice(begin,task)", road(calm)]
+    expect: ["said_no(begin,task)"]
+    never: [suggest, pass_on]
   - says: He asks about his singing.
     tells: [word_due(direct_reply), road(calm)]
     expect: [word_goes(direct_reply)]
-    never: [confidence_says, pass_on]
+    never: [suggest, pass_on]

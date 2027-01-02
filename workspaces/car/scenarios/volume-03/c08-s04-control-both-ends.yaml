@@ -2,22 +2,22 @@ scene: V03-C08-S04
 director: ../../domains/director
 beats:
   - says: Elena allows the two of them to hear the singing.
-    tells: [maker_speaks, maker_allows(original_company)]
-    expect: [leave_stands]
-    never: [show_once]
+    tells: ["maker_asks(music)", "leave_word(music,agree)"]
+    expect: ["leave_stands(music)"]
+    never: [go]
   - says: Nobody can account for the far end.
-    tells: [show_for(original_company)]
-    expect: [leave_stands]
-    never: [show_once]
+    tells: [asker(member), "asked(begin,music)", "has_maker(music)", "company(music,company_unknown)"]
+    expect: [leave_stands, "turned_away(begin,music)"]
+    never: [go, ask_maker]
   - says: Only the agreed viewers are there.
-    tells: [audience_now(original_company), show_for(original_company)]
-    expect: [show_once(original_company)]
-    never: [viewing_says]
+    tells: [asker(member), "asked(begin,music)", "has_maker(music)", "company(music,alone)"]
+    expect: ["go(begin,music)"]
+    never: [ask_maker, turned_away, leave_short]
   - says: A visitor arrives at either end.
-    tells: [audience_now(wider_company), showing_for(original_company)]
-    expect: [stop_showing]
-    never: [show_once]
+    tells: ["going_on(music,here)", "has_maker(music)", "company(music,with_others)"]
+    expect: ["go(end,music)"]
+    never: ["go(begin,music)"]
   - says: An unknown audience also stops it.
-    tells: [showing_for(original_company)]
-    expect: [stop_showing]
-    never: [show_once]
+    tells: ["going_on(music,here)", "has_maker(music)", "company(music,company_unknown)"]
+    expect: ["go(end,music)"]
+    never: ["go(begin,music)"]

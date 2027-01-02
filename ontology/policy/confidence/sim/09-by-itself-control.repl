@@ -1,0 +1,5 @@
+% a recipe is not
+assert asks_after(recipe)
+assert company(recipe,with_others)
+run 60
+state

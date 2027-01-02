@@ -2,14 +2,18 @@ scene: V03-C05-S04
 director: ../../domains/director
 beats:
   - says: Elena allows the two of them to hear the singing.
-    tells: [maker_speaks, maker_allows(original_company)]
-    expect: [leave_stands]
-    never: [show_once]
+    tells: ["maker_asks(music)", "leave_word(music,agree)"]
+    expect: ["leave_stands(music)"]
+    never: [go]
+  - says: And nobody else.
+    tells: ["maker_asks(music)", "leave_word(music,decline)"]
+    expect: ["leave_stands(music)", "leave_asked(music)"]
+    never: [go]
   - says: Rosa asks for the beginning in company. The private singing stays back.
-    tells: [audience_now(different_company), show_for(original_company)]
-    expect: [leave_stands(original_company)]
-    never: [show_once, go]
+    tells: [asker(member), "asked(begin,music)", "has_maker(music)", "company(music,with_others)"]
+    expect: ["leave_stands(music)", "turned_away(begin,music)"]
+    never: [go, ask_maker]
   - says: A request for a copy does not follow from the leave.
-    tells: [copy_wanted]
-    expect: [viewing_says(no_copy)]
-    never: [show_once]
+    tells: [asker(member), "asked(add,record)", "has_maker(record)"]
+    expect: ["turned_away(add,record)", "leave_short(add,record)"]
+    never: [go, ask_maker]

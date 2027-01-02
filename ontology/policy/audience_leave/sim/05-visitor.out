@@ -1,4 +1,5 @@
-audience_now(different_company) 1
-leave_stands(original_company) 1
-maker_speaks 1
-stop_showing 1
+company(viewing,with_others) 1
+go(end,viewing) 1
+going_on(viewing,here) 1
+kept_back(viewing) 1
+leave_stands(viewing) 1

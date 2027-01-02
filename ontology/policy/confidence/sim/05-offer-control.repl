@@ -1,6 +1,0 @@
-% offer (control)
-assert offer_ready
-assert offer_end
-assert road(calm)
-run 50
-state

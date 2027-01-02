@@ -1,0 +1,9 @@
+answerer(publish,record,owner) 1
+ask_maker(record) 1
+asker(owner) 1
+company(record,with_others) 1
+kept_back(record) 1
+leave_asked(record) 1
+leave_look(record) 1
+leave_short(publish,record) 1
+turned_away(publish,record) 1

@@ -1,0 +1,5 @@
+asker(member) 1
+company(viewing,alone) 1
+go(begin,viewing) 1
+lapsed(add,record) 1
+leave_stands(viewing) 1

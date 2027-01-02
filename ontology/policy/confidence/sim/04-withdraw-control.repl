@@ -1,4 +1,11 @@
-% withdraw (control)
-assert word_cancelled(alone_only)
-run 50
+% another word is taken back: this one is said
+assert word_promised(statement,alone_only)
+run 60
+assert later_withdrawn(tell,document)
+run 60
+retract later_withdrawn(tell,document)
+assert later_met(tell,statement,at_state)
+assert company(statement,alone)
+assert road(calm)
+run 60
 state

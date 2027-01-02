@@ -1,0 +1,9 @@
+% they ask for something else: the no stands
+assert declined(begin,journey)
+run 60
+assert requested(begin,task)
+run 60
+retract requested(begin,task)
+assert advice(begin,journey)
+run 60
+state

@@ -1,1 +1,5 @@
-maker_speaks 1
+asker(member) 1
+company(record,alone) 1
+go(add,record) 1
+leave_heard(record) 1
+leave_stands(record) 1

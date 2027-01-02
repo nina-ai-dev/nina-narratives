@@ -1,0 +1,4 @@
+answerer(publish,record,owner) 1
+asker(owner) 1
+company(record,with_others) 1
+release(publish,record) 1

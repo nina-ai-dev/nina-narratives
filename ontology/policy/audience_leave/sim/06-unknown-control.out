@@ -1,1 +1,7 @@
-show_for(original_company) 1
+ask_due(viewing) 1
+asker(member) 1
+company(viewing,company_unknown) 1
+kept_back(viewing) 1
+leave_look(viewing) 1
+leave_short(begin,viewing) 1
+turned_away(begin,viewing) 1

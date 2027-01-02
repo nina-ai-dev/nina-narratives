@@ -1,0 +1,10 @@
+% somebody's yes lets a held deed go, without the maker's leave
+assert asker(owner)
+assert confirm_asked(publish,record,provider)
+run 60
+assert confirm_given(publish,record,direct)
+assert answerer(publish,record,owner)
+assert company(record,with_others)
+assert has_maker(record)
+run 60
+state

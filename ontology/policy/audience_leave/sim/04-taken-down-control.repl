@@ -1,5 +1,0 @@
-% taken down (control)
-assert take_down
-assert audience_now(original_company)
-run 50
-state

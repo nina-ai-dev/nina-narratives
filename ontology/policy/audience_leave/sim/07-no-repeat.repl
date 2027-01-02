@@ -1,6 +1,15 @@
-% no repeat
-assert leave_asked(original_company)
-assert show_for(original_company)
-assert audience_now(original_company)
-run 50
+% the maker is asked once
+assert asker(member)
+assert asked(begin,viewing)
+assert has_maker(viewing)
+assert company(viewing,with_others)
+run 60
+retract turned_away(begin,viewing)
+retract leave_short(begin,viewing)
+retract ask_maker(viewing)
+retract kept_back(viewing)
+retract leave_look(viewing)
+assert asked(begin,viewing)
+assert has_maker(viewing)
+run 60
 state

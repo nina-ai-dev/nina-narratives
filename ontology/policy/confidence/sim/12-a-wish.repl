@@ -1,0 +1,6 @@
+% a wish waits on what was refused as an offer: it may be asked again
+assert declined(begin,cooling)
+run 60
+assert untaken(temperature,begin,cooling)
+run 60
+state

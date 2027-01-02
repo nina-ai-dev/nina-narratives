@@ -1,3 +1,7 @@
-audience_now(original_company) 1
-leave_asked(original_company) 1
-viewing_says(keep_back) 1
+asker(member) 1
+company(viewing,with_others) 1
+kept_back(viewing) 1
+leave_asked(viewing) 1
+leave_look(viewing) 1
+leave_short(begin,viewing) 1
+turned_away(begin,viewing) 1

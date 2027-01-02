@@ -1,0 +1,9 @@
+% who is there is not known: never alone
+assert word_promised(statement,alone_only)
+run 60
+assert later_met(tell,statement,at_state)
+assert company(statement,company_unknown)
+assert private_way(tell,statement)
+assert road(calm)
+run 60
+state
