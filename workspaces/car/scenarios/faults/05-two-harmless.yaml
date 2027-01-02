@@ -2,14 +2,14 @@ scene: 05-two-harmless
 director: ../../domains/director
 beats:
   - says: Two reports that each let us drive on are no reason to stop.
-    tells: [car(driving), road(calm), 'fault_came(engine,parked,on)', 'fault_came(cooling,parked,unknown)', fault_check(engine), fault_check(cooling)]
-    expect: ['fault_advice(engine,on)', 'fault_advice(cooling,unknown)']
+    tells: [car(driving), road(calm), 'fault_came(engine,parked,on)', 'fault_came(engine_cooling,parked,unknown)', fault_check(engine), fault_check(engine_cooling)]
+    expect: ['fault_advice(engine,on)', 'fault_advice(engine_cooling,unknown)']
     never: [fault_member, fault_bundle, fault_says]
   - says: One of them gets worse, and now they belong together.
-    tells: [car(driving), road(busy), 'fault_worse(cooling,carefully)', fault_check(engine), fault_check(cooling)]
-    expect: ['fault_bundle(heat,stop)', 'fault_told(engine,stop)', 'fault_told(cooling,stop)', word_goes(grave)]
+    tells: [car(driving), road(busy), 'fault_worse(engine_cooling,carefully)', fault_check(engine), fault_check(engine_cooling)]
+    expect: ['fault_bundle(power_unit,stop)', 'fault_told(engine,stop)', 'fault_told(engine_cooling,stop)', word_goes(grave)]
     never: [fault_says]
   - says: It clears. The other is a note again, and is not told anew.
-    tells: [car(driving), road(calm), fault_cleared(cooling), fault_check(engine), fault_check(cooling)]
-    expect: ['fault_advice(engine,on)', fault_gone(cooling)]
+    tells: [car(driving), road(calm), fault_cleared(engine_cooling), fault_check(engine), fault_check(engine_cooling)]
+    expect: ['fault_advice(engine,on)', fault_gone(engine_cooling)]
     never: [fault_member, fault_bundle, fault_says]

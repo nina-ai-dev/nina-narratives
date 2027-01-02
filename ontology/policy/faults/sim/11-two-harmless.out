@@ -1,12 +1,12 @@
 car(driving) 1
-fault_advice(cooling,unknown) 1
 fault_advice(engine,on) 1
-fault_new(cooling) 1
+fault_advice(engine_cooling,unknown) 1
 fault_new(engine) 1
-fault_offer(cooling,first_warning,unknown,parked) 1
+fault_new(engine_cooling) 1
 fault_offer(engine,first_warning,on,parked) 1
-fault_open(cooling,unknown) 1
+fault_offer(engine_cooling,first_warning,unknown,parked) 1
 fault_open(engine,on) 1
-fault_wait(cooling,parked,first_warning) 1
+fault_open(engine_cooling,unknown) 1
 fault_wait(engine,parked,first_warning) 1
+fault_wait(engine_cooling,parked,first_warning) 1
 road(busy) 1

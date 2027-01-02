@@ -1,4 +1,4 @@
-assert fault_silent(network)
+assert fault_silent(vehicle_network)
 assert road(calm)
 run 100
 state

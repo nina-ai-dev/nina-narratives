@@ -2,26 +2,26 @@ scene: 05-engine-then-cooling
 director: ../../domains/director
 beats:
   - says: Only one part is open.
-    tells: [car(driving), road(calm), 'fault_came(engine,parked,carefully)', fault_check(engine), fault_check(cooling)]
+    tells: [car(driving), road(calm), 'fault_came(engine,parked,carefully)', fault_check(engine), fault_check(engine_cooling)]
     expect: ['fault_advice(engine,carefully)']
     never: [fault_member, fault_says, fault_bundle]
   - says: A restart before the next report.
-    tells: [car(driving), road(calm), fault_check(engine), fault_check(cooling)]
+    tells: [car(driving), road(calm), fault_check(engine), fault_check(engine_cooling)]
     expect: ['fault_open(engine,carefully)']
     never: [fault_says, fault_bundle, fault_gone]
   - says: Both together need attention now.
-    tells: [car(driving), road(busy), 'fault_came(cooling,parked,carefully)', fault_check(engine), fault_check(cooling)]
-    expect: ['fault_member(heat,engine)', 'fault_member(heat,cooling)', 'fault_bundle(heat,stop)', word_goes(grave)]
+    tells: [car(driving), road(busy), 'fault_came(engine_cooling,parked,carefully)', fault_check(engine), fault_check(engine_cooling)]
+    expect: ['fault_member(power_unit,engine)', 'fault_member(power_unit,engine_cooling)', 'fault_bundle(power_unit,stop)', word_goes(grave)]
     never: [fault_says]
   - says: One report grows stale.
-    tells: [car(driving), road(calm), fault_silent(engine), fault_check(engine), fault_check(cooling)]
-    expect: [fault_last(engine), 'fault_advice(cooling,stop)']
+    tells: [car(driving), road(calm), fault_silent(engine), fault_check(engine), fault_check(engine_cooling)]
+    expect: [fault_last(engine), 'fault_advice(engine_cooling,stop)']
     never: [fault_says, fault_bundle, fault_gone]
   - says: Confirmed clear leaves the other on its own.
-    tells: [car(driving), road(calm), fault_cleared(engine), fault_check(engine), fault_check(cooling)]
-    expect: ['fault_advice(cooling,carefully)', fault_gone(engine)]
+    tells: [car(driving), road(calm), fault_cleared(engine), fault_check(engine), fault_check(engine_cooling)]
+    expect: ['fault_advice(engine_cooling,carefully)', fault_gone(engine)]
     never: [fault_member, fault_bundle, fault_says]
   - says: The next drive gives its own advice.
-    tells: [car(driving), road(calm), fault_start, fault_check(engine), fault_check(cooling)]
-    expect: ['fault_says(cooling,reminder,carefully)']
+    tells: [car(driving), road(calm), fault_start, fault_check(engine), fault_check(engine_cooling)]
+    expect: ['fault_says(engine_cooling,reminder,carefully)']
     never: [fault_bundle, fault_gone]

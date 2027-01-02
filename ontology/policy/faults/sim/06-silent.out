@@ -1,2 +1,2 @@
-fault_silent(network) 1
+fault_silent(vehicle_network) 1
 road(calm) 1

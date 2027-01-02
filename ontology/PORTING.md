@@ -69,6 +69,20 @@ or what to do when a command brought nothing: those are hers, and reach the doma
 A class, a deed or a mark that is missing goes through the gate (`ontology/check.py gate`), with a trace and a silent
 counterpart. Ask the user about anything that lets her do more to the world than before.
 
+## What a unit of hers may read
+
+A unit of her own rules is held to the same rule from the other side ([GENERALITY.md](GENERALITY.md)): it reads
+classes, deeds, qualities, levels, spheres, roles and origins, and each atom it reads is told by a table of her world
+(`fields/`), by the turn, by a row of a port, or by what her rules keep. A unit that needs a fact of a plugin asks for
+it as a row a port can give (`is_a`, `does`, `reads`, `raises`, `measures`), never as an atom her host computes for
+that unit alone. `generality.py` lists what each unit of a car reads and what tells it; an input nothing tells is in
+`generality.yaml` as a debt, and a new one fails the check.
+
+Where a car's unit states classes of its own (`behavior/cabin`: blowing, misting; `policy/faults`: the car's
+systems), a plugin's port cannot name them yet: a port compiles against the cut (`port/terms.llp`), and those classes
+are not in it. Until they are (GENERALITY.md, what is owed), they come up by her world: a table under `fields/` or a
+contract under `interfaces/car/` says which word of a source is which class, and her host reads that table.
+
 ## Checked
 
 The domain's image is the same before and after its port changes (a port is no part of it). Its `joint.yaml` plays it

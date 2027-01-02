@@ -1,4 +1,4 @@
-assert fault_defer_me(brakes)
+assert fault_defer_me(braking)
 assert asker_rides
 assert asker(member)
 run 100

@@ -1,4 +1,4 @@
-assert fault_check(lights)
+assert fault_check(lamps)
 assert road(calm)
 run 100
 state

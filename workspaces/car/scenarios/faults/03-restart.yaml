@@ -2,21 +2,21 @@ scene: 03-restart
 director: ../../domains/director
 beats:
   - says: Several reports of the same part make one warning.
-    tells: [car(driving), road(calm), 'fault_came(network,now,carefully)', fault_check(network)]
-    expect: ['fault_says(network,first_warning,carefully)']
+    tells: [car(driving), road(calm), 'fault_came(vehicle_network,now,carefully)', fault_check(vehicle_network)]
+    expect: ['fault_says(vehicle_network,first_warning,carefully)']
     never: [fault_bundle, fault_gone]
   - says: Restart with only the declared memory. No start of a drive.
-    tells: [car(driving), road(calm), fault_silent(network), fault_check(network)]
-    expect: [fault_last(network), 'fault_told(network,carefully)', 'fault_open(network,carefully)']
+    tells: [car(driving), road(calm), fault_silent(vehicle_network), fault_check(vehicle_network)]
+    expect: [fault_last(vehicle_network), 'fault_told(vehicle_network,carefully)', 'fault_open(vehicle_network,carefully)']
     never: [fault_says, fault_bundle, fault_gone]
   - says: What did we last hear?
-    tells: [car(driving), road(calm), fault_silent(network), fault_ask(network), fault_check(network)]
-    expect: [fault_last(network), 'fault_says(network,answer,carefully)']
+    tells: [car(driving), road(calm), fault_silent(vehicle_network), fault_ask(vehicle_network), fault_check(vehicle_network)]
+    expect: [fault_last(vehicle_network), 'fault_says(vehicle_network,answer,carefully)']
     never: [fault_bundle, fault_gone]
   - says: A full minute of confirmed absence.
-    tells: [car(driving), road(calm), fault_cleared(network), fault_check(network)]
-    expect: [fault_gone(network)]
+    tells: [car(driving), road(calm), fault_cleared(vehicle_network), fault_check(vehicle_network)]
+    expect: [fault_gone(vehicle_network)]
     never: [fault_open, fault_says]
   - says: What do we know now?
-    tells: [car(driving), road(calm), fault_ask(network), fault_check(network)]
+    tells: [car(driving), road(calm), fault_ask(vehicle_network), fault_check(vehicle_network)]
     never: [fault_says, fault_open, fault_gone]

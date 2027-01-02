@@ -1,7 +1,7 @@
 assert fault_came(engine,parked,on)
-assert fault_came(cooling,parked,carefully)
+assert fault_came(engine_cooling,parked,carefully)
 assert fault_check(engine)
-assert fault_check(cooling)
+assert fault_check(engine_cooling)
 assert car(driving)
 assert road(busy)
 run 100

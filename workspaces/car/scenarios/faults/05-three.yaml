@@ -2,14 +2,14 @@ scene: 05-three
 director: ../../domains/director
 beats:
   - says: Three at once.
-    tells: [car(driving), road(calm), 'fault_came(engine,now,stop)', 'fault_came(oil,note,unknown)', 'fault_came(cooling,parked,carefully)', fault_check(engine), fault_check(cooling), fault_check(oil)]
-    expect: ['fault_bundle(heat,stop)', 'fault_told(engine,stop)', 'fault_told(oil,stop)', 'fault_told(cooling,stop)']
+    tells: [car(driving), road(calm), 'fault_came(engine,now,stop)', 'fault_came(lubrication,note,unknown)', 'fault_came(engine_cooling,parked,carefully)', fault_check(engine), fault_check(engine_cooling), fault_check(lubrication)]
+    expect: ['fault_bundle(power_unit,stop)', 'fault_told(engine,stop)', 'fault_told(lubrication,stop)', 'fault_told(engine_cooling,stop)']
     never: [fault_says]
   - says: Two still stand.
-    tells: [car(driving), road(calm), fault_cleared(engine), fault_check(engine), fault_check(cooling), fault_check(oil)]
-    expect: [fault_gone(engine), 'fault_advice(oil,stop)']
+    tells: [car(driving), road(calm), fault_cleared(engine), fault_check(engine), fault_check(engine_cooling), fault_check(lubrication)]
+    expect: [fault_gone(engine), 'fault_advice(lubrication,stop)']
     never: [fault_bundle, fault_says]
   - says: Only oil is left.
-    tells: [car(driving), road(calm), fault_cleared(cooling), fault_check(engine), fault_check(cooling), fault_check(oil)]
-    expect: [fault_gone(cooling), 'fault_advice(oil,unknown)']
+    tells: [car(driving), road(calm), fault_cleared(engine_cooling), fault_check(engine), fault_check(engine_cooling), fault_check(lubrication)]
+    expect: [fault_gone(engine_cooling), 'fault_advice(lubrication,unknown)']
     never: [fault_bundle, fault_member, fault_says]

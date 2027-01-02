@@ -1,5 +1,5 @@
 assert road(busy)
-assert fault_came(brakes,now,carefully)
-assert fault_check(brakes)
+assert fault_came(braking,now,carefully)
+assert fault_check(braking)
 run 100
 state

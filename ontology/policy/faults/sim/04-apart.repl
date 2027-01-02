@@ -1,5 +1,5 @@
 assert fault_check(engine)
-assert fault_check(cooling)
+assert fault_check(engine_cooling)
 assert car(driving)
 assert road(busy)
 run 100

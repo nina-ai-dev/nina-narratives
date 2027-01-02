@@ -274,18 +274,35 @@ def test_every_wish_asks_something_of_a_driver_or_makes_it_easier():
     assert hard | easy == all_of and not hard & easy
 
 
-def test_fault_sets_have_one_advice_for_every_pair():
-    """Any two or more live members agree, even when one already says stop."""
+def test_fault_groups_have_one_advice_and_every_two_members_differ():
+    """A group that compounds has one advice; every two systems under it are stated as different, once; no system
+    stands under two groups; and every system named is a class of the unit's own type."""
     from itertools import combinations
     facts = (HERE / 'policy/faults/facts.llp').read_text()
-    groups = {}
-    for a, b, g in re.findall(r'fault_pair\((\w+),\s*(\w+),\s*(\w+)\)', facts):
-        groups.setdefault(g, set()).add(tuple(sorted((a, b))))
-    assert groups
-    assert sorted(re.findall(r'fault_floor\((\w+),\s*(\w+)\)', facts)) == [(g, 'stop') for g in sorted(groups)]
-    used = set()
-    for pairs in groups.values():
-        members = {p for pair in pairs for p in pair}
-        assert not used & members
-        used.update(members)
-        assert pairs == set(combinations(sorted(members), 2))
+    facts = re.sub(r'%.*', '', facts)
+    systems = set(re.search(r'type car_system < class \{([\w\s]+)\}', facts).group(1).split())
+    floors = re.findall(r'compounds\((\w+),\s*(\w+)\)', facts)
+    assert floors and all(d == 'stop' for _, d in floors) and len({g for g, _ in floors}) == len(floors)
+    under = {}
+    for k, j in re.findall(r'sub_class\((\w+),\s*(\w+)\)', facts):
+        assert k in systems and (j in systems or j == 'function'), (k, j)
+        assert k not in under, f'{k} stands under two classes'
+        under[k] = j
+    assert set(under) == systems, 'a system with no class above it, or one above it that is none'
+    stated = [tuple(sorted(p)) for p in re.findall(r'disjoint\((\w+),\s*(\w+)\)', facts)]
+    assert len(stated) == len(set(stated)), 'a pair stated twice'
+    want = set()
+    for g, _ in floors:
+        members = sorted(k for k, j in under.items() if j == g)
+        assert len(members) > 1, f'{g} compounds and has fewer than two systems'
+        want |= set(combinations(members, 2))
+    assert set(stated) == want, (sorted(set(stated) ^ want))
+
+
+def test_no_fault_rule_names_a_system():
+    """The rules speak of a system P and its group G; a class's name is in the tables only."""
+    facts = re.sub(r'%.*', '', (HERE / 'policy/faults/facts.llp').read_text())
+    systems = set(re.search(r'type car_system < class \{([\w\s]+)\}', facts).group(1).split())
+    rules = re.sub(r'%.*', '', (HERE / 'policy/faults/faults.llp').read_text())
+    named = sorted(w for w in set(re.findall(r'\b[a-z_]+\b', rules)) if w in systems)
+    assert not named, named

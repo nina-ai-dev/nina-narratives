@@ -1,14 +1,30 @@
 catalog onto_faults_facts 1.
-type fault_part {brakes steering tyres airbags high_voltage engine cooling oil gearbox fuel exhaust charging lights driver_help comfort network other}.
+% The car's systems a fault is reported in are classes of hers, stated here as the cabin unit states its own (so no
+% other image moves). No rule names one: a rule speaks of a system P and of the group G it stands under. A plugin's
+% port says which of its own parts is which (`is_a(its_part, braking)`), so a maker's pack brings new parts and no new
+% rule; a part its port has no class for is a vehicle_system. Two groups: what steers and stops the car, and the
+% engine with what cools and oils it.
+type car_system < class {vehicle_system vehicle_control power_unit braking steering wheels restraint traction_battery
+  engine engine_cooling lubrication transmission fuel_supply exhaust charging lamps driver_assistance comfort_function
+  vehicle_network}.
+sub_class(vehicle_system, function).
+sub_class(vehicle_control, vehicle_system). sub_class(power_unit, vehicle_system).
+sub_class(braking, vehicle_control). sub_class(steering, vehicle_control).
+sub_class(engine, power_unit). sub_class(engine_cooling, power_unit). sub_class(lubrication, power_unit).
+sub_class(wheels, vehicle_system). sub_class(restraint, vehicle_system). sub_class(traction_battery, vehicle_system).
+sub_class(transmission, vehicle_system). sub_class(fuel_supply, vehicle_system). sub_class(exhaust, vehicle_system).
+sub_class(charging, vehicle_system). sub_class(lamps, vehicle_system). sub_class(driver_assistance, vehicle_system).
+sub_class(comfort_function, vehicle_system). sub_class(vehicle_network, vehicle_system).
+% Her own words for a report: when it is told, what it means for the drive, and which telling it is.
 type fault_weight {now parked note}.
 type fault_drive {on unknown carefully stop}.
 type fault_kind {first_warning back_again worse reminder answer}.
-type fault_set {control heat}.
-
-% Any two or more of one set. Each set has one floor, here the highest warning. At least one of them has to be serious by itself.
-fault_pair(brakes,steering,control).
-fault_pair(cooling,engine,heat). fault_pair(cooling,oil,heat). fault_pair(engine,oil,heat).
-fault_floor(control, stop). fault_floor(heat, stop).
+% Faults in two systems of one group add up to the group's advice: stated once, on the group. At least one of the
+% two has to be serious by itself (fault_adds_up).
+compounds(vehicle_control, stop). compounds(power_unit, stop).
+% the members of a group are different systems, in her classes' own word: nothing is both
+disjoint(braking, steering).
+disjoint(engine, engine_cooling). disjoint(engine, lubrication). disjoint(engine_cooling, lubrication).
 fault_above(stop, carefully). fault_above(carefully, unknown). fault_above(unknown, on).
 fault_level(on). fault_level(unknown). fault_level(carefully). fault_level(stop).
 fault_serious(stop). fault_serious(carefully).

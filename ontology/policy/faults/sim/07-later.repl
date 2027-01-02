@@ -1,7 +1,7 @@
-assert fault_open(brakes,stop)
-assert fault_told(brakes,stop)
-assert fault_prompt(brakes)
-assert fault_defer_me(brakes)
+assert fault_open(braking,stop)
+assert fault_told(braking,stop)
+assert fault_prompt(braking)
+assert fault_defer_me(braking)
 assert asker_drives
 assert asker(member)
 run 100

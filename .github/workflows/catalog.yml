@@ -137,8 +137,8 @@ jobs:
           [ -z "$bad" ] || { echo "dangling links:"; echo "$bad"; exit 1; }
       - name: Nina's toolchain, metisc and the semantic world as nina-live main ships them (sitl/toolchain-check.sh)
         run: bash nina-narratives/sitl/toolchain-check.sh
-      - name: quick checks, before the long certification (her adapters' checker, ontology/providers.py; 35 decisions of the books)
-        run: cd nina-narratives && ../venv/bin/python -m pytest -q ontology/test_providers.py sitl/test_book_decisions.py
+      - name: quick checks, before the long certification (her adapters' checker, ontology/providers.py; the car's ledger of generality; 35 decisions of the books)
+        run: cd nina-narratives && ../venv/bin/python -m pytest -q ontology/test_providers.py ontology/test_generality.py sitl/test_book_decisions.py
       - name: certify (sitl/certify.sh)
         env:
           METISC: ${{ github.workspace }}/perotheia-packages/metis-lang/src/metisc

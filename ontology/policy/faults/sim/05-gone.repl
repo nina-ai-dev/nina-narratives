@@ -1,6 +1,6 @@
-assert fault_open(network,carefully)
-assert fault_told(network,carefully)
-assert fault_cleared(network)
+assert fault_open(vehicle_network,carefully)
+assert fault_told(vehicle_network,carefully)
+assert fault_cleared(vehicle_network)
 assert road(calm)
 run 100
 state

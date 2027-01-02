@@ -119,6 +119,9 @@ her own ideas are routed to the tool that carries them out and offered. `LOOP.md
 - No individuals. Rooms, devices, people and times are the semantic world's; the rules see classes, qualities,
   levels, spheres, sources, deeds and roles. What two sources disagree about rides beside the atom, not in it.
 - What can be derived is not stated: there is no table of remedies.
+- A unit has no vocabulary of its own for things of the world, everything it reads is told through a port (the
+  dictionaries, a plugin's skills, her semantic world) or the turn, and an input names its subject. Measured, with a
+  ledger of what is owed: [GENERALITY.md](GENERALITY.md), `generality.py`.
 - Deeds are on classes (`begin airing`), not on devices. Each deed is marked `mild` or `lasting`; an unmarked deed is
   not carried out. An explicit owner request supplies consent at home, and a current objection still requires
   fresh consent (2026-12-02). Nina’s own ideas, indirect proposals and requests from other roles need an applicable

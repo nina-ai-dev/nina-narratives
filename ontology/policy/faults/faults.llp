@@ -1,19 +1,21 @@
-% One open report per part. On each diagnostic beat check every part once, after
-% applying the edges. A new drive is a separate beat from a person's words.
+% What the car reports as wrong with one of its systems, and when a person hears of it. The systems are classes of
+% hers (facts.llp); one open report per system. On each diagnostic beat check every system once, after applying the
+% edges. A new drive is a separate beat from a person's words.
 % needs: driving moment authority
 catalog onto_faults 1.
-types (fault_part fault_weight fault_drive fault_kind fault_set).
-bwd fault_pair(fault_part, fault_part, fault_set).
-bwd fault_floor(fault_set, fault_drive).
-bwd together(fault_part, fault_part, fault_set, fault_drive).
+types (class car_system fault_weight fault_drive fault_kind).
+bwd compounds(car_system, fault_drive).      % faults in two systems under this one add up to this advice
+bwd grouped(car_system, car_system).         % the system stands under the group, and the group compounds
+bwd together(car_system, car_system, car_system, fault_drive).
 bwd fault_above(fault_drive, fault_drive).
 bwd fault_higher(fault_drive, fault_drive).
 bwd fault_serious(fault_drive).
 bwd fault_defer(fault_weight).
 bwd fault_level(fault_drive).
 bwd fault_adds_up(fault_drive, fault_drive).
-together(P,Q,G,D) :- fault_pair(P,Q,G), fault_floor(G,D).
-together(P,Q,G,D) :- fault_pair(Q,P,G), fault_floor(G,D).
+grouped(P,G) :- sub_class(P,G), compounds(G,D).
+% Two different systems: nothing is both (classes: disjoint, stated for a group's members in facts.llp).
+together(P,Q,G,D) :- grouped(P,G), grouped(Q,G), compounds(G,D), never(P,Q).
 fault_higher(D,E) :- fault_above(D,E).
 fault_higher(D,E) :- fault_above(D,F), fault_higher(F,E).
 % Two reports that each let the car drive on do not make a stop.
@@ -21,44 +23,44 @@ fault_adds_up(D,E) :- fault_serious(D), fault_level(E).
 fault_adds_up(D,E) :- fault_level(D), fault_serious(E).
 
 namespace faults produce (dyn).
-pred fault_came(fault_part, fault_weight, fault_drive) : faults.
-pred fault_worse(fault_part, fault_drive) : faults.
-pred fault_cleared(fault_part) : faults.
-pred fault_silent(fault_part) : faults.
-pred fault_back(fault_part) : faults.
+pred fault_came(car_system, fault_weight, fault_drive) : faults.
+pred fault_worse(car_system, fault_drive) : faults.
+pred fault_cleared(car_system) : faults.
+pred fault_silent(car_system) : faults.
+pred fault_back(car_system) : faults.
 pred fault_start : faults.
-pred fault_check(fault_part) : faults.
-pred fault_ask(fault_part) : faults.
-pred fault_defer_me(fault_part) : faults.
+pred fault_check(car_system) : faults.
+pred fault_ask(car_system) : faults.
+pred fault_defer_me(car_system) : faults.
 
 % Kept. The open reading is the part's own. The advice of the moment
 % includes the other parts and is worked out again on every check.
-pred fault_open(fault_part, fault_drive) : faults.
-pred fault_told(fault_part, fault_drive) : faults.
-pred fault_later(fault_part) : faults.
-pred fault_wait(fault_part, fault_weight, fault_kind) : faults.
-pred fault_flaps(fault_part, fault_drive) : faults.
-pred fault_prompt(fault_part) : faults.
-pred fault_goodbye(fault_part) : faults.
+pred fault_open(car_system, fault_drive) : faults.
+pred fault_told(car_system, fault_drive) : faults.
+pred fault_later(car_system) : faults.
+pred fault_wait(car_system, fault_weight, fault_kind) : faults.
+pred fault_flaps(car_system, fault_drive) : faults.
+pred fault_prompt(car_system) : faults.
+pred fault_goodbye(car_system) : faults.
 
-pred fault_last(fault_part) : faults.
-pred fault_member(fault_set, fault_part) : faults.
-pred fault_advice(fault_part, fault_drive) : faults.
-pred fault_says(fault_part, fault_kind, fault_drive) : faults.
-pred fault_bundle(fault_set, fault_drive) : faults.
-pred fault_gone(fault_part) : faults.
+pred fault_last(car_system) : faults.
+pred fault_member(car_system, car_system) : faults.
+pred fault_advice(car_system, fault_drive) : faults.
+pred fault_says(car_system, fault_kind, fault_drive) : faults.
+pred fault_bundle(car_system, fault_drive) : faults.
+pred fault_gone(car_system) : faults.
 
-pred fault_changed(fault_part) : faults.
-pred fault_review(fault_part, fault_drive) : faults.
-pred fault_offer(fault_part, fault_kind, fault_drive, fault_weight) : faults.
-pred fault_ready(fault_part, fault_kind, fault_drive, weight) : faults.
-pred fault_closed(fault_part) : faults.
-pred fault_new(fault_part) : faults.
-pred fault_issue(fault_part, weight) : faults.
-pred fault_chorus(fault_set, weight) : faults.
-pred fault_record(fault_part, fault_drive) : faults.
-pred fault_single(fault_part, fault_kind, fault_drive) : faults.
-pred fault_spoken(fault_part, fault_kind, fault_drive) : faults.
+pred fault_changed(car_system) : faults.
+pred fault_review(car_system, fault_drive) : faults.
+pred fault_offer(car_system, fault_kind, fault_drive, fault_weight) : faults.
+pred fault_ready(car_system, fault_kind, fault_drive, weight) : faults.
+pred fault_closed(car_system) : faults.
+pred fault_new(car_system) : faults.
+pred fault_issue(car_system, weight) : faults.
+pred fault_chorus(car_system, weight) : faults.
+pred fault_record(car_system, fault_drive) : faults.
+pred fault_single(car_system, fault_kind, fault_drive) : faults.
+pred fault_spoken(car_system, fault_kind, fault_drive) : faults.
 
 stage act {
   %% The car has reported a fault with {P}.

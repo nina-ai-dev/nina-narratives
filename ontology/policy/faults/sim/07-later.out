@@ -1,5 +1,5 @@
 asker(member) 1
 asker_drives 1
-fault_later(brakes) 1
-fault_open(brakes,stop) 1
-fault_told(brakes,stop) 1
+fault_later(braking) 1
+fault_open(braking,stop) 1
+fault_told(braking,stop) 1

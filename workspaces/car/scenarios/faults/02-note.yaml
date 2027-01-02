@@ -2,16 +2,16 @@ scene: 02-note
 director: ../../domains/director
 beats:
   - says: Two notes can wait.
-    tells: [car(parked), road(calm), 'fault_came(comfort,note,on)', 'fault_came(other,note,unknown)', fault_check(comfort), fault_check(other)]
+    tells: [car(parked), road(calm), 'fault_came(comfort_function,note,on)', 'fault_came(vehicle_system,note,unknown)', fault_check(comfort_function), fault_check(vehicle_system)]
     never: [fault_says, fault_bundle, fault_gone]
   - says: Vera asks about one.
-    tells: [car(driving), road(calm), fault_ask(other), fault_check(comfort), fault_check(other)]
-    expect: ['fault_says(other,first_warning,unknown)', 'fault_wait(comfort,note,first_warning)']
+    tells: [car(driving), road(calm), fault_ask(vehicle_system), fault_check(comfort_function), fault_check(vehicle_system)]
+    expect: ['fault_says(vehicle_system,first_warning,unknown)', 'fault_wait(comfort_function,note,first_warning)']
     never: [fault_bundle, fault_gone]
   - says: The next drive starts.
-    tells: [car(started), road(calm), fault_start, fault_check(comfort), fault_check(other)]
-    expect: ['fault_says(comfort,first_warning,on)']
+    tells: [car(started), road(calm), fault_start, fault_check(comfort_function), fault_check(vehicle_system)]
+    expect: ['fault_says(comfort_function,first_warning,on)']
     never: [fault_bundle, fault_gone]
   - says: No reminder for either on the next drive.
-    tells: [car(started), road(calm), fault_start, fault_check(comfort), fault_check(other)]
+    tells: [car(started), road(calm), fault_start, fault_check(comfort_function), fault_check(vehicle_system)]
     never: [fault_says, fault_bundle, fault_gone]

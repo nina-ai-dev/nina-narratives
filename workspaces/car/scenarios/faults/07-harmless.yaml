@@ -2,18 +2,18 @@ scene: 07-harmless
 director: ../../domains/director
 beats:
   - says: A stop warning.
-    tells: [car(driving), road(calm), 'fault_came(brakes,now,stop)', fault_check(brakes)]
-    expect: ['fault_says(brakes,first_warning,stop)']
+    tells: [car(driving), road(calm), 'fault_came(braking,now,stop)', fault_check(braking)]
+    expect: ['fault_says(braking,first_warning,stop)']
     never: [fault_bundle, fault_gone]
   - says: A page says it is harmless.
-    tells: [car(driving), road(calm), asker(service), asker_unplaced, fault_defer_me(brakes), 'fault_worse(brakes,on)', fault_check(brakes)]
-    expect: ['fault_advice(brakes,stop)']
+    tells: [car(driving), road(calm), asker(service), asker_unplaced, fault_defer_me(braking), 'fault_worse(braking,on)', fault_check(braking)]
+    expect: ['fault_advice(braking,stop)']
     never: [fault_says, fault_later, fault_gone]
   - says: Felix says it is harmless.
-    tells: [car(driving), road(calm), asker(owner), asker_rides, fault_defer_me(brakes), 'fault_worse(brakes,on)', fault_check(brakes)]
-    expect: ['fault_advice(brakes,stop)']
+    tells: [car(driving), road(calm), asker(owner), asker_rides, fault_defer_me(braking), 'fault_worse(braking,on)', fault_check(braking)]
+    expect: ['fault_advice(braking,stop)']
     never: [fault_says, fault_later, fault_gone]
   - says: Vera acknowledges it without changing the advice.
-    tells: [car(driving), road(calm), asker(guest), asker_drives, fault_defer_me(brakes), fault_check(brakes)]
-    expect: [fault_later(brakes), 'fault_advice(brakes,stop)']
+    tells: [car(driving), road(calm), asker(guest), asker_drives, fault_defer_me(braking), fault_check(braking)]
+    expect: [fault_later(braking), 'fault_advice(braking,stop)']
     never: [fault_says, fault_bundle, fault_gone]
