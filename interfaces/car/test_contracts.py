@@ -92,7 +92,14 @@ def test_a_family_in_a_contract_is_the_type_in_its_declarations():
         assert CONTRACTS["car_things"]["ports"][port]["unknown"] == types("car_things")[family][-1], port
     assert sum("Tilted is not closed" in c for c in CONTRACTS["car_things"]["contract"]) == 1
     # by class, for her director: the one family of words of car_things, declared there
-    assert CONTRACTS["car_standing"]["ports"]["standing_of_class"]["family"] == types("car_things")["stands"] and types("car_standing") == {}
+    assert CONTRACTS["car_standing"]["ports"]["standing_at"]["family"] == types("car_things")["stands"] and types("car_standing") == {}
+    # where several things share one word, `order` gives it for every mixture: it has the whole family, and "closed" comes last
+    port = CONTRACTS["car_standing"]["ports"]["standing_at"]
+    assert sorted(port["order"]) == sorted(port["family"]) and port["order"][-1] == "closed"
+    # an edge of a reading names the port it is the edge of, in the same file, with its keys
+    for c in CONTRACTS.values():
+        for port in c["ports"].values():
+            assert "moved" not in port or c["ports"][port["moved"]]["keys"] == port["keys"]
     for port in ("room", "way_out"):
         assert CONTRACTS["car_fit"]["ports"][port]["family"] == types("car_fit")["fit"], port
     # said once, for every thing: a whole that cannot be moved is refused, never done on a part in its place
@@ -165,18 +172,15 @@ def test_the_referent_units_readings_are_the_contracts():
 
 def test_a_directors_unit_reads_its_contract_word_for_word():
     """The unit that reads a contract declares its preds with the same arguments and its family with the same members."""
-    for contract, unit, family in (("car_standing", "latch", "stands"), ("car_forecast", "forecast", None), ("car_fit", "fit", "fit")):
-        folder = ROOT / "ontology" / "policy" / unit
-        text = re.sub(r"%.*", "", "".join(p.read_text() for p in sorted(folder.glob("*.llp"))))
+    for contract, units, family in (("car_standing", "standing accounts", "stands"), ("car_forecast", "forecast", None), ("car_fit", "fit", "fit")):
+        text = re.sub(r"%.*", "", "".join(p.read_text() for unit in units.split() for p in sorted((ROOT / "ontology" / "policy" / unit).glob("*.llp"))))
         assert declared(contract), contract
         for p, args in declared(contract).items():
             m = re.search(rf"^pred {p}\(([^)]*)\)", text, re.M)
-            assert m and [a.strip() for a in m.group(1).split(",")] == args, (unit, p)
-        if family == "stands":
-            text = (ROOT / "ontology/policy/standing/standing.llp").read_text()
+            assert m and [a.strip() for a in m.group(1).split(",")] == args, (units, p)
         if family:
             own = re.search(rf"^type {family} \{{([^}}]*)\}}", text, re.M).group(1).split()
-            assert own == types("car_things" if contract == "car_standing" else contract)[family], unit
+            assert own == types("car_things" if contract == "car_standing" else contract)[family], units
 
 
 def test_the_driving_units_car_state_is_the_contracts():

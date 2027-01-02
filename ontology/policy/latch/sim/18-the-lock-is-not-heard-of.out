@@ -1,4 +1,6 @@
 asker(member) 1
 car(parked) 1
-class_stands(lock,stands_unknown) 1
 go(open,door) 1
+stands_at(lock,beside,stands_unknown) 1
+stands_at(lock,here,stands_unknown) 1
+stands_at(lock,outside,stands_unknown) 1

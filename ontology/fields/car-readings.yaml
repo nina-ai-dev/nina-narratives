@@ -10,6 +10,12 @@
 #            neither of them while it is not read.
 #   road     road(busy) while any row of it holds, road(calm) while none does and all could be read, else
 #            road(road_unknown).
+#   states   how the things of a class are at a place, in the words of a contract's port (`port`: CONTRACT/PORT, a file of
+#            interfaces/car): one word for a class and a place, over every path of every row that names them. Of several
+#            words the port's `order` gives the one; a path with no value has the port's `unknown`; a path this car's
+#            signals do not have is left out. `is`: what each value of the signal is; `between`: what a number between
+#            two of them is. The values are car.yaml's own (`stands`, `ends`), held equal by the test. What the port's
+#            file calls `moved` is told once when the word moves.
 #   surmise  suspected(class, sphere): worked out, told only while nothing sensed or said tells the same.
 # `band`: how far past an edge a value must go before the level changes back; a reading is an event of her world only
 # when its level, its going on or its absence changes. Her world's log keeps levels and never a raw value of `road`.
@@ -46,6 +52,24 @@ road:
   - {path: Vehicle.ADAS.ABS.IsEngaged, when: {is: true}, why: braking hard}
   - {path: Vehicle.ADAS.EBA.IsEngaged, when: {is: true}, why: braking hard}
   - {path: Vehicle.ADAS.ESC.IsEngaged, when: {is: true}, why: the car is held on the road}
+
+# The places are spheres of hers: here the front row, beside the row behind, outside what is opened from outside the
+# cabin. A child lock is no row: it bars the handle inside the door, not a deed from here, and a door is not locked by
+# it. A shade is no row either: to her it is drawn and cleared, not opened and shut.
+states:
+  - {port: car_standing/standing_at, class: door, sphere: here, path: "Vehicle.Cabin.Door.Row1.{side}.IsOpen", at: {side: [DriverSide, PassengerSide]}, is: {true: opened, false: closed}}
+  - {port: car_standing/standing_at, class: door, sphere: beside, path: "Vehicle.Cabin.Door.Row2.{side}.IsOpen", at: {side: [DriverSide, PassengerSide]}, is: {true: opened, false: closed}}
+  - {port: car_standing/standing_at, class: door, sphere: outside, path: "Vehicle.Body.Trunk.{end}.IsOpen", at: {end: [Front, Rear]}, is: {true: opened, false: closed}}
+  - {port: car_standing/standing_at, class: door, sphere: outside, path: Vehicle.Body.Hood.IsOpen, is: {true: opened, false: closed}}
+  - {port: car_standing/standing_at, class: lock, sphere: here, path: "Vehicle.Cabin.Door.Row1.{side}.IsLocked", at: {side: [DriverSide, PassengerSide]}, is: {true: closed, false: opened}}
+  - {port: car_standing/standing_at, class: lock, sphere: beside, path: "Vehicle.Cabin.Door.Row2.{side}.IsLocked", at: {side: [DriverSide, PassengerSide]}, is: {true: closed, false: opened}}
+  - {port: car_standing/standing_at, class: lock, sphere: outside, path: "Vehicle.Body.Trunk.{end}.IsLocked", at: {end: [Front, Rear]}, is: {true: closed, false: opened}}
+  - {port: car_standing/standing_at, class: window, sphere: here, path: "Vehicle.Cabin.Door.Row1.{side}.Window.IsOpen", at: {side: [DriverSide, PassengerSide]}, is: {true: opened, false: closed}}
+  - {port: car_standing/standing_at, class: window, sphere: here, path: Vehicle.Cabin.Sunroof.Position, is: {-100: ajar, 0: closed, 100: opened}, between: ajar}
+  - {port: car_standing/standing_at, class: window, sphere: beside, path: "Vehicle.Cabin.Door.Row2.{side}.Window.IsOpen", at: {side: [DriverSide, PassengerSide]}, is: {true: opened, false: closed}}
+  - {port: car_standing/standing_at, class: closure, sphere: outside, path: Vehicle.Powertrain.FuelSystem.IsFuelPortFlapOpen, is: {true: opened, false: closed}}
+  - {port: car_standing/standing_at, class: closure, sphere: outside, path: Vehicle.Powertrain.TractionBattery.Charging.ChargingPort.AnyPosition.IsFlapOpen, is: {true: opened, false: closed}}
+  - {port: car_standing/standing_at, class: cable_lock, sphere: outside, path: Vehicle.Powertrain.TractionBattery.Charging.ChargingPort.AnyPosition.IsChargingCableLocked, is: {true: closed, false: opened}}
 
 surmise:
   # fast wipers while the car moves: water thrown on the glass (V03-C02-S04). Mist inside is not worked out: with no

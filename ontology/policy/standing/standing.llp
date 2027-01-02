@@ -1,6 +1,9 @@
 % ontology/policy/standing: how a thing that opens, shuts or locks stands, in the words of the car's contract
-% (interfaces/car/car_things, held equal by a test). A family of words and no rule: latch reads it of what belongs to
-% the thing asked for (car_standing: class_stands), accounts of a class at a place (stands_at).
-% needs: -
-catalog onto_standing 1.
+% (interfaces/car/car_things, held equal by a test), and the one reading of it by class and place (car_standing). No
+% rule: latch and accounts read it.
+% needs: classes qualities
+catalog onto_standing 2.
+types (class sphere).
 type stands {opened closed ajar stands_unknown}.
+namespace standing produce (dyn).
+pred stands_at(class, sphere, stands) : standing.        % a reading, her world's: how the things of a class stand at a place, exactly one

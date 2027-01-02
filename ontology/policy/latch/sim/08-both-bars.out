@@ -1,5 +1,7 @@
 asker(owner) 1
 car(driving) 1
-class_stands(lock,closed) 1
 latch_says(park_first) 1
+stands_at(lock,beside,closed) 1
+stands_at(lock,here,closed) 1
+stands_at(lock,outside,closed) 1
 turned_away(open,door) 1

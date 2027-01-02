@@ -30,7 +30,7 @@ def test_a_new_flag_about_the_world_is_caught():
     got["policy/latch"]["inputs"].append("boot_open")
     got["policy/latch"]["flags"].append("boot_open")
     b = book()
-    b["debts"]["policy/latch"].append("boot_open")
+    b["debts"]["policy/latch"] = ["boot_open"]
     assert any("boot_open is an input without an argument" in x for x in g.check(got, b))
 
 

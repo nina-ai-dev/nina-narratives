@@ -1,0 +1,6 @@
+asker(member) 1
+car(parked) 1
+go(open,door) 1
+stands_at(lock,beside,closed) 1
+stands_at(lock,here,opened) 1
+stands_at(lock,outside,closed) 1

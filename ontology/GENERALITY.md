@@ -81,8 +81,9 @@ world.
 - `wakefulness`: its types are the states of one reading, which is right; the reading (the driver's state) has no
   sensor yet. It is told by a table of her world when the radar is in.
 - `latch` is restated: the car's interlock over any deed and class of `fields/car-conditions.yaml`, from which its
-  facts are made (`ontology/tools/conditions.py`, held by a test). That a lock is closed is `class_stands(lock,
-  closed)` (`interfaces/car/car_standing`), which nothing tells yet.
+  facts are made (`ontology/tools/conditions.py`, held by a test). That a lock is closed is
+  `stands_at(lock, place, closed)` (`interfaces/car/car_standing`), the reading `accounts` has too, told by her world
+  from a table of states (`fields/car-readings.yaml`).
 - `listener`: extends moment's `weight`; small, and fed by nothing (`quiet_for`).
 
 **Says again what a general unit says, in words of its own:**

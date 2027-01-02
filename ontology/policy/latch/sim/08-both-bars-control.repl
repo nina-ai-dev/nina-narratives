@@ -1,6 +1,8 @@
 % both bars (control)
 assert car(driving)
-assert class_stands(lock,closed)
+assert stands_at(lock,here,closed)
+assert stands_at(lock,beside,closed)
+assert stands_at(lock,outside,closed)
 assert asked(open,door)
 run 50
 state

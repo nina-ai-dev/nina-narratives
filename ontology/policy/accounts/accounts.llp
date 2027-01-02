@@ -6,7 +6,7 @@
 % A word is compared with the reading, which must be told (stands_unknown where nothing reads it): with no reading told
 % nothing is concluded.
 % Kept between beats (the director's keeps.yaml): word_of stands_of unasked_of checking_of unwarned_of warned_of.
-% needs: classes qualities evidence driving moment wakefulness
+% needs: classes qualities evidence driving moment wakefulness standing
 catalog onto_accounts 2.
 types (class sphere stands origin car_state road_state).
 % stands_open is in every rule: of a class that is never opened or shut there is nothing to compare, and without it
@@ -42,7 +42,6 @@ dangerous(K, W) :- above(K, G), unsafe_standing(G, W).
 flaw_standing(A, B) :- unlike(A, B), agrees(A, B).
 
 namespace accounts produce (dyn).
-pred stands_at(class, sphere, stands) : accounts.        % a reading, her world's (car_things: standing, place): exactly one
 pred stands_anew(class, sphere) : accounts.              % an edge, her world's: it has just been read anew, or what was said of it has grown old
 pred said_so(class, sphere, stands) : accounts.          % an edge of the turn: the person who speaks (asker_*) says it stands so
 pred account_of(class, sphere, stands, origin) : accounts. % their word, with what it weighs

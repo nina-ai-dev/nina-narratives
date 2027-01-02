@@ -1,0 +1,9 @@
+% one door is unlocked: which was meant is not said (control: none is unlocked)
+assert asker(member)
+assert car(parked)
+assert stands_at(lock,here,closed)
+assert stands_at(lock,beside,closed)
+assert stands_at(lock,outside,closed)
+assert asked(open,door)
+run 50
+state

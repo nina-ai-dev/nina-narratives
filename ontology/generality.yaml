@@ -27,6 +27,10 @@ feeders:
       out'}
   car: {by: world, where: 'ontology/fields/car-readings.yaml, read by nina-car carcore/cabinworld: the car''s state
       from its signals'}
+  stands_at: {by: world, where: 'ontology/fields/car-readings.yaml (states) over interfaces/car/car_standing.yaml, read by
+      nina-car carcore/readings'}
+  stands_anew: {by: world, where: 'ontology/fields/car-readings.yaml (states) over interfaces/car/car_standing.yaml, read by
+      nina-car carcore/readings: when that reading moves'}
   suspected: {by: world, where: 'ontology/fields/car-readings.yaml (surmise), nina-car carcore/readings/fold.go'}
   fault_start: {by: world, where: 'interfaces/car/car_faults.yaml, read by nina-car carcore/faults: what the car reports, by its
       contract'}
@@ -68,8 +72,7 @@ debts:
   policy/moment: [talking, went_busy]
   policy/wakefulness: [call_answered, calling, driver_is, headed]
   policy/helm: [helm, road_says, road_seen, unwish]
-  policy/latch: [class_stands]
-  policy/accounts: [said_so, stands_anew, stands_at]
+  policy/accounts: [said_so]
   policy/listener: [quiet_for]
   policy/sharing: [affected_answer, private_way, reaches_activity, share_answer, share_end]
   policy/location: [place_unclear]

@@ -2,8 +2,8 @@
 % whoever asked, and she says why. Which deed, which class, which state: fields/car-conditions.yaml, the one table her
 % host and the plugin read too (conditions.llp is made from it). No rule here names a deed, a class or a state.
 % Nothing barred is kept for later: when the car is parked it is asked anew. V03-C05-S02, C06-S02, C06-S03.
-% needs: classes activity agency authority security driving
-catalog onto_latch 2.
+% needs: classes activity agency authority security driving standing
+catalog onto_latch 3.
 types (deed class role car_state stands latch_word latch_yes).
 bwd refuses(deed, class, car_state).          % the table (conditions.llp): barred in that state
 bwd admits(deed, class, car_state).           % ... and not barred in this one: one of the two for every state
@@ -24,7 +24,6 @@ never_hers(D, K, S) :- unoffered(D, J, S), above(K, J).
 flaw_latch(D, K, S) :- bars(D, K, S), clears(D, K, S).
 
 namespace latch produce (dyn).
-pred class_stands(class, stands) : latch.               % a reading: how the thing of that class stands that belongs to what was asked for
 pred latch_says(latch_word) : latch.                    % out, one reason
 pred latch_check(deed, class, latch_yes) : latch.       % within the question: is the car in a state for it?
 pred latch_free(deed, class, latch_yes) : latch.        % ... it is: does anything else hold it?
@@ -34,8 +33,11 @@ stage act {
   latch_bar [dyn] : latch_check(D, K, Y) * $car(S) * bars(D, K, S) * state_word(S, W) -o turned_away(D, K) * latch_says(W).
   %% The car is {S}: so far I can {D} the {K}.
   latch_clear [dyn] : latch_check(D, K, Y) * $car(S) * clears(D, K, S) -o latch_free(D, K, Y).
-  %% The {J} is {H}: I cannot {D} the {K}.
-  latch_locked [dyn] : latch_free(D, K, Y) * $class_stands(J, H) * held_shut(D, K, J, H) -o turned_away(D, K) * latch_says(secured_door).
+  % Which one was meant is not in the asking. Held at every place, it is held for that one too; held at some only, the
+  % plugin that keeps the thing decides on the thing itself (car_reach: barred).
+  %% Every {J} is {H}: I cannot {D} the {K}.
+  latch_locked [dyn] : latch_free(D, K, Y) * $stands_at(J, here, H) * $stands_at(J, beside, H) * $stands_at(J, outside, H)
+      * held_shut(D, K, J, H) -o turned_away(D, K) * latch_says(secured_door).
   % ── what is decided already by the time it gets here: a small deed, and a yes given while the car stood ──
   %% I do not {D} the {K} as the car is now.
   latch_go [dyn] : go(D, K) * $car(S) * bars(D, K, S) * state_word(S, W) -o turned_away(D, K) * latch_says(W).
