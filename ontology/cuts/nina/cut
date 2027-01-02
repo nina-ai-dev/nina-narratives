@@ -18,5 +18,15 @@ physical_object information
 @ported standing_open
 # A car's own (domains/vehicle): only a car plugin's port brings them, so no image of a home moves for them
 @ported recirculating demisting regulating seat_tempering adjusting massaging exterior_lighting wiping tyre
+# A car's own that the car's units reason with and state rows about (the systems a fault is reported in and their two
+# groups, the charging cable's lock, a seat's place). Not @ported: an image's director lists the ported classes it
+# dropped in its sidecar, so each new one moves every image, a home's too. These are written in a file of their own,
+# classes/car.llp, which the car's director and a plugin's port include, and no other image knows of.
+@beside ../../classes/car.llp car_system vehicle_system braking steering wheels restraint traction_battery
+@beside ../../classes/car.llp car_system engine engine_cooling lubrication transmission fuel_supply exhaust charging
+@beside ../../classes/car.llp car_system lamps driver_assistance comfort_function vehicle_network
+@beside ../../classes/car.llp car_group<car_system vehicle_control power_unit
+@beside ../../classes/car.llp car_lock cable_lock
+@beside ../../classes/car.llp car_seat seat_adjusting
 # Her rules and their hosts (metis-runtime's ontolink, nina-live) read the tree from this file, line by line.
 @tree ../../classes/facts.llp

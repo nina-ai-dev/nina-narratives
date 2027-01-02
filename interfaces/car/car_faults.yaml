@@ -10,7 +10,7 @@ ports:
     world_port: fault_report
     keys: []
     gives: "fault_came(car_system, fault_weight, fault_drive) fault_back(car_system) fault_worse(car_system, fault_drive) fault_cleared(car_system) fault_silent(car_system) fault_check(car_system)"
-    # the systems: her classes (ontology/policy/faults/facts.llp: car_system), the groups first
+    # the systems: her classes (ontology/classes/car.llp: car_system), the groups first
     family: [vehicle_system, vehicle_control, power_unit, braking, steering, wheels, restraint, traction_battery,
              engine, engine_cooling, lubrication, transmission, fuel_supply, exhaust, charging, lamps,
              driver_assistance, comfort_function, vehicle_network]

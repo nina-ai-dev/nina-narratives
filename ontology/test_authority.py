@@ -176,7 +176,7 @@ THE_UNITS = {'by_their_request', 'vouched', 'vouched_rules', 'vouched_always', '
              'not_their_yes', 'not_their_always'}
 DRIVING = {'put_shown', 'put_spoken'}   # ontology/policy/driving: how a question is put, by the car's state
 # what a cabin adds to her ways (Volume III): units only a car's director takes, in the order it includes them
-CABIN = ['behavior/outcome/outcome', 'behavior/credit/credit', 'behavior/surmise/surmise', 'behavior/cabin/cabin', 'behavior/cabin/facts',
+CABIN = ['classes/car', 'behavior/outcome/outcome', 'behavior/credit/credit', 'behavior/surmise/surmise', 'behavior/cabin/cabin', 'behavior/cabin/facts',
          'behavior/courtesy/courtesy', 'policy/moment/moment', 'policy/moment/facts',
          'policy/wakefulness/wakefulness', 'policy/wakefulness/facts', 'policy/helm/helm', 'policy/helm/facts', 'behavior/moot/moot',
          'policy/standing/standing',
@@ -252,8 +252,8 @@ def test_the_cars_image_is_her_personalitys_but_for_who_may_say_yes():
         for k in ('init', 'stages', 'steps', 'queries', 'extensions'):
             assert side(car).get(k) == side(hers).get(k), k
         # the classes only a port brings are dropped alike, but for the two her cabin's rules can bring about themselves
-        # (behavior/cabin: what ends mist, what ends spray)
-        assert set(side(hers)['pruned']) - set(side(car)['pruned']) == {'demisting', 'wiping'}
+        # (behavior/cabin: what ends mist, what ends spray) and the one a seat's place stands under (classes/car)
+        assert set(side(hers)['pruned']) - set(side(car)['pruned']) == {'demisting', 'wiping', 'adjusting'}
         assert set(side(car)['pruned']) <= set(side(hers)['pruned'])
     finally:
         shutil.rmtree(CAR / 'build', ignore_errors=True)
@@ -277,20 +277,23 @@ def test_every_wish_asks_something_of_a_driver_or_makes_it_easier():
 
 def test_fault_groups_have_one_advice_and_every_two_members_differ():
     """A group that compounds has one advice; every two systems under it are stated as different, once; no system
-    stands under two groups; and every system named is a class of the unit's own type."""
+    stands under two groups; and every system is one of her vocabulary's (classes/car.llp)."""
     from itertools import combinations
-    facts = (HERE / 'policy/faults/facts.llp').read_text()
-    facts = re.sub(r'%.*', '', facts)
-    systems = {w for t in re.findall(r'type car_(?:system < class|group < car_system) \{([\w\s]+)\}', facts) for w in t.split()}
+    tree = re.sub(r'%.*', '', (HERE / 'classes/car.llp').read_text())
+    facts = re.sub(r'%.*', '', (HERE / 'policy/faults/facts.llp').read_text())
+    assert not re.search(r'sub_class|disjoint|car_system', facts), 'the systems are said once, in her vocabulary'
+    systems = {w for t in re.findall(r'type car_(?:system < class|group < car_system) \{([\w\s]+)\}', tree) for w in t.split()}
     floors = re.findall(r'compounds\((\w+),\s*(\w+)\)', facts)
     assert floors and all(d == 'stop' for _, d in floors) and len({g for g, _ in floors}) == len(floors)
     under = {}
-    for k, j in re.findall(r'sub_class\((\w+),\s*(\w+)\)', facts):
+    for k, j in re.findall(r'sub_class\((\w+),\s*(\w+)\)', tree):
+        if k not in systems and j not in systems:
+            continue                                     # the cable's lock, a seat's place
         assert k in systems and (j in systems or j == 'function'), (k, j)
         assert k not in under, f'{k} stands under two classes'
         under[k] = j
     assert set(under) == systems, 'a system with no class above it, or one above it that is none'
-    stated = [tuple(sorted(p)) for p in re.findall(r'disjoint\((\w+),\s*(\w+)\)', facts)]
+    stated = [tuple(sorted(p)) for p in re.findall(r'disjoint\((\w+),\s*(\w+)\)', tree)]
     assert len(stated) == len(set(stated)), 'a pair stated twice'
     want = set()
     for g, _ in floors:
@@ -302,8 +305,8 @@ def test_fault_groups_have_one_advice_and_every_two_members_differ():
 
 def test_no_fault_rule_names_a_system():
     """The rules speak of a system P and its group G; a class's name is in the tables only."""
-    facts = re.sub(r'%.*', '', (HERE / 'policy/faults/facts.llp').read_text())
-    systems = {w for t in re.findall(r'type car_(?:system < class|group < car_system) \{([\w\s]+)\}', facts) for w in t.split()}
+    tree = re.sub(r'%.*', '', (HERE / 'classes/car.llp').read_text())
+    systems = {w for t in re.findall(r'type car_(?:system < class|group < car_system) \{([\w\s]+)\}', tree) for w in t.split()}
     rules = re.sub(r'%.*', '', (HERE / 'policy/faults/faults.llp').read_text())
     named = sorted(w for w in set(re.findall(r'\b[a-z_]+\b', rules)) if w in systems)
     assert not named, named

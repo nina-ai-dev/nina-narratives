@@ -241,6 +241,13 @@ her units by their directory under `../ontology`: so her units have not moved in
 relations keep their names (`is_a`, `within`, `never`). With the cut her whole ontology is 211,833 ground rules
 (207,586 before: one class more).
 
+**What only some images have.** A class the list says under `@ported` is in the tree every image reads, and is dropped
+where no port reaches it; the director's sidecar then lists it as dropped, so a new one moves every image. A class
+under `@beside PATH TYPE` is written in a file of its own instead (the car's: `../ontology/classes/car.llp`, `type
+car_system < class {…}`), which only the compositions that include it have, and no other image moves. A plugin's port
+includes it with the rest (`../ontology/port/terms.llp`). No class of the tree may stand under one of these: the tool
+refuses it.
+
 **What the table says** (`above.tsv`: a class, the nearest classes of the cut above it, the classes of the cut it
 serves). 4,941 other classes reduce to the cut, most to an upper class (1,135 to `information`, 319 to `device`,
 296 to `occurrence`, 245 to `agent`, 210 to `place`; 2,658 only to `thing`: what is intangible, substances,

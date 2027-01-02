@@ -47,15 +47,19 @@ def needs(root, d):
     return [x for x in m.group(1).split() if x != "-"]
 
 
-def type_terms(root):
+def type_terms(root, car=False):
+    """{type: its members}. car: with the classes only a car has (classes/car.llp, a part of the same cut)."""
     types = {}
     for domain in ORDER:
         with open(units.path(root, domain, "facts.llp")) as facts:
             # a subtype's members are its parent's terms (type ported < class {…}: classes only a port brings)
-            for name, parent, body in re.findall(r"^type (\w+)(?: < (\w+))? \{([^}]*)\}", facts.read(), re.M):
-                words = re.sub(r"%[^\n]*", "", body).split()
-                key = parent or name
-                types[key] = types.get(key, []) + words
+            text = facts.read()
+        if car and domain == "classes":
+            text += open(os.path.join(root, "classes", "car.llp")).read()
+        under = {}
+        for name, parent, body in re.findall(r"^type (\w+)(?: < (\w+))? \{([^}]*)\}", text, re.M):
+            key = under[name] = under.get(parent, parent) or name     # a subtype of a subtype: its whole's whole
+            types[key] = types.get(key, []) + re.sub(r"%[^\n]*", "", body).split()
     return types
 
 
@@ -64,7 +68,7 @@ def check_alignment(root):
     from urllib.parse import urlsplit
     import yaml
 
-    terms = type_terms(root)
+    terms = type_terms(root, car=True)
     terms["relation"] = ("ahead", "coming", "over_for", "noted", "wanted", "settles", "piles", "undoes", "consented", "lapsed", "revoked", "may", "barred", "owed", "requested", "unquoted")
     path = Path(units.path(str(root), "meaning", "align.yaml"))
     try:

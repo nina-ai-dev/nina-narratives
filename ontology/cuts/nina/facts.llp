@@ -112,6 +112,27 @@ class(massaging). sub_class(massaging, function).
 class(exterior_lighting). sub_class(exterior_lighting, function).
 class(wiping). sub_class(wiping, function).
 class(tyre). sub_class(tyre, physical_object).
+class(vehicle_system). sub_class(vehicle_system, function).
+class(braking). sub_class(braking, vehicle_control). disjoint(braking, steering).
+class(steering). sub_class(steering, vehicle_control).
+class(wheels). sub_class(wheels, vehicle_system).
+class(restraint). sub_class(restraint, vehicle_system).
+class(traction_battery). sub_class(traction_battery, vehicle_system).
+class(engine). sub_class(engine, power_unit). disjoint(engine, engine_cooling). disjoint(engine, lubrication).
+class(engine_cooling). sub_class(engine_cooling, power_unit). disjoint(engine_cooling, lubrication).
+class(lubrication). sub_class(lubrication, power_unit).
+class(transmission). sub_class(transmission, vehicle_system).
+class(fuel_supply). sub_class(fuel_supply, vehicle_system).
+class(exhaust). sub_class(exhaust, vehicle_system).
+class(charging). sub_class(charging, vehicle_system).
+class(lamps). sub_class(lamps, vehicle_system).
+class(driver_assistance). sub_class(driver_assistance, vehicle_system).
+class(comfort_function). sub_class(comfort_function, vehicle_system).
+class(vehicle_network). sub_class(vehicle_network, vehicle_system).
+class(vehicle_control). sub_class(vehicle_control, vehicle_system).
+class(power_unit). sub_class(power_unit, vehicle_system).
+class(cable_lock). sub_class(cable_lock, lock).
+class(seat_adjusting). sub_class(seat_adjusting, adjusting).
 class(unnamed_a). sub_class(unnamed_a, occurrence).
 class(unnamed_b). sub_class(unnamed_b, occurrence).
 class(unnamed_c). sub_class(unnamed_c, occurrence).

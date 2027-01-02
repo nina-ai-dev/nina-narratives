@@ -1,7 +1,7 @@
 # The car's reports
 
-The systems a fault is reported in are classes of hers (`facts.llp`: `car_system < class`), and no rule names one: a
-rule speaks of a system and of the group it stands under. A source's part is one of these classes, or a
+The systems a fault is reported in are classes of hers (`classes/car.llp`: `car_system < class`, from her
+vocabulary's `domains/vehicle`), and no rule names one: a rule speaks of a system and of the group it stands under. A source's part is one of these classes, or a
 `vehicle_system` where it has none; a maker's pack therefore brings new parts and codes and no new rule. Her host
 tells the atoms below by class, as the contract `interfaces/car/car_faults` says for her host and for the plugin.
 Her host's half is still owed: `ontology/GENERALITY.md`.

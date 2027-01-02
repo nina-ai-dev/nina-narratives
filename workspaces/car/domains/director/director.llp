@@ -19,6 +19,7 @@ include "ontology/policy/driving/driving.llp".
 include "ontology/policy/driving/facts.llp".
 % what a cabin adds to her ways (Volume III; CAR-ONTOLOGY-DESIGN.md on s-c1be9513): what became of a deed, whose an
 % easing is, a cause only surmised, what a cabin has and a home has not, another rider's word, and when she speaks
+include "ontology/classes/car.llp".
 include "ontology/behavior/outcome/outcome.llp".
 include "ontology/behavior/credit/credit.llp".
 include "ontology/behavior/surmise/surmise.llp".

@@ -18,8 +18,12 @@ composition it is the capacity's instance, the one place a type gets its members
 The list may also say `@free CLASS NAME…` (names of no class: a closed type's free ones, under a class of the cut)
 `@ported CLASS…` (classes of the cut that only a plugin's port brings: in the tree unit they are `type ported < class
 {…}`, so an image whose composition says `given: {ported: [ports]}` keeps only those some port reaches, metis-lang
-spec 21 §11), and `@tree PATH` (write the cut once more as a tree unit's facts: `type class`, one `sub_class` each, `disjoint`; her own
-rules and their hosts read ../ontology/classes/facts.llp in that form; the table goes beside it, above.tsv).
+spec 21 §11; the rest its director's sidecar lists as dropped, so a new one moves every image), `@beside PATH TYPE
+CLASS…` (classes of the cut written in a file of their own beside the tree unit, as `type TYPE < class {…}`, or
+`TYPE<PARENT` for a part of another such type: only a composition that includes the file has them, and no other image
+moves), and `@tree PATH` (write the cut once more as a tree unit's facts: `type class`, one `sub_class` each,
+`disjoint`; her own rules and their hosts read ../ontology/classes/facts.llp in that form; the table goes beside it,
+above.tsv).
 
     ontology/tools/cut.py            write
     ontology/tools/cut.py --check    say whether the written files are current
@@ -125,11 +129,16 @@ def files(root=O3):
     for name in cuts(root):
         text = open(os.path.join(root, "cuts", name, "cut")).read()
         listed, free, tree, ported = [], [], None, []
+        beside = collections.OrderedDict()    # path → {(type, its parent): classes}
         for line in text.splitlines():
             words = line.split("#")[0].split()
             if words[:1] == ["@ported"]:    # classes of the cut that only a plugin's port brings (pruned where none does)
                 ported += words[1:]
                 listed += words[1:]
+            elif words[:1] == ["@beside"]:  # classes only a composition that includes this file has (the car's)
+                t, _, parent = words[2].partition("<")
+                beside.setdefault(words[1], collections.OrderedDict()).setdefault((t, parent or "class"), []).extend(words[3:])
+                listed += words[3:]
             elif words[:1] == ["@free"]:      # names of no class of the vocabulary: free ones, under a class of the cut
                 free += [(x, words[1]) for x in words[2:]]
             elif words[:1] == ["@tree"]:    # also write the cut as a tree unit's facts (type class, sub_class, disjoint)
@@ -137,6 +146,7 @@ def files(root=O3):
             else:
                 listed += words
         cut = set(listed)
+        apart = {c: path for path, types in beside.items() for cs in types.values() for c in cs}   # class → its own file
         for x, parent in free:
             if x in classes or parent not in cut:
                 problems.append(f"cuts/{name}: @free {x}: it is a class of the vocabulary, or {parent} is not in the cut")
@@ -178,22 +188,43 @@ def files(root=O3):
             if many:
                 problems.append(f"cuts/{name}: @tree asks one class above each, and {' '.join(many[:5])} have more")
                 continue
+            leaning = sorted({c for c, ps in one.items() for p in ps if apart.get(p) not in (None, apart.get(c))} |
+                             {a for a, b in said if None not in (apart.get(a), apart.get(b)) and apart[a] != apart[b]})
+            if leaning:
+                problems.append(f"cuts/{name}: @beside: {' '.join(leaning[:5])}: what is said of it names a class of another file")
+                continue
+
+            def stated(path):    # the rows of one file: the tree unit's (None), or one written beside it with what it adds
+                at, rows = apart.get, []
+                for c in listed:
+                    row = [f"sub_class({c}, {p})." for p in one[c]] if at(c) == path else []
+                    row += [f"disjoint({a}, {b})." for a, b in said if a == c and path == (at(a) or at(b))]
+                    rows += wrap(row, then="  ") if row else []
+                return rows
             lines = [f"% {tree.split('/')[-3]}/{tree.split('/')[-2]}, the knowledge: the classes her rules reason with, which is under which, and which are",
                      "% never the same thing. DERIVED by ontology/tools/cut.py from ontology3 (the list cuts/" + name + "/cut, the",
                      "% vocabulary's statements): do not edit. A class, and why it is so, is kept in ontology3's modules.",
                      f"catalog onto_classes_facts 2."]
-            lines += wrap([c for c in listed if c not in ported] + [x for x, _ in free], first="type class {", then="  ")
+            lines += wrap([c for c in listed if c not in ported and c not in apart] + [x for x, _ in free], first="type class {", then="  ")
             lines[-1] += "}."
             if ported:   # only a plugin's port brings these: an image keeps those a port reaches (spec 21 §11)
                 lines += ["% classes only a plugin's port brings: an image whose composition says given: {ported: [ports]} keeps",
                           "% those a port reaches, and drops the rest with every row naming them (metis-lang spec 21 §11)"]
                 lines += wrap(ported, first="type ported < class {", then="  ")
                 lines[-1] += "}."
-            for c in listed:
-                lines += wrap([f"sub_class({c}, {p})." for p in one[c]] + [f"disjoint({a}, {b})." for a, b in said if a == c], then="  ") if one[c] or any(a == c for a, _ in said) else []
+            lines += stated(None)
             lines += ["% free names: a closed type cannot take a new name, but it holds a few free ones"]
             lines += wrap([f"sub_class({x}, {parent})." for x, parent in free])
             exports[os.path.normpath(os.path.join("cuts", name, tree))] = "\n".join(lines) + "\n"
+            for path, types in beside.items():
+                stem = os.path.splitext(os.path.basename(path))[0]
+                lines = [f"% classes/{stem}: more classes of hers, for the compositions that include this file after classes/facts.llp; no other",
+                         "% image has them or moves for them. DERIVED by ontology/tools/cut.py (@beside in the list cuts/" + name + "/cut): do not",
+                         "% edit. A class, and why it is so, is kept in ontology's modules.", f"catalog onto_classes_{stem} 1."]
+                for (t, parent), cs in types.items():
+                    lines += wrap(cs, first=f"type {t} < {parent} {{", then="  ")
+                    lines[-1] += "}."
+                exports[os.path.normpath(os.path.join("cuts", name, path))] = "\n".join(lines + stated(path)) + "\n"
         rows = [(c, nearest(c, cut, above)) for c in sorted(classes - cut)]
         sv = {c: served(c, cut, above, serves) for c, _ in rows}
         out[f"{d}/above.tsv"] = "".join(f"{c}\t{' '.join(ps)}\t{' '.join(sv[c])}\n" for c, ps in rows)

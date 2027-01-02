@@ -1,5 +1,5 @@
 % car_faults: what the car reports as wrong with one of its systems, as her rules read it (car_faults.yaml).
-% Declarations only. A system is a class of hers (ontology/policy/faults/facts.llp holds the same list under
+% Declarations only. A system is a class of hers (ontology/classes/car.llp holds the same list under
 % `class`); a source's own word for a part is in no name here. Each atom is told once, with the beat it belongs to,
 % and withdrawn after: what is open is kept by her rules, not told again by her world.
 catalog car_faults_iface 1.
