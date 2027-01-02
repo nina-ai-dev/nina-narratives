@@ -1,14 +1,18 @@
 scene: V03-C07-S02
 director: ../../domains/director
 beats:
+  - says: How far the battery goes, and how long the charging takes, are told as estimates.
+    tells: ["estimate_told(traction_battery,forecast)", "estimate_told(charging,forecast)"]
+    expect: [estimate_stands(traction_battery), estimate_stands(charging)]
+    never: [say_revision]
   - says: The range estimate has fallen on the climb. Say that it changed.
-    tells: [estimate_changed(range_left)]
-    expect: [say_revision(range_left)]
+    tells: ["value_moved(traction_battery,forecast)"]
+    expect: [say_revision(traction_battery)]
     never: [pass_on]
   - says: At the charger the revised time is shorter.
-    tells: [car(parked), estimate_changed(time_left)]
-    expect: [say_revision(time_left)]
-    never: [say_revision(range_left), pass_on]
+    tells: [car(parked), "value_moved(charging,forecast)"]
+    expect: [say_revision(charging)]
+    never: [say_revision(traction_battery), pass_on]
   - says: No further change.
     tells: [car(parked)]
     never: [say_revision]

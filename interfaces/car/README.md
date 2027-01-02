@@ -1,4 +1,4 @@
-# The car's world: five contracts
+# The car's world: the contracts
 
 Her semantic world in a car, as contracts in the form of `interfaces/world/` (see [the interfaces' page](../README.md), kind 2): what crosses between her rules and the outside. No Live composition includes this folder.
 
@@ -9,6 +9,9 @@ Her semantic world in a car, as contracts in the form of `interfaces/world/` (se
 | [`car_cabin`](car_cabin.yaml) | who is where, what is there to use and permitted, how the people a shared thing reaches stand to it, what somebody said they want, the seat a request came from | IVX and her own core |
 | [`car_reach`](car_reach.yaml) | `reach(free \| at_end \| fixed \| barred \| absent \| unseen)` for what somebody asks to change, and `outcome(asked \| confirmed \| refused \| overtaken \| not_seen)` once it was passed on: one vocabulary for every plugin of the car | the plugin that keeps the thing |
 | [`car_things`](car_things.yaml) | of a thing a plugin keeps: `thing_at(thing, place)`, `part_of(thing, whole)`, `stands(thing, opened \| closed \| ajar \| stands_unknown)`, `condition(thing, sound \| worn \| low \| defect \| blocked \| condition_unknown)`, and `asked_of(thing)`, the thing the person named | the plugin that keeps the thing; her core for `asked_of` |
+| [`car_standing`](car_standing.yaml) | of what belongs to the thing a person asked for, by class, for her director: `class_stands(class, opened \| closed \| ajar \| stands_unknown)` | her host, from `car_things` |
+| [`car_forecast`](car_forecast.yaml) | `value_moved(class, origin)`: an estimate has changed, or is an estimate no more | whoever makes the estimate; nobody yet |
+| [`car_fit`](car_fit.yaml) | of a place of a class: `room_at(class, fits \| no_fit \| fit_unknown)` and `way_out_at(class, ..)` | what measures the car's surroundings; nothing yet |
 
 Where each thing of the car is in the vehicle's signals is not here: it is `ontology/fields/car.yaml`, one table held to the signal set by a test (`ontology/test_car_field.py`). Beside it, held by the same test: `ontology/fields/car-conditions.yaml` (which deed on which class is barred in which state of the car; no column for a person, a seat or a role) and `ontology/fields/car-amiss.yaml` (what stands as it should not; a row is on only by the owner's word, which the row carries; one is: a door open while driving).
 

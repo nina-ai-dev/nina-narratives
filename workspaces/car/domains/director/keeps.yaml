@@ -18,4 +18,5 @@ keeps: [pursuing, budget, patience, awaits, serves, waits_on, doing, asks, asked
   leave_stands, leave_asked,  # policy/audience_leave
   reminder_open, story_mark,  # policy/outstanding
   choice_asked,  # policy/referent
+  estimate_stands,  # policy/forecast: an estimate a person was told
   fault_open, fault_told, fault_wait, fault_later, fault_flaps, fault_prompt, fault_goodbye]  # policy/faults

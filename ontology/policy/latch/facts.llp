@@ -1,5 +1,12 @@
 catalog onto_latch_facts 1.
+% how a thing that opens, shuts or locks stands: the car's contract (interfaces/car/car_standing, held equal by a test)
+type stands {opened closed ajar stands_unknown}.
+% why it is not done: not from here unless parked; it is not known whether the car is parked; it is locked
 type latch_word {park_first parking_unread secured_door}.
-at_latch(open, door).
-parking_bar(started, park_first). parking_bar(driving, park_first).
-parking_bar(state_unknown, parking_unread).
+state_word(started, park_first). state_word(driving, park_first). state_word(state_unknown, parking_unread).
+% once the state of the car admits it, asking for a door is the yes to it (V03-C05-S02). To unlock is asked as every
+% lasting deed is. The other deeds of the table are mild: they are not held, and need no line here.
+type latch_yes {asking_is_yes ask_still}.
+on_asking(open, door, asking_is_yes). on_asking(open, lock, ask_still).
+% what a closed thing holds
+held_shut(open, door, lock, closed).

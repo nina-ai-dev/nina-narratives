@@ -1,0 +1,5 @@
+% only the other one was told (control)
+assert estimate_stands(journey)
+assert value_moved(rain,forecast)
+run 50
+state

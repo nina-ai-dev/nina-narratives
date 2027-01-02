@@ -1,0 +1,12 @@
+catalog onto_road_offer_sim 1.
+layers (dyn).
+stages (act).
+include "../../driving/driving.llp".
+include "../../driving/facts.llp".
+include "../../moment/moment.llp".
+include "../../moment/facts.llp".
+include "../../wakefulness/wakefulness.llp".
+include "../../wakefulness/facts.llp".
+include "../../helm/helm.llp".
+include "../../helm/facts.llp".
+include "../road_offer.llp".

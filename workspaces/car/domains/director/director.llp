@@ -35,6 +35,7 @@ include "ontology/policy/helm/facts.llp".
 include "ontology/behavior/moot/moot.llp".
 include "ontology/policy/latch/latch.llp".
 include "ontology/policy/latch/facts.llp".
+include "ontology/policy/latch/conditions.llp".
 include "ontology/policy/accounts/accounts.llp".
 include "ontology/policy/accounts/facts.llp".
 include "ontology/policy/listener/listener.llp".
@@ -53,8 +54,10 @@ include "ontology/policy/outstanding/outstanding.llp".
 include "ontology/policy/outstanding/facts.llp".
 include "ontology/policy/referent/referent.llp".
 include "ontology/policy/referent/facts.llp".
-include "ontology/policy/road_context/road_context.llp".
-include "ontology/policy/road_context/facts.llp".
+include "ontology/policy/forecast/forecast.llp".
+include "ontology/policy/fit/fit.llp".
+include "ontology/policy/fit/facts.llp".
+include "ontology/policy/road_offer/road_offer.llp".
 include "ontology/policy/faults/faults.llp".
 include "ontology/policy/faults/facts.llp".
 % what her screens' actions are about: telling fits a statement and a feed before them ("read it to me")

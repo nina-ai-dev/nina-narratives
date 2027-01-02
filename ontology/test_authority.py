@@ -179,7 +179,7 @@ DRIVING = {'put_shown', 'put_spoken'}   # ontology/policy/driving: how a questio
 CABIN = ['behavior/outcome/outcome', 'behavior/credit/credit', 'behavior/surmise/surmise', 'behavior/cabin/cabin', 'behavior/cabin/facts',
          'behavior/courtesy/courtesy', 'policy/moment/moment', 'policy/moment/facts',
          'policy/wakefulness/wakefulness', 'policy/wakefulness/facts', 'policy/helm/helm', 'policy/helm/facts', 'behavior/moot/moot',
-         'policy/latch/latch', 'policy/latch/facts',
+         'policy/latch/latch', 'policy/latch/facts', 'policy/latch/conditions',
          'policy/accounts/accounts', 'policy/accounts/facts',
          'policy/listener/listener', 'policy/listener/facts',
          'policy/sharing/sharing', 'policy/sharing/facts',
@@ -189,7 +189,7 @@ CABIN = ['behavior/outcome/outcome', 'behavior/credit/credit', 'behavior/surmise
          'policy/audience_leave/audience_leave', 'policy/audience_leave/facts',
          'policy/outstanding/outstanding', 'policy/outstanding/facts',
          'policy/referent/referent', 'policy/referent/facts',
-         'policy/road_context/road_context', 'policy/road_context/facts',
+         'policy/forecast/forecast', 'policy/fit/fit', 'policy/fit/facts', 'policy/road_offer/road_offer',
          'policy/faults/faults', 'policy/faults/facts']
 
 

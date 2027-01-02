@@ -1,0 +1,6 @@
+% to unlock is barred on the way, whoever asks; parked it is asked as before (control)
+assert asker(owner)
+assert car(parked)
+assert asked(open,lock)
+run 50
+state

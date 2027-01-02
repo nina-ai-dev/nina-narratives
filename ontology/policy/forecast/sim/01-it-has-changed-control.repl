@@ -1,0 +1,4 @@
+% nobody was told it (control)
+assert value_moved(journey,forecast)
+run 50
+state

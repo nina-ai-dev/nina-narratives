@@ -1,5 +1,0 @@
-% tree
-assert fit_question
-assert body_fits
-run 50
-state

@@ -1,0 +1,5 @@
+% a habit does not: it is believed less than a forecast (control)
+assert estimate_stands(journey)
+assert value_moved(journey,assumed)
+run 50
+state

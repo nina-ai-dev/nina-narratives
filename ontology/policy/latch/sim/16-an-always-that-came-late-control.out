@@ -1,0 +1,2 @@
+car(parked) 1
+release_always(open,lock) 1

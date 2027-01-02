@@ -1,0 +1,4 @@
+% what was read is no estimate, and nothing is kept of it (control)
+assert estimate_told(journey,sensed)
+run 50
+state

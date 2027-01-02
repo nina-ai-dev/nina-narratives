@@ -78,9 +78,9 @@ world.
   inputs wait for the car's assistance signals.
 - `wakefulness`: its types are the states of one reading, which is right; the reading (the driver's state) has no
   sensor yet. It is told by a table of her world when the radar is in.
-- `latch`: its rules are an interlock (a deed on a class barred by the state of the car) and read the same thing as
-  `fields/car-conditions.yaml`, which her host and the plugin already hold. One of the two goes: the table stays,
-  and `lock_engaged` becomes `stands` of the class lock.
+- `latch` is restated: the car's interlock over any deed and class of `fields/car-conditions.yaml`, from which its
+  facts are made (`ontology/tools/conditions.py`, held by a test). That a lock is closed is `class_stands(lock,
+  closed)` (`interfaces/car/car_standing`), which nothing tells yet.
 - `listener`: extends moment's `weight`; small, and fed by nothing (`quiet_for`).
 
 **Says again what a general unit says, in words of its own:**
@@ -99,10 +99,13 @@ world.
   against sensed.
 
 **A scene written down** (flags with no subject, placeholders for things, all inference left to a host that would
-have to compute each flag): `confidence`, `audience_leave`, `road_context`. Each needs its notion first: who is
+have to compute each flag): `confidence`, `audience_leave`. Each needs its notion first: who is
 within hearing (a reading of presence by place, not `listener_here`); whom a shown thing was made for (a role and
-an audience on the record, not `original_company`); what a forecast is of (a quality with an origin `forecast`,
-which evidence already ranks, not `range_left`). Until then they are in the image and do nothing.
+an audience on the record, not `original_company`). Until then they are in the image and do nothing.
+The third, `road_context`, was three scenes and is three units: `forecast` (an estimate she told, and its change: a
+class and an origin of evidence's), `fit` (does the car fit at a place of a class, and can its people get out) and
+`road_offer` (a yes to what the road offers now, in `helm`'s atoms). What tells each is in its README; nothing does
+yet, except a contract for the first two (`interfaces/car/car_forecast`, `car_fit`).
 
 ## What this review changed
 
@@ -132,6 +135,6 @@ which evidence already ranks, not `range_left`). Until then they are in the imag
 6. **The vocabulary.** The car's systems and the manoeuvres move into `domains/vehicle` with their alignment, so a
    plugin's port can name them (`is_a(its_part, braking)`; a port compiles against the cut, and a class stated in a
    unit is not in it) and `above.tsv` judges a pack's unknown part. Done with the cut's keeper: its files are shared.
-7. **`confidence`, `audience_leave`, `road_context`**: their notions first (above), then the rules again; or out of
-   the image.
+7. **`confidence`, `audience_leave`**: their notions first (above), then the rules again; or out of the image.
+   `forecast`, `fit`, `road_offer` and `latch`'s lock: fed, from their contracts and READMEs.
 8. **`later` without code of its own; `credit`, `sharing`, `location`, `listener`, `helm`, `wakefulness` fed.**

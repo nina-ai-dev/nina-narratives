@@ -1,0 +1,14 @@
+% ontology/policy/latch, the conditions: which deed on which class is barred in which state of the car. DERIVED by
+% ontology/tools/conditions.py from ontology/fields/car-conditions.yaml, which has the reason for each row and the
+% owner's word for it: do not edit. For each deed on a class with a row, every state of the car stands in one fact.
+catalog onto_latch_conditions 1.
+admits(open, window, parked). admits(open, window, started).
+admits(open, window, driving). refuses(open, window, state_unknown).
+admits(open, door, parked). refuses(open, door, started).
+refuses(open, door, driving). refuses(open, door, state_unknown).
+admits(open, lock, parked). refuses(open, lock, started).
+refuses(open, lock, driving). refuses(open, lock, state_unknown).
+admits(shut, door, parked). refuses(shut, door, started).
+refuses(shut, door, driving). refuses(shut, door, state_unknown).
+admits(shut, lock, parked). refuses(shut, lock, started).
+refuses(shut, lock, driving). refuses(shut, lock, state_unknown).

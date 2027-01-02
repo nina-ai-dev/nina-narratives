@@ -39,8 +39,8 @@ feeders:
       (rules.keep) and its occasion is an edge of her world''s table (fields/car-readings.yaml), so no code of this
       unit''s own is left'}
 
-flags_of_the_turn: [asker_drives, asker_rides, asker_unplaced, call_answered, fault_start, question_due, talking,
-  trip_ended, went_busy]
+flags_of_the_turn: [asker_drives, asker_rides, asker_unplaced, call_answered, fault_start, next_one, question_due,
+  talking, trip_ended, went_busy]
 
 debts:
   policy/driving: [asker_drives, asker_rides, asker_unplaced]
@@ -50,7 +50,7 @@ debts:
   policy/moment: [talking, went_busy]
   policy/wakefulness: [call_answered, calling, driver_is, headed]
   policy/helm: [helm, road_says, road_seen, unwish]
-  policy/latch: [lock_engaged]
+  policy/latch: [class_stands]
   policy/accounts: [account_answer, account_end, differs]
   policy/listener: [quiet_for]
   policy/sharing: [affected_answer, private_way, reaches_activity, share_answer, share_end]
@@ -62,8 +62,9 @@ debts:
   policy/outstanding: [matter_settled, notice_due, recording_on, remind_me, story_again, story_end, story_stop,
     teller_live]
   policy/referent: [auto_undo, check_item, choice_end, choice_needed, current_zone, for_speaker, has_reading, manual_only]
-  policy/road_context: [body_fits, estimate_changed, exit_clear, fit_question, next_one, option_passed, option_yes,
-    road_topic, same_option]
+  policy/forecast: [estimate_told, value_moved]
+  policy/fit: [fit_asked, room_at, way_out_at]
+  policy/road_offer: [next_one, road_offers, yes_to]
   policy/faults: [fault_ask, fault_back, fault_came, fault_check, fault_cleared, fault_defer_me, fault_silent, fault_start,
     fault_worse]
 
@@ -72,14 +73,13 @@ things:
   policy/accounts: [fitting, account_word, account_source]
   policy/audience_leave: [company_key]
   policy/outstanding: [matter_key]
-  policy/road_context: [forecast_kind]
 
 words:
   policy/driving: [car_state]
   policy/moment: [road_state, weight]
   policy/wakefulness: [call_state, driver_state, heading]
   policy/helm: [helm_state, road_word, tell, word_state]
-  policy/latch: [latch_word]
+  policy/latch: [latch_word, latch_yes, stands]
   policy/sharing: [share_choice, share_word]
   policy/later: [later_word, occasion]
   policy/location: [place_word, placement]
@@ -87,13 +87,11 @@ words:
   policy/audience_leave: [viewing_word]
   policy/outstanding: [story_instruction]
   policy/referent: [referent_word]
-  policy/road_context: [context_word]
+  policy/fit: [fit, fit_word]
   policy/faults: [fault_drive, fault_kind, fault_weight]
 
 flags:
-  policy/latch: [lock_engaged]
   policy/confidence: [confidence_touched, listener_here, nobody_else, offer_declined, offer_end, offer_ready]
   policy/audience_leave: [copy_wanted, item_end, maker_speaks, take_down]
   policy/outstanding: [recording_on, story_again, story_end, story_stop, teller_live]
   policy/referent: [check_item, current_zone, for_speaker, has_reading, manual_only]
-  policy/road_context: [body_fits, exit_clear, fit_question, next_one]

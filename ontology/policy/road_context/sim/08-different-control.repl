@@ -1,4 +1,0 @@
-% different (control)
-assert road_topic(pass_ahead)
-run 50
-state

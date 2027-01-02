@@ -1,0 +1,4 @@
+asker(standing) 1
+car(parked) 1
+consented(open,lock) 1
+go(open,lock) 1

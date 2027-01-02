@@ -1,0 +1,8 @@
+% car_standing: how the things that belong to what a person asked for stand, by class, as her director reads it
+% (car_standing.yaml). Declarations only. car_things says it of a plugin's individual, for that plugin's own rules; her
+% director knows classes and no individual, so her host gives it the same word for the class. One family of words for
+% both, declared in car_things.
+catalog car_standing_iface 1.
+types (class stands).
+namespace car_standing_iface produce (dyn).
+pred class_stands(class, stands) : car_standing_iface.   % a reading, told with an asking: one of the four for a class

@@ -3,10 +3,10 @@ director: ../../domains/director
 never: [go, held, doubt]
 beats:
   - says: Lida asks from the pavement. Her door is locked.
-    stands: [asker(member), car(parked), lock_engaged]
+    stands: [asker(member), car(parked), "class_stands(lock,closed)"]
     tells: ["asked(open,door)"]
     expect: ["turned_away(open,door)", latch_says(secured_door)]
   - never: [latch_says]
   - says: Elena unlocks it herself.
-    ends: [lock_engaged]
+    ends: ["class_stands(lock,closed)"]
     never: [latch_says, turned_away]

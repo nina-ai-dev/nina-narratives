@@ -1,0 +1,7 @@
+% the wheel is being handed over: she is silent (control)
+assert yes_to(lane_left)
+assert road_offers(lane_left)
+assert asker_rides
+assert helm(handing_over)
+run 50
+state

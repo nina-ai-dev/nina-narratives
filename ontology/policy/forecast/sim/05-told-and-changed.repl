@@ -1,0 +1,5 @@
+% told and changed in one breath: she says the change
+assert estimate_told(journey,forecast)
+assert value_moved(journey,forecast)
+run 50
+state

@@ -1,3 +1,0 @@
-catalog onto_road_context_facts 1.
-type forecast_kind {range_left time_left}.
-type context_word {which_subject check_again car_only both_fit fit_unconfirmed}.

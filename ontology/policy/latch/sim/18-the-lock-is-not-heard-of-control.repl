@@ -1,0 +1,7 @@
+% a lock that is not heard of is not called locked; one that is closed holds the door and not itself (control)
+assert asker(owner)
+assert car(parked)
+assert class_stands(lock,closed)
+assert asked(open,lock)
+run 50
+state

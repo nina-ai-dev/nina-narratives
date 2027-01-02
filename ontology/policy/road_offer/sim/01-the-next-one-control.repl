@@ -1,0 +1,5 @@
+% nothing is on offer: which one? (control)
+assert next_one
+assert asker_drives
+run 50
+state

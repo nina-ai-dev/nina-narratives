@@ -2,10 +2,10 @@ scene: V03-C11-S02
 director: ../../domains/director
 beats:
   - says: They were discussing exits. The next one is the right turn.
-    tells: [helm(assisted), asker_drives, next_one, road_topic(turn_right)]
+    tells: [helm(assisted), asker_drives, next_one, road_offers(turn_right)]
     expect: [ask_afresh(turn_right)]
     never: [pass_on]
   - says: The turning is still available and Elena confirms it.
-    tells: [helm(assisted), asker_drives, option_yes(turn_right), same_option(turn_right)]
+    tells: [helm(assisted), asker_drives, yes_to(turn_right), road_offers(turn_right)]
     expect: [pass_on(turn_right)]
     never: [pass_on(pass_ahead)]

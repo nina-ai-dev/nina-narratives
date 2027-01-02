@@ -25,3 +25,4 @@ include "../../wakefulness/wakefulness.llp".
 include "../../wakefulness/facts.llp".
 include "../latch.llp".
 include "../facts.llp".
+include "../conditions.llp".

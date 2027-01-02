@@ -1,0 +1,6 @@
+% whatever is known of the doors (control)
+assert fit_asked(stop)
+assert room_at(stop,no_fit)
+assert way_out_at(stop,fit_unknown)
+run 50
+state

@@ -1,0 +1,3 @@
+estimate_stands(journey) 1
+estimate_stands(rain) 1
+say_revision(rain) 1

@@ -2,7 +2,7 @@ scene: V03-C05-S02-control
 director: ../../domains/director
 never: [go, held, doubt]
 beats:
-  - stands: [asker(member), car(parked), lock_engaged]
+  - stands: [asker(member), car(parked), "class_stands(lock,closed)"]
     tells: ["asked(open,door)"]
     expect: ["turned_away(open,door)", latch_says(secured_door)]
   - never: [latch_says]

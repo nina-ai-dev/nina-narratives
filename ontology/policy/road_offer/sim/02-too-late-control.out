@@ -1,0 +1,5 @@
+asker_drives 1
+helm(assisted) 1
+pass_on(turn_right) 1
+road_offers(turn_right) 1
+wish_out(turn_right,not_told) 1

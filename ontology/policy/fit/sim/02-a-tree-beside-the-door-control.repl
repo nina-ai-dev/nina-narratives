@@ -1,0 +1,6 @@
+% the same where the way out is not known (control)
+assert fit_asked(stop)
+assert room_at(stop,fits)
+assert way_out_at(stop,fit_unknown)
+run 50
+state

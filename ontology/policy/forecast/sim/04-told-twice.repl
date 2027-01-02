@@ -1,0 +1,6 @@
+% told twice, it stands once
+assert estimate_stands(journey)
+assert estimate_told(journey,forecast)
+assert estimate_told(journey,forecast)
+run 50
+state

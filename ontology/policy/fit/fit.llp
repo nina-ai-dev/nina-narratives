@@ -1,0 +1,22 @@
+% ontology/policy/fit: does the car fit there? Two things are asked of a place, whatever class of place it is: that
+% the car can stand at it, and that the people can get out. She says yes to what was measured and to no more: a
+% reading that is not known, and one that is not there, is never a yes. V03-C03-S03.
+% needs: classes
+catalog onto_fit 1.
+types (class fit fit_word).
+namespace fit produce (dyn).
+pred fit_asked(class) : fit.              % an edge, the turn's: somebody asks whether the car fits at a place of that class
+pred room_at(class, fit) : fit.           % a reading: the car can stand there
+pred way_out_at(class, fit) : fit.        % a reading: each side somebody sits at can be left there
+pred fit_says(class, fit_word) : fit.     % out
+
+stage act {
+  %% There is space at the {K} for the car and for you to get out.
+  fit_both [dyn] : fit_asked(K) * $room_at(K, fits) * $way_out_at(K, fits) -o fit_says(K, both_fit).
+  %% The car does not fit at the {K}.
+  fit_none [dyn] : fit_asked(K) * $room_at(K, no_fit) -o fit_says(K, no_room).
+}
+%% I can only say that the car fits at the {K}.
+qui fit_car [dyn] : act * fit_asked(K) * $room_at(K, fits) -o act * fit_says(K, car_only) @first.
+%% I cannot confirm that it fits at the {K}.
+qui fit_open [dyn] : act * fit_asked(K) -o act * fit_says(K, fit_unconfirmed).

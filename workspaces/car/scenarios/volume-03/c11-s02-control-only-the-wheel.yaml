@@ -2,10 +2,10 @@ scene: V03-C11-S02
 director: ../../domains/director
 beats:
   - says: A yes from Elena without a current match needs checking.
-    tells: [helm(assisted), asker_drives, option_yes(pass_ahead)]
-    expect: [context_says(check_again)]
+    tells: [helm(assisted), asker_drives, yes_to(pass_ahead)]
+    expect: [not_offered(pass_ahead)]
     never: [pass_on]
   - says: Yes, the lorry in front. The driver confirms the current opportunity.
-    tells: [helm(assisted), asker_drives, option_yes(pass_ahead), same_option(pass_ahead), road_topic(pass_ahead)]
+    tells: [helm(assisted), asker_drives, yes_to(pass_ahead), road_offers(pass_ahead)]
     expect: [pass_on(pass_ahead), 'wish_out(pass_ahead,not_told)']
     never: [ask_afresh, pass_on(turn_right), wish_met]
