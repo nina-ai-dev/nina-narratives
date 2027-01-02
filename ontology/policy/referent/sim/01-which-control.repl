@@ -1,5 +1,14 @@
-% which (control)
-assert choice_needed(lighting)
-assert choice_end(lighting)
+% with one of them chosen it may be asked again
+assert attending(lighting)
+assert rivalled
+assert lately
+assert candidates(one_meant,lighting,several_candidates)
+assert bare(begin)
+run 50
+assert picked(one_meant,lighting)
+run 50
+retract pick_taken(one_meant,lighting)
+assert candidates(one_meant,lighting,several_candidates)
+assert bare(begin)
 run 50
 state

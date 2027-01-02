@@ -2,10 +2,10 @@ scene: V03-C03-S05
 director: ../../domains/director
 beats:
   - says: Which lamp do you mean?
-    tells: [choice_needed(lighting), car(parked)]
-    expect: [referent_says(which_item), choice_asked(lighting)]
-    never: [try_next, go]
-  - says: The port cannot restore it. Do not try one or ask twice.
-    tells: [choice_needed(lighting), car(parked)]
+    tells: [attending(lighting), lately, rivalled, "candidates(one_meant,lighting,several_candidates)", bare(begin), car(parked)]
+    expect: ["picking(one_meant,lighting)", choice_asked(lighting)]
+    never: [try_next, go, which]
+  - says: The car does not say how the lamps stand, so none can be put back. Do not try one or ask twice.
+    tells: [attending(lighting), lately, rivalled, "candidates(one_meant,lighting,several_candidates)", bare(begin), car(parked)]
     expect: [choice_asked]
-    never: [referent_says, go, try_next]
+    never: [picking, which, go, try_next]

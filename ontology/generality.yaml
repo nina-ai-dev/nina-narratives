@@ -14,6 +14,7 @@
 #           the turn, herself, or the one car, road or trip, and are no debt.
 
 
+
 feeders:
   answerer: {by: link, where: 'nina-core core/seats.go: who answers for a deed on a class, from the turn'}
   question_due: {by: link, where: 'nina-core core/car.go: with every asking in a car'}
@@ -51,16 +52,14 @@ debts:
   policy/wakefulness: [call_answered, calling, driver_is, headed]
   policy/helm: [helm, road_says, road_seen, unwish]
   policy/latch: [lock_engaged]
-  policy/accounts: [said_so, stands_anew, stands_at]   # stands_at by interfaces/car/car_things (standing, place), when a host tells it
+  policy/accounts: [said_so, stands_anew, stands_at]
   policy/listener: [quiet_for]
   policy/sharing: [affected_answer, private_way, reaches_activity, share_answer, share_end]
   policy/location: [place_unclear]
-  policy/confidence: [confidence_touched, listener_here, nobody_else, offer_declined, offer_end, offer_ready, word_cancelled,
-    word_promised, word_time]
-  policy/audience_leave: [audience_now, copy_wanted, item_end, maker_allows, maker_speaks, show_for, showing_for,
-    take_down]
+  policy/confidence: [asks_after, company, confidence_over, confided, word_promised]
+  policy/audience_leave: [has_maker, leave_word, maker_asks]
   policy/outstanding: [in_person, notice_due, remind_me]
-  policy/referent: [auto_undo, check_item, choice_end, choice_needed, current_zone, for_speaker, has_reading, manual_only]
+  policy/referent: [asker_seat, condition, meant_here]
   policy/road_context: [body_fits, estimate_changed, exit_clear, fit_question, next_one, option_passed, option_yes,
     road_topic, same_option]
   policy/faults: [fault_ask, fault_back, fault_came, fault_check, fault_cleared, fault_defer_me, fault_silent, fault_start,
@@ -68,7 +67,6 @@ debts:
 
 things:
   policy/helm: [manoeuvre]
-  policy/audience_leave: [company_key]
   policy/road_context: [forecast_kind]
 
 words:
@@ -77,19 +75,15 @@ words:
   policy/wakefulness: [call_state, driver_state, heading]
   policy/helm: [helm_state, road_word, tell, word_state]
   policy/latch: [latch_word]
-  policy/accounts: [stands]   # the states of one reading: the family of interfaces/car/car_things
   policy/sharing: [share_choice, share_word]
   policy/later: [later_word, occasion]
   policy/location: [place_word, placement]
-  policy/confidence: [confidence_word, word_mode]
-  policy/audience_leave: [viewing_word]
-  policy/referent: [referent_word]
+  policy/confidence: [company_state, confidence_word, word_mode]
+  policy/referent: [condition, placing]
   policy/road_context: [context_word]
   policy/faults: [fault_drive, fault_kind, fault_weight]
+  policy/accounts: [stands]
 
 flags:
   policy/latch: [lock_engaged]
-  policy/confidence: [confidence_touched, listener_here, nobody_else, offer_declined, offer_end, offer_ready]
-  policy/audience_leave: [copy_wanted, item_end, maker_speaks, take_down]
-  policy/referent: [check_item, current_zone, for_speaker, has_reading, manual_only]
   policy/road_context: [body_fits, exit_clear, fit_question, next_one]

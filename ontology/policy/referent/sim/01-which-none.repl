@@ -1,0 +1,10 @@
+% nobody meant any of them: the question is over
+assert attending(lighting)
+assert rivalled
+assert lately
+assert candidates(one_meant,lighting,several_candidates)
+assert bare(begin)
+run 50
+assert pick_none(one_meant,lighting)
+run 50
+state

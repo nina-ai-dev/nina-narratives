@@ -1,1 +1,4 @@
-has_reading 1
+attending(feed) 1
+lately 1
+meant(tell,feed) 1
+single 1

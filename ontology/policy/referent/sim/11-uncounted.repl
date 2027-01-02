@@ -1,0 +1,7 @@
+% nobody counted them: attention asks which, as at home
+assert attending(window)
+assert rivalled
+assert lately
+assert bare(open)
+run 50
+state

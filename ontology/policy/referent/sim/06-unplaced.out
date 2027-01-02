@@ -1,2 +1,2 @@
-asker_unplaced 1
-referent_says(locate_speaker) 1
+ask_where(heating) 1
+asker_seat(unnamed) 1

@@ -1,5 +1,8 @@
-% inside
-assert check_item
-assert has_reading
+% the car reports how the light is: she tells it
+assert attending(lighting)
+assert single
+assert lately
+assert bare(tell)
+assert condition(lighting,low)
 run 50
 state

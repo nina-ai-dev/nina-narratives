@@ -1,6 +1,6 @@
-% hand
-assert manual_only
+% asked in words: by its own control
 assert asked(set,adjusting)
+assert requested(set,adjusting)
 assert asker(owner)
 run 50
 state

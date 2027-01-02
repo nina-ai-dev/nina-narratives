@@ -1,3 +1,2 @@
-asker_drives 1
-current_zone 1
-use_here 1
+asker_seat(named) 1
+at_asker(heating) 1

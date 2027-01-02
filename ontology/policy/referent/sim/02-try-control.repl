@@ -1,5 +1,10 @@
-% try (control)
-assert auto_undo(lighting)
+% to put one out is no trial: asked
+assert attending(lighting)
+assert rivalled
+assert lately
+assert candidates(one_meant,lighting,several_candidates)
+assert bare(end)
+assert still(lighting,here)
 assert car(parked)
 run 50
 state

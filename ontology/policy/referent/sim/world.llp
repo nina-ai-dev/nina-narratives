@@ -28,5 +28,11 @@ include "../../sharing/sharing.llp".
 include "../../sharing/facts.llp".
 include "../../location/location.llp".
 include "../../location/facts.llp".
+include "../../../behavior/attention/attention.llp".
+include "../../../behavior/attention/facts.llp".
+include "../../../behavior/attention/intents.llp".
+include "../../../behavior/pick/pick.llp".
+include "../../../behavior/pick/facts.llp".
 include "../referent.llp".
 include "../facts.llp".
+#plugin ../../../weights.py:make

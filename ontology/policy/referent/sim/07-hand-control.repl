@@ -1,4 +1,5 @@
-% hand (control)
+% the control itself was turned
+assert asked(set,adjusting)
 assert asker(owner)
 run 50
 state

@@ -4,8 +4,8 @@ beats:
   - says: The physical rotary control is a separate input.
     tells: [car(parked), asker(owner), 'asked(set,adjusting)']
     expect: ['go(set,adjusting)']
-    never: [referent_says]
+    never: [use_control]
   - says: The voice can ask for light.
-    tells: [car(parked), asker(owner), 'asked(begin,lighting)']
+    tells: [car(parked), asker(owner), 'asked(begin,lighting)', 'requested(begin,lighting)']
     expect: ['go(begin,lighting)']
-    never: [referent_says, 'go(set,adjusting)']
+    never: [use_control, 'go(set,adjusting)']

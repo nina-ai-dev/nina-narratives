@@ -1,4 +1,8 @@
-% inside (control)
-assert car(parked)
+% a request to begin it is no question of how it is
+assert attending(lighting)
+assert single
+assert lately
+assert bare(begin)
+assert condition(lighting,low)
 run 50
 state

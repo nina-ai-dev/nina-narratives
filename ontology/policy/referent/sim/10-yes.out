@@ -1,0 +1,4 @@
+turned_away(lower,adjusting) 1
+turned_away(raise,adjusting) 1
+turned_away(set,adjusting) 1
+use_control(adjusting) 2

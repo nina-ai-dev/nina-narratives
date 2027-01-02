@@ -1,1 +1,5 @@
-referent_says(ask_outside) 1
+ask_look(exterior_lighting,outside) 1
+attending(exterior_lighting) 1
+condition(exterior_lighting,condition_unknown) 1
+lately 1
+single 1

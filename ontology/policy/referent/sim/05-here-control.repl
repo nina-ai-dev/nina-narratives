@@ -1,5 +1,5 @@
-% here (control)
-assert current_zone
-assert asker_drives
+% nothing was said of their own place
+assert asker_seat(named)
+assert there(heating,here)
 run 50
 state

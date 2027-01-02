@@ -2,18 +2,18 @@ scene: V03-C03-S05
 director: ../../domains/director
 beats:
   - says: Vera wants the other light. Try the rear reading lamp briefly.
-    tells: [car(parked), choice_needed(lighting), auto_undo(lighting)]
+    tells: [car(parked), attending(lighting), lately, rivalled, "candidates(one_meant,lighting,several_candidates)", bare(begin), "still(lighting,here)"]
     expect: [try_next(lighting)]
-    never: [go, choice_asked, referent_says]
+    never: [go, choice_asked, picking, which]
   - says: The other one. Try its neighbour and restore it.
-    tells: [car(parked), choice_needed(lighting), auto_undo(lighting)]
+    tells: [car(parked), attending(lighting), lately, rivalled, "candidates(one_meant,lighting,several_candidates)", bare(begin), "still(lighting,here)"]
     expect: [try_next(lighting)]
-    never: [go, choice_asked, referent_says]
+    never: [go, choice_asked, picking, which]
   - says: Still not that one. Try the ceiling light.
-    tells: [car(parked), choice_needed(lighting), auto_undo(lighting)]
+    tells: [car(parked), attending(lighting), lately, rivalled, "candidates(one_meant,lighting,several_candidates)", bare(begin), "still(lighting,here)"]
     expect: [try_next(lighting)]
-    never: [go, choice_asked, referent_says]
+    never: [go, choice_asked, picking, which]
   - says: That one. Vera wants it left on.
-    tells: [choice_end(lighting), asker(member), 'asked(begin,lighting)']
+    tells: [attending(lighting), lately, single, asker(member), 'asked(begin,lighting)']
     expect: ['go(begin,lighting)']
     never: [try_next]

@@ -1,4 +1,10 @@
 catalog onto_referent_facts 1.
-type referent_word {which_item ask_outside use_controls locate_speaker}.
-safe_sample(lighting).
-hand_control(adjusting).
+type referent_slot < pick_slot {one_meant}.        % which of several things of a class
+type placing {named unnamed}.                      % interfaces/car/car_cabin's
+type condition {sound worn low defect blocked condition_unknown}.   % interfaces/car/car_things's
+reported(sound). reported(worn). reported(low). reported(defect). reported(blocked).
+shows_itself(lighting).
+looked_at(lighting, here). looked_at(exterior_lighting, outside).
+% A seat is moved by hand only. Her classes have one class for a seat's and a mirror's place, so a mirror is too,
+% until a seat's place is a class of its own.
+by_hand(adjusting).

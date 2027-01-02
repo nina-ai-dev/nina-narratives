@@ -1,58 +1,68 @@
-% V03-C03-S01/02/05. Resolve the reference before submitting an action.
-% needs: location driving activity
+% What a cabin adds to "which one do you mean" (V03-C03-S01, S02, S05). Which thing is meant is behavior/attention's
+% (meant, which); a value only the person can choose is behavior/pick's. Here: the question is asked once; a light is
+% tried instead of asked about; what the car cannot read, somebody looks at; what only a hand moves is left to it;
+% and "here" is where the asker sits. Every row is over her classes, every input names its class or is the turn's.
+% Kept between beats (the director's keeps.yaml): choice_asked.
+% needs: classes activity influence dialogue agency security driving attention pick
 catalog onto_referent 1.
-types (class deed referent_word).
-bwd safe_sample(class).
-bwd hand_control(class).
+types (class deed sphere placing condition pick_slot).
+bwd shows_itself(class).          % seen at once when it goes on: going on for a moment, it says which one it is
+bwd triable(deed, class).         % ... and the deed sets it going, is mild, and is taken back by another
+bwd looked_at(class, sphere).     % a person can see how it is, from there
+bwd reported(condition).          % the car says how it is
+bwd by_hand(class).               % moved by a hand on its control, never by a word (the owner's ruling for a seat)
+triable(D, K) :- shows_itself(K), starts(D), undoing(D, E), applying(E, K), milding(D, K).
+% "does it work?" is a word about the thing before them: telling fits what can be looked at (attention: fits)
+reaches(tell, K) :- looked_at(K, S).
+
 namespace referent produce (dyn).
-pred choice_needed(class) : referent.
-pred choice_asked(class) : referent.
-pred choice_end(class) : referent.
-pred auto_undo(class) : referent.
-pred try_next(class) : referent.
-pred check_item : referent.
-pred has_reading : referent.
-pred report_reading : referent.
-pred for_speaker : referent.
-pred current_zone : referent.
-pred use_here : referent.
-pred manual_only : referent.
-pred referent_says(referent_word) : referent.
+pred choice_asked(class) : referent.          % kept: she asked which, and nobody has settled it
+pred try_next(class) : referent.              % out: the next one goes on for a moment, and back
+pred condition(class, condition) : referent.  % a reading, her world's (interfaces/car/car_things): how the one meant is
+pred tell_condition(class, condition) : referent.  % out: she tells how it is
+pred ask_look(class, sphere) : referent.      % out: she cannot tell; would somebody there look
+pred meant_here(class) : referent.            % an edge, the turn's: the words put the K where the asker is ("my feet")
+pred asker_seat(placing) : referent.          % a reading, the turn's (interfaces/car/car_cabin): is the asker's seat known
+pred at_asker(class) : referent.              % out: the K that serves the asker's seat now
+pred ask_where(class) : referent.             % out: she asks where they are
+pred use_control(class) : referent.           % out: it is moved by its own control
 
 stage act {
-  %% That choice no longer needs a question.
-  referent_end [dyn] : choice_asked(K) * $choice_end(K) -o ().
-  %% We are through with that choice.
-  referent_over [dyn] : choice_needed(K) * $choice_end(K) -o ().
-  %% I cannot try that control.
-  referent_no_trial [dyn] : choice_needed(K) * $referent_says(use_controls) * hand_control(K) -o ().
+  % ── which one: asked once ──
+  %% I have asked which {K}: I wait for the answer.
+  referent_wait [dyn] : which(D, K) * $choice_asked(K) -o ().
+  %% They told me which {K}.
+  referent_chosen [dyn] : choice_asked(K) * $pick_taken(one_meant, K) -o ().
+  %% None of them was meant.
+  referent_none [dyn] : choice_asked(K) * $pick_declined(one_meant, K) -o ().
+  %% Nobody told me which {K}: I may ask again.
+  referent_unanswered [dyn] : choice_asked(K) * $pick_unanswered(one_meant, K) -o ().
+  % ── how it is ──
   %% I have a reading for that one.
-  referent_read [dyn] : check_item * $has_reading -o report_reading.
-  %% I use the place where you are speaking now.
-  referent_here [dyn] : for_speaker * $current_zone * $asker_drives -o use_here.
+  referent_read [dyn] : meant(tell, K) * looked_at(K, S) * $condition(K, C) * reported(C) -o tell_condition(K, C).
+  % ── here ──
   %% I use what serves your place now.
-  referent_rider [dyn] : for_speaker * $current_zone * $asker_rides -o use_here.
-  %% Please use its physical control.
-  referent_manual [dyn] : manual_only -o referent_says(use_controls).
-  %% The control is manual even after a request.
-  referent_stop [dyn] : go(D, K) * $referent_says(use_controls) * hand_control(K) * applying(D, K) -o turned_away(D, K).
-  %% Private operation is manual too.
-  referent_private [dyn] : go_alone(D, K) * $referent_says(use_controls) * hand_control(K) * applying(D, K) -o turned_away(D, K).
+  referent_here [dyn] : meant_here(K) * $asker_seat(named) * $there(K, here) -o at_asker(K).
+  % ── by hand ──
+  %% Please use its own control: I do not move it on a word.
+  referent_manual [dyn] : go(D, K) * $requested(D, K) * by_hand(K) * applying(D, K) -o turned_away(D, K) * use_control(K).
+  %% I do not move it as a step of mine either.
+  referent_step [dyn] : go(D, K) * $saying(F) * by_hand(K) * applying(D, K) -o turned_away(D, K) * use_control(K).
   %% A yes cannot move this control.
-  referent_yes [dyn] : release(D, K) * $referent_says(use_controls) * hand_control(K) * applying(D, K) -o turned_away(D, K).
+  referent_yes [dyn] : release(D, K) * by_hand(K) * applying(D, K) -o turned_away(D, K) * use_control(K).
   %% A standing yes cannot move it either.
-  referent_always [dyn] : release_always(D, K) * $referent_says(use_controls) * hand_control(K) * applying(D, K) -o turned_away(D, K).
+  referent_always [dyn] : release_always(D, K) * by_hand(K) * applying(D, K) -o turned_away(D, K) * use_control(K).
   %% I leave it to you.
-  referent_idea [dyn] : propose(D, K) * $referent_says(use_controls) * hand_control(K) * applying(D, K) -o turned_away(D, K).
-  %% I have asked about that one.
-  referent_wait [dyn] : choice_needed(K) * $choice_asked(K) -o ().
+  referent_idea [dyn] : propose(D, K) * by_hand(K) * applying(D, K) -o turned_away(D, K).
 }
+% Only where nothing goes on is a trial taken back to what was: a light that is not read is asked about.
 %% A momentary light, then back as it was.
-qui referent_trial [dyn] : act * choice_needed(K) * $auto_undo(K) * safe_sample(K) * $car(parked)
-    -o act * try_next(K) @first.
+qui referent_trial [dyn] : act * which(D, K) * triable(D, K) * $still(K, S) * $car(parked) -o act * try_next(K) @first.
+% The world's count makes it a pick; with no count, attention's "which" stands for her host as at home.
 %% Which one?
-qui referent_ask [dyn] : act * choice_needed(K) -o act * choice_asked(K) * referent_says(which_item).
-%% I cannot read it from inside. Could someone outside check it?
-qui referent_outside [dyn] : act * check_item -o act * referent_says(ask_outside).
+qui referent_ask [dyn] : act * which(D, K) * $candidates(one_meant, K, several_candidates)
+    -o act * ask_pick(one_meant, K) * choice_asked(K).
+%% I cannot read it. Could someone there look?
+qui referent_look [dyn] : act * meant(tell, K) * looked_at(K, S) -o act * ask_look(K, S).
 %% Where are you now?
-qui referent_where [dyn] : act * for_speaker -o act * referent_says(locate_speaker).
+qui referent_where [dyn] : act * meant_here(K) -o act * ask_where(K).

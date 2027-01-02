@@ -1,0 +1,6 @@
+% a step of her own toward what was asked moves it no more
+assert mentioned(set,adjusting)
+assert saying(step)
+assert asker(owner)
+run 50
+state
