@@ -19,6 +19,11 @@ def test_her_units_say_each_thing_once():
     assert (n["redundant"], n["lift"], n["rules"]) == (0, 0, 0), "\n".join(lines)
 
 
+
+def test_rows_made_from_a_table_of_rulings_are_left_out_and_no_others():
+    out = {os.path.relpath(p, HERE) for p in lift.units([HERE]) if lift.from_a_table(p)}
+    assert out == {os.path.join("policy", "latch", "conditions.llp")}
+
 UNIT = """catalog probe 1.
 types (class deed).
 bwd marks(deed, class).

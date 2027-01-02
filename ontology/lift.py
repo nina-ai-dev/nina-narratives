@@ -107,16 +107,26 @@ def units(dirs):
     return [p for d in dirs for p in units_.files(d)]
 
 
+def from_a_table(path):
+    """Rows made from a table under ontology/fields/: each is a ruling about that class (a door, a lock), written there
+    with its reason. Said of the class above it, it would rule what nobody has ruled, so it is not the audit's to lift."""
+    head = " ".join(open(path, encoding="utf-8").read(600).replace("%", " ").split())
+    return re.search(r"DERIVED by \S+ from ontology/fields/", head) is not None
+
+
 def read(dirs, classes):
     """→ facts {rel: [(row, path)]}, inherited {rel: {position}}, direct {rel: [rule text]}, rules [(name, text, path)]."""
     facts, inherited, direct, rules = collections.defaultdict(list), collections.defaultdict(set), collections.defaultdict(list), []
     for p in units(dirs):
+        ruled = from_a_table(p)
         for s in statements(p):
             if re.match(r"^(catalog|type|types|bwd|pred|weight|namespace|layers|stages|include|provenance|stage|\})\b", s):
                 if not s.startswith("stage"):
                     continue
             m = FACT.match(s)
             if m and m.group(1) in TREE:
+                continue
+            if m and ruled:
                 continue
             if m:
                 facts[m.group(1)].append((tuple(args(m.group(2))), p))

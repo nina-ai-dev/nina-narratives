@@ -44,25 +44,26 @@ each kind.
 
 ## Where the car's units stand
 
-On 2 January 2027 (`generality.py --table` for today's):
+On 2 January 2027, before this review and after it (`generality.py --table` for today's):
 
-| | |
-|---|---|
-| units the car's director adds | 23, with 327 rules |
-| atoms they read that no rule makes | 97 |
-| of those, told by anything in her hosts | 11 |
-| conclusions nothing else of hers reads | 35, of which her hosts act on 3 |
-| types of their own that stand for things of the world | 4 |
-| inputs that hide their subject | 25 |
+| | before | after |
+|---|---|---|
+| units the car's director adds | 23 | 26 |
+| rules | 326 | 338 |
+| atoms they read that no rule makes | 97 | 77 |
+| of those, told by anything in her hosts | 11 | 11 |
+| types of their own that stand for things of the world | 7 | 1 (`manoeuvre`) |
+| inputs that hide their subject | 25 | 0 |
 
-The scenes (`workspaces/car/scenarios`, 155) pass, and that says less than it seems: a scene tells a unit's atoms by
-hand. A unit whose inputs nothing tells does not work in a car. Two more things stand between these rules and a car,
-and neither is a fault of a unit:
+The form is mended; the feeding is not. The scenes (`workspaces/car/scenarios`) pass, and that says less than it seems:
+a scene tells a unit's atoms by hand. A unit whose inputs nothing tells does not work in a car. Two more things stood
+between these rules and a car, and neither is a fault of a unit:
 
-- **What her rules keep is lost between two questions.** Fourteen of the units keep tokens (a fault told, a wish for
-  later, an account given). Her host keeps them only with `rules.keep`, which is off in every car.
-- **Who speaks is not told.** `asker_drives`, `asker_rides`, `asker_unplaced` have no teller. Every rule that gives
-  the wheel's word to the driver alone reads one of them.
+- **What her rules keep between two questions.** Fourteen of the units keep tokens (a fault told, a wish for later,
+  an account given). Her host keeps them with `rules.keep`, from her event log; the owner switched it on for the car
+  on 2 January 2027.
+- **Who speaks is not told.** `asker_drives`, `asker_rides`, `asker_unplaced` have no teller yet. Every rule that
+  gives the wheel's word to the driver alone reads one of them.
 
 ## Unit by unit
 
@@ -90,9 +91,9 @@ world.
   (`told_at_wheel` above `sensed`), the dangerous reading a row on a class. Evidence's own atoms name no thing, so two
   disputes in one beat would mix; the unit concludes the same over a class and a place, and adds the asking once, the
   answer that stands and the warning. It compares the reading and the word itself, which its host had to do before.
-- `referent` is `behavior/attention` and `behavior/pick` ("which one?") with eight flags about the thing meant. The
-  thing meant is `meant(K)`; whether it can be read or only moved by hand is a row of the plugin's port (`reads`,
-  `does`), not a flag.
+- `referent` was in this group and is restated: the thing meant is attention's `which`, `meant` and pick's `picking` with
+  a count of candidates; how it is is `condition(K, C)`, whose seat a request came from `asker_seat`, and what only a
+  hand moves a row on a class (`by_hand`). It owes three inputs: `condition`, `asker_seat`, `meant_here`.
 - `outstanding` was in this group and is restated: what is owed is a deed on a class, done or withdrawn in
   `later`'s words and told in `agency`'s; a stop and a request for the rest are `asked(pause | resume, K)`, the place
   is kept from what happened (`noted(pause, K)`), and the one particular thing, which play is heard as talk, is a
@@ -102,9 +103,8 @@ world.
   against sensed.
 
 **A scene written down** (flags with no subject, placeholders for things, all inference left to a host that would
-have to compute each flag): `road_context`. It needs its notion first: what a forecast is of (a quality with an
-origin `forecast`, which evidence already ranks, not `range_left`). Until then it is in the image and does nothing.
-`confidence` and `audience_leave` were in this group and are restated; see below. What they owe is feeding.
+have to compute each flag): `confidence`, `audience_leave` and `road_context`, all three restated; see below. What they
+owe is feeding.
 
 ## What this review changed
 
@@ -121,26 +121,30 @@ origin `forecast`, which evidence already ranks, not `range_left`). Until then i
   somebody made is a `viewing`, `music`, a `record`. Showing, playing and copying are her own deeds on those classes
   (`needs_leave(D, K)` is the table), held back as `turned_away` and ended by `go(end, K)`. An offer is agency's
   `suggest(D, K)`. Their ten flags and `company_key` are gone.
+- **`policy/road_context` is gone**, and three units say what it held: `policy/forecast` (an estimate she told, and its
+  change: a value of a class with evidence's origin `forecast`), `policy/fit` (does the car fit at a place of class K,
+  and can its people get out: two readings, not known is never yes), `policy/road_offer` (a yes to what the road offers
+  now becomes a driving wish, and helm answers it).
+- **`policy/latch` from the one table.** Its facts are made from `fields/car-conditions.yaml`, and a test asks the
+  director every cell of that table (`test_car_conditions.py`).
+- **`policy/standing`**: how a thing that opens, shuts or locks stands, one family of words for the units that read it.
 - **The faults' contract** `interfaces/car/car_faults`, beside the car's state and its things: one vocabulary of
   systems for every source of reports, what her world tells and when, and the two spans.
 - **The measure and its ledger** (above), in the quick checks.
 
 ## What is owed, in order
 
-1. **The host's half of the faults, from the contract.** `interfaces/car/car_faults` (written with this review)
-   says what her world tells: the edges, each over a system of hers, the family of systems (held equal to the
-   unit's by a test) and the two spans. The diagnostics plugin's table of codes names a system in these words,
-   checked at its build; her host tells the edges from the contract. No name of a part in her host or in a rule.
-   Until her host does, the unit's nine inputs stay in the ledger as debts.
-2. **Kept tokens.** `rules.keep` in a car, or nothing of fourteen units outlives a question.
-3. **Who speaks.** The turn tells `asker_drives` / `asker_rides` / `asker_unplaced` from where the voice came from.
-4. **`referent` onto attention and pick, `outstanding` onto commitments and again.**
-5. **One warning gate.** A fault's first telling goes through `warning` and `again`, as `fields/car-amiss.yaml`'s
-   rows do; what the fault unit adds (worse, back again, gone, left for this drive) stays its own.
-6. **The vocabulary.** The car's systems and the manoeuvres move into `domains/vehicle` with their alignment, so a
-   plugin's port can name them (`is_a(its_part, braking)`; a port compiles against the cut, and a class stated in a
-   unit is not in it) and `above.tsv` judges a pack's unknown part. Done with the cut's keeper: its files are shared.
-7. **`road_context`**: its notion first (above), then the rules again; or out of the image.
-   **`confidence`, `audience_leave`** fed: the company reading from her world by its contract, and from the turn what
-   was told in private, what is asked after, and whose word a leave is.
-8. **`later` without code of its own; `credit`, `sharing`, `location`, `listener`, `helm`, `wakefulness` fed.**
+1. **Feeding, by contract.** Every unit's inputs now have a contract under `interfaces/car/` or a word of the turn, and
+   the ledger lists the 66 that nothing tells. First the faults (`car_faults`) and who speaks; then `car_company`,
+   `car_standing`, the standing at a place, `condition`, `asker_seat`, `car_forecast`, `car_fit`. One way for all: her
+   host reads a contract's families and spans from its file and tells its atoms; no class, system or state is written in
+   her host's code.
+2. **One warning gate.** A fault's first telling goes through `warning` and `again`, as `fields/car-amiss.yaml`'s rows
+   do; what the fault unit adds (worse, back again, gone, left for this drive) stays its own.
+3. **The vocabulary.** The car's systems, the cable's lock and the manoeuvres move into `domains/vehicle` with their
+   alignment, so a plugin's port can name them (a port compiles against the cut, and a class stated in a unit is not in
+   it) and `above.tsv` judges a pack's unknown part. A seat's place and a mirror part: both are `adjusting` today, so
+   what is ruled for a seat holds for a mirror. Done with the cut's keeper: its files are shared.
+4. **`later` without code of its own; `credit`, `sharing`, `location`, `listener`, `helm`, `wakefulness` fed.**
+5. **The size.** metisc writes no director above about 270,000 ground rules; this one has 262,397. A rule after `qui`
+   over (D, K) with no fact to bound it costs ten thousand at once.
