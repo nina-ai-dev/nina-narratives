@@ -5,10 +5,11 @@ type fault_drive {on unknown carefully stop}.
 type fault_kind {first_warning back_again worse reminder answer}.
 type fault_set {control heat}.
 
-% Any two or more of one set. Each set has one floor, here the highest warning.
+% Any two or more of one set. Each set has one floor, here the highest warning. At least one of them has to be serious by itself.
 fault_pair(brakes,steering,control).
 fault_pair(cooling,engine,heat). fault_pair(cooling,oil,heat). fault_pair(engine,oil,heat).
 fault_floor(control, stop). fault_floor(heat, stop).
 fault_above(stop, carefully). fault_above(carefully, unknown). fault_above(unknown, on).
+fault_level(on). fault_level(unknown). fault_level(carefully). fault_level(stop).
 fault_serious(stop). fault_serious(carefully).
 fault_defer(parked). fault_defer(note).

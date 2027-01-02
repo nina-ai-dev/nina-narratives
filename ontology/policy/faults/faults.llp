@@ -10,10 +10,15 @@ bwd fault_above(fault_drive, fault_drive).
 bwd fault_higher(fault_drive, fault_drive).
 bwd fault_serious(fault_drive).
 bwd fault_defer(fault_weight).
+bwd fault_level(fault_drive).
+bwd fault_adds_up(fault_drive, fault_drive).
 together(P,Q,G,D) :- fault_pair(P,Q,G), fault_floor(G,D).
 together(P,Q,G,D) :- fault_pair(Q,P,G), fault_floor(G,D).
 fault_higher(D,E) :- fault_above(D,E).
 fault_higher(D,E) :- fault_above(D,F), fault_higher(F,E).
+% Two reports that each let the car drive on do not make a stop.
+fault_adds_up(D,E) :- fault_serious(D), fault_level(E).
+fault_adds_up(D,E) :- fault_level(D), fault_serious(E).
 
 namespace faults produce (dyn).
 pred fault_came(fault_part, fault_weight, fault_drive) : faults.
@@ -133,7 +138,7 @@ stage act {
 }
 % The edges have settled. Each open member of a set gets the same advice.
 %% Taken together the reports about {P} and {Q} mean we need to stop safely.
-qui fault_joint [dyn] : act * fault_check(P) * $fault_open(P,A) * $fault_open(Q,B) * together(P,Q,G,D)
+qui fault_joint [dyn] : act * fault_check(P) * $fault_open(P,A) * $fault_open(Q,B) * together(P,Q,G,D) * fault_adds_up(A,B)
     -o act * fault_member(G,P) * fault_advice(P,D) * fault_review(P,D) @first.
 %% I go by what the car reports about {P}.
 qui fault_apart [dyn] : act * fault_check(P) * $fault_open(P,D) -o act * fault_advice(P,D) * fault_review(P,D).

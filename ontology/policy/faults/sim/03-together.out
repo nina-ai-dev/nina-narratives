@@ -6,7 +6,7 @@ fault_member(heat,cooling) 1
 fault_member(heat,engine) 1
 fault_new(cooling) 1
 fault_new(engine) 1
-fault_open(cooling,on) 1
+fault_open(cooling,carefully) 1
 fault_open(engine,on) 1
 fault_told(cooling,stop) 1
 fault_told(engine,stop) 1
