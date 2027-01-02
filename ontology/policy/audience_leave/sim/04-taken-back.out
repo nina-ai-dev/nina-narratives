@@ -1,0 +1,6 @@
+company(viewing,alone) 1
+go(end,viewing) 1
+going_on(viewing,here) 1
+kept_back(viewing) 1
+leave_asked(viewing) 1
+revoked(begin,viewing) 1

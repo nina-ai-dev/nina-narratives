@@ -1,4 +1,7 @@
-% confidence
-assert confidence_touched
-run 50
+% somebody asks after what was told in private, with others there
+assert confided(statement)
+run 60
+assert asks_after(statement)
+assert company(statement,with_others)
+run 60
 state

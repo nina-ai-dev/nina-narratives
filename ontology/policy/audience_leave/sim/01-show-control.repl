@@ -1,5 +1,7 @@
-% show (control)
-assert maker_allows(original_company)
-assert audience_now(original_company)
-run 50
+% only they are there, and nobody gave leave
+assert asker(member)
+assert asked(begin,viewing)
+assert has_maker(viewing)
+assert company(viewing,alone)
+run 60
 state

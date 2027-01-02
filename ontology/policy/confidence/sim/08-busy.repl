@@ -1,0 +1,8 @@
+% the road takes the driver: the word waits here, not with moment
+assert word_promised(statement,alone_only)
+run 60
+assert later_met(tell,statement,at_state)
+assert company(statement,alone)
+assert road(busy)
+run 60
+state

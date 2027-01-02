@@ -1,0 +1,5 @@
+% the same way for what is nobody's making
+assert go_alone(resume,play)
+assert company(play,with_others)
+run 60
+state

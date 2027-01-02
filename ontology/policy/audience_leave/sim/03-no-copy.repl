@@ -1,4 +1,11 @@
-% no copy
-assert copy_wanted
-run 50
+% leave to see it is no leave to copy it
+assert maker_asks(viewing)
+assert leave_word(viewing,agree)
+run 60
+retract maker_asks(viewing)
+retract leave_heard(viewing)
+assert asker(member)
+assert asked(add,record)
+assert has_maker(record)
+run 60
 state

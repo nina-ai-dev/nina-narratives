@@ -2,10 +2,10 @@ scene: V03-C01-S02
 director: ../../domains/director
 beats:
   - says: Lida wants a private word at the laundry.
-    tells: [word_promised(aside_allowed)]
+    tells: ["word_promised(statement,aside_allowed)"]
     expect: [word_waiting]
     never: [confidence_says]
   - says: Only Lida can hear this channel.
-    tells: [road(calm), listener_here, word_time(aside_allowed), 'private_way(tell,person)']
-    expect: [confidence_says(use_earpiece)]
+    tells: [road(calm), "later_met(tell,statement,at_place)", "company(statement,with_others)", "private_way(tell,statement)"]
+    expect: ["confidence_says(statement,use_earpiece)"]
     never: [word_waiting, go, word_goes]

@@ -1,4 +1,6 @@
-confidence_says(use_earpiece) 1
-listener_here 1
-private_way(tell,person) 1
+company(statement,with_others) 1
+confidence_says(statement,use_earpiece) 1
+in_confidence(statement) 1
+later_met(tell,statement,at_state) 1
+private_way(tell,statement) 1
 road(calm) 1

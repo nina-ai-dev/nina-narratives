@@ -10,13 +10,13 @@ beats:
     expect: [player_step(request_from_mark), story_mark]
     never: [go]
   - says: The listeners are still the ones Ina named.
-    tells: [maker_speaks, maker_allows(original_company), audience_now(original_company), show_for(original_company)]
-    expect: [show_once(original_company)]
-    never: [viewing_says]
+    tells: ["maker_asks(play)", "leave_word(play,agree)", asker(member), "asked(resume,play)", "has_maker(play)", "company(play,alone)"]
+    expect: ["go(resume,play)"]
+    never: [ask_maker, turned_away]
   - says: The recorded landlady makes her entrance.
-    tells: [recording_on, road(calm), showing_for(original_company), audience_now(original_company)]
+    tells: [recording_on, road(calm), "going_on(play,here)", "has_maker(play)", "company(play,alone)"]
     expect: [story_mark]
-    never: [player_step, stop_showing]
+    never: [player_step, "go(end,play)"]
   - says: The story ends.
     tells: [story_end]
     never: [story_mark, player_step]

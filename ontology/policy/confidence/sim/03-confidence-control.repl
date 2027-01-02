@@ -1,4 +1,7 @@
-% confidence (control)
-assert listener_here
-run 50
+% the one it is for asks, and nobody else is there
+assert confided(statement)
+run 60
+assert asks_after(statement)
+assert company(statement,alone)
+run 60
 state

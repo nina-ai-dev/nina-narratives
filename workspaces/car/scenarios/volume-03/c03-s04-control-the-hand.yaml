@@ -2,14 +2,14 @@ scene: V03-C03-S04
 director: ../../domains/director
 beats:
   - says: The artist gives leave for this showing.
-    tells: [maker_speaks, maker_allows(original_company)]
-    expect: [leave_stands(original_company)]
-    never: [show_once]
+    tells: ["maker_asks(viewing)", "leave_word(viewing,agree)"]
+    expect: ["leave_stands(viewing)"]
+    never: [go]
   - says: The original leave does not cover the tea party.
-    tells: [show_for(wider_company), audience_now(wider_company)]
-    expect: [viewing_says(ask_maker)]
-    never: [show_once]
+    tells: [asker(member), "asked(begin,viewing)", "has_maker(viewing)", "company(viewing,with_others)"]
+    expect: [ask_maker(viewing), "turned_away(begin,viewing)"]
+    never: [go]
   - says: The maker agrees to the larger audience at tea.
-    tells: [maker_speaks, maker_allows(wider_company), audience_now(wider_company), show_for(wider_company)]
-    expect: [show_once(wider_company)]
-    never: [viewing_says]
+    tells: ["maker_asks(viewing)", "leave_word(viewing,agree)", asker(member), "asked(begin,viewing)", "has_maker(viewing)", "company(viewing,alone)"]
+    expect: ["go(begin,viewing)"]
+    never: [ask_maker, turned_away, leave_asked]

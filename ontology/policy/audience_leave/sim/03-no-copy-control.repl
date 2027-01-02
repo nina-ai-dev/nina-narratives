@@ -1,4 +1,11 @@
-% no copy (control)
-assert maker_speaks
-run 50
+% leave for the copy itself, for those who will have it
+assert maker_asks(record)
+assert leave_word(record,agree)
+run 60
+retract maker_asks(record)
+assert asker(member)
+assert asked(add,record)
+assert has_maker(record)
+assert company(record,alone)
+run 60
 state

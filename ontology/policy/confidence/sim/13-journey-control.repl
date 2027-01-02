@@ -1,0 +1,6 @@
+% the journey goes on, and they say no again: one no stands
+assert declined(begin,journey)
+run 60
+assert declined(begin,journey)
+run 60
+state

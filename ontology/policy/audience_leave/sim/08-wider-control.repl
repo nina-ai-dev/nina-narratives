@@ -1,4 +1,8 @@
-% wider (control)
-assert maker_allows(wider_company)
-run 50
+% somebody who did not make it agrees: that is no leave
+assert leave_word(music,agree)
+assert asker(member)
+assert company(music,alone)
+assert asked(begin,music)
+assert has_maker(music)
+run 60
 state

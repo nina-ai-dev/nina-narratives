@@ -1,0 +1,6 @@
+% a wish waits on another way: the no to this one stands
+assert declined(begin,cooling)
+run 60
+assert untaken(temperature,begin,airing)
+run 60
+state

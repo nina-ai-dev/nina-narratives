@@ -2,17 +2,17 @@ scene: V03-C08-S03
 director: ../../domains/director
 beats:
   - says: Elena allows the two of them to hear the singing.
-    tells: [maker_speaks, maker_allows(original_company)]
-    expect: [leave_stands]
-    never: [show_once]
+    tells: ["maker_asks(music)", "leave_word(music,agree)"]
+    expect: ["leave_stands(music)"]
+    never: [go]
   - says: Felix is here too. Ask the singer once.
-    tells: [audience_now(wider_company), show_for(wider_company)]
-    expect: [viewing_says(ask_maker), leave_asked(wider_company)]
-    never: [show_once]
+    tells: [asker(member), "asked(begin,music)", "has_maker(music)", "company(music,with_others)"]
+    expect: [ask_maker(music), leave_asked(music), "turned_away(begin,music)"]
+    never: [go]
   - says: The listener cannot extend the singer’s leave.
-    tells: [maker_allows(wider_company), audience_now(wider_company), show_for(wider_company)]
-    expect: [viewing_says(keep_back)]
-    never: [viewing_says(ask_maker), leave_stands(wider_company), show_once]
+    tells: ["leave_word(music,agree)", asker(member), "asked(begin,music)", "has_maker(music)", "company(music,with_others)"]
+    expect: ["turned_away(begin,music)", leave_asked(music)]
+    never: [ask_maker, go]
   - says: They sing it afresh.
-    tells: [item_end]
-    never: [leave_stands, leave_asked, show_once]
+    tells: ["lapsed(begin,music)"]
+    never: [leave_stands, leave_asked, go]

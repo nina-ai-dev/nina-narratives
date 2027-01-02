@@ -1,3 +1,5 @@
 catalog onto_audience_leave_facts 1.
-type company_key {original_company different_company wider_company}.
-type viewing_word {ask_maker no_copy keep_back}.
+% What takes the maker's leave: to show or play it (a picture, a recorded voice), to go on with it, and, a leave of
+% its own, to copy it or to pass it on.
+needs_leave(begin, play). needs_leave(resume, play).
+needs_leave(add, record). needs_leave(publish, record).

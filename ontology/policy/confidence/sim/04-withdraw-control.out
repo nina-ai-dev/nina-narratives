@@ -1,1 +1,5 @@
-word_cancelled(alone_only) 1
+company(statement,alone) 1
+confidence_says(statement,ask_in_private) 1
+in_confidence(statement) 1
+later_met(tell,statement,at_state) 1
+road(calm) 1

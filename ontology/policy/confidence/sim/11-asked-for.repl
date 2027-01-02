@@ -1,0 +1,9 @@
+% they ask for it themselves after their no: it may be offered again
+assert declined(begin,journey)
+run 60
+assert requested(begin,journey)
+run 60
+retract requested(begin,journey)
+assert advice(begin,journey)
+run 60
+state

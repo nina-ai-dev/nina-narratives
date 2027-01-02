@@ -1,0 +1,4 @@
+company(viewing,alone) 1
+going_on(viewing,here) 1
+leave_stands(viewing) 1
+revoked(add,record) 1

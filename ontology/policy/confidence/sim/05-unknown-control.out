@@ -1,0 +1,5 @@
+company(document,alone) 1
+in_confidence(statement) 1
+later_met(tell,statement,at_state) 1
+road(calm) 1
+word_waiting(statement,alone_only) 1

@@ -1,3 +1,8 @@
 catalog onto_confidence_facts 1.
+% Who is within hearing or sight of a matter, relative to those it is for. `alone` is a positive reading: it is never
+% what is left when nothing is known.
+type company_state {alone with_others company_unknown}.
 type word_mode {alone_only aside_allowed}.
-type confidence_word {ask_in_private use_earpiece keep_confidence put_offer}.
+type confidence_word {ask_in_private use_earpiece keep_confidence}.
+% Classes private by themselves. An appointment says where its holder will be and with whom.
+private_by_itself(appointment).

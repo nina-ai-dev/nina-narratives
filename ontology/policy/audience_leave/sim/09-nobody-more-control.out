@@ -1,0 +1,5 @@
+asker(member) 1
+company(music,alone) 1
+go(begin,music) 1
+leave_asked(music) 1
+leave_stands(music) 1

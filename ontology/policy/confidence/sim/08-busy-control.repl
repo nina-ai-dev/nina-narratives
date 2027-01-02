@@ -1,0 +1,6 @@
+% no word promised, and a calm road: nothing
+assert later_met(tell,statement,at_state)
+assert company(statement,alone)
+assert road(calm)
+run 60
+state

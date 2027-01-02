@@ -99,10 +99,9 @@ world.
   against sensed.
 
 **A scene written down** (flags with no subject, placeholders for things, all inference left to a host that would
-have to compute each flag): `confidence`, `audience_leave`, `road_context`. Each needs its notion first: who is
-within hearing (a reading of presence by place, not `listener_here`); whom a shown thing was made for (a role and
-an audience on the record, not `original_company`); what a forecast is of (a quality with an origin `forecast`,
-which evidence already ranks, not `range_left`). Until then they are in the image and do nothing.
+have to compute each flag): `road_context`. It needs its notion first: what a forecast is of (a quality with an
+origin `forecast`, which evidence already ranks, not `range_left`). Until then it is in the image and does nothing.
+`confidence` and `audience_leave` were in this group and are restated; see below. What they owe is feeding.
 
 ## What this review changed
 
@@ -113,6 +112,12 @@ which evidence already ranks, not `range_left`). Until then they are in the imag
   codes and no rule: its part is one of these classes, or a `vehicle_system`. The director's compiled rules grew by
   five in a hundred for nineteen classes.
   Behaviour is unchanged: the eleven trials print the same states but for the names, the sixteen scenes pass.
+- **`policy/confidence` and `policy/audience_leave` over her classes.** Their shared notion is one reading of her
+  world, `company(K, alone | with_others | company_unknown)` (`interfaces/car/car_company`): who is within hearing or
+  sight of a matter of class K, relative to those it is for. What was told in private is `in_confidence(K)`; a thing
+  somebody made is a `viewing`, `music`, a `record`. Showing, playing and copying are her own deeds on those classes
+  (`needs_leave(D, K)` is the table), held back as `turned_away` and ended by `go(end, K)`. An offer is agency's
+  `suggest(D, K)`. Their ten flags and `company_key` are gone.
 - **The faults' contract** `interfaces/car/car_faults`, beside the car's state and its things: one vocabulary of
   systems for every source of reports, what her world tells and when, and the two spans.
 - **The measure and its ledger** (above), in the quick checks.
@@ -132,6 +137,7 @@ which evidence already ranks, not `range_left`). Until then they are in the imag
 6. **The vocabulary.** The car's systems and the manoeuvres move into `domains/vehicle` with their alignment, so a
    plugin's port can name them (`is_a(its_part, braking)`; a port compiles against the cut, and a class stated in a
    unit is not in it) and `above.tsv` judges a pack's unknown part. Done with the cut's keeper: its files are shared.
-7. **`confidence`, `audience_leave`, `road_context`**: their notions first (above), then the rules again; or out of
-   the image.
+7. **`road_context`**: its notion first (above), then the rules again; or out of the image.
+   **`confidence`, `audience_leave`** fed: the company reading from her world by its contract, and from the turn what
+   was told in private, what is asked after, and whose word a leave is.
 8. **`later` without code of its own; `credit`, `sharing`, `location`, `listener`, `helm`, `wakefulness` fed.**

@@ -14,7 +14,7 @@ keeps: [pursuing, budget, patience, awaits, serves, waits_on, doing, asks, asked
   checking_of, settled_of, warned_of,  # policy/accounts
   share_pending, share_due,  # policy/sharing
   kept_wish,  # policy/later
-  word_waiting, offer_closed,  # policy/confidence
+  in_confidence, word_waiting, said_no,  # policy/confidence: what is private, a word that waits, a no to an offer
   leave_stands, leave_asked,  # policy/audience_leave
   reminder_open, story_mark,  # policy/outstanding
   choice_asked,  # policy/referent

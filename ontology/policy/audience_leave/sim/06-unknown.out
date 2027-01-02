@@ -1,1 +1,5 @@
-stop_showing 1
+company(viewing,company_unknown) 1
+go(end,viewing) 1
+going_on(viewing,here) 1
+kept_back(viewing) 1
+leave_stands(viewing) 1

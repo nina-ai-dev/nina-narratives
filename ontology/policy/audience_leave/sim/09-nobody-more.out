@@ -1,0 +1,8 @@
+asker(member) 1
+company(music,with_others) 1
+kept_back(music) 1
+leave_asked(music) 1
+leave_look(music) 1
+leave_short(begin,music) 1
+leave_stands(music) 1
+turned_away(begin,music) 1

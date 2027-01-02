@@ -1,4 +1,5 @@
-% visitor (control)
-assert audience_now(different_company)
-run 50
+% somebody comes in while something of nobody's is shown
+assert going_on(viewing,here)
+assert company(viewing,with_others)
+run 60
 state

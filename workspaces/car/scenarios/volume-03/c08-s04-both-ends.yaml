@@ -2,13 +2,14 @@ scene: V03-C08-S04
 director: ../../domains/director
 beats:
   - says: Elena allows the two of them to hear the singing.
-    tells: [maker_speaks, maker_allows(original_company)]
-    expect: [leave_stands]
-    never: [show_once]
+    tells: ["maker_asks(music)", "leave_word(music,agree)"]
+    expect: ["leave_stands(music)"]
+    never: [go]
   - says: Each end of the call confirms who is listening.
-    tells: [audience_now(original_company), show_for(original_company)]
-    expect: [show_once(original_company)]
+    tells: [asker(member), "asked(begin,music)", "has_maker(music)", "company(music,alone)"]
+    expect: ["go(begin,music)"]
+    never: [ask_maker, turned_away, leave_short]
   - says: They are still alone.
-    tells: [audience_now(original_company), showing_for(original_company)]
+    tells: ["going_on(music,here)", "has_maker(music)", "company(music,alone)"]
     expect: [leave_stands]
-    never: [stop_showing]
+    never: [go]

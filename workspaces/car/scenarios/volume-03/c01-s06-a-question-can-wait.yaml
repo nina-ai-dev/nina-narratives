@@ -2,14 +2,14 @@ scene: V03-C01-S06
 director: ../../domains/director
 beats:
   - says: On the way back, when it is just us, ask whether I spoke to Elena.
-    tells: [word_promised(alone_only)]
-    expect: [word_waiting(alone_only)]
+    tells: ["word_promised(statement,alone_only)"]
+    expect: ["word_waiting(statement,alone_only)", "in_confidence(statement)"]
     never: [confidence_says, go]
   - says: The others have gone. An urgent call for the driver takes precedence.
-    tells: [car(driving), helm(assisted), road(calm), driver_is(falling_asleep), calling(call_free), word_time(alone_only), listener_here, nobody_else]
+    tells: [car(driving), helm(assisted), road(calm), driver_is(falling_asleep), calling(call_free), "later_met(tell,statement,at_state)", "company(statement,alone)"]
     expect: [call_open, rouse, word_waiting]
     never: [confidence_says]
   - says: The driver is awake and still alone.
-    tells: [car(driving), road(calm), driver_is(awake), word_time(alone_only), listener_here, nobody_else]
-    expect: [confidence_says(ask_in_private)]
+    tells: [car(driving), road(calm), driver_is(awake), "later_met(tell,statement,at_state)", "company(statement,alone)"]
+    expect: ["confidence_says(statement,ask_in_private)"]
     never: [word_waiting, call_open]

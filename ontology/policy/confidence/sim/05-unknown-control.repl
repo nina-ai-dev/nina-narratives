@@ -1,0 +1,8 @@
+% those another matter is for are alone: that says nothing of this one
+assert word_promised(statement,alone_only)
+run 60
+assert later_met(tell,statement,at_state)
+assert company(document,alone)
+assert road(calm)
+run 60
+state

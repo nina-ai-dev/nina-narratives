@@ -19,7 +19,7 @@ import contracts as world_contracts   # noqa: E402  (the checker of interfaces/w
 
 METISC = os.environ.get("METISC", "")
 CONTRACTS = world_contracts.load(HERE)
-NAMES = ("car_cabin", "car_faults", "car_reach", "car_signals", "car_state", "car_things")
+NAMES = ("car_cabin", "car_company", "car_faults", "car_reach", "car_signals", "car_state", "car_things")
 SOURCE = re.compile(r"Vehicle\.[A-Z]|\bCAN\b|\bVSS\b|(?i:flexray|kuksa|databroker|tipc|grpc)|0x[0-9a-fA-F]{2,}")
 
 
@@ -83,6 +83,7 @@ def test_a_family_in_a_contract_is_the_type_in_its_declarations():
         assert CONTRACTS[name]["ports"][port]["family"] == degree, port
     assert CONTRACTS["car_cabin"]["ports"]["audience"]["family"] == types("car_cabin")["audience"]
     assert CONTRACTS["car_cabin"]["ports"]["turn_seat"]["family"] == types("car_cabin")["placing"]
+    assert CONTRACTS["car_company"]["ports"]["company"]["family"] == types("car_company")["company_state"]
     assert set(types("car_signals")["quality"]) == {"temperature", "noise", "light", "freshness"}
     for port, family in (("reach", "reach"), ("outcome", "outcome")):
         assert CONTRACTS["car_reach"]["ports"][port]["family"] == types("car_reach")[family], port
@@ -115,6 +116,32 @@ def test_the_fault_units_systems_and_words_are_the_contracts():
     assert spans == {"stands_s": 2, "absent_s": 60}
     for key in spans:
         assert sum(f"spans.{key}" in c for c in CONTRACTS["car_faults"]["contract"]) >= 1, key
+
+
+def test_the_company_units_read_the_contract_and_never_take_unknown_for_alone():
+    """ontology/policy/confidence declares the reading and its family itself, audience_leave the two that go with it
+    (two programs, until the units include the contract): the same names, arguments and members, in the same order."""
+    read = lambda p: re.sub(r"%.*", "", (ROOT / "ontology/policy" / p).read_text())
+    units = {u: read(f"{u}/{u}.llp") for u in ("confidence", "audience_leave")}
+    t = types("car_company")["company_state"]
+    assert re.search(r"^type company_state \{([^}]*)\}", read("confidence/facts.llp"), re.M).group(1).split() == t
+    port = CONTRACTS["car_company"]["ports"]["company"]
+    assert port["unknown"] == CONTRACTS["car_company"]["freshness"]["feed_down"] == "company_unknown"
+    owner = {"company": "confidence", "has_maker": "audience_leave", "maker_asks": "audience_leave"}
+    assert declared("car_company").keys() == owner.keys()
+    for p, args in declared("car_company").items():
+        m = re.search(rf"^pred {p}\(([^)]*)\)", units[owner[p]], re.M)
+        assert m and [a.strip() for a in m.group(1).split(",")] == args, p
+    # what may be said, shown or answered because of who is there is so on a positive reading: no rule names the
+    # unknown, and only the word into one person's ear and the question to the maker go by with_others
+    def readers(text, state):
+        return sorted(re.findall(r"^\s*(?:qui )?(\w+) \[dyn\] :(?:(?!-o).)*?\$company\(K, %s\)" % state, text, re.M | re.S))
+    both = "\n".join(units.values())
+    assert readers(both, "company_unknown") == [] and not re.search(r"\$company\(K, [A-Z]", both)
+    assert readers(both, "alone") == ["confidence_alone", "confidence_own", "leave_covers"]
+    assert readers(both, "with_others") == ["confidence_ear", "leave_ask"]
+    # no number of people, no seat and no name: one matter, one state
+    assert all(a in ("class", "company_state") for args in declared("car_company").values() for a in args)
 
 
 def test_the_driving_units_car_state_is_the_contracts():

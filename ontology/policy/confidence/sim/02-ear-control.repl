@@ -1,6 +1,8 @@
-% ear (control)
-assert word_time(aside_allowed)
-assert private_way(tell,person)
+% no such channel: it waits
+assert word_promised(statement,aside_allowed)
+run 60
+assert later_met(tell,statement,at_state)
+assert company(statement,with_others)
 assert road(calm)
-run 50
+run 60
 state

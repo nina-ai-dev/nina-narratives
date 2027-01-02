@@ -1,4 +1,4 @@
-# The car's world: five contracts
+# The car's world: seven contracts
 
 Her semantic world in a car, as contracts in the form of `interfaces/world/` (see [the interfaces' page](../README.md), kind 2): what crosses between her rules and the outside. No Live composition includes this folder.
 
@@ -7,7 +7,9 @@ Her semantic world in a car, as contracts in the form of `interfaces/world/` (se
 | [`car_state`](car_state.yaml) | `car(parked \| started \| driving \| state_unknown)` | the platform's vehicle mode |
 | [`car_signals`](car_signals.yaml) | `level_in(quality, area, low \| fair \| high \| unsensed)`; for what the vehicle keeps, whether it is there and which way it can still move | the vehicle, through IVX's projection and no other way |
 | [`car_cabin`](car_cabin.yaml) | who is where, what is there to use and permitted, how the people a shared thing reaches stand to it, what somebody said they want, the seat a request came from | IVX and her own core |
+| [`car_company`](car_company.yaml) | of a matter that is somebody's, told in private or made by them: `company(class, alone \| with_others \| company_unknown)`, who is within hearing or sight relative to those it is for; whether the thing asked for is somebody's making, and whether its maker speaks | IVX and her own core |
 | [`car_reach`](car_reach.yaml) | `reach(free \| at_end \| fixed \| barred \| absent \| unseen)` for what somebody asks to change, and `outcome(asked \| confirmed \| refused \| overtaken \| not_seen)` once it was passed on: one vocabulary for every plugin of the car | the plugin that keeps the thing |
+| [`car_faults`](car_faults.yaml) | what the car reports as wrong with one of its systems, as edges, each once | the source of the reports: the diagnostics plugin |
 | [`car_things`](car_things.yaml) | of a thing a plugin keeps: `thing_at(thing, place)`, `part_of(thing, whole)`, `stands(thing, opened \| closed \| ajar \| stands_unknown)`, `condition(thing, sound \| worn \| low \| defect \| blocked \| condition_unknown)`, and `asked_of(thing)`, the thing the person named | the plugin that keeps the thing; her core for `asked_of` |
 
 Where each thing of the car is in the vehicle's signals is not here: it is `ontology/fields/car.yaml`, one table held to the signal set by a test (`ontology/test_car_field.py`). Beside it, held by the same test: `ontology/fields/car-conditions.yaml` (which deed on which class is barred in which state of the car; no column for a person, a seat or a role) and `ontology/fields/car-amiss.yaml` (what stands as it should not; a row is on only by the owner's word, which the row carries; one is: a door open while driving).
@@ -17,7 +19,7 @@ A car plugin's own rules are held to `car_reach` by `reach_rules.py RULES.llp`: 
 Three rules hold for all of them, and `test_contracts.py` holds the contracts to them:
 
 - **Read-only.** `commands: {}` and `receipts: {via: none}`. Nothing here denotes a deed.
-- **Every reading has its unknown.** A family has a member that means "not known" (`state_unknown`, `unsensed`, `unresolved`, `unnamed`), or the reading is withdrawn when it is not known. No rule reads that nothing was told, and nothing she may offer grows when a reading is not known.
+- **Every reading has its unknown.** A family has a member that means "not known" (`state_unknown`, `unsensed`, `unresolved`, `unnamed`, `company_unknown`), or the reading is withdrawn when it is not known. No rule reads that nothing was told, and nothing she may offer grows when a reading is not known.
 - **No name is a source's.** No signal path, frame, or word of whoever fills a port. The adapter that fills a port holds that correspondence, and names itself in her log.
 
 Who reads them: her host in the car, nina-car `core/carcore/carworld`, answers a package's readings from these atoms (the cabin domain of the retired nina-car-plugin was the first reader, and is gone). Her director's driving unit (`ontology/policy/driving`) declares the car's state itself for now, and the test holds the two declarations equal.

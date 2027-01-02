@@ -1,7 +1,6 @@
-% decline (control)
-assert offer_declined
-assert offer_end
-assert offer_ready
-assert road(calm)
-run 50
+% another offer refused: this one is made
+assert declined(begin,task)
+run 60
+assert advice(begin,journey)
+run 60
 state

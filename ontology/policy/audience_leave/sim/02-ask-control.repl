@@ -1,4 +1,6 @@
-% ask (control)
-assert show_for(wider_company)
-run 50
+% it is nobody's making: it is shown, whoever is there
+assert asker(member)
+assert asked(begin,viewing)
+assert company(viewing,with_others)
+run 60
 state

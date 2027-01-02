@@ -1,0 +1,9 @@
+% the same yes for what is nobody's making
+assert asker(owner)
+assert confirm_asked(publish,record,provider)
+run 60
+assert confirm_given(publish,record,direct)
+assert answerer(publish,record,owner)
+assert company(record,with_others)
+run 60
+state

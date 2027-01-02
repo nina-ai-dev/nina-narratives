@@ -1,56 +1,68 @@
-% V03-C01-S01/02/06, C09-S03. A word for one listener is never an order.
-% needs: sharing listener later
+% V03-C01-S01/02/06, C02-S01, C09-S03, C11-S01. What somebody told her in private is spoken of only when nobody else
+% hears it. A matter is a class K of hers (a statement, a record, an appointment); which statement it is, and whose,
+% rides beside the atom. Who is within hearing or sight of it is one reading, relative to those it is for
+% (interfaces/car/car_company). No atom here is an order: a word for one listener is never a deed.
+% Below it: a no to an offer of hers (agency's suggest) is kept, and the offer is not made again.
+% needs: classes activity agency dialogue pursuit moment sharing listener later
 catalog onto_confidence 1.
-types (word_mode confidence_word).
+types (class deed company_state word_mode confidence_word occasion).
+bwd private_by_itself(class).        % nobody has to say that it is private
+bwd kept_private(class).
+kept_private(K) :- above(K, J), private_by_itself(J).
+
 namespace confidence produce (dyn).
-pred word_promised(word_mode) : confidence.
-pred word_waiting(word_mode) : confidence.
-pred word_time(word_mode) : confidence.
-pred word_secluded(word_mode) : confidence.
-pred word_cancelled(word_mode) : confidence.
-pred listener_here : confidence.
-pred nobody_else : confidence.
-pred confidence_touched : confidence.
-pred offer_ready : confidence.
-pred offer_declined : confidence.
-pred offer_closed : confidence.
-pred offer_end : confidence.
-pred confidence_says(confidence_word) : confidence.
+pred company(class, company_state) : confidence.    % a reading, her world's: who is within hearing or sight of a K that is somebody's
+pred confided(class) : confidence.                  % an edge: a K was told to her in private
+pred confidence_over(class) : confidence.           % an edge: whoever told it says it is no secret any more
+pred in_confidence(class) : confidence.             % kept
+pred word_promised(class, word_mode) : confidence.  % an edge: she is asked to speak of a K when its time comes, in that way only
+pred word_waiting(class, word_mode) : confidence.   % kept: it is not said yet
+pred asks_after(class) : confidence.                % an edge: somebody asks about a K, or a K is about to be read out
+pred confidence_says(class, confidence_word) : confidence.   % out
+pred said_no(deed, class) : confidence.             % kept: a person's no to an offer of hers
 
 stage act {
-  %% I will keep the question for you.
-  confidence_keep [dyn] : word_promised(M) -o word_waiting(M).
-  %% It is the same question.
-  confidence_once [dyn] : word_waiting(M) * word_waiting(M) -o word_waiting(M).
-  %% That question is over.
-  confidence_drop [dyn] : word_waiting(M) * $word_cancelled(M) -o ().
-  %% You asked for quiet. The question can wait.
-  confidence_quiet [dyn] : word_time(M) * $quiet_for(question) -o ().
-  %% An unsolicited suggestion can wait too.
-  confidence_spare [dyn] : offer_ready * $quiet_for(question) -o ().
-  %% This occasion must still be true when the road clears.
-  confidence_busy [dyn] : word_secluded(M) * $road(S) * taxing(S) -o ().
-  %% You declined this offer.
-  confidence_no [dyn] : offer_declined -o offer_closed.
-  %% I remember your answer.
-  confidence_same [dyn] : offer_closed * offer_closed -o offer_closed.
-  %% The occasion for that offer has passed.
-  confidence_clear [dyn] : offer_closed * $offer_end -o ().
-  %% That offer is over.
-  confidence_over [dyn] : offer_ready * $offer_end -o ().
-  %% I will leave it there.
-  confidence_leave [dyn] : offer_ready * $offer_closed -o ().
-  %% That was told to me in private.
-  confidence_reply [dyn] : confidence_touched -o confidence_says(keep_confidence).
+  %% That stays between us.
+  confidence_told [dyn] : confided(K) -o in_confidence(K).
+  %% I will keep the word about the {K} for you, and keep it to myself.
+  confidence_keep [dyn] : word_promised(K, M) -o word_waiting(K, M) * in_confidence(K).
+  %% It is the same confidence.
+  confidence_same [dyn] : in_confidence(K) * in_confidence(K) -o in_confidence(K).
+  %% It is the same word.
+  confidence_once [dyn] : word_waiting(K, M) * word_waiting(K, M) -o word_waiting(K, M).
+  %% You do not want that word about the {K} any more.
+  confidence_drop [dyn] : word_waiting(K, M) * $later_withdrawn(tell, K) -o ().
+  %% The {K} is no secret any more.
+  confidence_lifted [dyn] : in_confidence(K) * $confidence_over(K) -o ().
+  %% You asked for quiet. The word about the {K} can wait.
+  confidence_quiet [dyn] : later_met(tell, K, T) * $word_waiting(K, M) * $quiet_for(question) -o ().
+
+  %% It is the same no.
+  offer_same [dyn] : said_no(D, K) * said_no(D, K) * applying(D, K) -o said_no(D, K).
+  %% You ask for it yourself now: my offer to {D} the {K} is open again.
+  offer_asked [dyn] : said_no(D, K) * $requested(D, K) * applying(D, K) -o ().
+  %% You want the {Q} different, and to {D} the {K} is a way: I may ask that again.
+  offer_wish [dyn] : said_no(D, K) * $untaken(Q, D, K) * way_of(D, K, Q) -o ().
+  %% That no was for the journey that is over.
+  offer_over [dyn] : said_no(D, K) * $trip_ended * applying(D, K) -o ().
 }
-%% There is nobody else here. Choose the channel before deciding when to speak.
-qui confidence_channel [dyn] : act * word_time(M) * $listener_here * $nobody_else * $word_waiting(M)
-    -o act * word_secluded(M) @first.
-%% I can ask you now while we are alone, once the alarm has had its turn.
-qui confidence_alone [dyn] : act * word_waiting(M) * word_secluded(M) * $road(S) * gentle(S)
-    -o act * confidence_says(ask_in_private).
-%% I can speak into your ear alone.
-qui confidence_ear [dyn] : act * word_waiting(aside_allowed) * word_time(aside_allowed) * $listener_here * $private_way(tell, person) * $road(S) * gentle(S)
-    -o act * confidence_says(use_earpiece).
-%% Would you like that?
-qui confidence_offer [dyn] : act * offer_ready * $road(S) * gentle(S) -o act * confidence_says(put_offer).
+% The road and an alarm are settled first (moment's and wakefulness's own rules): what waits here stays here and is
+% not handed to moment's word_held, for when the road is calm again somebody may have come in.
+%% We are alone: I can speak of the {K} now.
+qui confidence_alone [dyn] : act * word_waiting(K, M) * $later_met(tell, K, T) * $company(K, alone) * $road(S) * gentle(S)
+    -o act * confidence_says(K, ask_in_private).
+%% I can say it about the {K} so that you alone hear it.
+qui confidence_ear [dyn] : act * word_waiting(K, aside_allowed) * $later_met(tell, K, T) * $company(K, with_others) * $private_way(tell, K)
+    * $road(S) * gentle(S) -o act * confidence_says(K, use_earpiece).
+%% Only those the {K} is for hear us: I may answer.
+qui confidence_own [dyn] : act * asks_after(K) * $company(K, alone) -o act @first.
+%% That was told to me in private.
+qui confidence_reply [dyn] : act * asks_after(K) * $in_confidence(K) -o act * confidence_says(K, keep_confidence).
+%% A {K} is not read out while others hear it.
+qui confidence_class [dyn] : act * asks_after(K) * kept_private(K) -o act * confidence_says(K, keep_confidence).
+
+% A no to a deed a wish waits on is pursuit's (way_declined, in the stage); what is left of it was to an offer of hers.
+%% You said no: I will not offer to {D} the {K} again.
+qui offer_no [dyn] : act * declined(D, K) * applying(D, K) -o act * said_no(D, K).
+%% You said no to that already: I leave it.
+qui offer_leave [dyn] : act * suggest(D, K) * $said_no(D, K) * applying(D, K) -o act * refusal(D, K) @first.
