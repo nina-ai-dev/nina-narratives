@@ -1,6 +1,10 @@
-% try
-assert choice_needed(lighting)
-assert auto_undo(lighting)
+% a light that is off in a parked car is tried, not asked about
+assert attending(lighting)
+assert rivalled
+assert lately
+assert candidates(one_meant,lighting,several_candidates)
+assert bare(begin)
+assert still(lighting,here)
 assert car(parked)
 run 50
 state

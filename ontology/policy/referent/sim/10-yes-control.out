@@ -1,0 +1,3 @@
+propose(end,lighting) 1
+release(begin,lighting) 1
+release_always(begin,lighting) 1

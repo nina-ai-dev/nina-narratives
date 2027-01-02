@@ -1,6 +1,6 @@
-% here
-assert for_speaker
-assert current_zone
-assert asker_drives
+% what serves the seat they speak from
+assert meant_here(heating)
+assert asker_seat(named)
+assert there(heating,here)
 run 50
 state

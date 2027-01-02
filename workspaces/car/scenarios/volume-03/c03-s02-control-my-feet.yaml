@@ -2,13 +2,13 @@ scene: V03-C03-S02
 director: ../../domains/director
 beats:
   - says: The previous passenger position was known.
-    tells: [for_speaker, asker_rides, current_zone]
-    expect: [use_here]
+    tells: [meant_here(heating), asker_rides, asker_seat(named), 'there(heating,here)']
+    expect: [at_asker(heating)]
   - says: The new voice cannot be placed. No old zone is used.
-    tells: [for_speaker, asker_unplaced]
-    expect: [referent_says(locate_speaker)]
-    never: [use_here, go]
+    tells: [meant_here(heating), asker_unplaced, asker_seat(unnamed), 'there(heating,here)']
+    expect: [ask_where(heating)]
+    never: [at_asker, go]
   - says: The speaker is known but the present zone has no mapping.
-    tells: [for_speaker, asker_drives]
-    expect: [referent_says(locate_speaker)]
-    never: [use_here, go]
+    tells: [meant_here(heating), asker_drives, asker_seat(named)]
+    expect: [ask_where(heating)]
+    never: [at_asker, go]

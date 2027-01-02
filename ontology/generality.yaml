@@ -61,7 +61,7 @@ debts:
     take_down]
   policy/outstanding: [matter_settled, notice_due, recording_on, remind_me, story_again, story_end, story_stop,
     teller_live]
-  policy/referent: [auto_undo, check_item, choice_end, choice_needed, current_zone, for_speaker, has_reading, manual_only]
+  policy/referent: [asker_seat, condition, meant_here]
   policy/road_context: [body_fits, estimate_changed, exit_clear, fit_question, next_one, option_passed, option_yes,
     road_topic, same_option]
   policy/faults: [fault_ask, fault_back, fault_came, fault_check, fault_cleared, fault_defer_me, fault_silent, fault_start,
@@ -86,7 +86,7 @@ words:
   policy/confidence: [confidence_word, word_mode]
   policy/audience_leave: [viewing_word]
   policy/outstanding: [story_instruction]
-  policy/referent: [referent_word]
+  policy/referent: [condition, placing]
   policy/road_context: [context_word]
   policy/faults: [fault_drive, fault_kind, fault_weight]
 
@@ -95,5 +95,4 @@ flags:
   policy/confidence: [confidence_touched, listener_here, nobody_else, offer_declined, offer_end, offer_ready]
   policy/audience_leave: [copy_wanted, item_end, maker_speaks, take_down]
   policy/outstanding: [recording_on, story_again, story_end, story_stop, teller_live]
-  policy/referent: [check_item, current_zone, for_speaker, has_reading, manual_only]
   policy/road_context: [body_fits, exit_clear, fit_question, next_one]

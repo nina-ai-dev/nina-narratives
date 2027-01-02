@@ -1,1 +1,5 @@
-choice_end(lighting) 1
+attending(lighting) 1
+choice_asked(lighting) 1
+lately 1
+picking(one_meant,lighting) 1
+rivalled 1

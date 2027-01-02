@@ -1,0 +1,6 @@
+% such a step begins a light
+assert mentioned(begin,lighting)
+assert saying(step)
+assert asker(owner)
+run 50
+state

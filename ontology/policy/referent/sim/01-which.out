@@ -1,2 +1,5 @@
+attending(lighting) 1
 choice_asked(lighting) 1
-referent_says(which_item) 1
+lately 1
+picking(one_meant,lighting) 1
+rivalled 1

@@ -1,4 +1,7 @@
-% outside (control)
-assert has_reading
+% words about a feed are no question for somebody outside
+assert attending(feed)
+assert single
+assert lately
+assert bare(tell)
 run 50
 state

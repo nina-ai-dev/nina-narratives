@@ -1,0 +1,6 @@
+% in words, and no such control: it goes
+assert asked(begin,lighting)
+assert requested(begin,lighting)
+assert asker(owner)
+run 50
+state

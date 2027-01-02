@@ -1,6 +1,10 @@
-% which
-assert choice_needed(lighting)
+% two lights fit: asked once, and not again while it is open
+assert attending(lighting)
+assert rivalled
+assert lately
+assert candidates(one_meant,lighting,several_candidates)
+assert bare(begin)
 run 50
-assert choice_needed(lighting)
+assert bare(begin)
 run 50
 state

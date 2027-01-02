@@ -1,6 +1,10 @@
-% no trial
-assert auto_undo(lighting)
-assert choice_needed(lighting)
+% the car is driven: asked, not tried
+assert attending(lighting)
+assert rivalled
+assert lately
+assert candidates(one_meant,lighting,several_candidates)
+assert bare(begin)
+assert still(lighting,here)
 assert car(driving)
 run 50
 state

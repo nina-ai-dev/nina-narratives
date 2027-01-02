@@ -89,9 +89,10 @@ world.
   stands (`interfaces/car/car_things`: opened, closed, ajar); `account_source` is an origin (sensed, reported) with
   the role of who said it. Restated, it is evidence's `stands`, `overruled`, `unsure` with the car's table of what
   outranks what, and its 26 rules become a few rows.
-- `referent` is `behavior/attention` and `behavior/pick` ("which one?") with eight flags about the thing meant. The
-  thing meant is `meant(K)`; whether it can be read or only moved by hand is a row of the plugin's port (`reads`,
-  `does`), not a flag.
+- `referent` was in this group and is restated. Which thing is meant is attention's `which` and `meant`, the choice is
+  a pick (`one_meant`), and its eight flags about the thing are gone. What it adds is said over her classes: asked
+  once, a light tried where nothing goes on, a look where the car cannot tell, a class only a hand moves. Three
+  inputs are owed: `condition` and `asker_seat` (both in contracts of the car, told by no host yet) and `meant_here`.
 - `outstanding` is the commitments member's reminders and `behavior/again` with a placeholder for the matter
   (`this_matter`, `another_matter`), and a story player's controls that are a plugin's verbs.
 - `faults` was in this group and is restated; see below. Two things of it remain: it is a second warning gate beside
@@ -126,7 +127,7 @@ which evidence already ranks, not `range_left`). Until then they are in the imag
    Until her host does, the unit's nine inputs stay in the ledger as debts.
 2. **Kept tokens.** `rules.keep` in a car, or nothing of fourteen units outlives a question.
 3. **Who speaks.** The turn tells `asker_drives` / `asker_rides` / `asker_unplaced` from where the voice came from.
-4. **`accounts` onto evidence, `referent` onto attention and pick, `outstanding` onto commitments and again.**
+4. **`accounts` onto evidence, `outstanding` onto commitments and again.**
 5. **One warning gate.** A fault's first telling goes through `warning` and `again`, as `fields/car-amiss.yaml`'s
    rows do; what the fault unit adds (worse, back again, gone, left for this drive) stays its own.
 6. **The vocabulary.** The car's systems and the manoeuvres move into `domains/vehicle` with their alignment, so a

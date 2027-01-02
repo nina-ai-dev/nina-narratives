@@ -1,3 +1,7 @@
-auto_undo(lighting) 1
+attending(lighting) 1
+candidates(one_meant,lighting,several_candidates) 1
 car(parked) 1
+lately 1
+rivalled 1
+still(lighting,here) 1
 try_next(lighting) 1

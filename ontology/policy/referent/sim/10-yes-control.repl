@@ -1,0 +1,6 @@
+% a yes to a light stands
+assert release(begin,lighting)
+assert release_always(begin,lighting)
+assert propose(end,lighting)
+run 50
+state

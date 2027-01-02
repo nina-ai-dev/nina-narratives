@@ -1,0 +1,6 @@
+% a yes moves it no more than the words did
+assert release(set,adjusting)
+assert release_always(raise,adjusting)
+assert propose(lower,adjusting)
+run 50
+state

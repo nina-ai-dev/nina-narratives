@@ -1,4 +1,8 @@
-% outside
-assert check_item
+% nobody can read the plate light from inside
+assert attending(exterior_lighting)
+assert single
+assert lately
+assert bare(tell)
+assert condition(exterior_lighting,condition_unknown)
 run 50
 state

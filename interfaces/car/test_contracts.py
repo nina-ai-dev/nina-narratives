@@ -117,6 +117,19 @@ def test_the_fault_units_systems_and_words_are_the_contracts():
         assert sum(f"spans.{key}" in c for c in CONTRACTS["car_faults"]["contract"]) >= 1, key
 
 
+def test_the_referent_units_readings_are_the_contracts():
+    """ontology/policy/referent reads two readings of the contracts: whose seat a request came from, and how a thing
+    is. It says the second over a class, as every unit of hers does: which thing it is rides beside the atom."""
+    facts = re.sub(r"%.*", "", (ROOT / "ontology/policy/referent/facts.llp").read_text())
+    unit = re.sub(r"%.*", "", (ROOT / "ontology/policy/referent/referent.llp").read_text())
+    for name, own in (("car_cabin", "placing"), ("car_things", "condition")):
+        assert re.search(rf"^type {own} \{{([^}}]*)\}}", facts, re.M).group(1).split() == types(name)[own], own
+    assert re.search(r"^pred asker_seat\(placing\)", unit, re.M) and declared("car_cabin")["asker_seat"] == ["placing"]
+    assert re.search(r"^pred condition\(class, condition\)", unit, re.M) and declared("car_things")["condition"] == ["thing", "condition"]
+    # everything but its unknown is a reading she can tell
+    assert set(re.findall(r"\breported\((\w+)\)", facts)) == set(types("car_things")["condition"]) - {"condition_unknown"}
+
+
 def test_the_driving_units_car_state_is_the_contracts():
     """Her director's driving unit declares the family itself (two programs, until the unit includes the contract)."""
     driving = (ROOT / "ontology" / "policy" / "driving" / "facts.llp").read_text() + (ROOT / "ontology" / "policy" / "driving" / "driving.llp").read_text()

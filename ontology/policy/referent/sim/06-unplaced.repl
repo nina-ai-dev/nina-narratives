@@ -1,5 +1,6 @@
-% unplaced
-assert for_speaker
-assert asker_unplaced
+% the voice has no seat: asked
+assert meant_here(heating)
+assert asker_seat(unnamed)
+assert there(heating,here)
 run 50
 state

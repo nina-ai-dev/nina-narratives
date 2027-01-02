@@ -1,1 +1,5 @@
-car(parked) 1
+attending(lighting) 1
+condition(lighting,low) 1
+lately 1
+meant(begin,lighting) 1
+single 1

@@ -1,4 +1,5 @@
-% unplaced (control)
-assert asker_unplaced
+% the seat is known and nothing serves it: asked too
+assert meant_here(heating)
+assert asker_seat(named)
 run 50
 state

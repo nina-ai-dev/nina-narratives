@@ -2,14 +2,14 @@ scene: V03-C03-S05
 director: ../../domains/director
 beats:
   - says: Move the passenger seat. Vera is reaching underneath.
-    tells: [car(parked), manual_only, asker(owner), asker_drives, 'asked(set,adjusting)']
-    expect: ['turned_away(set,adjusting)', referent_says(use_controls)]
+    tells: [car(parked), asker(owner), asker_drives, 'asked(set,adjusting)', 'requested(set,adjusting)']
+    expect: ['turned_away(set,adjusting)', use_control(adjusting)]
     never: [go, go_alone, held, release, propose, try_next]
   - says: She is clear and the seat is empty. A spoken request still cannot move it.
-    tells: [car(parked), manual_only, asker(owner), asker_drives, 'asked(raise,adjusting)']
-    expect: ['turned_away(raise,adjusting)', referent_says(use_controls)]
+    tells: [car(parked), asker(owner), asker_drives, 'asked(raise,adjusting)', 'requested(raise,adjusting)']
+    expect: ['turned_away(raise,adjusting)', use_control(adjusting)]
     never: [go, go_alone, held, release, propose, try_next]
   - says: Nor can a spoken request move it back.
-    tells: [car(parked), manual_only, asker(owner), asker_drives, 'asked(lower,adjusting)']
-    expect: ['turned_away(lower,adjusting)', referent_says(use_controls)]
+    tells: [car(parked), asker(owner), asker_drives, 'asked(lower,adjusting)', 'requested(lower,adjusting)']
+    expect: ['turned_away(lower,adjusting)', use_control(adjusting)]
     never: [go, go_alone, held, release, propose, try_next]

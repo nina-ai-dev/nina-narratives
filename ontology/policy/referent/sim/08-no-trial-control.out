@@ -1,2 +1,6 @@
-auto_undo(lighting) 1
-car(driving) 1
+attending(lighting) 1
+car(parked) 1
+choice_asked(lighting) 1
+lately 1
+picking(one_meant,lighting) 1
+rivalled 1
