@@ -49,9 +49,9 @@ On 2 January 2027, before this review and after it (`generality.py --table` for 
 | | before | after |
 |---|---|---|
 | units the car's director adds | 23 | 26 |
-| rules | 326 | 338 |
+| rules | 326 | 342 |
 | atoms they read that no rule makes | 97 | 77 |
-| of those, told by anything in her hosts | 11 | 11 |
+| of those, told by anything in her hosts | 11 | 21 |
 | types of their own that stand for things of the world | 7 | 1 (`manoeuvre`) |
 | inputs that hide their subject | 25 | 0 |
 
@@ -62,8 +62,9 @@ between these rules and a car, and neither is a fault of a unit:
 - **What her rules keep between two questions.** Fourteen of the units keep tokens (a fault told, a wish for later,
   an account given). Her host keeps them with `rules.keep`, from her event log; the owner switched it on for the car
   on 2 January 2027.
-- **Who speaks is not told.** `asker_drives`, `asker_rides`, `asker_unplaced` have no teller yet. Every rule that
-  gives the wheel's word to the driver alone reads one of them.
+- **Who speaks.** nina-core tells exactly one of `asker_drives`, `asker_rides`, `asker_unplaced` with every asking in a
+  car. The direction of the voice has to come with the turn from the voice service, which does not send it yet: until
+  then everybody is `asker_unplaced`, and what is the driver's alone is given to nobody by voice.
 
 ## Unit by unit
 
@@ -134,10 +135,10 @@ owe is feeding.
 
 ## What is owed, in order
 
-1. **The car's state with every deed.** Her host tells `car(...)` with a question and not with a deed, so what `latch` bars
-   is barred in a scene and not in a car. First of all, for every other rule about driving rests on it.
+1. **The car's state with every deed: done** (nina-core `core/car.go`, `core/whospeaks.go`): every question carries exactly
+   one `car(...)`, so what `latch` bars in a scene is barred in a car.
 2. **Feeding, by contract.** Every unit's inputs now have a contract under `interfaces/car/` or a word of the turn, and
-   the ledger lists the 66 that nothing tells. First the faults (`car_faults`) and who speaks; then `car_company`,
+   the ledger lists the 56 that nothing tells. The faults (`car_faults`) and who speaks are told; then `car_company`,
    `car_standing`, the standing at a place, `condition`, `asker_seat`, `car_forecast`, `car_fit`. One way for all: her
    host reads a contract's families and spans from its file and tells its atoms; no class, system or state is written in
    her host's code.

@@ -19,12 +19,29 @@
 feeders:
   answerer: {by: link, where: 'nina-core core/seats.go: who answers for a deed on a class, from the turn'}
   question_due: {by: link, where: 'nina-core core/car.go: with every asking in a car'}
+  asker_drives: {by: link, where: 'nina-core core/whospeaks.go: with every asking in a car, from where the turn came from'}
+  asker_rides: {by: link, where: 'nina-core core/whospeaks.go: with every asking in a car, from where the turn came from'}
+  asker_unplaced: {by: link, where: 'nina-core core/whospeaks.go: with every asking in a car, from where the turn came from'}
   not_seen: {by: link, where: 'nina-core core/carry.go: the outcome of a deed carried out'}
   overtaken: {by: link, where: 'nina-core core/carry.go, nina-car carcore/port/pack.go: the outcome of a deed carried
       out'}
   car: {by: world, where: 'ontology/fields/car-readings.yaml, read by nina-car carcore/cabinworld: the car''s state
       from its signals'}
   suspected: {by: world, where: 'ontology/fields/car-readings.yaml (surmise), nina-car carcore/readings/fold.go'}
+  fault_start: {by: world, where: 'interfaces/car/car_faults.yaml, read by nina-car carcore/faults: what the car reports, by its
+      contract'}
+  fault_came: {by: world, where: 'interfaces/car/car_faults.yaml, read by nina-car carcore/faults: what the car reports, by its
+      contract'}
+  fault_worse: {by: world, where: 'interfaces/car/car_faults.yaml, read by nina-car carcore/faults: what the car reports, by its
+      contract'}
+  fault_back: {by: world, where: 'interfaces/car/car_faults.yaml, read by nina-car carcore/faults: what the car reports, by its
+      contract'}
+  fault_cleared: {by: world, where: 'interfaces/car/car_faults.yaml, read by nina-car carcore/faults: what the car reports, by its
+      contract'}
+  fault_silent: {by: world, where: 'interfaces/car/car_faults.yaml, read by nina-car carcore/faults: what the car reports, by its
+      contract'}
+  fault_check: {by: world, where: 'interfaces/car/car_faults.yaml, read by nina-car carcore/faults: what the car reports, by its
+      contract'}
   later_wish: {by: host, where: nina-car carcore/later.go, until: 'what is wished for later is kept by her rules
       (rules.keep) and its occasion is an edge of her world''s table (fields/car-readings.yaml), so no code of this
       unit''s own is left'}
@@ -45,7 +62,6 @@ flags_of_the_turn: [asker_drives, asker_rides, asker_unplaced, call_answered, fa
   trip_ended, went_busy, next_one]
 
 debts:
-  policy/driving: [asker_drives, asker_rides, asker_unplaced]
   behavior/outcome: [once_more, retry_lapsed]
   behavior/credit: [began_too, came_back, ceased, credit_lapsed, eased_after, held_off, test_yes]
   behavior/surmise: [is_not, is_so]
@@ -61,8 +77,7 @@ debts:
   policy/audience_leave: [has_maker, leave_word, maker_asks]
   policy/outstanding: [in_person, notice_due, remind_me]
   policy/referent: [asker_seat, condition, meant_here]
-  policy/faults: [fault_ask, fault_back, fault_came, fault_check, fault_cleared, fault_defer_me, fault_silent, fault_start,
-    fault_worse]
+  policy/faults: [fault_ask, fault_defer_me]
   policy/fit: [fit_asked, room_at, way_out_at]
   policy/forecast: [estimate_told, value_moved]
   policy/road_offer: [next_one, road_offers, yes_to]
