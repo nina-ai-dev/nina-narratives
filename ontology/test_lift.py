@@ -22,7 +22,7 @@ def test_her_units_say_each_thing_once():
 
 def test_rows_made_from_a_table_of_rulings_are_left_out_and_no_others():
     out = {os.path.relpath(p, HERE) for p in lift.units([HERE]) if lift.from_a_table(p)}
-    assert out == {os.path.join("policy", "latch", "conditions.llp")}
+    assert out == {os.path.join("policy", "latch", "conditions.llp"), os.path.join("policy", "amiss", "rows.llp")}
 
 UNIT = """catalog probe 1.
 types (class deed).
