@@ -1,0 +1,19 @@
+% said again, and by another: the driver heard it once
+assert car(driving)
+assert road(calm)
+assert stands_at(door,here,closed)
+assert asker_rides
+assert said_so(door,here,ajar)
+run 60
+retract reported_of(door,here,ajar,closed)
+retract word_goes(grave)
+retract claimed_of(door,here,ajar)
+assert said_so(door,here,ajar)
+run 60
+% and a voice nobody can place says more
+retract claimed_of(door,here,ajar)
+retract asker_rides
+assert asker_unplaced
+assert said_so(door,here,opened)
+run 60
+state

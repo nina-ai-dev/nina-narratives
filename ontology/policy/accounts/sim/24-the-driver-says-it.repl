@@ -1,0 +1,8 @@
+% the driver says it is ajar: nobody reports the driver to the driver
+assert car(driving)
+assert road(calm)
+assert stands_at(door,here,closed)
+assert asker_drives
+assert said_so(door,here,ajar)
+run 60
+state

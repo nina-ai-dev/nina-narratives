@@ -1,0 +1,16 @@
+% then the car reads it ajar as well: that is the car's own word, and is said
+assert car(driving)
+assert road(calm)
+assert stands_at(door,here,closed)
+assert asker_rides
+assert said_so(door,here,ajar)
+run 60
+retract reported_of(door,here,ajar,closed)
+retract word_goes(grave)
+retract claimed_of(door,here,ajar)
+retract asker_rides
+retract stands_at(door,here,closed)
+assert stands_at(door,here,ajar)
+assert stands_anew(door,here)
+run 60
+state

@@ -12,3 +12,6 @@ spoken(told_at_wheel). spoken(reported).
 % vocabulary's, classes/car.llp) is a lock whose dangerous end is the other one.
 unsafe_standing(door, opened). unsafe_standing(door, ajar).
 unsafe_standing(cable_lock, closed).
+% Somebody says so and the car reads it otherwise: less than what the car reads itself (policy/concern's levels).
+type accounts_gravity < gravity {claimed}.
+graver(unsafe, claimed).

@@ -1,0 +1,8 @@
+% the same words in a parked car: the driver is asked, as before, and nothing is a warning
+assert car(parked)
+assert road(calm)
+assert stands_at(door,here,closed)
+assert asker_rides
+assert said_so(door,here,ajar)
+run 60
+state

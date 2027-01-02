@@ -1,0 +1,10 @@
+asker_rides 1
+car(driving) 1
+checking_of(cable_lock,outside) 1
+concern_told(cable_lock,outside,unsafe) 1
+danger_of(cable_lock,outside,closed) 1
+road(calm) 1
+stands_at(cable_lock,outside,closed) 1
+stands_of(cable_lock,outside,closed,sensed) 1
+unsure_of(cable_lock,outside,closed,opened) 1
+word_goes(grave) 1

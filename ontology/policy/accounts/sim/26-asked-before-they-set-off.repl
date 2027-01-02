@@ -1,0 +1,15 @@
+% the question waited for a calm road when they set off: the passenger says it again, and the driver hears it and is not asked
+assert car(started)
+assert road(busy)
+assert stands_at(door,here,closed)
+assert asker_rides
+assert said_so(door,here,ajar)
+run 60
+retract car(started)
+assert car(driving)
+assert said_so(door,here,ajar)
+run 60
+retract road(busy)
+assert road(calm)
+run 60
+state

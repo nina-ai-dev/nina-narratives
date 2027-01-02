@@ -1,0 +1,8 @@
+% the charging cable's lock: dangerous is that it holds
+assert car(driving)
+assert road(calm)
+assert stands_at(cable_lock,outside,opened)
+assert asker_rides
+assert said_so(cable_lock,outside,closed)
+run 60
+state

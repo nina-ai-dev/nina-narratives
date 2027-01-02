@@ -3,13 +3,18 @@
 % is asked, once; two reports leave it unsure; the driver's word outranks both and stands until the thing is read anew.
 % A disputed reading that is dangerous while the car moves is a concern all the same: her one warning gate
 % (policy/concern) says it, once, in the words of policy/amiss. Belief only: no lock moves, no deed is permitted.
+% The other way round, a passenger says of a thing what would be dangerous while the car moves, and the car reads it
+% otherwise: the driver hears it at once, as what it is, a report with who says it and the reading beside it, and is
+% asked nothing more. It goes through the same gate, as less than a reading of the car's own (claimed, under unsafe):
+% said once, and if the car comes to read it so too, that is worse and is said. Which ways are dangerous are the rows of
+% unsafe_standing; any other dispute, and every one in a car that stands, is put to the driver as a question.
 % V03-C04-S02, V03-C07-S03.
 % A word is compared with the reading, which must be told (stands_unknown where nothing reads it): with no reading told
 % nothing is concluded.
 % Kept between beats (the director's keeps.yaml): word_of stands_of unasked_of checking_of unwarned_of.
 % needs: classes qualities evidence driving moment wakefulness standing concern amiss
 catalog onto_accounts 2.
-types (class sphere stands origin car_state road_state).
+types (class sphere stands origin car_state road_state concern_kind).
 % stands_open is in every rule: of a class that is never opened or shut there is nothing to compare, and without it
 % the rules are made for every class of hers and the car's image does not build.
 bwd opens_and_shuts(class).               % a thing of this class, or of one under it, is opened and shut
@@ -26,6 +31,7 @@ bwd yielding(origin).                     % its word does not: a reading is beli
 bwd holds_over(stands, origin, stands, origin). % what stands is not moved by the new word
 bwd unsafe_standing(class, stands).       % how a thing of the class must not stand while the car moves
 bwd dangerous(class, stands).
+bwd hearsay(class, stands).               % said by a passenger on the way, the driver hears of it at once
 bwd flaw_standing(stands, stands).        % opposed and alike at once
 stands_open(K) :- above(K, G), opens_and_shuts(G).
 unlike(A, B) :- opposed(A, B).
@@ -40,6 +46,8 @@ yielding(O) :- spoken(O), beats(sensed, O).
 holds_over(V, P, W, O) :- agrees(V, V), agrees(W, W), spoken(O), beats(P, O).
 holds_over(W, O, W, O) :- agrees(W, W), settling(O).
 dangerous(K, W) :- above(K, G), unsafe_standing(G, W).
+hearsay(K, W) :- dangerous(K, W), stands_open(K).
+concerns(K, S, claimed) :- hearsay(K, W), concern_place(S).
 flaw_standing(A, B) :- unlike(A, B), agrees(A, B).
 
 namespace accounts produce (dyn).
@@ -54,6 +62,8 @@ pred unwarned_of(class, sphere) : accounts.              % kept: a disputed read
 pred unsure_of(class, sphere, stands, stands) : accounts. % out: ask the driver which it is
 pred overruled_of(class, sphere, stands, stands) : accounts. % out: the reading, and the driver's word believed over it
 pred settled_by(class, sphere, stands, origin) : accounts.
+pred claimed_of(class, sphere, stands) : accounts.        % inside a beat: somebody has just said so, and it is dangerous on the way
+pred reported_of(class, sphere, stands, stands) : accounts. % out: to the driver: how somebody says it stands, and how the car reads it
 pred over_of(class, sphere) : accounts.                  % what stood of it until now is over
 
 stage act {
@@ -70,6 +80,14 @@ stage act {
   % asked and answered in one beat: nothing is asked
   %% The driver has said it already.
   accounts_over_asking [dyn] : unsure_of(K, S, A, B) * $over_of(K, S) * stands_open(K) -o ().
+  %% You have just heard of the {K} {S}: I do not ask as well.
+  accounts_heard_unasked [dyn] : unasked_of(K, S, A, B) * $claimed_of(K, S, W) * hearsay(K, W) -o checking_of(K, S).
+  % what the car read all along takes no report back: it would be said again after every light
+  %% The car still reads the {K} {S} as {R}: that is nothing new.
+  accounts_claim_stays [dyn] : stands_check(K, S) * $concern_told(K, S, claimed) * $stands_at(K, S, R) * unlike(R, W) * hearsay(K, W) * $car(C) * on_the_way(C) -o ().
+  %% The {K} {S} is {R}, as you say yourself now: that is over.
+  accounts_claim_over [dyn] : said_so(K, S, V) * $asker_rides * $concern_told(K, S, claimed) * $stands_at(K, S, R) * agrees(R, V) * unlike(R, W) * hearsay(K, W)
+    -o concern_over(K, S).
   %% One warning about the {K} {S} is enough.
   accounts_warn_once [dyn] : unwarned_of(K, S) * unwarned_of(K, S) * stands_open(K) -o unwarned_of(K, S).
   %% The {K} {S} is read anew: no warning is owed of the old reading.
@@ -80,6 +98,20 @@ stage act {
 qui accounts_anew [dyn] : act * stands_anew(K, S) * stands_open(K) -o act * over_of(K, S) * stands_check(K, S) @first.
 %% That is cleared away.
 qui accounts_cleared [dyn] : act * over_of(K, S) * stands_open(K) -o act @first.
+
+% what a passenger says that would be dangerous on the way: an account like any other, and a concern
+%% Somebody else in the car says the {K} {S} is {W}, and we may be moving: the driver must hear of it.
+qui accounts_claim [dyn] : act * said_so(K, S, W) * $asker_rides * $stands_at(K, S, R) * unlike(R, W) * hearsay(K, W) * $car(C) * may_roll(C)
+    -o act * account_of(K, S, W, reported) * claimed_of(K, S, W) * concern(K, S, claimed) * concern_at(K, S, at_once) @first.
+%% A voice I cannot place says the {K} {S} is {W}, and we may be moving: the driver must hear of it.
+qui accounts_claim_unplaced [dyn] : act * said_so(K, S, W) * $asker_unplaced * $stands_at(K, S, R) * unlike(R, W) * hearsay(K, W) * $car(C) * may_roll(C)
+    -o act * account_of(K, S, W, reported) * claimed_of(K, S, W) * concern(K, S, claimed) * concern_at(K, S, at_once) @first.
+%% Your passenger says the {K} {S} is {W}; the car reads it {R}.
+qui accounts_reports [dyn] : act * concern_says(K, S, N, claimed) * $claimed_of(K, S, W) * hearsay(K, W) * $asker_rides * $stands_at(K, S, R) * unlike(R, W)
+    -o act * reported_of(K, S, W, R) @first.
+%% Somebody in the car says the {K} {S} is {W}; the car reads it {R}.
+qui accounts_reports_unplaced [dyn] : act * concern_says(K, S, N, claimed) * $claimed_of(K, S, W) * hearsay(K, W) * $asker_unplaced * $stands_at(K, S, R) * unlike(R, W)
+    -o act * reported_of(K, S, W, R) @first.
 
 %% The driver says the {K} {S} is {W}.
 qui accounts_wheel [dyn] : act * said_so(K, S, W) * $asker_drives * agrees(W, W) * stands_open(K) -o act * account_of(K, S, W, told_at_wheel).

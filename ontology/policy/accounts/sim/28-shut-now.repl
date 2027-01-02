@@ -1,0 +1,16 @@
+% "it is shut now": that is over; ajar once more, the driver hears that it is back
+assert car(driving)
+assert road(calm)
+assert stands_at(door,here,closed)
+assert asker_rides
+assert said_so(door,here,ajar)
+run 60
+retract reported_of(door,here,ajar,closed)
+retract word_goes(grave)
+retract claimed_of(door,here,ajar)
+assert said_so(door,here,closed)
+run 60
+retract concern_passed(door,here)
+assert said_so(door,here,ajar)
+run 60
+state

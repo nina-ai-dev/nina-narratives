@@ -1,0 +1,20 @@
+% they stop at a light and go on, and it is still read shut: what was said stands, and is not said again when the passenger repeats it
+assert car(driving)
+assert road(calm)
+assert stands_at(door,here,closed)
+assert asker_rides
+assert said_so(door,here,ajar)
+run 60
+retract reported_of(door,here,ajar,closed)
+retract word_goes(grave)
+retract claimed_of(door,here,ajar)
+retract car(driving)
+assert car(started)
+assert stands_check(door,here)
+run 60
+retract car(started)
+assert car(driving)
+assert stands_check(door,here)
+assert said_so(door,here,ajar)
+run 60
+state

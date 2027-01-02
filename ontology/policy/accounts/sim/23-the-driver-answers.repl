@@ -1,0 +1,19 @@
+% the driver says it is shut: the matter is settled, and a passenger who insists changes nothing
+assert car(driving)
+assert road(calm)
+assert stands_at(door,here,closed)
+assert asker_rides
+assert said_so(door,here,ajar)
+run 60
+retract reported_of(door,here,ajar,closed)
+retract word_goes(grave)
+retract claimed_of(door,here,ajar)
+retract asker_rides
+assert asker_drives
+assert said_so(door,here,closed)
+run 60
+retract asker_drives
+assert asker_rides
+assert said_so(door,here,ajar)
+run 60
+state

@@ -1,0 +1,9 @@
+% on a busy road somebody says of a window what is no danger: nothing is said, the question waits
+assert car(driving)
+assert road(busy)
+assert talking
+assert stands_at(window,here,closed)
+assert asker_rides
+assert said_so(window,here,opened)
+run 60
+state

@@ -1,0 +1,8 @@
+% a passenger says it is ajar, the car reads it shut, and it drives: the driver hears who says it and how it is read, and is not asked
+assert car(driving)
+assert road(calm)
+assert stands_at(door,here,closed)
+assert asker_rides
+assert said_so(door,here,ajar)
+run 60
+state

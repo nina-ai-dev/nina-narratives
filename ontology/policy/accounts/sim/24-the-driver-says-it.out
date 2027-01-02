@@ -1,0 +1,7 @@
+asker_drives 1
+car(driving) 1
+overruled_of(door,here,closed,ajar) 1
+road(calm) 1
+stands_at(door,here,closed) 1
+stands_of(door,here,ajar,told_at_wheel) 1
+unwarned_of(door,here) 1

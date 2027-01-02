@@ -1,0 +1,8 @@
+% the same lock said to be open while it is read shut: the car warns of its own reading, and no report goes
+assert car(driving)
+assert road(calm)
+assert stands_at(cable_lock,outside,closed)
+assert asker_rides
+assert said_so(cable_lock,outside,opened)
+run 60
+state

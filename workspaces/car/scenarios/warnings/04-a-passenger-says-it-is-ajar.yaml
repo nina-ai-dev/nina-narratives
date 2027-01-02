@@ -1,0 +1,35 @@
+# A passenger sees what no contact reads. The driver hears it at once, as what it is: who says so, and how the car reads
+# it. Once, and with no question after it. What is no danger on the way is asked about when the road lets it.
+scene: a passenger says the door is ajar
+director: ../../domains/director
+beats:
+  - says: Parked. "The door is ajar." The driver is asked.
+    stands: [car(parked), road(calm), "stands_at(door,outside,closed)", "stands_at(door,beside,closed)", "stands_at(window,beside,closed)"]
+    tells: [asker_rides, "said_so(door,outside,ajar)"]
+    expect: ["unsure_of(door,outside,closed,ajar)"]
+    never: [reported_of, word_goes]
+  - says: They drive, the road is busy, and she is telling a story. "The back door is ajar!"
+    ends: [car(parked), road(calm)]
+    stands: [car(driving), road(busy), talking]
+    tells: [asker_rides, "said_so(door,beside,ajar)"]
+    expect: ["reported_of(door,beside,ajar,closed)", word_goes(grave), break_off, "stands_of(door,beside,closed,sensed)"]
+    never: [danger_of, unsure_of, unasked_of]
+  - says: '"It is, I can see it."'
+    ends: [talking]
+    tells: [asker_rides, "said_so(door,beside,ajar)"]
+    never: [reported_of, danger_of, unsure_of, unasked_of, word_goes]
+  - says: The road is calm. Her story comes back, and no question about the door.
+    ends: [road(busy)]
+    stands: [road(calm)]
+    expect: [word_back(talk)]
+    never: [reported_of, unsure_of, danger_of]
+  - says: '"And the window is down." It is no danger.'
+    tells: [asker_rides, "said_so(window,beside,opened)"]
+    expect: ["unsure_of(window,beside,closed,opened)"]
+    never: [reported_of, word_goes]
+  - says: Now the contact reads it too. That is the car's own word.
+    ends: ["stands_at(door,beside,closed)"]
+    stands: ["stands_at(door,beside,ajar)"]
+    tells: ["stands_anew(door,beside)"]
+    expect: ["danger_of(door,beside,ajar)", word_goes(grave)]
+    never: [reported_of]
