@@ -30,3 +30,6 @@ Who reads them: her host in the car, nina-car `core/carcore/carworld`, answers a
 [`skills/provides.yaml`](skills/provides.yaml) is the car's skills and carriers, in the form of `ontology/provides.yaml` and read in its place (`ontology/providers.py --provides`): which of her classes a car plugin may provide a skill for, and which port of this world each quality comes in by. No skill in a car carries a deed.
 
 The providers' side of each contract is its `contract:` list. The providers in the car are nina-car `core/carcore/carstate` (car_state) and `core/carcore/cabin` (car_cabin), with the contract's clauses as their tests (they came from the retired nina-car-plugin `world/`).
+
+Her host in a car reads a contract's families and spans from its file: `workspaces/car/domains/contracts` is this folder,
+and her car package ships its `.yaml` files there (nina-car `core/carcore/faults` reads `car_faults.yaml`).
