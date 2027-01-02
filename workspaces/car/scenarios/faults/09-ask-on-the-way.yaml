@@ -1,0 +1,25 @@
+scene: 09-ask-on-the-way
+director: ../../domains/director
+beats:
+  - says: Two reports that wait to be asked about.
+    tells: [car(driving), road(busy), 'fault_came(lamps,note,on)', 'fault_came(exhaust,note,on)', fault_check(lamps), fault_check(exhaust)]
+    never: [fault_says, concern_question]
+  - says: How are the lamps?
+    tells: [car(driving), road(busy), fault_ask(lamps), fault_check(lamps)]
+    expect: ['concern_question(lamps,here)']
+    never: [fault_says]
+  - says: And the exhaust?
+    tells: [car(driving), road(busy), fault_ask(exhaust), fault_check(exhaust)]
+    expect: ['concern_question(exhaust,here)']
+    never: [fault_says]
+  - says: The second report is gone before she can answer.
+    tells: [car(driving), road(busy), fault_cleared(exhaust), fault_check(lamps)]
+    expect: ['concern_question(lamps,here)']
+    never: ['concern_question(exhaust,here)', fault_says, fault_gone]
+  - says: She answers only about the lamps.
+    tells: [car(driving), road(calm), fault_check(lamps)]
+    expect: ['fault_says(lamps,first_warning,on)', word_goes(talk)]
+    never: [concern_question, fault_gone, 'fault_says(exhaust,first_warning,on)']
+  - says: No second answer.
+    tells: [car(driving), road(calm), fault_check(lamps)]
+    never: [fault_says, concern_question, word_goes]

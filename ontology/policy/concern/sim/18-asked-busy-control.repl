@@ -1,0 +1,9 @@
+% A worse report answers at once.
+assert concern_told(lamps,outside,dim)
+assert concern(lamps,outside,dark)
+assert concern_at(lamps,outside,once_standing)
+assert concern_recall(lamps,outside)
+assert concern_asked(lamps,outside)
+assert road(busy)
+run 60
+state

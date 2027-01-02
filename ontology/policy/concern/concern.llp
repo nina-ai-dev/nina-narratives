@@ -14,7 +14,7 @@
 % Only a composition in which she is in a car includes this unit, and it leaves out the four rules by which those are
 % told at home, or kept from being told twice: hiding (tell_harm tell_warned alert_again alert_over). again's link
 % alert_first cannot be left out and meets nothing: each warning is taken up here before a link runs (concern_left).
-% Kept between beats (the director's keeps.yaml): concern_told concern_gone concern_flickers concern_recall.
+% Kept between beats (the director's keeps.yaml): concern_told concern_gone concern_flickers concern_recall concern_question.
 % needs: classes qualities influence remedy agency driving moment
 catalog onto_concern 1.
 types (class sphere quality level gravity concern_when concern_kind weight).
@@ -46,6 +46,7 @@ pred concern(class, sphere, gravity) : concern.         % in, from a source: it 
 pred concern_at(class, sphere, concern_when) : concern. % in, with it: when a first word of it is right
 pred concern_over(class, sphere) : concern.             % in: it is read, and it is not so any more
 pred concern_asked(class, sphere) : concern.            % in: a person asks about it
+pred concern_question(class, sphere) : concern.         % kept: they asked at a busy moment, answer at the next calm look
 pred concern_recall(class, sphere) : concern.           % in, kept: what was said of it is to be said once more, when the road is calm
 pred concern_told(class, sphere, gravity) : concern.    % kept: a person has heard of it, as so bad
 pred concern_gone(class, sphere) : concern.             % kept: it was said, and has gone since
@@ -73,10 +74,22 @@ stage act {
   %% (gone is gone)
   concern_gone_once [dyn] : concern_gone(K, S) * concern_gone(K, S) * concerns(K, S, G) -o concern_gone(K, S).
   % ── said once more ──
+  %% Your question about the {K} {S} can wait until the road is calm.
+  concern_wait [dyn] : concern_asked(K, S) * $concern(K, S, G) * $road(R) * taxing(R) * concerns(K, S, G) -o concern_question(K, S).
+  %% One answer will do.
+  concern_one_question [dyn] : concern_question(K, S) * concern_question(K, S) * concerns(K, S, G) -o concern_question(K, S).
+  %% You asked about the {K} {S} while the road was busy.
+  concern_resume [dyn] : concern_question(K, S) * $concern(K, S, G) * $road(R) * gentle(R) * concerns(K, S, G) -o concern_asked(K, S).
+  %% What I have just said answers your question.
+  concern_answered [dyn] : concern_question(K, S) * $concern_record(K, S, G) * concerns(K, S, G) -o ().
+  %% You were asking about a report that is over.
+  concern_question_over [dyn] : concern_question(K, S) * $concern_over(K, S) * concerns(K, S, G) -o ().
+  %% What I said had gone was what you were asking about.
+  concern_question_passed [dyn] : concern_question(K, S) * $concern_passed(K, S) * concerns(K, S, G) -o ().
   %% One reminder is enough.
   concern_recall_once [dyn] : concern_recall(K, S) * concern_recall(K, S) * concerns(K, S, G) -o concern_recall(K, S).
   %% Your question takes the place of the reminder.
-  concern_recall_asked [dyn] : concern_recall(K, S) * $concern_asked(K, S) * concerns(K, S, G) -o ().
+  concern_recall_asked [dyn] : concern_recall(K, S) * $concern_asked(K, S) * $road(R) * gentle(R) * concerns(K, S, G) -o ().
   %% You have heard about that already.
   concern_recall_done [dyn] : concern_recall(K, S) * $concern_record(K, S, G) * concerns(K, S, G) -o ().
   %% That reminder was about what has passed.

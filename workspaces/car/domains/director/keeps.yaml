@@ -19,5 +19,5 @@ keeps: [pursuing, budget, patience, awaits, serves, waits_on, doing, asks, asked
   reminder_open, left_off,  # policy/outstanding
   choice_asked,  # policy/referent
   estimate_stands,  # policy/forecast: an estimate a person was told
-  concern_told, concern_gone, concern_flickers, concern_recall,  # policy/concern: what was warned of, what of it has gone, what comes and goes, a reminder owed
+  concern_told, concern_gone, concern_flickers, concern_recall, concern_question,  # policy/concern: what was warned of, what of it has gone, what comes and goes, a reminder owed
   fault_open, fault_when, fault_later, fault_goodbye]  # policy/faults

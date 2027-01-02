@@ -1,0 +1,8 @@
+% It has gone before there is time to answer.
+assert concern_told(lamps,outside,dim)
+assert concern_over(lamps,outside)
+assert concern_recall(lamps,outside)
+assert concern_question(lamps,outside)
+assert road(calm)
+run 60
+state

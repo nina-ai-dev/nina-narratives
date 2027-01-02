@@ -83,6 +83,8 @@ stage act {
   fault_release [dyn] : $fault_closed(P) * fault_later(P) -o ().
   %% I will leave the reminder as you asked.
   fault_drop_prompt [dyn] : concern_recall(P,here) * $fault_later(P) -o ().
+  %% You asked me to leave the answer too.
+  fault_drop_question [dyn] : concern_question(P,here) * $fault_later(P) -o ().
   %% The report has gone: nothing to remind you of.
   fault_prompt_over [dyn] : concern_recall(P,here) * $fault_closed(P) -o ().
   %% You are driving and you know about {P}. I will leave it for this drive.

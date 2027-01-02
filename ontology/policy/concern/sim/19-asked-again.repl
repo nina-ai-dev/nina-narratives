@@ -1,0 +1,9 @@
+% One answer at the next calm look, including the reminder.
+assert concern_told(lamps,outside,dim)
+assert concern(lamps,outside,dim)
+assert concern_at(lamps,outside,once_standing)
+assert concern_recall(lamps,outside)
+assert concern_question(lamps,outside)
+assert road(calm)
+run 60
+state

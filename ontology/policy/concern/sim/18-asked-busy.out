@@ -1,0 +1,5 @@
+concern_at(lamps,outside,once_standing) 1
+concern_question(lamps,outside) 1
+concern_recall(lamps,outside) 1
+concern_told(lamps,outside,dim) 1
+road(busy) 1

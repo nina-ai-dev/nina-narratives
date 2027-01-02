@@ -1,0 +1,5 @@
+concern_at(lamps,outside,once_standing) 1
+concern_says(lamps,outside,worse,dark) 1
+concern_told(lamps,outside,dark) 1
+road(busy) 1
+word_goes(grave) 1
