@@ -1,0 +1,7 @@
+asker(owner) 1
+turned_away(begin,engine) 1
+turned_away(end,braking) 1
+turned_away(end,driver_assistance) 1
+use_control(braking) 1
+use_control(driver_assistance) 1
+use_control(engine) 1

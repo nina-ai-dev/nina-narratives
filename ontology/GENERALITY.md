@@ -134,21 +134,19 @@ owe is feeding.
 
 ## What is owed, in order
 
-1. **Feeding, by contract.** Every unit's inputs now have a contract under `interfaces/car/` or a word of the turn, and
+1. **The car's state with every deed.** Her host tells `car(...)` with a question and not with a deed, so what `latch` bars
+   is barred in a scene and not in a car. First of all, for every other rule about driving rests on it.
+2. **Feeding, by contract.** Every unit's inputs now have a contract under `interfaces/car/` or a word of the turn, and
    the ledger lists the 66 that nothing tells. First the faults (`car_faults`) and who speaks; then `car_company`,
    `car_standing`, the standing at a place, `condition`, `asker_seat`, `car_forecast`, `car_fit`. One way for all: her
    host reads a contract's families and spans from its file and tells its atoms; no class, system or state is written in
    her host's code.
-2. **One warning gate.** A fault's first telling goes through `warning` and `again`, as `fields/car-amiss.yaml`'s rows
+3. **One warning gate.** A fault's first telling goes through `warning` and `again`, as `fields/car-amiss.yaml`'s rows
    do; what the fault unit adds (worse, back again, gone, left for this drive) stays its own.
-3. **The vocabulary.** Done on 2 January 2027 for the car's systems, their two groups and the cable's lock: they are in
-   `domains/vehicle` with their alignment, and a plugin's port can name them. They are not `@ported` in the cut: an
-   image's director lists in its sidecar the ported classes it dropped, so each new one would move every image. The
-   cut's `@beside` writes them in a file of their own, `classes/car.llp`, which the car's director and
-   `port/terms.llp` include and no other image knows of. A seat's place parted from a mirror's the same way
-   (`seat_adjusting` under `adjusting`): only a hand moves a seat (`policy/referent`: `by_hand`), and a mirror goes on
-   a word. Still owed: the manoeuvres, as deeds on a class; and `behavior/cabin`'s own classes (`misting`, `driving`,
-   `blowing`), which a port cannot name yet.
-4. **`later` without code of its own; `credit`, `sharing`, `location`, `listener`, `helm`, `wakefulness` fed.**
-5. **The size.** metisc writes no director above about 270,000 ground rules; this one has 264,484. A rule after `qui`
+4. **The vocabulary, done but for the manoeuvres.** The car's systems, the cable's lock and a seat's place are in the cut
+   (`classes/car.llp`, a file only the car includes, so no image of a home moves), and a plugin's port can name them. A
+   seat is apart from a mirror: what only a hand moves (`hand_only`: a seat's place, and every system of the car) is never
+   carried out on any way to it. `manoeuvre` is still helm's own.
+5. **`later` without code of its own; `credit`, `sharing`, `location`, `listener`, `helm`, `wakefulness` fed.**
+6. **The size.** metisc writes no director above about 270,000 ground rules; this one has 264,484. A rule after `qui`
    over (D, K) with no fact to bound it costs ten thousand at once.

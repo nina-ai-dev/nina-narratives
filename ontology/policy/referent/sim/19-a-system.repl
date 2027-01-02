@@ -1,0 +1,7 @@
+% "switch off the lane helper", and a system nobody named closer: told of, never worked
+assert asked(end,driver_assistance)
+assert asked(end,braking)
+assert asked(begin,engine)
+assert asker(owner)
+run 50
+state

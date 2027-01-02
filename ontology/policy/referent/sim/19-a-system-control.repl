@@ -1,0 +1,6 @@
+% CONTROL: a function of the cabin goes
+assert asked(end,lighting)
+assert asked(begin,climate)
+assert asker(owner)
+run 50
+state

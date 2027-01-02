@@ -10,10 +10,12 @@ bwd shows_itself(class).          % seen at once when it goes on: going on for a
 bwd triable(deed, class).         % ... and the deed sets it going, is mild, and is taken back by another
 bwd looked_at(class, sphere).     % a person can see how it is, from there
 bwd reported(condition).          % the car says how it is
-bwd by_hand(class).               % moved by a hand on its control, and by nothing of hers (the owner's ruling for a seat)
+bwd hand_only(class).             % moved by a hand on its control, and by nothing of hers: said of a class, it holds of all below it
+bwd by_hand(class).
 triable(D, K) :- shows_itself(K), starts(D), undoing(D, E), applying(E, K), milding(D, K).
 % "does it work?" is a word about the thing before them: telling fits what can be looked at (attention: fits)
 reaches(tell, K) :- looked_at(K, S).
+by_hand(K) :- above(K, J), hand_only(J).
 
 namespace referent produce (dyn).
 pred choice_asked(class) : referent.          % kept: she asked which, and nobody has settled it

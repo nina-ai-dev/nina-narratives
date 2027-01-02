@@ -7,4 +7,7 @@ shows_itself(lighting).
 looked_at(lighting, here). looked_at(exterior_lighting, outside).
 % A seat is moved by hand only (the owner, 2026-12-31: never by voice). Its place is a class of its own, under
 % adjusting: what is said of adjusting, a mirror's, is not said here, and a mirror goes on a word like any mild deed.
-by_hand(seat_adjusting).
+hand_only(seat_adjusting).
+% The car's own systems: the brakes, the engine, what helps the driver. She tells of them and never works them, whatever a
+% plugin offers. One that a person may have her work (charging, some day) needs the owner's word and a class of its own.
+hand_only(vehicle_system).
