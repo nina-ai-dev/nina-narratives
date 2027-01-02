@@ -1,0 +1,11 @@
+scene: routines-morning
+director: ../../domains/director
+members:
+  routines: [free, under_way, waiting]
+beats:
+  - {member: routines, says: Before the alarm nothing starts., tells: [free(r1)], never: [started]}
+  - {member: routines, says: Seven thirty on a weekday., tells: [moment], expect: [started(r1)]}
+  - {says: Warm the cabin., tells: [asker(standing), 'asked(set,climate)'], expect: ['go(set,climate)'], never: [held]}
+  - {member: routines, tells: ['reported(step_ok,r1)'], expect: [did(r1)]}
+  - {member: routines, tells: ['reported(finish,r1)'], expect: [finished(r1), free(r1)]}
+  - {member: routines, says: A late duplicate result does nothing., tells: ['reported(step_ok,r1)'], never: [did, started]}

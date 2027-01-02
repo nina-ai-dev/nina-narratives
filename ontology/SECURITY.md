@@ -100,10 +100,10 @@ there the person speaking is the authority, and their images do not change for i
 - The channel still decides first what can be an answer at all: a group's message, content and her own model's
   words never are, whatever role is told with them.
 
-Her composition in a car is `workspaces/car`: her personality's, with a director that takes the unit. Its traces
+Her composition in a car is `workspaces/car`: her personality's and her routines, with a director that takes the unit. Its traces
 are `ontology/policy/authority/sim`, its generated cases `ontology/gen.py authority`, and `ontology/test_authority.py`
 holds the unit to security's own rules (with the owner's role every trace of security concludes the same) and the
-car's image to her personality's but for these rules.
+car's image to her personality's but for these rules and the routines.
 
 ## Privacy
 

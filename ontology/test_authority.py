@@ -10,10 +10,10 @@ security's five rules that let a yes through. Checked here, on what the compiler
      fails here until somebody decides whether the car's composition lets it through);
   4. with the owner asking and answering, every trace of security concludes in this unit's world what it concludes in
      security's own: where she cannot tell people apart nothing is different (subject nina-roles-cabin, decision 2);
-  5. her composition in a car (workspaces/car) is her personality's but for this: its director's text differs from
-     her personality's director in the lines that take the unit and in nothing else, its image's other members are
-     byte-equal to her personality's, and its director's rules are her personality's less the five, plus the unit's
-     and the cabin units' (CABIN).
+  5. her composition in a car (workspaces/car) is her personality's but for this and for her routines, one member more:
+     its director's text differs from her personality's director in the lines that take the unit and those that declare
+     the routines, and in nothing else; habits has one extra instance and its director's rules are
+     her personality's less the five, plus authority, driving and the cabin rules.
 """
 import difflib
 import json
@@ -199,11 +199,19 @@ def cabin_rules():
     return {n for u in CABIN for n in re.findall(r'^\s*(?:qui )?(\w+) \[dyn\] :', (HERE / (u + '.llp')).read_text(), re.M)}
 
 
+# her routines in a car (devices/routines): what a specialist more is in the director's text, and in its rows
+ROUTINES = ['+specialist(routines).', '+handles(routines, ask_routines).', '+#init inactive(routines) 1', '+#init age_of(routines,a0) 1']
+
+
 def test_the_cars_director_is_her_personalitys_but_for_the_unit():
     code = lambda p: [l for l in (p / 'director' / 'director.llp').read_text().splitlines()
                       if not l.startswith('%') and not l.startswith('provenance ')]
     diff = [l for l in difflib.unified_diff(code(PERSONALITY), code(CAR), lineterm='', n=0)
             if l[:1] in '+-' and l[:3] not in ('+++', '---')]
+    kinds = [l for l in diff if re.match(r'[+-]type kind ', l)]
+    assert len(kinds) == 2 and kinds[1][1:].replace('ask_routines ', '') == kinds[0][1:], kinds
+    assert [l for l in diff if l in ROUTINES] == ROUTINES, diff
+    diff = [l for l in diff if l not in ROUTINES and l not in kinds]
     assert len(diff) == 7 + len(CABIN), diff
     assert diff[0] == '-include "ontology/ontology.llp".'
     m = re.fullmatch(r'\+include "ontology/ontology.llp" hiding \(([\w ]+)\)\.', diff[1])
@@ -215,7 +223,12 @@ def test_the_cars_director_is_her_personalitys_but_for_the_unit():
     assert set(LEFT_OUT) == hidden(UNIT / 'authority.llp')
     for f in ('composition.yaml', 'director/domain.yaml'):
         rows = lambda p: [l for l in (p / f).read_text().splitlines() if not l.startswith('#') and not l.startswith('name:')]
-        assert rows(CAR) == rows(PERSONALITY), f
+        assert [re.sub(r'(, ask_|, )routines\b', '', l) for l in rows(CAR)] == rows(PERSONALITY), f
+    # Keep the capacity include relative to this car even in a source run that resolves symlinks.
+    assert (CAR / 'capacity.llp').read_bytes() == (PERSONALITY / 'capacity.llp').read_bytes()
+    assert (CAR / 'routines' / 'port.llp').read_bytes() == (HERE.parent / 'devices' / 'routines' / 'port.llp').read_bytes()
+    code = lambda p: [l for l in p.read_text().splitlines() if not l.startswith(('include ', '%'))]
+    assert code(CAR / 'routines' / 'routines.llp') == code(HERE.parent / 'devices' / 'routines' / 'routines.llp'), "the routines' rules are Live's"
 
 
 def build(folder):
@@ -236,9 +249,15 @@ def test_the_cars_image_is_her_personalitys_but_for_who_may_say_yes():
         assert car_hash == (CAR / 'image.golden').read_text().strip()
         assert her_hash == (PERSONALITY / 'image.golden').read_text().strip()     # hers did not move for the car's sake
         members = sorted(p.name for p in (car / 'members').iterdir())
-        assert members == sorted(p.name for p in (hers / 'members').iterdir())
+        assert members == sorted([p.name for p in (hers / 'members').iterdir()] + ['routines'])
         for m in members:
-            if m == 'director':
+            if m in ('director', 'routines'):
+                continue
+            if m == 'habits':    # one instance more, as at home: a routine is never "again" (shared/again.llp)
+                wire = lambda image: (image / 'members' / m / 'ground.wire').read_text().splitlines()
+                more = [l for l in wire(car) if l not in wire(hers)]
+                assert len(more) == 1 and 'replay_once[D=routines]' in more[0], more
+                assert [l for l in wire(car) if l != more[0]] == wire(hers)
                 continue
             for f in sorted((car / 'members' / m).iterdir()):
                 assert f.read_bytes() == (hers / 'members' / m / f.name).read_bytes(), (m, f.name)
@@ -249,12 +268,13 @@ def test_the_cars_image_is_her_personalitys_but_for_who_may_say_yes():
         lock = (car / 'image.lock').read_text()
         assert re.search(r'"hiding": \[%s\]' % ', '.join('"%s"' % n for n in LEFT_OUT), lock), 'the lock names the rules left out'
         side = lambda image: json.loads((image / 'members' / 'director' / 'sidecar.json').read_text())
-        for k in ('init', 'stages', 'steps', 'queries', 'extensions'):
+        for k in ('stages', 'steps', 'queries', 'extensions'):
             assert side(car).get(k) == side(hers).get(k), k
         # the classes only a port brings are dropped alike, but for the two her cabin's rules can bring about themselves
         # (behavior/cabin: what ends mist, what ends spray)
         assert set(side(hers)['pruned']) - set(side(car)['pruned']) == {'demisting', 'wiping'}
         assert set(side(car)['pruned']) <= set(side(hers)['pruned'])
+        assert side(car)['init'] == dict(side(hers)['init'], **{'inactive(routines)': 1, 'age_of(routines,a0)': 1})
     finally:
         shutil.rmtree(CAR / 'build', ignore_errors=True)
         shutil.rmtree(PERSONALITY / 'build', ignore_errors=True)

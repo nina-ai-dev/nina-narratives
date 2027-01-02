@@ -1,0 +1,11 @@
+scene: routines-door
+director: ../../domains/director
+members:
+  routines: [free, under_way, waiting]
+beats:
+  # The host checks every class at proposal and execution (TestWhichStepsARoutineMayHoldInACar).
+  - {member: routines, says: Heat the cabin and open a door., tells: [cmd_routine(propose), unsound], expect: [refused(routines)], never: [done]}
+  - {member: routines, says: Just heat the cabin., tells: [cmd_routine(propose), sound], expect: [done(routines)], never: [refused]}
+  - {member: routines, says: An old definition comes due., tells: [free(r1), moment], expect: [started(r1)]}
+  - {member: routines, says: The door step is refused at its moment too., tells: ['reported(step_no,r1)'], expect: [declined(r1), free(r1)], never: [did]}
+  - {member: routines, tells: ['reported(step_ok,r1)'], never: [did]}

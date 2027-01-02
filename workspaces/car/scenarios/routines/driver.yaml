@@ -1,0 +1,10 @@
+scene: routines-driver
+director: ../../domains/director
+members:
+  routines: [free, under_way, waiting]
+beats:
+  - {member: routines, says: Morning heating starts., tells: [free(r1), moment], expect: [started(r1)]}
+  - {says: The setting is on its way., tells: ['called(set,climate)'], expect: ['doing(set,climate)']}
+  - {says: The driver chooses another temperature., tells: ['overtaken(set,climate)'], expect: ['crossed(set,climate)'], never: [doing]}
+  - {member: routines, says: Leave the driver's choice alone., tells: ['reported(step_hand,r1)'], expect: [yielded(r1)], never: [did]}
+  - {member: routines, says: An untouched step can still run., tells: ['reported(step_ok,r1)'], expect: [did(r1)], never: [yielded]}

@@ -19,6 +19,9 @@ A beat may put a request to a plugin of the car, its rules attached to the direc
 host.yaml), and `became` says how it ended: done or refused by the plugin's rules, held, doubted, turned_away or
 persons_only by hers. A scene whose plugin is not here is NOT RUN, which is not a pass (--strict: a failure).
 
+A beat with 'member' asks that specialist's own rules instead. Its run state is separate from the director's.
+The scene names the state predicates to carry under members, and supplies the host's edges and initial slots.
+
 What a scene checks, beat by beat: `expect` (concluded in this beat, or kept after it), `never` (neither). An entry is
 an atom or a predicate's name. `never` over a whole scene stands beside `beats`. The words of the people are in `says`,
 for the reader: no model is asked (level 1).
@@ -41,7 +44,7 @@ os.environ.setdefault('METIS_HOME', str(ROOT))
 STEP_CAP = 4
 NAME = re.compile(r"[a-z_]\w*")
 SEEDS = (1, 2, 3)
-FIELDS = {'says', 'tells', 'stands', 'ends', 'expect', 'never', 'asks', 'became'}
+FIELDS = {'member', 'says', 'tells', 'stands', 'ends', 'expect', 'never', 'asks', 'became'}
 sys.path.insert(0, str(ROOT / 'carbench'))
 
 
@@ -65,7 +68,8 @@ def holds(entry, atoms):
 class Host:
     """The director's host: its readings, its questions, and what is kept between them."""
 
-    def __init__(self, director, keeps, seed):
+    def __init__(self, director, keeps, seed, *, member=False):
+        self.trigger = Counter() if member else Counter(["act"])
         import weights
         self.sample, self.director, self.keeps, self.seed = weights.sample, director, frozenset(keeps), seed
         self.kept, self.readings, self.n = Counter(), [], 0
@@ -73,7 +77,7 @@ class Host:
     def question(self, atoms):
         self.n += 1
         before = self.kept + Counter(atoms)
-        fired, after = self.sample(self.director, before + Counter(['act']), seed=self.seed * 1000 + self.n)
+        fired, after = self.sample(self.director, before + self.trigger, seed=self.seed * 1000 + self.n)
         after = Counter({a: n for a, n in after.items() if n > 0 and a != 'act'})
         self.kept = Counter({a: n for a, n in after.items() if pred(a) in self.keeps})
         return fired, set(after - before) | {a for a in self.kept}
@@ -123,17 +127,34 @@ def play(path, seed, show=False, keeps=None):
     scene = yaml.safe_load(path.read_text())
     folder = (path.parent / scene['director']).resolve()
     keeps = yaml.safe_load(Path(keeps or folder / 'keeps.yaml').read_text())['keeps'] or []
+    members = {}
+    for name, carry in scene.get('members', {}).items():
+        if not NAME.fullmatch(name):
+            raise ValueError(f'bad member name: {name}')
+        program = folder.parent / name / (name + '.llp')
+        if set(carry) - known(program):
+            raise ValueError(f'unknown state to carry in {name}: {carry}')
+        members[name] = Host(program, carry, seed, member=True)
     strange = named(scene) - known(folder / 'director.llp')
+    for member in members.values():
+        strange -= known(member.director)
     if strange:
         raise ValueError(f'no such predicate in the director: {sorted(strange)}')
     host, faults, lines = Host(folder / 'director.llp', keeps, seed), [], []
     for i, b in enumerate(scene['beats'], 1):
         if set(b) - FIELDS:
             raise ValueError(f'{path.name} beat {i}: unknown {sorted(set(b) - FIELDS)}')
-        fired, out = host.beat(b)
+        target = members[b['member']] if 'member' in b else host
+        if members:
+            unknown = named({'beats': [b]}) - known(target.director)
+            if unknown:
+                raise ValueError(f'{path.name} beat {i}: unknown in {target.director.name}: {sorted(unknown)}')
+        if target is not host and b.get('asks'):
+            raise ValueError('only the director can ask a plugin')
+        fired, out = target.beat(b)
         where = f'beat {i}' + (f' ("{b["says"]}")' if b.get('says') else '')
-        if b.get('became') != host.became:
-            faults.append(f"{where}: the plugin's deed became {host.became}, not {b.get('became')}")
+        if b.get('became') != target.became:
+            faults.append(f"{where}: the plugin's deed became {target.became}, not {b.get('became')}")
         for e in tidy(b.get('expect')):
             if not holds(e, out):
                 near = sorted(a for a in out if pred(a) == pred(e))
@@ -143,7 +164,7 @@ def play(path, seed, show=False, keeps=None):
                 faults.append(f'{where}: {sorted(a for a in out if a == e or pred(a) == e)} should not be')
         if show:
             lines += [f'  {where}', '    fired     ' + ' '.join(fired), '    concluded ' + ' '.join(sorted(out)),
-                      '    kept      ' + ' '.join(sorted(host.kept))]
+                      '    kept      ' + ' '.join(sorted(target.kept))]
     return faults, lines
 
 

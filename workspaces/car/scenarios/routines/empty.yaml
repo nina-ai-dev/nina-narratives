@@ -1,0 +1,10 @@
+scene: routines-empty
+director: ../../domains/director
+members:
+  routines: [free, under_way, waiting]
+beats:
+  - {member: routines, says: A routine conditional on presence falls due., tells: [free(r1), moment], expect: [started(r1)]}
+  - {member: routines, says: Nobody is there., tells: ['reported(unmet,r1)'], expect: [skipped(r1), free(r1)], never: [did]}
+  - {member: routines, says: Unconditional heating comes due in the same empty parked car., tells: [moment], expect: [started(r1)]}
+  - {says: A standing request needs no fresh speaker., tells: [car(parked), asker(standing), 'asked(set,climate)'], expect: ['go(set,climate)']}
+  - {member: routines, tells: ['reported(step_ok,r1)'], expect: [did(r1)], never: [skipped]}
