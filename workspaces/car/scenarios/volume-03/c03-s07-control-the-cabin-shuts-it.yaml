@@ -3,6 +3,6 @@ director: ../../domains/director
 beats:
   - says: The rear pane is already closed.
     tells: [car(started), road(calm), asker_drives]
-    asks: {plugin: cabin_management, verb: CABIN_CLOSE, by: member, reads: [reach(at_end)]}
+    asks: {plugin: cabin_management, verb: CABIN_CLOSE, class: window, by: member, reads: [reach(at_end)]}
     became: refused
-    expect: ['go(shut,opening)']
+    expect: ['go(shut,window)']

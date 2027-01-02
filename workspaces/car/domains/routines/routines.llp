@@ -1,0 +1,130 @@
+% Routines: what Nina does by herself when its moment comes (nina-narratives, 2026-12-06; the design:
+% docs/ROUTINES.md). A routine is a moment (a time of the world's schedule, or a change one of the world's watches
+% saw), a test (what the world believes then) and steps (stored calls to the cards, each decided by the rules of
+% its own card as if it were asked now). The definitions are not here: they are as many as the person wants, kept
+% by the host in the log, and no rule is made of one. The rules keep what a run goes through: a slot is taken when
+% a routine's moment comes (free → running), it may wait (for a time, for a change) and go on, and it ends
+% (finished, stopped, or not gone on with because its test did not hold). The runs are an open type (metis-lang
+% spec/21 §3): the host has one free for each that may start, so there is no most of them. The host (nina-live routines/) keeps what the program cannot: which routine a run is of, its
+% label, the test's readings, the steps and where the run is; it asserts each token below for one beat.
+% One stage: a cycle of stage links would spin.
+catalog routines 1.
+provenance text "routines: what she does by herself when its moment comes, each step asked of its card" "2026-12-06".
+layers (dyn fallback).
+stages (serve).
+include "../shared/place_world.llp".
+include "../iface/place.llp".
+namespace routine_state produce (dyn fallback).
+
+type run open.
+type routines_act {routines}.
+
+pred free(run) : routine_state.
+pred under_way(run) : routine_state.
+pred waiting(run) : routine_state.            % for a time, or for a change: the world's schedule or one of its watches wakes it
+
+pred moment : routine_state.                  % the host: a routine's moment came (which routine: the payload)
+% what the host reports of a run, one predicate over the report (the lifting audit: unmet ~ step_ok ~ … ~ held were one
+% notion written ten times): unmet, the routine's test did not hold (which reading: the payload); step_ok, a step's
+% card answered done; step_no, it refused (its own rules, or the agency); step_hand, a person had just set that by
+% hand: the step left it alone; step_lost, the card answered done and the world did not see it happen; pause, the
+% run's next step is a wait; wake, the wait is over; finish, no step is left; stop, its routine was turned off or
+% forgotten; held, after a restart: a run that was waiting
+type run_report {unmet step_ok step_no step_hand step_lost pause wake finish stop held}.
+pred reported(run_report, run) : routine_state.
+bwd late(run_report).                         % a report that may come after its run is over: nothing to do then
+late(wake). late(stop). late(step_ok). late(step_no). late(step_hand). late(step_lost). late(finish).
+
+% a person's command, one predicate over its verb (the lifting audit: cmd_routine(arm) ~ cmd_routine(disarm) ~ … ~ cmd_routine(show)): propose, a
+% routine in the person's words, read back before it is kept (the payload); arm, keep it and turn it on: the person's
+% yes to what was read back; disarm, turn it off, it is kept; revise, change it: read back again; retire, forget it;
+% run, run it now; list, which routines there are; show, what one does, and when it last ran
+type routines_cmd {propose arm disarm revise retire run list show}.
+pred cmd_routine(routines_cmd) : routine_state.
+pred sound : routine_state.                   % the host: the proposal names cards, verbs and variables that are here
+pred unsound : routine_state.                 % the host: it names something that is not
+pred known : routine_state.                   % the host: the routine named is one she keeps
+pred unknown : routine_state.                 % the host: it is not
+
+pred done(routines_act) : routine_state.
+pred refused(routines_act) : routine_state.
+pred said(routines_act) : routine_state.
+pred started(run) : routine_state.
+pred skipped(run) : routine_state.
+pred did(run) : routine_state.
+pred declined(run) : routine_state.
+pred yielded(run) : routine_state.
+pred unseen(run) : routine_state.
+pred waited(run) : routine_state.
+pred resumed(run) : routine_state.
+pred finished(run) : routine_state.
+pred halted(run) : routine_state.
+pred kept(run) : routine_state.
+
+stage serve {
+  %% Here is the routine as I understood it. Say yes and I keep it.
+  propose [dyn] : cmd_routine(propose) * $sound -o done(routines).
+  %% I can't make a routine of that: it names something that is not here.
+  propose_unsound [dyn] : cmd_routine(propose) * $unsound -o refused(routines).
+  %% I keep the routine, and it is on.
+  arm [dyn] : cmd_routine(arm) * $known -o done(routines).
+  %% I have no such routine to turn on.
+  arm_unknown [dyn] : cmd_routine(arm) * $unknown -o refused(routines).
+  %% The routine is off. I keep it.
+  disarm [dyn] : cmd_routine(disarm) * $known -o done(routines).
+  %% I have no such routine to turn off.
+  disarm_unknown [dyn] : cmd_routine(disarm) * $unknown -o refused(routines).
+  %% Here is the routine as it would be now. Say yes and I change it.
+  revise [dyn] : cmd_routine(revise) * $known * $sound -o done(routines).
+  %% I can't change it to that: it names something that is not here.
+  revise_unsound [dyn] : cmd_routine(revise) * $known * $unsound -o refused(routines).
+  %% I have no such routine to change.
+  revise_unknown [dyn] : cmd_routine(revise) * $unknown -o refused(routines).
+  %% I forget the routine.
+  retire [dyn] : cmd_routine(retire) * $known -o done(routines).
+  %% I have no such routine to forget.
+  retire_unknown [dyn] : cmd_routine(retire) * $unknown -o refused(routines).
+  %% Here are the routines.
+  list [dyn] : cmd_routine(list) -o said(routines).
+  %% Here is what the routine does.
+  show [dyn] : cmd_routine(show) * $known -o said(routines).
+  %% I have no such routine.
+  show_unknown [dyn] : cmd_routine(show) * $unknown -o refused(routines).
+
+  %% I run the routine now: {R}.
+  run_now [dyn] : cmd_routine(run) * $known * free(R) -o under_way(R) * started(R) * done(routines).
+  %% I have no such routine to run.
+  run_unknown [dyn] : cmd_routine(run) * $unknown -o refused(routines).
+
+  %% Its moment came: routine {R} starts.
+  start [dyn] : moment * free(R) -o under_way(R) * started(R).
+  %% Routine {R} did not go on: what it asks of the world did not hold.
+  test_unmet [dyn] : reported(unmet, R) * under_way(R) -o free(R) * skipped(R).
+  %% Routine {R} did a step.
+  step [dyn] : reported(step_ok, R) * $under_way(R) -o did(R).
+  %% A step of routine {R} was refused. The routine stops there: what came after it is not done.
+  step_refused [dyn] : reported(step_no, R) * under_way(R) -o free(R) * declined(R).
+  %% Routine {R} left a step alone: a person had just set that by hand.
+  step_yielded [dyn] : reported(step_hand, R) * $under_way(R) -o yielded(R).
+  %% A step of routine {R} was done, and the world did not see it happen.
+  step_unseen [dyn] : reported(step_lost, R) * $under_way(R) -o unseen(R).
+  %% Routine {R} waits.
+  wait [dyn] : reported(pause, R) * under_way(R) -o waiting(R) * waited(R).
+  %% Routine {R} goes on.
+  resume [dyn] : reported(wake, R) * waiting(R) -o under_way(R) * resumed(R).
+  %% Routine {R} is finished.
+  finish [dyn] : reported(finish, R) * under_way(R) -o free(R) * finished(R).
+  %% Routine {R} is stopped.
+  stop_running [dyn] : reported(stop, R) * under_way(R) -o free(R) * halted(R).
+  %% Routine {R} is stopped while it waited.
+  stop_waiting [dyn] : reported(stop, R) * waiting(R) -o free(R) * halted(R).
+
+  %% Routine {R} carries on after a restart.
+  restore [dyn] : reported(held, R) * free(R) -o waiting(R) * kept(R).
+
+  %% Routine {R} was over already.
+  gone [fallback] : reported(E, R) * late(E) * $free(R) -o ().
+}
+
+#init free(R) 1
+#member run r1 r2 r3 r4 r5 r6 r7 r8

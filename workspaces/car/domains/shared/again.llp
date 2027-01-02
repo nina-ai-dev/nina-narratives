@@ -1,0 +1,8 @@
+% What may be asked for again (habits: "again", "the usual"): the persona's own domains, and no plugin's.
+catalog again 1.
+provenance text "what may be asked for again, and what may not" "2026-12-01".
+repeatable(timers).
+repeatable(music).
+once(habits).
+once(routines).        % a routine is kept or run by its name, never "again"
+once(temperament).     % a moment of the conversation is not repeated

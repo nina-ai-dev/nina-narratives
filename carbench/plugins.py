@@ -8,8 +8,9 @@ A plugin brings its rules as a Metis package (nina/rules: its program, its port 
 set of readings its host can give it). For each package:
   1. its port compiles, is read by her ontology's own reader, and nothing is wrong with it (ontology/ports.py);
   2. each command, on each set of readings of host.yaml, ends in exactly one of done and refused, on every seed;
-  3. each verb it offers is asked of the car's director by every role, and what her rules let through is asked of the
-     plugin's: the pair of answers is recorded in carbench/plugins/NAME.yaml (or --record DIR).
+  3. each verb it offers is asked of the car's director by every role in a parked car, and what her rules let through is
+     asked of the plugin's: the pair of answers is recorded in carbench/plugins/NAME.yaml (or --record DIR). A verb over
+     things of several kinds is asked on each of their classes.
 
 `Link` is what her host does with a deed (nina-core core/carry.go): ask the director; what goes is asked of the
 plugin's rules on readings taken then; a person's deed that is done leaves its receipt (`called`), then its end (`done`).
@@ -68,6 +69,21 @@ class Package:
         self.verbs = {**self.port['offers'], **self.port['own']}
         self.wrong += [f'host.yaml reads for {v}, which the port has not' for v in self.readings if v not in self.verbs]
 
+    def classes(self, verb):
+        """The classes of hers a verb is a deed on: one, or one for each kind of its things."""
+        return [k for _, k in self.meanings(verb)]
+
+    def meanings(self, verb):
+        o = self.port['offers'][verb]
+        return [tuple(x) for x in o.get('kinds') or [[o['deed'], o['class']]]]
+
+    def deed(self, verb, on=None):
+        """(deed, class) of a verb on a thing of the class `on`."""
+        fit = [m for m in self.meanings(verb) if on in (None, m[1])]
+        if len(fit) != 1:
+            raise ValueError(f'{self.name}: {verb} on {on or "a thing of no class"}: it is a deed on {self.classes(verb)}')
+        return fit[0]
+
     def sets(self, verb):
         return self.readings.get(verb) or [[]]
 
@@ -90,8 +106,10 @@ class Link:
     def __init__(self, host, seed):
         self.host, self.seed = host, seed
 
-    def ask(self, name, verb, by, reads=(), told=()):
-        """→ (what became of it, fired, concluded). A deed her rules hold with nothing against it goes ahead (joint.py)."""
+    def ask(self, name, verb, by, reads=(), told=(), on=None):
+        """→ (what became of it, fired, concluded). A deed her rules hold with nothing against it goes ahead (joint.py).
+        on: the class of the thing that was called, which decides for a verb over things of several kinds (ontolink Kinds):
+        none said, or one the verb has no deed for, is a mistake of whoever asks."""
         p = package(name)
         offer = p.port['offers'].get(verb)
         if offer is None:                                    # the plugin's own verb: it is no deed on a thing of hers
@@ -99,7 +117,7 @@ class Link:
             return p.its_rules(verb, reads, self.seed), fired, out
         if by == 'nina' and offer.get('hers') is False:       # a person's only: never asked as her idea (ontolink link.go)
             return 'persons_only', *self.host.question(list(told))
-        at = f"({offer['deed']},{offer['class']})"
+        at = '(%s,%s)' % p.deed(verb, on)
         fired, out = self.host.question(list(told) + ['asked' + at, f'asker({by})'])
         names = {a.split('(')[0] for a in out if a.endswith(at) or a.startswith('doubt')}
         if 'turned_away' in names:
@@ -117,18 +135,18 @@ class Link:
 def one(job):
     """One question of a record, in a process of its own: what a verb's rules say, or what a role gets."""
     import scene
-    name, verb, role, reads, seed = job
+    name, verb, role, reads, seed, on = job
     if role is None:
         return package(name).its_rules(verb, reads, seed)
     keeps = yaml.safe_load((DIRECTOR / 'keeps.yaml').read_text())['keeps'] or []
-    return Link(scene.Host(DIRECTOR / 'director.llp', keeps, seed), seed).ask(name, verb, role, reads)[0]
+    return Link(scene.Host(DIRECTOR / 'director.llp', keeps, seed), seed).ask(name, verb, role, reads, ['car(parked)'], on)[0]
 
 
 def answers(name, pool):
     """The package's record: each verb's end on each set of readings, and what each role gets when nothing bars it."""
     from deeds import roles
     p = package(name)
-    wrong, out = list(p.wrong), {}
+    wrong, out, asked = list(p.wrong), {}, []
     for verb in p.verbs:
         row = out[verb] = {'rules': {}, 'asked by': {}}
         free = None
@@ -143,11 +161,13 @@ def answers(name, pool):
         if verb not in p.port['offers']:
             del row['asked by']
             continue
-        row['asked by'] = {role: [pool.submit(one, (name, verb, role, free or [], s)) for s in SEEDS] for role in roles()}
-    for row in out.values():
-        for role, seen in row.get('asked by', {}).items():
+        by = {k: {role: [pool.submit(one, (name, verb, role, free or [], s, k)) for s in SEEDS] for role in roles()} for k in p.classes(verb)}
+        asked += by.values()
+        row['asked by'] = by if len(by) > 1 else by[p.classes(verb)[0]]
+    for row in asked:
+        for role, seen in row.items():
             ends = {f.result() for f in seen}
-            row['asked by'][role] = ends.pop() if len(ends) == 1 else 'by the seed'
+            row[role] = ends.pop() if len(ends) == 1 else 'by the seed'
     return wrong, out
 
 
@@ -180,7 +200,7 @@ def main():
             wrong += [f'{v}: {(was.get(v))} -> {now.get(v)}' for v in sorted(set(was) | set(now)) if was.get(v) != now.get(v)]
         for w in wrong:
             print(f'  FAIL  {name}: {w}')
-        n = sum(len(r['rules']) + len(r.get('asked by', {})) for r in now.values())
+        n = sum(len(r['rules']) + sum(len(x) if isinstance(x, dict) else 1 for x in r.get('asked by', {}).values()) for r in now.values())
         print(f'  {"FAIL" if wrong else "pass"}  {name}: {len(now)} verbs, {n} answers')
         bad += bool(wrong)
     absent = sorted(p.stem for p in a.record.glob('*.yaml') if p.stem not in found()) if not a.names else []

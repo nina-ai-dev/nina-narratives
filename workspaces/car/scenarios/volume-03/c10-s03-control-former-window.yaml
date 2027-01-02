@@ -3,6 +3,6 @@ director: ../../domains/director
 beats:
   - says: The other window cannot be read.
     tells: [car(parked), road(calm), asker_drives]
-    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(unseen)]}
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, class: window, by: member, reads: [reach(unseen)]}
     became: refused
-    expect: ['go(open,opening)']
+    expect: ['go(open,window)']

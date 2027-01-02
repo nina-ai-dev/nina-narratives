@@ -7,6 +7,6 @@ beats:
     never: [go]
   - says: The selected pane has no actuator.
     tells: [car(parked), road(calm), asker_drives]
-    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(absent)]}
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, class: window, by: member, reads: [reach(absent)]}
     became: refused
-    expect: ['go(open,opening)']
+    expect: ['go(open,window)']

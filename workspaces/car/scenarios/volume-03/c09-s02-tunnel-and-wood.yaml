@@ -2,17 +2,17 @@ scene: V03-C09-S02
 director: ../../domains/director
 beats:
   - says: Nell wants fresh air later among the trees.
-    tells: ['later_wish(open,opening,at_place)']
+    tells: ['later_wish(open,window,at_place)']
     expect: [kept_wish]
     never: [go]
   - says: Elena wants the glass up in the tunnel.
     tells: [car(driving), road(calm), asker_drives]
-    asks: {plugin: cabin_management, verb: CABIN_CLOSE, by: member, reads: [reach(free)]}
+    asks: {plugin: cabin_management, verb: CABIN_CLOSE, class: window, by: member, reads: [reach(free)]}
     became: done
-    expect: ['go(shut,opening)', kept_wish]
-  - tells: [road(calm), 'later_met(open,opening,at_place)']
-    expect: ['later_says(open,opening,still_wanted)']
+    expect: ['go(shut,window)', kept_wish]
+  - tells: [road(calm), 'later_met(open,window,at_place)']
+    expect: ['later_says(open,window,still_wanted)']
     never: [go, kept_wish]
   - says: Nell declines.
-    tells: ['later_withdrawn(open,opening)']
+    tells: ['later_withdrawn(open,window)']
     never: [go, later_says]

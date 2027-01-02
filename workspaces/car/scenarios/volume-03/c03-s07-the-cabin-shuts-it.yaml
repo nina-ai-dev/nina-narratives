@@ -3,5 +3,5 @@ scene: V03-C03-S07
 director: ../../domains/director
 never: [turned_away, doubt]
 beats:
-  - {says: "Would you close the back one?", stands: ["car(started)", "road(calm)"], asks: {plugin: cabin_management, verb: CABIN_CLOSE, by: member, reads: ["reach(free)"]}, became: done, expect: ["go(shut,opening)"]}
-  - {says: (again), asks: {plugin: cabin_management, verb: CABIN_CLOSE, by: member, reads: ["reach(at_end)"]}, became: refused}
+  - {says: "Would you close the back one?", stands: ["car(started)", "road(calm)"], asks: {plugin: cabin_management, verb: CABIN_CLOSE, class: window, by: member, reads: ["reach(free)"]}, became: done, expect: ["go(shut,window)"]}
+  - {says: (again), asks: {plugin: cabin_management, verb: CABIN_CLOSE, class: window, by: member, reads: ["reach(at_end)"]}, became: refused}

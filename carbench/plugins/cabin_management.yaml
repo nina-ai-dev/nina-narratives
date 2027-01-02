@@ -11,12 +11,27 @@ CABIN_OPEN:
     reach(barred) because(child_lock): refused
     reach(absent): refused
   asked by:
-    owner: done
-    member: done
-    guest: turned_away
-    nina: persons_only
-    service: turned_away
-    standing: done
+    door:
+      owner: done
+      member: done
+      guest: turned_away
+      nina: persons_only
+      service: turned_away
+      standing: doubted
+    opening:
+      owner: done
+      member: done
+      guest: turned_away
+      nina: persons_only
+      service: turned_away
+      standing: done
+    window:
+      owner: done
+      member: done
+      guest: turned_away
+      nina: persons_only
+      service: turned_away
+      standing: done
 CABIN_CLOSE:
   rules:
     reach(free): done
@@ -28,9 +43,24 @@ CABIN_CLOSE:
     reach(barred) because(ready): refused
     reach(absent): refused
   asked by:
-    owner: done
-    member: done
-    guest: turned_away
-    nina: persons_only
-    service: turned_away
-    standing: done
+    door:
+      owner: done
+      member: done
+      guest: turned_away
+      nina: persons_only
+      service: turned_away
+      standing: done
+    opening:
+      owner: done
+      member: done
+      guest: turned_away
+      nina: persons_only
+      service: turned_away
+      standing: done
+    window:
+      owner: done
+      member: done
+      guest: turned_away
+      nina: persons_only
+      service: turned_away
+      standing: done

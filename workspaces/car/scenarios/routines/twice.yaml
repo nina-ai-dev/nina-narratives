@@ -1,0 +1,10 @@
+scene: routines-twice
+director: ../../domains/director
+members:
+  routines: [free, under_way, waiting]
+beats:
+  # One slot for the run. The host deduplicates scheduled instants (TestOneScheduledMomentStartsOnlyOnce).
+  - {member: routines, says: The first delivery starts it., tells: [free(r1), moment], expect: [started(r1), under_way(r1)]}
+  - {member: routines, says: A repeated delivery cannot take its slot., tells: [moment], expect: [under_way(r1)], never: [started]}
+  - {member: routines, tells: ['reported(finish,r1)'], expect: [finished(r1), free(r1)]}
+  - {member: routines, says: The person deliberately runs it again the same day., tells: [cmd_routine(run), known], expect: [started(r1), done(routines)]}

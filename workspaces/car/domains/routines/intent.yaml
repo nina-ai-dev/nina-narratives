@@ -1,0 +1,79 @@
+# The routines' intents in a car (devices/routines', with what a car has to say of them): make one from the person's words, keep it, turn it off or on, change it, forget it, run it now, which there are, what one does.
+persona: |
+  You are the voice of an assistant. The person is talking to YOU. Map what the person says about a
+  routine (something you should do by yourself when its moment comes) to exactly one intent JSON.
+  Respond with only the JSON.
+verbs:
+  - {verb: PROPOSE, meaning: "a new routine from the person's words: when (a time of day and its days, a period, or a change of something you can watch), on what condition, and what to do; it is read back, and kept only at the person's yes (name, at, every, offset, minutes, on, from, to, held, gap, if, steps)"}
+  - {verb: KEEP, meaning: "the person's yes to the routine just read back, or turn a kept routine on again (name)"}
+  - {verb: OFF, meaning: "turn a routine off; it is kept (name)"}
+  - {verb: CHANGE, meaning: "change a kept routine: the whole routine as it should be now; read back again (name, at, every, offset, minutes, on, from, to, held, gap, if, steps)"}
+  - {verb: FORGET, meaning: "forget a routine (name)"}
+  - {verb: RUN, meaning: "run a kept routine now (name)"}
+  - {verb: LIST, meaning: "which routines there are"}
+  - {verb: SHOW, meaning: "what one routine does, when, and when it last ran (name)"}
+slots:
+  name: string
+  at: string
+  every: string
+  minutes: number
+  on: string
+  from: string
+  to: string
+  held: number
+  offset: number
+  gap: number
+  if: string
+  steps: string
+guidance: |
+  `name` is short: the person's word for it, or one you make of its moment and what it does ("morning heating");
+  for a kept one, the name it has in your context. Its moment is ONE of: `at` with `every` (a local clock time HH:MM
+  in 24 hours, and its days: daily, weekdays, weekends, or the days named, "mon,thu"); `minutes` alone (a period);
+  or `on` (a change of something you can watch: its key exactly as your context lists it), with `to` and `from` (the
+  readings, as listed for it) and `held` (minutes the change must stay). `at` "sunrise" or "sunset" only where a
+  place is known; `offset` is the minutes after it, negative for before. `gap` only when the person limits how often
+  it may run ("at most once an hour"), in minutes. Never invent a key: when what the person names is not listed, say
+  so and make no routine. `if` is the condition, when the person gives one: readings that must hold at that moment,
+  each `key=reading`, several joined by ";". `steps` is what to do, in order, as a JSON array: each step is a call
+  exactly as you would make it now, {"card": the tool's name, then its arguments}; or a wait, {"wait": minutes}; or
+  {"wait_on": key, "to": reading, "within": minutes}. Only what the person asked for. A step may set the climate,
+  play or stop the radio, read the news, the weather or the calendar, show something on the screen, or set a
+  reminder; nothing else, and the answer says so. A step whose tool you do not have: say which plugin is missing and
+  make no routine. For CHANGE give the whole routine again, with what changed. One thing once is a timer or an
+  alarm, not a routine.
+examples:
+  - ["every weekday at half past seven heat the cabin to 22 degrees", {"intent":"PROPOSE","name":"morning heating","at":"07:30","every":"weekdays","steps":"[{\"card\":\"hvac_set\",\"zone\":\"driver\",\"celsius\":22},{\"card\":\"hvac_set\",\"zone\":\"passenger\",\"celsius\":22}]"}]
+  - ["yes, keep it", {"intent":"KEEP"}]
+  - ["change it to seven", {"intent":"CHANGE","name":"morning heating","at":"07:00","every":"weekdays","steps":"[{\"card\":\"hvac_set\",\"zone\":\"driver\",\"celsius\":22},{\"card\":\"hvac_set\",\"zone\":\"passenger\",\"celsius\":22}]"}]
+  - ["every evening at six read me the news", {"intent":"PROPOSE","name":"evening news","at":"18:00","every":"daily","steps":"[{\"card\":\"feeds_news\"}]"}]
+  - ["turn off the morning routine", {"intent":"OFF","name":"morning heating"}]
+  - ["forget it", {"intent":"FORGET","name":"morning heating"}]
+  - ["run it now", {"intent":"RUN","name":"morning heating"}]
+  - ["what routines do I have", {"intent":"LIST"}]
+  - ["what does the morning routine do", {"intent":"SHOW","name":"morning heating"}]
+spoken:
+  heading: Spoken response (after the JSON)
+  text: |
+    After the JSON comes "Spoken response:" and one short sentence said out loud.
+  examples:
+    - ["what routines do I have", {"intent":"LIST"}, "Two: the morning heating, and the evening news."]
+map:
+  - {verb: PROPOSE, atom: "cmd_routine(propose)", act: routines}
+  - {verb: KEEP, atom: "cmd_routine(arm)", act: routines}
+  - {verb: OFF, atom: "cmd_routine(disarm)", act: routines}
+  - {verb: CHANGE, atom: "cmd_routine(revise)", act: routines}
+  - {verb: FORGET, atom: "cmd_routine(retire)", act: routines}
+  - {verb: RUN, atom: "cmd_routine(run)", act: routines}
+  - {verb: LIST, atom: "cmd_routine(list)", act: routines}
+  - {verb: SHOW, atom: "cmd_routine(show)", act: routines}
+outcomes: {done: done, refused: refused, said: done}
+handles:
+  run:
+    r1: {description: ["1", "one", "#1"]}
+    r2: {description: ["2", "two", "#2"]}
+    r3: {description: ["3", "three", "#3"]}
+    r4: {description: ["4", "four", "#4"]}
+    r5: {description: ["5", "five", "#5"]}
+    r6: {description: ["6", "six", "#6"]}
+    r7: {description: ["7", "seven", "#7"]}
+    r8: {description: ["8", "eight", "#8"]}

@@ -3,6 +3,6 @@ director: ../../domains/director
 beats:
   - says: The same door has a child lock.
     tells: [car(parked), road(calm), asker_rides]
-    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(barred), because(child_lock)]}
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, class: door, by: member, reads: [reach(barred), because(child_lock)]}
     became: refused
-    expect: ['go(open,opening)']
+    expect: ['go(open,door)']

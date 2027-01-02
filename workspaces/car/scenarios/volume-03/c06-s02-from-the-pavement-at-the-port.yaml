@@ -3,9 +3,9 @@ director: ../../domains/director
 beats:
   - says: Lida asks from outside. Her door is locked.
     tells: [car(parked), road(calm), asker_rides]
-    asks: {plugin: cabin_management, verb: CABIN_OPEN, by: member, reads: [reach(barred), because(locked)]}
+    asks: {plugin: cabin_management, verb: CABIN_OPEN, class: door, by: member, reads: [reach(barred), because(locked)]}
     became: refused
-    expect: ['go(open,opening)']
+    expect: ['go(open,door)']
   - says: Elena unlocks it. No one asks again.
     tells: [car(parked)]
     never: [go]
