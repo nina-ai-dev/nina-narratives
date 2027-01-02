@@ -56,6 +56,9 @@ road:
 # The places are spheres of hers: here the front row, beside the row behind, outside what is opened from outside the
 # cabin. A child lock is no row: it bars the handle inside the door, not a deed from here, and a door is not locked by
 # it. A shade is no row either: to her it is drawn and cleared, not opened and shut.
+# The trunk's lock is no row: the hood stands outside too and has no lock, an asking does not say which of the two was
+# meant, and a car that is locked all round would be told to her rules as one whose hood is locked. So of a door that
+# is locked the plugin that keeps it has the word (ontology/policy/latch, latch_locked), until a hood is a kind of its own.
 states:
   - {port: car_standing/standing_at, class: door, sphere: here, path: "Vehicle.Cabin.Door.Row1.{side}.IsOpen", at: {side: [DriverSide, PassengerSide]}, is: {true: opened, false: closed}}
   - {port: car_standing/standing_at, class: door, sphere: beside, path: "Vehicle.Cabin.Door.Row2.{side}.IsOpen", at: {side: [DriverSide, PassengerSide]}, is: {true: opened, false: closed}}
@@ -63,7 +66,6 @@ states:
   - {port: car_standing/standing_at, class: door, sphere: outside, path: Vehicle.Body.Hood.IsOpen, is: {true: opened, false: closed}}
   - {port: car_standing/standing_at, class: lock, sphere: here, path: "Vehicle.Cabin.Door.Row1.{side}.IsLocked", at: {side: [DriverSide, PassengerSide]}, is: {true: closed, false: opened}}
   - {port: car_standing/standing_at, class: lock, sphere: beside, path: "Vehicle.Cabin.Door.Row2.{side}.IsLocked", at: {side: [DriverSide, PassengerSide]}, is: {true: closed, false: opened}}
-  - {port: car_standing/standing_at, class: lock, sphere: outside, path: "Vehicle.Body.Trunk.{end}.IsLocked", at: {end: [Front, Rear]}, is: {true: closed, false: opened}}
   - {port: car_standing/standing_at, class: window, sphere: here, path: "Vehicle.Cabin.Door.Row1.{side}.Window.IsOpen", at: {side: [DriverSide, PassengerSide]}, is: {true: opened, false: closed}}
   - {port: car_standing/standing_at, class: window, sphere: here, path: Vehicle.Cabin.Sunroof.Position, is: {-100: ajar, 0: closed, 100: opened}, between: ajar}
   - {port: car_standing/standing_at, class: window, sphere: beside, path: "Vehicle.Cabin.Door.Row2.{side}.Window.IsOpen", at: {side: [DriverSide, PassengerSide]}, is: {true: opened, false: closed}}
