@@ -1,0 +1,9 @@
+% read anew, and a passenger contradicts the new reading in the same beat: a dispute of its own
+assert road(calm)
+assert stands_at(door,here,closed)
+assert stands_anew(door,here)
+assert stands_of(door,here,closed,told_at_wheel)
+assert asker_rides
+assert said_so(door,here,ajar)
+run 60
+state

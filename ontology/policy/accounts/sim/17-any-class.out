@@ -1,0 +1,8 @@
+asker_rides 1
+car(driving) 1
+checking_of(window,here) 1
+road(calm) 1
+stands_at(window,here,opened) 1
+stands_of(window,here,opened,sensed) 1
+unsure_of(window,here,opened,closed) 1
+unwarned_of(window,here) 1

@@ -1,6 +1,8 @@
-% driver first (control)
-assert checking_of(entry_latch,here)
+% CONTROL: two words that are one: open and ajar are no quarrel
+assert road(calm)
+assert stands_at(door,here,stands_unknown)
+assert word_of(door,here,ajar,reported)
 assert asker_rides
-assert account_answer(entry_latch,here,ajar)
-run 50
+assert said_so(door,here,opened)
+run 60
 state

@@ -1,13 +1,13 @@
 # The car end of the cable. Here the voice is placed at the wheel.
 scene: V03-C07-S03
 director: ../../domains/director
-never: [doubt_of, checking_of, danger_of, "stands_of(cable_latch,here,freed)"]
+never: [unsure_of, checking_of, danger_of, "stands_of(cable_lock,here,opened,sensed)"]
 beats:
   - says: It hasn't let go.
-    stands: [car(parked), road(calm), "differs(cable_latch,here,freed,instrument,captive,wheel_voice)"]
-    expect: ["accepted_over(cable_latch,here,freed,captive)", "stands_of(cable_latch,here,captive)"]
-  - expect: ["stands_of(cable_latch,here,captive)"]
-    never: [accepted_over]
-  - ends: ["differs(cable_latch,here,freed,instrument,captive,wheel_voice)"]
-    tells: ["account_end(cable_latch,here)"]
-    never: [settled_of, stands_of, accepted_over]
+    stands: [car(parked), road(calm), "stands_at(cable_lock,here,opened)"]
+    tells: [asker_drives, "said_so(cable_lock,here,closed)"]
+    expect: ["overruled_of(cable_lock,here,opened,closed)", "stands_of(cable_lock,here,closed,told_at_wheel)"]
+  - expect: ["stands_of(cable_lock,here,closed,told_at_wheel)"]
+    never: [overruled_of]
+  - tells: ["stands_anew(cable_lock,here)"]
+    never: [stands_of, overruled_of]

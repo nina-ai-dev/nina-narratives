@@ -1,9 +1,9 @@
 scene: V03-C04-S02-control
 director: ../../domains/director
-never: [doubt_of, checking_of, settled_of, stands_of, accepted_over, danger_of]
+never: [unsure_of, checking_of, stands_of, overruled_of, danger_of]
 beats:
   - says: The hatch is shut. The rear door is ajar. These can both be true.
-    stands: [car(parked), road(calm)]
-    tells: [word_due(grave)]
+    stands: [car(parked), road(calm), "stands_at(door,outside,closed)", "stands_at(door,beside,ajar)"]
+    tells: [word_due(grave), asker_rides, "said_so(door,outside,closed)"]
     expect: [word_goes(grave)]
-  - tells: [asker_drives, "account_answer(entry_latch,beside,latched)"]
+  - tells: [asker_drives, "said_so(door,here,closed)"]

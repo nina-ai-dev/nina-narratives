@@ -1,0 +1,4 @@
+asker_rides 1
+road(calm) 1
+stands_at(cable_lock,here,stands_unknown) 1
+word_of(cable_lock,here,opened,reported) 1

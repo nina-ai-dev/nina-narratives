@@ -1,0 +1,11 @@
+% the thing is read anew: word, question and warning were of the old reading
+assert road(calm)
+assert car(driving)
+assert stands_at(door,here,closed)
+assert stands_anew(door,here)
+assert warned_of(door,here)
+assert stands_of(door,here,ajar,sensed)
+assert checking_of(door,here)
+assert unwarned_of(door,here)
+run 60
+state

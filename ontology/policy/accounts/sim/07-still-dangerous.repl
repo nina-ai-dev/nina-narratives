@@ -1,6 +1,8 @@
-% still dangerous
+% the driver has settled it, and the car sets off: the reading is still said, once
 assert car(driving)
-assert settled_of(cable_latch,here,freed)
-assert differs(cable_latch,here,captive,instrument,freed,rider_voice)
-run 50
+assert road(calm)
+assert stands_at(cable_lock,here,closed)
+assert stands_of(cable_lock,here,opened,told_at_wheel)
+assert unwarned_of(cable_lock,here)
+run 60
 state

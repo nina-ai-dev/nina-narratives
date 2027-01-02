@@ -1,10 +1,19 @@
 catalog onto_accounts_facts 1.
-type fitting {entry_latch cable_latch}.
-type account_word {ajar latched captive freed}.
-% For each kind of fastening, the unsafe account while moving comes first.
-unsafe_pair(entry_latch, ajar, latched).
-unsafe_pair(cable_latch, captive, freed).
-type account_source {instrument wheel_voice rider_voice unplaced_voice}.
-instrumental(instrument).
-at_wheel(wheel_voice).
-other_voice(rider_voice). other_voice(unplaced_voice).
+% The classes a thing of which stands open or shut.
+opens_and_shuts(closure). opens_and_shuts(opening).
+% How a thing stands: the family of interfaces/car/car_things, word for word (test_contracts.py holds them equal).
+type stands {opened closed ajar stands_unknown}.
+opposed(opened, closed). opposed(ajar, closed).
+alike(opened, ajar).
+unread(stands_unknown).
+% What the car adds to evidence's ranking: the word of the person at the wheel is a report that outranks a reading.
+type car_origin < origin {told_at_wheel}.
+outranks(told_at_wheel, sensed).
+spoken(told_at_wheel). spoken(reported).
+% The lock that holds the charging cable in the car: a lock whose dangerous end is the other one. Stated here as the
+% cabin unit states its classes, so no other image moves.
+type car_lock < class {cable_lock}.
+sub_class(cable_lock, lock).
+% How a thing of a class must not stand while the car moves.
+unsafe_standing(door, opened). unsafe_standing(door, ajar).
+unsafe_standing(cable_lock, closed).

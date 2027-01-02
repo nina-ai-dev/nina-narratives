@@ -1,6 +1,8 @@
-% busy road
+% a taxing road: the danger is said, the question waits
 assert road(busy)
 assert car(driving)
-assert differs(entry_latch,here,ajar,instrument,latched,rider_voice)
-run 50
+assert stands_at(door,here,ajar)
+assert asker_rides
+assert said_so(door,here,closed)
+run 60
 state

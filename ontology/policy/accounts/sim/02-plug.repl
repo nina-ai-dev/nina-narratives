@@ -1,4 +1,7 @@
-% plug
-assert differs(cable_latch,beside,freed,instrument,captive,wheel_voice)
-run 50
+% the charging cable reads free, the driver says it is held: the driver is believed, and it is said once
+assert road(calm)
+assert stands_at(cable_lock,beside,opened)
+assert asker_drives
+assert said_so(cable_lock,beside,closed)
+run 60
 state

@@ -1,10 +1,11 @@
 scene: V03-C07-S03-control
 director: ../../domains/director
-never: [accepted_over, settled_of, danger_of, "stands_of(cable_latch,here,captive)"]
+never: [overruled_of, danger_of, "stands_of(cable_lock,here,closed,told_at_wheel)", "stands_of(cable_lock,here,opened,told_at_wheel)", "stands_of(cable_lock,here,closed,reported)"]
 beats:
   - says: It hasn't let go.
-    stands: [car(parked), road(calm), "differs(cable_latch,here,freed,instrument,captive,rider_voice)"]
-    expect: ["doubt_of(cable_latch,here,freed,captive)", "stands_of(cable_latch,here,freed)"]
+    stands: [car(parked), road(calm), "stands_at(cable_lock,here,opened)"]
+    tells: [asker_rides, "said_so(cable_lock,here,closed)"]
+    expect: ["unsure_of(cable_lock,here,opened,closed)", "stands_of(cable_lock,here,opened,sensed)"]
   - says: No answer from the driver.
-    expect: ["stands_of(cable_latch,here,freed)", checking_of]
-    never: [doubt_of]
+    expect: ["stands_of(cable_lock,here,opened,sensed)", checking_of]
+    never: [unsure_of]

@@ -1,0 +1,8 @@
+% a thing of any class: a window read open and said to be shut
+assert road(calm)
+assert car(driving)
+assert stands_at(window,here,opened)
+assert asker_rides
+assert said_so(window,here,closed)
+run 60
+state

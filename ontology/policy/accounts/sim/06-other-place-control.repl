@@ -1,5 +1,11 @@
-% other place (control)
-assert checking_of(entry_latch,here)
-assert differs(entry_latch,here,ajar,rider_voice,latched,rider_voice)
-run 50
+% CONTROL: the same door: it is asked already
+assert road(calm)
+assert stands_at(door,here,ajar)
+assert stands_at(door,beside,ajar)
+assert asker_rides
+assert said_so(door,here,closed)
+assert stands_of(door,here,ajar,sensed)
+assert checking_of(door,here)
+assert unwarned_of(door,here)
+run 60
 state

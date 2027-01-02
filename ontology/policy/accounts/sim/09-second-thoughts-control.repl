@@ -1,6 +1,0 @@
-% CONTROL: the same words from the back seat change nothing
-assert settled_of(entry_latch,here,ajar)
-assert asker_rides
-assert account_answer(entry_latch,here,latched)
-run 50
-state

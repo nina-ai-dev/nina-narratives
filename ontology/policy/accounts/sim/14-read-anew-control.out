@@ -1,0 +1,6 @@
+car(parked) 1
+checking_of(door,here) 1
+road(calm) 1
+stands_at(door,here,ajar) 1
+stands_of(door,here,ajar,sensed) 1
+unwarned_of(door,here) 1

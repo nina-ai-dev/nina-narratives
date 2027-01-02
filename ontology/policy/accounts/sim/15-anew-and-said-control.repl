@@ -1,0 +1,8 @@
+% CONTROL: without the edge the older answer of the driver stands
+assert road(calm)
+assert stands_at(door,here,closed)
+assert stands_of(door,here,closed,told_at_wheel)
+assert asker_rides
+assert said_so(door,here,ajar)
+run 60
+state

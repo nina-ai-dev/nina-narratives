@@ -1,5 +1,8 @@
-% unsafe sensor
+% the cable reads held and the car may be moving: the driver is believed, and the danger is said
 assert car(state_unknown)
-assert differs(cable_latch,outside,captive,instrument,freed,wheel_voice)
-run 50
+assert road(calm)
+assert stands_at(cable_lock,outside,closed)
+assert asker_drives
+assert said_so(cable_lock,outside,opened)
+run 60
 state

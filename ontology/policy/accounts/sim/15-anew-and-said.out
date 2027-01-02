@@ -1,0 +1,7 @@
+asker_rides 1
+checking_of(door,here) 1
+road(calm) 1
+stands_at(door,here,closed) 1
+stands_of(door,here,closed,sensed) 1
+unsure_of(door,here,closed,ajar) 1
+unwarned_of(door,here) 1

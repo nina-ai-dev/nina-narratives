@@ -1,4 +1,7 @@
-% door
-assert differs(entry_latch,here,ajar,instrument,latched,rider_voice)
-run 50
+% the contact reads ajar, a passenger says it is shut: the reading stands, and the driver is asked
+assert road(calm)
+assert stands_at(door,here,ajar)
+assert asker_rides
+assert said_so(door,here,closed)
+run 60
 state

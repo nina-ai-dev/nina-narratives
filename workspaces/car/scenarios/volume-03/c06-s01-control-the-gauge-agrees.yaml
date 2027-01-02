@@ -1,6 +1,6 @@
 scene: V03-C06-S01
 director: ../../domains/director
-never: [place_says, go, doubt_of]
+never: [place_says, go, unsure_of]
 beats:
   - says: The gauge agrees at the reported wheel. Its position is known.
     tells: [car(parked)]

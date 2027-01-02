@@ -1,0 +1,10 @@
+% CONTROL: said of another place, which nothing is told of
+assert road(calm)
+assert stands_at(door,here,ajar)
+assert asker_drives
+assert said_so(door,beside,ajar)
+assert stands_of(door,here,ajar,sensed)
+assert checking_of(door,here)
+assert unwarned_of(door,here)
+run 60
+state

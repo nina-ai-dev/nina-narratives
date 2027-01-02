@@ -1,0 +1,8 @@
+% CONTROL: to say one does not know is no word
+assert road(calm)
+assert car(driving)
+assert stands_at(window,here,opened)
+assert asker_rides
+assert said_so(window,here,stands_unknown)
+run 60
+state

@@ -1,5 +1,8 @@
+asker_rides 1
 car(driving) 1
-danger_of(entry_latch,here,ajar) 1
+danger_of(door,here,ajar) 1
 road(busy) 1
-stands_of(entry_latch,here,ajar) 1
-warned_of(entry_latch,here) 1
+stands_at(door,here,ajar) 1
+stands_of(door,here,ajar,sensed) 1
+unasked_of(door,here,ajar,closed) 1
+warned_of(door,here) 1

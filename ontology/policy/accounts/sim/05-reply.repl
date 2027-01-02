@@ -1,7 +1,10 @@
-% reply
-assert checking_of(entry_latch,here)
-assert differs(entry_latch,here,ajar,instrument,latched,rider_voice)
+% the driver answers what was asked: the answer stands, the question is over
+assert road(calm)
+assert stands_at(door,here,ajar)
 assert asker_drives
-assert account_answer(entry_latch,here,latched)
-run 50
+assert said_so(door,here,closed)
+assert stands_of(door,here,ajar,sensed)
+assert checking_of(door,here)
+assert unwarned_of(door,here)
+run 60
 state

@@ -1,0 +1,4 @@
+road(busy) 1
+stands_at(door,here,ajar) 1
+stands_of(door,here,ajar,sensed) 1
+unasked_of(door,here,ajar,closed) 1

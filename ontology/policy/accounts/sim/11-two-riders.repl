@@ -1,4 +1,0 @@
-% two riders
-assert differs(cable_latch,here,captive,rider_voice,freed,rider_voice)
-run 50
-state

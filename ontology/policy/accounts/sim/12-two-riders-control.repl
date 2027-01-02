@@ -1,0 +1,7 @@
+% CONTROL: one voice and no reading: remembered, and no more
+assert road(calm)
+assert stands_at(cable_lock,here,stands_unknown)
+assert asker_rides
+assert said_so(cable_lock,here,opened)
+run 60
+state

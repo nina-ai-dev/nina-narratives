@@ -1,6 +1,0 @@
-% driver second (control)
-assert checking_of(entry_latch,here)
-assert asker_unplaced
-assert account_answer(entry_latch,here,latched)
-run 50
-state
