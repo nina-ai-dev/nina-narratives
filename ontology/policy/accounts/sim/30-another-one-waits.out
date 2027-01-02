@@ -1,0 +1,12 @@
+car(driving) 1
+checking_of(door,beside) 1
+checking_of(window,here) 1
+concern_told(door,beside,claimed) 1
+road(calm) 1
+stands_at(door,beside,closed) 1
+stands_at(window,here,closed) 1
+stands_of(door,beside,closed,sensed) 1
+stands_of(window,here,closed,sensed) 1
+unsure_of(window,here,closed,opened) 1
+unwarned_of(door,beside) 1
+unwarned_of(window,here) 1

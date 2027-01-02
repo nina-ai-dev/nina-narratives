@@ -1,0 +1,9 @@
+% the contact reads it ajar just now, and a passenger says it stands open: one grave word, the car's own, and no report beside it
+assert car(driving)
+assert road(calm)
+assert asker_rides
+assert stands_at(door,here,ajar)
+assert stands_anew(door,here)
+assert said_so(door,here,opened)
+run 60
+state

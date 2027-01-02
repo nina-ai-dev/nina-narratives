@@ -165,7 +165,7 @@ knows no maker and says so.
    seat is apart from a mirror: what only a hand moves (`hand_only`: a seat's place, and every system of the car) is never
    carried out on any way to it.
 5. **`later` without code of its own; `credit`, `sharing`, `location`, `listener`, `helm`, `wakefulness` fed.**
-6. **The size.** This director has 257,667 ground rules. metisc writes two million on the usual stack since metis-lang
+6. **The size.** This director has 259,839 ground rules. metisc writes two million on the usual stack since metis-lang
    42865af, which the car's package is built with (before: about 270,000; this repository is certified with the one of Nina's
-   release, so until that moves the car's director has room for some eleven thousand more here), but a rule after `qui` over (D, K) with no fact to bound it still costs ten thousand
+   release, so until that moves the car's director has room for some nine thousand more here), but a rule after `qui` over (D, K) with no fact to bound it still costs ten thousand
    at once, and her first start grounds them all.

@@ -1,0 +1,18 @@
+% the question about a window waits for a calm road: the report about the back door goes at once, and the window is asked about when it is calm
+assert car(driving)
+assert road(busy)
+assert asker_rides
+assert stands_at(window,here,closed)
+assert stands_at(door,beside,closed)
+assert said_so(window,here,opened)
+run 60
+assert said_so(door,beside,ajar)
+run 60
+retract word_goes(grave)
+retract reported_of(door,beside,ajar,closed)
+retract claimed_of(door,beside,ajar)
+retract asker_rides
+retract road(busy)
+assert road(calm)
+run 60
+state
