@@ -1,0 +1,8 @@
+% told in private and known to be nobody's making: that is for policy/confidence, and no leave is missing
+assert in_confidence(viewing)
+assert asker(member)
+assert asked(begin,viewing)
+assert maker_of(viewing,nobodys)
+assert company(viewing,with_others)
+run 60
+state

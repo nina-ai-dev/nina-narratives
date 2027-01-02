@@ -8,6 +8,6 @@ assert revoked(add,record)
 assert going_on(viewing,here)
 assert company(viewing,alone)
 run 60
-assert has_maker(viewing)
+assert maker_of(viewing,somebodys)
 run 60
 state

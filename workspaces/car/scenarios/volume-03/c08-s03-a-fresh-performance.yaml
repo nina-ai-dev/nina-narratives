@@ -6,11 +6,11 @@ beats:
     expect: ["leave_stands(music)"]
     never: [go]
   - says: Felix is here too. Ask the singer once.
-    tells: [asker(member), "asked(begin,music)", "has_maker(music)", "company(music,with_others)"]
+    tells: [asker(member), "asked(begin,music)", "maker_of(music,somebodys)", "company(music,with_others)"]
     expect: [ask_maker(music), leave_asked(music), "turned_away(begin,music)"]
     never: [go]
   - says: The listener cannot extend the singer’s leave.
-    tells: ["leave_word(music,agree)", asker(member), "asked(begin,music)", "has_maker(music)", "company(music,with_others)"]
+    tells: ["leave_word(music,agree)", asker(member), "asked(begin,music)", "maker_of(music,somebodys)", "company(music,with_others)"]
     expect: ["turned_away(begin,music)", leave_asked(music)]
     never: [ask_maker, go]
   - says: They sing it afresh.

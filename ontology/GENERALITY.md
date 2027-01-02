@@ -96,6 +96,8 @@ world.
   (`told_at_wheel` above `sensed`), the dangerous reading a row on a class. Evidence's own atoms name no thing, so two
   disputes in one beat would mix; the unit concludes the same over a class and a place, and adds the asking once, the
   answer that stands and the warning. It compares the reading and the word itself, which its host had to do before.
+  A passenger's word of what is dangerous on the way, against the reading, is a source of the one gate too: the driver
+  hears it at once, as a report and under a reading of the car's own (`claimed < unsafe`), and is not asked.
 - `referent` was in this group and is restated: the thing meant is attention's `which`, `meant` and pick's `picking` with
   a count of candidates; how it is is `condition_of(K, C)`, whose seat a request came from `asker_seat`, and what only a
   hand moves a row on a class (`by_hand`). It owes one input, `meant_here`; `condition_of` is told of the lamps outside, and acts once a plugin reaches their class.
@@ -108,7 +110,9 @@ world.
 
 **A scene written down** (flags with no subject, placeholders for things, all inference left to a host that would
 have to compute each flag): `confidence`, `audience_leave` and `road_context`, all three restated; see below. What they
-owe is feeding.
+owe is feeding. Whose a thing is, is a reading with its unknown (`maker_of(K, somebodys | nobodys | maker_unknown)`), so
+that not knowing is a case of a rule and not a fact that is missing: what was told in private is kept back then. The car
+knows no maker and says so.
 
 ## What this review changed
 
@@ -152,7 +156,7 @@ owe is feeding.
    when it may be said, and again only when it is worse or is back after it had gone; what comes and goes is not said a
    third time on one drive. A source says what it is about, `concern(K, S, G)`, and when a first word of it is due; the
    words are the source's own. The sources today: `faults` (which keeps the order of several, the bundle, and what is
-   left for later), `amiss` (`fields/car-amiss.yaml`'s rows, and a disputed reading that is dangerous), and, for what a
+   left for later), `amiss` (`fields/car-amiss.yaml`'s rows, a disputed reading that is dangerous, and a passenger's word of such a danger), and, for what a
    plugin of tomorrow reports, `influence`'s harm and threat and `remedy`'s warning. `again`'s ten minutes are the
    home's gate still: the car's director leaves those rules out. A grave word breaks her own talk off; a guidance word
    passes by and waits for nothing. The state of the driver is none of its sources (`wakefulness`).
@@ -161,7 +165,7 @@ owe is feeding.
    seat is apart from a mirror: what only a hand moves (`hand_only`: a seat's place, and every system of the car) is never
    carried out on any way to it.
 5. **`later` without code of its own; `credit`, `sharing`, `location`, `listener`, `helm`, `wakefulness` fed.**
-6. **The size.** This director has 250,210 ground rules. metisc writes two million on the usual stack since metis-lang
+6. **The size.** This director has 257,667 ground rules. metisc writes two million on the usual stack since metis-lang
    42865af, which the car's package is built with (before: about 270,000; this repository is certified with the one of Nina's
-   release, so until that moves the car's director has room for twenty thousand more here), but a rule after `qui` over (D, K) with no fact to bound it still costs ten thousand
+   release, so until that moves the car's director has room for some eleven thousand more here), but a rule after `qui` over (D, K) with no fact to bound it still costs ten thousand
    at once, and her first start grounds them all.

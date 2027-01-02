@@ -4,7 +4,8 @@
 catalog car_company_iface 1.
 types (class).
 type company_state {alone with_others company_unknown}.
+type maker_state {somebodys nobodys maker_unknown}.
 namespace car_company_iface produce (dyn).
 pred company(class, company_state) : car_company_iface.  % a reading, relative to those the matter is for: exactly one of the three
-pred has_maker(class) : car_company_iface.       % told once with a beat: what is asked for, or going on here, is somebody's making
+pred maker_of(class, maker_state) : car_company_iface.   % what is asked for, or going on here, is somebody's making: exactly one of the three
 pred maker_asks(class) : car_company_iface.   % a reading, with a person's word: who speaks now is who made it

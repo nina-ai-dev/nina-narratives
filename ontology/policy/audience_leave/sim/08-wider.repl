@@ -7,7 +7,7 @@ retract leave_heard(music)
 assert asker(member)
 assert company(music,with_others)
 assert asked(begin,music)
-assert has_maker(music)
+assert maker_of(music,somebodys)
 run 60
 retract turned_away(begin,music)
 retract leave_short(begin,music)
@@ -20,6 +20,6 @@ assert leave_word(music,agree)
 assert company(music,alone)
 run 60
 assert asked(begin,music)
-assert has_maker(music)
+assert maker_of(music,somebodys)
 run 60
 state

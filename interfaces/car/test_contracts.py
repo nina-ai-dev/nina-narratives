@@ -178,9 +178,13 @@ def test_the_company_units_read_the_contract_and_never_take_unknown_for_alone():
     units = {u: read(f"{u}/{u}.llp") for u in ("confidence", "audience_leave")}
     t = types("car_company")["company_state"]
     assert re.search(r"^type company_state \{([^}]*)\}", read("confidence/facts.llp"), re.M).group(1).split() == t
+    makers = CONTRACTS["car_company"]["ports"]["makers"]
+    assert makers["family"] == types("car_company")["maker_state"] == re.search(r"^type maker_state \{([^}]*)\}", read("audience_leave/facts.llp"), re.M).group(1).split()
+    assert makers["unknown"] == "maker_unknown" and re.search(r"unowned\(maker_unknown\)", read("audience_leave/facts.llp"))
+    assert set(makers["told_for"]) <= set(CONTRACTS["car_company"]["ports"]["company"]["told_for"])
     port = CONTRACTS["car_company"]["ports"]["company"]
     assert port["unknown"] == CONTRACTS["car_company"]["freshness"]["feed_down"] == "company_unknown"
-    owner = {"company": "confidence", "has_maker": "audience_leave", "maker_asks": "audience_leave"}
+    owner = {"company": "confidence", "maker_of": "audience_leave", "maker_asks": "audience_leave"}
     assert declared("car_company").keys() == owner.keys()
     for p, args in declared("car_company").items():
         m = re.search(rf"^pred {p}\(([^)]*)\)", units[owner[p]], re.M)
@@ -194,7 +198,7 @@ def test_the_company_units_read_the_contract_and_never_take_unknown_for_alone():
     assert readers(both, "alone") == ["confidence_alone", "confidence_own", "leave_covers"]
     assert readers(both, "with_others") == ["confidence_ear", "leave_ask"]
     # no number of people, no seat and no name: one matter, one state
-    assert all(a in ("class", "company_state") for args in declared("car_company").values() for a in args)
+    assert all(a in ("class", "company_state", "maker_state") for args in declared("car_company").values() for a in args)
 
 
 def test_the_referent_units_readings_are_the_contracts():

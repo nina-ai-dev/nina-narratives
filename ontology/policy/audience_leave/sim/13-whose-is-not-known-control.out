@@ -1,0 +1,4 @@
+asker(member) 1
+company(viewing,with_others) 1
+go(begin,viewing) 1
+maker_of(viewing,maker_unknown) 1

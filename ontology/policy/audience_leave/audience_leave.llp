@@ -3,15 +3,20 @@
 % record): the leave for one is none for the other. Whom the maker named is her world's, in the company reading
 % (policy/confidence, interfaces/car/car_company); that a leave stands, and who may give it, is settled here.
 % No leave is assumed: a K of somebody's with no leave, or with anybody else there or not known, is held back.
+% Whose the K is, is a reading with a word for not knowing. A K that was told to her in private (policy/confidence) and
+% whose maker is not known is held back whoever is there: an unknown maker counts as somebody who is not there. Nobody
+% can be asked then, and nobody is. A K that nobody told in private is not held back for that: a song of the radio plays.
 % needs: classes activity influence agency sharing confidence security
 catalog onto_audience_leave 1.
-types (deed class company_state share_choice).
+types (deed class company_state share_choice maker_state).
 bwd needs_leave(deed, class).           % to do that with what somebody made takes their leave
 bwd leave_needed(deed, class).
+bwd owned(maker_state).                 % somebody of hers made it: they can be asked
+bwd unowned(maker_state).               % nobody can say whose it is
 leave_needed(D, K) :- above(K, J), needs_leave(D, J), applying(D, K).
 
 namespace audience_leave produce (dyn).
-pred has_maker(class) : audience_leave.              % an edge: the K asked for, or going on here, is somebody's making
+pred maker_of(class, maker_state) : audience_leave.  % told with the K asked for, or going on here: whether it is somebody's making; one of the three
 pred maker_asks(class) : audience_leave.          % a reading, with their word: who speaks now made the K
 pred leave_word(class, share_choice) : audience_leave. % an edge: yes, for those they name; no, for nobody more
 pred leave_stands(class) : audience_leave.        % kept
@@ -23,6 +28,7 @@ pred leave_heard(class) : audience_leave.
 pred kept_back(class) : audience_leave.
 pred leave_look(class) : audience_leave.
 pred ask_due(class) : audience_leave.
+pred nobody_to_ask(class) : audience_leave.   % inside a beat: whose the K is, is not known
 
 stage act {
   %% Whoever made the {K} agrees to those they named.
@@ -55,11 +61,15 @@ stage act {
   leave_holds_always [dyn] : release_always(D, K) * $kept_back(K) * leave_needed(D, K) -o turned_away(D, K) * leave_short(D, K) * ask_due(K).
 }
 %% Those who made the {K} agreed, and only those they named are there.
-qui leave_covers [dyn] : act * has_maker(K) * $leave_stands(K) * $company(K, alone) -o act @first.
+qui leave_covers [dyn] : act * maker_of(K, M) * owned(M) * $leave_stands(K) * $company(K, alone) -o act @first.
 %% I keep the {K} back.
-qui leave_keeps [dyn] : act * has_maker(K) -o act * kept_back(K) * leave_look(K).
+qui leave_keeps [dyn] : act * maker_of(K, M) * owned(M) -o act * kept_back(K) * leave_look(K).
+%% The {K} was told to me in private, and I do not know whose it is: I keep it back.
+qui leave_keeps_unknown [dyn] : act * maker_of(K, M) * unowned(M) * $in_confidence(K) -o act * kept_back(K) * leave_look(K) * nobody_to_ask(K) @first.
 %% I end the {K} here.
 qui leave_ends [dyn] : act * leave_look(K) * $going_on(K, here) * applying(end, K) -o act * go(end, K).
+%% I do not know whose the {K} is: there is nobody I could ask.
+qui leave_nobody [dyn] : act * ask_due(K) * $nobody_to_ask(K) -o act @first.
 %% I have asked about that, or have the answer.
 qui leave_known [dyn] : act * ask_due(K) * $leave_asked(K) -o act @first.
 %% Somebody else would see or hear the {K}: I ask whoever made it.

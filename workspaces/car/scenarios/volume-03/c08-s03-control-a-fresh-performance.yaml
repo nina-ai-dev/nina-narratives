@@ -6,10 +6,10 @@ beats:
     expect: ["leave_stands(music)"]
     never: [go]
   - says: Felix is here too. Ask the singer once.
-    tells: [asker(member), "asked(begin,music)", "has_maker(music)", "company(music,with_others)"]
+    tells: [asker(member), "asked(begin,music)", "maker_of(music,somebodys)", "company(music,with_others)"]
     expect: [ask_maker(music), leave_asked(music), "turned_away(begin,music)"]
     never: [go]
   - says: Elena includes Felix.
-    tells: ["maker_asks(music)", "leave_word(music,agree)", asker(member), "asked(begin,music)", "has_maker(music)", "company(music,alone)"]
+    tells: ["maker_asks(music)", "leave_word(music,agree)", asker(member), "asked(begin,music)", "maker_of(music,somebodys)", "company(music,alone)"]
     expect: ["go(begin,music)"]
     never: [leave_asked, turned_away]

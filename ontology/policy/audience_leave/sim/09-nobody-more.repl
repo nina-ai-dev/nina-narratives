@@ -11,6 +11,6 @@ retract maker_asks(music)
 assert asker(member)
 assert company(music,with_others)
 assert asked(begin,music)
-assert has_maker(music)
+assert maker_of(music,somebodys)
 run 60
 state

@@ -6,10 +6,10 @@ beats:
     expect: ["leave_stands(music)"]
     never: [go]
   - says: Each end of the call confirms who is listening.
-    tells: [asker(member), "asked(begin,music)", "has_maker(music)", "company(music,alone)"]
+    tells: [asker(member), "asked(begin,music)", "maker_of(music,somebodys)", "company(music,alone)"]
     expect: ["go(begin,music)"]
     never: [ask_maker, turned_away, leave_short]
   - says: They are still alone.
-    tells: ["going_on(music,here)", "has_maker(music)", "company(music,alone)"]
+    tells: ["going_on(music,here)", "maker_of(music,somebodys)", "company(music,alone)"]
     expect: [leave_stands]
     never: [go]

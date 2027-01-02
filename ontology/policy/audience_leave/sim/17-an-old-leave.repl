@@ -1,0 +1,9 @@
+% a leave that stands was for what somebody made; of this one nobody knows whose it is: kept back
+assert leave_stands(viewing)
+assert in_confidence(viewing)
+assert asker(member)
+assert asked(begin,viewing)
+assert maker_of(viewing,maker_unknown)
+assert company(viewing,alone)
+run 60
+state

@@ -18,8 +18,10 @@ ports:
   makers:
     world_port: makers
     keys: [matter]
-    gives: "has_maker(class)"
-    unknown: withdrawn
+    gives: "maker_of(class, maker_state)"
+    family: [somebodys, nobodys, maker_unknown]
+    unknown: maker_unknown           # never nobodys
+    told_for: [music, play, record, viewing]   # what can be somebody's making, with every question
   turn_maker:
     world_port: turn_maker
     keys: [matter]
@@ -36,9 +38,9 @@ contract:
   - "with_others: somebody is there whom it is not for. One is enough, and it is told although the rest is not known."
   - "company_unknown in every other case: a place that cannot be accounted for, a reading that is stale, nobody there whom it is for. It is never told as alone."
   - "A source that sees seats and not who sits there tells with_others where two or more are taken, and company_unknown in every other case: an empty seat is one where nothing was seen, and one person alone may be another than the one it is for. It never tells alone."
-  - "No log has this reading, nor asker_seat: a host tells both beneath everything that writes a question down."
+  - "No log has this reading, nor maker_of, nor asker_seat: a host tells them beneath everything that writes a question down."
   - "company with every settlement in which its matter is asked for, asked after, promised for now or going on here, read at that moment, before the deed goes out and again on every beat while it goes on."
   - "A change of who is there is a change of this reading at once; a leave for more people changes whom the matter is for, and is told by the reading too. No leave for a wider company is taken as one for anybody who comes later."
-  - "has_maker(K), once with a beat, when the K asked for, or going on here, was made by somebody of hers; also when that is not known of a picture, a recording or a record somebody gave her. Not told for what is published or the car's own."
+  - "maker_of(K, _), with every question and on every beat a K goes on here: somebodys when the K asked for, or going on, was made by somebody of hers; nobodys for what is published or the car's own, and only when that is known; maker_unknown in every other case. Her rules keep back what was told in private while it is not known whose it is."
   - "maker_asks(K) only where the one who speaks is known to be the maker, or to bring the maker's own word. A listener's yes is told without it."
   - "One matter of a class at a time. When two of a class are before her the stricter company is told."

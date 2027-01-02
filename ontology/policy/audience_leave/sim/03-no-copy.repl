@@ -6,6 +6,6 @@ retract maker_asks(viewing)
 retract leave_heard(viewing)
 assert asker(member)
 assert asked(add,record)
-assert has_maker(record)
+assert maker_of(record,somebodys)
 run 60
 state

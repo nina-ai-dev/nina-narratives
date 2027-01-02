@@ -1,0 +1,8 @@
+% told in private, and nobody knows whose it is: it is kept back though only those it is for are there, and nobody is asked
+assert in_confidence(viewing)
+assert asker(member)
+assert asked(begin,viewing)
+assert maker_of(viewing,maker_unknown)
+assert company(viewing,alone)
+run 60
+state

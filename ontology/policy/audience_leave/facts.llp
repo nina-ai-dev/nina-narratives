@@ -3,3 +3,6 @@ catalog onto_audience_leave_facts 1.
 % its own, to copy it or to pass it on.
 needs_leave(begin, play). needs_leave(resume, play).
 needs_leave(add, record). needs_leave(publish, record).
+% Whose what is shown or played is, as her world knows it (interfaces/car/car_company, the same words).
+type maker_state {somebodys nobodys maker_unknown}.
+owned(somebodys). unowned(maker_unknown).

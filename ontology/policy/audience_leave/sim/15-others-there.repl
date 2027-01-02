@@ -1,0 +1,8 @@
+% told in private, not known whose, and somebody else is there: kept back, and nobody is asked for a leave
+assert in_confidence(viewing)
+assert asker(member)
+assert asked(begin,viewing)
+assert maker_of(viewing,maker_unknown)
+assert company(viewing,with_others)
+run 60
+state

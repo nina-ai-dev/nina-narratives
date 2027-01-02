@@ -6,7 +6,7 @@ retract maker_asks(viewing)
 retract leave_heard(viewing)
 assert asker(member)
 assert asked(begin,viewing)
-assert has_maker(viewing)
+assert maker_of(viewing,somebodys)
 assert company(viewing,alone)
 run 60
 state

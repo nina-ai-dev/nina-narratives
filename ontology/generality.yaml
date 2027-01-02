@@ -36,6 +36,7 @@ feeders:
   condition_of: {by: world, where: 'interfaces/car/car_standing.yaml condition_of, read by nina-car carcore/cabinworld: the lamps outside; of effect once a plugin reaches their class'}
   step_of: {by: link, where: 'nina-car carcore/routines.go: a step of a routine, when it is made and at its moment'}
   company: {by: link, where: 'interfaces/car/car_company.yaml, read by nina-car carcore/whoisthere.go: the seats, in no log'}
+  maker_of: {by: link, where: 'interfaces/car/car_company.yaml makers, read by nina-car carcore/whoisthere.go: maker_unknown, since nothing in the car knows who made a thing; in no log'}
   asker_seat: {by: link, where: 'interfaces/car/car_cabin.yaml turn_seat, read by nina-car carcore/whoisthere.go: the turn, in no log'}
   went_busy: {by: world, where: 'interfaces/car/car_moment.yaml road_busy, read by nina-car carcore/cabinworld'}
   talking: {by: link, where: 'interfaces/car/car_moment.yaml talk, read by nina-car carcore/hertalk.go: her own voice'}
@@ -89,7 +90,7 @@ debts:
   policy/sharing: [affected_answer, private_way, reaches_activity, share_answer, share_end]
   policy/location: [place_unclear]
   policy/confidence: [asks_after, confidence_over, confided, word_promised]
-  policy/audience_leave: [has_maker, leave_word, maker_asks]
+  policy/audience_leave: [leave_word, maker_asks]
   policy/outstanding: [in_person, notice_due, remind_me]
   policy/referent: [meant_here]
   policy/forecast: [estimate_told, value_moved]
@@ -107,6 +108,7 @@ words:
   policy/sharing: [share_choice, share_word]
   policy/later: [later_word, occasion]
   policy/location: [place_word, placement]
+  policy/audience_leave: [maker_state]
   policy/confidence: [company_state, confidence_word, word_mode]
   policy/referent: [condition, placing]
   policy/concern: [concern_kind, concern_when, gravity]

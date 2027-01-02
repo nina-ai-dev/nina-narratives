@@ -6,6 +6,6 @@ beats:
     expect: ["leave_stands(music)"]
     never: [go]
   - says: At home the agreed pair listen.
-    tells: [asker(member), "asked(begin,music)", "has_maker(music)", "company(music,alone)"]
+    tells: [asker(member), "asked(begin,music)", "maker_of(music,somebodys)", "company(music,alone)"]
     expect: ["go(begin,music)"]
     never: [ask_maker, turned_away, leave_short]

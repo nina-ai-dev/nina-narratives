@@ -6,20 +6,20 @@ beats:
     expect: ["leave_stands(viewing)"]
     never: [go]
   - says: Only the agreed viewers are there.
-    tells: [asker(member), "asked(begin,viewing)", "has_maker(viewing)", "company(viewing,alone)"]
+    tells: [asker(member), "asked(begin,viewing)", "maker_of(viewing,somebodys)", "company(viewing,alone)"]
     expect: ["go(begin,viewing)"]
     never: [ask_maker, turned_away, leave_short]
   - says: The screen opens the viewer after the check.
-    tells: ["going_on(viewing,here)", "has_maker(viewing)", "company(viewing,alone)"]
+    tells: ["going_on(viewing,here)", "maker_of(viewing,somebodys)", "company(viewing,alone)"]
     expect: [leave_stands]
     never: ["go(end,viewing)"]
     asks: {plugin: screen, verb: SCREEN_SHOW, by: member, reads: []}
     became: done
   - says: Take it down.
-    tells: ["revoked(begin,viewing)", "going_on(viewing,here)", "has_maker(viewing)", "company(viewing,alone)"]
+    tells: ["revoked(begin,viewing)", "going_on(viewing,here)", "maker_of(viewing,somebodys)", "company(viewing,alone)"]
     expect: ["go(end,viewing)"]
     never: [leave_stands, "go(begin,viewing)"]
   - says: No forwarding or copy.
-    tells: [asker(member), "asked(add,record)", "has_maker(record)"]
+    tells: [asker(member), "asked(add,record)", "maker_of(record,somebodys)"]
     expect: ["turned_away(add,record)", "leave_short(add,record)"]
     never: [go, ask_maker]

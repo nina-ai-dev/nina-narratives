@@ -3,6 +3,6 @@ assert leave_word(music,agree)
 assert asker(member)
 assert company(music,alone)
 assert asked(begin,music)
-assert has_maker(music)
+assert maker_of(music,somebodys)
 run 60
 state

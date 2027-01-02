@@ -1,7 +1,7 @@
 % the maker is asked once
 assert asker(member)
 assert asked(begin,viewing)
-assert has_maker(viewing)
+assert maker_of(viewing,somebodys)
 assert company(viewing,with_others)
 run 60
 retract turned_away(begin,viewing)
@@ -10,6 +10,6 @@ retract ask_maker(viewing)
 retract kept_back(viewing)
 retract leave_look(viewing)
 assert asked(begin,viewing)
-assert has_maker(viewing)
+assert maker_of(viewing,somebodys)
 run 60
 state

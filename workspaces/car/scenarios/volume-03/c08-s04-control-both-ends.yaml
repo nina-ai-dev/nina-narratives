@@ -6,18 +6,18 @@ beats:
     expect: ["leave_stands(music)"]
     never: [go]
   - says: Nobody can account for the far end.
-    tells: [asker(member), "asked(begin,music)", "has_maker(music)", "company(music,company_unknown)"]
+    tells: [asker(member), "asked(begin,music)", "maker_of(music,somebodys)", "company(music,company_unknown)"]
     expect: [leave_stands, "turned_away(begin,music)"]
     never: [go, ask_maker]
   - says: Only the agreed viewers are there.
-    tells: [asker(member), "asked(begin,music)", "has_maker(music)", "company(music,alone)"]
+    tells: [asker(member), "asked(begin,music)", "maker_of(music,somebodys)", "company(music,alone)"]
     expect: ["go(begin,music)"]
     never: [ask_maker, turned_away, leave_short]
   - says: A visitor arrives at either end.
-    tells: ["going_on(music,here)", "has_maker(music)", "company(music,with_others)"]
+    tells: ["going_on(music,here)", "maker_of(music,somebodys)", "company(music,with_others)"]
     expect: ["go(end,music)"]
     never: ["go(begin,music)"]
   - says: An unknown audience also stops it.
-    tells: ["going_on(music,here)", "has_maker(music)", "company(music,company_unknown)"]
+    tells: ["going_on(music,here)", "maker_of(music,somebodys)", "company(music,company_unknown)"]
     expect: ["go(end,music)"]
     never: ["go(begin,music)"]

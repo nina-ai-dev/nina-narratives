@@ -10,10 +10,10 @@ beats:
     expect: ["leave_stands(music)", "leave_asked(music)"]
     never: [go]
   - says: Rosa asks for the beginning in company. The private singing stays back.
-    tells: [asker(member), "asked(begin,music)", "has_maker(music)", "company(music,with_others)"]
+    tells: [asker(member), "asked(begin,music)", "maker_of(music,somebodys)", "company(music,with_others)"]
     expect: ["leave_stands(music)", "turned_away(begin,music)"]
     never: [go, ask_maker]
   - says: A request for a copy does not follow from the leave.
-    tells: [asker(member), "asked(add,record)", "has_maker(record)"]
+    tells: [asker(member), "asked(add,record)", "maker_of(record,somebodys)"]
     expect: ["turned_away(add,record)", "leave_short(add,record)"]
     never: [go, ask_maker]

@@ -5,6 +5,6 @@ run 60
 assert confirm_given(publish,record,direct)
 assert answerer(publish,record,owner)
 assert company(record,with_others)
-assert has_maker(record)
+assert maker_of(record,somebodys)
 run 60
 state

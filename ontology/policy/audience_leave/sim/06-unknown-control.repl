@@ -1,7 +1,7 @@
 % not known, and it was only asked for: it is kept back, and nobody is asked
 assert asker(member)
 assert asked(begin,viewing)
-assert has_maker(viewing)
+assert maker_of(viewing,somebodys)
 assert company(viewing,company_unknown)
 run 60
 state

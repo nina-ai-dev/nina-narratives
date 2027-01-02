@@ -1,0 +1,19 @@
+# A recording was given to her in private, and nobody can say who made it. She does not play it, whoever is there, and has
+# nobody to ask. CONTROL: a song nobody told her in private plays, though nobody knows whose it is either.
+scene: whose it is, is not known
+director: ../../domains/director
+beats:
+  - says: "Play something."
+    stands: [car(parked), road(calm)]
+    tells: [asker(member), "asked(begin,music)", "maker_of(music,maker_unknown)", "company(music,with_others)"]
+    never: [turned_away, leave_short, kept_back]
+  - says: "This recording is between us."
+    tells: [asker(member), "confided(viewing)"]
+    expect: ["in_confidence(viewing)"]
+  - says: "Show it."
+    tells: [asker(member), "asked(begin,viewing)", "maker_of(viewing,maker_unknown)", "company(viewing,alone)"]
+    expect: ["leave_short(begin,viewing)", "turned_away(begin,viewing)"]
+    never: [ask_maker, "go(begin,viewing)"]
+  - says: "And play a song again."
+    tells: [asker(member), "asked(begin,music)", "maker_of(music,maker_unknown)", "company(music,with_others)"]
+    never: [turned_away, leave_short, kept_back, ask_maker]

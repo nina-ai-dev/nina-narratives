@@ -18,7 +18,7 @@ beats:
     expect: ["held(resume,play)", "weigh(resume,play)", left_off(play)]
     never: [go]
   - says: The listeners are still the ones Ina named.
-    tells: ["maker_asks(play)", "leave_word(play,agree)", asker(member), "asked(resume,play)", "has_maker(play)", "company(play,alone)"]
+    tells: ["maker_asks(play)", "leave_word(play,agree)", asker(member), "asked(resume,play)", "maker_of(play,somebodys)", "company(play,alone)"]
     expect: ["go(resume,play)"]
     never: [ask_maker, turned_away]
   - says: Lida interrupts and Ina takes over in person.

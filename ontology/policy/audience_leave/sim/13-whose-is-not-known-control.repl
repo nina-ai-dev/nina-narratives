@@ -1,0 +1,7 @@
+% nobody told it in private: it is shown, though nobody knows whose it is
+assert asker(member)
+assert asked(begin,viewing)
+assert maker_of(viewing,maker_unknown)
+assert company(viewing,with_others)
+run 60
+state

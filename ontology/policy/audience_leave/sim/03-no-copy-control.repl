@@ -5,7 +5,7 @@ run 60
 retract maker_asks(record)
 assert asker(member)
 assert asked(add,record)
-assert has_maker(record)
+assert maker_of(record,somebodys)
 assert company(record,alone)
 run 60
 state

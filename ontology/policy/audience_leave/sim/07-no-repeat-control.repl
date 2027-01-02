@@ -1,7 +1,7 @@
 % its time is over, and the question with it
 assert asker(member)
 assert asked(begin,viewing)
-assert has_maker(viewing)
+assert maker_of(viewing,somebodys)
 assert company(viewing,with_others)
 run 60
 retract turned_away(begin,viewing)

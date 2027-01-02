@@ -1,0 +1,7 @@
+% it goes on while it is not known whose it is, and it was told in private: it ends
+assert in_confidence(viewing)
+assert going_on(viewing,here)
+assert maker_of(viewing,maker_unknown)
+assert company(viewing,alone)
+run 60
+state

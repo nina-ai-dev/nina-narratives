@@ -1,0 +1,6 @@
+% the same of what nobody told in private: it goes on
+assert going_on(viewing,here)
+assert maker_of(viewing,maker_unknown)
+assert company(viewing,with_others)
+run 60
+state

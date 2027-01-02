@@ -8,6 +8,6 @@ assert lapsed(add,record)
 assert company(viewing,alone)
 assert asker(member)
 assert asked(begin,viewing)
-assert has_maker(viewing)
+assert maker_of(viewing,somebodys)
 run 60
 state

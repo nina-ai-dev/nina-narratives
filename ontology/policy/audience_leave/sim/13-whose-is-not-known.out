@@ -1,0 +1,8 @@
+asker(member) 1
+company(viewing,alone) 1
+in_confidence(viewing) 1
+kept_back(viewing) 1
+leave_look(viewing) 1
+leave_short(begin,viewing) 1
+nobody_to_ask(viewing) 1
+turned_away(begin,viewing) 1
