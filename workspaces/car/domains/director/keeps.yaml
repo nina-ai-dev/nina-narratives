@@ -16,6 +16,6 @@ keeps: [pursuing, budget, patience, awaits, serves, waits_on, doing, asks, asked
   kept_wish,  # policy/later
   word_waiting, offer_closed,  # policy/confidence
   leave_stands, leave_asked,  # policy/audience_leave
-  reminder_open, story_mark,  # policy/outstanding
+  reminder_open, left_off,  # policy/outstanding
   choice_asked,  # policy/referent
   fault_open, fault_told, fault_wait, fault_later, fault_flaps, fault_prompt, fault_goodbye]  # policy/faults

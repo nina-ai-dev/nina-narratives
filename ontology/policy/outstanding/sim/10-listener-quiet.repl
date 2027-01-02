@@ -1,0 +1,8 @@
+% the rest is asked for and this listener wants quiet
+assert left_off(play)
+assert asked(resume,play)
+assert asker(member)
+assert quiet_for(talk)
+assert road(calm)
+run 50
+state

@@ -1,5 +1,6 @@
-% continue (control)
-assert story_again
+% continue (control): nothing was stopped partway, so it is any request to resume
+assert asked(resume,play)
+assert asker(member)
 assert road(calm)
 run 50
 state

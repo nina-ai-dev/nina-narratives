@@ -1,2 +1,2 @@
-matter_settled(another_matter) 1
-reminder_open(this_matter) 1
+later_done(add,ticket) 1
+reminder_open(end,task) 1

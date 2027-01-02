@@ -1,6 +1,7 @@
 % continue
-assert story_mark
-assert story_again
+assert left_off(play)
+assert asked(resume,play)
+assert asker(member)
 assert road(calm)
 run 50
 state

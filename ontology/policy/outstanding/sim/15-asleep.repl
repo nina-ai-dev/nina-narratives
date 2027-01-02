@@ -1,0 +1,8 @@
+% the rest is asked for and somebody sleeps here
+assert left_off(play)
+assert at(rest,here)
+assert asked(resume,play)
+assert asker(member)
+assert road(calm)
+run 50
+state

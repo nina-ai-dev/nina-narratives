@@ -1,4 +1,5 @@
-% stop (control)
-assert story_stop
+% stop (control): asked, and nothing stopped yet
+assert asked(pause,play)
+assert asker(member)
 run 50
 state

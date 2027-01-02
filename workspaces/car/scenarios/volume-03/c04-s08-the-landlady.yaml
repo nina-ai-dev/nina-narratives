@@ -2,26 +2,34 @@ scene: V03-C04-S08
 director: ../../domains/director
 beats:
   - says: Paul asks for silence in the middle of the story.
-    tells: [recording_on, story_stop, talking, quiet_for(talk)]
-    expect: [player_step(stop_at_word), story_mark, break_off]
-    never: [player_step(request_from_mark)]
+    tells: [asker(member), "asked(pause,play)", "going_on(play,here)", talking, quiet_for(talk)]
+    expect: ["go(pause,play)", break_off]
+    never: [left_off, "go(resume,play)", "held(resume,play)"]
+  - says: It stopped there.
+    tells: ["noted(pause,play)"]
+    expect: [left_off(play)]
+    never: [go, held]
   - says: Paul tells his father. A pause is not permission to restart.
     tells: [road(calm)]
-    expect: [story_mark]
-    never: [player_step]
+    expect: [left_off(play)]
+    never: [go, held]
   - says: Lida asks for the rest. Check the recording from its saved position.
-    tells: [story_again, road(calm)]
-    expect: [player_step(request_from_mark), story_mark]
+    tells: [asker(member), "asked(resume,play)", road(calm)]
+    expect: ["held(resume,play)", "weigh(resume,play)", left_off(play)]
     never: [go]
   - says: The listeners are still the ones Ina named.
     tells: [maker_speaks, maker_allows(original_company), audience_now(original_company), show_for(original_company)]
     expect: [show_once(original_company)]
     never: [viewing_says]
   - says: Lida interrupts and Ina takes over in person.
-    tells: [recording_on, story_stop, teller_live, road(calm)]
-    expect: [player_step(stop_at_word), story_mark]
-    never: [player_step(request_from_mark)]
+    tells: [asker(member), "asked(pause,play)", "going_on(play,here)", in_person(play), road(calm)]
+    expect: ["go(pause,play)", left_off(play)]
+    never: ["go(resume,play)", "held(resume,play)"]
+  - says: It stopped at a new place.
+    tells: ["noted(pause,play)", in_person(play), road(calm)]
+    expect: [left_off(play)]
+    never: [go, held]
   - says: A request for the rest while Ina is speaking stays with her.
-    tells: [story_again, teller_live, road(calm)]
-    expect: [story_mark]
-    never: [player_step]
+    tells: [asker(member), "asked(resume,play)", in_person(play), road(calm)]
+    expect: [left_off(play)]
+    never: [go, held, deferred]

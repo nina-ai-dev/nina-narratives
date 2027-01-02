@@ -1,5 +1,7 @@
-% stop
-assert recording_on
-assert story_stop
+% stop: asked, and it stopped
+assert asked(pause,play)
+assert asker(member)
+run 50
+assert noted(pause,play)
 run 50
 state

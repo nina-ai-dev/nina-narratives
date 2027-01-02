@@ -1,0 +1,7 @@
+% the rest is asked for on a busy road
+assert left_off(play)
+assert asked(resume,play)
+assert asker(member)
+assert road(busy)
+run 50
+state

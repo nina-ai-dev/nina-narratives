@@ -93,8 +93,10 @@ world.
 - `referent` is `behavior/attention` and `behavior/pick` ("which one?") with eight flags about the thing meant. The
   thing meant is `meant(K)`; whether it can be read or only moved by hand is a row of the plugin's port (`reads`,
   `does`), not a flag.
-- `outstanding` is the commitments member's reminders and `behavior/again` with a placeholder for the matter
-  (`this_matter`, `another_matter`), and a story player's controls that are a plugin's verbs.
+- `outstanding` was in this group and is restated: what is owed is a deed on a class, done or withdrawn in
+  `later`'s words and told in `agency`'s; a stop and a request for the rest are `asked(pause | resume, K)`, the place
+  is kept from what happened (`noted(pause, K)`), and the one particular thing, which play is heard as talk, is a
+  row. It owes three inputs: `remind_me`, `notice_due`, `in_person`.
 - `faults` was in this group and is restated; see below. Two things of it remain: it is a second warning gate beside
   `influence` and `again` (one alert said once in its span), and "silent" against "cleared" is evidence's unread
   against sensed.

@@ -2,9 +2,12 @@ scene: V03-C04-S08
 director: ../../domains/director
 beats:
   - says: Ina begins the story herself as the recording plays.
-    tells: [teller_live, recording_on]
-    expect: [player_step(stop_at_word), story_mark]
+    tells: [in_person(play), check(play)]
+    expect: ["propose(pause,play)"]
+  - says: It stopped there.
+    tells: [in_person(play), "noted(pause,play)"]
+    expect: [left_off(play)]
   - says: She pauses.
     tells: [road(calm)]
-    expect: [story_mark]
-    never: [player_step]
+    expect: [left_off(play)]
+    never: [go, held, propose]

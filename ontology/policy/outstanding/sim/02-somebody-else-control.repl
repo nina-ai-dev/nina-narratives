@@ -1,5 +1,5 @@
 % somebody else (control)
-assert remind_me(this_matter)
-assert matter_settled(this_matter)
+assert remind_me(end,task)
+assert later_done(end,task)
 run 50
 state

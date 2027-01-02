@@ -1,0 +1,8 @@
+% stop and go on, asked at once: it stops
+assert left_off(play)
+assert asked(pause,play)
+assert asker(member)
+assert asked(resume,play)
+assert road(calm)
+run 50
+state

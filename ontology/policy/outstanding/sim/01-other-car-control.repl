@@ -1,8 +1,9 @@
 % other car (control)
-assert remind_me(this_matter)
+assert remind_me(end,task)
 run 50
-assert matter_settled(this_matter)
-assert notice_due(this_matter)
+assert later_done(end,task)
+run 50
+assert notice_due(end,task)
 assert road(calm)
 run 50
 state
