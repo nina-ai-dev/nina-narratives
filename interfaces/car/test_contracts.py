@@ -171,6 +171,8 @@ def test_a_directors_unit_reads_its_contract_word_for_word():
         for p, args in declared(contract).items():
             m = re.search(rf"^pred {p}\(([^)]*)\)", text, re.M)
             assert m and [a.strip() for a in m.group(1).split(",")] == args, (unit, p)
+        if family == "stands":
+            text = (ROOT / "ontology/policy/standing/standing.llp").read_text()
         if family:
             own = re.search(rf"^type {family} \{{([^}}]*)\}}", text, re.M).group(1).split()
             assert own == types("car_things" if contract == "car_standing" else contract)[family], unit
@@ -188,7 +190,7 @@ def test_the_driving_units_car_state_is_the_contracts():
 def test_the_accounts_units_standing_is_the_contracts():
     """ontology/policy/accounts compares what is said of a thing with how the car reads it: in the contract's words."""
     facts = (ROOT / "ontology" / "policy" / "accounts" / "facts.llp").read_text()
-    m = re.search(r"^type stands \{([^}]*)\}", facts, re.M)
+    m = re.search(r"^type stands \{([^}]*)\}", (ROOT / "ontology/policy/standing/standing.llp").read_text(), re.M)
     assert m and m.group(1).split() == types("car_things")["stands"] == CONTRACTS["car_things"]["ports"]["standing"]["family"]
     assert re.findall(r"^unread\((\w+)\)", facts, re.M) == [CONTRACTS["car_things"]["ports"]["standing"]["unknown"]]
 

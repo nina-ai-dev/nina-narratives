@@ -1,8 +1,6 @@
 catalog onto_accounts_facts 1.
 % The classes a thing of which stands open or shut.
 opens_and_shuts(closure). opens_and_shuts(opening).
-% How a thing stands: the family of interfaces/car/car_things, word for word (test_contracts.py holds them equal).
-type stands {opened closed ajar stands_unknown}.
 opposed(opened, closed). opposed(ajar, closed).
 alike(opened, ajar).
 unread(stands_unknown).

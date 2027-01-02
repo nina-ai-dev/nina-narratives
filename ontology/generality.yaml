@@ -15,6 +15,7 @@
 
 
 
+
 feeders:
   answerer: {by: link, where: 'nina-core core/seats.go: who answers for a deed on a class, from the turn'}
   question_due: {by: link, where: 'nina-core core/car.go: with every asking in a car'}
@@ -74,14 +75,14 @@ words:
   policy/moment: [road_state, weight]
   policy/wakefulness: [call_state, driver_state, heading]
   policy/helm: [helm_state, road_word, tell, word_state]
-  policy/latch: [latch_word, latch_yes, stands]
+  policy/latch: [latch_word, latch_yes]
   policy/sharing: [share_choice, share_word]
   policy/later: [later_word, occasion]
   policy/location: [place_word, placement]
   policy/confidence: [company_state, confidence_word, word_mode]
   policy/referent: [condition, placing]
   policy/faults: [fault_drive, fault_kind, fault_weight]
-  policy/accounts: [stands]
   policy/fit: [fit, fit_word]
+  policy/standing: [stands]
 
 flags: {}

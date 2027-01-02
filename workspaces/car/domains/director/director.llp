@@ -33,6 +33,7 @@ include "ontology/policy/wakefulness/facts.llp".
 include "ontology/policy/helm/helm.llp".
 include "ontology/policy/helm/facts.llp".
 include "ontology/behavior/moot/moot.llp".
+include "ontology/policy/standing/standing.llp".
 include "ontology/policy/latch/latch.llp".
 include "ontology/policy/latch/facts.llp".
 include "ontology/policy/latch/conditions.llp".

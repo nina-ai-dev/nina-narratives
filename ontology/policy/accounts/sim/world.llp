@@ -14,5 +14,6 @@ include "../../wakefulness/wakefulness.llp".
 include "../../wakefulness/facts.llp".
 include "../../../behavior/qualities/qualities.llp".
 include "../../../behavior/qualities/facts.llp".
+include "../../standing/standing.llp".
 include "../accounts.llp".
 include "../facts.llp".

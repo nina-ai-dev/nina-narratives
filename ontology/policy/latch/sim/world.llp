@@ -23,6 +23,7 @@ include "../../moment/moment.llp".
 include "../../moment/facts.llp".
 include "../../wakefulness/wakefulness.llp".
 include "../../wakefulness/facts.llp".
+include "../../standing/standing.llp".
 include "../latch.llp".
 include "../facts.llp".
 include "../conditions.llp".
