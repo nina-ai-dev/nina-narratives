@@ -1,0 +1,7 @@
+% With only the later source, it waits.
+assert concern(lamps,outside,dark)
+assert concern_at(lamps,outside,once_standing)
+assert road(calm)
+assert car(driving)
+run 60
+state

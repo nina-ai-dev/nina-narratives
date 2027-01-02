@@ -1,0 +1,5 @@
+car(parked) 1
+concern_says(lamps,outside,first_warning,dark) 1
+concern_told(lamps,outside,dark) 1
+road(calm) 1
+word_goes(grave) 1

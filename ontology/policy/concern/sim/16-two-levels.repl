@@ -1,0 +1,9 @@
+% Two sources disagree. One warning, the worse level at the earlier time.
+assert concern(lamps,outside,dim)
+assert concern_at(lamps,outside,at_once)
+assert concern(lamps,outside,dark)
+assert concern_at(lamps,outside,once_standing)
+assert road(calm)
+assert car(parked)
+run 60
+state

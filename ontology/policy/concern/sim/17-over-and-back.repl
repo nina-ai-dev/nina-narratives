@@ -1,0 +1,8 @@
+% It ended but is already back. No all-clear.
+assert concern_told(lamps,outside,dim)
+assert concern_over(lamps,outside)
+assert concern(lamps,outside,dark)
+assert concern_at(lamps,outside,at_once)
+assert road(calm)
+run 60
+state

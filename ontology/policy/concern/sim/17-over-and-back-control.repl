@@ -1,0 +1,6 @@
+% Only the end was read.
+assert concern_told(lamps,outside,dim)
+assert concern_over(lamps,outside)
+assert road(calm)
+run 60
+state

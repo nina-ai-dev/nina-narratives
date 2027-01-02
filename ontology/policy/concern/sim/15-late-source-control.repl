@@ -1,0 +1,7 @@
+% The second look comes in a later beat.
+assert concern(lamps,outside,dim)
+assert concern_at(lamps,outside,at_once)
+assert concern_told(lamps,outside,dim)
+assert road(calm)
+run 60
+state

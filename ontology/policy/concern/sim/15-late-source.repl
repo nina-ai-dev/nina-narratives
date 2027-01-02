@@ -1,0 +1,7 @@
+% A second source reports the same thing while the first word is due.
+assert concern(lamps,outside,dim)
+assert concern_at(lamps,outside,at_once)
+assert concern_due(lamps,outside,dim,grave)
+assert road(calm)
+run 60
+state

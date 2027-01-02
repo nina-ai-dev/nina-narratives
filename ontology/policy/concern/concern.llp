@@ -59,6 +59,15 @@ pred concern_passed(class, sphere) : concern.           % out, to its source: wh
 stage act {
   %% (one look at the {K} {S})
   concern_once [dyn] : concern(K, S, G) * concern(K, S, G) * concerns(K, S, G) -o concern(K, S, G).
+  % Sources may arrive on different links, even after the first word is due but before it is recorded.
+  %% I am already about to tell you about the {K} {S}.
+  concern_already_due [dyn] : concern(K, S, G) * $concern_due(K, S, G, W) * concerns(K, S, G) -o ().
+  %% I am telling you about the {K} {S}.
+  concern_already_saying [dyn] : concern(K, S, G) * $concern_record(K, S, G) * concerns(K, S, G) -o ().
+  %% Of what I hear about the {K} {S} I go by the more serious report.
+  concern_stronger [dyn] : concern(K, S, E) * $concern(K, S, G) * above_it(G, E) * concerns(K, S, G) * concerns(K, S, E) -o ().
+  %% A word that cannot wait takes precedence.
+  concern_sooner [dyn] : concern_at(K, S, T) * $concern_at(K, S, at_once) * can_wait(T) * concerns(K, S, G) -o ().
   %% What I said of the {K} {S} is over.
   concern_ends [dyn] : concern_over(K, S) * concern_told(K, S, G) * concerns(K, S, G) -o concern_gone(K, S) * concern_passed(K, S).
   %% (gone is gone)
@@ -87,6 +96,8 @@ stage act {
   concern_breaks [dyn] : talking * $word_goes(W) * breaks_talk(W) * own_talk(T) -o break_off * word_held(T).
 }
 % Links in two ranks. First what was said before; a look that meets nothing said is a first one.
+%% The {K} {S} is already back. I won't tell you that it is gone.
+qui concern_still_here [dyn] : act * concern_passed(K, S) * $concern(K, S, G) * concerns(K, S, G) -o act @first.
 %% You know that it comes and goes.
 qui concern_quiet_end [dyn] : act * concern_passed(K, S) * $concern_flickers(K, S, G) * concerns(K, S, G) -o act @first.
 %% (nothing was said of the {K} {S}: nothing is over)
