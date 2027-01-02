@@ -3,6 +3,6 @@ assert attending(lighting)
 assert single
 assert lately
 assert bare(begin)
-assert condition(lighting,low)
+assert condition_of(lighting,low)
 run 50
 state

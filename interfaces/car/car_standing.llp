@@ -2,7 +2,8 @@
 % Declarations only. car_things says it of a plugin's individual, for that plugin's own rules; her director knows
 % classes and places and no individual. One family of words for both, declared in car_things.
 catalog car_standing_iface 2.
-types (class sphere stands).
+types (class sphere stands condition).
 namespace car_standing_iface produce (dyn).
 pred stands_at(class, sphere, stands) : car_standing_iface.   % a reading, with every question: one of the four for a class at a place
 pred stands_anew(class, sphere) : car_standing_iface.         % an edge, once: that reading has just moved
+pred condition_of(class, condition) : car_standing_iface.     % a reading, with every question: how the things of a class are

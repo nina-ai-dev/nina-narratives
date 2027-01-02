@@ -57,13 +57,13 @@ def states(r, catalogue=CATALOGUE):
     out, said, taken = [], said_of(), {}
     for row in r['states']:
         port = port_of(row['port'])
-        where = f'{row["class"]}, {row["sphere"]}'
-        if port is None or 'family' not in port or port['keys'] != ['class', 'sphere']:
+        where = ', '.join(row[k] for k in ('class', 'sphere') if k in row)
+        if port is None or 'family' not in port or port['keys'] != [k for k in ('class', 'sphere') if k in row]:
             out.append(f'{where}: {row["port"]} is no port of a family by class and place')
             continue
-        if row['class'] not in classes or row['sphere'] not in spheres:
+        if row['class'] not in classes or row.get('sphere', 'here') not in spheres:
             out.append(f'{where}: no class or sphere of hers')
-        if sorted(port.get('order', [])) != sorted(port['family']):
+        if sorted(port.get('order', [])) != sorted(port['family']) and port.get('several') != 'alike':
             out.append(f'{row["port"]}: its order is not its family')
         used = set(row['is'].values()) | ({row['between']} if 'between' in row else set())
         if not used <= set(port['family']) - {port['unknown']}:
@@ -160,6 +160,8 @@ def test_each_fault_of_a_state_is_found():
     assert first(path='Vehicle.Cabin.Door.Row1.{side}.IsAjar') == ['Vehicle.Cabin.Door.Row1.DriverSide.IsAjar: not in the catalogue']
     assert planted(lambda r: r['states'][row].pop('between')) == [f'{roof}: a position says what is between its ends, and nothing else does']
     assert planted(lambda r: r['states'][row].update(between='tilted')) == ["window, here: ['ajar', 'closed', 'opened', 'tilted']: no words of car_standing/standing_at"]
+    lamp = next(i for i, x in enumerate(READINGS['states']) if 'sphere' not in x)
+    assert planted(lambda r: r['states'][lamp].update(sphere='outside')) == ['exterior_lighting, outside: car_standing/condition_of is no port of a family by class and place']
     assert planted(lambda r: r['states'].append(dict(r['states'][0], at=at, sphere='beside'))) == [f'{door}: in two places']
 
 

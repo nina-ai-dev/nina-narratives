@@ -20,7 +20,7 @@ by_hand(K) :- above(K, J), hand_only(J).
 namespace referent produce (dyn).
 pred choice_asked(class) : referent.          % kept: she asked which, and nobody has settled it
 pred try_next(class) : referent.              % out: the next one goes on for a moment, and back
-pred condition(class, condition) : referent.  % a reading, her world's (interfaces/car/car_things): how the one meant is
+pred condition_of(class, condition) : referent.  % a reading, her world's (interfaces/car/car_standing): how every one of them is, so the one meant too
 pred tell_condition(class, condition) : referent.  % out: she tells how it is
 pred ask_look(class, sphere) : referent.      % out: she cannot tell; would somebody there look
 pred meant_here(class) : referent.            % an edge, the turn's: the words put the K where the asker is ("my feet")
@@ -41,7 +41,7 @@ stage act {
   referent_unanswered [dyn] : choice_asked(K) * $pick_unanswered(one_meant, K) -o ().
   % ── how it is ──
   %% I have a reading for that one.
-  referent_read [dyn] : meant(tell, K) * looked_at(K, S) * $condition(K, C) * reported(C) -o tell_condition(K, C).
+  referent_read [dyn] : meant(tell, K) * looked_at(K, S) * $condition_of(K, C) * reported(C) -o tell_condition(K, C).
   % ── here ──
   %% I use what serves your place now.
   referent_here [dyn] : meant_here(K) * $asker_seat(named) * $there(K, here) -o at_asker(K).

@@ -31,6 +31,17 @@ feeders:
       nina-car carcore/readings'}
   stands_anew: {by: world, where: 'ontology/fields/car-readings.yaml (states) over interfaces/car/car_standing.yaml, read by
       nina-car carcore/readings: when that reading moves'}
+  condition_of: {by: world, where: 'interfaces/car/car_standing.yaml condition_of, read by nina-car carcore/cabinworld: the lamps outside; of effect once a plugin reaches their class'}
+  company: {by: link, where: 'interfaces/car/car_company.yaml, read by nina-car carcore/whoisthere.go: the seats, in no log'}
+  asker_seat: {by: link, where: 'interfaces/car/car_cabin.yaml turn_seat, read by nina-car carcore/whoisthere.go: the turn, in no log'}
+  went_busy: {by: world, where: 'interfaces/car/car_moment.yaml road_busy, read by nina-car carcore/cabinworld'}
+  talking: {by: link, where: 'interfaces/car/car_moment.yaml talk, read by nina-car carcore/hertalk.go: her own voice'}
+  said_so: {by: link, where: 'interfaces/car/car_turn.yaml, read by nina-car carcore/turntold.go: what a person says'}
+  fault_ask: {by: link, where: 'interfaces/car/car_turn.yaml, read by nina-car carcore/turntold.go: what a person says'}
+  fault_defer_me: {by: link, where: 'interfaces/car/car_turn.yaml, read by nina-car carcore/turntold.go: what a person says'}
+  room_at: {by: link, where: 'interfaces/car/car_fit.yaml, told with fit_asked by carcore/turntold.go: fit_unknown, since nothing in the car measures a place'}
+  way_out_at: {by: link, where: 'interfaces/car/car_fit.yaml, told with fit_asked by carcore/turntold.go: fit_unknown, likewise'}
+  fit_asked: {by: link, where: 'interfaces/car/car_turn.yaml, read by nina-car carcore/turntold.go: what a person says'}
   suspected: {by: world, where: 'ontology/fields/car-readings.yaml (surmise), nina-car carcore/readings/fold.go'}
   fault_start: {by: world, where: 'interfaces/car/car_faults.yaml, read by nina-car carcore/faults: what the car reports, by its
       contract'}
@@ -69,19 +80,15 @@ debts:
   behavior/outcome: [once_more, retry_lapsed]
   behavior/credit: [began_too, came_back, ceased, credit_lapsed, eased_after, held_off, test_yes]
   behavior/surmise: [is_not, is_so]
-  policy/moment: [talking, went_busy]
   policy/wakefulness: [call_answered, calling, driver_is, headed]
   policy/helm: [helm, road_says, road_seen, unwish]
-  policy/accounts: [said_so]
   policy/listener: [quiet_for]
   policy/sharing: [affected_answer, private_way, reaches_activity, share_answer, share_end]
   policy/location: [place_unclear]
-  policy/confidence: [asks_after, company, confidence_over, confided, word_promised]
+  policy/confidence: [asks_after, confidence_over, confided, word_promised]
   policy/audience_leave: [has_maker, leave_word, maker_asks]
   policy/outstanding: [in_person, notice_due, remind_me]
-  policy/referent: [asker_seat, condition, meant_here]
-  policy/faults: [fault_ask, fault_defer_me]
-  policy/fit: [fit_asked, room_at, way_out_at]
+  policy/referent: [meant_here]
   policy/forecast: [estimate_told, value_moved]
   policy/road_offer: [next_one, road_offers, yes_to]
 

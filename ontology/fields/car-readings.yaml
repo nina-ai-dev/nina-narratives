@@ -10,7 +10,7 @@
 #            neither of them while it is not read.
 #   road     road(busy) while any row of it holds, road(calm) while none does and all could be read, else
 #            road(road_unknown).
-#   states   how the things of a class are at a place, in the words of a contract's port (`port`: CONTRACT/PORT, a file of
+#   states   how the things of a class are at a place, or wherever they are (a port with no sphere among its keys), in the words of a contract's port (`port`: CONTRACT/PORT, a file of
 #            interfaces/car): one word for a class and a place, over every path of every row that names them. Of several
 #            words the port's `order` gives the one; a path with no value has the port's `unknown`; a path this car's
 #            signals do not have is left out. `is`: what each value of the signal is; `between`: what a number between
@@ -70,6 +70,8 @@ states:
   - {port: car_standing/standing_at, class: closure, sphere: outside, path: Vehicle.Powertrain.FuelSystem.IsFuelPortFlapOpen, is: {true: opened, false: closed}}
   - {port: car_standing/standing_at, class: closure, sphere: outside, path: Vehicle.Powertrain.TractionBattery.Charging.ChargingPort.AnyPosition.IsFlapOpen, is: {true: opened, false: closed}}
   - {port: car_standing/standing_at, class: cable_lock, sphere: outside, path: Vehicle.Powertrain.TractionBattery.Charging.ChargingPort.AnyPosition.IsChargingCableLocked, is: {true: closed, false: opened}}
+  # how the lamps outside are: a lamp this car does not have is left out. Which of them it is, the diagnostics say.
+  - {port: car_standing/condition_of, class: exterior_lighting, path: "Vehicle.Body.Lights.{lamp}.IsDefect", at: {lamp: [Backup, Beam.High, Beam.Low, Brake, DirectionIndicator.Left, DirectionIndicator.Right, Fog.Front, Fog.Rear, Hazard, LicensePlate, Parking, Running]}, is: {true: defect, false: sound}}
 
 surmise:
   # fast wipers while the car moves: water thrown on the glass (V03-C02-S04). Mist inside is not worked out: with no

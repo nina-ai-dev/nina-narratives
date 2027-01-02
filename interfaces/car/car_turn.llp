@@ -1,0 +1,8 @@
+% car_turn: what a person's words tell her rules that is no deed (car_turn.yaml). Declarations only.
+catalog car_turn_iface 1.
+types (class sphere stands car_system).
+namespace car_turn_iface produce (dyn).
+pred said_so(class, sphere, stands) : car_turn_iface.   % an edge: the person who speaks says it stands so
+pred fault_ask(car_system) : car_turn_iface.            % an edge: they ask about what the car reports of it
+pred fault_defer_me(car_system) : car_turn_iface.       % an edge: they want to hear no more of it on this drive
+pred fit_asked(class) : car_turn_iface.                 % an edge: they ask whether the car fits at a place of that class

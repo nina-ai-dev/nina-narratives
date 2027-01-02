@@ -1,0 +1,35 @@
+# car_moment: whether this is a moment for a word of hers: what the road asks of the driver, that it has just begun to
+# ask it, and that she is talking. Its reader is ontology/policy/moment; the weight of a word is hers (car_turn: says).
+family: car_moment
+version: 1
+owner: world
+ports:
+  road:
+    world_port: road
+    keys: []
+    gives: "road(road_state)"
+    family: [calm, busy, road_unknown]
+    unknown: road_unknown
+    from: ontology/fields/car-readings.yaml   # road: which signals make it busy
+  road_busy:
+    world_port: road_busy
+    keys: []
+    gives: "went_busy"
+    moved: road                    # an edge of that reading ...
+    to: [busy]                     # ... when it becomes one of these
+    unknown: withdrawn
+  talk:
+    world_port: talk
+    keys: []
+    gives: "talking"
+    unknown: withdrawn             # not told: she is silent, or it is not known that she talks
+edges: []
+commands: {}                     # read-only
+receipts: {via: none}
+freshness: {feed_down: road_unknown, session_change: road_unknown}
+consumers: [director]
+contract:
+  - "road with every question, exactly one."
+  - "went_busy once, when the road becomes busy from anything else that was read of it in this run or before; told with road(busy). A road that stays busy is no news, nor is one that was only lost and is read busy again."
+  - "talking with a question asked while her voice is heard, and not while what she says is a grave word or guidance: those are not broken off for the road."
+  - "break_off is carried out by her host at once: her voice stops. What she was saying is offered back once word_back(talk) is concluded, and is not taken up by itself."

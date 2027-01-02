@@ -1,0 +1,60 @@
+# car_turn: what a person's words tell her rules that is no deed: how a thing of the car stands, a question about what
+# the car reports, a word to leave it, a question whether the car fits. Her voice's model hears the words and names one
+# of these ports and its words; her host makes the atom, and nothing else, from this file. A deed is a plugin's, and a
+# wish for one never comes here.
+# `means`, and `words` (each key's words, and what each is) are what the model is given; a key's words may be another
+# port's family (CONTRACT/PORT). `of`: the reading that is spoken of; a place and a class it is not told for are refused.
+# `with`: readings told with the question, for the same key: what is measured, else their unknown.
+# `says`: what her rules conclude that is for a person to hear, with its weight (ontology/policy/moment): said at once in
+# the turn it answers; concluded outside one, a grave word at once and the others when moment lets them go. What is
+# said is the rule's own sentence.
+family: car_turn
+version: 1
+owner: person
+tool: told_of_the_car
+ports:
+  stands_said:
+    world_port: stands_said
+    keys: [class, sphere, stands]
+    gives: "said_so(class, sphere, stands)"
+    unknown: withdrawn
+    of: car_standing/standing_at
+    means: "They tell you how a door, a lock, a window or a flap of the car stands (\"the door is shut\", \"no, the trunk is closed\"), or answer you when you asked how it stands. Not when they want it opened, shut or locked."
+    words:
+      class: {door: "a door, the trunk or the hood", lock: "a door's or the trunk's lock", window: "a window or the roof", closure: "the flap over the fuel or the charge port", cable_lock: "the lock that holds the charging cable"}
+      sphere: {here: "the front row, or they said no place", beside: "the back row", outside: "the trunk, the hood, a flap, the charging cable"}
+      stands: {opened: "open; unlocked", closed: "shut; locked", ajar: "not quite shut"}
+  fault_asked:
+    world_port: fault_asked
+    keys: [car_system]
+    gives: "fault_ask(car_system)"
+    unknown: withdrawn
+    means: "They ask about something the car reports as wrong (\"what is it with the brakes?\", \"is that warning still there?\")."
+    words: {car_system: car_faults/fault_report}
+  fault_left:
+    world_port: fault_left
+    keys: [car_system]
+    gives: "fault_defer_me(car_system)"
+    unknown: withdrawn
+    means: "They know of something the car reports and want to hear no more of it on this drive (\"I know about the lamp, leave it\")."
+    words: {car_system: car_faults/fault_report}
+  fit_question:
+    world_port: fit_question
+    keys: [class]
+    gives: "fit_asked(class)"
+    unknown: withdrawn
+    with: [car_fit/room, car_fit/way_out]
+    means: "They ask whether the car fits somewhere, or whether one can get out there (\"will we fit in that bay?\")."
+    words:
+      class: {place: "where the car would be left: a bay, a garage, a gap", stop: "where it would only stop for a moment"}
+says: {unsure_of: question, overruled_of: talk, danger_of: grave, fault_later: talk, fit_says: talk, say_revision: talk, tell_condition: talk, ask_look: question}
+edges: []
+commands: {}                     # read-only: none of these is a deed
+receipts: {via: none}
+freshness: {feed_down: unknown, session_change: unknown}
+consumers: [director]
+contract:
+  - "One call of her voice's tool is one atom of one port, told once, with who asks and where the voice came from (asker, asker_drives | asker_rides | asker_unplaced), which her host has from the turn and never from the model."
+  - "The model names words of this file alone. Another word is refused and nothing is told; what the person did not say is not told for them."
+  - "Told only of a turn in which a person spoke to her: her own notes, a press and a task tell none of these."
+  - "What her rules conclude is theirs: the answer her voice is given is their sentence, or that they conclude nothing, and then she promises nothing."

@@ -50,8 +50,8 @@ On 2 January 2027, before this review and after it (`generality.py --table` for 
 |---|---|---|
 | units the car's director adds | 23 | 26 |
 | rules | 326 | 342 |
-| atoms they read that no rule makes | 97 | 77 |
-| of those, told by anything in her hosts | 11 | 21 |
+| atoms they read that no rule makes | 97 | 76 |
+| of those, told by anything in her hosts | 11 | 34 |
 | types of their own that stand for things of the world | 7 | 1 (`manoeuvre`) |
 | inputs that hide their subject | 25 | 0 |
 
@@ -94,8 +94,8 @@ world.
   disputes in one beat would mix; the unit concludes the same over a class and a place, and adds the asking once, the
   answer that stands and the warning. It compares the reading and the word itself, which its host had to do before.
 - `referent` was in this group and is restated: the thing meant is attention's `which`, `meant` and pick's `picking` with
-  a count of candidates; how it is is `condition(K, C)`, whose seat a request came from `asker_seat`, and what only a
-  hand moves a row on a class (`by_hand`). It owes three inputs: `condition`, `asker_seat`, `meant_here`.
+  a count of candidates; how it is is `condition_of(K, C)`, whose seat a request came from `asker_seat`, and what only a
+  hand moves a row on a class (`by_hand`). It owes one input, `meant_here`; `condition_of` is told of the lamps outside, and acts once a plugin reaches their class.
 - `outstanding` was in this group and is restated: what is owed is a deed on a class, done or withdrawn in
   `later`'s words and told in `agency`'s; a stop and a request for the rest are `asked(pause | resume, K)`, the place
   is kept from what happened (`noted(pause, K)`), and the one particular thing, which play is heard as talk, is a

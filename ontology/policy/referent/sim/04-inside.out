@@ -1,5 +1,5 @@
 attending(lighting) 1
-condition(lighting,low) 1
+condition_of(lighting,low) 1
 lately 1
 single 1
 tell_condition(lighting,low) 1

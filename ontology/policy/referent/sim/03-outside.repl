@@ -3,6 +3,6 @@ assert attending(exterior_lighting)
 assert single
 assert lately
 assert bare(tell)
-assert condition(exterior_lighting,condition_unknown)
+assert condition_of(exterior_lighting,condition_unknown)
 run 50
 state

@@ -19,7 +19,7 @@ import contracts as world_contracts   # noqa: E402  (the checker of interfaces/w
 
 METISC = os.environ.get("METISC", "")
 CONTRACTS = world_contracts.load(HERE)
-NAMES = ("car_cabin", "car_company", "car_faults", "car_fit", "car_forecast", "car_reach", "car_signals", "car_standing", "car_state", "car_things")
+NAMES = ("car_cabin", "car_company", "car_faults", "car_fit", "car_forecast", "car_moment", "car_reach", "car_signals", "car_standing", "car_state", "car_things", "car_turn")
 SOURCE = re.compile(r"Vehicle\.[A-Z]|\bCAN\b|\bVSS\b|(?i:flexray|kuksa|databroker|tipc|grpc)|0x[0-9a-fA-F]{2,}")
 
 
@@ -37,7 +37,7 @@ def test_three_contracts_in_the_worlds_schema():
     assert tuple(sorted(CONTRACTS)) == NAMES
     assert world_contracts.check_schema(CONTRACTS) == []
     for c in CONTRACTS.values():
-        assert c["owner"] == "world" and c["contract"], c["family"]
+        assert c["owner"] == ("person" if c["family"] == "car_turn" else "world") and c["contract"], c["family"]
 
 
 def test_read_only_nothing_denotes_a_deed():
@@ -108,6 +108,44 @@ def test_a_family_in_a_contract_is_the_type_in_its_declarations():
     assert {"free", "at_end", "fixed", "unseen"} < set(types("car_reach")["reach"])
 
 
+def test_company_is_told_of_matters_that_are_classes_of_hers():
+    llp = re.sub(r"%.*", "", "".join((ROOT / "ontology/classes" / f).read_text() for f in ("facts.llp", "car.llp")))
+    classes = {w for m in re.finditer(r"^type (?:class|\w+ < class)\s*\{([^}]*)\}", llp, re.M) for w in m.group(1).split()}
+    told = CONTRACTS["car_company"]["ports"]["company"]["told_for"]
+    assert told and set(told) <= classes, set(told) - classes
+
+
+def port_of(name):
+    contract, port = name.split("/")
+    return CONTRACTS[contract]["ports"][port]
+
+
+def test_what_a_turn_tells_has_words_of_hers_and_an_answer():
+    """Every key of a port has its words, each a class, a place or a family's word of hers; the readings it goes with are
+    ports of the same key; what is said of it is a conclusion of a rule that has a sentence, with a weight of moment's."""
+    turn = CONTRACTS["car_turn"]
+    llp = {p: re.sub(r"%.*", "", (ROOT / "ontology" / p).read_text()) for p in ("classes/facts.llp", "classes/car.llp", "behavior/qualities/facts.llp", "policy/moment/facts.llp")}
+    members = lambda p, t: {w for m in re.finditer(rf"^type (?:{t}|\w+ < {t})\s*\{{([^}}]*)\}}", llp[p], re.M) for w in m.group(1).split()}
+    hers = {"class": members("classes/facts.llp", "class") | members("classes/car.llp", "class"), "sphere": members("behavior/qualities/facts.llp", "sphere"),
+            "stands": set(types("car_things")["stands"]) - {"stands_unknown"}}
+    for name, port in turn["ports"].items():
+        assert list(port["words"]) == port["keys"] and port["means"], name
+        for key, words in port["words"].items():
+            if isinstance(words, str):
+                assert port_of(words)["family"] == types("car_faults")[key], (name, key)
+            else:
+                assert set(words) <= hers[key] and all(words.values()), (name, key, set(words) - hers[key])
+        for other in port.get("with", []):
+            assert port_of(other)["keys"] == port["keys"], (name, other)
+        assert "of" not in port or port_of(port["of"])["keys"] == port["keys"][:-1], name
+    rules = "".join((ROOT / "ontology/policy" / u / f"{u}.llp").read_text() for u in ("accounts", "faults", "fit", "forecast", "referent"))
+    weights = re.search(r"^type weight \{([^}]*)\}", llp["policy/moment/facts.llp"], re.M).group(1).split()
+    for pred, weight in turn["says"].items():
+        assert weight in weights, pred
+        said = re.findall(rf"^ *%% (.*)\n *(?:qui )?\w+ \[dyn\] :[^.]*-o[^.]*\b{pred}\(", rules, re.M)
+        assert said and any(not s.startswith("(") for s in said), pred
+
+
 def test_the_fault_units_systems_and_words_are_the_contracts():
     """Her vocabulary has the systems (ontology/classes/car.llp); the contract states the same list for her host and
     for the plugin's table of codes. Its preds are the unit's inputs that her world tells, with the same arguments."""
@@ -165,14 +203,17 @@ def test_the_referent_units_readings_are_the_contracts():
     for name, own in (("car_cabin", "placing"), ("car_things", "condition")):
         assert re.search(rf"^type {own} \{{([^}}]*)\}}", facts, re.M).group(1).split() == types(name)[own], own
     assert re.search(r"^pred asker_seat\(placing\)", unit, re.M) and declared("car_cabin")["asker_seat"] == ["placing"]
-    assert re.search(r"^pred condition\(class, condition\)", unit, re.M) and declared("car_things")["condition"] == ["thing", "condition"]
+    assert re.search(r"^pred condition_of\(class, condition\)", unit, re.M) and declared("car_standing")["condition_of"] == ["class", "condition"]
+    # by class it has a word only where every thing of the class has it: whichever was meant, it is true of it
+    port = CONTRACTS["car_standing"]["ports"]["condition_of"]
+    assert port["family"] == types("car_things")["condition"] and port["several"] == "alike" and "order" not in port
     # everything but its unknown is a reading she can tell
     assert set(re.findall(r"\breported\((\w+)\)", facts)) == set(types("car_things")["condition"]) - {"condition_unknown"}
 
 
 def test_a_directors_unit_reads_its_contract_word_for_word():
     """The unit that reads a contract declares its preds with the same arguments and its family with the same members."""
-    for contract, units, family in (("car_standing", "standing accounts", "stands"), ("car_forecast", "forecast", None), ("car_fit", "fit", "fit")):
+    for contract, units, family in (("car_standing", "standing accounts referent", "stands"), ("car_forecast", "forecast", None), ("car_fit", "fit", "fit")):
         text = re.sub(r"%.*", "", "".join(p.read_text() for unit in units.split() for p in sorted((ROOT / "ontology" / "policy" / unit).glob("*.llp"))))
         assert declared(contract), contract
         for p, args in declared(contract).items():

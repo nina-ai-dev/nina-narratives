@@ -30,7 +30,7 @@ def test_a_new_flag_about_the_world_is_caught():
     got["policy/latch"]["inputs"].append("boot_open")
     got["policy/latch"]["flags"].append("boot_open")
     b = book()
-    b["debts"]["policy/latch"] = ["boot_open"]
+    b["debts"].setdefault("policy/latch", []).append("boot_open")
     assert any("boot_open is an input without an argument" in x for x in g.check(got, b))
 
 
@@ -45,7 +45,7 @@ def test_a_debt_that_is_paid_must_leave_the_ledger():
     b["debts"]["policy/later"] = ["trip_ended"]          # fed (feeders), and still listed as owed
     assert any("trip_ended is fed" in x for x in g.check(g.measure(DIRECTOR), b))
     b = book()
-    b["debts"]["policy/faults"].append("fault_gone_home")  # no input of the unit
+    b["debts"].setdefault("policy/faults", []).append("fault_gone_home")  # no input of the unit
     assert any("fault_gone_home, which is no input of it any more" in x for x in g.check(g.measure(DIRECTOR), b))
 
 

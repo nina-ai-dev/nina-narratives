@@ -10,6 +10,6 @@ beats:
     expect: [choice_asked(exterior_lighting)]
     never: [picking, which, try_next, ask_look]
   - says: The lamp over the plate. Nina cannot read it. Can somebody outside check?
-    tells: ["picking(one_meant,exterior_lighting)", "picked(one_meant,exterior_lighting)", attending(exterior_lighting), lately, single, bare(tell), "condition(exterior_lighting,condition_unknown)"]
+    tells: ["picking(one_meant,exterior_lighting)", "picked(one_meant,exterior_lighting)", attending(exterior_lighting), lately, single, bare(tell), "condition_of(exterior_lighting,condition_unknown)"]
     expect: ["ask_look(exterior_lighting,outside)"]
     never: [tell_condition, choice_asked, go]

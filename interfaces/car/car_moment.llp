@@ -1,0 +1,7 @@
+% car_moment: what the road asks of the driver, and her own talk (car_moment.yaml). Declarations only.
+catalog car_moment_iface 1.
+type road_state {calm busy road_unknown}.
+namespace car_moment_iface produce (dyn).
+pred road(road_state) : car_moment_iface.   % a reading: exactly one
+pred went_busy : car_moment_iface.          % an edge: it has just become busy
+pred talking : car_moment_iface.            % a reading: her voice is heard, and what she says may wait

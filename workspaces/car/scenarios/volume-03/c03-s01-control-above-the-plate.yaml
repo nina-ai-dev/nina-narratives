@@ -6,6 +6,6 @@ beats:
     expect: ["picking(one_meant,lighting)", choice_asked(lighting)]
     never: [try_next, go, which]
   - says: The reading lamp has a live indication.
-    tells: ["picking(one_meant,lighting)", "picked(one_meant,lighting)", attending(lighting), lately, single, bare(tell), "condition(lighting,sound)"]
+    tells: ["picking(one_meant,lighting)", "picked(one_meant,lighting)", attending(lighting), lately, single, bare(tell), "condition_of(lighting,sound)"]
     expect: ["tell_condition(lighting,sound)"]
     never: [ask_look, choice_asked, picking]
