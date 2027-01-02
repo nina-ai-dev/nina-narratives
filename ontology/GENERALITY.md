@@ -148,5 +148,5 @@ owe is feeding.
    seat is apart from a mirror: what only a hand moves (`hand_only`: a seat's place, and every system of the car) is never
    carried out on any way to it. `manoeuvre` is still helm's own.
 5. **`later` without code of its own; `credit`, `sharing`, `location`, `listener`, `helm`, `wakefulness` fed.**
-6. **The size.** metisc writes no director above about 270,000 ground rules; this one has 264,484. A rule after `qui`
+6. **The size.** metisc writes no director above about 270,000 ground rules; this one has 265,339. A rule after `qui`
    over (D, K) with no fact to bound it costs ten thousand at once.

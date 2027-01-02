@@ -117,7 +117,7 @@ def test_a_seats_place_has_a_class_of_its_own_in_the_field_and_only_a_hand_moves
     planted['entities']['seat']['class'] = 'adjusting'
     assert seats_said_as_mirrors(planted) == ['seat']                    # CONTROL
     hand = re.sub(r'%.*', '', (HERE / 'policy/referent/facts.llp').read_text())
-    assert re.findall(r'\bby_hand\((\w+)\)', hand) == ['seat_adjusting']
+    assert re.findall(r'\bhand_only\((\w+)\)', hand) == ['seat_adjusting', 'vehicle_system']
 
 
 def test_nothing_carries_a_seats_deed_out_whichever_way_it_comes():
