@@ -1,0 +1,4 @@
+asker(owner) 1
+turned_away(set,seat_adjusting) 1
+unquoted(set,seat_adjusting) 1
+use_control(seat_adjusting) 1

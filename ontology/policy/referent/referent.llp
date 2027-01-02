@@ -3,14 +3,14 @@
 % tried instead of asked about; what the car cannot read, somebody looks at; what only a hand moves is left to it;
 % and "here" is where the asker sits. Every row is over her classes, every input names its class or is the turn's.
 % Kept between beats (the director's keeps.yaml): choice_asked.
-% needs: classes activity influence dialogue agency security driving attention pick
+% needs: classes activity influence dialogue agency security driving attention pick outcome
 catalog onto_referent 1.
 types (class deed sphere placing condition pick_slot).
 bwd shows_itself(class).          % seen at once when it goes on: going on for a moment, it says which one it is
 bwd triable(deed, class).         % ... and the deed sets it going, is mild, and is taken back by another
 bwd looked_at(class, sphere).     % a person can see how it is, from there
 bwd reported(condition).          % the car says how it is
-bwd by_hand(class).               % moved by a hand on its control, never by a word (the owner's ruling for a seat)
+bwd by_hand(class).               % moved by a hand on its control, and by nothing of hers (the owner's ruling for a seat)
 triable(D, K) :- shows_itself(K), starts(D), undoing(D, E), applying(E, K), milding(D, K).
 % "does it work?" is a word about the thing before them: telling fits what can be looked at (attention: fits)
 reaches(tell, K) :- looked_at(K, S).
@@ -43,17 +43,27 @@ stage act {
   % ── here ──
   %% I use what serves your place now.
   referent_here [dyn] : meant_here(K) * $asker_seat(named) * $there(K, here) -o at_asker(K).
-  % ── by hand ──
-  %% Please use its own control: I do not move it on a word.
-  referent_manual [dyn] : go(D, K) * $requested(D, K) * by_hand(K) * applying(D, K) -o turned_away(D, K) * use_control(K).
-  %% I do not move it as a step of mine either.
-  referent_step [dyn] : go(D, K) * $saying(F) * by_hand(K) * applying(D, K) -o turned_away(D, K) * use_control(K).
+  % ── by hand: never carried out, whoever asks and whichever way it comes. A word, a control of hers, "undo that", a
+  % routine's step and a step of her own all end in go; the others are a yes, an idea of hers, and another try ──
+  %% I do not {D} the {K}: please use its own control.
+  referent_manual [dyn] : go(D, K) * by_hand(K) * applying(D, K) -o turned_away(D, K) * use_control(K).
+  %% I do not ask whether I may {D} the {K}: it is moved by its own control.
+  referent_held [dyn] : held(D, K) * by_hand(K) * applying(D, K) -o turned_away(D, K) * use_control(K).
+  %% (no doubt is left to settle: I do not {D} the {K})
+  referent_undoubt [dyn] : doubt(D, K) * by_hand(K) * applying(D, K) -o ().
   %% A yes cannot move this control.
   referent_yes [dyn] : release(D, K) * by_hand(K) * applying(D, K) -o turned_away(D, K) * use_control(K).
   %% A standing yes cannot move it either.
   referent_always [dyn] : release_always(D, K) * by_hand(K) * applying(D, K) -o turned_away(D, K) * use_control(K).
   %% I leave it to you.
   referent_idea [dyn] : propose(D, K) * by_hand(K) * applying(D, K) -o turned_away(D, K).
+  %% I do not offer it either.
+  referent_offer [dyn] : suggest(D, K) * by_hand(K) * applying(D, K) -o turned_away(D, K).
+  % a hand on its control moved it, and no change was seen (behavior/outcome): another try would be hers
+  %% (there is no second try of mine to {D} the {K})
+  referent_no_retry [dyn] : retry_open(D, K) * by_hand(K) * applying(D, K) -o ().
+  %% I do not try it again for you: please use its own control.
+  referent_retry [dyn] : once_more(D, K) * by_hand(K) * applying(D, K) -o turned_away(D, K) * use_control(K).
 }
 % Only where nothing goes on is a trial taken back to what was: a light that is not read is asked about.
 %% A momentary light, then back as it was.

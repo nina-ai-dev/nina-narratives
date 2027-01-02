@@ -1,0 +1,6 @@
+% CONTROL: a mirror is put back
+assert taken_back(raise,adjusting)
+assert taken_back(set,adjusting)
+assert asker(owner)
+run 50
+state

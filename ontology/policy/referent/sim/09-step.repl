@@ -1,5 +1,5 @@
-% a step of her own toward what was asked moves it no more
-assert mentioned(set,adjusting)
+% a step of her own toward what was asked moves no seat
+assert mentioned(set,seat_adjusting)
 assert saying(step)
 assert asker(owner)
 run 50

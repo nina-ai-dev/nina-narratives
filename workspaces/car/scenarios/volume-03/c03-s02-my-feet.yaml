@@ -11,4 +11,4 @@ beats:
   - says: The map routes both requests to her current side.
     tells: [asker(member), asker_drives, 'asked(begin,heating)', 'asked(end,seat_tempering)']
     expect: ['go(begin,heating)', 'go(end,seat_tempering)']
-    never: ['go(set,adjusting)']
+    never: ['go(set,seat_adjusting)']

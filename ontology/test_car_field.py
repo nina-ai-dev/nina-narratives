@@ -332,7 +332,7 @@ def test_the_conditions_have_no_column_for_a_person_and_the_owners_rows_carry_hi
     assert car_field.conditions([dict(door, of=["trunk"]), door], FIELD, APPLIES) == ["conditions, row 2: a second row for open on door in driving"]
     assert car_field.conditions([dict(door, of=["trunk"]), dict(door, of=["trunk"])], FIELD, APPLIES) == ["conditions, row 2: a second row for open on trunk in driving"]
     # a door, a lock, a seat's place: the owner's, with his words
-    for cls, deed in (("door", "open"), ("lock", "open"), ("adjusting", "set")):
+    for cls, deed in (("door", "open"), ("lock", "open"), ("seat_adjusting", "set")):
         row = dict(good, deed=deed, **{"class": cls})
         assert car_field.conditions([row], FIELD, APPLIES) == [f"conditions, row 1: a condition on '{cls}' is the owner's ruling, and it carries no word of his (`ruled`)"]
         assert car_field.conditions([dict(row, ruled="the owner, 2027-01-01: his words")], FIELD, APPLIES) == []

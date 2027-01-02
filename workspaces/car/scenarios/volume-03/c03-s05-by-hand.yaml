@@ -2,14 +2,22 @@ scene: V03-C03-S05
 director: ../../domains/director
 beats:
   - says: Move the passenger seat. Vera is reaching underneath.
-    tells: [car(parked), asker(owner), asker_drives, 'asked(set,adjusting)', 'requested(set,adjusting)']
-    expect: ['turned_away(set,adjusting)', use_control(adjusting)]
+    tells: [car(parked), asker(owner), asker_drives, 'asked(set,seat_adjusting)', 'requested(set,seat_adjusting)']
+    expect: ['turned_away(set,seat_adjusting)', use_control(seat_adjusting)]
     never: [go, go_alone, held, release, propose, try_next]
   - says: She is clear and the seat is empty. A spoken request still cannot move it.
-    tells: [car(parked), asker(owner), asker_drives, 'asked(raise,adjusting)', 'requested(raise,adjusting)']
-    expect: ['turned_away(raise,adjusting)', use_control(adjusting)]
+    tells: [car(parked), asker(owner), asker_drives, 'asked(raise,seat_adjusting)', 'requested(raise,seat_adjusting)']
+    expect: ['turned_away(raise,seat_adjusting)', use_control(seat_adjusting)]
     never: [go, go_alone, held, release, propose, try_next]
   - says: Nor can a spoken request move it back.
-    tells: [car(parked), asker(owner), asker_drives, 'asked(lower,adjusting)', 'requested(lower,adjusting)']
-    expect: ['turned_away(lower,adjusting)', use_control(adjusting)]
+    tells: [car(parked), asker(owner), asker_drives, 'asked(lower,seat_adjusting)', 'requested(lower,seat_adjusting)']
+    expect: ['turned_away(lower,seat_adjusting)', use_control(seat_adjusting)]
+    never: [go, go_alone, held, release, propose, try_next]
+  - says: She moved it by its own control. "Undo that" cannot move it back either.
+    tells: [car(parked), asker(owner), asker_drives, 'taken_back(raise,seat_adjusting)']
+    expect: ['turned_away(lower,seat_adjusting)', use_control(seat_adjusting)]
+    never: [go, go_alone, held, release, propose, try_next]
+  - says: A routine has the seat among its steps. That step is not carried out.
+    tells: [car(parked), asker(standing), 'asked(set,seat_adjusting)']
+    expect: ['turned_away(set,seat_adjusting)', use_control(seat_adjusting)]
     never: [go, go_alone, held, release, propose, try_next]

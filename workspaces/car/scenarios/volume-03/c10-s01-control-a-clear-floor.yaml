@@ -1,7 +1,11 @@
 scene: V03-C10-S01
 director: ../../domains/director
 beats:
-  - says: They agree on the place and there is room behind the seat.
+  - says: They agree on the place and there is room behind the seat. It is moved by its own control all the same.
+    tells: [car(parked), asker(member), asker_rides, "asked(set,seat_adjusting)"]
+    expect: ["turned_away(set,seat_adjusting)", use_control(seat_adjusting)]
+    never: [place_says, go, go_alone, held]
+  - says: A mirror on a side they agree on is turned.
     tells: [car(parked), asker(member), asker_rides, "asked(set,adjusting)"]
     expect: ["go(set,adjusting)"]
     never: [place_says, turned_away]

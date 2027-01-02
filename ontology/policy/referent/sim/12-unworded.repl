@@ -1,0 +1,6 @@
+% a request with no words of a person's behind it: no way to a seat either
+assert asked(raise,seat_adjusting)
+assert asked(begin,seat_adjusting)
+assert asker(owner)
+run 50
+state

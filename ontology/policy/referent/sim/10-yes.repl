@@ -1,6 +1,6 @@
-% a yes moves it no more than the words did
-assert release(set,adjusting)
-assert release_always(raise,adjusting)
-assert propose(lower,adjusting)
+% a yes moves a seat no more than the words did
+assert release(set,seat_adjusting)
+assert release_always(raise,seat_adjusting)
+assert propose(lower,seat_adjusting)
 run 50
 state

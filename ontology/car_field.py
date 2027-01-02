@@ -39,7 +39,7 @@ THINGS = os.path.join(os.path.dirname(HERE), "interfaces", "car", "car_things.ll
 STANDING = ("window", "door", "lock", "shading")   # her classes of what opens, shuts or locks
 CLOSES_ON_A_HAND = ("window", "door")              # by a switch, shut by the car's own one-shot word only
 BY_ITS_SWITCH_ONLY = ("door",)                     # and these by nothing else: no position, no yes or no (a window's position may)
-OWNERS = ("door", "lock", "closure", "adjusting")             # a condition on these is the owner's ruling, with his words
+OWNERS = ("door", "lock", "closure", "seat_adjusting")        # a condition on these is the owner's ruling, with his words
 ACCESS = ("door", "lock", "closure")                        # what these let be set stands on a word of the owner (`ruled`)
 CONDITIONS = os.path.join(HERE, "fields", "car-conditions.yaml")
 AMISS = os.path.join(HERE, "fields", "car-amiss.yaml")
@@ -73,8 +73,9 @@ def signals(field):
 def applying():
     """{(deed, class)} as her tables say it: a deed that applies to a class applies to every class under it."""
     up = {}
-    for c, d in model.facts_of(os.path.join(HERE, "classes", "facts.llp")).get("sub_class", ()):
-        up.setdefault(c, set()).add(d)
+    for name in ("facts.llp", "car.llp"):              # her tree, and the classes only a car has
+        for c, d in model.facts_of(os.path.join(HERE, "classes", name)).get("sub_class", ()):
+            up.setdefault(c, set()).add(d)
     stated = {tuple(r) for r in model.facts_of(os.path.join(HERE, "behavior", "activity", "facts.llp")).get("applies", ())}
 
     def above(c):

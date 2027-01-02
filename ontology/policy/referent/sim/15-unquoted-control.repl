@@ -1,0 +1,6 @@
+% CONTROL: of a mirror she asks
+assert mentioned(set,adjusting)
+assert unquoted(set,adjusting)
+assert asker(owner)
+run 50
+state

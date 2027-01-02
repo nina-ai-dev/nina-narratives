@@ -1,0 +1,5 @@
+% CONTROL: a routine's step turns a mirror
+assert asked(set,adjusting)
+assert asker(standing)
+run 50
+state

@@ -1,6 +1,6 @@
-% asked in words: by its own control
-assert asked(set,adjusting)
-assert requested(set,adjusting)
+% a seat, asked in words: by its own control
+assert asked(set,seat_adjusting)
+assert requested(set,seat_adjusting)
 assert asker(owner)
 run 50
 state

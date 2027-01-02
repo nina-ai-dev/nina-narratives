@@ -1,0 +1,5 @@
+% an idea of hers to move a seat, and an advice: neither done nor offered
+assert idea(set,seat_adjusting)
+assert advice(raise,seat_adjusting)
+run 50
+state

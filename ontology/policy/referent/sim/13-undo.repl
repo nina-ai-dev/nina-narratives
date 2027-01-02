@@ -1,0 +1,6 @@
+% undo that, after a hand moved a seat: back by the same hand
+assert taken_back(raise,seat_adjusting)
+assert taken_back(set,seat_adjusting)
+assert asker(owner)
+run 50
+state
