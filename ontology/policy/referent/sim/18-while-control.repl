@@ -1,0 +1,5 @@
+% CONTROL: a mirror for a while
+assert lent(set,adjusting)
+assert asker(owner)
+run 50
+state

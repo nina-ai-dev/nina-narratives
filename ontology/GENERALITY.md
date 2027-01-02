@@ -109,7 +109,7 @@ owe is feeding.
 ## What this review changed
 
 - **`policy/faults` over her classes.** Its `fault_part` and `fault_set` are gone. The car's systems are classes
-  (`car_system < class`, stated in the unit as the cabin unit states its own, so no other image moves); the two
+  (`car_system < class`, first stated in the unit, now in her vocabulary: point 3 below); the two
   sets are groups in the tree (`vehicle_control`, `power_unit`) carrying one mark each (`compounds(G, stop)`), and
   "two different systems" is her classes' own `disjoint`. No rule names a system, so a maker's pack brings parts and
   codes and no rule: its part is one of these classes, or a `vehicle_system`. The director's compiled rules grew by
@@ -141,10 +141,14 @@ owe is feeding.
    her host's code.
 2. **One warning gate.** A fault's first telling goes through `warning` and `again`, as `fields/car-amiss.yaml`'s rows
    do; what the fault unit adds (worse, back again, gone, left for this drive) stays its own.
-3. **The vocabulary.** The car's systems, the cable's lock and the manoeuvres move into `domains/vehicle` with their
-   alignment, so a plugin's port can name them (a port compiles against the cut, and a class stated in a unit is not in
-   it) and `above.tsv` judges a pack's unknown part. A seat's place and a mirror part: both are `adjusting` today, so
-   what is ruled for a seat holds for a mirror. Done with the cut's keeper: its files are shared.
+3. **The vocabulary.** Done on 2 January 2027 for the car's systems, their two groups and the cable's lock: they are in
+   `domains/vehicle` with their alignment, and a plugin's port can name them. They are not `@ported` in the cut: an
+   image's director lists in its sidecar the ported classes it dropped, so each new one would move every image. The
+   cut's `@beside` writes them in a file of their own, `classes/car.llp`, which the car's director and
+   `port/terms.llp` include and no other image knows of. A seat's place parted from a mirror's the same way
+   (`seat_adjusting` under `adjusting`): only a hand moves a seat (`policy/referent`: `by_hand`), and a mirror goes on
+   a word. Still owed: the manoeuvres, as deeds on a class; and `behavior/cabin`'s own classes (`misting`, `driving`,
+   `blowing`), which a port cannot name yet.
 4. **`later` without code of its own; `credit`, `sharing`, `location`, `listener`, `helm`, `wakefulness` fed.**
-5. **The size.** metisc writes no director above about 270,000 ground rules; this one has 262,397. A rule after `qui`
+5. **The size.** metisc writes no director above about 270,000 ground rules; this one has 264,484. A rule after `qui`
    over (D, K) with no fact to bound it costs ten thousand at once.

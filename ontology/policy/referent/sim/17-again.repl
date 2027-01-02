@@ -1,0 +1,8 @@
+% a hand moved the seat and no change was seen; try again: no try of hers
+assert act
+assert doing(set,seat_adjusting)
+assert not_seen(set,seat_adjusting)
+run 50
+assert once_more(set,seat_adjusting)
+run 50
+state

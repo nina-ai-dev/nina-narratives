@@ -1,0 +1,4 @@
+act 1
+doing(set,adjusting) 1
+no_change(set,adjusting) 1
+retried(set,adjusting) 1

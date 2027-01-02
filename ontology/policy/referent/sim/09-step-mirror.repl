@@ -1,0 +1,6 @@
+% CONTROL: such a step turns a mirror
+assert mentioned(set,adjusting)
+assert saying(step)
+assert asker(owner)
+run 50
+state

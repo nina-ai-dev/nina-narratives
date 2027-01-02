@@ -102,12 +102,13 @@ def test_a_family_in_a_contract_is_the_type_in_its_declarations():
 
 
 def test_the_fault_units_systems_and_words_are_the_contracts():
-    """ontology/policy/faults states the systems under `class`; the contract states the same list for her host and
+    """Her vocabulary has the systems (ontology/classes/car.llp); the contract states the same list for her host and
     for the plugin's table of codes. Its preds are the unit's inputs that her world tells, with the same arguments."""
     facts = re.sub(r"%.*", "", (ROOT / "ontology/policy/faults/facts.llp").read_text())
+    tree = re.sub(r"%.*", "", (ROOT / "ontology/classes/car.llp").read_text())
     unit = re.sub(r"%.*", "", (ROOT / "ontology/policy/faults/faults.llp").read_text())
     t = types("car_faults")
-    systems, groups = (re.search(rf"type {x} \{{([\w\s]+)\}}", facts).group(1).split() for x in ("car_system < class", "car_group < car_system"))
+    systems, groups = (re.search(rf"type {x} \{{([\w\s]+)\}}", tree).group(1).split() for x in ("car_system < class", "car_group < car_system"))
     assert sorted(systems + groups) == sorted(t["car_system"]) and not set(systems) & set(groups)
     for own in ("fault_weight", "fault_drive"):
         assert re.search(rf"^type {own} \{{([^}}]*)\}}", facts, re.M).group(1).split() == t[own], own
@@ -254,7 +255,7 @@ def test_the_cars_skills_and_carriers_are_her_ontologys_and_each_carrier_is_a_po
     things = set(table["skills"]["cabin_things"]["classes"])
     assert things <= set(o["hers"]) and things & climate == {"demisting"}   # a mirror's heating and a pane's defroster: one class, two keepers
     for deed, cls in (("open", "window"), ("shut", "window"), ("shut", "door"), ("open", "lock"), ("begin", "shading"), ("end", "shading"),
-                      ("set", "adjusting"), ("raise", "seat_tempering"), ("begin", "massaging"), ("set", "lighting")):
+                      ("set", "adjusting"), ("set", "seat_adjusting"), ("raise", "seat_tempering"), ("begin", "massaging"), ("set", "lighting")):
         assert providers.applies(o, deed, cls), f"{deed} on {cls} does not go out"
     assert not providers.applies(o, "open", "shading") and not providers.applies(o, "shut", "shading")   # a shade begins and ends
     assert not providers.applies(o, "open", "adjusting")

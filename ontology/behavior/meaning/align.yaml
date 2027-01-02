@@ -20,11 +20,32 @@ class:
   demisting: {nina_only: "A pane or a mirror kept clear of mist and ice (a car's defrosters, a heated windscreen or mirror). Not heating: it warms nobody's air. COVESA VSS has signals for it and no class IRIs."}
   regulating: {nina_only: "A mode that keeps other functions at something by itself (a car's automatic climate, zones kept together, a maximum for a while): it begins, ends, and a hand on what it keeps ends it. No standard class names a mode over functions."}
   seat_tempering: {nina_only: "A seat brought to a temperature, warmer or cooler, for the one who sits in it. Not heating or cooling: the air here does not change by it. COVESA VSS (Vehicle.Cabin.Seat, HeatingCooling) has signals and no class IRIs."}
-  adjusting: {nina_only: "Where a part of a car that moves stands and is set to: a seat and its parts, a mirror, a headrest. COVESA VSS has a signal for each position and no class for the function."}
+  adjusting: {nina_only: "Where a part of a car that moves stands and is set to: a mirror, its tilt and its dimming; a seat's place is seat_adjusting. COVESA VSS has a signal for each position and no class for the function."}
+  seat_adjusting: {nina_only: "Where a car's seat and its parts stand and are set to, its headrest and its belt's height. Apart from adjusting because only a hand on its own control moves it. COVESA VSS (Vehicle.Cabin.Seat) has a signal for each position and no class for the function."}
   massaging: {nina_only: "A course of kneading a car's seat runs through: a procedure, paused and gone on with. COVESA VSS (Vehicle.Cabin.Seat, Massage) has signals and no class IRIs."}
   exterior_lighting: {nina_only: "The lamps a car shows outward (beams, fog, running, parking, indicators, hazard). Not lighting: nothing here gets brighter by it, and its use on the road is regulated. COVESA VSS (Vehicle.Body.Lights) has signals and no class IRIs."}
   wiping: {nina_only: "A car's pane wiped by its wipers. COVESA VSS (Vehicle.Body.Windshield, Wiping) has signals and no class IRIs."}
   tyre: {nina_only: "A wheel's tyre as a thing that wears and loses pressure; read, never acted on from the cabin. COVESA VSS (Vehicle.Chassis.Axle, Tire) has signals and no class IRIs."}
+  vehicle_system: {nina_only: "Any system of a car a fault can be reported in, where nothing nearer is known. COVESA VSS has branches by where a signal sits, and no class for a system."}
+  vehicle_control: {nina_only: "What steers and stops a car, taken together: two faults in it add up to one advice. No standard groups them so."}
+  power_unit: {nina_only: "A car's engine with what cools and oils it, taken together: two faults in it add up to one advice. No standard groups them so."}
+  braking: {nina_only: "A car's brakes as a system that can fail. COVESA VSS (Vehicle.Chassis.Brake, ParkingBrake) has signals and no class IRIs."}
+  steering: {nina_only: "A car's steering as a system that can fail. COVESA VSS (Vehicle.Chassis.SteeringWheel) has signals and no class IRIs."}
+  wheels: {nina_only: "A car's wheels and what watches them, as a system that can fail; the tyre as a thing is tyre. COVESA VSS (Vehicle.Chassis.Axle, Wheel) has signals and no class IRIs."}
+  restraint: {nina_only: "What holds and protects people in a crash, as a system that can fail. COVESA VSS (Vehicle.Cabin.Seat, Airbag and IsBelted) has signals and no class IRIs."}
+  traction_battery: {nina_only: "The battery that drives a car. COVESA VSS (Vehicle.Powertrain.TractionBattery) has signals and no class IRIs."}
+  engine: {nina_only: "A car's combustion engine as a system that can fail. COVESA VSS (Vehicle.Powertrain.CombustionEngine) has signals and no class IRIs."}
+  engine_cooling: {nina_only: "An engine's coolant and what moves it. COVESA VSS (Vehicle.Powertrain.CombustionEngine) has signals and no class IRIs."}
+  lubrication: {nina_only: "An engine's oil, its pressure and its level. COVESA VSS (Vehicle.Powertrain.CombustionEngine) has signals and no class IRIs."}
+  transmission: {nina_only: "A car's gearbox and clutch. COVESA VSS (Vehicle.Powertrain.Transmission) has signals and no class IRIs."}
+  fuel_supply: {nina_only: "The fuel from a car's tank to its engine. COVESA VSS (Vehicle.Powertrain.FuelSystem) has signals and no class IRIs."}
+  exhaust: {nina_only: "What cleans and carries off an engine's gases, as a system that can fail. COVESA VSS (Vehicle.Powertrain.CombustionEngine, DieselParticulateFilter and DieselExhaustFluid) has signals and no class IRIs."}
+  charging: {nina_only: "Filling a car's traction battery, as a system that can fail. COVESA VSS (Vehicle.Powertrain.TractionBattery.Charging) has signals and no class IRIs."}
+  lamps: {nina_only: "A car's lamps as a system that can fail; lit, they are exterior_lighting. COVESA VSS (Vehicle.Body.Lights, IsDefect) has signals and no class IRIs."}
+  driver_assistance: {nina_only: "What helps with the driving, as a system that can fail. COVESA VSS (Vehicle.ADAS) has signals and no class IRIs."}
+  comfort_function: {nina_only: "What in a car serves comfort alone, as a system that can fail. COVESA VSS has no class for it."}
+  vehicle_network: {nina_only: "The talk of a car's units with one another, as a system that can fail. COVESA VSS has no class for it."}
+  cable_lock: {nina_only: "The lock that holds a charging cable in a car's inlet: a lock whose dangerous end is the closed one. COVESA VSS (Vehicle.Powertrain.TractionBattery.Charging, IsChargingCableLocked) has a signal and no class IRI."}
   door: {iri: "http://www.wikidata.org/entity/Q36794", match: close}
   lock: {iri: "https://saref.etsi.org/core/Device", match: broad}
   supply: {iri: "https://saref.etsi.org/core/Commodity", match: broad}

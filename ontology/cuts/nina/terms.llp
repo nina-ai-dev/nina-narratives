@@ -1,14 +1,17 @@
 % ontology/cuts/nina: the instance an image compiles: the classes of the cut. DERIVED by tools/cut.py from
 % the list `cut`: do not edit.
 catalog o3_cut_nina_terms 1.
-type class { activity adjusting agent airing alarming appointment arrival automation_definition bathing calendar
-  cleaner cleaning climate closure coming_back cooking cooling dehumidifying delivery demisting departure device
-  disruption document document_collection door entry exterior_lighting feed food frost function gas_hazard gathering
-  group guarding hazard heating heatwave humidifying information journey leak leg lighting lingering lock massaging
-  meal meeting mood mowing music occurrence opening order overheating parcel person phenomenon physical_object place
-  plan play procedure rain recipe recirculating record regulating rest scene seat_tempering service_agent shading
-  sleep smoke standing_open statement stop storm sunshine supply task thing ticket timer tool tyre unnamed_a unnamed_b
-  unnamed_c viewing washing watching water_heating weather window wiping work}.
+type class { activity adjusting agent airing alarming appointment arrival automation_definition bathing braking
+  cable_lock calendar charging cleaner cleaning climate closure comfort_function coming_back cooking cooling
+  dehumidifying delivery demisting departure device disruption document document_collection door driver_assistance
+  engine engine_cooling entry exhaust exterior_lighting feed food frost fuel_supply function gas_hazard gathering
+  group guarding hazard heating heatwave humidifying information journey lamps leak leg lighting lingering lock
+  lubrication massaging meal meeting mood mowing music occurrence opening order overheating parcel person phenomenon
+  physical_object place plan play power_unit procedure rain recipe recirculating record regulating rest restraint
+  scene seat_adjusting seat_tempering service_agent shading sleep smoke standing_open statement steering stop storm
+  sunshine supply task thing ticket timer tool traction_battery transmission tyre unnamed_a unnamed_b unnamed_c
+  vehicle_control vehicle_network vehicle_system viewing washing watching water_heating weather wheels window wiping
+  work}.
 type property {}.
 type value {}.
 type datatype {}.

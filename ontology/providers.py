@@ -72,7 +72,9 @@ def ontology(root=HERE, table=None):
     af = units.path(root, "activity", "facts.llp")
     qf = units.path(root, "qualities", "facts.llp")
     up = {}
-    for a, b in re.findall(r"\b(?:sub_class|is_a)\(\s*(\w+)\s*,\s*(\w+)\s*\)", open(cf).read()):
+    # her tree, and beside it the classes only a car has (classes/car.llp, a part of the same cut: tools/cut.py)
+    tree = "".join(open(p).read() for p in (cf, os.path.join(root, "classes", "car.llp")) if os.path.exists(p))
+    for a, b in re.findall(r"\b(?:sub_class|is_a)\(\s*(\w+)\s*,\s*(\w+)\s*\)", tree):
         up.setdefault(a, set()).add(b)
 
     def above(c, seen=None):
@@ -85,7 +87,7 @@ def ontology(root=HERE, table=None):
 
     classes = _type(cf, "class")
     # a class only a plugin's port brings (type ported < class {…}) is hers wherever a port reaches it: a skill may name it
-    for m in re.finditer(r"type\s+\w+\s*<\s*class\s*\{([^}]*)\}", open(cf).read()):
+    for m in re.finditer(r"type\s+\w+\s*<\s*\w+\s*\{([^}]*)\}", tree):
         classes |= set(m.group(1).split())
     table = yaml.safe_load(open(table or os.path.join(root, "provides.yaml"))) or {}
     ups = {c: above(c) for c in classes}

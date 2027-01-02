@@ -1,0 +1,6 @@
+% her model says it was asked and gives no words: not even the question is put, a yes would move nothing
+assert mentioned(set,seat_adjusting)
+assert unquoted(set,seat_adjusting)
+assert asker(owner)
+run 50
+state

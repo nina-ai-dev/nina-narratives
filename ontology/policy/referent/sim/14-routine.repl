@@ -1,0 +1,5 @@
+% a routine's step moves no seat
+assert asked(set,seat_adjusting)
+assert asker(standing)
+run 50
+state

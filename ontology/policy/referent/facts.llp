@@ -5,6 +5,6 @@ type condition {sound worn low defect blocked condition_unknown}.   % interfaces
 reported(sound). reported(worn). reported(low). reported(defect). reported(blocked).
 shows_itself(lighting).
 looked_at(lighting, here). looked_at(exterior_lighting, outside).
-% A seat is moved by hand only. Her classes have one class for a seat's and a mirror's place, so a mirror is too,
-% until a seat's place is a class of its own.
-by_hand(adjusting).
+% A seat is moved by hand only (the owner, 2026-12-31: never by voice). Its place is a class of its own, under
+% adjusting: what is said of adjusting, a mirror's, is not said here, and a mirror goes on a word like any mild deed.
+by_hand(seat_adjusting).

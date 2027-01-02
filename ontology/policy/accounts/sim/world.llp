@@ -4,6 +4,7 @@ layers (dyn).
 stages (act).
 include "../../../classes/classes.llp".
 include "../../../classes/facts.llp".
+include "../../../classes/car.llp".
 include "../../evidence/evidence.llp".
 include "../../evidence/facts.llp".
 include "../../driving/driving.llp".

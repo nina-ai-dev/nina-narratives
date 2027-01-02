@@ -1,4 +1,4 @@
-% ontology/domains/vehicle: what goes on in a car's cabin that a home has no word for. Each term it declares, and what is stated of it.
+% ontology/domains/vehicle: what goes on in a car and its cabin that a home has no word for, and the car's systems. Each term it declares, and what is stated of it.
 catalog o3_vehicle_facts 1.
 
 % ── classes, each under its parent ──
@@ -16,8 +16,12 @@ class(demisting). sub_class(demisting, function).
 class(regulating). sub_class(regulating, function).
 % a seat brought to a temperature, warmer or cooler, for the one who sits in it: the seat, its backrest, its cushion
 class(seat_tempering). sub_class(seat_tempering, function).
-% where a part that moves stands and is set to: a seat and its parts, a mirror, a headrest, a belt's height
+% where a part that moves stands and is set to: a mirror, its tilt and its dimming; a seat's place is one of its own
 class(adjusting). sub_class(adjusting, function).
+% where a seat and its parts stand and are set to, its headrest and its belt's height too. Apart from a mirror because
+% a seat is moved by a hand on its own control and by nothing else (the owner, 2026-12-31: no seat is ever moved by
+% voice); the rule is the car's (policy/referent: by_hand), the class is here so that a port names a seat as a seat
+class(seat_adjusting). sub_class(seat_adjusting, adjusting).
 % a seat kneading the one who sits in it: on or off, at a strength, of a kind. A function and no procedure: a car
 % offers no pause of it, and under procedure her every start and stop of it would be a lasting deed and ask first
 % (lasting(begin, procedure)), as for a wash that cannot be taken back; a massage is stopped by a word
@@ -28,3 +32,51 @@ class(exterior_lighting). sub_class(exterior_lighting, function).
 class(wiping). sub_class(wiping, function).
 % a wheel's tyre: a thing that wears and loses pressure; nothing is done to it from the cabin
 class(tyre). sub_class(tyre, physical_object).
+
+% ── the car's systems, as a fault is reported in one (policy/faults; interfaces/car/car_faults: the same list) ──
+% What a system does, and so each under function. A part of a maker's or of the standard codes is one of these by its
+% port (`is_a(its_part, braking)`); a part with no class here is a vehicle_system, never guessed. The car's signals
+% for them (COVESA VSS 6.0) are in fields/vss.tsv.
+% any system of the car, where nothing nearer is known
+class(vehicle_system). sub_class(vehicle_system, function).
+% what steers and stops the car: a group, never reported itself
+class(vehicle_control). sub_class(vehicle_control, vehicle_system).
+% the engine with what cools and oils it: a group, never reported itself
+class(power_unit). sub_class(power_unit, vehicle_system).
+% the brakes, their fluid and pads, the parking brake
+class(braking). disjoint(braking, steering). sub_class(braking, vehicle_control).
+% the steering and its power assistance
+class(steering). sub_class(steering, vehicle_control).
+% the engine itself: its running, its firing, its air
+class(engine). disjoint(engine, engine_cooling). disjoint(engine, lubrication). sub_class(engine, power_unit).
+% the coolant and what moves it: the engine's temperature
+class(engine_cooling). disjoint(engine_cooling, lubrication). sub_class(engine_cooling, power_unit).
+% the engine's oil: its pressure, its level
+class(lubrication). sub_class(lubrication, power_unit).
+% the wheels with their bearings and what watches the tyres' pressure; the tyre itself, the thing, is `tyre`
+class(wheels). sub_class(wheels, vehicle_system).
+% what holds and protects people in a crash: belts, airbags
+class(restraint). sub_class(restraint, vehicle_system).
+% the battery that drives the car, with its cooling and its insulation; not the small one that starts it
+class(traction_battery). sub_class(traction_battery, vehicle_system).
+% the gearbox, the clutch and what carries the drive to the wheels
+class(transmission). sub_class(transmission, vehicle_system).
+% the fuel from its tank to the engine
+class(fuel_supply). sub_class(fuel_supply, vehicle_system).
+% what cleans and carries off the engine's gases
+class(exhaust). sub_class(exhaust, vehicle_system).
+% filling the traction battery: the inlet, the charger in the car
+class(charging). sub_class(charging, vehicle_system).
+% the lamps as a system that can fail; what they do while they are lit is `exterior_lighting`
+class(lamps). sub_class(lamps, vehicle_system).
+% what helps with the driving: lane, distance, parking, with its cameras and radars
+class(driver_assistance). sub_class(driver_assistance, vehicle_system).
+% what serves comfort alone: climate, seats, windows, entertainment
+class(comfort_function). sub_class(comfort_function, vehicle_system).
+% the units' talk with one another: a unit that is not heard, a line that is down
+class(vehicle_network). sub_class(vehicle_network, vehicle_system).
+
+% ── a lock ──
+% the lock that holds the charging cable in the car: a lock whose dangerous end is the closed one, for a car that
+% moves with it closed still hangs on the cable (policy/accounts: unsafe_standing)
+class(cable_lock). sub_class(cable_lock, lock).

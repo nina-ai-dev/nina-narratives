@@ -17,6 +17,7 @@ lower(adjusting): {owner: go, member: go, guest: go, nina: go, service: turned_a
 lower(climate): {owner: go, member: go, guest: go, nina: go, service: turned_away, standing: go}
 lower(lighting): {owner: go, member: go, guest: go, nina: go, service: turned_away, standing: go}
 lower(massaging): {owner: go, member: go, guest: go, nina: go, service: turned_away, standing: go}
+lower(seat_adjusting): {owner: turned_away, member: turned_away, guest: turned_away, nina: turned_away, service: turned_away, standing: turned_away}
 lower(seat_tempering): {owner: go, member: go, guest: go, nina: go, service: turned_away, standing: go}
 open(door): {owner: turned_away, member: turned_away, guest: turned_away, nina: doubted, service: turned_away, standing: doubted}
 open(lock): {owner: turned_away, member: turned_away, guest: turned_away, nina: doubted, service: turned_away, standing: doubted}
@@ -25,11 +26,13 @@ raise(adjusting): {owner: go, member: go, guest: go, nina: go, service: turned_a
 raise(climate): {owner: go, member: go, guest: go, nina: go, service: turned_away, standing: go}
 raise(lighting): {owner: go, member: go, guest: go, nina: go, service: turned_away, standing: go}
 raise(massaging): {owner: go, member: go, guest: go, nina: go, service: turned_away, standing: go}
+raise(seat_adjusting): {owner: turned_away, member: turned_away, guest: turned_away, nina: turned_away, service: turned_away, standing: turned_away}
 raise(seat_tempering): {owner: go, member: go, guest: go, nina: go, service: turned_away, standing: go}
 set(adjusting): {owner: go, member: go, guest: turned_away, nina: go, service: turned_away, standing: go}
 set(climate): {owner: go, member: go, guest: turned_away, nina: go, service: turned_away, standing: go}
 set(lighting): {owner: go, member: go, guest: turned_away, nina: go, service: turned_away, standing: go}
 set(massaging): {owner: go, member: go, guest: turned_away, nina: go, service: turned_away, standing: go}
+set(seat_adjusting): {owner: turned_away, member: turned_away, guest: turned_away, nina: turned_away, service: turned_away, standing: turned_away}
 set(seat_tempering): {owner: go, member: go, guest: turned_away, nina: go, service: turned_away, standing: go}
 set(shading): {owner: go, member: go, guest: turned_away, nina: go, service: turned_away, standing: go}
 shut(door): {owner: go, member: go, guest: turned_away, nina: go, service: turned_away, standing: go}

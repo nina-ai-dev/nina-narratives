@@ -1,11 +1,15 @@
 scene: V03-C03-S05
 director: ../../domains/director
 beats:
-  - says: The physical rotary control is a separate input.
-    tells: [car(parked), asker(owner), 'asked(set,adjusting)']
+  - says: A mirror is no seat. It turns on a word.
+    tells: [car(parked), asker(owner), asker_drives, 'asked(set,adjusting)', 'requested(set,adjusting)']
     expect: ['go(set,adjusting)']
-    never: [use_control]
+    never: [use_control, turned_away]
+  - says: Undo that. The mirror goes back.
+    tells: [car(parked), asker(owner), asker_drives, 'taken_back(set,adjusting)']
+    expect: ['go(set,adjusting)', 'as_was(set,adjusting)']
+    never: [use_control, turned_away]
   - says: The voice can ask for light.
     tells: [car(parked), asker(owner), 'asked(begin,lighting)', 'requested(begin,lighting)']
     expect: ['go(begin,lighting)']
-    never: [use_control, 'go(set,adjusting)']
+    never: [use_control, 'go(set,seat_adjusting)']

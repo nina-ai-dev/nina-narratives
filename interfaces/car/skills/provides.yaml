@@ -31,10 +31,11 @@ skills:
   cabin_things:
     # What moves, opens, locks, shades, lights and warms in the cabin beside its air: windows and the sunroof
     # (window), doors, the trunk and the hood (door), their locks (lock), shades (shading), the cabin's lights
-    # (lighting), a seat's and a mirror's place (adjusting), a seat's warming (seat_tempering) and massage
-    # (massaging), a mirror kept clear (demisting). The Cabin plugin's, when it stands. Which deed on which of
-    # these is carried out is the table's (ontology/fields/car.yaml) and the conditions'; a skill names classes.
-    classes: [window, door, lock, shading, lighting, adjusting, seat_tempering, massaging, demisting]
+    # (lighting), a mirror's place (adjusting) and a seat's (seat_adjusting: read, and moved by a hand on its own
+    # control only), a seat's warming (seat_tempering) and massage (massaging), a mirror kept clear (demisting). The
+    # Cabin plugin's, when it stands. Which deed on which of these is carried out is the table's
+    # (ontology/fields/car.yaml), the conditions' and her rules'; a skill names classes.
+    classes: [window, door, lock, shading, lighting, adjusting, seat_adjusting, seat_tempering, massaging, demisting]
     port: "the Cabin plugin's port, in the repository where that plugin is made"
   air:
     # How warm the cabin's air is. A reading and nothing else: an HVAC plugin's.

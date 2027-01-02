@@ -1,0 +1,8 @@
+% CONTROL: of a mirror it is tried once more
+assert act
+assert doing(set,adjusting)
+assert not_seen(set,adjusting)
+run 50
+assert once_more(set,adjusting)
+run 50
+state

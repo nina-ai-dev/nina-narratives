@@ -5,4 +5,6 @@ A trial: a parked car, a light that is off (`still`), one candidate at a time. T
 `condition(K, C)` is `car_things`' reading of the one meant. Unknown or not told, she asks somebody to look.
 For "me" and "here" give `meant_here(K)`, a fresh `asker_seat` and `there(K, here)` if a K serves that seat.
 Resolve before asking agency. A place that remains unclear uses location.
-`by_hand(K)`: a word, a step of hers, a yes and her own idea do not move it. A press brings no `requested`.
+`by_hand(K)`: nothing of hers moves it. Asked, undone, a routine's or her own step, a yes, an idea or an offer of hers
+and another try all end in `turned_away`, and she names its own control (`use_control`). A hand on that control does
+not pass these rules. Today it is a seat's place (`seat_adjusting`); a mirror's (`adjusting`) goes on a word.

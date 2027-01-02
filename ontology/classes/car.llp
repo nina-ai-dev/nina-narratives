@@ -1,0 +1,30 @@
+% classes/car: more classes of hers, for the compositions that include this file after classes/facts.llp; no other
+% image has them or moves for them. DERIVED by ontology/tools/cut.py (@beside in the list cuts/nina/cut): do not
+% edit. A class, and why it is so, is kept in ontology's modules.
+catalog onto_classes_car 1.
+type car_system < class { vehicle_system braking steering wheels restraint traction_battery engine engine_cooling
+  lubrication transmission fuel_supply exhaust charging lamps driver_assistance comfort_function vehicle_network}.
+type car_group < car_system { vehicle_control power_unit}.
+type car_lock < class { cable_lock}.
+type car_seat < class { seat_adjusting}.
+sub_class(vehicle_system, function).
+sub_class(braking, vehicle_control). disjoint(braking, steering).
+sub_class(steering, vehicle_control).
+sub_class(wheels, vehicle_system).
+sub_class(restraint, vehicle_system).
+sub_class(traction_battery, vehicle_system).
+sub_class(engine, power_unit). disjoint(engine, engine_cooling). disjoint(engine, lubrication).
+sub_class(engine_cooling, power_unit). disjoint(engine_cooling, lubrication).
+sub_class(lubrication, power_unit).
+sub_class(transmission, vehicle_system).
+sub_class(fuel_supply, vehicle_system).
+sub_class(exhaust, vehicle_system).
+sub_class(charging, vehicle_system).
+sub_class(lamps, vehicle_system).
+sub_class(driver_assistance, vehicle_system).
+sub_class(comfort_function, vehicle_system).
+sub_class(vehicle_network, vehicle_system).
+sub_class(vehicle_control, vehicle_system).
+sub_class(power_unit, vehicle_system).
+sub_class(cable_lock, lock).
+sub_class(seat_adjusting, adjusting).

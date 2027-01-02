@@ -1,0 +1,6 @@
+% CONTROL: the same of a mirror goes
+assert asked(raise,adjusting)
+assert asked(begin,adjusting)
+assert asker(owner)
+run 50
+state

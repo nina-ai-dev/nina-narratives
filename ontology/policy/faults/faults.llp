@@ -1,5 +1,5 @@
 % What the car reports as wrong with one of its systems, and when a person hears of it. The systems are classes of
-% hers (facts.llp); one open report per system. On each diagnostic beat check every system once, after applying the
+% hers (classes/car.llp); one open report per system. On each diagnostic beat check every system once, after applying the
 % edges. A new drive is a separate beat from a person's words.
 % needs: driving moment authority
 catalog onto_faults 1.

@@ -8,10 +8,7 @@ unread(stands_unknown).
 type car_origin < origin {told_at_wheel}.
 outranks(told_at_wheel, sensed).
 spoken(told_at_wheel). spoken(reported).
-% The lock that holds the charging cable in the car: a lock whose dangerous end is the other one. Stated here as the
-% cabin unit states its classes, so no other image moves.
-type car_lock < class {cable_lock}.
-sub_class(cable_lock, lock).
-% How a thing of a class must not stand while the car moves.
+% How a thing of a class must not stand while the car moves. The lock that holds the charging cable (cable_lock: her
+% vocabulary's, classes/car.llp) is a lock whose dangerous end is the other one.
 unsafe_standing(door, opened). unsafe_standing(door, ajar).
 unsafe_standing(cable_lock, closed).

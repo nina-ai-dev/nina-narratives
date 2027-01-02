@@ -1,0 +1,5 @@
+% CONTROL: of a mirror, the one is done and the other offered
+assert idea(set,adjusting)
+assert advice(raise,adjusting)
+run 50
+state

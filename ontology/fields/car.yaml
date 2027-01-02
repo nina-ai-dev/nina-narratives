@@ -36,7 +36,7 @@
 #   is closed is that vehicle's fact. Nothing is worked out from a percentage before the vehicle has said it.
 field: car
 signals: vss.tsv
-classes: [climate, cooling, recirculating, demisting, regulating, window, door, lock, closure, shading, lighting, adjusting, seat_tempering, massaging,
+classes: [climate, cooling, recirculating, demisting, regulating, window, door, lock, closure, shading, lighting, adjusting, seat_adjusting, seat_tempering, massaging,
           exterior_lighting, wiping, tyre, supply]
 branches: [Vehicle.Cabin.HVAC, Vehicle.Cabin.Door, Vehicle.Body.Trunk, Vehicle.Body.Hood, Vehicle.Cabin.Sunroof, Vehicle.Cabin.RearShade,
            Vehicle.Cabin.Seat, Vehicle.Body.Mirrors, Vehicle.Cabin.RearviewMirror, Vehicle.Cabin.Light,
@@ -466,10 +466,11 @@ entities:
   # own angle has none in the catalogue and is a gap (`gaps`, below), not an invented row. Of the ten, ONE is moved
   # from here: the seat back and forward (Position), with no condition, by the owner's words (`ruled: seat`). The
   # other nine are read and shown: the person moves them with the seat's own controls. The rest is read, the
-  # headrest too.
+  # headrest too. Its deeds are a hand's on the control: her rules carry none of them out, asked or not (the owner,
+  # 2026-12-31: a seat is never moved by voice; ontology/policy/referent: by_hand), so its class is not a mirror's.
   seat:
     ruled: seat
-    class: adjusting
+    class: seat_adjusting
     path: "Vehicle.Cabin.Seat.{row}.{side}.{leaf}"
     at: {row: [Row1, Row2], side: [DriverSide, Middle, PassengerSide]}
     properties:

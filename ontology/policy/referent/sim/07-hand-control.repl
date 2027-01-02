@@ -1,5 +1,6 @@
-% the control itself was turned
+% CONTROL: a mirror, asked in words: it goes, as any mild deed
 assert asked(set,adjusting)
+assert requested(set,adjusting)
 assert asker(owner)
 run 50
 state
