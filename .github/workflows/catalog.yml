@@ -48,7 +48,7 @@ concurrency:
 # The tools the catalog is certified with: a bump is a change to review (its goldens and baseline with it).
 # PIN_ names: metisc and metis-agent read METIS_* themselves (METIS_CATALOG is the catalog root).
 env:
-  PIN_METIS_LANG: 42865afb075bf9dd043899c82e3f6df812c30583
+  PIN_METIS_LANG: ff9f8af65408ac86c07d464e632c35f1d78cc15f
   PIN_METISPY: 56a89ee897b2a78a5ad6dcf3e13c3f0566a4f558
   PIN_METIS_CATALOG: 22a418ba19344f999fa79ec2ccc92766f800ea0e
   PIN_METIS_LOOP: 7013647c3ef47c65dfd03b9d6942c0bae3d2ce58
