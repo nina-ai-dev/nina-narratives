@@ -1,0 +1,23 @@
+% two are ruled out and one is not: that one is asked about, and the question stands
+assert level_is(humidity,here,high)
+assert pursuing(question,humidity,high)
+assert budget(question,humidity,high,six)
+assert patience(question,humidity,high,two)
+assert suspected(rain,outside)
+assert asked_why(humidity,fair)
+run 60
+retract suspected(rain,outside)
+retract whether(rain,outside)
+retract why(humidity,high)
+retract walked(humidity,high)
+assert suspected(cooking,here)
+assert is_not(rain,outside)
+run 60
+retract suspected(cooking,here)
+retract whether(cooking,here)
+retract why(humidity,high)
+retract walked(humidity,high)
+assert suspected(bathing,here)
+assert is_not(cooking,here)
+run 60
+state

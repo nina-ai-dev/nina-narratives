@@ -1,0 +1,11 @@
+budget(question,humidity,high,six) 1
+cause_out(cooking,here,humidity,high) 1
+cause_out(rain,outside,humidity,high) 1
+level_is(humidity,here,high) 1
+patience(question,humidity,high,two) 1
+pursuing(question,humidity,high) 1
+suspected(bathing,here) 1
+walked(humidity,high) 1
+whether(bathing,here) 1
+why(humidity,high) 1
+wondering_why(humidity,high) 1

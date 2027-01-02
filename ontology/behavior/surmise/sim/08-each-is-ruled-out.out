@@ -1,0 +1,4 @@
+given_up(question,humidity,high,stuck) 1
+level_is(humidity,here,high) 1
+none_known(humidity,high) 1
+walked(humidity,high) 1

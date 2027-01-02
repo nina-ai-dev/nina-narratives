@@ -1,0 +1,19 @@
+% said once: asked about the same again with nothing new, she has nothing to rule out and says nothing
+assert level_is(humidity,here,high)
+assert pursuing(question,humidity,high)
+assert budget(question,humidity,high,six)
+assert patience(question,humidity,high,two)
+assert suspected(rain,outside)
+assert asked_why(humidity,fair)
+run 60
+retract suspected(rain,outside)
+retract whether(rain,outside)
+retract why(humidity,high)
+retract walked(humidity,high)
+assert is_not(rain,outside)
+run 60
+retract none_known(humidity,high)
+retract given_up(question,humidity,high,stuck)
+assert asked_why(humidity,fair)
+run 60
+state

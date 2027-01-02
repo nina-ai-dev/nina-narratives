@@ -1,0 +1,16 @@
+% the level has moved meanwhile: why it was so no longer matters
+assert level_is(humidity,here,high)
+assert pursuing(question,humidity,high)
+assert budget(question,humidity,high,six)
+assert patience(question,humidity,high,two)
+assert suspected(rain,outside)
+assert asked_why(humidity,fair)
+run 60
+retract whether(rain,outside)
+retract level_is(humidity,here,high)
+retract why(humidity,high)
+retract walked(humidity,high)
+assert level_is(humidity,here,fair)
+assert is_not(rain,outside)
+run 60
+state

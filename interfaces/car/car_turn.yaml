@@ -47,7 +47,7 @@ ports:
     means: "They ask whether the car fits somewhere, or whether one can get out there (\"will we fit in that bay?\")."
     words:
       class: {place: "where the car would be left: a bay, a garage, a gap", stop: "where it would only stop for a moment"}
-says: {unsure_of: question, reported_of: grave, overruled_of: talk, danger_of: grave, fault_later: talk, fit_says: talk, say_revision: talk, tell_condition: talk, ask_look: question}
+says: {unsure_of: question, reported_of: grave, overruled_of: talk, danger_of: grave, fault_later: talk, fit_says: talk, say_revision: talk, tell_condition: talk, none_known: talk, ask_look: question}
 edges: []
 commands: {}                     # read-only: none of these is a deed
 receipts: {via: none}

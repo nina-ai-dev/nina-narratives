@@ -1,0 +1,9 @@
+% why is it so damp? nothing known explains it, one cause is surmised: she asks whether it is so
+assert level_is(humidity,here,high)
+assert pursuing(question,humidity,high)
+assert budget(question,humidity,high,six)
+assert patience(question,humidity,high,two)
+assert suspected(cooking,here)
+assert asked_why(humidity,fair)
+run 60
+state

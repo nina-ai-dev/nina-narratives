@@ -1,0 +1,8 @@
+% nothing is surmised: nothing is asked and nothing is said, and the question stands for her own search
+assert level_is(humidity,here,high)
+assert pursuing(question,humidity,high)
+assert budget(question,humidity,high,six)
+assert patience(question,humidity,high,two)
+assert asked_why(humidity,fair)
+run 60
+state

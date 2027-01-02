@@ -6,7 +6,12 @@
 % again and finds it. No: her world lets the surmise go (a newer word on the same thing), and the wish looks again
 % without it. Whether the question can be put now is not this unit's (policy/moment).
 % Generic: a home surmises a window left open from the heating's work. Volume III, V03-C02-S04.
-% Kept between beats (the director's keeps.yaml): wondering.
+% A question ("why is it so?") that nothing known explains goes the same way: the causes her world surmises are asked
+% about one after another, and each no rules one out. When the last that was named is ruled out she says so, once: none
+% of the causes she knows is it, and somebody has to look. The question is closed with that (pursuit's given_up), so it
+% does not stand on while there is nothing left to look for. Where no cause was ever named nothing is said: a question
+% her own search looks into ends by pursuit's count.
+% Kept between beats (the director's keeps.yaml): wondering wondering_why cause_out.
 % needs: qualities, influence, pursuit
 catalog onto_surmise 1.
 types (class quality level sphere).
@@ -17,6 +22,10 @@ pred is_so(class, sphere) : surmise.         % an edge: a person says it is so
 pred is_not(class, sphere) : surmise.        % an edge: a person says it is not
 pred whether(class, sphere) : surmise.       % out: she asks whether it is so there
 pred wondering(quality, level) : surmise.    % kept: the wish waits for that answer
+pred wondering_why(quality, level) : surmise. % kept: the question why it is so waits for that answer
+pred cause_out(class, sphere, quality, level) : surmise. % kept: that cause of it was named and has been ruled out
+pred none_known(quality, level) : surmise.   % out: none of the causes she knows is it: somebody has to look
+pred question_over(quality, level) : surmise. % inside a beat: the question is closed
 
 stage act {
   % the answer opens the wish's first look once more (not pursuit's relook, which is the look after a way failed and
@@ -25,6 +34,28 @@ stage act {
   said_so [dyn] : is_so(C, S) * wondering(Q, L) * pushing(C, Q, L) -o unexplained(Q, L) * why(Q, L) * looking(Q, L).
   %% No {C}: I look at the {Q} again without it.
   said_not [dyn] : is_not(C, S) * wondering(Q, L) * pushing(C, Q, L) -o unexplained(Q, L) * why(Q, L) * looking(Q, L).
+  % ── the same for a question, as long as it still is so here (an answer after that is to a question that is over) ──
+  %% It is a {C}, then: that may be why the {Q} is {L}.
+  said_so_why [dyn] : is_so(C, S) * wondering_why(Q, L) * $level_is(Q, here, L) * pushing(C, Q, L) -o why(Q, L) * looking(Q, L).
+  %% No {C}: that is not why the {Q} is {L}.
+  said_not_why [dyn] : is_not(C, S) * wondering_why(Q, L) * $level_is(Q, here, L) * pushing(C, Q, L) -o cause_out(C, S, Q, L) * why(Q, L) * looking(Q, L).
+  %% (ruled out is ruled out: no {C} {S}, though it may still look like it)
+  cause_out_stays [dyn] : suspected(C, S) * $cause_out(C, S, Q, L) * pushing(C, Q, L) -o ().
+  %% (once is enough)
+  cause_out_once [dyn] : cause_out(C, S, Q, L) * cause_out(C, S, Q, L) * pushing(C, Q, L) -o cause_out(C, S, Q, L).
+  %% (one question at a time why the {Q} is {L})
+  wondering_why_once [dyn] : wondering_why(Q, L) * wondering_why(Q, L) -o wondering_why(Q, L).
+  % the question is over: what was ruled out for it goes with it
+  %% (why the {Q} is {L} is known)
+  cause_out_known [dyn] : cause_out(C, S, Q, L) * $satisfied(question, Q, L) * pushing(C, Q, L) -o ().
+  %% (I have said that I know no cause why the {Q} is {L})
+  cause_out_said [dyn] : cause_out(C, S, Q, L) * $none_known(Q, L) * pushing(C, Q, L) -o ().
+  %% (the {Q} is {M} now: why it was {L} no longer matters)
+  cause_out_moot [dyn] : cause_out(C, S, Q, L) * $level_is(Q, here, M) * L <> M * pushing(C, Q, L) -o ().
+  %% (the {Q} is {M} now: why it was {L} no longer matters)
+  wondering_why_moot [dyn] : wondering_why(Q, L) * $level_is(Q, here, M) * L <> M -o ().
+  %% I stop asking why the {Q} is {L}.
+  question_closed [dyn] : question_over(Q, L) * pursuing(question, Q, L) -o given_up(question, Q, L, stuck) * pursuit_over(question, Q, L).
 }
 % the why's walk is over and found nothing that is known; before the wish is blind (pursuit's way_blind)
 %% Is it a {C} here?
@@ -33,3 +64,14 @@ qui surmise_here [dyn] : act * unexplained(Q, L) * causes_looked(Q, L) * $suspec
 %% Is it a {C} {S}?
 qui surmise_far [dyn] : act * unexplained(Q, L) * causes_looked(Q, L) * $suspected(C, S) * pushing(C, Q, L) * carries(Q, S, here)
     -o act * whether(C, S) * wondering(Q, L) @first.
+% a question: nothing that goes on explains it (influence's uncaused, which a wish takes back: wish_not_alone)
+%% Is it a {C} here that makes the {Q} {L}?
+qui surmise_why_here [dyn] : act * uncaused(Q, L) * causes_looked(Q, L) * $suspected(C, here) * pushing(C, Q, L)
+    -o act * whether(C, here) * wondering_why(Q, L) @first.
+%% Is it a {C} {S} that makes the {Q} {L}?
+qui surmise_why_far [dyn] : act * uncaused(Q, L) * causes_looked(Q, L) * $suspected(C, S) * pushing(C, Q, L) * carries(Q, S, here)
+    -o act * whether(C, S) * wondering_why(Q, L) @first.
+%% None of the causes I know is why the {Q} is {L}: somebody has to look at it.
+qui none_of_them [dyn] : act * causes_looked(Q, L) * why(Q, L) * cause_out(C, S, Q, L) * pushing(C, Q, L) -o act * none_known(Q, L) * question_over(Q, L).
+%% (the question was not taken up any further)
+qui question_over_gone [dyn] : act * question_over(Q, L) -o act.

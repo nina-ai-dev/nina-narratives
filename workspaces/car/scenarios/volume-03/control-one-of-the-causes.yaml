@@ -1,0 +1,20 @@
+# The control: the second cause is the one. The question is answered, and she says nothing of knowing none.
+scene: one of the causes she knows
+director: ../../domains/director
+never: [none_known, given_up]
+beats:
+  - says: "Why can I hardly see out?"
+    stands: [car(parked), road(calm), "level_is(view,here,low)", "suspected(spray,outside)"]
+    tells: ["pursue(question,view,low)", "asked_why(view,fair)"]
+    expect: ["whether(spray,outside)"]
+  - says: "No, the road is dry."
+    ends: ["suspected(spray,outside)"]
+    stands: ["suspected(misting,here)"]
+    tells: ["is_not(spray,outside)"]
+    expect: ["whether(misting,here)"]
+  - says: "Yes, it is."
+    ends: ["suspected(misting,here)"]
+    stands: ["at(misting,here)"]
+    tells: ["is_so(misting,here)"]
+    expect: ["satisfied(question,view,low)"]
+  - never: [cause_out, wondering_why, "pursuing(question,view,low)"]

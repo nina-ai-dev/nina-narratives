@@ -140,7 +140,7 @@ def test_what_a_turn_tells_has_words_of_hers_and_an_answer():
         for other in port.get("with", []):
             assert port_of(other)["keys"] == port["keys"], (name, other)
         assert "of" not in port or port_of(port["of"])["keys"] == port["keys"][:-1], name
-    rules = "".join((ROOT / "ontology/policy" / u / f"{u}.llp").read_text() for u in ("accounts", "amiss", "faults", "fit", "forecast", "referent"))
+    rules = "".join((ROOT / "ontology/policy" / u / f"{u}.llp").read_text() for u in ("accounts", "amiss", "faults", "fit", "forecast", "referent")) + (ROOT / "ontology/behavior/surmise/surmise.llp").read_text()
     weights = re.search(r"^type weight \{([^}]*)\}", llp["policy/moment/facts.llp"], re.M).group(1).split()
     for pred, weight in turn["says"].items():
         assert weight in weights, pred

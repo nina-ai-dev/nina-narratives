@@ -1,0 +1,21 @@
+% her world goes on surmising both, for the readings are what they were: what was ruled out is not asked about again
+assert level_is(humidity,here,high)
+assert pursuing(question,humidity,high)
+assert budget(question,humidity,high,six)
+assert patience(question,humidity,high,two)
+assert suspected(rain,outside)
+assert asked_why(humidity,fair)
+run 60
+retract whether(rain,outside)
+retract why(humidity,high)
+retract walked(humidity,high)
+assert suspected(cooking,here)
+assert is_not(rain,outside)
+run 60
+retract whether(cooking,here)
+retract why(humidity,high)
+retract walked(humidity,high)
+assert suspected(rain,outside)
+assert is_not(cooking,here)
+run 60
+state

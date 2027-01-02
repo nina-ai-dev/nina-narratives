@@ -1,0 +1,22 @@
+# Why can he not see out? She asks about what could be the reason, one after another. When the last one is ruled out she
+# says so, once: she knows no other, and somebody has to look. The question does not stand on after that.
+scene: none of the causes she knows
+director: ../../domains/director
+beats:
+  - says: "Why can I hardly see out?"
+    stands: [car(parked), road(calm), "level_is(view,here,low)", "suspected(spray,outside)"]
+    tells: ["pursue(question,view,low)", "asked_why(view,fair)"]
+    expect: ["whether(spray,outside)", "pursuing(question,view,low)"]
+    never: [none_known, given_up, doing]
+  - says: '"No, the road is dry." (The wipers still go as if it were not.)'
+    stands: ["suspected(misting,here)"]
+    tells: ["is_not(spray,outside)"]
+    expect: ["whether(misting,here)", "pursuing(question,view,low)"]
+    never: [none_known, given_up]
+  - says: "It is not misted either."
+    ends: ["suspected(misting,here)"]
+    tells: ["is_not(misting,here)"]
+    expect: ["none_known(view,low)", "given_up(question,view,low,stuck)"]
+    never: [whether, "pursuing(question,view,low)", doing]
+  - says: (nothing more of it)
+    never: [none_known, whether, "pursuing(question,view,low)", cause_out, wondering_why]

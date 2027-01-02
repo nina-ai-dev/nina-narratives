@@ -1,0 +1,23 @@
+% the first is ruled out, the second is it: the question is answered, and she does not say that she knows none
+assert level_is(humidity,here,high)
+assert pursuing(question,humidity,high)
+assert budget(question,humidity,high,six)
+assert patience(question,humidity,high,two)
+assert suspected(rain,outside)
+assert asked_why(humidity,fair)
+run 60
+retract suspected(rain,outside)
+retract whether(rain,outside)
+retract why(humidity,high)
+retract walked(humidity,high)
+assert suspected(cooking,here)
+assert is_not(rain,outside)
+run 60
+retract suspected(cooking,here)
+retract whether(cooking,here)
+retract why(humidity,high)
+retract walked(humidity,high)
+assert at(cooking,here)
+assert is_so(cooking,here)
+run 60
+state

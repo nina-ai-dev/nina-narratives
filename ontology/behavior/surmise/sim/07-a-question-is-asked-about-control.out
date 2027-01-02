@@ -1,0 +1,7 @@
+budget(question,humidity,high,six) 1
+causes_looked(humidity,high) 1
+level_is(humidity,here,high) 1
+patience(question,humidity,high,two) 1
+pursuing(question,humidity,high) 1
+walked(humidity,high) 1
+why(humidity,high) 1

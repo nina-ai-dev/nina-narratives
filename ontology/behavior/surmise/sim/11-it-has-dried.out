@@ -1,0 +1,6 @@
+budget(question,humidity,high,six) 1
+is_not(rain,outside) 1
+level_is(humidity,here,fair) 1
+patience(question,humidity,high,two) 1
+pursuing(question,humidity,high) 1
+suspected(rain,outside) 1
