@@ -1,6 +1,6 @@
 % quiet
-assert remind_me(this_matter)
-assert notice_due(this_matter)
+assert remind_me(end,task)
+assert notice_due(end,task)
 assert road(calm)
 assert quiet_for(talk)
 run 50

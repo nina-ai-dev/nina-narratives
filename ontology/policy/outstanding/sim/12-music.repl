@@ -1,0 +1,6 @@
+% music stopped partway keeps no place, and goes on though somebody speaks
+assert noted(pause,music)
+assert check(music)
+assert in_person(music)
+run 50
+state

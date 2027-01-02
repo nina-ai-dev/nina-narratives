@@ -1,48 +1,61 @@
-% V03-C04-S05/08. A reminder can be settled, a reading can be interrupted.
-% needs: listener moment
-catalog onto_outstanding 1.
-types (matter_key story_instruction).
+% ontology/policy/outstanding: what is still to be done. A deed on a class somebody asked to be reminded of: told once,
+% when it is due, and dropped when it is done or no longer wanted. And a play of talk stopped partway: its place is
+% kept, and the rest is given only on request.
+% Said elsewhere and only used here: that a deed was done or withdrawn (policy/later), when she tells a thing
+% (agency: telling, say_now, say_later), who may pause or resume a play, and her own idea to do it (agency: go,
+% propose), what has happened (activity: noted, over), what goes on (influence: going_on).
+% Kept between beats (the director's keeps.yaml): reminder_open, left_off. V03-C04-S05/08.
+% needs: activity influence agency moment listener later
+catalog onto_outstanding 2.
+types (deed class weight).
+bwd heard_as(class, weight).             % a play of that class is heard as talk of that weight is
+
 namespace outstanding produce (dyn).
-pred remind_me(matter_key) : outstanding.
-pred reminder_open(matter_key) : outstanding.
-pred notice_due(matter_key) : outstanding.
-pred matter_settled(matter_key) : outstanding.
-pred remind_now(matter_key) : outstanding.
-pred recording_on : outstanding.
-pred teller_live : outstanding.
-pred story_stop : outstanding.
-pred story_again : outstanding.
-pred story_mark : outstanding.
-pred story_end : outstanding.
-pred player_step(story_instruction) : outstanding.
+pred remind_me(deed, class) : outstanding.      % an edge: a person asks to be reminded of it
+pred notice_due(deed, class) : outstanding.     % an edge: its time has come (told again until it is delivered or over)
+pred reminder_open(deed, class) : outstanding.  % kept: she owes them that reminder
+pred remind_now(deed, class) : outstanding.     % out, with telling: what she has to tell of the class
+pred in_person(class) : outstanding.            % a reading: whoever made what the K plays is telling it here themselves
+pred left_off(class) : outstanding.             % kept: a K was stopped partway and can go on from there
 
 stage act {
-  %% I will remind you about that.
-  notice_set [dyn] : remind_me(K) -o reminder_open(K).
-  %% It is the same matter.
-  notice_once [dyn] : reminder_open(K) * reminder_open(K) -o reminder_open(K).
+  %% I will remind you to {D} the {K}.
+  notice_set [dyn] : remind_me(D, K) * applying(D, K) -o reminder_open(D, K).
+  %% It is the same reminder.
+  notice_once [dyn] : reminder_open(D, K) * reminder_open(D, K) * applying(D, K) -o reminder_open(D, K).
   %% Somebody has already dealt with it.
-  notice_settled [dyn] : reminder_open(K) * $matter_settled(K) -o ().
-  %% You asked for quiet.
-  notice_quiet [dyn] : notice_due(K) * $quiet_for(talk) -o ().
-  %% I stop at your word.
-  story_halt [dyn] : recording_on * $story_stop -o player_step(stop_at_word) * story_mark.
-  %% I leave it to the teller.
-  story_yield [dyn] : recording_on * $teller_live -o player_step(stop_at_word) * story_mark.
-  %% I will keep the new position.
-  story_once [dyn] : story_mark * story_mark -o story_mark.
-  %% That was the end.
-  story_finish [dyn] : story_mark * $story_end -o ().
-  %% It is playing already.
-  story_busy [dyn] : story_again * $recording_on -o ().
+  notice_settled [dyn] : reminder_open(D, K) * $later_done(D, K) * applying(D, K) -o ().
+  %% You do not want that reminder any more.
+  notice_withdrawn [dyn] : reminder_open(D, K) * $later_withdrawn(D, K) * applying(D, K) -o ().
+  %% You asked for quiet: I still owe you that reminder.
+  notice_quiet [dyn] : notice_due(D, K) * $quiet_for(talk) * applying(D, K) -o ().
+  %% The {K} stopped here: I keep the place.
+  story_halt [dyn] : noted(pause, K) * heard_as(K, W) -o left_off(K).
+  %% I keep the new place.
+  story_once [dyn] : left_off(K) * left_off(K) * heard_as(K, W) -o left_off(K).
+  % an end is noted, and activity turns it into over where it held the occurrence as going: either may be seen first
+  %% That was the end of the {K}.
+  story_finish [dyn] : left_off(K) * $noted(end, K) * heard_as(K, W) -o ().
+  %% The {K} is over.
+  story_over [dyn] : left_off(K) * $over(K) * heard_as(K, W) -o ().
+  %% They are telling it themselves: the {K} could pause.
+  story_yield [dyn] : check(K) * $in_person(K) * heard_as(K, W) -o idea(pause, K).
+  %% The {K} is going on already.
+  story_busy [dyn] : go(resume, K) * $going_on(K, here) * heard_as(K, W) -o ().
   %% You asked me to stop.
-  story_no [dyn] : story_again * $story_stop -o ().
-  %% They are telling it themselves.
-  story_person [dyn] : story_again * $teller_live -o ().
-  %% I leave the recording silent.
-  story_silent [dyn] : story_again * $quiet_for(talk) -o ().
+  story_no [dyn] : go(resume, K) * $go(pause, K) * heard_as(K, W) -o ().
+  %% They are telling it themselves: I leave it to them.
+  story_person [dyn] : go(resume, K) * $in_person(K) * heard_as(K, W) -o ().
+  %% Quiet was asked for: I leave the {K} silent.
+  story_silent [dyn] : go(resume, K) * heard_as(K, W) * $quiet_for(W) -o ().
 }
-%% Your reminder is due.
-qui notice_now [dyn] : act * reminder_open(K) * notice_due(K) * $road(S) * gentle(S) -o act * remind_now(K).
-%% I will check whether we can continue from that word.
-qui story_continue [dyn] : act * story_again * $story_mark * $road(S) * gentle(S) -o act * player_step(request_from_mark).
+%% Your reminder to {D} the {K} is due.
+qui notice_now [dyn] : act * reminder_open(D, K) * notice_due(D, K) * applying(D, K) * $road(S) * gentle(S)
+    -o act * remind_now(D, K) * telling(plain, K).
+% Links: sharing asks about a resume that reaches somebody first (share_look).
+%% I check whether the {K} can go on from where it stopped.
+qui story_continue [dyn] : act * go(resume, K) * $left_off(K) * heard_as(K, W) * $road(S) * gentle(S)
+    -o act * held(resume, K) * weigh(resume, K).
+%% The road is {S}: the rest of the {K} waits.
+qui story_waits [dyn] : act * go(resume, K) * $left_off(K) * heard_as(K, W) * $road(S) * taxing(S)
+    -o act * deferred(resume, K).

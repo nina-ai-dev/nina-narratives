@@ -1,0 +1,7 @@
+% quiet from talk (control): music is no talk
+assert asked(resume,music)
+assert asker(member)
+assert quiet_for(talk)
+assert road(calm)
+run 50
+state

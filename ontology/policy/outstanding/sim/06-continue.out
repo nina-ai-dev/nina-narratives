@@ -1,3 +1,5 @@
-player_step(request_from_mark) 1
+asker(member) 1
+held(resume,play) 1
+left_off(play) 1
 road(calm) 1
-story_mark 1
+weigh(resume,play) 1

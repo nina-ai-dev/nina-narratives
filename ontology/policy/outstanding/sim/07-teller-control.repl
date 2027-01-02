@@ -1,7 +1,8 @@
-% teller (control)
-assert story_mark
-assert story_again
-assert story_end
+% teller (control): the play ended, so nothing is left to go on with
+assert left_off(play)
+assert going(play)
+assert noted(end,play)
+assert in_person(play)
 assert road(calm)
 run 50
 state

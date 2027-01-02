@@ -1,3 +1,2 @@
-player_step(stop_at_word) 1
-story_mark 1
-teller_live 1
+in_person(play) 1
+propose(pause,play) 1

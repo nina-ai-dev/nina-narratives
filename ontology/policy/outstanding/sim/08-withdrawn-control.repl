@@ -1,0 +1,9 @@
+% the reminder is not wanted any more (control): another one is withdrawn
+assert remind_me(end,task)
+run 50
+assert later_withdrawn(add,ticket)
+run 50
+assert notice_due(end,task)
+assert road(calm)
+run 50
+state

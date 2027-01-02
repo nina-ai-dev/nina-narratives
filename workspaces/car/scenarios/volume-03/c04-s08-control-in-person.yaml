@@ -2,5 +2,5 @@ scene: V03-C04-S08
 director: ../../domains/director
 beats:
   - says: Ina is listening, not speaking.
-    tells: [recording_on]
-    never: [story_mark, player_step]
+    tells: [check(play)]
+    never: [left_off, go, propose]

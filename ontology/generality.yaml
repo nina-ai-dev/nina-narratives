@@ -59,8 +59,7 @@ debts:
     word_promised, word_time]
   policy/audience_leave: [audience_now, copy_wanted, item_end, maker_allows, maker_speaks, show_for, showing_for,
     take_down]
-  policy/outstanding: [matter_settled, notice_due, recording_on, remind_me, story_again, story_end, story_stop,
-    teller_live]
+  policy/outstanding: [in_person, notice_due, remind_me]
   policy/referent: [auto_undo, check_item, choice_end, choice_needed, current_zone, for_speaker, has_reading, manual_only]
   policy/road_context: [body_fits, estimate_changed, exit_clear, fit_question, next_one, option_passed, option_yes,
     road_topic, same_option]
@@ -71,7 +70,6 @@ things:
   policy/helm: [manoeuvre]
   policy/accounts: [fitting, account_word, account_source]
   policy/audience_leave: [company_key]
-  policy/outstanding: [matter_key]
   policy/road_context: [forecast_kind]
 
 words:
@@ -85,7 +83,6 @@ words:
   policy/location: [place_word, placement]
   policy/confidence: [confidence_word, word_mode]
   policy/audience_leave: [viewing_word]
-  policy/outstanding: [story_instruction]
   policy/referent: [referent_word]
   policy/road_context: [context_word]
   policy/faults: [fault_drive, fault_kind, fault_weight]
@@ -94,6 +91,5 @@ flags:
   policy/latch: [lock_engaged]
   policy/confidence: [confidence_touched, listener_here, nobody_else, offer_declined, offer_end, offer_ready]
   policy/audience_leave: [copy_wanted, item_end, maker_speaks, take_down]
-  policy/outstanding: [recording_on, story_again, story_end, story_stop, teller_live]
   policy/referent: [check_item, current_zone, for_speaker, has_reading, manual_only]
   policy/road_context: [body_fits, exit_clear, fit_question, next_one]

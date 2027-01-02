@@ -1,7 +1,8 @@
 % teller
-assert story_mark
-assert story_again
-assert teller_live
+assert left_off(play)
+assert asked(resume,play)
+assert asker(member)
+assert in_person(play)
 assert road(calm)
 run 50
 state

@@ -1,4 +1,4 @@
-% voice (control)
-assert teller_live
+% voice (control): nothing plays
+assert in_person(play)
 run 50
 state

@@ -1,3 +1,4 @@
 catalog onto_outstanding_facts 1.
-type matter_key {this_matter another_matter}.
-type story_instruction {stop_at_word request_from_mark}.
+% A play that is neither music nor viewing is somebody talking (a story, a programme): it is heard as her own talk is.
+% The row is that class alone: music goes on while a person speaks, and a request for quiet from talk leaves it.
+heard_as(play, talk).

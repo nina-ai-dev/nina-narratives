@@ -1,0 +1,8 @@
+% the rest is asked for and it plays already
+assert left_off(play)
+assert going_on(play,here)
+assert asked(resume,play)
+assert asker(member)
+assert road(calm)
+run 50
+state

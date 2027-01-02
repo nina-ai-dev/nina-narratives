@@ -1,5 +1,5 @@
 % voice
-assert recording_on
-assert teller_live
+assert check(play)
+assert in_person(play)
 run 50
 state
