@@ -113,16 +113,17 @@ which evidence already ranks, not `range_left`). Until then they are in the imag
   codes and no rule: its part is one of these classes, or a `vehicle_system`. The director's compiled rules grew by
   five in a hundred for nineteen classes.
   Behaviour is unchanged: the eleven trials print the same states but for the names, the sixteen scenes pass.
+- **The faults' contract** `interfaces/car/car_faults`, beside the car's state and its things: one vocabulary of
+  systems for every source of reports, what her world tells and when, and the two spans.
 - **The measure and its ledger** (above), in the quick checks.
 
 ## What is owed, in order
 
-1. **The faults' contract and the host's half.** A contract `interfaces/car/car_faults` beside `car_state` and
-   `car_things`: the edges her world tells (`fault_came`, `fault_back`, `fault_worse`, `fault_cleared`,
-   `fault_silent`, each over a system of hers), the family of systems (the unit's `car_system`, held equal by a
-   test), and the two spans (a report stands two seconds before it counts; sixty heard seconds absent before it is
-   gone). The diagnostics plugin's table of codes names a system in these words, checked at its build; her host
-   tells the edges from the contract. No name of a part in her host, and none in a rule.
+1. **The host's half of the faults, from the contract.** `interfaces/car/car_faults` (written with this review)
+   says what her world tells: the edges, each over a system of hers, the family of systems (held equal to the
+   unit's by a test) and the two spans. The diagnostics plugin's table of codes names a system in these words,
+   checked at its build; her host tells the edges from the contract. No name of a part in her host or in a rule.
+   Until her host does, the unit's nine inputs stay in the ledger as debts.
 2. **Kept tokens.** `rules.keep` in a car, or nothing of fourteen units outlives a question.
 3. **Who speaks.** The turn tells `asker_drives` / `asker_rides` / `asker_unplaced` from where the voice came from.
 4. **`accounts` onto evidence, `referent` onto attention and pick, `outstanding` onto commitments and again.**

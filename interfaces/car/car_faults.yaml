@@ -1,0 +1,35 @@
+# car_faults: what the car reports as wrong with one of its systems, as her rules read it (ontology/policy/faults).
+# One vocabulary of systems for every source of such reports: the diagnostics plugin with the standard codes, a
+# maker's pack, a stand-in on a bench. A system is a class of hers; no rule and no code of her host names a part in a
+# source's words. Her world tells what changed, once, by system; what she then says and when is her rules'.
+family: car_faults
+version: 1
+owner: world
+ports:
+  fault_report:
+    world_port: fault_report
+    keys: []
+    gives: "fault_came(car_system, fault_weight, fault_drive) fault_back(car_system) fault_worse(car_system, fault_drive) fault_cleared(car_system) fault_silent(car_system) fault_check(car_system)"
+    # the systems: her classes (ontology/policy/faults/facts.llp: car_system), the groups first
+    family: [vehicle_system, vehicle_control, power_unit, braking, steering, wheels, restraint, traction_battery,
+             engine, engine_cooling, lubrication, transmission, fuel_supply, exhaust, charging, lamps,
+             driver_assistance, comfort_function, vehicle_network]
+    unknown: vehicle_system          # a part the source's table gives no system for: never dropped, never guessed
+edges: []
+commands: {}                     # read-only: nothing here clears a fault, resets a unit or writes to the car
+receipts: {via: none}
+freshness: {feed_down: fault_silent}
+spans: {stands_s: 2, absent_s: 60}   # a report counts once it has stood so long; it is gone once it was absent so long, heard
+consumers: [director]            # her director's fault unit
+contract:
+  - "A source's table gives each code one system of the family, checked where the table is built; a code with none is a vehicle_system. A group (vehicle_control, power_unit) is told for no code: the tree puts a system under it."
+  - "One open report per system, however many codes stand behind it. Which codes they are is the plugin's to show and to read out when asked; none is in an atom."
+  - "fault_came(S, W, D), once, when a report for S has stood for spans.stands_s and none was open: W is when she may say it (now, parked, note), D what it means for the drive (on, unknown, carefully, stop), each the gravest of the codes behind it."
+  - "fault_worse(S, D), once, when the drive advice of an open report rises. A report that gets milder is told by nothing."
+  - "fault_cleared(S), once, when a source that is heard has not reported S for spans.absent_s. A fault that comes and goes inside that time is one report, and nothing is told of its going."
+  - "fault_back(S) with fault_came(S, W, D), when S is reported again on the drive it was cleared on."
+  - "fault_silent(S), once, when the source of an open report is not heard any more (freshness). Silence clears nothing: the report stays open, and fault_cleared is told only from a source that is heard again."
+  - "fault_check(S), with every settlement of the diagnostic beat, for each system with an open report, after the edges above."
+  - "fault_start, once, when a new drive begins: its own beat, apart from a change of a report and from a person's words."
+  - "What a person says of a report (asks about it, leaves it for this drive) is the turn's to tell, over the same systems, and is no reading of this contract."
+  - "No value of a sensor, no code, no identification of the vehicle and no position is in any atom or in her log of them."

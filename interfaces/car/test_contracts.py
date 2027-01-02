@@ -19,7 +19,7 @@ import contracts as world_contracts   # noqa: E402  (the checker of interfaces/w
 
 METISC = os.environ.get("METISC", "")
 CONTRACTS = world_contracts.load(HERE)
-NAMES = ("car_cabin", "car_reach", "car_signals", "car_state", "car_things")
+NAMES = ("car_cabin", "car_faults", "car_reach", "car_signals", "car_state", "car_things")
 SOURCE = re.compile(r"Vehicle\.[A-Z]|\bCAN\b|\bVSS\b|(?i:flexray|kuksa|databroker|tipc|grpc)|0x[0-9a-fA-F]{2,}")
 
 
@@ -44,7 +44,10 @@ def test_read_only_nothing_denotes_a_deed():
     for name, c in CONTRACTS.items():
         assert c["commands"] == {} and c["receipts"] == {"via": "none"} and c["edges"] == [], name
         words = set(re.findall(r"[a-z_]+", re.sub(r"%.*", "", (HERE / f"{name}.llp").read_text())))
-        assert not words & {"set", "command", "actuate", "write", "request", "target", "open", "close", "start", "stop"}, name
+        deeds = {"set", "command", "actuate", "write", "request", "target", "open", "close", "start", "stop"}
+        if name == "car_faults":
+            deeds -= {"stop"}   # a member of fault_drive: the advice to stop safely, said to a person, and no deed
+        assert not words & deeds, name
 
 
 def test_every_reading_is_given_by_a_port_and_has_its_unknown():
@@ -91,6 +94,27 @@ def test_a_family_in_a_contract_is_the_type_in_its_declarations():
     assert sum("never carried out on a part in the whole's place" in c for c in CONTRACTS["car_reach"]["contract"]) == 1
     # the climate plugin's four readings are members of the one family, as it named them
     assert {"free", "at_end", "fixed", "unseen"} < set(types("car_reach")["reach"])
+
+
+def test_the_fault_units_systems_and_words_are_the_contracts():
+    """ontology/policy/faults states the systems under `class`; the contract states the same list for her host and
+    for the plugin's table of codes. Its preds are the unit's inputs that her world tells, with the same arguments."""
+    facts = re.sub(r"%.*", "", (ROOT / "ontology/policy/faults/facts.llp").read_text())
+    unit = re.sub(r"%.*", "", (ROOT / "ontology/policy/faults/faults.llp").read_text())
+    t = types("car_faults")
+    assert re.search(r"type car_system < class \{([\w\s]+)\}", facts).group(1).split() == t["car_system"]
+    for own in ("fault_weight", "fault_drive"):
+        assert re.search(rf"^type {own} \{{([^}}]*)\}}", facts, re.M).group(1).split() == t[own], own
+    port = CONTRACTS["car_faults"]["ports"]["fault_report"]
+    assert port["family"] == t["car_system"] and port["unknown"] == "vehicle_system"
+    for p, args in declared("car_faults").items():
+        m = re.search(rf"^pred {p}\(([^)]*)\)", unit, re.M)
+        assert m and [a.strip() for a in m.group(1).split(",")] == args, p
+    assert re.search(r"^pred fault_start : ", unit, re.M) and re.search(r"^pred fault_start : ", (HERE / "car_faults.llp").read_text(), re.M)
+    spans = CONTRACTS["car_faults"]["spans"]
+    assert spans == {"stands_s": 2, "absent_s": 60}
+    for key in spans:
+        assert sum(f"spans.{key}" in c for c in CONTRACTS["car_faults"]["contract"]) >= 1, key
 
 
 def test_the_driving_units_car_state_is_the_contracts():

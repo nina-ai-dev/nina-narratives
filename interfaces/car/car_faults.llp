@@ -1,0 +1,17 @@
+% car_faults: what the car reports as wrong with one of its systems, as her rules read it (car_faults.yaml).
+% Declarations only. A system is a class of hers (ontology/policy/faults/facts.llp holds the same list under
+% `class`); a source's own word for a part is in no name here. Each atom is told once, with the beat it belongs to,
+% and withdrawn after: what is open is kept by her rules, not told again by her world.
+catalog car_faults_iface 1.
+type car_system {vehicle_system vehicle_control power_unit braking steering wheels restraint traction_battery engine engine_cooling lubrication transmission fuel_supply exhaust charging lamps driver_assistance comfort_function vehicle_network}.
+% when she may say it, and what it means for the drive (`stop` is the advice to stop safely, and no deed of hers)
+type fault_weight {now parked note}.
+type fault_drive {on unknown carefully stop}.
+namespace car_faults_iface produce (dyn).
+pred fault_came(car_system, fault_weight, fault_drive) : car_faults_iface.  % a report has stood long enough
+pred fault_back(car_system) : car_faults_iface.       % with fault_came: it was cleared on this drive and is here again
+pred fault_worse(car_system, fault_drive) : car_faults_iface.              % the advice of an open report rose
+pred fault_cleared(car_system) : car_faults_iface.    % a heard source has not reported it for long enough
+pred fault_silent(car_system) : car_faults_iface.     % the source of an open report is not heard: nothing is cleared
+pred fault_check(car_system) : car_faults_iface.      % with every settlement, for each open report, after the edges
+pred fault_start : car_faults_iface.                  % a new drive begins
