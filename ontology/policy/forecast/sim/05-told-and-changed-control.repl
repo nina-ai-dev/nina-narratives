@@ -1,0 +1,4 @@
+% told, and not changed (control)
+assert estimate_told(journey,forecast)
+run 50
+state

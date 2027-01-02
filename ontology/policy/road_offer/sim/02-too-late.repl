@@ -1,0 +1,7 @@
+% a yes to what is past wishes nothing; she asks about what is on offer now
+assert yes_to(turn_right)
+assert road_offers(pass_ahead)
+assert asker_drives
+assert helm(assisted)
+run 50
+state

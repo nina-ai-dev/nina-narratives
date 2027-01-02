@@ -78,9 +78,9 @@ world.
   inputs wait for the car's assistance signals.
 - `wakefulness`: its types are the states of one reading, which is right; the reading (the driver's state) has no
   sensor yet. It is told by a table of her world when the radar is in.
-- `latch`: its rules are an interlock (a deed on a class barred by the state of the car) and read the same thing as
-  `fields/car-conditions.yaml`, which her host and the plugin already hold. One of the two goes: the table stays,
-  and `lock_engaged` becomes `stands` of the class lock.
+- `latch` is restated: the car's interlock over any deed and class of `fields/car-conditions.yaml`, from which its
+  facts are made (`ontology/tools/conditions.py`, held by a test). That a lock is closed is `class_stands(lock,
+  closed)` (`interfaces/car/car_standing`), which nothing tells yet.
 - `listener`: extends moment's `weight`; small, and fed by nothing (`quiet_for`).
 
 **Says again what a general unit says, in words of its own:**

@@ -1,0 +1,5 @@
+% she does not offer to open a door on the way (control)
+assert car(parked)
+assert idea(open,door)
+run 50
+state

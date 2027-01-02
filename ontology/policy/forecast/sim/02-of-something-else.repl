@@ -1,0 +1,6 @@
+% a change of one estimate is said of that one
+assert estimate_stands(journey)
+assert estimate_stands(rain)
+assert value_moved(rain,forecast)
+run 50
+state

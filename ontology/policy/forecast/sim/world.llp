@@ -1,0 +1,8 @@
+catalog onto_forecast_sim 1.
+layers (dyn).
+stages (act).
+include "../../../classes/classes.llp".
+include "../../../classes/facts.llp".
+include "../../evidence/evidence.llp".
+include "../../evidence/facts.llp".
+include "../forecast.llp".

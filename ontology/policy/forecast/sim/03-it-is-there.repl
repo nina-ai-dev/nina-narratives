@@ -1,0 +1,5 @@
+% what is read takes the place of the estimate
+assert estimate_stands(journey)
+assert value_moved(journey,sensed)
+run 50
+state

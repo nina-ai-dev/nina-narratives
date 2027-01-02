@@ -1,0 +1,7 @@
+% it was still on offer (control)
+assert yes_to(turn_right)
+assert road_offers(turn_right)
+assert asker_drives
+assert helm(assisted)
+run 50
+state

@@ -1,0 +1,6 @@
+% of that one it does (control)
+assert fit_asked(stop)
+assert room_at(stop,fits)
+assert way_out_at(stop,fits)
+run 50
+state

@@ -1,0 +1,7 @@
+% a door is not shut from here on the way; a window is
+assert asker(member)
+assert car(started)
+assert asked(shut,door)
+assert asked(shut,lock)
+run 50
+state

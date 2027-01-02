@@ -1,0 +1,5 @@
+% an estimate somebody was told has changed: she says so, and it stands
+assert estimate_stands(journey)
+assert value_moved(journey,forecast)
+run 50
+state

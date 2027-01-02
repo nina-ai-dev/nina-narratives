@@ -1,0 +1,6 @@
+% the car fits and a door cannot be opened: only the car is said to fit
+assert fit_asked(stop)
+assert room_at(stop,fits)
+assert way_out_at(stop,no_fit)
+run 50
+state

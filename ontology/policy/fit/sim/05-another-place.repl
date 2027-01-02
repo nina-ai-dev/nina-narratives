@@ -1,0 +1,6 @@
+% what was measured of one kind of place answers for no other
+assert fit_asked(place)
+assert room_at(stop,fits)
+assert way_out_at(stop,fits)
+run 50
+state

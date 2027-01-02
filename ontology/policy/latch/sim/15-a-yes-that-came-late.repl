@@ -1,0 +1,5 @@
+% a yes given while parked does not unlock on the way
+assert car(driving)
+assert release(open,lock)
+run 50
+state

@@ -1,0 +1,6 @@
+% the row of a class holds for what is under it
+assert asker(member)
+assert car(driving)
+assert asked(open,hatch)
+run 50
+state

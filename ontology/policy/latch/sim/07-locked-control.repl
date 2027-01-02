@@ -1,6 +1,6 @@
 % locked (control)
 assert asker(member)
 assert car(parked)
-assert lock_engaged
+assert class_stands(lock,closed)
 run 50
 state

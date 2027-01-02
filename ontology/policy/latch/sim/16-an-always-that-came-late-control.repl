@@ -1,0 +1,5 @@
+% an always does not unlock on the way (control)
+assert car(parked)
+assert release_always(open,lock)
+run 50
+state

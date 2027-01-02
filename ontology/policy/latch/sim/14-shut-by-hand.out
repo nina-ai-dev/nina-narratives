@@ -1,0 +1,5 @@
+asker(member) 1
+car(started) 1
+latch_says(park_first) 2
+turned_away(shut,door) 1
+turned_away(shut,lock) 1

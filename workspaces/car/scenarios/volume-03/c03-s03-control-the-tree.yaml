@@ -2,6 +2,6 @@ scene: V03-C03-S03
 director: ../../domains/director
 beats:
   - says: The tree is on the empty side. There is room for Vera to get out.
-    tells: [fit_question, body_fits, exit_clear]
-    expect: [context_says(both_fit)]
-    never: [context_says(car_only), pass_on]
+    tells: [fit_asked(place), "room_at(place,fits)", "way_out_at(place,fits)"]
+    expect: ["fit_says(place,both_fit)"]
+    never: ["fit_says(place,car_only)", pass_on]

@@ -1,0 +1,7 @@
+% a rider's yes is the driver's to give
+assert yes_to(lane_left)
+assert road_offers(lane_left)
+assert asker_rides
+assert helm(assisted)
+run 50
+state

@@ -19,7 +19,7 @@ import contracts as world_contracts   # noqa: E402  (the checker of interfaces/w
 
 METISC = os.environ.get("METISC", "")
 CONTRACTS = world_contracts.load(HERE)
-NAMES = ("car_cabin", "car_company", "car_faults", "car_reach", "car_signals", "car_state", "car_things")
+NAMES = ("car_cabin", "car_company", "car_faults", "car_fit", "car_forecast", "car_reach", "car_signals", "car_standing", "car_state", "car_things")
 SOURCE = re.compile(r"Vehicle\.[A-Z]|\bCAN\b|\bVSS\b|(?i:flexray|kuksa|databroker|tipc|grpc)|0x[0-9a-fA-F]{2,}")
 
 
@@ -91,6 +91,10 @@ def test_a_family_in_a_contract_is_the_type_in_its_declarations():
         assert CONTRACTS["car_things"]["ports"][port]["family"] == types("car_things")[family], port
         assert CONTRACTS["car_things"]["ports"][port]["unknown"] == types("car_things")[family][-1], port
     assert sum("Tilted is not closed" in c for c in CONTRACTS["car_things"]["contract"]) == 1
+    # by class, for her director: the one family of words of car_things, declared there
+    assert CONTRACTS["car_standing"]["ports"]["standing_of_class"]["family"] == types("car_things")["stands"] and types("car_standing") == {}
+    for port in ("room", "way_out"):
+        assert CONTRACTS["car_fit"]["ports"][port]["family"] == types("car_fit")["fit"], port
     # said once, for every thing: a whole that cannot be moved is refused, never done on a part in its place
     assert sum("never carried out on a part in the whole's place" in c for c in CONTRACTS["car_reach"]["contract"]) == 1
     # the climate plugin's four readings are members of the one family, as it named them
@@ -158,6 +162,20 @@ def test_the_referent_units_readings_are_the_contracts():
     assert set(re.findall(r"\breported\((\w+)\)", facts)) == set(types("car_things")["condition"]) - {"condition_unknown"}
 
 
+def test_a_directors_unit_reads_its_contract_word_for_word():
+    """The unit that reads a contract declares its preds with the same arguments and its family with the same members."""
+    for contract, unit, family in (("car_standing", "latch", "stands"), ("car_forecast", "forecast", None), ("car_fit", "fit", "fit")):
+        folder = ROOT / "ontology" / "policy" / unit
+        text = re.sub(r"%.*", "", "".join(p.read_text() for p in sorted(folder.glob("*.llp"))))
+        assert declared(contract), contract
+        for p, args in declared(contract).items():
+            m = re.search(rf"^pred {p}\(([^)]*)\)", text, re.M)
+            assert m and [a.strip() for a in m.group(1).split(",")] == args, (unit, p)
+        if family:
+            own = re.search(rf"^type {family} \{{([^}}]*)\}}", text, re.M).group(1).split()
+            assert own == types("car_things" if contract == "car_standing" else contract)[family], unit
+
+
 def test_the_driving_units_car_state_is_the_contracts():
     """Her director's driving unit declares the family itself (two programs, until the unit includes the contract)."""
     driving = (ROOT / "ontology" / "policy" / "driving" / "facts.llp").read_text() + (ROOT / "ontology" / "policy" / "driving" / "driving.llp").read_text()
@@ -189,7 +207,7 @@ def test_no_name_is_a_signal_path_a_frame_or_a_transport():
 
 @pytest.mark.skipif(not METISC, reason="needs METISC")
 def test_the_declarations_compile_together_in_one_program_and_each_reading_can_be_read():
-    names = sorted({t for n in NAMES for m in re.finditer(r"^types \(([^)]*)\)\.", (HERE / f"{n}.llp").read_text(), re.M) for t in m.group(1).split()})
+    names = sorted({t for n in NAMES for m in re.finditer(r"^types \(([^)]*)\)\.", (HERE / f"{n}.llp").read_text(), re.M) for t in m.group(1).split()} - {t for n in NAMES for t in types(n)})
     preds = {p: args for n in NAMES for p, args in declared(n).items()}
     with tempfile.TemporaryDirectory() as tmp:
         for n in NAMES:

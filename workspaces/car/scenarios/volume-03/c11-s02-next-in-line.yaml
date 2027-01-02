@@ -2,15 +2,15 @@ scene: V03-C11-S02
 director: ../../domains/director
 beats:
   - says: They are talking about lorries. Take the next one.
-    tells: [helm(assisted), asker_drives, next_one, road_topic(pass_ahead)]
+    tells: [helm(assisted), asker_drives, next_one, road_offers(pass_ahead)]
     expect: [ask_afresh(pass_ahead)]
     never: [pass_on, wish_out, ask_afresh(turn_right)]
   - says: The hospital turning is past. A yes about that turn cannot authorise passing.
-    tells: [helm(assisted), asker_drives, option_yes(turn_right), option_passed(turn_right), road_topic(pass_ahead)]
-    expect: [missed_option(turn_right), ask_afresh(pass_ahead)]
+    tells: [helm(assisted), asker_drives, yes_to(turn_right), road_offers(pass_ahead)]
+    expect: [not_offered(turn_right), ask_afresh(pass_ahead)]
     never: [pass_on, wish_out]
   - says: Yes, the lorry in front. The driver confirms the current opportunity.
-    tells: [helm(assisted), asker_drives, option_yes(pass_ahead), same_option(pass_ahead), road_topic(pass_ahead)]
+    tells: [helm(assisted), asker_drives, yes_to(pass_ahead), road_offers(pass_ahead)]
     expect: [pass_on(pass_ahead), 'wish_out(pass_ahead,not_told)']
     never: [ask_afresh, pass_on(turn_right), wish_met]
   - says: The car agrees. It has not yet passed.

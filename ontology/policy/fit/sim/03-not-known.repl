@@ -1,0 +1,6 @@
+% what is not known, or not told, is no yes
+assert fit_asked(stop)
+assert room_at(stop,fit_unknown)
+assert way_out_at(stop,fits)
+run 50
+state

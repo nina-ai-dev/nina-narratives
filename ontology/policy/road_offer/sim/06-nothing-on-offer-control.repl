@@ -1,0 +1,7 @@
+% on offer, and the car does not help: helm says so (control)
+assert yes_to(pass_ahead)
+assert road_offers(pass_ahead)
+assert asker_drives
+assert helm(by_hand)
+run 50
+state

@@ -1,0 +1,6 @@
+% a small deed: barred where the car's state is not known, and done while it drives
+assert asker(member)
+assert car(state_unknown)
+assert asked(open,window)
+run 50
+state

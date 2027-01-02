@@ -1,0 +1,4 @@
+% nothing is told (control)
+assert fit_asked(stop)
+run 50
+state

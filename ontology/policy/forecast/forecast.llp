@@ -1,0 +1,28 @@
+% ontology/policy/forecast: an estimate she told a person, and its change. An estimate is what her world knows of a
+% class with the origin forecast (policy/evidence): how far something goes, when something is over. She says that it
+% changed to people who were told it, once for each change, and not as a fact; what is read or reported in its place
+% ends it, for that is believed over a forecast. The value is the world's and rides beside the atom. No rule names
+% what is foretold. V03-C07-S02.
+% Once for each change needs no span of behavior/again's: the edge is spent, and her world tells it by bands
+% (interfaces/car/car_forecast).
+% Kept between beats (the director's keeps.yaml): estimate_stands.
+% needs: classes evidence
+catalog onto_forecast 1.
+types (class origin).
+namespace forecast produce (dyn).
+pred estimate_told(class, origin) : forecast.   % an edge, the turn's: a value of it was told to a person, and where it came from
+pred value_moved(class, origin) : forecast.     % an edge, her world's: it is not what it was
+pred estimate_stands(class) : forecast.         % kept: a person was told an estimate of it, and no more than that is known
+pred say_revision(class) : forecast.            % out: the estimate has changed, and what it is now
+
+stage act {
+  %% My estimate of the {K} has changed.
+  estimate_changes [dyn] : value_moved(K, forecast) * $estimate_stands(K) -o say_revision(K).
+  %% (the {K}: it is {O} now, and my estimate is over)
+  estimate_over [dyn] : value_moved(K, O) * beats(O, forecast) * estimate_stands(K) -o ().
+}
+% one estimate of a thing stands, however often it was told
+%% (I told you my estimate of the {K} before)
+qui estimate_same [dyn] : act * estimate_told(K, forecast) * estimate_stands(K) -o act * estimate_stands(K) @first.
+%% You have my estimate of the {K}.
+qui estimate_kept [dyn] : act * estimate_told(K, forecast) -o act * estimate_stands(K).

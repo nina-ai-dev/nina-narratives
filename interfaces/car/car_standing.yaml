@@ -1,0 +1,24 @@
+# car_standing: how the things that belong to what a person asked for stand, by class: what her director reads of
+# car_things' standing, which is about one thing and is the plugin's. Its one reader is the interlock
+# (ontology/policy/latch): a door whose lock is closed is not opened from here.
+family: car_standing
+version: 1
+owner: world
+ports:
+  standing_of_class:
+    world_port: standing_of_class
+    keys: [class]
+    gives: "class_stands(class, stands)"
+    family: [opened, closed, ajar, stands_unknown]   # car_things' own, exclusive for a class
+    unknown: stands_unknown                          # never closed, and never taken for opened
+edges: []
+commands: {}                     # read-only
+receipts: {via: none}
+freshness: {feed_down: unknown, session_change: unknown}
+consumers: [director]
+contract:
+  - "Told with an asking and withdrawn when it is settled: it is about the thing the person named (car_things: asked_of) and what belongs to it, never about the car's other things of that class."
+  - "Who tells it: her host, from the standing (car_things) of the things that are part of the thing asked for (part_of) or are at its place, each under its class. The plugin that keeps them says how they stand."
+  - "Exactly one for a class. Where two things of a class belong to what was asked for (a lock and a child lock), closed is given when either is closed, then stands_unknown when either is not heard of, then the other."
+  - "stands_unknown holds nothing and frees nothing: her rules say a lock is closed only when it is told so, and the plugin that keeps the thing still refuses on what it knows."
+  - "No individual, no place and no source's word is in the atom."

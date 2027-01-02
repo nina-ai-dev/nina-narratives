@@ -1,0 +1,7 @@
+% car_forecast: that what her world knows of something has moved, with where it has it from, as her rules read it
+% (car_forecast.yaml). Declarations only. What it is a forecast of is a class of hers (how far the traction_battery
+% still goes, when the charging is over); the number, its unit and its age stay her world's.
+catalog car_forecast_iface 1.
+types (class origin).
+namespace car_forecast_iface produce (dyn).
+pred value_moved(class, origin) : car_forecast_iface.    % told once: it is not what it was

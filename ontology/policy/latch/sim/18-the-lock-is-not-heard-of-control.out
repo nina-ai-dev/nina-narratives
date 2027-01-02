@@ -1,0 +1,4 @@
+asker(owner) 1
+car(parked) 1
+class_stands(lock,closed) 1
+go(open,lock) 1

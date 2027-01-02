@@ -1,0 +1,24 @@
+# car_forecast: that an estimate of something in the car has changed, or that it is no estimate any more. An estimate is a value of one of her classes with the origin `forecast` (ontology/policy/evidence), whatever
+# made it: how far the traction_battery goes, when the charging is over, when a journey ends. Its reader is
+# ontology/policy/forecast.
+family: car_forecast
+version: 1
+owner: world
+ports:
+  forecast:
+    world_port: forecast
+    keys: [class]
+    gives: "value_moved(class, origin)"
+    unknown: withdrawn             # no estimate: nothing moved, and nothing is taken back
+bands: {share: 0.1}                # moved: by a tenth or more (a first setting of 2027-01-02, measured on no car)
+edges: []
+commands: {}                     # read-only
+receipts: {via: none}
+freshness: {feed_down: unknown, session_change: unknown}
+consumers: [director]
+contract:
+  - "value_moved(K, forecast), once, when the estimate for K differs by bands.share or more from what it was at the last value_moved(K, forecast), or from the first one. A slow drift is told once it has come to that; a value that swings inside the band is told by nothing."
+  - "Whether a person was ever told the estimate is not her world's to know: her rules keep that, and say nothing of a change in what nobody was told."
+  - "value_moved(K, sensed) or (K, reported), once, when what was foretold is there: the charging is over, the place is reached. Her rules then drop the estimate."
+  - "What kind of thing K is comes from the table of whoever makes the estimate, in her classes; a source's own name for it is in no atom."
+  - "The value itself goes to her words by the tool that reads it, never by an atom; it is said as an estimate."

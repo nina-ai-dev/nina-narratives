@@ -1,0 +1,30 @@
+# car_fit: whether the car can stand at a place, and whether its people can get out there. Two readings, because the
+# one does not follow from the other (a bay that fits the car, with a tree beside the occupied door). The place is a
+# class of hers (place, stop). Its reader is ontology/policy/fit.
+family: car_fit
+version: 1
+owner: world
+ports:
+  room:
+    world_port: room
+    keys: [class]
+    gives: "room_at(class, fit)"
+    family: [fits, no_fit, fit_unknown]
+    unknown: fit_unknown           # never fits
+  way_out:
+    world_port: way_out
+    keys: [class]
+    gives: "way_out_at(class, fit)"
+    family: [fits, no_fit, fit_unknown]
+    unknown: fit_unknown           # never fits
+edges: []
+commands: {}                     # read-only: nothing here parks the car
+receipts: {via: none}
+freshness: {feed_down: unknown, session_change: unknown}
+consumers: [director]
+contract:
+  - "Told with the question, of the place the question is about, and withdrawn after: the next place is asked and measured anew."
+  - "room_at fits only where the place has been measured against the car's own size, mirrors and all; a marked bay is no measure."
+  - "way_out_at fits only when it is so for every side somebody sits at (car_cabin: occupancy). One such side that is not measured is fit_unknown, one that is blocked is no_fit; a seat nobody sits in does not count."
+  - "Who tells them: what measures the car's surroundings. Nothing in the car's signals does today, and until something does both are fit_unknown."
+  - "No distance, no position and no person is in an atom."

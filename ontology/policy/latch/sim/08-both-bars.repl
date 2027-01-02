@@ -1,7 +1,7 @@
 % both bars
 assert asker(owner)
 assert car(driving)
-assert lock_engaged
+assert class_stands(lock,closed)
 assert asked(open,door)
 run 50
 state

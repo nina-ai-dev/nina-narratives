@@ -1,0 +1,6 @@
+% there is room for the car, and for the people to get out
+assert fit_asked(stop)
+assert room_at(stop,fits)
+assert way_out_at(stop,fits)
+run 50
+state

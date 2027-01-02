@@ -1,0 +1,6 @@
+% a yes while nothing is on offer wishes nothing
+assert yes_to(pass_ahead)
+assert asker_drives
+assert helm(assisted)
+run 50
+state

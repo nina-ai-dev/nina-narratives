@@ -1,33 +1,64 @@
-% V03-C05-S02, C06-S02, C06-S03. Only the current request, never a confirmation or a suggestion.
-% needs: agency authority driving wakefulness
-catalog onto_latch 1.
-types (latch_word role car_state class deed).
-bwd at_latch(deed, class).
-bwd parking_bar(car_state, latch_word).
+% ontology/policy/latch: the car's interlock. A deed on a class that the state of the car bars is not carried out,
+% whoever asked, and she says why. Which deed, which class, which state: fields/car-conditions.yaml, the one table her
+% host and the plugin read too (conditions.llp is made from it). No rule here names a deed, a class or a state.
+% Nothing barred is kept for later: when the car is parked it is asked anew. V03-C05-S02, C06-S02, C06-S03.
+% needs: classes activity agency authority security driving
+catalog onto_latch 2.
+types (deed class role car_state stands latch_word latch_yes).
+bwd refuses(deed, class, car_state).          % the table (conditions.llp): barred in that state
+bwd admits(deed, class, car_state).           % ... and not barred in this one: one of the two for every state
+bwd unoffered(deed, class, car_state).        % ... carried out when asked, and never on an idea of her own
+bwd state_word(car_state, latch_word).        % what she says of a state that bars
+bwd on_asking(deed, class, latch_yes).        % whether the asking is the yes to a lasting deed of the table
+bwd held_shut(deed, class, class, stands).    % the deed on the first class is held while the second stands so
+bwd bars(deed, class, car_state).             % the same for every class under the table's
+bwd clears(deed, class, car_state).
+bwd asks_yes(deed, class, latch_yes).
+bwd never_hers(deed, class, car_state).
+bwd flaw_latch(deed, class, car_state).       % barred and not barred
+bars(D, K, S) :- refuses(D, J, S), above(K, J).
+clears(D, K, S) :- admits(D, J, S), above(K, J).
+asks_yes(D, K, Y) :- on_asking(D, J, Y), above(K, J).
+never_hers(D, K, S) :- bars(D, K, S).
+never_hers(D, K, S) :- unoffered(D, J, S), above(K, J).
+flaw_latch(D, K, S) :- bars(D, K, S), clears(D, K, S).
 
 namespace latch produce (dyn).
-pred lock_engaged : latch.              % reading for the requested thing, any applicable lock
-pred latch_says(latch_word) : latch.    % out, one reason
-pred latch_check(deed, class) : latch.
-pred latch_parked(deed, class) : latch.
+pred class_stands(class, stands) : latch.               % a reading: how the thing of that class stands that belongs to what was asked for
+pred latch_says(latch_word) : latch.                    % out, one reason
+pred latch_check(deed, class, latch_yes) : latch.       % within the question: is the car in a state for it?
+pred latch_free(deed, class, latch_yes) : latch.        % ... it is: does anything else hold it?
 
 stage act {
-  %% I cannot open it from here. The car must be parked.
-  latch_bar [dyn] : latch_check(D, K) * at_latch(D, K) * $car(S) * parking_bar(S, W)
-      -o turned_away(D, K) * latch_says(W).
-  %% The car is parked. I check the lock.
-  latch_stop [dyn] : latch_check(D, K) * at_latch(D, K) * $car(S) * drive_over(S) -o latch_parked(D, K).
-  %% It is locked.
-  latch_locked [dyn] : latch_parked(D, K) * at_latch(D, K) * $lock_engaged -o turned_away(D, K) * latch_says(secured_door).
+  %% I cannot {D} the {K} from here as the car is now.
+  latch_bar [dyn] : latch_check(D, K, Y) * $car(S) * bars(D, K, S) * state_word(S, W) -o turned_away(D, K) * latch_says(W).
+  %% The car is {S}: so far I can {D} the {K}.
+  latch_clear [dyn] : latch_check(D, K, Y) * $car(S) * clears(D, K, S) -o latch_free(D, K, Y).
+  %% The {J} is {H}: I cannot {D} the {K}.
+  latch_locked [dyn] : latch_free(D, K, Y) * $class_stands(J, H) * held_shut(D, K, J, H) -o turned_away(D, K) * latch_says(secured_door).
+  % ── what is decided already by the time it gets here: a small deed, and a yes given while the car stood ──
+  %% I do not {D} the {K} as the car is now.
+  latch_go [dyn] : go(D, K) * $car(S) * bars(D, K, S) * state_word(S, W) -o turned_away(D, K) * latch_says(W).
+  %% You said yes to it, and the car is no longer in a state for it: I do not {D} the {K}.
+  latch_release [dyn] : release(D, K) * $car(S) * bars(D, K, S) * state_word(S, W) -o turned_away(D, K) * latch_says(W).
+  %% You said always to it, and the car is not in a state for it now: I do not {D} the {K}.
+  latch_always [dyn] : release_always(D, K) * $car(S) * bars(D, K, S) * state_word(S, W) -o turned_away(D, K) * latch_says(W).
+  %% (to {D} a {K} is no idea for a car that is {S})
+  latch_own [dyn] : propose(D, K) * milding(D, K) * $car(S) * never_hers(D, K, S) -o ().
+  % a lasting idea of hers is doubted and put to a person (agency: own_doubted): not offered either
+  %% (I do not offer to {D} a {K} while the car is {S})
+  latch_offer [dyn] : suggest(D, K) * $car(S) * never_hers(D, K, S) -o ().
 }
-% After agency and before consent_default. The owner's review has already become weigh.
-%% You asked me to {D} the {K}. I check whether we are parked.
-qui latch_weighed [dyn] : act * held(D, K) * weigh(D, K) * at_latch(D, K) * $asker(R) * people_role(R) * authorized(R, D)
-    -o act * latch_check(D, K) @first.
-%% You asked me to {D} the {K}. I check whether we are parked.
-qui latch_review [dyn] : act * held(D, K) * review_lasting(R, D, K) * at_latch(D, K) * people_role(R) * authorized(R, D)
-    -o act * latch_check(D, K) @first.
-%% I cannot tell whether we are parked.
-qui latch_missing [dyn] : act * latch_check(D, K) * at_latch(D, K) -o act * turned_away(D, K) * latch_says(parking_unread).
+% A lasting deed is held first: agency and influence have spoken, and these come before consent_default.
+% (asks_yes again in the last three: only a deed of the table gets here, and so no other is compiled.)
+%% You asked me to {D} the {K}. I check whether the car is in a state for it.
+qui latch_weighed [dyn] : act * held(D, K) * weigh(D, K) * asks_yes(D, K, Y) -o act * latch_check(D, K, asking_is_yes) @first.
+%% You asked me to {D} the {K}. I check whether the car is in a state for it.
+qui latch_review [dyn] : act * held(D, K) * review_lasting(R, D, K) * asks_yes(D, K, Y) * people_role(R) * authorized(R, D)
+    -o act * latch_check(D, K, Y) @first.
+%% I cannot tell whether the car is parked.
+qui latch_missing [dyn] : act * latch_check(D, K, Y) * asks_yes(D, K, Z) -o act * turned_away(D, K) * latch_says(parking_unread).
 %% I will {D} the {K}.
-qui latch_pass [dyn] : act * latch_parked(D, K) * at_latch(D, K) -o act * go(D, K).
+qui latch_pass [dyn] : act * latch_free(D, K, asking_is_yes) * asks_yes(D, K, Z) -o act * go(D, K).
+%% The car is in a state for it. May I {D} the {K}?
+qui latch_ask [dyn] : act * latch_free(D, K, ask_still) * asks_yes(D, K, ask_still) -o act * held(D, K) * doubt(D, K).

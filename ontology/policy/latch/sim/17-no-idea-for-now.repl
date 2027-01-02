@@ -1,0 +1,5 @@
+% an idea of her own that the state bars is not carried out
+assert car(state_unknown)
+assert idea(open,window)
+run 50
+state

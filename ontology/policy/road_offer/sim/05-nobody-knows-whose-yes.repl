@@ -1,0 +1,7 @@
+% a voice whose place is not known wishes nothing
+assert yes_to(pass_ahead)
+assert road_offers(pass_ahead)
+assert asker_unplaced
+assert helm(assisted)
+run 50
+state

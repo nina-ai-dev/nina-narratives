@@ -1,0 +1,7 @@
+% nor does it with "the next one" (control)
+assert next_one
+assert road_offers(pass_ahead)
+assert asker_unplaced
+assert helm(assisted)
+run 50
+state

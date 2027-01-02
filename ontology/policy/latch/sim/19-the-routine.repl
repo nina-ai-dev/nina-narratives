@@ -1,0 +1,7 @@
+% what was allowed once for always waits for the car as well
+assert asker(standing)
+assert consented(open,lock)
+assert car(driving)
+assert asked(open,lock)
+run 50
+state

@@ -1,0 +1,4 @@
+catalog onto_fit_facts 1.
+% does it fit: the car's contract (interfaces/car/car_fit, held equal by a test)
+type fit {fits no_fit fit_unknown}.
+type fit_word {both_fit car_only no_room fit_unconfirmed}.

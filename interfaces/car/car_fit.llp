@@ -1,0 +1,8 @@
+% car_fit: whether the car can stand at a place and whether the people in it can get out there, as her rules read it
+% (car_fit.yaml). Declarations only. Two readings, each with its own unknown, both of a place of a class of hers.
+catalog car_fit_iface 1.
+types (class).
+type fit {fits no_fit fit_unknown}.
+namespace car_fit_iface produce (dyn).
+pred room_at(class, fit) : car_fit_iface.      % a reading: the car can stand there
+pred way_out_at(class, fit) : car_fit_iface.   % a reading: each side somebody sits at can be left there

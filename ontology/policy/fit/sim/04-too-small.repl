@@ -1,0 +1,6 @@
+% a place that is too small is said as such
+assert fit_asked(stop)
+assert room_at(stop,no_fit)
+assert way_out_at(stop,fits)
+run 50
+state

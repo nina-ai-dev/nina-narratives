@@ -1,0 +1,6 @@
+% a small deed: barred where the car's state is not known, and done while it drives (control)
+assert asker(member)
+assert car(driving)
+assert asked(open,window)
+run 50
+state
