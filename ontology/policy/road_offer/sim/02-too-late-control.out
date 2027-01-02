@@ -1,5 +1,5 @@
 asker_drives 1
 helm(assisted) 1
-pass_on(turn_right) 1
-road_offers(turn_right) 1
-wish_out(turn_right,not_told) 1
+pass_on(begin,right_turn) 1
+road_offers(begin,right_turn) 1
+wish_out(begin,right_turn,not_told) 1

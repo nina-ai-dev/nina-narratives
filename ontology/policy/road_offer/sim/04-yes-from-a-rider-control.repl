@@ -1,6 +1,6 @@
 % the wheel is being handed over: she is silent (control)
-assert yes_to(lane_left)
-assert road_offers(lane_left)
+assert yes_to(begin,left_lane_change)
+assert road_offers(begin,left_lane_change)
 assert asker_rides
 assert helm(handing_over)
 run 50

@@ -4,4 +4,4 @@ headed(straight_on) 1
 helm(assisted) 1
 road(busy) 1
 rouse 1
-wish_back(pass_ahead) 1
+wish_back(begin,overtaking) 1

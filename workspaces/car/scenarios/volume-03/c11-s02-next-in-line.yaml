@@ -2,20 +2,20 @@ scene: V03-C11-S02
 director: ../../domains/director
 beats:
   - says: They are talking about lorries. Take the next one.
-    tells: [helm(assisted), asker_drives, next_one, road_offers(pass_ahead)]
-    expect: [ask_afresh(pass_ahead)]
-    never: [pass_on, wish_out, ask_afresh(turn_right)]
+    tells: [helm(assisted), asker_drives, next_one, "road_offers(begin,overtaking)"]
+    expect: ["ask_afresh(begin,overtaking)"]
+    never: [pass_on, wish_out, "ask_afresh(begin,right_turn)"]
   - says: The hospital turning is past. A yes about that turn cannot authorise passing.
-    tells: [helm(assisted), asker_drives, yes_to(turn_right), road_offers(pass_ahead)]
-    expect: [not_offered(turn_right), ask_afresh(pass_ahead)]
+    tells: [helm(assisted), asker_drives, "yes_to(begin,right_turn)", "road_offers(begin,overtaking)"]
+    expect: ["not_offered(begin,right_turn)", "ask_afresh(begin,overtaking)"]
     never: [pass_on, wish_out]
   - says: Yes, the lorry in front. The driver confirms the current opportunity.
-    tells: [helm(assisted), asker_drives, yes_to(pass_ahead), road_offers(pass_ahead)]
-    expect: [pass_on(pass_ahead), 'wish_out(pass_ahead,not_told)']
-    never: [ask_afresh, pass_on(turn_right), wish_met]
+    tells: [helm(assisted), asker_drives, "yes_to(begin,overtaking)", "road_offers(begin,overtaking)"]
+    expect: ["pass_on(begin,overtaking)", 'wish_out(begin,overtaking,not_told)']
+    never: [ask_afresh, "pass_on(begin,right_turn)", wish_met]
   - says: The car agrees. It has not yet passed.
-    tells: [helm(assisted), 'road_says(pass_ahead,road_takes)']
-    expect: ['helm_says(pass_ahead,will_do)']
+    tells: [helm(assisted), 'road_says(begin,overtaking,road_takes)']
+    expect: ['helm_says(begin,overtaking,will_do)']
     never: [wish_met, pass_on]
   - says: Felix asks about the wait.
     tells: [helm(assisted), asker_rides, road(calm), word_due(direct_reply)]

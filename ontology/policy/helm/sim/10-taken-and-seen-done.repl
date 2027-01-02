@@ -1,12 +1,12 @@
 % It is taken: said once. Later it is seen done: nothing is said, and nothing stands.
 assert asker_drives
 assert helm(assisted)
-assert driving_wish(pass_ahead)
+assert driving_wish(begin,overtaking)
 run 20
-retract pass_on(pass_ahead)
-assert road_says(pass_ahead,road_takes)
+retract pass_on(begin,overtaking)
+assert road_says(begin,overtaking,road_takes)
 run 20
-retract helm_says(pass_ahead,will_do)
-assert road_seen(pass_ahead)
+retract helm_says(begin,overtaking,will_do)
+assert road_seen(begin,overtaking)
 run 20
 state

@@ -7,6 +7,7 @@ type car_system < class { vehicle_system braking steering wheels restraint tract
 type car_group < car_system { vehicle_control power_unit}.
 type car_lock < class { cable_lock}.
 type car_seat < class { seat_adjusting}.
+type car_driving < class { driving_pace left_lane_change right_lane_change left_turn right_turn overtaking driving_on}.
 sub_class(vehicle_system, function).
 sub_class(braking, vehicle_control). disjoint(braking, steering).
 sub_class(steering, vehicle_control).
@@ -28,3 +29,10 @@ sub_class(vehicle_control, vehicle_system).
 sub_class(power_unit, vehicle_system).
 sub_class(cable_lock, lock).
 sub_class(seat_adjusting, adjusting).
+sub_class(driving_pace, occurrence).
+sub_class(left_lane_change, occurrence). disjoint(left_lane_change, right_lane_change).
+sub_class(right_lane_change, occurrence).
+sub_class(left_turn, occurrence). disjoint(left_turn, right_turn).
+sub_class(right_turn, occurrence).
+sub_class(overtaking, occurrence).
+sub_class(driving_on, occurrence).

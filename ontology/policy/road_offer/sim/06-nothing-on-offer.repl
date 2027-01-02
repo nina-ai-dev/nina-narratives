@@ -1,5 +1,5 @@
 % a yes while nothing is on offer wishes nothing
-assert yes_to(pass_ahead)
+assert yes_to(begin,overtaking)
 assert asker_drives
 assert helm(assisted)
 run 50

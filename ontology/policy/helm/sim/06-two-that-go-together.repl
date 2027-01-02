@@ -1,9 +1,9 @@
 % A lane and a pace do not oppose each other: both stand.
 assert asker_drives
 assert helm(assisted)
-assert driving_wish(lane_left)
+assert driving_wish(begin,left_lane_change)
 run 20
-retract pass_on(lane_left)
-assert driving_wish(pace_easy)
+retract pass_on(begin,left_lane_change)
+assert driving_wish(lower,driving_pace)
 run 20
 state

@@ -1,10 +1,10 @@
 % Review 2, 4: taken and seen done in one step: nothing is said.
 assert asker_drives
 assert helm(assisted)
-assert driving_wish(pass_ahead)
+assert driving_wish(begin,overtaking)
 run 20
-retract pass_on(pass_ahead)
-assert road_says(pass_ahead,road_takes)
-assert road_seen(pass_ahead)
+retract pass_on(begin,overtaking)
+assert road_says(begin,overtaking,road_takes)
+assert road_seen(begin,overtaking)
 run 20
 state

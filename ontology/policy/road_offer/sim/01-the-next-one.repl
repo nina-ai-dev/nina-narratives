@@ -1,6 +1,6 @@
 % "the next one": she asks whether it is the one on offer
 assert next_one
-assert road_offers(pass_ahead)
+assert road_offers(begin,overtaking)
 assert asker_drives
 run 50
 state

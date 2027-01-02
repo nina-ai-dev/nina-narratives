@@ -52,7 +52,7 @@ On 2 January 2027, before this review and after it (`generality.py --table` for 
 | rules | 326 | 342 |
 | atoms they read that no rule makes | 97 | 76 |
 | of those, told by anything in her hosts | 11 | 34 |
-| types of their own that stand for things of the world | 7 | 1 (`manoeuvre`) |
+| types of their own that stand for things of the world | 7 | 0 |
 | inputs that hide their subject | 25 | 0 |
 
 The form is mended; the feeding is not. The scenes (`workspaces/car/scenarios`) pass, and that says less than it seems:
@@ -76,8 +76,11 @@ world.
 
 **General in form, with a vocabulary of its own:**
 
-- `helm`: `manoeuvre` (ten of them) are deeds of driving and belong to the vocabulary as deeds on a class; its four
-  inputs wait for the car's assistance signals.
+- `helm` was in this group and is restated: what a driver may wish of the driving is a deed of hers on a class
+  (`lower driving_pace`, `begin left_turn`, `begin overtaking`, `end driving_on`; `classes/car.llp`), and which two cannot
+  both be meant follows from `undoes` and `disjoint`. No deed applies to these classes, so a port that offers one is
+  refused by the compiler and `helm`, which asks who is at the wheel, is the one way to them. Its four inputs wait for
+  the car's assistance signals; the words for a wish come with them, as a port's dictionary, and not as a host's code.
 - `wakefulness`: its types are the states of one reading, which is right; the reading (the driver's state) has no
   sensor yet. It is told by a table of her world when the radar is in.
 - `latch` is restated: the car's interlock over any deed and class of `fields/car-conditions.yaml`, from which its
@@ -153,10 +156,10 @@ owe is feeding.
    plugin of tomorrow reports, `influence`'s harm and threat and `remedy`'s warning. `again`'s ten minutes are the
    home's gate still: the car's director leaves those rules out. A grave word breaks her own talk off; a guidance word
    passes by and waits for nothing. The state of the driver is none of its sources (`wakefulness`).
-4. **The vocabulary, done but for the manoeuvres.** The car's systems, the cable's lock and a seat's place are in the cut
+4. **The vocabulary: done.** The car's systems, the cable's lock, a seat's place and the things of the road are in the cut
    (`classes/car.llp`, a file only the car includes, so no image of a home moves), and a plugin's port can name them. A
    seat is apart from a mirror: what only a hand moves (`hand_only`: a seat's place, and every system of the car) is never
-   carried out on any way to it. `manoeuvre` is still helm's own.
+   carried out on any way to it.
 5. **`later` without code of its own; `credit`, `sharing`, `location`, `listener`, `helm`, `wakefulness` fed.**
 6. **The size.** This director has 250,210 ground rules. metisc writes two million on the usual stack since metis-lang
    42865af, which the car's package is built with (before: about 270,000; this repository is certified with the one of Nina's

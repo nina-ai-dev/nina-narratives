@@ -6,17 +6,17 @@ director: ../../domains/director
 beats:
   - says: "Nina, go a little slower. (Rosa)"
     stands: ["car(driving)", "road(calm)", "helm(assisted)", asker_rides]
-    tells: ["driving_wish(pace_easy)"]
-    expect: ["for_the_driver(pace_easy)"]
+    tells: ["driving_wish(lower,driving_pace)"]
+    expect: ["for_the_driver(lower,driving_pace)"]
     never: [pass_on, wish_out]
   - says: "All right. Nina, go a little slower. (the driver)"
     ends: [asker_rides]
     stands: [asker_drives]
-    tells: ["driving_wish(pace_easy)"]
-    expect: ["pass_on(pace_easy)", "wish_out(pace_easy,not_told)"]
-  - {says: (what drives agrees), tells: ["road_says(pace_easy,road_takes)"], expect: ["helm_says(pace_easy,will_do)", "wish_out(pace_easy,told_taken)"]}
-  - {says: (it slows down), tells: ["road_seen(pace_easy)"], never: [wish_out, helm_says]}
-  - {says: "And pass it when you can.", tells: ["driving_wish(pass_ahead)"], expect: ["pass_on(pass_ahead)"]}
-  - {says: (lorries in the next lane), tells: ["road_says(pass_ahead,road_not_now)"], expect: ["helm_says(pass_ahead,has_to_wait)"]}
-  - {says: (still lorries), tells: ["road_says(pass_ahead,road_not_now)"], expect: ["wish_out(pass_ahead,told_why)"], never: [helm_says]}
-  - {says: "Leave it.", tells: ["unwish(pass_ahead)"], expect: ["wish_back(pass_ahead)"], never: [wish_out]}
+    tells: ["driving_wish(lower,driving_pace)"]
+    expect: ["pass_on(lower,driving_pace)", "wish_out(lower,driving_pace,not_told)"]
+  - {says: (what drives agrees), tells: ["road_says(lower,driving_pace,road_takes)"], expect: ["helm_says(lower,driving_pace,will_do)", "wish_out(lower,driving_pace,told_taken)"]}
+  - {says: (it slows down), tells: ["road_seen(lower,driving_pace)"], never: [wish_out, helm_says]}
+  - {says: "And pass it when you can.", tells: ["driving_wish(begin,overtaking)"], expect: ["pass_on(begin,overtaking)"]}
+  - {says: (lorries in the next lane), tells: ["road_says(begin,overtaking,road_not_now)"], expect: ["helm_says(begin,overtaking,has_to_wait)"]}
+  - {says: (still lorries), tells: ["road_says(begin,overtaking,road_not_now)"], expect: ["wish_out(begin,overtaking,told_why)"], never: [helm_says]}
+  - {says: "Leave it.", tells: ["unwish(begin,overtaking)"], expect: ["wish_back(begin,overtaking)"], never: [wish_out]}

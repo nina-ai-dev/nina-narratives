@@ -1,4 +1,4 @@
 asker_drives 1
 helm(assisted) 1
-helm_says(pass_ahead,has_to_wait) 1
-wish_out(pass_ahead,told_both) 1
+helm_says(begin,overtaking,has_to_wait) 1
+wish_out(begin,overtaking,told_both) 1

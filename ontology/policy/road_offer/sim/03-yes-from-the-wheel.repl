@@ -1,6 +1,6 @@
 % a yes from the wheel to what is on offer is passed on as the driver's wish
-assert yes_to(pass_ahead)
-assert road_offers(pass_ahead)
+assert yes_to(begin,overtaking)
+assert road_offers(begin,overtaking)
 assert asker_drives
 assert helm(assisted)
 run 50

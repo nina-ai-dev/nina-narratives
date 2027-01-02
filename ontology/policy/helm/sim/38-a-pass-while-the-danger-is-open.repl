@@ -1,9 +1,9 @@
 % Review 3, 3: to stay behind stands, called, lost to the camera, and "pass it": the danger is open, so staying behind stands.
 assert helm(assisted)
 assert asker_drives
-assert driving_wish(stay_behind)
+assert driving_wish(end,overtaking)
 run 20
-retract pass_on(stay_behind)
+retract pass_on(end,overtaking)
 assert car(driving)
 assert road(calm)
 assert headed(straight_on)
@@ -15,6 +15,6 @@ retract road(busy)
 assert road(calm)
 assert calling(call_free)
 assert driver_is(driver_unread)
-assert driving_wish(pass_ahead)
+assert driving_wish(begin,overtaking)
 run 20
 state

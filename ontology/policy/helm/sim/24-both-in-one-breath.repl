@@ -1,7 +1,7 @@
 % Review 1, 10: pass it and stay behind it, in one breath: she asks which.
 assert asker_drives
 assert helm(assisted)
-assert driving_wish(pass_ahead)
-assert driving_wish(stay_behind)
+assert driving_wish(begin,overtaking)
+assert driving_wish(end,overtaking)
 run 20
 state

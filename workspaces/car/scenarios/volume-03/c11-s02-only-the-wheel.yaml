@@ -2,14 +2,14 @@ scene: V03-C11-S02
 director: ../../domains/director
 beats:
   - says: Felix says yes to passing.
-    tells: [helm(assisted), asker_rides, yes_to(pass_ahead), road_offers(pass_ahead)]
-    expect: [for_the_driver(pass_ahead)]
+    tells: [helm(assisted), asker_rides, "yes_to(begin,overtaking)", "road_offers(begin,overtaking)"]
+    expect: ["for_the_driver(begin,overtaking)"]
     never: [pass_on, wish_out]
   - says: The voice asking to change lanes is unplaced.
-    tells: [helm(assisted), asker_unplaced, next_one, road_offers(lane_left)]
-    expect: [for_the_driver(lane_left)]
+    tells: [helm(assisted), asker_unplaced, next_one, "road_offers(begin,left_lane_change)"]
+    expect: ["for_the_driver(begin,left_lane_change)"]
     never: [pass_on]
   - says: Felix asks for an easier pace.
-    tells: [helm(assisted), asker_rides, yes_to(pace_easy), road_offers(pace_easy)]
-    expect: [for_the_driver(pace_easy)]
+    tells: [helm(assisted), asker_rides, "yes_to(lower,driving_pace)", "road_offers(lower,driving_pace)"]
+    expect: ["for_the_driver(lower,driving_pace)"]
     never: [pass_on]

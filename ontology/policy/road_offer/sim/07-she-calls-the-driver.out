@@ -2,4 +2,4 @@ asker_rides 1
 call_open 1
 car(driving) 1
 helm(assisted) 1
-road_offers(pass_ahead) 1
+road_offers(begin,overtaking) 1

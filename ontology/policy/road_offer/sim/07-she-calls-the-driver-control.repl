@@ -1,6 +1,6 @@
 % nobody is falling asleep: it is the driver's to say (control)
 assert next_one
-assert road_offers(pass_ahead)
+assert road_offers(begin,overtaking)
 assert asker_rides
 assert helm(assisted)
 assert car(driving)

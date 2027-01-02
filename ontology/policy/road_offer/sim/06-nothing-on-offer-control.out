@@ -1,4 +1,4 @@
 asker_drives 1
 helm(by_hand) 1
-helm_says(pass_ahead,in_your_hands) 1
-road_offers(pass_ahead) 1
+helm_says(begin,overtaking,in_your_hands) 1
+road_offers(begin,overtaking) 1

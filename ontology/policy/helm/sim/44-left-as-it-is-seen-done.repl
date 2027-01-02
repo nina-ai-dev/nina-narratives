@@ -1,10 +1,10 @@
 % Left in the step in which it is seen done: there is nothing to withdraw.
 assert asker_drives
 assert helm(assisted)
-assert driving_wish(pass_ahead)
+assert driving_wish(begin,overtaking)
 run 20
-retract pass_on(pass_ahead)
-assert unwish(pass_ahead)
-assert road_seen(pass_ahead)
+retract pass_on(begin,overtaking)
+assert unwish(begin,overtaking)
+assert road_seen(begin,overtaking)
 run 20
 state

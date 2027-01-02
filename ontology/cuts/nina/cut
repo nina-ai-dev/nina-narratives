@@ -28,5 +28,8 @@ physical_object information
 @beside ../../classes/car.llp car_group<car_system vehicle_control power_unit
 @beside ../../classes/car.llp car_lock cable_lock
 @beside ../../classes/car.llp car_seat seat_adjusting
+# What a person may wish of the driving (policy/helm): nothing of hers does any of it, and no port can offer it.
+@beside ../../classes/car.llp car_driving driving_pace left_lane_change right_lane_change left_turn right_turn overtaking
+@beside ../../classes/car.llp car_driving driving_on
 # Her rules and their hosts (metis-runtime's ontolink, nina-live) read the tree from this file, line by line.
 @tree ../../classes/facts.llp

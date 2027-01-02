@@ -1,6 +1,6 @@
 % it was still on offer (control)
-assert yes_to(turn_right)
-assert road_offers(turn_right)
+assert yes_to(begin,right_turn)
+assert road_offers(begin,right_turn)
 assert asker_drives
 assert helm(assisted)
 run 50

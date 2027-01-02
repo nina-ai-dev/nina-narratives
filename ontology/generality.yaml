@@ -95,8 +95,7 @@ debts:
   policy/forecast: [estimate_told, value_moved]
   policy/road_offer: [next_one, road_offers, yes_to]
 
-things:
-  policy/helm: [manoeuvre]
+things: {}
 
 words:
   policy/driving: [car_state]

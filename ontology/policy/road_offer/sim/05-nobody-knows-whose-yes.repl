@@ -1,6 +1,6 @@
 % a voice whose place is not known wishes nothing
-assert yes_to(pass_ahead)
-assert road_offers(pass_ahead)
+assert yes_to(begin,overtaking)
+assert road_offers(begin,overtaking)
 assert asker_unplaced
 assert helm(assisted)
 run 50

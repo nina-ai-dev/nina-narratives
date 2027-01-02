@@ -1,7 +1,7 @@
 % while she calls the driver a rider's yes is not answered
 assert call_open
 assert next_one
-assert road_offers(pass_ahead)
+assert road_offers(begin,overtaking)
 assert asker_rides
 assert helm(assisted)
 assert car(driving)

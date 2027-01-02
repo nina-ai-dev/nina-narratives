@@ -51,6 +51,16 @@ def test_a_plugins_port_names_a_cars_system_its_cable_lock_and_a_seats_place(tmp
         rows(tmp_path, PORT.replace('is_a(X, braking)', 'is_a(X, spoiler_lift)'))
 
 
+def test_no_port_offers_a_deed_of_driving(tmp_path):
+    """Pace, lane and direction are the driver's alone (policy/helm asks who is at the wheel): a plugin's verb is no way
+    past that, for no deed of hers applies to these classes. Its rows may still name one: what is told of it is no deed."""
+    offer = PORT.replace('does(bolt_shut, shut, X) :- X : inlet_bolt.', 'does(bolt_shut, %s, %s).').replace('fits(bolt_shut).\n', '')
+    rows(tmp_path, offer % ('shut', 'cable_lock'))                       # CONTROL
+    for deed, thing in (('raise', 'driving_pace'), ('begin', 'left_lane_change'), ('begin', 'right_turn'), ('begin', 'overtaking'), ('end', 'driving_on')):
+        with pytest.raises(ValueError, match='bolt_shut'):
+            rows(tmp_path, offer % (deed, thing))
+
+
 def includes(path, seen=None):
     """Every file a program is made of, its own included."""
     seen = {} if seen is None else seen

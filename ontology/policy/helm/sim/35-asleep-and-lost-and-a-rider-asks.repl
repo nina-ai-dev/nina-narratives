@@ -12,6 +12,6 @@ assert road(calm)
 assert calling(call_free)
 assert driver_is(driver_unread)
 assert asker_rides
-assert driving_wish(lane_left)
+assert driving_wish(begin,left_lane_change)
 run 20
 state

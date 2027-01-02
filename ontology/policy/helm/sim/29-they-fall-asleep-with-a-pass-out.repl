@@ -1,11 +1,11 @@
 % Review 2, 2: a pass stands and is just taken, and the driver falls asleep: withdrawn, and not a word but the call.
 assert helm(assisted)
 assert asker_drives
-assert driving_wish(pass_ahead)
+assert driving_wish(begin,overtaking)
 run 20
-retract pass_on(pass_ahead)
+retract pass_on(begin,overtaking)
 retract asker_drives
-assert road_says(pass_ahead,road_takes)
+assert road_says(begin,overtaking,road_takes)
 assert car(driving)
 assert road(calm)
 assert headed(straight_on)

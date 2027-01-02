@@ -1,12 +1,12 @@
 % V03-C11-S02: not now, twice: why is said once, and the wish stands.
 assert asker_drives
 assert helm(assisted)
-assert driving_wish(pass_ahead)
+assert driving_wish(begin,overtaking)
 run 20
-retract pass_on(pass_ahead)
-assert road_says(pass_ahead,road_not_now)
+retract pass_on(begin,overtaking)
+assert road_says(begin,overtaking,road_not_now)
 run 20
-retract helm_says(pass_ahead,has_to_wait)
-assert road_says(pass_ahead,road_not_now)
+retract helm_says(begin,overtaking,has_to_wait)
+assert road_says(begin,overtaking,road_not_now)
 run 20
 state

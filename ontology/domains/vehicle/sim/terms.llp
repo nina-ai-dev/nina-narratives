@@ -1,9 +1,10 @@
 % ontology/domains/vehicle alone: its own terms and those of other modules that it names, by type.
 % DERIVED by tools/terms.py: do not edit.
 catalog o3_vehicle_terms 1.
-type class {adjusting braking cable_lock charging comfort_function demisting driver_assistance engine engine_cooling
-  exhaust exterior_lighting fuel_supply function lamps lock lubrication massaging physical_object power_unit
-  recirculating regulating restraint seat_adjusting seat_tempering steering traction_battery transmission tyre
+type class {adjusting braking cable_lock charging comfort_function demisting driver_assistance driving_on driving_pace
+  engine engine_cooling exhaust exterior_lighting fuel_supply function lamps left_lane_change left_turn lock
+  lubrication massaging occurrence overtaking physical_object power_unit recirculating regulating restraint
+  right_lane_change right_turn seat_adjusting seat_tempering steering traction_battery transmission tyre
   vehicle_control vehicle_network vehicle_system wheels wiping}.
 type property {}.
 type value {}.

@@ -1,6 +1,6 @@
 % Asked in the middle of it: she is silent.
 assert asker_drives
 assert helm(handing_over)
-assert driving_wish(turn_left)
+assert driving_wish(begin,left_turn)
 run 20
 state

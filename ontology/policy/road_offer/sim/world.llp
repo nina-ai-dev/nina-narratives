@@ -1,6 +1,11 @@
 catalog onto_road_offer_sim 1.
 layers (dyn).
 stages (act).
+include "../../../classes/classes.llp".
+include "../../../classes/facts.llp".
+include "../../../classes/car.llp".
+include "../../../behavior/activity/activity.llp".
+include "../../../behavior/activity/facts.llp".
 include "../../driving/driving.llp".
 include "../../driving/facts.llp".
 include "../../moment/moment.llp".

@@ -1,4 +1,4 @@
 asker_rides 1
 helm(assisted) 1
-unwish(pass_ahead) 1
-wish_out(pass_ahead,not_told) 1
+unwish(begin,overtaking) 1
+wish_out(begin,overtaking,not_told) 1

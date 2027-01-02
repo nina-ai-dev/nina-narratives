@@ -1,5 +1,4 @@
-catalog onto_helm_facts 1.
-type manoeuvre {pace_easy pace_brisk lane_left lane_right turn_left turn_right pass_ahead stay_behind pull_over move_off}.
+catalog onto_helm_facts 2.
 % assisted: the car drives and the person watches; by_hand; handing_over: it has asked for the wheel; helm_unknown
 type helm_state {assisted by_hand handing_over helm_unknown}.
 type road_word {road_takes road_not_now road_never road_silent}.
@@ -11,9 +10,9 @@ helps_driving(assisted). by_themselves(by_hand). by_themselves(helm_unknown). pa
 road_yes(road_takes). road_later(road_not_now). road_no(road_never). road_no(road_silent).
 says_yes(not_told, told_taken). says_yes(told_why, told_both). says_why(not_told, told_why). says_why(told_taken, told_both).
 waiting(already).
-excludes(pace_easy, pace_brisk). excludes(lane_left, lane_right). excludes(turn_left, turn_right).
-excludes(pass_ahead, stay_behind). excludes(pull_over, move_off).
-demanding(pace_brisk). demanding(lane_left). demanding(lane_right). demanding(turn_left). demanding(turn_right).
-demanding(pass_ahead). demanding(move_off).
+% The deeds of driving, and nothing else is one: what asks something of whoever is at the wheel, and what makes the
+% drive easier. A wish to pass is to begin overtaking, to stay behind is to end it; to pull over is to end driving on.
+demanding(raise, driving_pace). demanding(begin, left_lane_change). demanding(begin, right_lane_change).
+demanding(begin, left_turn). demanding(begin, right_turn). demanding(begin, overtaking). demanding(begin, driving_on).
+restful(lower, driving_pace). restful(end, overtaking). restful(end, driving_on).
 told_by(road_takes, will_do). told_by(road_not_now, has_to_wait). told_by(road_never, will_not). told_by(road_silent, no_answer).
-restful(pace_easy). restful(stay_behind). restful(pull_over).

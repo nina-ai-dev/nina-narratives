@@ -292,11 +292,22 @@ def test_a_level_can_move_to_any_other():
 
 
 def test_every_wish_asks_something_of_a_driver_or_makes_it_easier():
-    """policy/helm: falling asleep takes the one kind back and leaves the other; a manoeuvre added must be one of the two."""
-    text = (HERE / 'policy/helm/facts.llp').read_text()
-    all_of = set(re.search(r'type manoeuvre \{([\w ]+)\}', text).group(1).split())
-    hard, easy = (set(re.findall(kind + r'\((\w+)\)\.', text)) for kind in ('demanding', 'restful'))
-    assert hard | easy == all_of and not hard & easy
+    """policy/helm: falling asleep takes the one kind back and leaves the other, so no deed of driving is both. Every
+    thing of the road a wish can be about has one, each is said of a class and a deed of hers and the unit has no word
+    of its own for them, and no deed of hers applies to one of these classes: a port that offers it is refused."""
+    bare = lambda p: re.sub(r'%.*', '', (HERE / p).read_text())
+    text, tree = bare('policy/helm/facts.llp'), bare('classes/car.llp')
+    things = set(re.search(r'^type car_driving < class \{([^}]+)\}', tree, re.M).group(1).split())
+    deeds = set(re.search(r'^type deed \{([^}]+)\}', bare('behavior/activity/facts.llp'), re.M).group(1).split())
+    hard, easy = (set(re.findall(kind + r'\((\w+),\s*(\w+)\)\.', text)) for kind in ('demanding', 'restful'))
+    assert len(hard | easy) == 10 and not hard & easy
+    assert {k for _, k in hard | easy} == things and {d for d, _ in hard | easy} <= deeds
+    assert 'type manoeuvre' not in text + bare('policy/helm/helm.llp')
+    up = dict(re.findall(r'sub_class\((\w+),\s*(\w+)\)', tree))
+    assert {up[k] for k in things} == {'occurrence'}
+    applied = {k for p in HERE.glob('*/*/facts.llp') for k in re.findall(r'\b(?:applies|mild|lasting)\(\w+,\s*(\w+)\)', bare(p.relative_to(HERE)))}
+    assert {'activity', 'function'} <= applied                           # CONTROL
+    assert not applied & (things | {'occurrence', 'thing'})
 
 
 def test_fault_groups_have_one_advice_and_every_two_members_differ():
@@ -317,7 +328,7 @@ def test_fault_groups_have_one_advice_and_every_two_members_differ():
         assert k not in under, f'{k} stands under two classes'
         under[k] = j
     assert set(under) == systems, 'a system with no class above it, or one above it that is none'
-    stated = [tuple(sorted(p)) for p in re.findall(r'disjoint\((\w+),\s*(\w+)\)', tree)]
+    stated = [tuple(sorted(p)) for p in re.findall(r'disjoint\((\w+),\s*(\w+)\)', tree) if set(p) & systems]
     assert len(stated) == len(set(stated)), 'a pair stated twice'
     want = set()
     for g, _ in floors:

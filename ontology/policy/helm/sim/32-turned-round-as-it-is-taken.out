@@ -1,6 +1,6 @@
 asker_drives 1
 helm(assisted) 1
-pass_on(stay_behind) 1
-wish_back(pass_ahead) 1
-wish_out(stay_behind,not_told) 1
-word_aside(pass_ahead,road_takes) 1
+pass_on(end,overtaking) 1
+wish_back(begin,overtaking) 1
+wish_out(end,overtaking,not_told) 1
+word_aside(begin,overtaking,road_takes) 1

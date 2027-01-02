@@ -1,5 +1,5 @@
 asker_drives 1
 helm(assisted) 1
-pass_on(pace_easy) 1
-wish_out(lane_left,not_told) 1
-wish_out(pace_easy,not_told) 1
+pass_on(lower,driving_pace) 1
+wish_out(begin,left_lane_change,not_told) 1
+wish_out(lower,driving_pace,not_told) 1

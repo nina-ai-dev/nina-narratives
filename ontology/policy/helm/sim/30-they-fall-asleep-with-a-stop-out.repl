@@ -1,11 +1,11 @@
 % To pull over stands and is taken, and the driver falls asleep: it stands, and she has not told of it.
 assert helm(assisted)
 assert asker_drives
-assert driving_wish(pull_over)
+assert driving_wish(end,driving_on)
 run 20
-retract pass_on(pull_over)
+retract pass_on(end,driving_on)
 retract asker_drives
-assert road_says(pull_over,road_takes)
+assert road_says(end,driving_on,road_takes)
 assert car(driving)
 assert road(calm)
 assert headed(straight_on)

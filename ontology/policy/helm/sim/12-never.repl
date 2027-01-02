@@ -1,9 +1,9 @@
 % It will not be done: she says why, and nothing stands.
 assert asker_drives
 assert helm(assisted)
-assert driving_wish(pull_over)
+assert driving_wish(end,driving_on)
 run 20
-retract pass_on(pull_over)
-assert road_says(pull_over,road_never)
+retract pass_on(end,driving_on)
+assert road_says(end,driving_on,road_never)
 run 20
 state

@@ -6,33 +6,33 @@
 % handed over. No driving deed here. V03-C11-S02.
 % needs: helm driving
 catalog onto_road_offer 1.
-types (manoeuvre).
+types (deed class).
 namespace road_offer produce (dyn).
-pred road_offers(manoeuvre) : road_offer.   % a reading, her world's: what drives could do it now, and the driver was told so; one at most
-pred yes_to(manoeuvre) : road_offer.        % an edge, the turn's: somebody says yes to it
+pred road_offers(deed, class) : road_offer.   % a reading, her world's: what drives could do it now, and the driver was told so; one at most
+pred yes_to(deed, class) : road_offer.        % an edge, the turn's: somebody says yes to it
 pred next_one : road_offer.                 % an edge, the turn's: somebody says "the next one" and names nothing
-pred ask_afresh(manoeuvre) : road_offer.    % out: is this the one you mean?
-pred not_offered(manoeuvre) : road_offer.   % out: that is not on offer now
+pred ask_afresh(deed, class) : road_offer.    % out: is this the one you mean?
+pred not_offered(deed, class) : road_offer.   % out: that is not on offer now
 pred ask_which_next : road_offer.           % out: which one did you mean?
 pred offer_look : road_offer.               % within the step: what is on offer instead?
 
 stage act {
-  %% Yes, to {M}: that can be done now.
-  road_yes_now [dyn] : yes_to(M) * $road_offers(M) * $asker_drives -o driving_wish(M).
-  %% (a yes to {M} that is not the driver's)
-  road_yes_rider [dyn] : yes_to(M) * $asker_rides -o driving_wish(M).
-  %% (a yes to {M}, and I do not know whose)
-  road_yes_unplaced [dyn] : yes_to(M) * $asker_unplaced -o driving_wish(M).
-  %% Is it to {M} that you mean?
-  road_next [dyn] : next_one * $road_offers(M) * $asker_drives -o ask_afresh(M).
-  %% (the next one is to {M}, and it is not the driver who says it)
-  road_next_rider [dyn] : next_one * $road_offers(M) * $asker_rides -o driving_wish(M).
-  %% (the next one is to {M}, and I do not know who says it)
-  road_next_unplaced [dyn] : next_one * $road_offers(M) * $asker_unplaced -o driving_wish(M).
-  %% What can be done now is to {M}: is it that?
-  road_instead [dyn] : offer_look * $road_offers(M) -o ask_afresh(M).
+  %% Yes, to {D} the {K}: that can be done now.
+  road_yes_now [dyn] : yes_to(D, K) * $road_offers(D, K) * $asker_drives * of_driving(D, K) -o driving_wish(D, K).
+  %% (a yes to {D} the {K} that is not the driver's)
+  road_yes_rider [dyn] : yes_to(D, K) * $asker_rides * of_driving(D, K) -o driving_wish(D, K).
+  %% (a yes to {D} the {K}, and I do not know whose)
+  road_yes_unplaced [dyn] : yes_to(D, K) * $asker_unplaced * of_driving(D, K) -o driving_wish(D, K).
+  %% Is it to {D} the {K} that you mean?
+  road_next [dyn] : next_one * $road_offers(D, K) * $asker_drives * of_driving(D, K) -o ask_afresh(D, K).
+  %% (the next one is to {D} the {K}, and it is not the driver who says it)
+  road_next_rider [dyn] : next_one * $road_offers(D, K) * $asker_rides * of_driving(D, K) -o driving_wish(D, K).
+  %% (the next one is to {D} the {K}, and I do not know who says it)
+  road_next_unplaced [dyn] : next_one * $road_offers(D, K) * $asker_unplaced * of_driving(D, K) -o driving_wish(D, K).
+  %% What can be done now is to {D} the {K}: is it that?
+  road_instead [dyn] : offer_look * $road_offers(D, K) * of_driving(D, K) -o ask_afresh(D, K).
 }
-%% It is too late to {M}, or it cannot be done now.
-qui road_yes_late [dyn] : act * yes_to(M) * $asker_drives -o act * not_offered(M) * offer_look.
+%% It is too late to {D} the {K}, or it cannot be done now.
+qui road_yes_late [dyn] : act * yes_to(D, K) * $asker_drives * of_driving(D, K) -o act * not_offered(D, K) * offer_look.
 %% Which one did you mean?
 qui road_next_which [dyn] : act * next_one -o act * ask_which_next.

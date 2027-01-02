@@ -5,13 +5,13 @@ director: ../../domains/director
 beats:
   - says: "Turn here, then."
     stands: ["car(driving)", "road(calm)", "helm(assisted)", asker_drives, talking]
-    tells: ["driving_wish(turn_left)"]
-    expect: ["pass_on(turn_left)"]
+    tells: ["driving_wish(begin,left_turn)"]
+    expect: ["pass_on(begin,left_turn)"]
   - says: (the car asks for the wheel; Felix, behind her, wants a lane)
     ends: ["helm(assisted)", asker_drives]
     stands: ["helm(handing_over)", asker_rides]
-    tells: ["road_says(turn_left,road_never)", "driving_wish(lane_left)"]
-    expect: ["wish_back(turn_left)", break_off]
+    tells: ["road_says(begin,left_turn,road_never)", "driving_wish(begin,left_lane_change)"]
+    expect: ["wish_back(begin,left_turn)", break_off]
     never: [wish_out, helm_says, for_the_driver, word_held]
-  - {says: "Turn, I said.", ends: [talking, asker_rides], stands: [asker_drives], tells: ["driving_wish(turn_left)"], never: [pass_on, helm_says, for_the_driver]}
+  - {says: "Turn, I said.", ends: [talking, asker_rides], stands: [asker_drives], tells: ["driving_wish(begin,left_turn)"], never: [pass_on, helm_says, for_the_driver]}
   - {says: (in their hands and past the lights), ends: ["helm(handing_over)"], stands: ["helm(by_hand)"], never: [word_back, pass_on]}

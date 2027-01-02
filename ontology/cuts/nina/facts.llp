@@ -133,6 +133,13 @@ class(vehicle_control). sub_class(vehicle_control, vehicle_system).
 class(power_unit). sub_class(power_unit, vehicle_system).
 class(cable_lock). sub_class(cable_lock, lock).
 class(seat_adjusting). sub_class(seat_adjusting, adjusting).
+class(driving_pace). sub_class(driving_pace, occurrence).
+class(left_lane_change). sub_class(left_lane_change, occurrence). disjoint(left_lane_change, right_lane_change).
+class(right_lane_change). sub_class(right_lane_change, occurrence).
+class(left_turn). sub_class(left_turn, occurrence). disjoint(left_turn, right_turn).
+class(right_turn). sub_class(right_turn, occurrence).
+class(overtaking). sub_class(overtaking, occurrence).
+class(driving_on). sub_class(driving_on, occurrence).
 class(unnamed_a). sub_class(unnamed_a, occurrence).
 class(unnamed_b). sub_class(unnamed_b, occurrence).
 class(unnamed_c). sub_class(unnamed_c, occurrence).

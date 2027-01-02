@@ -5,4 +5,4 @@ car(started) 1
 headed(straight_on) 1
 helm(assisted) 1
 road(busy) 1
-wish_unsaid(pull_over,will_not) 1
+wish_unsaid(end,driving_on,will_not) 1

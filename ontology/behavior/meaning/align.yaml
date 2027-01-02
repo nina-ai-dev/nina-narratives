@@ -46,6 +46,13 @@ class:
   comfort_function: {nina_only: "What in a car serves comfort alone, as a system that can fail. COVESA VSS has no class for it."}
   vehicle_network: {nina_only: "The talk of a car's units with one another, as a system that can fail. COVESA VSS has no class for it."}
   cable_lock: {nina_only: "The lock that holds a charging cable in a car's inlet: a lock whose dangerous end is the closed one. COVESA VSS (Vehicle.Powertrain.TractionBattery.Charging, IsChargingCableLocked) has a signal and no class IRI."}
+  driving_pace: {nina_only: "How fast a car is driven, as a person wishes it: slower or brisker, never a number and never a quantity (that is pace, a time over a distance). COVESA VSS (Vehicle.Speed, Vehicle.ADAS.CruiseControl) has signals and no class IRIs."}
+  left_lane_change: {nina_only: "Going over to the lane on the left. COVESA VSS (Vehicle.ADAS) has signals and no class IRIs."}
+  right_lane_change: {nina_only: "Going over to the lane on the right. COVESA VSS (Vehicle.ADAS) has signals and no class IRIs."}
+  left_turn: {nina_only: "Turning off to the left. COVESA VSS has no class for a manoeuvre."}
+  right_turn: {nina_only: "Turning off to the right. COVESA VSS has no class for a manoeuvre."}
+  overtaking: {nina_only: "Passing what drives ahead; ended, the car stays behind. COVESA VSS has no class for a manoeuvre."}
+  driving_on: {nina_only: "Going on along the road; ended, the car pulls over. COVESA VSS has no class for a manoeuvre."}
   door: {iri: "http://www.wikidata.org/entity/Q36794", match: close}
   lock: {iri: "https://saref.etsi.org/core/Device", match: broad}
   supply: {iri: "https://saref.etsi.org/core/Commodity", match: broad}

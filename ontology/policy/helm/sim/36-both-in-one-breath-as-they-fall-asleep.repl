@@ -1,11 +1,11 @@
 % Review 3, 1: the pass stands, pass and stay behind in one breath, and they fall asleep: withdrawn, and neither is sent.
 assert asker_drives
 assert helm(assisted)
-assert driving_wish(pass_ahead)
+assert driving_wish(begin,overtaking)
 run 20
-retract pass_on(pass_ahead)
-assert driving_wish(pass_ahead)
-assert driving_wish(stay_behind)
+retract pass_on(begin,overtaking)
+assert driving_wish(begin,overtaking)
+assert driving_wish(end,overtaking)
 assert car(driving)
 assert road(calm)
 assert headed(straight_on)

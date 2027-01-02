@@ -1,6 +1,6 @@
 % a rider's yes is the driver's to give
-assert yes_to(lane_left)
-assert road_offers(lane_left)
+assert yes_to(begin,left_lane_change)
+assert road_offers(begin,left_lane_change)
 assert asker_rides
 assert helm(assisted)
 run 50

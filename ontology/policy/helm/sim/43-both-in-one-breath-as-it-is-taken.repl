@@ -1,11 +1,11 @@
 % The pass is taken as the driver says both: she says that it is taken, and asks which.
 assert asker_drives
 assert helm(assisted)
-assert driving_wish(pass_ahead)
+assert driving_wish(begin,overtaking)
 run 20
-retract pass_on(pass_ahead)
-assert driving_wish(pass_ahead)
-assert driving_wish(stay_behind)
-assert road_says(pass_ahead,road_takes)
+retract pass_on(begin,overtaking)
+assert driving_wish(begin,overtaking)
+assert driving_wish(end,overtaking)
+assert road_says(begin,overtaking,road_takes)
 run 20
 state

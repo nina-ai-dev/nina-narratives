@@ -1,17 +1,17 @@
 % Review 2, 5: taken, put off, taken, put off: each is said once.
 assert asker_drives
 assert helm(assisted)
-assert driving_wish(pass_ahead)
+assert driving_wish(begin,overtaking)
 run 20
-retract pass_on(pass_ahead)
-assert road_says(pass_ahead,road_takes)
+retract pass_on(begin,overtaking)
+assert road_says(begin,overtaking,road_takes)
 run 20
-retract helm_says(pass_ahead,will_do)
-assert road_says(pass_ahead,road_not_now)
+retract helm_says(begin,overtaking,will_do)
+assert road_says(begin,overtaking,road_not_now)
 run 20
-retract helm_says(pass_ahead,has_to_wait)
-assert road_says(pass_ahead,road_takes)
+retract helm_says(begin,overtaking,has_to_wait)
+assert road_says(begin,overtaking,road_takes)
 run 20
-assert road_says(pass_ahead,road_not_now)
+assert road_says(begin,overtaking,road_not_now)
 run 20
 state

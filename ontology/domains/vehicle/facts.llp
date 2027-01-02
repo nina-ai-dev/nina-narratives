@@ -76,6 +76,27 @@ class(comfort_function). sub_class(comfort_function, vehicle_system).
 % the units' talk with one another: a unit that is not heard, a line that is down
 class(vehicle_network). sub_class(vehicle_network, vehicle_system).
 
+% ── what is done with the car on the road ──
+% What a person may wish of a car that helps with the driving (policy/helm), each a deed on one of these: to lower the
+% pace, to begin a turn, to end driving on. They stand under occurrence and under neither activity nor function on
+% purpose: no deed of hers applies to them there, so a port that offers one is refused by the compiler, and nothing
+% but that unit, which asks who is at the wheel, speaks of them. The side is the thing's own: a turn to the left and one
+% to the right are two kinds, and a port's row has a deed and a class and no side.
+% how fast the car is driven, as it is wished for: slower or brisker, never a number
+class(driving_pace). sub_class(driving_pace, occurrence).
+% going over to the lane on the left
+class(left_lane_change). disjoint(left_lane_change, right_lane_change). sub_class(left_lane_change, occurrence).
+% going over to the lane on the right
+class(right_lane_change). sub_class(right_lane_change, occurrence).
+% turning off to the left
+class(left_turn). disjoint(left_turn, right_turn). sub_class(left_turn, occurrence).
+% turning off to the right
+class(right_turn). sub_class(right_turn, occurrence).
+% passing what drives ahead; to end it is to stay behind
+class(overtaking). sub_class(overtaking, occurrence).
+% going on along the road; to end it is to pull over, to begin it to move off
+class(driving_on). sub_class(driving_on, occurrence).
+
 % ── a lock ──
 % the lock that holds the charging cable in the car: a lock whose dangerous end is the closed one, for a car that
 % moves with it closed still hangs on the cable (policy/accounts: unsafe_standing)
