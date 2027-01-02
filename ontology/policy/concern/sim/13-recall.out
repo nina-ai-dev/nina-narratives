@@ -1,0 +1,3 @@
+concern_flickers(lamps,outside,dim) 1
+concern_gone(lamps,outside) 1
+road(busy) 1

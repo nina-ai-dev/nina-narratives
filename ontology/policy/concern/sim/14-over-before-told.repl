@@ -1,0 +1,6 @@
+% A reminder cannot outlive even an unsaid concern.
+assert concern_recall(lamps,outside)
+assert concern_over(lamps,outside)
+assert road(busy)
+run 60
+state

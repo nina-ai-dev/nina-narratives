@@ -1,0 +1,7 @@
+% No end was read. The reminder stays.
+assert concern_told(lamps,outside,dim)
+assert concern_flickers(lamps,outside,dim)
+assert concern_recall(lamps,outside)
+assert road(busy)
+run 60
+state

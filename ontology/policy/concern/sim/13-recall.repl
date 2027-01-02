@@ -1,0 +1,8 @@
+% The end of a flickering concern cancels a reminder even when no all-clear is said.
+assert concern_told(lamps,outside,dim)
+assert concern_flickers(lamps,outside,dim)
+assert concern_recall(lamps,outside)
+assert concern_over(lamps,outside)
+assert road(busy)
+run 60
+state

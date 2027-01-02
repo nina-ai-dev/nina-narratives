@@ -1,0 +1,5 @@
+% Not looking does not cancel it.
+assert concern_recall(lamps,outside)
+assert road(busy)
+run 60
+state

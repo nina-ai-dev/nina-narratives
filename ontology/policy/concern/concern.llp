@@ -63,8 +63,6 @@ stage act {
   concern_ends [dyn] : concern_over(K, S) * concern_told(K, S, G) * concerns(K, S, G) -o concern_gone(K, S) * concern_passed(K, S).
   %% (gone is gone)
   concern_gone_once [dyn] : concern_gone(K, S) * concern_gone(K, S) * concerns(K, S, G) -o concern_gone(K, S).
-  %% You know that it comes and goes.
-  concern_quiet_end [dyn] : concern_passed(K, S) * $concern_flickers(K, S, G) * concerns(K, S, G) -o ().
   % ── said once more ──
   %% One reminder is enough.
   concern_recall_once [dyn] : concern_recall(K, S) * concern_recall(K, S) * concerns(K, S, G) -o concern_recall(K, S).
@@ -72,8 +70,10 @@ stage act {
   concern_recall_asked [dyn] : concern_recall(K, S) * $concern_asked(K, S) * concerns(K, S, G) -o ().
   %% You have heard about that already.
   concern_recall_done [dyn] : concern_recall(K, S) * $concern_record(K, S, G) * concerns(K, S, G) -o ().
+  %% That reminder was about what has passed.
+  concern_recall_passed [dyn] : concern_recall(K, S) * $concern_passed(K, S) * concerns(K, S, G) -o ().
   %% The reminder is no longer needed.
-  concern_recall_over [dyn] : concern_recall(K, S) * $concern_passed(K, S) * concerns(K, S, G) -o ().
+  concern_recall_over [dyn] : concern_recall(K, S) * $concern_over(K, S) * concerns(K, S, G) -o ().
   % ── what was said is kept ──
   %% What I say now takes the place of what I said before.
   concern_replace [dyn] : $concern_record(K, S, G) * concern_told(K, S, E) * concerns(K, S, G) * concerns(K, S, E) -o ().
@@ -87,6 +87,8 @@ stage act {
   concern_breaks [dyn] : talking * $word_goes(W) * breaks_talk(W) * own_talk(T) -o break_off * word_held(T).
 }
 % Links in two ranks. First what was said before; a look that meets nothing said is a first one.
+%% You know that it comes and goes.
+qui concern_quiet_end [dyn] : act * concern_passed(K, S) * $concern_flickers(K, S, G) * concerns(K, S, G) -o act @first.
 %% (nothing was said of the {K} {S}: nothing is over)
 qui concern_nothing_over [dyn] : act * concern_over(K, S) * concerns(K, S, G) -o act @first.
 %% You know that the {K} {S} comes and goes.
